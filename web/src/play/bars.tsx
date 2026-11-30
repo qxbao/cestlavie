@@ -63,6 +63,8 @@ export function RealmStatBars({ life, values }: { life: LifeView; values?: Recor
       <dl className="grid gap-y-1" aria-label={life.realm?.name || play.stats.realmLabel}>
         {(life.realm?.stats ?? []).map((st) => {
           const v = values?.[st.id] ?? st.value;
+          // Hell depth means nothing outside the hells: a soul at depth 0 does not see the row.
+          if (st.id === "depth" && !v) return null;
           return <StatRow key={st.id} id={st.id} name={st.name} value={v} percent={v} tone="stat-realm" />;
         })}
       </dl>
@@ -137,6 +139,25 @@ export function SkillBars({ skills }: { skills: Record<string, number> }) {
           <StatRow key={id} id={id} name={name} value={skills[id] ?? 0} percent={skills[id] ?? 0} tone="stat-skill" />
         ))}
       </dl>
+    </section>
+  );
+}
+
+/** The Deeds the Life recorded, counted by kind, shown at Judgment beside the Legacy (ADR 0002: neutral records the
+ *  Faith interprets). */
+export function DeedsPanel({ deeds }: { deeds: readonly { kind: string }[] }) {
+  const counts = new Map<string, number>();
+  for (const d of deeds) counts.set(d.kind, (counts.get(d.kind) ?? 0) + 1);
+  if (counts.size === 0) return null;
+  return (
+    <section aria-label={vi.deedsTitle} className="panel p-4 text-left">
+      <h2 className="panel-title"><Icon name="legacy" className="panel-icon" />{vi.deedsTitle}</h2>
+      <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+        {[...counts].sort((a, b) => b[1] - a[1]).map(([kind, n]) => (
+          <li key={kind} className="spend-pill">{vi.deeds[kind] ?? kind} × {n}</li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-fg-2">{vi.deedsNote}</p>
     </section>
   );
 }

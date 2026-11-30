@@ -53,12 +53,12 @@ type economyYear struct {
 }
 
 func (a *economyAnchors) economyFor(id string, from, to int) (map[int]economyYear, []content.CurrencyChange, error) {
-	nation := nationOf(id)
+	employment := seriesKey(id, a.EmploymentEstimates)
 	prices, observed, err := a.priceCurve(id, from, to)
 	if err != nil {
 		return nil, nil, err
 	}
-	sectors, err := a.sectorCurves(nation, from, to)
+	sectors, err := a.sectorCurves(employment, from, to)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -97,7 +97,7 @@ func (a *economyAnchors) economyFor(id string, from, to int) (map[int]economyYea
 		if label.SymbolSince != 0 && y >= label.SymbolSince {
 			symbol = label.ModernSymbol
 		}
-		price := val{prices.at(y, true), srcEconomicEstimate, true}
+		price := val{prices.atOnTrend(y), srcEconomicEstimate, true}
 		if _, ok := observed[y]; ok {
 			price.src, price.est = srcBLS, false
 		}
@@ -121,8 +121,8 @@ func (a *economyAnchors) priceCurve(territory string, from, to int) (curve, map[
 		key = nationOf(territory)
 		estimates = a.PriceEstimates[key]
 	}
-	if !positive(estimates[from]) || !positive(estimates[to]) {
-		return curve{}, nil, fmt.Errorf("economy.yml: %s price estimates must cover %d-%d", key, from, to)
+	if horizon := min(to, anchorHorizon); !positive(estimates[from]) || !positive(estimates[horizon]) {
+		return curve{}, nil, fmt.Errorf("economy.yml: %s price estimates must cover %d-%d", key, from, horizon)
 	}
 	points := make(map[int]float64, len(estimates))
 	for y, v := range estimates {
@@ -154,9 +154,9 @@ func (a *economyAnchors) sectorCurves(nation string, from, to int) ([3]curve, er
 	var out [3]curve
 	anchors := a.EmploymentEstimates[nation]
 	_, first := anchors[from]
-	_, last := anchors[to]
+	_, last := anchors[min(to, anchorHorizon)]
 	if !first || !last {
-		return out, fmt.Errorf("economy.yml: %s employment estimates must cover %d–%d", nation, from, to)
+		return out, fmt.Errorf("economy.yml: %s employment estimates must cover %d–%d", nation, from, min(to, anchorHorizon))
 	}
 	var points [3]map[int]float64
 	for i := range points {

@@ -63,12 +63,14 @@ func TestPeriodCurrencyIncome(t *testing.T) {
 		})
 	}
 
+	// The fingerprints cover the years they were pinned on; the years after 2075 are extrapolated (ADR 0026).
+	const fingerprintTo = 2075
 	t.Run("UnaffectedCurrencyChains", func(t *testing.T) {
 		// Fingerprint the baseline's public display factors for the three controls.
 		var baseline strings.Builder
 		for _, id := range []string{"usa", "uk", "india"} {
 			t := bundle.World.Territory(id)
-			for y := bundle.World.From; y <= bundle.World.To; y++ {
+			for y := bundle.World.From; y <= fingerprintTo; y++ {
 				fmt.Fprintf(&baseline, "%s %d %.12g\n", id, y, t.At(y).NominalIndex*bundle.Life.NominalUnits2010[id])
 			}
 		}
@@ -78,12 +80,12 @@ func TestPeriodCurrencyIncome(t *testing.T) {
 	t.Run("RealTermsMoney", func(t *testing.T) {
 		var baseline strings.Builder
 		for _, territory := range bundle.World.Territories {
-			for y := bundle.World.From; y <= bundle.World.To; y++ {
+			for y := bundle.World.From; y <= fingerprintTo; y++ {
 				row := territory.At(y)
 				fmt.Fprintf(&baseline, "%s %d %.12g %.12g\n", territory.ID, y, row.GDP, row.Gini)
 			}
 		}
-		checkNominalFingerprint(t, baseline.String(), "a51a5d861123264f4832274929c9ee1cbf011801e7984e3bc0c25e5c5c126ad3")
+		checkNominalFingerprint(t, baseline.String(), "a209eca48b155f97177c0154074b91f257e38840ff0ac29b277493afe7dd87e2")
 	})
 
 	anchors := readIncomeEvidence(t, bundle)
@@ -343,6 +345,8 @@ func writeIncomeBuildSources(t *testing.T, cache string, bundle *content.Bundle)
 		{"china", "CHN", "chn"}, {"russia", "RUS", "rus"}, {"vietnam_north", "VNM", "vnm"},
 		{"usa", "USA", "usa"}, {"uk", "GBR", "gbr"}, {"india", "IND", "ind"},
 		{"france", "FRA", "fra"},
+		{"japan", "JPN", "jpn"},
+		{"korea_north", "PRK", "prk"}, {"korea_south", "KOR", "kor"},
 		{"norway", "NOR", "nor"},
 	} {
 		territory := bundle.World.Territory(country.id)

@@ -10,6 +10,7 @@ import { decisionStrings as s } from "./decisionStrings";
 import { compactMoney, nominalMoney } from "../money";
 import { effectHint } from "./effects";
 import "./decision.css";
+import { prefersReducedMotion } from "../readingPreferences";
 
 /** Where and when a crossing happens: the mortal world on the mortal clock, apart from the Realm. */
 function MortalPlace({ m }: { m: MortalView }) {
@@ -71,6 +72,11 @@ function Option({ choice, index, busy, auto, picked, previous, extra, prefix, un
         <span className="decision-option-label">{prefix}{choice.label}{price && <b className="ml-2 font-mono text-sm tabular-nums" title={choice.price ? nominalMoney(choice.price.nominal, unit ?? "") : undefined}>{price}</b>}</span>
         {choice.detail && <span className="decision-effects">{choice.detail}</span>}
         {choice.offer && <OfferLines offer={choice.offer} unit={unit ?? ""} />}
+        {choice.prospect && (
+          <span className="decision-effects">
+            {[choice.prospect.name, `${choice.prospect.age} ${vi.figures.age}`, choice.prospect.work].filter(Boolean).join(" · ")}
+          </span>
+        )}
         {note && <span className="decision-effects">{note}</span>}
       </span>
       {choice.risk && (
@@ -147,6 +153,24 @@ function ModalBody({ label: name, lacquer, onKeyDown, onAside, children }: {
   useLayoutEffect(() => {
     setHost(marker.current?.closest(".game-shell") ?? document.body);
   }, []);
+  // The number keys answer the card even after a click elsewhere (a speed button) took the focus away from it.
+  const keys = useRef(onKeyDown);
+  useEffect(() => {
+    keys.current = onKeyDown;
+  }, [onKeyDown]);
+  useEffect(() => {
+    const away = (event: globalThis.KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (backdrop.current?.contains(target) || target?.closest("input, textarea, select, [contenteditable=true], dialog")) return;
+      keys.current({
+        key: event.key, repeat: event.repeat, altKey: event.altKey, ctrlKey: event.ctrlKey, metaKey: event.metaKey,
+        shiftKey: event.shiftKey, defaultPrevented: event.defaultPrevented, nativeEvent: event,
+        preventDefault: () => event.preventDefault(),
+      } as unknown as KeyboardEvent<HTMLElement>);
+    };
+    window.addEventListener("keydown", away);
+    return () => window.removeEventListener("keydown", away);
+  }, []);
   useEffect(() => {
     const node = backdrop.current;
     if (!node || !host) return;
@@ -172,7 +196,7 @@ function ModalBody({ label: name, lacquer, onKeyDown, onAside, children }: {
     return () => {
       observer?.disconnect();
       window.removeEventListener("resize", fit);
-      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      if (prefersReducedMotion()) return;
       const ghost = node.cloneNode(true) as HTMLElement;
       ghost.classList.add("modal-leaving");
       ghost.setAttribute("aria-hidden", "true");
@@ -249,6 +273,7 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
         </dl>
       )}
       {/* The fact box (cham, with source) has no slot yet: Decision carries no brief, fact or source field. */}
+      {!auto && choices.some((c) => c.risk) && <ContextHint topic="risk" />}
       <div className="decision-options">
         {choices.map((c, i) => (
           <Option key={c.id} choice={c} index={i} busy={busy} auto={auto} picked={auto && autoPick === c.id} previous={c.id === decision.previous} unit={unit} onChoose={onChoose} />
@@ -264,6 +289,15 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
     );
   }
   return <Modal key={decision.eventId} label={aria} title={decision.title} onKeyDown={onKeyDown}>{body}</Modal>;
+}
+
+/** "Vì …": the deeds the Faith weighed, most frequent first, so the verdict is never a bare Realm name. The rule that
+ *  matched is not sent (only its text), so this lists what was on the scale, not which of it tipped it. */
+function JudgmentBecause({ deeds }: { deeds: readonly { kind: string }[] }) {
+  const counts = new Map<string, number>();
+  for (const d of deeds) counts.set(d.kind, (counts.get(d.kind) ?? 0) + 1);
+  const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([kind, n]) => `${vi.deeds[kind] ?? kind} × ${n}`);
+  return <p className="mt-2 text-sm text-fg-2">{top.length ? vi.afterlife.judgmentBecause(top.join(", ")) : vi.afterlife.judgmentNoDeeds}</p>;
 }
 
 /** The scene between two stages: the Judgment, the Rebirth Gate's options with their costs, the Imprint to
@@ -286,7 +320,13 @@ export function Scene({ scene, life, busy, auto, onChoose, autoChoosing, autoPic
         </p>
       )}
       {scene.text && <p className="decision-text">{scene.text}</p>}
+      {stage === "judgment" && <JudgmentBecause deeds={life.deeds ?? []} />}
       {stage === "gate" && life.gate?.forced && <p className="mt-2 text-sm text-fg-2">{vi.afterlife.forcedGate}</p>}
+      {stage === "gate" && !life.gate?.forced && life.gate?.grade && (
+        <p className="mt-2 text-sm text-gold">
+          {vi.afterlife.record}: {vi.afterlife.recordGrades[life.gate.grade] ?? life.gate.grade}
+        </p>
+      )}
       {stage === "imprint" && arriving && (
         <p className="mt-2 text-sm text-fg-2">
           {vi.afterlife.imprintNew}: <span className="font-medium text-fg">{arriving.name}</span>. {arriving.text}

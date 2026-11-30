@@ -3,6 +3,8 @@ package engine_test
 import (
 	"fmt"
 	"os"
+	"slices"
+	"strings"
 	"testing"
 
 	"cestlavie/server/internal/engine"
@@ -42,6 +44,17 @@ func TestOfficeBidsClimbAndAHookDemotes(t *testing.T) {
 		if o := s.Life().Work().Office; o == nil || o.ID != "district_chair" || o.Rank != 1 {
 			t.Fatalf("the hook put the Life in %+v, want the first politics Office", o)
 		}
+		// Before its minimum years the next Office is not on offer, and a note says how long is left.
+		for _, o := range s.Life().Investments().Options {
+			if o.ID == bid {
+				t.Fatal("the next Office was offered before its minimum years")
+			}
+		}
+		if !slices.ContainsFunc(s.Life().Investments().Options, func(o engine.SpendOption) bool {
+			return o.ID == "require.politics" && !o.Affordable && strings.Contains(o.Hint, "thêm")
+		}) {
+			t.Fatal("no note says how long the Office must be held before the next bid")
+		}
 		for range 20 {
 			s.AdvanceToDecision()
 			p := s.Pending()
@@ -52,6 +65,7 @@ func TestOfficeBidsClimbAndAHookDemotes(t *testing.T) {
 				if o.ID != bid || !o.Affordable {
 					continue
 				}
+				power := s.Life().Stats().Power
 				if _, err := s.Choose(o.ChoiceID); err != nil {
 					t.Fatal(err)
 				}
@@ -60,6 +74,10 @@ func TestOfficeBidsClimbAndAHookDemotes(t *testing.T) {
 					t.Fatal("a second bid in the same year was accepted")
 				}
 				won := s.Life().Work().Office.ID == "department_director"
+				// Taking the second Office grants offices.yml rules.enter at once, times its rung (2).
+				if want := min(100, power+2*c.Offices.Rules.Enter.Stats["power"]); won && s.Life().Stats().Power < want {
+					t.Fatalf("Power %d after taking the second Office, want at least %d", s.Life().Stats().Power, want)
+				}
 				return run{s, log}, won
 			}
 			log = append(log, p.Choices[0].ID)

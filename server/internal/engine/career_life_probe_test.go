@@ -185,7 +185,7 @@ func TestOccupationLifeProbe(t *testing.T) {
 	for _, era := range []struct {
 		year   int
 		sector string
-	}{{1880, "agriculture"}, {2020, "services"}} {
+	}{{1880, "agriculture"}, {2019, "services"}} { // not 2020: the pandemic year's defining card comes before any board
 		t.Run(fmt.Sprintf("%d_%s", era.year, era.sector), func(t *testing.T) {
 			boards, total, dominant := 0, 0, 0
 			for seed := uint64(1); seed <= 1100 && boards < 50; seed++ {

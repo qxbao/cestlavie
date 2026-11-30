@@ -37,8 +37,21 @@ SET choices = sqlc.arg(choices)::text[], content_version = sqlc.arg(content_vers
     updated_at = now()
 WHERE id = sqlc.arg(id) AND content_version = sqlc.arg(old_version) AND status = 'running';
 
+-- Writes back a log whose answers now carry their cards (ADR 0024): same version, same length, nothing appended since.
+-- name: AnnotateChoices :execrows
+UPDATE lives
+SET choices = sqlc.arg(choices)::text[]
+WHERE id = sqlc.arg(id) AND content_version = sqlc.arg(content_version) AND cardinality(choices) = sqlc.arg(action_count)::int
+  AND status = 'running';
+
 -- name: ListSouls :many
 SELECT * FROM lives WHERE soul_id = $1 ORDER BY created_at, id;
+
+-- What a Soul knows of the account's other running Souls (rpc kinOf): only the place of each, never the whole row.
+-- Same order as ListSouls: the Kin list is recorded in the action log.
+-- name: ListRunningKin :many
+SELECT id, territory, birth_year, coalesce(snapshot -> 'lineage', 'null')::jsonb AS lineage
+FROM lives WHERE soul_id = $1 AND status = 'running' ORDER BY created_at, id;
 
 -- Closes a Soul: its status and the Chronicle record of every Life, written once.
 -- name: CloseSoul :exec
@@ -84,11 +97,11 @@ UPDATE souls SET guest_retired = true, merged_into = NULLIF(sqlc.arg(owner_id)::
 WHERE id = sqlc.arg(guest_id);
 
 -- name: CreateAccountSession :exec
-INSERT INTO account_sessions (token_hash, account_id, csrf, expires_at)
-VALUES ($1, $2, $3, now() + interval '30 days');
+INSERT INTO account_sessions (token_hash, account_id, csrf, email, expires_at)
+VALUES ($1, $2, $3, $4, now() + interval '30 days');
 
 -- name: GetAccountSession :one
-SELECT account_id, csrf FROM account_sessions WHERE token_hash = $1 AND expires_at > now();
+SELECT account_id, csrf, email FROM account_sessions WHERE token_hash = $1 AND expires_at > now();
 
 -- name: DeleteAccountSession :exec
 DELETE FROM account_sessions WHERE token_hash = $1;
@@ -111,6 +124,10 @@ SELECT lives.* FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHE
 UPDATE lives SET moments = $3 WHERE id = $1 AND soul_id = $2;
 
 -- The Souls of an account that can still be played (the limit counts these; closed Souls live in the Chronicle).
+-- Starting or replacing a Soul locks the account row first, so two requests cannot both pass the running-Soul limit.
+-- name: LockAccount :one
+SELECT id FROM souls WHERE id = $1 FOR UPDATE;
+
 -- name: CountRunningSouls :one
 SELECT count(*) FROM lives WHERE soul_id = $1 AND status = 'running';
 
@@ -120,3 +137,39 @@ DELETE FROM life_shares WHERE life_id = $1;
 
 -- name: DeleteLife :execrows
 DELETE FROM lives WHERE id = $1 AND soul_id = $2;
+
+-- The Imprint Book (ADR 0022): remember the Imprints a Soul holds for its account.
+-- name: RecordImprints :exec
+INSERT INTO account_imprints (account_id, imprint_id)
+SELECT sqlc.arg(account_id)::uuid, unnest(sqlc.arg(imprints)::text[])
+ON CONFLICT DO NOTHING;
+
+-- name: ListAccountImprints :many
+SELECT imprint_id FROM account_imprints WHERE account_id = $1 ORDER BY imprint_id;
+
+-- A guest's Imprint Book follows its Souls into the account it merges into.
+-- name: TransferImprints :exec
+INSERT INTO account_imprints (account_id, imprint_id, first_seen)
+SELECT sqlc.arg(owner_id)::uuid, imprint_id, first_seen FROM account_imprints WHERE account_id = sqlc.arg(guest_id)::uuid
+ON CONFLICT DO NOTHING;
+
+-- The Cohort Chronicle: the Chronicles of other accounts' closed Souls that count, newest first (bounded).
+-- name: CohortChronicles :many
+SELECT lives.chronicle FROM lives JOIN souls ON souls.id = lives.soul_id
+WHERE lives.status <> 'running' AND NOT souls.cohort_private AND lives.soul_id <> sqlc.arg(account_id)::uuid
+ORDER BY lives.closed_at DESC NULLS LAST
+LIMIT 5000;
+
+-- name: SetCohortPrivate :exec
+UPDATE souls SET cohort_private = sqlc.arg(private)::boolean WHERE id = sqlc.arg(id);
+
+-- name: GetCohortPrivate :one
+SELECT cohort_private FROM souls WHERE id = $1;
+
+-- A "what if" branch: the Soul it branched from (set once, right after CreateLife).
+-- name: SetBranchOf :exec
+UPDATE lives SET branch_of = sqlc.arg(branch_of)::uuid WHERE id = sqlc.arg(id) AND branch_of IS NULL;
+
+-- The daily Fate Lot: the day whose lot started the Soul (set once, right after CreateLife).
+-- name: SetLotDay :exec
+UPDATE lives SET lot_day = sqlc.arg(lot_day)::text WHERE id = sqlc.arg(id) AND lot_day IS NULL;

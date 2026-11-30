@@ -8,6 +8,7 @@ import { vi } from "./i18n";
 import { SharedLife } from "./SharedLife";
 import "./styles.css";
 import "./ThemeToggle"; // applies the saved theme before first paint
+import "./readingPreferences"; // and the reading settings (text size, legible font, motion)
 import { Notice } from "./ui/Notice";
 
 const queryClient = new QueryClient();

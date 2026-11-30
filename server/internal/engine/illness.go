@@ -1,9 +1,8 @@
 package engine
 
 import (
-	"math"
-
 	"cestlavie/server/content"
+	"cestlavie/server/internal/fmath"
 )
 
 // Illness arcs, chronic conditions, check-ups and social ties in mortality (ADR 0013 decision 4). All rates are
@@ -64,7 +63,12 @@ func (l *Life) arcDeathChance() float64 {
 		return 0
 	}
 	il := &l.c.Life.Illness
-	p := d.DeathChance * math.Pow(il.Escalate, float64(max(0, l.year-l.illnessSince)))
+	// Before its diagnosis card comes (within the disease's delay), the arc does not kill: the player is always told
+	// and asked about care first (2026-11-30 playtest: a cancer went from symptoms to death with no card between).
+	if l.facts[content.FactIllnessStage] == "symptoms" && l.year-l.illnessSince <= d.DelayYears[1] {
+		return 0
+	}
+	p := d.DeathChance * fmath.Pow(il.Escalate, float64(max(0, l.year-l.illnessSince)))
 	if l.facts[content.FactIllnessStage] == "diagnosed" {
 		p *= l.careEffect(d).DeathMult
 	}

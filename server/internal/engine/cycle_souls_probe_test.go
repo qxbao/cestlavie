@@ -138,6 +138,8 @@ func csPick(stage engine.Stage, d *engine.Decision) string {
 	switch {
 	case stage == engine.StageGate && has(engine.ChoiceStay):
 		return engine.ChoiceStay
+	case strings.HasPrefix(d.EventID, "offer:"): // stay in the Realm (ADR 0022)
+		return engine.OfferDecline
 	case strings.HasPrefix(d.EventID, "atheism_") && has("hold"):
 		return "hold"
 	case strings.HasPrefix(d.EventID, "atheism_") && has("retreat"):
@@ -158,7 +160,9 @@ func csChildren(figs []engine.Figure) (alive, all int) {
 	return alive, all
 }
 
-const csReplayYears, csReplayActions = 80, 300
+// The Soul stays as long as the rebirth Offers allow: five are declined (years 5–45) before the Gate is forced at
+// year 55 (ADR 0022).
+const csReplayYears, csReplayActions = 50, 300
 
 // csFindSeed finds a first Life with the requested roster and enough Afterlife
 // years to exercise a long replay.

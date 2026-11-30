@@ -1,0 +1,149 @@
+package engine_test
+
+import (
+	"reflect"
+	"slices"
+	"testing"
+
+	"cestlavie/server/content"
+	"cestlavie/server/internal/engine"
+)
+
+// A Soul that declines every rebirth Offer is asked again on the Realm's schedule and then has the Gate forced on it
+// (ADR 0022: the first Offer at year 5, again every 10 years, five declines allowed). A Gate forced this way leaves
+// no second-death mark. The Soul holds no Role: a reigning Soul's declines would not count.
+func TestRebirthOffersComeAgainThenTheGateIsForced(t *testing.T) {
+	t.Parallel()
+	c := loadSandbox(t)
+	c.Afterlife.Roles = nil
+	d := playToJudgment(t, c, roleSeed, roleBirth)
+	d.choose(engine.ChoiceContinue)
+	var asked []int
+	for i := 0; i < 500 && d.s.Stage() == engine.StageAfterlife; i++ {
+		if p := d.s.Pending(); p != nil {
+			if p.EventID == "offer:rebirth" {
+				asked = append(asked, d.s.Afterlife().Year())
+			}
+			d.choose(d.pick(p)) // the driver declines every Offer
+			continue
+		}
+		d.tick(d.realm().DefaultPursuit().ID, 1)
+	}
+	if want := []int{5, 15, 25, 35, 45}; !slices.Equal(asked, want) {
+		t.Fatalf("rebirth Offers came in Afterlife years %v, want %v", asked, want)
+	}
+	g := d.s.Gate()
+	if d.s.Stage() != engine.StageGate || g == nil || !g.Forced || len(g.Options) != 1 || d.s.Afterlife().Year() != 55 {
+		t.Fatalf("the sixth rebirth Offer must force the Gate in year 55, got stage %s, Gate %+v", d.s.Stage(), g)
+	}
+	d.choose(g.Options[0].ID)
+	if slices.ContainsFunc(d.s.Imprints(), func(h engine.HeldImprint) bool { return h.ID == "shattered" }) {
+		t.Fatalf("a Gate forced by declined Offers leaves no second-death mark: %+v", d.s.Imprints())
+	}
+}
+
+// A rank's own Offer sends the Soul on an errand to another Realm with its Role kept, and the way back home is
+// offered afterwards (ADR 0022).
+func TestErrandOfferKeepsTheRole(t *testing.T) {
+	t.Parallel()
+	d := intoAfterlife(t, loadSandbox(t))
+	d.toRank("clerk")
+	d.goal = "errand:blessed" // the clerk is summoned to the Realm of bliss once its merit reaches 60
+	d.tickUntil("shadow_wander", func() bool { return d.realm().ID == "blessed" })
+	if r := d.s.Afterlife().Role(); r == nil || r.Rank != "clerk" {
+		t.Fatalf("an errand keeps the Role: %+v", r)
+	}
+	d.goal = "return"
+	d.tickUntil("blessed_rest", func() bool { return d.realm().ID == "shadow" })
+	if r := d.s.Afterlife().Role(); r == nil || r.ID != "underworld_service" {
+		t.Fatalf("the Soul comes home with its Role: %+v", r)
+	}
+}
+
+// The Afterlife Record grades a chosen Gate, and the option taken sets the start of the next Life: its Temperament
+// and Gifts (ADR 0022).
+func TestGateOptionSetsTheNextLifesStart(t *testing.T) {
+	t.Parallel()
+	c := loadSandbox(t)
+	torment := c.Afterlife.Realm("torment")
+	for i := range torment.Gate {
+		torment.Gate[i].Temperament, torment.Gate[i].Gifts = "cautious", []string{"stealth"}
+	}
+	d := playToJudgment(t, c, 2, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d.choose(engine.ChoiceContinue)
+	d.toTorment()
+	d.openGate()
+	g := d.s.Gate()
+	if g == nil || g.Forced || g.Grade != "middle" || len(g.Options) != 2 {
+		t.Fatalf("a chosen Gate below merit 60 is middle and offers two options: %+v", g)
+	}
+	d.choose(g.Options[0].ID)
+	for d.s.Stage() == engine.StageImprint || d.s.Stage() == engine.StagePotion {
+		d.choose(d.s.Pending().Choices[0].ID)
+	}
+	id := d.s.Life().Identity()
+	if id.Temperament != "cautious" || !slices.Contains(id.Gifts, "stealth") {
+		t.Fatalf("the option sets the Temperament and adds the Gift: %+v", id)
+	}
+}
+
+// A new Soul may start with an Imprint (the Imprint Book, ADR 0022): its first Life is born again carrying it, with
+// the Imprint's Temperament and birth Skills, and a replay of the logged entry rebuilds the same Life.
+func TestBirthImprintShapesTheFirstLife(t *testing.T) {
+	t.Parallel()
+	c := loadSandbox(t)
+	oath := c.Afterlife.Imprint("oath")
+	oath.Temperament = "cautious"
+	birth := engine.Birth{Year: 1900, Territory: "uk"}
+	plain, err := engine.StartSoul(c, 7, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := engine.StartSoul(c, 7, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.SetBirthImprint("oath"); err != nil {
+		t.Fatal(err)
+	}
+	if got := s.Imprints(); len(got) != 1 || got[0].ID != "oath" || got[0].Left != oath.Lives {
+		t.Fatalf("the Soul holds the Imprint for its Lives: %+v", got)
+	}
+	if s.Life().Origin() != plain.Life().Origin() || s.Life().Identity().Temperament != "cautious" ||
+		s.Life().Skills()["scholarship"] != plain.Life().Skills()["scholarship"]+oath.Skills["scholarship"] {
+		t.Fatalf("the same birth carries the Imprint's Temperament and Skills: %+v %v", s.Life().Identity(), s.Life().Skills())
+	}
+	replayed, err := engine.ReplaySoul(c, 7, birth, []string{engine.BirthImprintAction("oath")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(replayed.Life().Identity(), s.Life().Identity()) || !reflect.DeepEqual(replayed.Life().Skills(), s.Life().Skills()) {
+		t.Fatal("the logged starting Imprint replays to the same Life")
+	}
+	if err := s.SetBirthImprint("shattered"); err == nil {
+		t.Fatal("a second starting Imprint, or one that cannot be picked, is refused")
+	}
+}
+
+// An Imprint the Soul holds opens its own Rebirth Gate option, offered before the Realm's (ADR 0022).
+func TestHeldImprintOpensAGateOption(t *testing.T) {
+	t.Parallel()
+	c := loadSandbox(t)
+	torment := c.Afterlife.Realm("torment")
+	door := torment.Gate[0]
+	door.ID, door.Label = "oath_door", "Một lối riêng của lời thề cũ"
+	c.Afterlife.Imprint("oath").GateOptions = []content.GateOption{door}
+	birth := engine.Birth{Year: 1900, Territory: "vietnam_south"}
+	d := newDriver(t, c, 2, birth)
+	if err := d.s.SetBirthImprint("oath"); err != nil {
+		t.Fatal(err)
+	}
+	d.log = append(d.log, engine.BirthImprintAction("oath"))
+	d.until(engine.StageJudgment)
+	d.choose(engine.ChoiceContinue)
+	d.toTorment()
+	d.openGate()
+	if g := d.s.Gate(); g == nil || len(g.Options) == 0 || g.Options[0].ID != "oath_door" {
+		t.Fatalf("the held Imprint's option comes first at the Gate: %+v", g)
+	}
+}

@@ -1,0 +1,1122 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Japan, 1945-1975, second pass: the Lucky Dragon and the bomb survivors, the pollution cases, Anpo, the move to the
+# cities, the appliances, the Olympics, the students, Okinawa, the Dowa policy and the oil shock. All drafts.
+
+# brief fact 17 (the Lucky Dragon, 1954; the 1957 law for atomic-bomb survivors).
+- id: hist_jp_1945_lucky_dragon_tuna
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, market_stall, day]
+  title: "Cá ngừ bị chê"
+  text: "Tin con tàu cá ngừ ở Yaizu bị bụi phóng xạ phủ lên lan khắp nước. Ở chợ cá, người mua lắc đầu khi thấy cá ngừ, bà bán hàng ngồi ủ rũ trước những thùng cá còn nguyên."
+  when: 'year == 1954 && age >= 15 && territory == "japan"'
+  weight: 10
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 2
+      text: "Cá được đo kiểm trước khi bán, và bữa tối nhà bạn có cá ngừ giá rẻ. Hàng xóm nhìn bạn lạ, nhưng không ai đau ốm."
+      effects: { money: 0.1, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Cả nhà chẳng ai dám động đũa, rồi bạn đổ cá đi. Tiền mất, mà nỗi sợ vẫn còn."
+      effects: { money: -0.2, happiness: -2 }
+    - weight: 1
+      text: "Nhà bạn chuyển sang ăn rau và cá nhỏ trong mấy tháng. Bạn thấy yên tâm hơn, dù bữa cơm thiếu vị."
+      effects: { happiness: -1, health: 1 }
+
+- id: hist_jp_1945_lucky_dragon_signatures
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day, desk]
+  title: "Chữ ký chống bom hạt nhân"
+  text: "Một nhóm bà nội trợ ở quận Suginami đem tờ giấy đến từng nhà xin chữ ký đòi cấm vũ khí hạt nhân. Chuyện bắt đầu từ con tàu cá ngừ, và trong vài tháng tờ giấy ấy lan thành hàng chục triệu chữ ký."
+  when: 'year >= 1954 && year <= 1955 && age >= 16 && territory == "japan"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn ký, rồi cầm thêm mấy tờ đưa đi từng nhà trong phố. Có người ngại, có người ký ngay, và bạn thấy mình thuộc về một việc lớn."
+      effects: { relations: 2, happiness: 1, renown: 1 }
+      deeds: [service]
+    - weight: 1
+      text: "Bạn trả lại tờ giấy, nói mình bận. Người đến xin chữ ký gật đầu rồi đi tiếp sang nhà bên."
+      effects: { happiness: -1 }
+
+- id: hist_jp_1945_hibakusha_neighbour
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Người hàng xóm từ Hiroshima"
+  text: "Bà hàng xóm là một người sống sót sau bom nguyên tử ở Hiroshima, giờ có sổ khám bệnh do nhà nước cấp. Bà hay mệt, và có nhà trong phố lén dặn con không nên kết thân với con bà vì sợ lây."
+  when: 'year >= 1957 && year <= 1968 && age >= 18 && territory == "japan"'
+  weight: 9
+  once: true
+  sensitive: true
+  choices:
+    - id: befriend
+      label: "Thường xuyên sang giúp bà"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang cơm, giúp bà dọn nhà, và nghe bà kể về buổi sáng tháng Tám ấy. Hàng xóm có người nhìn bạn khác, nhưng bạn không bỏ."
+          effects: { relations: 2, happiness: 1, renown: 1 }
+          deeds: [charity]
+    - id: vouch
+      label: "Đứng ra bảo lãnh cho con bà đi hỏi cưới"
+      outcomes:
+        - weight: 2
+          text: "Họ nhà gái nghe bạn nói rồi cuối cùng đồng ý. Bà khóc vì mừng, và hàng xóm thôi xì xào."
+          effects: { relations: 3, happiness: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Họ nhà gái vẫn từ chối vì nỗi sợ cũ. Bạn đã cố, và chỉ biết ngồi lại với bà đến tối."
+          effects: { relations: 1, happiness: -2 }
+    - id: keep_distance
+      label: "Chào hỏi cho phải phép rồi thôi"
+      outcomes:
+        - weight: 1
+          text: "Bạn không làm gì sai, cũng chẳng làm gì thêm. Về sau bà chuyển đi, và bạn nghĩ mãi về chuyện đó."
+          effects: { happiness: -1 }
+
+# brief fact 16 (Hansen's disease).
+- id: hist_jp_1945_leprosy_relative
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [village, rain]
+  title: "Người bà con bị đưa vào trại"
+  text: "Một người bà con bị chẩn đoán mắc bệnh Hansen, và theo luật ông phải vào trại điều dưỡng cách ly ở đảo xa, không được về. Cả họ họp kín bàn xem nên nói với hàng xóm thế nào."
+  when: 'year >= 1953 && year <= 1965 && age >= 18 && territory == "japan"'
+  weight: 7
+  once: true
+  sensitive: true
+  choices:
+    - id: write_letters
+      label: "Viết thư và gửi quà đều đặn"
+      outcomes:
+        - weight: 1
+          text: "Mỗi tháng bạn gửi một lá thư và bao đồ nhỏ. Ông trả lời ít, nhưng nét chữ trong thư làm bạn biết ông còn nhớ."
+          effects: { relations: 2, money: -0.1, happiness: 1 }
+          deeds: [charity]
+    - id: cut_ties
+      label: "Giữ im, cắt đứt qua lại cho khỏi mang tiếng"
+      outcomes:
+        - weight: 1
+          text: "Cả họ nói như ông chưa từng có mặt. Bạn thấy nhẹ vì không ai hỏi, mà cũng thấy mình đã bỏ rơi một người."
+          effects: { happiness: -2 }
+
+# brief fact 31 and the buraku, 1945-1975.
+          karma: { add: abandoned_family }
+- id: hist_jp_1945_buraku_marriage_check
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Điều tra lý lịch trước đám cưới"
+  text: "Nhà người yêu bạn thuê người đi hỏi dò về gốc gác của bạn. Họ tìm xem địa chỉ cũ của nhà bạn có ở khu buraku hay không, và bạn biết điều ấy có thể làm hỏng chuyện của hai người."
+  when: 'year >= 1950 && year <= 1970 && age >= 20 && age <= 35 && standing == "caste" && territory == "japan"'
+  weight: 12
+  once: true
+  sensitive: true
+  choices:
+    - id: tell_truth
+      label: "Nói thật về gốc gác của mình"
+      outcomes:
+        - weight: 1
+          text: "Người yêu im lặng rất lâu rồi nắm tay bạn. Nhà người ấy chưa chịu, nhưng người ấy không bỏ cuộc."
+          effects: { happiness: 1, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Nhà họ rút lời chỉ sau một buổi tối. Bạn đi bộ về giữa phố khuya, chưa dám than với ai."
+          effects: { happiness: -4, relations: -2 }
+    - id: join_league
+      label: "Nhờ hội giải phóng buraku đứng ra giúp"
+      outcomes:
+        - weight: 1
+          text: "Người của hội đến nói chuyện với nhà bên kia cho ra lẽ. Không phải ai cũng thay đổi, nhưng bạn biết mình không đơn độc."
+          effects: { relations: 3, happiness: 1 }
+
+- id: hist_jp_1945_dowa_housing
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Nhà ở theo luật Dōwa"
+  text: "Luật Biện pháp đặc biệt Dōwa cấp tiền xây nhà, làm đường và giúp học hành cho các khu buraku. Dãy nhà cũ lụp xụp sắp được thay bằng chung cư mới, và trong khu có người mừng, có người ngờ vực."
+  when: 'year >= 1969 && year <= 1975 && age >= 18 && standing == "caste" && territory == "japan"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn nhận căn hộ có bếp riêng và nhà tắm. Lần đầu nhà bạn ngủ ở nơi không dột, và trẻ con có góc học bài."
+      effects: { happiness: 3, health: 1 }
+    - weight: 1
+      bad: true
+      text: "Danh sách chờ dài, bạn phải ở lại nhà cũ thêm hai năm. Nhưng nhìn nhà người khác lên, bạn vẫn nuôi hy vọng."
+      effects: { happiness: -1 }
+
+- id: hist_jp_1945_buraku_name_list
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, desk]
+  title: "Danh sách địa danh"
+  text: "Một người bạn trong ngành kể rằng giới chủ doanh nghiệp đang chuyền tay một danh sách địa danh buraku để loại ứng viên có địa chỉ ở đó. Địa chỉ trong hồ sơ của bạn nằm ngay trong danh sách ấy."
+  when: 'year >= 1970 && year <= 1975 && age >= 18 && age <= 45 && standing == "caste" && territory == "japan"'
+  weight: 12
+  once: true
+  sensitive: true
+  choices:
+    - id: change_address
+      label: "Ghi một địa chỉ khác vào hồ sơ"
+      outcomes:
+        - weight: 2
+          text: "Hồ sơ qua được vòng đầu, và bạn nhận việc. Nhưng mỗi ngày đi làm bạn đều sợ có người hỏi quê quán."
+          effects: { money: 0.2, happiness: -2 }
+          deeds: [fraud]
+    - id: protest
+      label: "Cùng hội giải phóng đòi công khai danh sách"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm đứng trước văn phòng đòi gặp người đứng đầu. Bạn mất mấy tháng đi lại, nhưng vụ việc không bị chìm."
+          effects: { relations: 2, heat: 1, renown: 1 }
+          deeds: [service]
+
+# brief fact 15 (Zainichi Koreans, the repatriation to North Korea from 1959).
+- id: hist_jp_1945_north_korea_ship
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Con tàu ở cảng Niigata"
+  text: "Hội Chữ thập đỏ mở chương trình đưa người Triều Tiên ở Nhật sang Bắc Triều Tiên, và tin tuyên truyền hứa hẹn việc làm, nhà ở, học hành miễn phí. Cả hội đồng hương bàn tán, và có người bạn đã ghi tên."
+  when: 'year >= 1959 && year <= 1962 && age >= 15 && age <= 60 && standing == "persecuted" && territory == "japan"'
+  weight: 12
+  once: true
+  sensitive: true
+  choices:
+    - id: board
+      label: "Ghi tên lên tàu"
+      outcomes:
+        - weight: 1
+          text: "Bạn gói đồ, chào hàng xóm Nhật lần cuối rồi lên tàu ở cảng Niigata. Cờ phấp phới, nhạc vang, còn bạn thì chưa biết bờ bên kia sẽ ra sao."
+          effects: { happiness: -2, relations: -2 }
+        - weight: 1
+          bad: true
+          text: "Những lá thư gửi về sau đó ngắn và kín đáo. Bạn thấy rõ cuộc sống bên ấy khác xa những gì được hứa hẹn."
+          effects: { happiness: -4, health: -1 }
+    - id: stay_in_japan
+      label: "Ở lại, dù cuộc sống ở đây chẳng dễ"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại với công việc chắp vá và tờ thẻ người nước ngoài. Bạn tiễn người quen ra bến, rồi đứng nhìn tàu rời cảng."
+          effects: { happiness: -1, relations: 1 }
+
+# brief fact 18 (Minamata) and fact 30 (the pollution suits).
+- id: hist_jp_1945_minamata_cats
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [village, day, clear]
+  title: "Mèo quay cuồng ở xóm chài"
+  text: "Ở xóm chài vịnh Minamata, nơi bạn có người bà con, mèo bỗng loạng choạng rồi nhảy xuống biển. Có người trong xóm run tay, nói líu nhíu, và nhà máy ở gần đó vẫn xả nước ra vịnh mỗi ngày."
+  when: 'year >= 1956 && year <= 1959 && age >= 15 && occupation == "fisher" && territory == "japan"'
+  weight: 9
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kéo thuyền sang vùng biển xa hơn, tốn dầu và lỡ mối quen. Cả nhà ít khi bị bệnh về sau, và bạn nhẹ lòng dù ví mỏng đi."
+      effects: { money: -0.2, health: 1, happiness: 1 }
+    - weight: 1
+      text: "Bạn vẫn ra khơi mỗi sáng vì còn cả nhà phải nuôi. Cái tay hay run của bạn, bạn gạt đi là do lạnh."
+      effects: { money: 0.1, health: -3, happiness: -2 }
+
+- id: hist_jp_1945_minamata_donation
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day, desk]
+  title: "Quyên góp cho người bệnh Minamata"
+  text: "Những gia đình ngư dân mắc bệnh thủy ngân hữu cơ ở Minamata đi ngồi trước cổng nhà máy để đòi bồi thường, và một nhóm sinh viên đi quyên góp ở phố bạn. Nhà máy vẫn nói chưa có bằng chứng."
+  when: 'year >= 1959 && year <= 1969 && age >= 16 && territory == "japan"'
+  weight: 8
+  once: true
+  sensitive: true
+  choices:
+    - id: donate
+      label: "Bỏ vào hòm vài đồng"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ tiền và đọc tờ truyền đơn đến tận cuối. Từ hôm ấy bạn nhìn con cá trong chợ khác đi."
+          effects: { money: -0.05, knowledge: 1, happiness: 1 }
+          deeds: [charity]
+    - id: walk_by
+      label: "Đi qua, chuyện ấy ở xa mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghĩ chuyện này thuộc về người ở vịnh. Cũng vài năm sau bạn mới biết nó dính đến cả đất nước."
+          effects: { happiness: 0 }
+
+- id: hist_jp_1945_pollution_trial_support
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Phiên tòa của người bệnh"
+  text: "Nạn nhân ô nhiễm kiện công ty ra tòa, và những năm 1971 đến 1973 họ lần lượt thắng ở bốn vụ lớn. Ở chỗ bạn, một nhóm hỗ trợ kêu gọi người đến dự phiên xử và đóng góp tiền công đi lại."
+  when: 'year >= 1971 && year <= 1973 && age >= 18 && territory == "japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: attend
+      label: "Xin nghỉ một ngày đến dự phiên tòa"
+      outcomes:
+        - weight: 1
+          text: "Phòng xử đông nghẹt, có bà cụ run run giơ tấm ảnh con. Bạn nghe án tuyên, rồi ra về với đôi mắt đỏ."
+          effects: { relations: 1, knowledge: 1, happiness: 1, money: -0.05 }
+          deeds: [service]
+    - id: read_paper
+      label: "Chỉ đọc tin trên báo"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc từng dòng tin về bản án. Chuyện xa vời mà vẫn khiến bạn nghĩ lại vài việc nhỏ trong đời mình."
+          effects: { knowledge: 1 }
+
+- id: hist_jp_1945_itai_itai
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [village, rain]
+  title: "Căn bệnh đau xương ven sông"
+  text: "Ở vùng ven sông có những bà lão xương mềm đến mức chỉ ho cũng gãy, và họ rên suốt đêm 'đau quá, đau quá'. Người ta đồn do nước thải của mỏ ở thượng nguồn thấm vào ruộng lúa."
+  when: 'year >= 1968 && year <= 1971 && age >= 25 && residence == "rural" && territory == "japan"'
+  weight: 7
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 1
+      text: "Người khảo sát đến lấy mẫu đất và gạo ở nhà bạn, đo đạc cả ngày. Kết quả làm cả làng im lặng, nhưng ít ra có người đứng ra nói."
+      effects: { knowledge: 1, relations: 1, happiness: -1 }
+    - weight: 1
+      text: "Bạn nghĩ chuyện đó không đến lượt mình và vẫn ăn gạo nhà trồng. Vài năm sau, bạn mới thấy mấy cái đau lạ ở hông và lưng."
+      effects: { health: -3, happiness: -1 }
+
+- id: hist_jp_1945_yokkaichi_asthma
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, fog]
+  title: "Khói nhà máy và tiếng ho"
+  text: "Cạnh khu hóa dầu, bầu trời xám suốt ngày, mùi hăng quanh năm. Trẻ trong phố ho khò khè, bà cụ đầu hẻm dùng bình xịt mỗi đêm, và có người bắt đầu gọi chuyện này là bệnh hen của thành phố."
+  when: 'year >= 1960 && year <= 1972 && age >= 5 && age <= 60 && residence == "urban" && territory == "japan"'
+  weight: 9
+  once: true
+  sensitive: true
+  choices:
+    - id: move_away
+      label: "Chuyển nhà ra xa khu công nghiệp"
+      outcomes:
+        - weight: 1
+          text: "Tiền thuê nhà mới cao hơn, đường đi làm xa hơn, nhưng cơn ho dịu hẳn sau vài tuần. Bạn ngủ được trọn đêm."
+          effects: { money: -0.2, health: 2 }
+    - id: join_suit
+      label: "Ký tên cùng hàng xóm kiện công ty"
+      outcomes:
+        - weight: 1
+          text: "Nhóm kiện tụng đi lại bao lần, nhưng có tờ giấy chứng nhận bệnh của bạn nằm trong hồ sơ. Bạn thấy tiếng nói của mình có người nghe."
+          effects: { relations: 2, heat: 1, happiness: 1 }
+    - id: endure
+      label: "Cứ ở lại, đây là chỗ có việc làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đeo khẩu trang đi làm, về nhà thì rửa mặt thật kỹ. Cái ho dai dẳng ở lại trong ngực bạn."
+          effects: { health: -2, money: 0.1 }
+
+- id: hist_jp_1945_smog_alert
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, fog]
+  title: "Tháng bảy đầy sương khói"
+  text: "Nhà bạn ở thành phố lớn, nơi hôm nay loa phố báo động sương khói. Có người bước ra ngoài thì cay mắt, đau họng, đám trẻ nhỏ phải vào nhà. Quốc hội đang họp về những đạo luật chống ô nhiễm."
+  when: 'year >= 1970 && year <= 1972 && age >= 5 && residence == "urban" && territory == "japan"'
+  weight: 8
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 2
+      text: "Bạn ở trong nhà đóng cửa sổ cả ngày, vẫn thấy cay mắt. Sau đó người ta lập Cục Môi trường, và bạn thấy lần đầu có người lo chuyện này."
+      effects: { health: -1, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn đang đi làm xa nên ở ngoài khi báo động. Tối đó bạn ho dữ, và nằm nghỉ cả hai ngày."
+      effects: { health: -2 }
+
+# brief fact 19 (the 1955 system).
+- id: hist_jp_1945_ldp_favour
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [village, day]
+  title: "Người của đảng về làng"
+  text: "Đảng cầm quyền mới hợp nhất, và người của đảng về làng hứa làm con đường lát đá qua đèo, mở thêm trạm khuyến nông. Họ ngồi uống trà nhà bạn, nhắc nhẹ mùa bầu sắp đến."
+  when: 'year >= 1955 && year <= 1965 && age >= 20 && residence == "rural" && territory == "japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: back_candidate
+      label: "Hứa sẽ bỏ phiếu cho đảng ấy"
+      outcomes:
+        - weight: 2
+          text: "Vài tháng sau xe ủi đến mở đường. Cả làng nói bạn có công, và bạn quen thêm người quen trong thị trấn."
+          effects: { relations: 2, happiness: 1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Con đường làm dở, tiền hết, và người của đảng không còn ghé qua. Cả xóm trách bạn đã tin họ."
+          effects: { relations: -1, happiness: -2 }
+    - id: vote_other
+      label: "Giữ lá phiếu cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn lễ phép tiễn họ ra cửa. Con đường làng vẫn lầy mỗi mùa mưa, nhưng bạn thấy lá phiếu chỉ của riêng mình."
+          effects: { happiness: 1 }
+
+# brief fact 20 (Anpo, 1960).
+- id: hist_jp_1945_anpo_march
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, night, rain]
+  title: "Đêm biểu tình Anpo"
+  text: "Tháng Sáu năm 1960, hàng trăm nghìn người kéo về trước tòa nhà Quốc hội để phản đối hiệp ước an ninh sửa đổi, mà thủ tướng đã ép thông qua. Ngày 15 tháng Sáu, một nữ sinh viên bị chết trong lúc xô xát."
+  when: 'year == 1960 && age >= 16 && age <= 65 && territory == "japan"'
+  weight: 10
+  once: true
+  sensitive: true
+  heavy: [violence]
+  choices:
+    - id: march
+      label: "Đi cùng đoàn biểu tình"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi giữa dòng người ướt nhẹp trong mưa, hô vang cùng họ. Về đến nhà thì khản giọng, nhưng cả đêm không ngủ được vì nghĩ đến người đã ngã."
+          effects: { relations: 2, happiness: -1, heat: 1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Cảnh sát xô đẩy giữa đám đông, bạn ngã và bị chà đạp, mất mấy ngày tập tễnh."
+          effects: { health: -2, happiness: -2, heat: 1 }
+    - id: watch
+      label: "Đứng ngoài xem, lắng nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng ở góc phố nhìn đoàn người đi qua. Có người ngưỡng mộ, có người sợ, và bạn chưa chọn bên nào."
+          effects: { knowledge: 1 }
+    - id: stay_home
+      label: "Ở nhà, lo chuyện của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn tắt đài, vì đã nghe đủ tin xấu. Mọi người trong khu xì xào, và mấy hôm sau mọi thứ vẫn y nguyên."
+          effects: { happiness: 0 }
+
+# brief fact 21 (income doubling, high growth).
+- id: hist_jp_1945_income_doubling
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, desk]
+  title: "Lương tăng, giá cũng tăng"
+  text: "Chính phủ tuyên bố sẽ nhân đôi thu nhập quốc dân trong mười năm, và quả thật tháng nào phong bì lương cũng dày thêm. Cửa hàng có thêm mặt hàng mới, và đồng nghiệp ai cũng bàn về chuyện mua sắm."
+  when: 'year >= 1961 && year <= 1966 && age >= 22 && age <= 55 && occupation != "" && occupation != "army_service" && territory == "japan"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mua ghế mới, thảm mới và vài bộ chén đĩa. Nhà thêm sáng sủa, nhưng cuối tháng ví mỏng đi."
+      effects: { money: -0.2, happiness: 3 }
+    - weight: 1
+      text: "Sổ tiết kiệm bưu điện dày dần theo từng năm. Bạn thấy yên tâm cho tuổi già, và tiếc vài món chưa mua."
+      effects: { money: 0.3, happiness: 1 }
+
+# brief fact 23 (the move to the cities, the golden eggs).
+- id: hist_jp_1945_golden_eggs_train
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [village, spring, day]
+  title: "Chuyến tàu việc làm mùa xuân"
+  text: "Mùa xuân, chuyến tàu chở học sinh vừa tốt nghiệp cấp hai lên Tokyo và Osaka đã đậu sẵn ở ga. Chủ cửa hàng và xưởng nhỏ trên thành phố cần người, và cả làng đứng ra tiễn những đứa mười lăm tuổi."
+  when: 'year >= 1955 && year <= 1974 && age >= 15 && age <= 16 && residence == "rural" && territory == "japan"'
+  weight: 14
+  once: true
+  choices:
+    - id: take_train
+      label: "Lên tàu đi làm ở thành phố"
+      outcomes:
+        - weight: 2
+          text: "Bạn xách bọc đồ lên tàu, ngoái lại nhìn người thân đứng vẫy ở sân ga cho đến khi nhỏ như hạt gạo. Tối đầu tiên ở thành phố, bạn khóc trong chăn mà không ai nghe."
+          effects: { money: 0.2, happiness: -2, knowledge: 1 }
+          join: { occupation: shop_assistant }
+        - weight: 1
+          bad: true
+          text: "Chủ xưởng giữ lương, bắt làm quá giờ. Bạn chịu đựng mấy tháng rồi mới dám viết thư về, và cả nhà thương bạn mà không biết làm sao."
+          effects: { money: 0.1, health: -2, happiness: -3 }
+    - id: stay_on_farm
+      label: "Ở lại làng giúp nhà cày cấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại với ruộng và với những người già trong nhà, nhìn từng chuyến tàu chở người cùng tuổi đi. Làng ngày một vắng, nhưng nhà bạn còn đủ tay."
+          effects: { relations: 2, happiness: -1 }
+
+- id: hist_jp_1945_golden_eggs_dorm
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, night]
+  title: "Căn gác trên cửa hàng"
+  text: "Bạn là một trong những người về từ vùng quê lên làm ở cửa hàng nhỏ, ngủ chung căn gác trên tiệm, ăn cơm cùng chủ. Ngày làm mười hai tiếng, nghỉ hai ngày mỗi tháng, và trong thư về nhà bạn không nói hết nỗi nhớ."
+  when: 'year >= 1956 && year <= 1974 && age >= 15 && age <= 20 && residence == "urban" && occupation != "" && territory == "japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: endure_hard
+      label: "Chịu khó, dành dụm gửi tiền về nhà"
+      outcomes:
+        - weight: 2
+          text: "Cuối mỗi tháng bạn gửi phần lớn lương về quê. Thư hồi âm nói mẹ đã lợp lại mái, và bạn thấy việc mình làm có nghĩa."
+          effects: { money: -0.1, happiness: 1, relations: 2 }
+          deeds: [service]
+    - id: night_school
+      label: "Xin chủ cho đi học buổi tối"
+      outcomes:
+        - weight: 2
+          text: "Chủ càu nhàu rồi cho đi. Hai năm học đêm vất vả, nhưng bạn có tấm bằng và tự tin hơn."
+          effects: { knowledge: 3, health: -1 }
+          deeds: [study]
+        - weight: 1
+          bad: true
+          text: "Chủ không cho, nói rằng bạn học để bỏ đi. Bạn học lén bằng sách mượn, ít ỏi mà vẫn học."
+          effects: { knowledge: 1, happiness: -2 }
+
+- id: hist_jp_1945_winter_migrant_work
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, winter]
+  title: "Làm thuê mùa đông"
+  text: "Ruộng đã nghỉ vụ, tuyết phủ kín làng. Người đàn ông trong xóm kéo nhau lên Tokyo làm công trình, và có người sẽ không về ăn Tết cùng gia đình vì còn dở hạn công."
+  when: 'year >= 1960 && year <= 1974 && sex == "male" && age >= 22 && age <= 55 && residence == "rural" && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn ở trọ cùng nhóm đồng hương, khuân gạch ngoài giá lạnh. Lương mỗi tháng bằng nhiều tháng tiền công ở quê."
+      effects: { money: 0.4, health: -1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Công trình xảy ra tai nạn, bạn gãy tay và nghỉ cả mùa. Về lại làng, bạn nằm bên bếp lò mà tiếc công."
+      effects: { money: -0.1, health: -3 }
+    - weight: 1
+      text: "Bạn ở lại làng sửa cày, vá lưới, giúp nhà hàng xóm gánh nước. Tiền không có thêm, nhưng cả nhà ăn Tết đông đủ."
+      effects: { relations: 2, happiness: 1 }
+
+- id: hist_jp_1945_sanchan_farm
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [village, summer]
+  title: "Ruộng của ông bà và mẹ"
+  text: "Người trẻ lên thành phố, người lớn làm ở nhà máy, và việc đồng áng dồn cho ông bà cùng những người phụ nữ trong nhà. Người ta gọi kiểu làm ruộng này nửa đùa nửa thật bằng cái tên ba người nhà nông."
+  when: 'year >= 1961 && year <= 1973 && age >= 30 && age <= 70 && residence == "rural" && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn vay tiền mua chiếc máy cày nhỏ, kêu phành phạch khắp ruộng, giúp việc đồng áng nhẹ đi. Cái nợ thì trả dần theo mùa gặt."
+      effects: { money: -0.3, health: 1, happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Máy hỏng vào đúng mùa cấy và cửa hàng sửa quá xa. Tiền vay còn đó, mà ruộng vẫn phải cấy bằng tay."
+      effects: { money: -0.4, happiness: -2 }
+    - weight: 1
+      text: "Bạn vẫn cày cấy bằng sức người, quen đau lưng từ lâu. Mùa vụ đủ ăn, nhưng đôi tay chai thêm một lớp nữa."
+      effects: { health: -2, money: 0.1 }
+
+- id: hist_jp_1945_rice_surplus
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [village, autumn]
+  title: "Gạo dư, ruộng bỏ không"
+  text: "Gạo năm nào cũng nhiều hơn người ăn, kho nhà nước đầy ắp. Hợp tác xã nói chính phủ trả tiền để nông dân giảm diện tích trồng lúa, và nhiều nhà cân nhắc bỏ bớt ruộng."
+  when: 'year >= 1969 && year <= 1975 && age >= 30 && age <= 70 && residence == "rural" && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận tiền hỗ trợ và để ruộng cỏ mọc. Ngắm thửa đất bỏ không, bạn thấy xót nhưng tiền thì có thật."
+      effects: { money: 0.2, happiness: -1 }
+    - weight: 1
+      text: "Bạn vẫn cấy hết như mọi năm, và bán phần dư theo giá thấp hơn. Nhìn bông lúa vàng, bạn thấy mình giữ được nghề."
+      effects: { money: -0.1, happiness: 2 }
+
+# brief fact 24 (the sararīman, danchi, married women's work).
+- id: hist_jp_1945_danchi_lottery
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Rút thăm vào chung cư"
+  text: "Công ty Nhà ở Nhật Bản mở đợt cấp căn hộ mới cho các gia đình trẻ: có bếp kiêm phòng ăn, có bồn tắm riêng. Người đăng ký đông nghẹt, cả danh sách phải đem ra rút thăm."
+  when: 'year >= 1956 && year <= 1970 && age >= 24 && age <= 40 && home.partner == "spouse" && residence == "urban" && territory == "japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: apply
+      label: "Nộp đơn rút thăm"
+      outcomes:
+        - weight: 1
+          text: "Lần thứ ba bạn được trúng. Căn hộ nhỏ nhưng mới và sáng, và hàng xóm là những gia đình cùng tuổi."
+          effects: { happiness: 4, money: -0.1, relations: 2 }
+        - weight: 2
+          bad: true
+          text: "Bạn rút trượt, rồi lại trượt. Căn nhà thuê cũ vẫn chật, nhưng bạn không bỏ hy vọng."
+          effects: { happiness: -1 }
+    - id: rent_old
+      label: "Ở lại nhà thuê cũ gần chỗ làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy chung cư xa quá, còn nhà cũ thì gần chợ, gần việc. Bạn đổi thuận tiện lấy sự quen thuộc."
+          effects: { relations: 1 }
+
+- id: hist_jp_1945_sararyman_choice
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, desk]
+  title: "Vào công ty lớn hay xưởng nhỏ"
+  text: "Một công ty lớn nhận người mới theo đợt, hứa làm đến lúc nghỉ hưu, lương tăng theo năm. Xưởng nhỏ của người quen thì trả ngay nhiều hơn, nhưng không ai nói trước được xưởng sống thêm bao lâu."
+  when: 'year >= 1957 && year <= 1973 && age >= 20 && age <= 30 && residence == "urban" && territory == "japan" && occupation != ""'
+  weight: 10
+  once: true
+  choices:
+    - id: big_company
+      label: "Vào công ty lớn, làm lâu dài"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận bộ vest và lương tháng đều đặn. Những đêm cùng đồng nghiệp đi uống sau giờ làm trở thành một phần của công việc."
+          effects: { money: 0.2, happiness: 1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Vào rồi bạn mới thấy phải làm đến khuya mỗi ngày, và cuối tuần cũng bị gọi đi. Tiền ổn nhưng thời gian của bạn thuộc về công ty."
+          effects: { money: 0.2, health: -2, happiness: -2 }
+    - id: small_shop
+      label: "Làm xưởng nhỏ của người quen"
+      outcomes:
+        - weight: 1
+          text: "Lương nhiều hơn ngay, giờ giấc dễ chịu hơn, và ông chủ coi bạn như người nhà. Nhưng không có gì bảo đảm về lâu dài."
+          effects: { money: 0.3, relations: 1 }
+
+- id: hist_jp_1945_housewife_kitchen
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day, hearth]
+  title: "Nhà bếp trong chung cư"
+  text: "Bạn nghỉ việc từ khi sinh con đầu, và buổi sáng là chuỗi việc quen thuộc: tiễn chồng đi làm, trẻ đi học, rồi dọn dẹp căn hộ nhỏ có bếp liền phòng ăn. Hàng xóm cũng thế, và cả khu gọi nhau chào mỗi sáng."
+  when: 'year >= 1958 && year <= 1973 && sex == "female" && age >= 24 && age <= 50 && occupation == "" && home.partner == "spouse" && home.children_here > 0 && residence == "urban" && territory == "japan"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Chiều chiều mấy người ngồi may áo, nói chuyện giá gạo và con cái. Từ đó bạn có bạn tâm tình, và thấy chung cư bớt lạnh."
+      effects: { relations: 3, happiness: 2 }
+    - weight: 1
+      text: "Bạn học kế toán qua sách đêm đêm. Có người cười, nhưng bạn tin sau này có ngày mình cần đến."
+      effects: { knowledge: 2, happiness: 1 }
+      deeds: [study]
+
+- id: hist_jp_1945_marriage_retire_ruling
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, desk]
+  title: "Nghỉ việc khi lấy chồng"
+  text: "Ở công ty bạn có lệ ngầm: nữ nhân viên lấy chồng là phải nghỉ. Gần đây một tòa án ở Tokyo phán rằng quy định ấy vô hiệu, và các bạn nữ trong phòng xôn xao nhắc đến bản án ấy."
+  when: 'year >= 1960 && year <= 1972 && sex == "female" && age >= 22 && age <= 35 && occupation != "" && home.partner != "spouse" && territory == "japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: keep_job
+      label: "Nói thẳng là bạn vẫn muốn đi làm"
+      outcomes:
+        - weight: 1
+          text: "Trưởng phòng nhăn mặt rồi gật. Bạn ở lại, nhưng đồng nghiệp nam nói ra nói vào, và cơ hội lên chức vẫn chậm."
+          effects: { money: 0.2, relations: -1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Công ty gây khó cho bạn đến mức bạn phải tự nghỉ. Bản án có đó, nhưng cuộc sống thì không đổi trong một sớm."
+          effects: { happiness: -2, money: -0.1 }
+          employment: dismiss
+    - id: leave_quietly
+      label: "Nghỉ theo lệ, lấy tiền thưởng chia tay"
+      outcomes:
+        - weight: 1
+          text: "Họ tặng bạn một bó hoa và số tiền nho nhỏ. Bạn bước ra cổng công ty với cảm giác vừa nhẹ vừa tiếc."
+          effects: { money: 0.1, happiness: -1 }
+          employment: dismiss
+
+# brief fact 22 (the three treasures).
+- id: hist_jp_1945_tv_buying
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Chiếc tivi đầu tiên"
+  text: "Cả phố đều bàn về tivi, thứ đồ trong ba báu vật của một nhà hiện đại. Ở cửa hàng điện máy, màn hình nhấp nháy thu hút cả đám đông, và người bán cho trả góp từng tháng."
+  when: 'year >= 1955 && year <= 1965 && age >= 25 && age <= 60 && !home_has.tv && territory == "japan"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn mua trả góp một chiếc. Tối đầu tiên cả xóm kéo sang xem võ đài, nhà bạn đông như hội, và bạn vui nhưng nghĩ đến khoản trả góp mỗi tháng."
+      effects: { money: -0.4, happiness: 4, relations: 2 }
+    - weight: 1
+      bad: true
+      text: "Lương tháng ấy hụt và bạn trễ kỳ trả góp. Người bán đến nhà nhắc, hàng xóm nghe thấy."
+      effects: { money: -0.5, happiness: -1, relations: -1 }
+    - weight: 1
+      text: "Bạn chưa mua mà mang ít bánh ngọt sang nhà hàng xóm, ngồi xem chung cả tối. Chẳng ai phàn nàn, và ví vẫn còn nguyên."
+      effects: { relations: 2, happiness: 1 }
+
+- id: hist_jp_1945_royal_wedding
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, spring, day]
+  title: "Đám cưới của Thái tử"
+  text: "Ngày 10 tháng Tư năm 1959, Thái tử kết hôn với một người không thuộc dòng dõi quý tộc. Nhà bạn chưa có tivi nên cả xóm kéo nhau đứng chen trước cửa hàng điện máy để nhìn đoàn xe ngựa qua màn hình nhỏ."
+  when: 'year == 1959 && age >= 8 && !home_has.tv && territory == "japan"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Cả đám đông im phăng phắc khi cặp đôi hiện ra, rồi vỗ tay rộ khi đoàn xe qua. Tối ấy nhiều nhà trong phố bàn đến chuyện mua tivi."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Bạn đến muộn, đứng sau lưng người lớn, chỉ nghe tiếng chứ không nhìn thấy gì. Nhưng không ai thấy tiếc, vì cả phố cùng nghe."
+      effects: { happiness: 1 }
+
+- id: hist_jp_1945_ice_seller_gone
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, summer, hearth]
+  title: "Hết người bán đá rong"
+  text: "Nhà bạn đã có tủ lạnh, và buổi sáng mùa hè không còn nghe tiếng người bán đá rao khắp ngõ nữa. Lần đầu bạn để dành được thức ăn qua đêm, và bữa cơm bớt những lần bỏ đi vì thiu."
+  when: 'year >= 1962 && year <= 1972 && age >= 20 && age <= 65 && home_has.fridge && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mở cửa tủ nhìn hơi lạnh tỏa ra như nhìn vật quý. Ăn uống bớt phí, và buổi chiều có đá lạnh uống trà."
+      effects: { happiness: 2, health: 1 }
+
+- id: hist_jp_1945_washing_machine
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Cái máy giặt"
+  text: "Giặt tay mùa đông, nước buốt đến tê ngón, và cả nhà biết máy giặt sẽ giải phóng một nửa công việc của người nội trợ. Nhưng giá một cái máy bằng cả mấy tháng tiền học của đứa con."
+  when: 'year >= 1955 && year <= 1968 && age >= 25 && age <= 55 && home.children_here > 0 && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mua máy giặt trả góp. Máy kêu ì ầm, nước chảy tràn mỗi lần quên đổ, nhưng cả buổi sáng được trả lại cho bạn, và hàng xóm sang xem như xem phép lạ."
+      effects: { money: -0.3, happiness: 3, health: 1 }
+    - weight: 1
+      text: "Bạn vẫn ngồi giặt bên thùng nước lạnh để dành tiền cho con ăn học. Con bạn lên lớp mới với quần áo sạch, và bạn thấy việc mình làm đáng giá."
+      effects: { money: 0.1, knowledge: 1, health: -1 }
+
+# brief fact 26 (the 1964 Olympics and the Shinkansen).
+- id: hist_jp_1945_olympics_1964
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, autumn, clear]
+  title: "Thế vận hội Tokyo"
+  text: "Mười tháng Mười năm 1964, Thế vận hội mở ở Tokyo, kỳ đầu tiên ở châu Á. Cả thành phố sơn lại, đường cao tốc mới mở, và trên phố nhiều cờ năm vòng tròn."
+  when: 'year == 1964 && age >= 8 && territory == "japan"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng chen cùng cả nghìn người vẫy cờ khi các vận động viên chạy qua. Người nước ngoài cười chào, và bạn thấy mình như một phần của sự kiện."
+      effects: { happiness: 4, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Chen quá đông, bạn mất ví giữa đám đông và đứng cả buổi mà chẳng thấy được gì."
+      effects: { money: -0.1 }
+    - weight: 1
+      text: "Bạn làm việc đến chiều, nghe đài đọc từng kết quả. Tối về cả xóm kể lại những pha mà bạn không thấy."
+      effects: { money: 0.1, happiness: 1 }
+
+- id: hist_jp_1945_shinkansen_ride
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Chuyến tàu mới đi Osaka"
+  text: "Tuyến Shinkansen nối Tokyo với Osaka mới khai trương, và chuyến đi chỉ còn bốn tiếng thay vì cả ngày. Bạn có người thân ở Osaka mong gặp, nhưng giá vé không rẻ."
+  when: 'year >= 1964 && year <= 1970 && age >= 18 && age <= 70 && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn mua vé đi thử một chuyến. Tàu lướt êm đến mức cốc trà trên bàn không gợn, bạn đến Osaka còn sớm, và người thân ngạc nhiên vì bạn đến nhanh thế."
+      effects: { money: -0.2, happiness: 3, relations: 2 }
+    - weight: 1
+      bad: true
+      text: "Vé đắt hơn bạn tính, và về nhà bạn phải nhịn chi tiêu mấy tuần. Nhưng cảnh Phú Sĩ ngoài cửa sổ vẫn đáng."
+      effects: { money: -0.3, happiness: 1 }
+    - weight: 1
+      text: "Bạn vẫn đi tàu thường cho rẻ hơn, cả ngày trời, ăn hộp cơm bán ở ga. Mỏi, nhưng bạn tiết kiệm được kha khá."
+      effects: { money: 0.1, health: -1 }
+
+- id: hist_jp_1945_expo_1970
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, summer, day]
+  title: "Hội chợ Thế giới Osaka"
+  text: "Hội chợ Thế giới Osaka mở cửa năm 1970 với đủ các nhà trưng bày đến từ khắp nơi: nhà tương lai, con robot biết viết, đá mặt trăng từ chuyến bay Apollo. Cả nước nhắc nhau phải đến một lần."
+  when: 'year == 1970 && age >= 6 && age <= 70 && territory == "japan"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Hàng người xếp dài mấy tiếng trước nhà trưng bày, nhưng trẻ con vẫn hớn hở. Cả nhà về mệt lử với đống tờ rơi và lòng đầy hy vọng về tương lai."
+      effects: { money: -0.2, happiness: 4, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Đông đến mức bạn chỉ đi được vài nhà trưng bày, còn lại là chờ đợi dưới nắng. Cả nhà về mà mặt nhăn nhó."
+      effects: { money: -0.2 }
+    - weight: 1
+      text: "Bạn ở nhà làm việc, còn người quen kể chuyện về hội chợ suốt mấy tuần. Bạn nghe mà thấy mình hơi thiệt, nhưng ví vẫn đầy."
+      effects: { money: 0.1, happiness: -1 }
+
+# brief fact 28 (the Vietnam War), 29 (the student movement).
+- id: hist_jp_1945_student_barricade
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day, fire]
+  title: "Hàng rào ở giảng đường"
+  text: "Sinh viên chiếm giảng đường để phản đối học phí và quyền lực của nhà trường. Một buổi sáng tháng Một năm 1969, hơn tám nghìn cảnh sát chống bạo động kéo đến để giải tỏa tòa nhà."
+  when: 'year >= 1968 && year <= 1969 && age >= 18 && age <= 26 && territory == "japan"'
+  weight: 11
+  once: true
+  sensitive: true
+  heavy: [violence]
+  choices:
+    - id: join_barricade
+      label: "Ở lại cùng sinh viên trong tòa nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi trong giảng đường tối om, nghe tiếng loa cảnh sát ngoài sân. Khi bị bắt, bạn nhẹ nhõm vì cả nhóm đã bàn xong đoạn kết."
+          effects: { heat: 3, relations: 2, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị đánh trong lúc bị lôi ra và nằm mấy ngày ở bệnh viện. Về sau, hồ sơ có cái tên bạn khiến việc xin việc khó hơn."
+          effects: { health: -3, heat: 4, happiness: -3 }
+    - id: attend_exam
+      label: "Đi học bình thường, không dính vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến lớp và ngồi nghe giảng giữa những chiếc ghế trống. Nhiều bạn thôi nói chuyện với bạn, nhưng bạn giữ được con đường của mình."
+          effects: { knowledge: 1, relations: -1 }
+          deeds: [study]
+    - id: watch_support
+      label: "Đứng ngoài, mang đồ ăn cho những người trong"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa vài hộp cơm qua hàng rào. Người bên trong cảm ơn qua kẽ hở, và bạn đi thật nhanh trước khi bị nhìn thấy."
+          effects: { relations: 2, heat: 1 }
+
+- id: hist_jp_1945_student_after
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, night]
+  title: "Phong trào tan rã"
+  text: "Phong trào sinh viên chia nhóm, nhóm nọ đánh nhóm kia, và nhiều vụ bạo lực ra tay giữa những người từng cùng đứng một hàng. Những năm 1971, 1972, cả nước xem tin về nhóm Liên quân Đỏ mà lắc đầu."
+  when: 'year >= 1971 && year <= 1973 && age >= 18 && age <= 35 && territory == "japan"'
+  weight: 8
+  once: true
+  sensitive: true
+  heavy: [violence]
+  outcomes:
+    - weight: 2
+      text: "Bạn nhìn lại những người từng cùng đi biểu tình và chỉ biết lặng đi. Nhiều người sau đó bỏ hết, đi tìm việc ở công ty lớn."
+      effects: { happiness: -2, knowledge: 1 }
+    - weight: 1
+      text: "Bạn tìm đến những người bạn cũ ngồi uống trà. Không ai muốn nói về chuyện đó, nhưng ai cũng còn mang nó trong lòng."
+      effects: { relations: 1, happiness: -1 }
+
+- id: hist_jp_1945_beheiren_march
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, night]
+  title: "Cuộc đi bộ vì hòa bình ở Việt Nam"
+  text: "Một nhóm công dân do một nhà văn lãnh đạo tổ chức những cuộc đi bộ phản đối chiến tranh Việt Nam, không cần đoàn thể nào bảo trợ. Ai cũng đi được, chỉ cần có một đôi chân. Đôi khi họ cũng âm thầm giúp lính Mỹ đào ngũ rời khỏi Nhật."
+  when: 'year >= 1965 && year <= 1973 && age >= 18 && age <= 65 && residence == "urban" && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đoàn người đi lặng lẽ trên phố, tay cầm những tấm biển viết tay. Người bên đường ngạc nhiên, có người bước theo nhập đoàn; bạn thấy mình không đơn độc."
+      effects: { relations: 2, heat: 1, happiness: 1 }
+    - weight: 1
+      text: "Bạn bỏ ít tiền vào hòm quyên góp của nhóm rồi đi tiếp. Việc nhỏ, nhưng bạn thấy mình làm được điều gì đó."
+      effects: { money: -0.05, happiness: 1 }
+    - weight: 1
+      text: "Bạn thấy chiến tranh xa, còn việc nhà gần hơn. Nhưng mỗi khi nghe máy bay ngang trời, bạn lại nghĩ đến nó."
+      effects: { happiness: 0 }
+
+- id: hist_jp_1945_vietnam_repair_orders
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, night]
+  title: "Sửa xe cho quân Mỹ"
+  text: "Chiến tranh Việt Nam kéo dài, và quân Mỹ đặt hàng xưởng nhỏ gần căn cứ sửa xe, vá quân phục, đóng thùng. Tiền khá, việc đều, nhưng có người trong xóm không thích kiểu làm ăn này."
+  when: 'year >= 1965 && year <= 1972 && age >= 20 && age <= 60 && occupation in ["mechanic", "welder", "tailor", "seamstress_workshop", "smith", "line_worker"] && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Tháng nào xưởng cũng đầy việc, và bạn có thêm tiền lo cho con cái. Bạn tự nhủ mình chỉ sửa xe, không làm gì khác."
+      effects: { money: 0.4, happiness: 1, relations: -1 }
+    - weight: 1
+      text: "Bạn nhận phần việc dân sự ít hơn, còn đơn hàng của quân Mỹ chủ xưởng đưa cho người khác. Tiền ít đi một chút, nhưng lòng yên."
+      effects: { money: -0.1, happiness: 1 }
+
+# brief fact 27 (Okinawa).
+- id: hist_jp_1945_okinawa_land_letter
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [village, day, desk]
+  title: "Thư từ Okinawa"
+  text: "Người bà con xa ở Okinawa viết thư kể rằng quân Mỹ mang xe ủi và lưỡi lê đến, san ruộng làng để xây căn cứ mới. Họ bị đền ít, và nhiều gia đình phải dời sang nơi khác."
+  when: 'year >= 1955 && year <= 1958 && age >= 18 && territory == "japan" && facts.jp_people != "okinawan"'
+  weight: 8
+  once: true
+  sensitive: true
+  choices:
+    - id: send_money
+      label: "Gửi tiền và quần áo giúp họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gói đồ gửi ra đảo. Họ hồi đáp bằng một bức thư dài, kể cả những chuyện nhà họ cố giữ kín."
+          effects: { money: -0.1, relations: 2 }
+          deeds: [charity]
+    - id: sign_petition
+      label: "Ký đơn ủng hộ người dân Okinawa"
+      outcomes:
+        - weight: 1
+          text: "Bạn ký vào tờ đơn gửi lên Quốc hội, và tin rằng nhiều chữ ký sẽ có tiếng nói. Chuyện ấy không đổi ngay, nhưng bạn không im."
+          effects: { relations: 1, happiness: 1 }
+
+- id: hist_jp_1945_okinawa_b52
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Máy bay từ Kadena"
+  text: "Từ năm 1965, máy bay ném bom B-52 cất cánh từ Kadena sang Việt Nam. Người bà con ở Okinawa kể rằng tiếng động rung cả nhà, và người ở đó muốn trở về với Nhật, nơi có hiến pháp bỏ chiến tranh."
+  when: 'year >= 1965 && year <= 1969 && age >= 18 && territory == "japan" && facts.jp_people != "okinawan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn nghe kể mà thấy nặng lòng. Với bạn Okinawa là một nơi xa, mà họ thì đang gánh phần nặng của cuộc chiến."
+      effects: { knowledge: 1, happiness: -1 }
+    - weight: 1
+      text: "Bạn gặp một người từ đảo ra, nói chuyện lâu về hộ chiếu, đô la và việc đi xe bên phải. Bạn nghe và hiểu thêm."
+      effects: { knowledge: 2 }
+
+- id: hist_jp_1945_okinawa_reversion
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, spring, day]
+  title: "Okinawa trở về"
+  text: "Ngày 15 tháng Năm năm 1972, Okinawa được trao trả cho Nhật sau gần ba mươi năm do Mỹ quản lý. Người ta đổi đô la ra yên, nhưng phần lớn căn cứ Mỹ vẫn ở đó và nhiều người trên đảo chưa thấy được ăn mừng."
+  when: 'year == 1972 && age >= 10 && territory == "japan" && facts.jp_people != "okinawan"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng xem lễ qua đài phát thanh, vỗ tay cùng cả phòng. Nhưng nghe tin về căn cứ, bạn thấy niềm vui chưa trọn."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Đoàn người đi dưới mưa, nói rằng trở về không có nghĩa là hết gánh nặng. Bạn đi cùng họ, và nghe nhiều tiếng thở dài."
+      effects: { relations: 2, heat: 1, happiness: -1 }
+
+# brief fact 32 (the oil shock).
+- id: hist_jp_1945_oil_shock_rush
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, winter, market_stall]
+  title: "Cơn sốt giấy vệ sinh"
+  text: "Tháng Mười một năm 1973, tin đồn thiếu hàng lan từ tin dầu mỏ: cấm vận làm giá dầu tăng gấp bốn. Cửa hàng bách hóa chật kín người đổ xô mua giấy vệ sinh và bột giặt, kệ trống trơn chỉ sau một buổi sáng."
+  when: 'year == 1973 && age >= 15 && territory == "japan"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn chen mua đủ thứ, về nhà chất đầy một góc. Hôm sau cửa hàng lại ngập hàng; nhìn đống đồ chất góc nhà mà thấy ngượng."
+      effects: { money: -0.2, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị đẩy ngã giữa đám đông, mua chẳng được gì mà còn bầm đầu gối."
+      effects: { health: -1, happiness: -2 }
+    - weight: 2
+      text: "Bạn chỉ mua đúng phần cần, vài ngày sau hàng lại về. Bạn thở phào, và nhìn hàng xóm vận chuyển đồ chất đầy cũng hơi buồn cười."
+      effects: { happiness: 1 }
+
+- id: hist_jp_1945_oil_shock_wages
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, desk]
+  title: "Giá tăng, lương đứng yên"
+  text: "Năm 1974 giá cả tăng vọt hơn hai mươi phần trăm, và lần đầu tiên sau chiến tranh nền kinh tế đi xuống. Ở chỗ bạn, công đoàn đòi tăng lương theo giá, còn công ty nói phải cắt giờ làm thêm."
+  when: 'year >= 1974 && year <= 1975 && age >= 22 && age <= 60 && occupation != "" && occupation != "army_service" && territory == "japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: spring_offensive
+      label: "Cùng công đoàn đòi tăng lương"
+      outcomes:
+        - weight: 2
+          text: "Cuộc đàm phán kéo dài, rồi công ty nhượng bước. Lương tăng gần bằng giá, và bạn giữ được sức mua."
+          effects: { money: 0.3, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Công ty chịu tăng lương nhưng cắt giờ làm thêm. Cuối cùng cả tháng bạn kiếm chẳng hơn là bao."
+          effects: { money: -0.1, happiness: -2 }
+    - id: cut_spending
+      label: "Cắt chi tiêu trong nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn bớt đi ăn ngoài, bớt mua sắm, giữ từng đồng. Ngày tháng chật chội hơn, nhưng nhà vẫn yên."
+          effects: { money: 0.1, happiness: -1 }
+
+# brief fact 25 (universal health insurance and pensions, 1961; free care for the old, 1973).
+- id: hist_jp_1945_universal_insurance
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day, desk]
+  title: "Sổ bảo hiểm quốc dân"
+  text: "Từ tháng Tư năm 1961, ai không thuộc chế độ bảo hiểm của công ty cũng phải gia nhập bảo hiểm y tế và lương hưu quốc dân. Người thu phí đến từng nhà, có người than đóng nhiều quá, có người mừng vì cuối cùng cũng có chỗ dựa."
+  when: 'year >= 1961 && year <= 1963 && age >= 20 && age <= 65 && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn nhận sổ nhỏ có tên mình và đóng phí đều. Về sau lúc ốm đau bạn không phải bán đồ để trả tiền thuốc."
+      effects: { money: -0.1, health: 1, happiness: 1 }
+    - weight: 1
+      text: "Bạn lần khần mãi chưa đăng ký, rồi một năm sau ốm nặng. Tiền thuốc lấy hết phần dành dụm."
+      effects: { money: -0.3, health: -1, happiness: -1 }
+
+- id: hist_jp_1945_elderly_free_care
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Năm đầu của phúc lợi"
+  text: "Từ năm 1973, người già từ bảy mươi tuổi được miễn đồng chi trả khi đi khám, và báo gọi năm ấy là năm đầu của phúc lợi. Phòng khám trong phố thấy đông bệnh nhân lớn tuổi, ai cũng đến khám cả những cái đau cũ."
+  when: 'year >= 1973 && year <= 1975 && age >= 70 && territory == "japan"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đến khám cái đau lưng bấy lâu và nhận được thuốc, không mất tiền. Cầm gói thuốc trong tay, bạn thấy mình không còn là gánh nặng."
+      effects: { health: 2, happiness: 2 }
+    - weight: 1
+      text: "Phòng khám chật cứng người già, bạn ngồi chờ cả buổi sáng. Nhưng chuyện trò với người cùng tuổi cũng là một niềm vui."
+      effects: { relations: 2, health: 1 }
+
+# everyday life of the period (well-known, no brief fact needed beyond the era).
+- id: hist_jp_1945_miike_strike
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day, winter]
+  title: "Mỏ than và cuộc đình công lớn"
+  text: "Than đá đang nhường chỗ cho dầu, và công ty mỏ lớn thông báo cắt hàng nghìn công nhân. Công đoàn mỏ đình công kéo dài nhiều tháng, cả xóm thợ sống nhờ những bữa cháo chung."
+  when: 'year >= 1959 && year <= 1960 && age >= 20 && age <= 55 && occupation == "miner" && territory == "japan"'
+  weight: 10
+  once: true
+  sensitive: true
+  choices:
+    - id: strike_on
+      label: "Ở lại đình công cùng công đoàn"
+      outcomes:
+        - weight: 1
+          text: "Nhiều tháng bạn sống nhờ quỹ cứu trợ và cháo chung. Cuối cùng công ty vẫn cắt người, nhưng bạn biết mình đã đứng đến cùng."
+          effects: { money: -0.3, relations: 3, happiness: -1 }
+    - id: sign_new_union
+      label: "Ký sang công đoàn mới của công ty để đi làm lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn trở lại công trường nhưng đồng nghiệp cũ nhìn bạn lạnh nhạt. Lương đều, nhưng bạn mất nhiều bạn."
+          effects: { money: 0.1, relations: -3, happiness: -1 }
+
+- id: hist_jp_1945_miike_explosion
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [village, night, fire]
+  title: "Tiếng nổ dưới hầm"
+  text: "Tháng Mười một năm 1963, vụ nổ bụi than ở mỏ Miike làm hơn bốn trăm người chết, phần nhiều vì khí độc ngạt trong hầm. Cả vùng thợ mỏ đứng trước cổng hầm chờ từng tin."
+  when: 'year == 1963 && age >= 15 && occupation == "miner" && territory == "japan"'
+  weight: 10
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 2
+      text: "Bạn thoát vì đêm ấy không ở ca đó, nhưng nhiều người trong xóm đã không về. Mấy tháng sau bạn còn dậy giữa đêm vì tiếng còi."
+      effects: { happiness: -4, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn ở trong hầm lúc nổ và được kéo lên với phổi đầy bụi. Sau đó bạn bị bệnh phổi, và thấy mình sống thêm bằng phần thời gian đã vay."
+      effects: { health: -5, happiness: -3 }
+
+- id: hist_jp_1945_exam_hell
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, night, desk]
+  title: "Mùa thi vào trường tốt"
+  text: "Tấm bằng của trường nổi tiếng là vé vào công ty lớn, và vì thế đến cả nhà ít tiền cũng dành dụm cho con đi học thêm. Sau giờ học, bạn ngồi đến khuya trong lớp luyện thi."
+  when: 'year >= 1960 && year <= 1975 && age >= 14 && age <= 17 && in_school && residence == "urban" && territory == "japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: study_hard
+      label: "Học thâu đêm cho kỳ thi"
+      outcomes:
+        - weight: 2
+          text: "Bạn đỗ vào trường mơ ước và cả nhà ăn mừng. Nhưng bạn nhớ mãi mùa thi mệt đến nỗi quên mất cảm giác thích học."
+          effects: { knowledge: 3, health: -1, happiness: 1 }
+          deeds: [study]
+        - weight: 1
+          bad: true
+          text: "Bạn trượt dù đã học rất nhiều. Cả nhà an ủi, còn bạn tự dằn vặt, và quyết thi lại năm sau."
+          effects: { knowledge: 1, happiness: -3, health: -1 }
+    - id: take_job
+      label: "Nghỉ học, đi làm sớm"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước vào đời sớm, có lương nhỏ từ tháng đầu. Bạn nhìn bạn cũ ôn thi mà vừa tiếc vừa thấy nhẹ nhàng."
+          effects: { money: 0.2, knowledge: -1 }
+
+- id: hist_jp_1945_public_bath
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, night]
+  title: "Nhà tắm công cộng"
+  text: "Cả khu phố chưa ai có bồn tắm riêng, nên chiều chiều mọi người xách chậu đến nhà tắm công cộng ở đầu ngõ. Hơi nước mù mịt, tiếng cười nói vang lên, người nọ chà lưng cho người kia."
+  when: 'year >= 1946 && year <= 1970 && age >= 6 && residence == "urban" && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngâm mình trong bồn nước nóng, nghe hàng xóm trò chuyện về giá cả và chuyện con cái. Về nhà nhẹ cả người, và ngủ say."
+      effects: { health: 1, relations: 2, happiness: 1 }
+    - weight: 1
+      text: "Hôm nay nhà tắm đóng cửa sớm vì thiếu củi, bạn phải lau mình ở nhà bằng chậu nước ấm."
+      effects: { happiness: -1 }
+
+- id: hist_jp_1945_picture_storyteller
+  status: reviewed
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Ông kể chuyện bằng tranh"
+  text: "Chiều chiều, ông bán kẹo đạp xe đến đầu phố, gõ hai thanh gỗ vào nhau. Cả bọn trẻ chạy ra mua kẹo rồi ngồi quanh xem ông lật những tấm tranh, kể chuyện anh hùng dũng cảm."
+  when: 'year >= 1946 && year <= 1956 && age >= 5 && age <= 12 && territory == "japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn dành tiền tiêu vặt mua kẹo để ngồi hàng đầu, mút kẹo và nghe tới đoạn gay cấn nhất. Về nhà bạn kể lại cho em, và nhớ truyện hơn nhớ kẹo."
+      effects: { happiness: 3, money: -0.02 }
+    - weight: 1
+      text: "Bạn đứng sau xem ké. Ông bán kẹo liếc thấy bạn nhưng không đuổi, và câu chuyện cuối cùng làm bạn quên cả đói."
+      effects: { happiness: 2 }

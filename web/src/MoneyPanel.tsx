@@ -41,6 +41,8 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
     return amount && amount.nominal > 0 ? [{ key, name: v.budget[key as keyof typeof v.budget], amount }] : [];
   });
   const total = lines.reduce((sum, line) => sum + line.amount.nominal, 0);
+  // What the year spent: the budget without what was left over (savings) and without debt repayment.
+  const spent = lines.reduce((sum, line) => (line.key === "savings" || line.key === "debtPayment" ? sum : sum + line.amount.nominal), 0);
   const change = money.lastYearChange?.nominal;
   const holdings = [
     ...(money.savings && money.savings.nominal > 0 ? [m.savingsItem(compactMoney(money.savings.nominal, unit))] : []),
@@ -67,6 +69,7 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
           amount={money.yearlyIncome} unit={unit}
         >
           {` · ${m.monthly(compactMoney((money.yearlyIncome?.nominal ?? 0) / 12, unit))}`}
+          {(money.partnerIncome?.nominal ?? 0) > 0 && ` · ${m.partnerShare(compactMoney(money.partnerIncome?.nominal ?? 0, unit))}`}
         </Figure>
       </dl>
       <dl className="mt-3 space-y-2 text-sm">
@@ -76,7 +79,10 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
         </div>
         {change !== undefined && (
           <p className="text-xs text-fg-2" title={nominalMoney(change, unit)}>
-            {m.lastYear(`${change > 0 ? "+" : ""}${compactMoney(change, unit)}`)}
+            {!money.livesWithParents && spent > 0
+              ? m.yearSummary(compactMoney(money.yearlyIncome?.nominal ?? 0, unit), compactMoney(spent, unit),
+                `${change > 0 ? "+" : ""}${compactMoney(change, unit)}`)
+              : m.lastYear(`${change > 0 ? "+" : ""}${compactMoney(change, unit)}`)}
           </p>
         )}
         <div>
@@ -150,6 +156,9 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                 <h3 className="font-medium">{business.title}</h3>
                 <p className="text-xs text-fg-2">{business.stage}</p>
                 {business.dark && <p className="text-xs tone-money">{v.darkBusiness}</p>}
+                {business.venture && <p className="text-xs tone-fortune">{v.businessVenture}</p>}
+                {business.managed && <p className="text-xs text-fg-2">{v.businessManaged}</p>}
+                {business.trouble && <p className="text-xs font-semibold tone-hardship">{v.businessTrouble}</p>}
                 {business.tone && (
                   <p className={`text-xs ${business.tone === "good" ? "tone-fortune" : "tone-hardship"}`}>
                     {business.tone === "good" ? v.businessGood : v.businessHard}
@@ -162,12 +171,26 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                   <dd>{v.businessYearsCount(business.years)}</dd>
                   <dt className="text-fg-2">{v.businessValue}</dt>
                   <dd title={nominalMoney(business.value * factor, unit)}>{compactMoney(business.value * factor, unit)}</dd>
+                  {business.ownerShare > 0 && business.ownerShare < 1 && (
+                    <>
+                      <dt className="text-fg-2">{v.businessShare}</dt>
+                      <dd>{v.businessSharePercent(business.ownerShare)}</dd>
+                      <dt className="text-fg-2">{v.businessValuation}</dt>
+                      <dd title={nominalMoney(business.valuation * factor, unit)}>{compactMoney(business.valuation * factor, unit)}</dd>
+                    </>
+                  )}
+                  {business.fund > 0 && (
+                    <>
+                      <dt className="text-fg-2">{v.businessFund}</dt>
+                      <dd title={nominalMoney(business.fund * factor, unit)}>{compactMoney(business.fund * factor, unit)}</dd>
+                    </>
+                  )}
                   <dt className="text-fg-2">{v.businessProfit}</dt>
                   <dd title={nominalMoney(business.lastProfit * factor, unit)}>{compactMoney(business.lastProfit * factor, unit)}</dd>
                 </dl>
                 {business.pledged > 0 && <p className="mt-1 text-xs text-fg-2">{v.businessPledged}</p>}
                 {(business.actions ?? []).length > 0 && (
-                  <details className="mt-2">
+                  <details className="mt-2" open>
                     <summary className="cursor-pointer select-none text-xs text-fg-2">{v.businessActions}</summary>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {(business.actions ?? []).map((action) => {
@@ -179,7 +202,7 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                             type="button"
                             disabled={busy || !action.enabled}
                             className="spend-pill"
-                            title={asking ? v.businessConfirm : undefined}
+                            title={asking ? v.businessConfirm : action.reason || undefined}
                             onClick={() => {
                               if (risky(action.verb) && !asking) {
                                 setConfirm(action.choiceId);
@@ -195,6 +218,9 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                         );
                       })}
                     </div>
+                    {(business.actions ?? []).filter((action) => !action.enabled && action.reason).map((action) => (
+                      <p key={action.choiceId} className="mt-1 text-xs text-fg-2">{action.title}: {action.reason}</p>
+                    ))}
                   </details>
                 )}
               </li>
@@ -213,12 +239,12 @@ export function AfterlifeMoneyPanel({ wallet, balance, income, action }: {
   return (
     <section aria-label={v.afterlifeTitle} className="panel p-4">
       <h2 className="panel-title tone-money"><Icon name="money" className="panel-icon" />{v.afterlifeTitle}</h2>{" "}
-      <p className="mt-2"><span className="money-figure whitespace-nowrap">{moneyNumber(balance)}</span> <span className="text-sm text-fg-2">{wallet.name}</span></p>
+      <p className="mt-2"><span className="money-figure whitespace-nowrap" title={moneyNumber(balance)}>{compactNumber(Number(balance))}</span> <span className="text-sm text-fg-2">{wallet.name}</span></p>
       {income && (
         <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
-          <dt className="text-fg-2">{v.offerings}</dt><dd>{moneyNumber(income.offerings)}</dd>
-          <dt className="text-fg-2">{v.rolePay}</dt><dd>{moneyNumber(income.role)}</dd>
-          <dt className="text-fg-2">{v.pursuitPay}</dt><dd>{moneyNumber(income.pursuit)}</dd>
+          <dt className="text-fg-2">{v.offerings}</dt><dd title={moneyNumber(income.offerings)}>{compactNumber(Number(income.offerings))}</dd>
+          <dt className="text-fg-2">{v.rolePay}</dt><dd title={moneyNumber(income.role)}>{compactNumber(Number(income.role))}</dd>
+          <dt className="text-fg-2">{v.pursuitPay}</dt><dd title={moneyNumber(income.pursuit)}>{compactNumber(Number(income.pursuit))}</dd>
         </dl>
       )}
       {action && <div className="mt-4 flex">{action}</div>}

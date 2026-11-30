@@ -20,7 +20,6 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
 	"gopkg.in/yaml.v3"
 )
@@ -56,8 +55,11 @@ func StatRange(s string) (lo, hi int) {
 
 // Env is the environment condition expressions are evaluated in.
 type Env struct {
-	Assets          map[string]bool `expr:"assets"`
-	Businesses      map[string]bool `expr:"businesses"`
+	Assets     map[string]bool `expr:"assets"`
+	Businesses map[string]bool `expr:"businesses"`
+	// BizScale is the Scale of the largest business the Life holds (0 without one): 12 a leading firm, 40 a group,
+	// 200 a multinational (investment.yml business_rules.stages).
+	BizScale        float64         `expr:"biz_scale"`
 	Age             int             `expr:"age"`
 	Year            int             `expr:"year"`
 	Health          int             `expr:"health"`
@@ -81,19 +83,24 @@ type Env struct {
 	GDP             float64         `expr:"gdp"`  // Territory–year GDP per capita (thousand international dollars)
 	Gini            float64         `expr:"gini"` // Territory–year income inequality, 0–1
 	Faith           string          `expr:"faith"`
-	Branch          string          `expr:"branch"`   // the denomination within the Faith ("" if it has none)
-	Memory          int             `expr:"memory"`   // past-life memory carried into the Life (an Anomaly needs some)
-	Familiar        int             `expr:"familiar"` // the player's other Souls a familiar stranger can come from (an Anomaly needs one)
-	Realm           string          `expr:"realm"`    // the Realm of the Afterlife ("" in a Life)
-	Soul            map[string]int  `expr:"soul"`     // Cosmology stats by id, in the Afterlife
-	Role            string          `expr:"role"`     // the Afterlife Role held ("" if none)
-	Rank            string          `expr:"rank"`     // the rank id in that Role
-	Kalpa           int             `expr:"kalpa"`    // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
-	Unrest          float64         `expr:"unrest"`   // unrest the World Line adds to the Territory–year (0 without a scenario)
+	Branch          string          `expr:"branch"`     // the denomination within the Faith ("" if it has none)
+	Memory          int             `expr:"memory"`     // past-life memory carried into the Life (an Anomaly needs some)
+	Familiar        int             `expr:"familiar"`   // the player's other Souls a familiar stranger can come from (an Anomaly needs one)
+	Realm           string          `expr:"realm"`      // the Realm of the Afterlife ("" in a Life)
+	Soul            map[string]int  `expr:"soul"`       // Cosmology stats by id, in the Afterlife
+	Quests          int             `expr:"quests"`     // in the Afterlife: the quest lines finished so far
+	Remembered      bool            `expr:"remembered"` // in the Afterlife: a living spouse or descendant still keeps the altar
+	Role            string          `expr:"role"`       // the Afterlife Role held ("" if none)
+	Rank            string          `expr:"rank"`       // the rank id in that Role
+	Imprint         map[string]bool `expr:"imprint"`    // the Imprints the Soul holds (imprint.<id>)
+	Peak            int             `expr:"peak"`       // the highest rank number (1 = bottom) reached this Afterlife, 0 without a Role
+	Kalpa           int             `expr:"kalpa"`      // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
+	Unrest          float64         `expr:"unrest"`     // unrest the World Line adds to the Territory–year (0 without a scenario)
 	Occupation      string          `expr:"occupation"`
 	OccupationYears int             `expr:"occupation_years"`
-	Credentials     map[string]bool `expr:"credentials"` // held Credentials, true where recognised in the Territory and year
-	Held            map[string]bool `expr:"held"`        // held Credentials, recognised or not (a licence to re-earn abroad)
+	OccupationKind  string          `expr:"occupation_kind"` // the Occupation's kind: "bright", "grey" or "dark" ("" without one)
+	Credentials     map[string]bool `expr:"credentials"`     // held Credentials, true where recognised in the Territory and year
+	Held            map[string]bool `expr:"held"`            // held Credentials, recognised or not (a licence to re-earn abroad)
 	// Facts holds every declared Life fact: a flag as a bool, a fact with values as its value ("" when unset).
 	Facts map[string]any `expr:"facts"`
 	// Origin is the Territory of birth; Residence is "urban" or "rural"; YearsHere counts the years since the Life
@@ -112,6 +119,14 @@ type Env struct {
 	Recession bool `expr:"recession"`
 	StateJobs bool `expr:"state_jobs"`
 	WorkYears int  `expr:"work_years"`
+	// Disaster is the kind of hard year where the Life lives ("" in a normal year: flood, typhoon, drought, famine,
+	// earthquake…), DisasterEvent the id of a sourced disaster ("" for a bad season) and DisasterHit whether it cut
+	// this Life's income (disasters.yml, ADR 0027). Every condition reads them.
+	Disaster string `expr:"disaster"`
+	// Karma holds the open debts of the Karma Ledger made in earlier Lives, by kind (ADR 0028): `karma.betrayed_friend`.
+	Karma         map[string]bool `expr:"karma"`
+	DisasterEvent string          `expr:"disaster_event"`
+	DisasterHit   bool            `expr:"disaster_hit"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
 	Bond int `expr:"bond"`
 	// Kin is who the Life is close to or estranged from, by Figure role (friends and kin, ADR 0013).
@@ -139,12 +154,14 @@ type Env struct {
 	StateHousing bool            `expr:"state_housing"`
 	// Late life (ADR 0013 decision 6). Retired: the Life has left work. RetireAge is the legal retirement age in the
 	// Territory-year and EarlyAge the first age of early retirement (RetireAge less late_life.retirement.early_years).
-	// Savings and Debt are the Life's cash and debts in years of the Territory-year's median income. OldestParent is
+	// Pension is true when a rule of occupations.yml `retirement` covers the Polity and year (a pension system
+	// exists), so retirement cards read the table instead of listing Polities. Savings and Debt are the Life's cash and debts in years of the Territory-year's median income. OldestParent is
 	// the age of the oldest living mother or father (0 without one), GrownChildren the living children of 18 and over
 	// and ChildBond the closest of them (attachment 0-100, 0 without one).
 	Retired   bool    `expr:"retired"`
 	RetireAge int     `expr:"retire_age"`
 	EarlyAge  int     `expr:"early_age"`
+	Pension   bool    `expr:"pension"`
 	Savings   float64 `expr:"savings"`
 	// CareCost is the yearly cost of each illness care (life.yml illness.care) the Life would pay in the Territory
 	// and year, in years of the median income after public health care: cards gate the costly care on savings.
@@ -222,8 +239,10 @@ type Household struct {
 	LeaveAge      int       `yaml:"leave_age"`
 	LeaveHomeGift []float64 `yaml:"leave_home_gift"` // by income fifth, poorest first: years of the median income
 	InheritShare  float64   `yaml:"inherit_share"`   // of the household's wealth, shared out when a parent dies
-	GiftText      string    `yaml:"gift_text"`
-	InheritText   string    `yaml:"inherit_text"` // {name} is the parent
+	// LeaveHomeShare caps the gift at this share of the household's wealth (the gift leaves the household).
+	LeaveHomeShare float64 `yaml:"leave_home_share"`
+	GiftText       string  `yaml:"gift_text"`
+	InheritText    string  `yaml:"inherit_text"` // {name} is the parent
 }
 
 // FigureConfig drives the persistent roster of Figures.
@@ -232,16 +251,26 @@ type FigureConfig struct {
 	ChildChance float64 `yaml:"child_chance"` // yearly unplanned child, while a spouse of child-bearing age is alive, before ContraceptionFrom
 	// ChildChanceModern is the yearly unplanned child from the year ContraceptionFrom on; ChildfreeFact is the fact
 	// that, once set, stops unplanned children altogether. Children otherwise come by choice (a `figures: [{role: child}]` outcome).
-	ChildChanceModern float64     `yaml:"child_chance_modern"`
-	ContraceptionFrom int         `yaml:"contraception_from"`
-	ChildfreeFact     string      `yaml:"childfree_fact"`
-	MaxChildren       int         `yaml:"max_children"`
-	BetrayBelow       int         `yaml:"betray_below"` // accomplices with loyalty under this may betray
-	BetrayChance      float64     `yaml:"betray_chance"`
-	BetrayHeat        int         `yaml:"betray_heat"` // Heat a betrayal adds
-	Texts             FigureTexts `yaml:"texts"`
+	ChildChanceModern float64 `yaml:"child_chance_modern"`
+	ContraceptionFrom int     `yaml:"contraception_from"`
+	ChildfreeFact     string  `yaml:"childfree_fact"`
+	MaxChildren       int     `yaml:"max_children"`
+	// YoungerSibling is the yearly chance that the mother has another child while the Life is a child (before and
+	// from ContraceptionFrom), so the roster gains younger brothers and sisters; none past MotherMaxAge.
+	YoungerSibling       float64 `yaml:"younger_sibling_chance"`
+	YoungerSiblingModern float64 `yaml:"younger_sibling_chance_modern"`
+	MotherMaxAge         int     `yaml:"mother_max_age"`
+	BetrayBelow          int     `yaml:"betray_below"` // accomplices with loyalty under this may betray
+	BetrayChance         float64 `yaml:"betray_chance"`
+	BetrayHeat           int     `yaml:"betray_heat"` // Heat a betrayal adds, less as Heat nears 100 (scaled by 100−Heat)
+	// BetrayCooldown is the years after a betrayal before another accomplice may turn: high Heat erodes loyalty, so
+	// without it one betrayal fed the next and pinned Heat at 100 for decades (2026-11-30 playtest).
+	BetrayCooldown int         `yaml:"betray_cooldown"`
+	Texts          FigureTexts `yaml:"texts"`
 	// Kin is the closeness model: drift, best friend, grief, remembrance, twins and names (kin.go).
 	Kin KinConfig `yaml:"kin"`
+	// Work is the work of the people around a Life and the shared purse of a marriage (kinwork.go, ADR 0023).
+	Work *FigureWork `yaml:"work"`
 }
 
 // FigureTexts are player-facing lines; {name} is replaced by the Figure's name.
@@ -252,7 +281,20 @@ type FigureTexts struct {
 	DeathAs  map[string]string `yaml:"death_as"`
 	Betrayal string            `yaml:"betrayal"`
 	Child    string            `yaml:"child"`
+	Sibling  string            `yaml:"sibling"` // a younger brother or sister is born
 	Meet     string            `yaml:"meet"`
+	// MeetAs is the meeting line per role, so the ledger says who the newcomer is ("Bạn quen {name}, một người có
+	// thế lực."); a role without one uses Meet.
+	MeetAs map[string]string `yaml:"meet_as"`
+}
+
+// MeetLine is the ledger line for meeting a Figure of the role.
+func (t FigureTexts) MeetLine(role, name string) string {
+	line := t.Meet
+	if as := t.MeetAs[role]; as != "" {
+		line = as
+	}
+	return strings.ReplaceAll(line, "{name}", name)
 }
 
 // Explain builds the one-line explanation shown after a roll.
@@ -296,8 +338,15 @@ type Outcome struct {
 	// Atheism is the confirmed, deliberate rejection of every Faith: the Life ends in Dissolution.
 	Atheism    bool   `yaml:"atheism"`
 	Employment string `yaml:"employment"` // demote, dismiss or search (open the job board) for the current Occupation
-	Credential string `yaml:"credential"`
-	MoveTo     string `yaml:"move_to"` // destination Territory of a successful move
+	// Join puts the Life into an Occupation at a rank (or the highest rank below it that is open), as an accepted
+	// job offer would: a card that promises a post (a conscript kept on in the army) keeps its word.
+	Join       *JoinHook `yaml:"join"`
+	Credential string    `yaml:"credential"`
+	MoveTo     string    `yaml:"move_to"` // destination Territory of a successful move
+	// Residence moves the Life within its Territory: "urban" (to town, leaving a farm job) or "rural" (ADR 0027).
+	Residence string `yaml:"residence"`
+	// Karma writes a debt into the Soul's Karma Ledger or settles one (ADR 0028).
+	Karma *KarmaHook `yaml:"karma"`
 	// Facts sets and clears Life facts; Plan schedules a card for a later year; Pursuit sets the Pursuit;
 	// Partner adds, promotes or ends a partnership (ADR 0012).
 	Facts   *FactHook    `yaml:"facts"`
@@ -325,7 +374,9 @@ type Choice struct {
 	// Life. At least one choice of a card has no `when`.
 	When     string    `yaml:"when"`
 	Outcomes []Outcome `yaml:"outcomes"`
-	when     *vm.Program
+	// Detail is a line under the label, set by the loader only (an emigration route's needs).
+	Detail string `yaml:"-"`
+	when   *vm.Program
 }
 
 // Available reports whether the choice is offered to a Life in env.
@@ -347,6 +398,9 @@ type Event struct {
 	Scenario string  `yaml:"scenario"`
 	Weight   float64 `yaml:"weight"`
 	Once     bool    `yaml:"once"`
+	// Recurring keeps the card's full weight after the Soul has met it (no repetition.seen_weight): a card meant to
+	// come back while its condition holds, such as the law at the door while Hiềm nghi stays high.
+	Recurring bool `yaml:"recurring"`
 	// Small marks an everyday choice of low stakes: per Life only repetition.small.cap of them are drawn, spaced by its cooldown.
 	Small bool `yaml:"small"`
 	// Remember: when the card comes again it shows the previous answer first, and auto mode takes it.
@@ -354,6 +408,9 @@ type Event struct {
 	// Salience "major" marks a defining event of its Territory and period (a war, a land reform, a collapse): in a
 	// year where one is eligible the draw takes it before any ordinary card and skips the event-chance roll, so it
 	// reaches every Life it touches. A major card must be `once`, so a Life meets only a few of them.
+	// Salience "passage" marks a rite of passage of an ordinary Life (a school entrance, an entrance exam): it skips
+	// the event-chance roll too and comes in the first year its `when` holds (after a due plan and a major card), so
+	// its window alone decides when it comes. A passage card must be `once`; a retake comes from its own `plan`.
 	Salience string `yaml:"salience"`
 	// Planned: the card is never drawn at random, only as a follow-up (`then`) or a planned card (`plan`), and
 	// only when its `when` holds then (a follow-up whose premise went away, such as a partner who died, is dropped).
@@ -376,6 +433,16 @@ type Event struct {
 type bucket struct {
 	territory string
 	from, to  int
+	natives   []string // the brief's Territories of birth, empty for all (Brief.Natives)
+}
+
+// bucketOf builds the bucket of a brief id "<territory>/<from>-<to>" with its natives.
+func (b *Bundle) bucketOf(brief, terr string, from, to int) *bucket {
+	bk := &bucket{territory: terr, from: from, to: to}
+	if br := b.briefs[brief]; br != nil {
+		bk.natives = br.Natives
+	}
+	return bk
 }
 
 // InBucket reports whether the event may be drawn in this Territory and year: a card that follows a brief
@@ -383,6 +450,12 @@ type bucket struct {
 // so history cards of other buckets cost almost nothing however many there are. True for a card with no brief.
 func (e *Event) InBucket(territory string, year int) bool {
 	return e.bucket == nil || e.bucket.territory == territory && year >= e.bucket.from && year <= e.bucket.to
+}
+
+// ForOrigin reports whether a Life born in origin may draw the card: a card of a brief written for its natives is
+// for Lives born there, unless it is a defining (major) event, which reaches everyone living there.
+func (e *Event) ForOrigin(origin string) bool {
+	return e.bucket == nil || len(e.bucket.natives) == 0 || e.Salience == SalienceMajor || slices.Contains(e.bucket.natives, origin)
 }
 
 // InTerritory reports whether the card can be drawn in territory in some year (a card without a brief always can).
@@ -428,9 +501,13 @@ type Bundle struct {
 	Moments   []*Moment   // ordered by id (content/moments/*.yml)
 	// AfterlifeMoments are the passive lines of a Realm year, ordered by id (content/moments/afterlife_*.yml).
 	AfterlifeMoments []*AfterlifeMoment
-	Scenarios        []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
-	Routes           *RouteBook  // the emigration route table (routes.yml, ADR 0016), nil without one
-	Offices          *OfficeBook // the Office ladders by Polity (offices.yml, ADR 0017), nil without one
+	Scenarios        []*Scenario           // the authored futures of 2025–2075, in file order (the World Line draw reads it)
+	Routes           *RouteBook            // the emigration route table (routes.yml, ADR 0016), nil without one
+	Offices          *OfficeBook           // the Office ladders by Polity (offices.yml, ADR 0017), nil without one
+	Disasters        *DisasterBook         // hard years by Territory: sourced disasters and bad seasons (disasters.yml, ADR 0027)
+	Karma            map[string]*KarmaKind // the Karma Ledger's kinds of debt (karma.yml, ADR 0028)
+	WorldBirths      *WorldBirths          // the world's births per year, for the birth page's odds line (world_births.yml)
+	Rites            []*Rite               // the yearly duties of kin where ancestors are honoured (rites.yml, ADR 0029)
 	byID             map[string]*Event
 	majors           []*Event // the Life events with Salience "major", ordered by id
 	briefs           map[string]*Brief
@@ -454,11 +531,24 @@ type Bundle struct {
 // Event looks an event up by id.
 func (b *Bundle) Event(id string) *Event { return b.byID[id] }
 
+// JoinHook is the `join` outcome hook: the Occupation and (optionally) the rank id the Life starts at.
+type JoinHook struct {
+	Occupation string `yaml:"occupation"`
+	Rank       string `yaml:"rank"`
+}
+
+// AdvanceAction is the action-log entry of an Afterlife stretch played to its cap without a decision. A replay reads
+// it as that entry wherever it stands, so no choice may use it as its id.
+const AdvanceAction = "advance"
+
 // SalienceMajor is the Salience of a defining event that must reach every Life it touches.
 const SalienceMajor = "major"
 
 // Majors lists the Life events with Salience "major", ordered by id.
 func (b *Bundle) Majors() []*Event { return b.majors }
+
+// SaliencePassage is the Salience of a rite of passage that comes in the first year its window opens.
+const SaliencePassage = "passage"
 
 // KeepDraws narrows every random card draw (Life, major and Afterlife cards) to the events keep accepts. The other
 // events still resolve by id, so plans, follow-ups, diagnoses and debt cards keep working. Engine tests use it to
@@ -493,6 +583,10 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadSafety(files["safety.yml"], files["helplines.yml"], add)
 	b.loadFacts(files["facts.yml"], func(err error) { add("facts.yml", err) })
 	b.loadRoutes(files["routes.yml"], func(err error) { add("routes.yml", err) })
+	b.loadDisasters(files["disasters.yml"], func(err error) { add("disasters.yml", err) })
+	b.loadKarma(files["karma.yml"], func(err error) { add("karma.yml", err) })
+	b.loadWorldBirths(files["world_births.yml"], func(err error) { add("world_births.yml", err) })
+	b.loadRites(files["rites.yml"], func(err error) { add("rites.yml", err) })
 	b.loadNames(files, add)
 	b.loadFuture(files, add)
 	b.loadBriefs(files, add)
@@ -583,6 +677,12 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		}
 	}
 	b.checkSpendHooks(add)
+	b.checkDebtHooks(add)
+	for role, id := range b.Life.Figures.Kin.DeathCards {
+		if e := b.byID[id]; !slices.Contains(Roles, role) || e == nil || len(e.Choices) == 0 && len(e.Outcomes) == 0 || len(e.Realms) > 0 {
+			add("life.yml", fmt.Errorf("figures.kin.death_cards[%s]: %q is not a known role and Life event", role, id))
+		}
+	}
 	b.checkAssistedDyingConfig(add)
 	b.loadMoments(files, add)
 	b.loadAfterlifeMoments(files, add)
@@ -633,7 +733,7 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		}
 	}
 	if e.When != "" {
-		p, err := expr.Compile(e.When, expr.Env(Env{}), expr.AsBool())
+		p, err := compileCond(e.When)
 		if err != nil {
 			bad("when expression %q is invalid: %v", e.When, err)
 		}
@@ -643,10 +743,12 @@ func (b *Bundle) checkEvent(e *Event) []error {
 	}
 	switch {
 	case e.Salience == "":
-	case e.Salience != SalienceMajor:
-		bad("salience %q must be %q or empty", e.Salience, SalienceMajor)
+	case e.Salience != SalienceMajor && e.Salience != SaliencePassage:
+		bad("salience %q must be %q, %q or empty", e.Salience, SalienceMajor, SaliencePassage)
 	case !e.Once || e.Planned || e.DebtDecision:
-		bad("a major card must be once, and neither planned nor a debt decision")
+		bad("a %s card must be once, and neither planned nor a debt decision", e.Salience)
+	case e.Salience == SaliencePassage && len(e.Realms) > 0:
+		bad("a passage card belongs to a Life, not to the Afterlife")
 	}
 	if e.Still != "" {
 		e.still = compileEnv(e.Still, func(err error) { bad("still expression %q is invalid: %v", e.Still, err) })
@@ -659,7 +761,7 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		if err1 != nil || err2 != nil {
 			bad("brief %q must be <territory>/<from>-<to>", e.Brief)
 		} else {
-			e.bucket = &bucket{territory: terr, from: f, to: t}
+			e.bucket = b.bucketOf(e.Brief, terr, f, t)
 		}
 	}
 	switch {
@@ -693,6 +795,9 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		if c.ID == "" || seen[c.ID] || strings.Contains(c.ID, ":") {
 			bad("choice has a missing or duplicate id %q", c.ID)
 		}
+		if c.ID == AdvanceAction {
+			bad("choice id %q is reserved for the action log (a replay would skip the choice)", c.ID)
+		}
 		seen[c.ID] = true
 		if c.When == "" {
 			open++
@@ -716,6 +821,9 @@ func (b *Bundle) checkEvent(e *Event) []error {
 func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	eventID := e.ID
 	var errs []error
+	if o.Residence != "" && (len(e.Realms) != 0 || o.Residence != "urban" && o.Residence != "rural" || o.MoveTo != "") {
+		errs = append(errs, fmt.Errorf("event %q %s: residence must be urban or rural, on a Life card without move_to", eventID, where))
+	}
 	if o.MoveTo != "" && (len(e.Realms) != 0 || o.MoveTo != MoveToOrigin && b.World.Territory(o.MoveTo) == nil) {
 		errs = append(errs, fmt.Errorf("event %q %s: move_to %q needs a known Territory and a Life card", eventID, where, o.MoveTo))
 	}
@@ -734,6 +842,19 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	}
 	if o.Employment != "" && o.Employment != "demote" && o.Employment != "dismiss" && o.Employment != "search" {
 		errs = append(errs, fmt.Errorf("event %q %s: unknown employment effect %q", eventID, where, o.Employment))
+	}
+	if err := b.checkKarmaHook(o.Karma, len(e.Realms) != 0); err != nil {
+		errs = append(errs, fmt.Errorf("event %q %s: %w", eventID, where, err))
+	}
+	if o.Join != nil {
+		if job := b.Occupation(o.Join.Occupation); job == nil {
+			errs = append(errs, fmt.Errorf("event %q %s: broken reference join.occupation=%q", eventID, where, o.Join.Occupation))
+		} else if o.Join.Rank != "" && !slices.ContainsFunc(job.Ranks, func(r OccupationRank) bool { return r.ID == o.Join.Rank }) {
+			errs = append(errs, fmt.Errorf("event %q %s: join.rank %q is not a rank of %q", eventID, where, o.Join.Rank, o.Join.Occupation))
+		}
+		if len(e.Realms) != 0 {
+			errs = append(errs, fmt.Errorf("event %q %s: join requires a Life card", eventID, where))
+		}
 	}
 	if o.Credential != "" && b.Credential(o.Credential) == nil {
 		errs = append(errs, fmt.Errorf("event %q %s: broken reference credential=%q", eventID, where, o.Credential))
@@ -856,6 +977,7 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 	}
 	b.checkAdaptation(l.Adaptation, bad)
 	b.checkKin(&l.Figures.Kin, bad)
+	b.checkFigureWork(l.Figures.Work, bad)
 	for id, units := range l.NominalUnits2010 {
 		if b.World.Territory(id) == nil || !positiveFinite(units) {
 			bad("nominal_units_2010: invalid Territory or rate for %q", id)
@@ -877,7 +999,8 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 	if f.Max < 4 || f.Max > 40 {
 		bad("figures: max must be within [4,40]")
 	}
-	if f.ChildChance < 0 || f.ChildChance > 1 || f.ChildChanceModern < 0 || f.ChildChanceModern > 1 || f.BetrayChance < 0 || f.BetrayChance > 1 {
+	if f.ChildChance < 0 || f.ChildChance > 1 || f.ChildChanceModern < 0 || f.ChildChanceModern > 1 || f.BetrayChance < 0 || f.BetrayChance > 1 ||
+		f.YoungerSibling < 0 || f.YoungerSibling > 1 || f.YoungerSiblingModern < 0 || f.YoungerSiblingModern > 1 {
 		bad("figures: chances must be within [0,1]")
 	}
 	if f.ChildfreeFact != "" && b.Fact(f.ChildfreeFact) == nil {
@@ -1023,8 +1146,19 @@ func version(files map[string][]byte) string {
 	skip := make([]bool, len(names))
 	var wg sync.WaitGroup
 	for i, n := range names {
-		if strings.HasPrefix(n, "reviews/") || strings.HasPrefix(n, "briefs/") {
+		if strings.HasPrefix(n, "reviews/") {
 			skip[i] = true // review data does not change what a Life plays
+			continue
+		}
+		if strings.HasPrefix(n, "briefs/") { // only a brief's natives change what a Life plays (ADR 0007 addendum)
+			var keep []byte
+			for line := range bytes.Lines(files[n]) {
+				if bytes.HasPrefix(line, []byte("natives:")) {
+					keep = append(keep, bytes.TrimRight(line, "\r\n")...)
+					keep = append(keep, '\n')
+				}
+			}
+			prepared[i], skip[i] = keep, len(keep) == 0
 			continue
 		}
 		wg.Add(1)

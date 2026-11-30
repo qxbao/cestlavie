@@ -1,6 +1,10 @@
 package content
 
-import "math"
+import (
+	"math"
+
+	"cestlavie/server/internal/fmath"
+)
 
 // Age-specific mortality model.
 //
@@ -33,14 +37,14 @@ type Mortality struct {
 // NewMortality builds the curve from the three parameters.
 func NewMortality(u5, adult, old float64) Mortality {
 	m := Mortality{U5: u5, Adult: adult, Old: old}
-	m.q0 = 1 - math.Pow(1-u5, infantExponent)
+	m.q0 = 1 - fmath.Pow(1-u5, infantExponent)
 	m.q14 = 1 // u5 = 1 leaves no infant survivors to condition on (0/0)
 	if u5 < 1 {
-		m.q14 = 1 - math.Pow((1-u5)/(1-m.q0), 0.25)
+		m.q14 = 1 - fmath.Pow((1-u5)/(1-m.q0), 0.25)
 	}
-	m.h15 = -math.Log(1-adult) * adultSlope / math.Expm1(45*adultSlope)
-	m.q514 = math.Max(0.25*m.q14, 1-math.Exp(-0.8*m.h15))
-	m.h60 = old * m.h15 * math.Exp(45*adultSlope)
+	m.h15 = -fmath.Log(1-adult) * adultSlope / fmath.Expm1(45*adultSlope)
+	m.q514 = math.Max(0.25*m.q14, 1-fmath.Exp(-0.8*m.h15))
+	m.h60 = old * m.h15 * fmath.Exp(45*adultSlope)
 	return m
 }
 
@@ -67,8 +71,8 @@ func (m *Mortality) Q(age int) float64 {
 // gompertz is the probability of dying within the year that starts t years after the curve's
 // origin, for a hazard h·e^(slope·t).
 func gompertz(h, slope float64, t int) float64 {
-	cum := h / slope * math.Exp(slope*float64(t)) * math.Expm1(slope)
-	return 1 - math.Exp(-cum)
+	cum := h / slope * fmath.Exp(slope*float64(t)) * fmath.Expm1(slope)
+	return 1 - fmath.Exp(-cum)
 }
 
 // LifeExpectancy is the mean age at death implied by the curve (deaths counted mid-year).

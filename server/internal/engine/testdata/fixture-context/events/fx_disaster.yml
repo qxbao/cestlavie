@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014, ADR 0027), not game content: a farming Life of the Red River delta meets the sourced famine
+# of 1944–1945 (content/disasters.yml famine_1945); a card reads it and leaving for town moves the Life within its
+# Territory.
+- id: fx_ctx_hard_year
+  status: draft
+  title: "Năm đói"
+  text: "Đói kém lan khắp vùng."
+  when: 'disaster_event == "famine_1945" && disaster == "famine" && disaster_hit && residence == "rural" && age >= 14'
+  weight: 100000
+  once: true
+  choices:
+    - id: fx_hard_leave
+      label: "Lên thành phố"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ quê ra phố kiếm sống."
+          residence: urban
+    - id: fx_hard_stay
+      label: "Ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại."

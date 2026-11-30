@@ -15,7 +15,8 @@ func TestOccupationOfferMix(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for year, sector := range map[int]string{1880: "agriculture", 2020: "services"} {
+	// 2019, not 2020: the 2020 pandemic is a defining card, which takes its year before the job board (2026-11-30).
+	for year, sector := range map[int]string{1880: "agriculture", 2019: "services"} {
 		got, err := balance.SampleJobOffers(c, "russia", year, 350)
 		if err != nil {
 			t.Fatal(err)

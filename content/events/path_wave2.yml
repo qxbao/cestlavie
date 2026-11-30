@@ -1086,7 +1086,7 @@
           effects: { power: 8, renown: 5, happiness: 4 }
           skills: { persuasion: 1 }
           odds:
-            - { when: "skills.combat >= 55", mult: 1.4, why: "nhiều trận đánh đã chứng minh năng lực của bạn" }
+            - { when: "skills.combat >= 55", mult: 1.4, why: "nhiều lần làm nhiệm vụ đã chứng minh năng lực của bạn" }
         - weight: 2
           bad: true
           text: "Công trạng của bạn không có ai làm chứng, hồ sơ nằm lại chờ đợt sau."
@@ -1103,7 +1103,7 @@
   title: "Ở lại làm huấn luyện"
   text: "Vết thương cũ nhức mỗi khi trời trở, cấp trên đề nghị bạn ở lại làm người huấn luyện thay vì ra trận lần nữa."
   pursuits: [military]
-  when: "age >= 35 && age <= 60 && power >= 15 && skills.combat >= 50"
+  when: "age >= 35 && age <= 60 && power >= 15 && skills.combat >= 50 && facts.war_veteran"
   scene: [rifle, day]
   weight: 9
   once: true
@@ -1307,7 +1307,7 @@
       label: "Làm theo yêu cầu của họ"
       outcomes:
         - weight: 4
-          text: "Bạn làm tròn việc và nhận thêm sự che chở, nhưng đã gắn chặt số phận mình với họ."
+          text: "Bạn làm tròn việc, được che chở thêm, nhưng từ đây buộc chặt mình vào họ."
           effects: { power: 5, money: 0.8, heat: 10, renown: -2 }
           skills: { deception: 1 }
           deeds: [bribery]
@@ -1315,14 +1315,14 @@
             - { when: "heat >= 25", mult: 1.5, why: "bạn đã nằm trong tầm ngắm của nhiều người" }
         - weight: 2
           bad: true
-          text: "Việc bị lộ, người đỡ đầu đẩy hết trách nhiệm sang bạn và nói chưa từng gặp."
+          text: "Việc vỡ lở, người đỡ đầu phủi tay đẩy hết sang bạn, bảo chưa từng quen biết."
           effects: { power: -8, heat: 26, money: -1.2, renown: -8, happiness: -8 }
           then: arrest
     - id: step_back
       label: "Viện cớ để từ chối"
       outcomes:
         - weight: 1
-          text: "Người đỡ đầu lặng đi một lúc rồi nói được thôi; từ đó sự giúp đỡ nguội dần."
+          text: "Người đỡ đầu im lặng một lát rồi ừ cho qua; từ đó chỗ dựa cũng nguội dần."
           effects: { power: -3, relations: -2, heat: -2 }
 
 # --- trade: Buôn bán ---
@@ -1840,6 +1840,7 @@
         - weight: 1
           text: "Bạn thoát khỏi vòng nghi ngờ trước mắt, nhưng đàn em trong băng nhìn bạn lạnh lùng hơn."
           effects: { heat: -6, underworld: -4, relations: -3, happiness: -3 }
+          karma: { add: betrayed_friend }
 
 - id: path_gang_w2_outside_patron
   status: reviewed

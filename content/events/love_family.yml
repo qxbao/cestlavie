@@ -11,6 +11,7 @@
   title: "Người quen của bạn bè"
   text: "Một người bạn rủ bạn đi chơi cùng nhóm. Giữa đám đông có một người cứ nhìn về phía bạn và bắt chuyện rất tự nhiên."
   when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && (pursuit not in [\"gang\", \"corrupt\", \"con\"])"
+  still: 'alive.partner == 0 && alive.spouse == 0' # a meeting planned by a spend row comes only to a Life still single
   scene: [hearth]
   weight: 22
   choices:
@@ -833,6 +834,7 @@
   title: "Bà mối đến nhà"
   text: "Có người mai mối bước qua cửa nhà bạn với tin vui và một lời đề nghị. Gia đình đã bàn bạc và có vẻ đã nhắm người cho bạn."
   when: "age >= 16 && age <= 32 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && (((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || territory == \"india\") "
+  still: 'alive.partner == 0 && alive.spouse == 0 && !facts.matchmade' # a meeting planned by a spend row comes only to a Life still single
   scene: [hearth]
   weight: 12
   choices:
@@ -1030,7 +1032,7 @@
 - id: love_wedding
   status: reviewed
   title: "Đám cưới"
-  text: "Đến lúc lo ngày cưới. Họ hàng hai bên đã nhắc từ lâu, và ai cũng có ý kiến về việc nên làm lớn hay nhỏ."
+  text: "Đến lúc lo ngày cưới. Họ hàng hai bên đã nhắc từ lâu, ai cũng có ý kiến về việc nên làm lớn hay nhỏ."
   when: "alive.spouse > 0 && facts.married"
   scene: [hearth]
   weight: 1
@@ -1068,7 +1070,7 @@
           effects: { money: -0.7, relations: 2, happiness: 3 }
           plan: { event: love_child_ask, in_years: 2 }
           odds:
-            - { when: "territory in [\"uk\", \"usa\"] && year >= 1960", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
+            - { when: "territory in [\"uk\", \"usa\", \"japan\"] && year >= 1960", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Đám cưới theo nếp thời ấy: ký sổ ở nơi đăng ký, rồi cả hai nhà dồn về một bữa tiệc dài, rượu và bài hát nối nhau đến khuya."
           effects: { money: -0.3, relations: 2, happiness: 3 }
@@ -1081,11 +1083,17 @@
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory == \"russia\" && year >= 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
+        - weight: 1
+          text: "Lễ cưới theo nghi thức Thần đạo, ngay trong đền hoặc gian nhà lớn. Áo cưới trắng, ba chén rượu trao tay ba lần theo phép san-san-kudo, người mai mối đứng ra thay hai họ. Tiệc mời họ hàng tốn kém, nhưng đúng nếp."
+          effects: { money: -0.4, relations: 2, happiness: 3 }
+          plan: { event: love_child_ask, in_years: 2 }
+          odds:
+            - { when: "territory == \"japan\" && year < 1960", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
     - id: modest
       label: "Làm giản dị"
       outcomes:
         - weight: 1
-          text: "Hai người chỉ mời người thân và vài người bạn gần gũi, ăn một bữa cơm ấm cúng. Khoản chi nhẹ nhàng, và hai người thấy lòng cũng nhẹ."
+          text: "Hai người chỉ mời người thân và vài người bạn gần gũi, ăn một bữa cơm ấm cúng. Khoản chi nhẹ nhàng, lòng cũng nhẹ."
           effects: { money: -0.12, happiness: 2, relations: 1 }
           plan: { event: love_child_ask, in_years: 2 }
 
@@ -1101,7 +1109,7 @@
       label: "Nói chuyện với nhau"
       outcomes:
         - weight: 1
-          text: "Hai người ngồi lại nói thật lòng. Có chút nhẹ lòng, có chút tiếc, và cả hai đồng ý chia tay như hai người từng quý nhau."
+          text: "Hai người ngồi lại nói thẳng với nhau. Có chút nhẹ nhõm, có chút tiếc, rồi cả hai chia tay trong êm đẹp."
           effects: { happiness: -2 }
           facts: { clear: [dating] }
           partner: { end: true }
@@ -1127,19 +1135,19 @@
       label: "Cứ là chính mình"
       outcomes:
         - weight: 3
-          text: "Bạn nói chuyện chân thành và cười nhiều, dù đôi lúc lỡ lời. Gia đình người ấy thấy bạn thật thà, và bữa cơm kết thúc trong tiếng cười."
+          text: "Bạn ăn nói thật thà, hay cười, dù đôi lúc hơi lỡ lời. Nhà người ấy quý cái tính ấy, bữa cơm trôi qua trong tiếng cười."
           effects: { relations: 2 }
           partner: { bond: 6 }
         - weight: 1
           bad: true
-          text: "Bạn nói quá nhiều và lỡ nhắc đúng chuyện kiêng kỵ của nhà ấy. Cả bàn im lặng, và người ấy phải đỡ lời cho bạn."
+          text: "Bạn nói nhiều quá trớn, lỡ chạm đúng chuyện kiêng kỵ của nhà ấy. Cả bàn lặng đi, người ấy phải vội đỡ lời."
           effects: { relations: -1, happiness: -1 }
           partner: { bond: -4 }
     - id: prepare
       label: "Chuẩn bị chu đáo"
       outcomes:
         - weight: 4
-          text: "Bạn mang theo quà và học trước vài phép tắc. Gia đình người ấy hài lòng ra mặt, và bạn thở phào khi bước ra khỏi cửa."
+          text: "Bạn mang theo quà cáp, lại dặn lòng giữ ý tứ từng chút. Nhà người ấy ưng bụng ra mặt, bước ra khỏi cửa bạn mới thở phào."
           effects: { money: -0.02, relations: 2 }
           partner: { bond: 5 }
           odds:
@@ -1427,6 +1435,7 @@
           partner: { bond: -4 }
     - id: work_more
       label: "Làm thêm kiếm tiền"
+      when: "!retired && age < 70"
       outcomes:
         - weight: 1
           text: "Bạn nhận thêm việc, về đến nhà là ngủ gục. Có thêm đồng ra đồng vào, nhưng người ấy phàn nàn vì ít khi thấy bạn."
@@ -1602,7 +1611,7 @@
 - id: love_affair
   status: reviewed
   title: "Một người khác"
-  text: "Có một người bắt đầu chiếm chỗ trong những suy nghĩ của bạn, không phải vì họ tốt hơn mà vì họ mới. Bạn biết mình đứng trước một lựa chọn nhỏ mà có thể thành lớn."
+  text: "Một người khác bắt đầu quanh quẩn trong đầu bạn, không hẳn vì hơn người cũ, chỉ vì mới mẻ. Bạn hiểu đây là ngã rẽ nhỏ nhưng khó quay lại."
   when: "alive.spouse > 0 && bond < 55 && age >= 22 && age <= 55"
   scene: [hearth]
   weight: 3.6
@@ -1611,7 +1620,7 @@
       label: "Dừng ngay từ đầu"
       outcomes:
         - weight: 1
-          text: "Bạn lùi lại và không đáp lại nữa. Có chút tiếc, nhưng bạn thấy mình ngẩng đầu được khi về nhà."
+          text: "Bạn lùi lại, cắt đứt liên lạc. Có chút tiếc, nhưng về nhà vẫn ngẩng đầu nhìn thẳng được."
           effects: { happiness: -1 }
           partner: { bond: 3 }
     - id: keep
@@ -1624,12 +1633,14 @@
           deeds: [infidelity]
           facts: { set: [affair] }
           plan: { event: love_affair_cost, in_years: 1 }
+          karma: { add: wronged_partner }
         - weight: 2
           bad: true
           text: "Người bạn đời biết chuyện. Không có tiếng cãi vã nào, chỉ một câu hỏi rất nhẹ, mà bạn không trả lời được."
           effects: { happiness: -3, relations: -3 }
           partner: { bond: -22 }
           deeds: [infidelity]
+          karma: { add: wronged_partner }
     - id: confess
       label: "Nói thẳng với người bạn đời"
       outcomes:
@@ -1822,6 +1833,7 @@
   title: "Góa bụa"
   text: "Người bạn đời đã đi xa, để lại căn nhà quá rộng và những thói quen không còn người để làm cùng. Bạn phải học lại cách sống một mình."
   when: "facts.married && alive.spouse == 0"
+  still: "facts.married && alive.spouse == 0" # planned by figures.kin.death_cards; dropped if already drawn
   scene: [hearth]
   weight: 300
   choices:
@@ -1841,6 +1853,7 @@
           facts: { set: [widowed], clear: [married, dating] }
     - id: work
       label: "Vùi vào công việc"
+      when: "!retired"
       outcomes:
         - weight: 1
           text: "Bạn dồn hết sức vào việc để không phải nghĩ nhiều. Có hiệu quả, chỉ có điều tối nào cũng quá dài."
@@ -1860,7 +1873,7 @@
       label: "Ở với mẹ"
       outcomes:
         - weight: 1
-          text: "Bạn xếp đồ sang nhà mới cùng mẹ. Cha hứa sẽ thường xuyên gọi điện, ghé thăm; bạn muốn tin là thật."
+          text: "Bạn xếp đồ sang nhà mới cùng mẹ. Cha hứa sẽ thường xuyên ghé thăm; bạn muốn tin là thật."
           effects: { happiness: -3 }
           facts: { set: [parents_divorced], set_values: { lives_with: mother } }
     - id: father

@@ -697,6 +697,7 @@
           text: "Toán lính lục soát tầng dưới rồi rút đi, bạn nín thở cả buổi. Khi bước xuống, người hàng xóm siết chặt tay bạn, nghẹn không nói nên lời."
           effects: { relations: 4, renown: 1, heat: 2 }
           deeds: [charity]
+          karma: { add: saved_a_life }
         - weight: 1
           bad: true
           text: "Chúng trèo lên gác xép lôi người ra. Cả hai bị giải đi thẩm vấn, bạn bị giam giữ suốt nhiều ngày."
@@ -1049,6 +1050,7 @@
         - weight: 1
           bad: true
           text: "Bạn mắc liền hai lỗi chính tả nặng, đành ngậm ngùi đợi thi lại năm sau."
+          plan: { event: hist_fr_1850_certificate_exam, in_years: 1 }
           effects: { knowledge: 1, happiness: -2 }
     - id: copy
       label: "Chép bài của người ngồi cạnh"
@@ -1536,7 +1538,7 @@
   scene: [city, fire]
   title: "Khí độc trong hầm lò"
   text: "Người thợ bên cạnh khịt mũi báo có mùi lạ trong đường hầm số bốn, ngọn đèn an toàn bỗng chập chờn. Tiếng nổ trầm đục dội lên từ đằng xa, cả toán thợ tái mặt nhìn nhau."
-  when: 'year >= 1860 && year <= 1899 && age >= 18 && age <= 55 && polity == "french_third_republic"'
+  when: 'year >= 1860 && year <= 1899 && age >= 18 && age <= 55 && polity == "french_third_republic" && occupation != ""'
   weight: 9
   once: true
   choices:
@@ -1695,6 +1697,7 @@
           text: "Bạn cài then cửa, đứng chắn ngay lối vào. Đám đông hò hét kéo ngang qua, mấy người trong chòi bình yên qua đêm."
           effects: { relations: 2, renown: 2, heat: 1, happiness: -1 }
           deeds: [charity]
+          karma: { add: saved_a_life }
         - weight: 1
           bad: true
           text: "Có kẻ nhận ra bạn đã giấu họ. Sáng hôm sau, lời hăm dọa ném thẳng tới trước cửa chòi."

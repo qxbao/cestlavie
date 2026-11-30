@@ -1,0 +1,958 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Wave 6 history cards for Bắc Trung Bộ, 2000-2025 (drafts): everyday life and the changes of the period, following the brief
+# vietnam_north_central/2000-2025 (and the facts appended to it in this wave).
+
+- id: hist_vn_nc_w6_helmet_road
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, day]
+  title: "Mũ bảo hiểm bắt buộc"
+  text: "Từ tháng Chạp, đi xe máy bắt buộc đội mũ bảo hiểm. Cả huyện chỉ có hai cửa hàng bán, mũ treo kín sạp mà vẫn cháy hàng."
+  when: 'year >= 2007 && year <= 2008 && age >= 10 && polity == "srv"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 4
+      text: "Bạn mua được chiếc mũ giá phải chăng, đội bí hơi nhưng đi vài hôm cũng quen."
+      effects: { money: -0.03, health: 1 }
+    - weight: 3
+      text: "Mua nhầm chiếc mũ rởm mỏng tang, quai lỏng lẻo, cả buổi tiếc tiền."
+      bad: true
+      effects: { money: -0.02, happiness: -1 }
+
+- id: hist_vn_nc_w6_lao_wind
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, day]
+  title: "Mùa gió Lào"
+  text: "Gió Lào thổi rát như hơi lò, lúa ngoài đồng héo quắt từng vạt. Nước mương cạn quá nửa, cả xóm thấp thỏm ngóng trời."
+  when: 'year >= 2000 && year <= 2025 && age >= 14 && residence == "rural" && polity == "srv"'
+  weight: 7
+  once: true
+  choices:
+    - id: night_water
+      label: "Thức đêm, tát nước vào ruộng lúc trời mát"
+      outcomes:
+        - weight: 6
+          text: "Thức trắng đêm tát nước cùng mấy nhà hàng xóm. Lúa qua được đợt nắng gắt, người rã rời nhưng nhẹ nhõm."
+          effects: { health: -2, money: 0.1, relations: 1 }
+          skills: { craft: 1 }
+        - weight: 4
+          text: "Nước cạn trước khi tưới hết ruộng. Một phần lúa vẫn khô quắt."
+          bad: true
+          effects: { money: -0.1, health: -1 }
+    - id: wait
+      label: "Đợi mưa, chỉ tưới những thửa chính"
+      outcomes:
+        - weight: 4
+          text: "Cơn mưa dông ập xuống kịp lúc, đỡ hẳn một công tát."
+          effects: { happiness: 1 }
+        - weight: 6
+          text: "Trời vẫn nắng chang chang, nhiều thửa lúa cháy bạc đầu, cuối vụ thất thu."
+          bad: true
+          effects: { money: -0.2, happiness: -2 }
+
+- id: hist_vn_nc_w6_flood_2010
+  status: reviewed
+  sensitive: true
+  brief: vietnam_north_central/2000-2025
+  scene: [village, rain, flood]
+  title: "Lũ tháng Mười"
+  text: "Mưa xối xả nhiều ngày, nước sông dâng ào ào tràn vào làng ngay trong đêm. Cả xóm cuống cuồng kê đồ, tiếng loa xã vang lên giữa màn mưa."
+  when: 'year == 2010 && age >= 8 && residence == "rural" && polity == "srv"'
+  weight: 7
+  once: true
+  choices:
+    - id: move_up
+      label: "Dắt người già, trẻ nhỏ lên chỗ trú trên cao"
+      outcomes:
+        - weight: 6
+          text: "Cả nhà lên trường học tránh lũ đợi nước rút. Bát cơm cháo chia nhau ăn tạm, được cái ai nấy bình an."
+          effects: { relations: 2, happiness: -1 }
+        - weight: 4
+          text: "Nước lên xiết, bạn phải dìu người nhà lội qua đoạn đường ngập. Tới nơi ai cũng ướt sũng, run cầm cập."
+          bad: true
+          effects: { health: -2, happiness: -2 }
+    - id: save_goods
+      label: "Ở lại giữ nhà, kê đồ lên gác"
+      outcomes:
+        - weight: 5
+          text: "Giữ được phần lớn đồ đạc, nhưng ngâm mình trong nước hai ngày hai đêm khiến bạn kiệt sức."
+          effects: { money: -0.05, health: -2 }
+        - weight: 5
+          text: "Nước tràn vào nhanh quá trở tay không kịp. Bạn trèo lên mái ngói, mất gần hết mấy bồ thóc."
+          bad: true
+          effects: { money: -0.3, happiness: -3 }
+    - id: row_boat
+      label: "Dùng thuyền nhỏ đưa người cô lập ra chỗ an toàn"
+      when: "age >= 16"
+      outcomes:
+        - weight: 5
+          text: "Bạn chèo bốn chuyến, đưa cả cụ già cuối xóm ra ngoài. Hôm sau bà con mang rổ trứng sang cảm ơn."
+          effects: { relations: 3, health: -1 }
+          deeds: [service]
+        - weight: 5
+          text: "Nước xiết quật mũi thuyền vào cọc tre. Bạn bơi thoát được nhưng chiếc thuyền trôi mất."
+          bad: true
+          effects: { money: -0.2, health: -1 }
+          deeds: [service]
+
+- id: hist_vn_nc_w6_doksuri
+  status: reviewed
+  sensitive: true
+  brief: vietnam_north_central/2000-2025
+  scene: [village, rain]
+  title: "Bão số mười"
+  text: "Bão đổ bộ Hà Tĩnh, Quảng Bình giữa đêm, gió rít làm mái tôn lật từng tấm. Cả xóm chằng chống từ chiều, điện cúp sạch trước nửa đêm."
+  when: 'year == 2017 && age >= 8 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: shelter
+      label: "Đưa cả nhà vào nhà kiên cố của xóm"
+      outcomes:
+        - weight: 6
+          text: "Cả xóm chen nhau trong căn nhà xây, nghe gió gào suốt đêm. Sáng ra mái nhà mình tốc mất, may người không sao."
+          effects: { relations: 2, money: -0.1 }
+        - weight: 4
+          text: "Mưa tạt qua khe cửa làm cả nhà rét run, có người lên cơn sốt. Chiều hôm sau mới có thuốc uống."
+          bad: true
+          effects: { health: -2, happiness: -2 }
+    - id: secure_roof
+      label: "Chằng mái nhà bằng dây thừng và bao cát"
+      outcomes:
+        - weight: 4
+          text: "Mái nhà bạn vẫn trụ vững giữa lúc mấy nhà bên tốc sạch. Nhìn ra ngõ ngổn ngang mà vừa mừng vừa xót."
+          effects: { money: -0.03, relations: 1 }
+        - weight: 6
+          text: "Gió giật quá mạnh, bạn đành bỏ dở chạy sang nhà bên trú nhờ. Gần sáng mái nhà bay mất."
+          bad: true
+          effects: { money: -0.3, happiness: -2 }
+    - id: after_storm
+      label: "Sáng hôm sau ra đường dọn cây đổ cùng xóm"
+      outcomes:
+        - weight: 1
+          text: "Cả xóm xúm vào cưa cây, thông đường suốt cả ngày. Chẳng ai than mệt, tối lại nhóm bếp nấu cơm chung."
+          effects: { relations: 3, health: -1 }
+          deeds: [service]
+
+- id: hist_vn_nc_w6_flood_mud
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, flood]
+  title: "Bùn sau lũ"
+  text: "Nước rút, sân nhà đọng lớp bùn non dày đến mắt cá. Mùi bùn tanh ngai ngái, đồ đạc khuân hết ra hiên phơi nắng."
+  when: 'year >= 2011 && year <= 2025 && age >= 16 && age <= 65 && residence == "rural" && polity == "srv"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 4
+      text: "Cả nhà xắn quần xúc bùn, dội nước lau chùi từng món. Tối mịt nhà mới sạch, ai cũng ê ẩm lưng."
+      effects: { health: -1, happiness: 1, relations: 1 }
+    - weight: 3
+      text: "Hàng xóm vác chổi, xách xô sang phụ một tay. Cái tình lúc hoạn nạn khiến bạn nhớ mãi."
+      effects: { relations: 3, health: -1 }
+
+- id: hist_vn_nc_w6_cave_porter
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, day]
+  title: "Việc theo đoàn vào hang"
+  text: "Đoàn thám hiểm hang động cần thuê người khuân vác, dựng trại. Làng nằm sát cửa rừng, tiền công ngày cao hơn hẳn đi làm nương."
+  when: 'year >= 2013 && year <= 2025 && age >= 18 && age <= 45 && residence == "rural" && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: porter
+      label: "Nhận làm phụ khuân vác theo đoàn"
+      outcomes:
+        - weight: 6
+          text: "Bạn thuộc dần lối rừng, học được cách thắt dây an toàn. Hết mùa, tiền công cầm về gấp mấy lần làm rẫy."
+          effects: { money: 0.3, health: -1 }
+          skills: { craft: 1 }
+        - weight: 4
+          text: "Trượt chân trên phiến đá rêu, bạn bong gân nặng, nằm nghỉ mất cả tháng."
+          bad: true
+          effects: { health: -3, money: 0.05 }
+    - id: homestay
+      label: "Dọn buồng thành chỗ nghỉ cho khách đến hang"
+      outcomes:
+        - weight: 5
+          text: "Khách ghé thưa nhưng đều khách. Bạn nấu thêm cơm nhà, hái rau rừng đãi khách."
+          effects: { money: 0.2, relations: 1 }
+          deeds: [trade]
+        - weight: 5
+          text: "Mưa lũ làm đường vào bản sạt lở mấy tuần liền, phòng trọ bỏ trống không."
+          bad: true
+          effects: { money: -0.1, happiness: -1 }
+    - id: stay_farm
+      label: "Giữ nương rẫy như mọi năm"
+      outcomes:
+        - weight: 1
+          text: "Nương rẫy vẫn đủ ăn qua mùa. Nhìn đoàn khách đi ngang cổng làng, bạn cũng chẳng thấy tiếc."
+          effects: { happiness: 1 }
+
+- id: hist_vn_nc_w6_beach_stall
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [market, day]
+  title: "Quầy hàng mùa tắm biển"
+  text: "Tháng Sáu, bãi biển Cửa Lò đông nghịt khách. Bạn dọn một mẹt hải sản ngay cổng bãi, người qua kẻ lại tấp nập."
+  when: 'year >= 2003 && year <= 2025 && age >= 16 && age <= 55 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: fair_price
+      label: "Giữ giá niêm yết, cân đúng"
+      outcomes:
+        - weight: 6
+          text: "Khách quen quay lại mua tiếp, còn rủ thêm bạn bè. Mùa hè ấy bán khá hẳn."
+          effects: { money: 0.2, relations: 1 }
+          deeds: [honest_service]
+        - weight: 4
+          text: "Hàng bên cạnh hạ giá kéo hết khách, mẹt hàng của bạn ế ẩm mấy hôm liền."
+          bad: true
+          effects: { money: -0.03, happiness: -1 }
+    - id: raise_price
+      label: "Nâng giá với khách từ xa đến"
+      outcomes:
+        - weight: 6
+          text: "Chưa hết chiều đã bán sạch, bạn đút túi thêm một khoản kha khá."
+          effects: { money: 0.3 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 4
+          text: "Khách chụp ảnh bảng giá đăng lên mạng. Phường xuống kiểm tra, lập biên bản phạt."
+          bad: true
+          effects: { money: -0.1, heat: 2, relations: -2 }
+          deeds: [fraud]
+
+- id: hist_vn_nc_w6_remittance_house
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, ledger]
+  title: "Khoản tiền người đi xa gửi về"
+  text: "Người nhà đi xuất khẩu lao động gửi về một món tiền lớn. Cả nhà họp bàn xem tính toán sao cho hợp lý."
+  when: 'year >= 2008 && year <= 2025 && age >= 22 && age <= 65 && !abroad && polity == "srv" && (alive.child > 0 || alive.sibling > 0 || alive.spouse > 0)'
+  weight: 8
+  once: true
+  choices:
+    - id: build_house
+      label: "Xây ngôi nhà mới ba gian cho cả nhà"
+      outcomes:
+        - weight: 6
+          text: "Nhà mới khánh thành kịp trước Tết, sân lát gạch đỏ au. Hàng xóm sang chúc mừng, ai cũng tấm tắc khen."
+          effects: { money: -0.3, happiness: 3, renown: 1 }
+        - weight: 4
+          text: "Giá vật liệu vọt lên giữa chừng, công trình đắp chiếu cả năm. Cả nhà vẫn chui ra chui vào gian nhà cũ."
+          bad: true
+          effects: { money: -0.4, happiness: -2 }
+    - id: invest_boat
+      label: "Góp mua thuyền đánh cá nhỏ"
+      outcomes:
+        - weight: 5
+          text: "Mùa biển đầu tiên trúng đậm cá, vốn liếng quay vòng ngay."
+          effects: { money: 0.25 }
+        - weight: 5
+          text: "Máy thuyền trục trặc ngay giữa vụ cá, tiền sửa chữa ngốn gần sạch lãi."
+          bad: true
+          effects: { money: -0.15, happiness: -1 }
+    - id: save
+      label: "Gửi tiết kiệm, dành cho việc học của lớp trẻ trong nhà"
+      outcomes:
+        - weight: 1
+          text: "Có sổ tiết kiệm phòng thân, cả nhà vững bụng hẳn. Tiền ăn học của đám trẻ cũng đỡ lo."
+          effects: { money: 0.1, happiness: 2 }
+
+- id: hist_vn_nc_w6_grandparents_home
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, hearth]
+  title: "Ở lại quê"
+  text: "Người nhà vào Nam làm công nhân, chỉ về dịp Tết. Bạn ở quê với người thân, chiều nào cũng ra đầu ngõ ngóng bóng xe khách."
+  when: 'year >= 2005 && year <= 2025 && age >= 5 && age <= 12 && residence == "rural" && home.parents == 0 && (alive.mother > 0 || alive.father > 0) && polity == "srv"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 4
+      text: "Người nhà bày bạn nhặt rau, tập chẻ lạt. Tối đến nằm bên chiếc quạt nan, nghe tiếng ru à ơi."
+      effects: { happiness: 1, relations: 2 }
+    - weight: 3
+      text: "Đêm nào bạn cũng nhớ đến thắt ruột. Có hôm bỏ bữa, người lớn phải ngồi dỗ dành mãi."
+      effects: { happiness: -2, relations: 1 }
+    - weight: 2
+      text: "Tết đến, người đi xa về mang theo quà bánh với bộ quần áo mới. Bạn ôm chầm lấy mãi chẳng rời."
+      effects: { happiness: 3 }
+
+- id: hist_vn_nc_w6_sea_warning
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, rain]
+  title: "Tin bão trên biển"
+  text: "Đài báo áp thấp nhiệt đới đang mạnh dần ngoài khơi. Thuyền vừa ra lộng chưa lâu, luồng cá đang dày nên ai cũng tiếc."
+  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 55 && occupation == "fisher" && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: return
+      label: "Quay thuyền vào bờ ngay"
+      outcomes:
+        - weight: 1
+          text: "Thuyền cập bến trước lúc gió giật. Chuyến biển về tay không, nhưng anh em trên thuyền đều bình an."
+          effects: { money: -0.05, happiness: 1 }
+    - id: one_more_haul
+      label: "Kéo thêm một mẻ lưới cuối"
+      outcomes:
+        - weight: 5
+          text: "Kéo được mẻ lưới nặng trĩu cá, cả thuyền kịp chạy về bờ trước khi sóng lớn."
+          effects: { money: 0.2, health: -1 }
+        - weight: 5
+          text: "Sóng dựng đột ngột, thuyền chao đảo dữ dội. Một bạn thuyền bị thương, giàn lưới đứt trôi mất."
+          bad: true
+          effects: { money: -0.3, health: -3, happiness: -2 }
+    - id: shelter_cove
+      label: "Neo vào vịnh gần nhất, chờ bão qua"
+      outcomes:
+        - weight: 7
+          text: "Thuyền bạn cùng mấy ghe nữa vào vịnh kín gió neo đậu. Ba ngày sau biển lặng mới nhổ neo về."
+          effects: { money: -0.05, relations: 1 }
+        - weight: 3
+          text: "Sóng dồn mạnh làm đứt dây neo, mạn thuyền va sứt một mảng nhưng người không hề hấn."
+          bad: true
+          effects: { money: -0.15, happiness: -1 }
+
+- id: hist_vn_nc_w6_fish_origin
+  status: reviewed
+  sensitive: true
+  brief: vietnam_north_central/2000-2025
+  scene: [market, day]
+  title: "Khách hỏi cá từ đâu"
+  text: "Sau vụ cá chết dạt bờ, khách đi chợ cứ gặng hỏi cá đánh ở vùng nào. Sạp bạn bày mẻ cá tươi rói mà khách vẫn đứng nhìn ngần ngại."
+  when: 'year >= 2016 && year <= 2019 && age >= 18 && (len(businesses) > 0 || occupation in ["fisher", "wholesale_trade", "shop_assistant"]) && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: say_truth
+      label: "Nói thật cá đánh ở đâu, cho khách xem giấy tờ"
+      outcomes:
+        - weight: 6
+          text: "Khách xem qua giấy tờ rồi mới chịu mua. Dần dà khách quen cũng quay lại."
+          effects: { money: 0.1, relations: 1 }
+          deeds: [honest_service]
+        - weight: 4
+          text: "Nhiều người vẫn lắc đầu quay bước. Cuối chợ bạn đành bán tháo giá rẻ cho hết hàng."
+          bad: true
+          effects: { money: -0.05, happiness: -2 }
+    - id: lie_far_sea
+      label: "Nói là cá biển xa bờ dù chưa chắc"
+      outcomes:
+        - weight: 5
+          text: "Khách nghe vậy yên tâm mua lấy mua để. Chưa hết buổi, sạp cá bán sạch."
+          effects: { money: 0.2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 5
+          text: "Khách gặng hỏi ra ngọn ngành rồi đồn ầm cả chợ. Sạp hàng vắng tanh suốt mấy tuần."
+          bad: true
+          effects: { money: -0.2, relations: -3, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_vn_nc_w6_town_school_exam
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, desk]
+  title: "Thi vào trường chuyên của tỉnh"
+  text: "Trường chuyên tỉnh có tiếng lâu năm, mỗi lớp chỉ tuyển vài chục suất. Nhà nào trong xóm có con học khá đều thức khuya luyện đề."
+  when: 'year >= 2005 && year <= 2025 && age >= 14 && age <= 15 && in_school && residence == "rural" && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: study_hard
+      label: "Ôn kỹ, đi học thêm cuối tuần ở thị xã"
+      outcomes:
+        - weight: 4
+          text: "Bạn đỗ trường chuyên. Hàng xóm sang chúc mừng, người biếu mớ rau, người cho chục trứng."
+          effects: { knowledge: 4, happiness: 3, relations: 2 }
+          deeds: [study]
+        - weight: 6
+          text: "Thiếu mất vài điểm, bạn đành vào trường huyện, nhưng nếp tự học vẫn giữ nguyên."
+          bad: true
+          effects: { knowledge: 2, happiness: -3 }
+          deeds: [study]
+    - id: local_school
+      label: "Học trường huyện gần nhà, đỡ xa cách"
+      outcomes:
+        - weight: 1
+          text: "Bạn học gần nhà, ăn cơm gia đình rồi phụ việc đồng áng. Học lực không quá nổi bật nhưng chắc kiến thức."
+          effects: { knowledge: 1, happiness: 2 }
+
+- id: hist_vn_nc_w6_exam_site
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [city, night]
+  title: "Đi thi ở cụm thị xã"
+  text: "Cụm thi quốc gia đặt ngoài thị xã, cách làng hơn hai mươi cây số. Người nhà đổ xô thuê trọ gần điểm thi, giá phòng đội lên gấp đôi."
+  when: 'year >= 2015 && year <= 2025 && age >= 17 && age <= 19 && in_school && residence == "rural" && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: rent_near
+      label: "Thuê trọ gần điểm thi, ở trước hai hôm"
+      outcomes:
+        - weight: 6
+          text: "Ngủ thẳng giấc, sáng đến trường thi sớm. Bạn làm bài suôn sẻ hơn dự tính."
+          effects: { knowledge: 3, money: -0.08 }
+        - weight: 4
+          text: "Khu trọ ồn ào suốt đêm, bạn trằn trọc mất ngủ, hôm sau làm bài kém hẳn."
+          bad: true
+          effects: { knowledge: 1, money: -0.08, happiness: -2 }
+    - id: commute
+      label: "Đi xe máy từ nhà mỗi sáng sớm"
+      outcomes:
+        - weight: 5
+          text: "Đỡ tốn tiền thuê phòng. Hai buổi đầu chạy đường dài hơi oải, mấy buổi sau quen dần."
+          effects: { money: -0.01, health: -1 }
+        - weight: 5
+          text: "Xe cán đinh thủng lốp giữa đường, bạn chạy vào phòng thi sát nút trống đánh, tay vẫn còn run."
+          bad: true
+          effects: { knowledge: -1, happiness: -2 }
+
+- id: hist_vn_nc_w6_go_south
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, night]
+  title: "Hành lý vào Nam"
+  text: "Mấy người cùng xóm chuẩn bị vào Bình Dương làm công nhân. Họ rủ bạn đi chung, bảo xưởng đang tuyển gấp, lại có sẵn dãy trọ đồng hương."
+  when: 'year >= 2005 && year <= 2022 && age >= 18 && age <= 35 && residence == "rural" && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: go
+      label: "Xách đồ đi cùng"
+      outcomes:
+        - weight: 6
+          text: "Bạn vào xưởng may, ở ghép phòng trọ bốn người. Cuối tháng nhận lương, trích được một khoản gửi về quê."
+          effects: { money: 0.25, happiness: -1, relations: 1 }
+        - weight: 4
+          text: "Giữa mùa xưởng cắt giảm giờ làm. Bạn phải chạy vạy đủ thứ việc thời vụ để bám trụ."
+          bad: true
+          effects: { money: -0.05, health: -1, happiness: -2 }
+    - id: vinh_job
+      label: "Tìm việc quanh thành phố Vinh"
+      outcomes:
+        - weight: 1
+          text: "Làm việc quanh Vinh, lương không cao bằng vào Nam nhưng cuối tuần vẫn tạt về ăn cơm nhà."
+          effects: { money: 0.1, happiness: 1 }
+    - id: stay_land
+      label: "Ở lại, tính chuyện mở quán nhỏ trong làng"
+      outcomes:
+        - weight: 4
+          text: "Quán nhỏ tối nào cũng đông khách làng ghé ngồi. Bạn quen dần việc ghi sổ, lấy hàng."
+          effects: { money: 0.1, relations: 1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 6
+          text: "Thanh niên kéo nhau đi làm ăn xa hết, quán vắng teo. Nửa năm sau bạn đành dẹp tiệm."
+          bad: true
+          effects: { money: -0.1, happiness: -1 }
+
+- id: hist_vn_nc_w6_tet_motorbike
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, night]
+  title: "Cả đoàn xe máy về quê"
+  text: "Bạn đi làm trong Nam. Giáp Tết, quốc lộ một nối dài từng đoàn xe máy chở lỉnh kỉnh đồ đạc chạy từ phương Nam về Nghệ An, Hà Tĩnh, có tốp đi thông hai ngày hai đêm."
+  when: 'year >= 2005 && year <= 2019 && age >= 20 && age <= 45 && occupation != "" && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: ride
+      label: "Cùng nhóm cầm lái đi suốt, chia nhau nghỉ"
+      outcomes:
+        - weight: 6
+          text: "Chiều hai chín Tết cả nhóm về tới ngõ, mặt mũi bám đầy bụi đường nhưng ai cũng cười rạng rỡ."
+          effects: { happiness: 3, health: -1 }
+        - weight: 4
+          text: "Đang chạy bạn thiếp đi mất một nhịp, giật mình phanh kịp. Cả nhóm tấp vào lề nghỉ hẳn hai tiếng mới dám đi tiếp."
+          bad: true
+          effects: { health: -2, happiness: -1 }
+    - id: coach
+      label: "Đi xe khách giường nằm, trả giá vé Tết"
+      outcomes:
+        - weight: 1
+          text: "Giá vé đội gấp rưỡi nhưng nằm ngủ một mạch tới sáng. Xuống bến, bạn bắt cuốc xe ôm là về tới đầu làng."
+          effects: { money: -0.08, health: 1 }
+    - id: stay_work
+      label: "Ở lại trọ, nhận ca ngày Tết"
+      outcomes:
+        - weight: 1
+          text: "Tiền công mấy ngày Tết đủ trang trải tiền trọ cả tháng. Đêm giao thừa, bạn ngồi nghe tiếng pháo hoa vọng từ xa."
+          effects: { money: 0.15, happiness: -3 }
+
+- id: hist_vn_nc_w6_dowry_talk
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, hearth]
+  title: "Bàn chuyện thách cưới"
+  text: "Hai họ ngồi lại bàn chuyện cưới hỏi, bên nào cũng giữ kẽ nhưng vẫn tính kỹ lễ vật, số mâm cỗ với ngày lành. Bạn ngồi nghe là chính."
+  when: 'year >= 2005 && year <= 2025 && age >= 22 && age <= 35 && home.partner == "dating" && polity == "srv"'
+  weight: 7
+  once: true
+  choices:
+    - id: follow_custom
+      label: "Theo đúng lệ làng, lo đủ lễ vật"
+      outcomes:
+        - weight: 6
+          text: "Hai bên gia đình ưng ý, cỗ bàn đông vui. Xong đám, bạn ôm một khoản nợ nhỏ."
+          effects: { money: -0.25, relations: 3, happiness: 2 }
+        - weight: 4
+          text: "Bên kia bắt bẻ thiếu món lễ nhỏ, bạn phải chạy đi sắm bổ sung gấp, tốn thêm một khúc."
+          bad: true
+          effects: { money: -0.35, relations: 1, happiness: -1 }
+    - id: simple_wedding
+      label: "Đề nghị cưới gọn, ít bàn tiệc"
+      outcomes:
+        - weight: 5
+          text: "Các cụ hai bên nghe xuôi tai nên gật đầu. Đám cưới gọn nhẹ mà ấm cúng, tiền dư giữ lại lo chỗ ở."
+          effects: { money: -0.08, happiness: 2, relations: 1 }
+        - weight: 5
+          text: "Họ hàng xì xào bảo bạn làm sơ sài, tiếc tiền. Bạn đỏ mặt nhưng vẫn giữ nguyên quyết định."
+          effects: { money: -0.08, relations: -2 }
+
+- id: hist_vn_nc_w6_clan_memorial
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, altar]
+  title: "Ngày giỗ họ"
+  text: "Ngày giỗ tổ dòng họ, con cháu tứ xứ kéo về nhà thờ họ. Trưởng tộc khấn tên từng bậc tiền nhân, ngoài sân chật kín áo dài với xe máy."
+  when: 'year >= 2000 && year <= 2025 && age >= 18 && polity == "srv"'
+  weight: 7
+  once: true
+  choices:
+    - id: attend
+      label: "Thu xếp công việc, về dự đủ buổi lễ"
+      outcomes:
+        - weight: 1
+          text: "Gặp lại bà con lối xóm ai cũng tay bắt mặt mừng. Bạn nhận thêm mấy người họ hàng xa, nghe kể lại nhiều chuyện cũ."
+          effects: { relations: 3, happiness: 2, money: -0.03 }
+          deeds: [devotion]
+    - id: send_gift
+      label: "Gửi tiền đóng góp, không về được"
+      outcomes:
+        - weight: 6
+          text: "Khoản tiền gửi về được đọc tên trước từ đường, bạn cũng yên tâm phần nào."
+          effects: { money: -0.05, relations: 1 }
+        - weight: 4
+          text: "Có người trong họ gửi lời trách khéo chuyện vắng mặt, khiến bạn nghĩ ngợi mất mấy hôm."
+          bad: true
+          effects: { money: -0.05, relations: -1, happiness: -1 }
+
+- id: hist_vn_nc_w6_village_zalo
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, night]
+  title: "Nhóm của xóm"
+  text: "Xóm lập nhóm nhắn tin để báo lịch họp thôn với tin mưa bão. Tối nay bỗng có người tung tin đê sắp vỡ."
+  when: 'year >= 2015 && year <= 2025 && age >= 18 && residence == "rural" && polity == "srv" && home_has.mobile'
+  weight: 8
+  once: true
+  choices:
+    - id: check_first
+      label: "Hỏi lại trưởng thôn và nhìn tin của đài khí tượng"
+      outcomes:
+        - weight: 1
+          text: "Hóa ra chỉ là tin đồn nhảm. Bạn nhắn vào nhóm báo cả xóm yên tâm, khỏi nháo nhào."
+          effects: { relations: 2, knowledge: 1 }
+          deeds: [service]
+    - id: forward
+      label: "Chuyển ngay tin cho họ hàng cho chắc"
+      outcomes:
+        - weight: 4
+          text: "Cả xóm hớt hải dọn đồ giữa đêm. Sáng ra biết tin vịt, ai nấy bơ phờ bực dọc."
+          bad: true
+          effects: { relations: -2, happiness: -2 }
+        - weight: 6
+          text: "May mà nước sông dâng thật, nhờ báo sớm cả xóm kịp kê đồ lên cao."
+          effects: { relations: 1 }
+    - id: ignore
+      label: "Đọc rồi để đó, đi ngủ"
+      outcomes:
+        - weight: 1
+          text: "Sáng dậy trời quang mây tạnh. Bạn ngủ một giấc ngon lành, chỉ nghe hàng xóm kể lại trận nhốn nháo đêm qua."
+          effects: { happiness: 1 }
+
+- id: hist_vn_nc_w6_online_candy
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, desk]
+  title: "Bán kẹo đặc sản qua mạng"
+  text: "Đứa cháu bày bạn chụp ảnh kẹo cu đơ với bánh đặc sản làng đăng bán trên mạng. Chẳng mấy chốc đơn hàng nổ về từ tận tỉnh xa."
+  when: 'year >= 2016 && year <= 2025 && age >= 20 && age <= 60 && residence == "rural" && polity == "srv" && home_has.internet'
+  weight: 8
+  once: true
+  choices:
+    - id: honest_listing
+      label: "Ghi rõ nguồn làm, ngày làm và cách bảo quản"
+      outcomes:
+        - weight: 6
+          text: "Khách tin tưởng đặt mua đều mỗi tuần. Bạn học được cách chèn hộp đóng gói khỏi vỡ vụn."
+          effects: { money: 0.2, knowledge: 1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 4
+          text: "Gặp mưa, thùng hàng đi đường xa bị ẩm mốc. Bạn phải hoàn tiền cho mấy khách."
+          bad: true
+          effects: { money: -0.05, happiness: -1 }
+    - id: fake_label
+      label: "Ghi thêm nhãn nổi tiếng của vùng khác cho dễ bán"
+      outcomes:
+        - weight: 4
+          text: "Tuần đầu đơn nổ tới tấp, tiền lãi thu về một khoản kha khá."
+          effects: { money: 0.3 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 6
+          text: "Khách tinh ý phát hiện ra rồi bóc phốt lên mạng. Gian hàng bị khóa, tiền cọc mất trắng."
+          bad: true
+          effects: { money: -0.2, heat: 2, relations: -2 }
+          deeds: [fraud]
+
+- id: hist_vn_nc_w6_new_countryside
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, day]
+  title: "Hiến đất làm đường"
+  text: "Xã họp dân bàn chuyện làm đường nông thôn mới. Đường liên thôn cần mở rộng, các hộ có vườn mặt đường được vận động hiến đất."
+  when: 'year >= 2011 && year <= 2020 && age >= 25 && age <= 70 && residence == "rural" && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: donate
+      label: "Hiến dải đất ven đường, tự dời hàng rào"
+      outcomes:
+        - weight: 6
+          text: "Con đường mới rộng thênh thang, xe tải chạy thẳng vào đầu xóm. Buổi họp thôn, trưởng thôn đọc tên bạn biểu dương."
+          effects: { relations: 3, renown: 1, money: -0.05 }
+          deeds: [charity]
+        - weight: 4
+          text: "Hàng rào vừa xây xong thì bản vẽ đổi tuyến. Bạn phải đập đi dời lại, tốn thêm một mớ tiền công."
+          bad: true
+          effects: { money: -0.1, happiness: -2 }
+    - id: ask_return
+      label: "Xin được đền bù một phần hoặc đổi sang đất khác"
+      outcomes:
+        - weight: 4
+          text: "Ban chỉ đạo xét lại, cắt bù cho bạn một khoảnh đất nhỏ chỗ khác, coi như đỡ thiệt."
+          effects: { money: 0.05, relations: -1 }
+        - weight: 6
+          text: "Xã trả lời cả làng đều hiến chứ không đền bù. Bạn ấm ức, cả dạo sau chẳng buồn đi họp thôn."
+          bad: true
+          effects: { relations: -2, happiness: -1 }
+    - id: refuse
+      label: "Từ chối, giữ nguyên hàng rào"
+      outcomes:
+        - weight: 3
+          text: "Con đường đành bẻ cong né phần đất nhà bạn. Người trong xóm đi qua nhìn với ánh mắt khác hẳn."
+          effects: { relations: -3 }
+        - weight: 7
+          text: "Cán bộ xã xuống vận động năm lần bảy lượt. Mệt mỏi quá, bạn đành nhượng lại một nửa dải đất."
+          bad: true
+          effects: { relations: -2, happiness: -2 }
+
+- id: hist_vn_nc_w6_old_parent_stays
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, hearth]
+  title: "Bố mẹ không chịu rời quê"
+  text: "Bạn ngỏ ý đón bố mẹ vào Nam ở chung cho tiện chăm nom. Hai cụ nghe xong chỉ nhìn ra khoảng vườn, lắc đầu bảo chẳng đi đâu hết."
+  when: 'year >= 2008 && year <= 2025 && age >= 28 && age <= 55 && alive.mother > 0 && alive.father > 0 && home.parents == 0 && occupation != "" && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: respect
+      label: "Tôn trọng ý bố mẹ, thuê người trông nom"
+      outcomes:
+        - weight: 1
+          text: "Nhờ hàng xóm sáng nào cũng chạy qua ngó giúp, bạn gửi tiền đều đặn, lễ Tết lại bắt xe về thăm."
+          effects: { money: -0.06, happiness: 1 }
+    - id: move_back
+      label: "Xin chuyển việc về gần quê để tiện chăm"
+      outcomes:
+        - weight: 4
+          text: "Bạn xin việc ngoài thị xã, lương bèo hơn nhưng tối nào cũng về ăn cơm cùng bố mẹ."
+          effects: { money: -0.1, happiness: 3, relations: 3 }
+        - weight: 6
+          text: "Chỗ làm mới lương hẻo mà đường đi lại xa. Bạn hụt hẫng lắm nhưng vẫn giấu nhẹm."
+          bad: true
+          effects: { money: -0.2, happiness: -1, relations: 1 }
+    - id: insist
+      label: "Nài nỉ cho đến khi bố mẹ nhận lời vào Nam"
+      outcomes:
+        - weight: 3
+          text: "Hai cụ lên xe với tay nải nhỏ, chiếc nón lá với bó rau vườn. Ở vài tuần rồi cũng quen nếp."
+          effects: { relations: 1, happiness: 1 }
+        - weight: 7
+          text: "Vào Nam được ít bữa, bố mẹ nhớ quê đến bỏ ăn mất ngủ. Bạn đành đưa hai cụ về lại làng."
+          bad: true
+          effects: { happiness: -2, relations: -1 }
+
+- id: hist_vn_nc_w6_provincial_clinic
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [city, day]
+  title: "Lên bệnh viện tỉnh"
+  text: "Trạm xá xã chỉ trị được cảm ho sơ sài, bạn phải bắt xe lên bệnh viện tỉnh khám. Sáng sớm sảnh đăng ký đã xếp hàng dài dằng dặc."
+  when: 'year >= 2005 && year <= 2025 && age >= 60 && residence == "rural" && polity == "srv"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 4
+      text: "Nhờ thẻ bảo hiểm y tế, viện phí đỡ đi nhiều. Bác sĩ kê đơn dặn uống đều và hẹn ngày tái khám."
+      effects: { health: 2, money: -0.03 }
+    - weight: 3
+      text: "Chờ rạc cả buổi mới tới lượt khám. May kết quả chẳng có gì đáng ngại, bạn nhẹ nhõm ra về."
+      effects: { happiness: 1, health: 1 }
+    - weight: 2
+      text: "Bác sĩ bảo bệnh đã trở nặng, kê cho một đơn thuốc dài dằng dặc. Bạn cầm tờ giấy về mà lòng như lửa đốt."
+      bad: true
+      effects: { health: -2, money: -0.05, happiness: -2 }
+
+- id: hist_vn_nc_w6_tv_lessons
+  status: reviewed
+  sensitive: true
+  brief: vietnam_north_central/2000-2025
+  scene: [village, day]
+  title: "Học qua tivi mùa dịch"
+  text: "Trường đóng cửa tránh dịch, bài giảng phát trên truyền hình. Nhà bạn có tivi, trong khi nhiều nhà quanh xóm không có."
+  when: 'year >= 2020 && year <= 2021 && age >= 8 && age <= 17 && in_school && polity == "srv" && home_has.tv'
+  weight: 8
+  once: true
+  choices:
+    - id: share_tv
+      label: "Mời thêm bạn trong xóm sang xem cùng"
+      outcomes:
+        - weight: 1
+          text: "Lũ bạn ngồi chen chúc trước màn hình chép bài, giải toán cùng nhau. Căn nhà rộn rã hẳn lên."
+          effects: { knowledge: 2, relations: 3 }
+          deeds: [study]
+    - id: only_own
+      label: "Chỉ để người trong nhà xem"
+      outcomes:
+        - weight: 6
+          text: "Bạn học tập trung hẳn, nhưng mấy đứa bạn xóm sang gõ cửa xin xem nhờ đành lủi thủi quay về."
+          effects: { knowledge: 3, relations: -1 }
+        - weight: 4
+          text: "Sóng ăng-ten chập chờn làm bạn hụt mất mấy tiết. Sau phải chạy sang mượn vở bạn chép bù."
+          bad: true
+          effects: { knowledge: -1, happiness: -1 }
+
+- id: hist_vn_nc_w6_return_workers
+  status: reviewed
+  sensitive: true
+  brief: vietnam_north_central/2000-2025
+  scene: [village, night]
+  title: "Người đi làm xa trở về"
+  text: "Phía Nam giãn cách kéo dài, bà con cùng làng bỏ xưởng, chạy xe máy hàng nghìn cây số về quê. Xã trưng dụng trường học cũ làm khu cách ly đón người."
+  when: 'year == 2021 && age >= 14 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: help_reception
+      label: "Cùng xã chuẩn bị cơm nước, phát nhu yếu phẩm"
+      outcomes:
+        - weight: 6
+          text: "Bạn tiếp tế cơm hộp, nước uống vào khu cách ly, bà con đứng sau rào ríu rít cảm ơn."
+          effects: { relations: 3, health: -1 }
+          deeds: [service]
+        - weight: 4
+          text: "Chạy đôn chạy đáo cả ngày thiếu ngủ mệt rã, nhưng góp được một tay cho xóm làng."
+          effects: { health: -2, happiness: 1 }
+          deeds: [service]
+    - id: avoid
+      label: "Ở trong nhà, tránh tiếp xúc"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ khoảng cách như cả xóm dặn nhau. Mấy hôm sau người quen hết cách ly về làng, chạm mặt ngoài ngõ chỉ gật đầu gượng gạo."
+          effects: { relations: -1 }
+    - id: pick_up_kin
+      label: "Chạy xe ra quốc lộ đón người nhà về"
+      when: "age >= 18 && alive.mother + alive.father + alive.sibling + alive.spouse + alive.child > 0"
+      outcomes:
+        - weight: 4
+          text: "Bạn đón được người thân ngay chốt kiểm dịch, đưa thẳng về khu cách ly. Hai tuần sau cả nhà sum họp."
+          effects: { relations: 3, happiness: 2 }
+        - weight: 6
+          text: "Chốt chặn giữ chặt không cho lại gần. Bạn chỉ kịp đứng từ xa nhìn người nhà rồi quay xe về."
+          bad: true
+          effects: { happiness: -2 }
+
+- id: hist_vn_nc_w6_alone_at_home
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, day]
+  title: "Một mình trông nhà"
+  text: "Người nhà đi làm ăn xa biền biệt. Một tay bạn cáng đáng đồng ruộng, con thơ với việc nhà, chiều nào cũng mệt rã rời."
+  when: 'year >= 2005 && year <= 2025 && age >= 25 && age <= 45 && sex == "female" && residence == "rural" && home.children_here > 0 && polity == "srv"'
+  weight: 7
+  once: true
+  choices:
+    - id: side_business
+      label: "Mua ít hàng ra chợ bán thêm buổi sáng"
+      outcomes:
+        - weight: 6
+          text: "Sáng tinh mơ bạn gánh hàng ra chợ, bán vãn thì về đưa con đi học. Tiền lãi chẳng bao nhiêu nhưng đều đặn."
+          effects: { money: 0.12, health: -1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 4
+          text: "Chợ vắng khách mấy hôm liền, rau héo úa bạn đành đổ bỏ."
+          bad: true
+          effects: { money: -0.05, happiness: -2 }
+    - id: neighbors
+      label: "Nhờ hàng xóm đổi công, đỡ nhau việc ruộng"
+      outcomes:
+        - weight: 1
+          text: "Mấy nhà đổi công cấy gặt cho nhau, lúc rảnh bạn lại sang phụ. Nhờ vậy việc đồng nhẹ gánh hẳn."
+          effects: { relations: 3, happiness: 1 }
+    - id: keep_alone
+      label: "Cố gắng một mình lo hết"
+      outcomes:
+        - weight: 5
+          text: "Bạn cáng đáng hết được vụ mùa ấy, nhưng người gầy rộc đi thấy rõ."
+          effects: { health: -2, money: 0.05 }
+        - weight: 5
+          text: "Làm cố quá sức, bạn sụm lưng nằm liệt mấy ngày, nhờ hàng xóm sang gặt giúp mới xong."
+          bad: true
+          effects: { health: -3, happiness: -2 }
+
+- id: hist_vn_nc_w6_trade_school
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [city, day]
+  title: "Học nghề trước khi đi làm"
+  text: "Trường nghề ngoài thị xã mở lớp hàn, may, sửa xe, học vài tháng là ra làm thợ. Cả xóm bảo có cái nghề trong tay đỡ phải làm công nhân thời vụ."
+  when: 'year >= 2005 && year <= 2025 && age >= 16 && age <= 22 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: learn_trade
+      label: "Ghi danh học nghề sửa xe máy"
+      outcomes:
+        - weight: 6
+          text: "Bạn thạo dần cách bắt bệnh máy, thay bugi thoăn thoắt. Sáu tháng sau tiệm sửa xe ngoài phố nhận vào làm."
+          effects: { money: 0.15, knowledge: 1 }
+          skills: { craft: 2 }
+        - weight: 4
+          text: "Xưởng thực hành chật kín, bạn toàn học chay lý thuyết. Ra trường phải tự xin vào tiệm phụ việc học lỏm thêm."
+          bad: true
+          effects: { money: -0.05, happiness: -1 }
+          skills: { craft: 1 }
+    - id: factory_direct
+      label: "Vào thẳng xưởng làm công nhân phổ thông"
+      outcomes:
+        - weight: 1
+          text: "Có đồng lương ngay từ tháng đầu, nhưng công việc lặp đi lặp lại nhàm chán."
+          effects: { money: 0.15, happiness: -1 }
+
+- id: hist_vn_nc_w6_post_harvest_play
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, day]
+  title: "Thả diều sau mùa gặt"
+  text: "Gặt xong, cánh đồng trơ gốc rạ vàng ươm. Lũ trẻ cả xóm ùa ra thả diều, đá quả bóng bện bằng rơm."
+  when: 'year >= 2000 && year <= 2025 && age >= 5 && age <= 12 && residence == "rural" && polity == "srv"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Chiều ấy bạn chạy nhảy đến tối mịt, áo quần lấm lem rơm rạ. Về bị mắng cho một trận rồi vẫn được bưng bát cơm nóng."
+      effects: { happiness: 3, health: 1 }
+    - weight: 3
+      text: "Mải chạy bạn vấp gốc rạ trầy đầu gối, được một chị lớn hái lá thuốc đắp cho."
+      effects: { health: -1, relations: 1 }
+
+- id: hist_vn_nc_w6_orange_harvest
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, autumn]
+  title: "Mùa cam trĩu cành"
+  text: "Vườn cam vào độ chín vàng, thương lái đánh xe vào tận từng nhà hỏi mua. Cả xóm xúm lại hái, sọt nào sọt nấy nặng trĩu."
+  when: 'year >= 2005 && year <= 2025 && age >= 12 && age <= 65 && residence == "rural" && polity == "srv"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 4
+      text: "Cam năm nay được giá, cam loại một bán sạch trong hai ngày. Tối ấy cả nhà có bữa cơm tươm tất."
+      effects: { money: 0.15, happiness: 1 }
+    - weight: 3
+      text: "Cam rộ cùng lúc nên thương lái ép giá. Bạn đành bán rẻ gần hết, chừa lại vài sọt đem biếu hàng xóm."
+      effects: { money: 0.04, relations: 1 }
+
+- id: hist_vn_nc_w6_loud_wedding
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, night]
+  title: "Loa đám cưới đêm khuya"
+  text: "Nhà hàng xóm dựng rạp đám cưới, dàn loa kẹo kéo mở hết công suất tới quá nửa đêm. Cả xóm nghe rõ mồn một từng câu hát."
+  when: 'year >= 2008 && year <= 2025 && age >= 8 && residence == "rural" && polity == "srv"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Mất ngủ cả đêm nhưng bạn vẫn sang góp vui, ngồi ăn bát chè nghe người lớn chuyện trò rôm rả."
+      effects: { happiness: 1, relations: 1, health: -1 }
+    - weight: 3
+      text: "Mấy cụ già trong xóm mất ngủ bực mình, sáng ra sang nhắc khéo, hai nhà lại cười xòa cho qua."
+      effects: { relations: -1 }
+
+- id: hist_vn_nc_w6_school_bicycle
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, day]
+  title: "Chiếc xe đạp đi học"
+  text: "Trường cách nhà gần sáu cây số, nhà chắt chiu mua cho bạn chiếc xe đạp cũ. Sáng nào cũng lọc cọc đạp qua triền đê, ngang cánh đồng đẫm sương."
+  when: 'year >= 2000 && year <= 2015 && age >= 10 && age <= 16 && residence == "rural" && in_school && polity == "srv"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 4
+      text: "Từ ngày có xe bạn đi học đúng giờ hẳn. Đạp đường dài riết thành quen, người cũng dẻo dai ra."
+      effects: { knowledge: 1, health: 1, happiness: 1 }
+    - weight: 3
+      text: "Mùa mưa xe hay tuột xích giữa đồng. Bạn lấm lem dắt bộ vào lớp muộn giờ, thầy cô nhìn thấy cũng chẳng nỡ trách."
+      effects: { happiness: -1 }
+
+- id: hist_vn_nc_w6_tet_grandchildren
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [village, hearth]
+  title: "Cháu từ phương Nam về"
+  text: "Giáp Tết, con cháu từ phương Nam về, xe đỗ xịch trước ngõ, tay xách nách mang chất đầy sân. Căn nhà quạnh quẽ cả năm bỗng rộn rã hẳn."
+  when: 'year >= 2005 && year <= 2025 && age >= 60 && grown_children > 0 && kin.estranged.child == 0 && residence == "rural" && polity == "srv"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Cả nhà quây quần gói bánh chưng thâu đêm, bạn ngồi trông bếp lửa nghe kể chuyện làm ăn nơi xa, thấy tuổi già ấm áp hẳn."
+      effects: { happiness: 3, relations: 2 }
+    - weight: 3
+      text: "Mùng ba Tết cả lũ đã lục tục quay vào Nam. Căn nhà lại vắng tanh, bạn dọn dẹp xong ngồi thẫn thờ ngoài hiên."
+      effects: { happiness: -1, relations: 1 }
+
+- id: hist_vn_nc_w6_vendor_cart
+  status: reviewed
+  brief: vietnam_north_central/2000-2025
+  scene: [market, day]
+  title: "Gánh hàng rong qua thị xã"
+  text: "Bạn gánh mớ rau con cá ra thị xã bán dạo ở góc ngã tư quen. Hôm nay phường ra quân lập lại trật tự vỉa hè, hàng rong chạy tán loạn."
+  when: 'year >= 2010 && year <= 2025 && age >= 25 && age <= 60 && (len(businesses) > 0 || occupation in ["market_gardener", "fisher", "wholesale_trade", "shop_assistant"]) && polity == "srv"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nhanh chân lách vào con hẻm, giấu quang gánh sau tiệm quen, đứng nhờ đến tận trưa."
+      effects: { relations: 1, money: 0.03 }
+    - weight: 3
+      text: "Bị đội trật tự nhắc nhở, bạn đành dọn đi chỗ khác bán tống bán tháo cho hết rổ cá."
+      bad: true
+      effects: { money: -0.03, happiness: -1 }

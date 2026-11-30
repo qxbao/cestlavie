@@ -1,0 +1,408 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Thin-wave Afterlife events (wave 6): Limbo and the hoarders and wasters of Hell, the Orthodox toll-houses, the
+# stormy and rainy circles, and the Hindu Naraka, Patala and Svarga. All draft: only a human approves.
+
+# --- Circle 1: Limbo ---
+
+- id: aw6_circle_1_seven_walls
+  status: reviewed
+  sensitive: true
+  scene: [day, fog]
+  title: "Bảy vòng tường lâu đài"
+  text: "Lâu đài xám có bảy lớp tường cao, dòng suối nhỏ uốn quanh. Người gác già bảo muốn vào đồng cỏ bên trong, phải qua từng cổng và đáp đúng điều mình từng tin."
+  realms: [circle_1]
+  weight: 3
+  choices:
+    - id: answer_plain
+      label: "Nói thật điều mình tin, dẫu chưa trọn"
+      outcomes:
+        - weight: 1
+          text: "Người gác nghe hết rồi gật đầu, mở cổng. Bạn không được hứa hẹn gì, nhưng chẳng ai bắt bạn nói dối."
+          effects: { spirit: 1, sin: -1 }
+    - id: stay_outside
+      label: "Ngồi lại bên suối, không vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhúng tay xuống dòng nước lạnh. Tiếng cười từ trong tường vọng ra, xa như tiếng phiên chợ một thị trấn khác."
+          effects: { spirit: 1 }
+
+- id: aw6_circle_1_old_story_of_descent
+  status: reviewed
+  sensitive: true
+  scene: [night]
+  title: "Đêm có người xuống thăm"
+  text: "Một cụ già kể rằng xưa lắm, có Đấng từng bước xuống thềm ngục này, dắt nhiều người ra ngoài. Cụ vẫn ngồi nguyên chỗ cũ, đợi người gọi tên."
+  realms: [circle_1]
+  weight: 2
+  choices:
+    - id: ask_more
+      label: "Hỏi cụ còn nhớ gương mặt Ngài không"
+      outcomes:
+        - weight: 1
+          text: "Cụ nhắm mắt một lúc rồi đáp chỉ nhớ một tia sáng ấm và một giọng nói rất bình thản. Cụ không buồn, chỉ vẫn chờ."
+          effects: { grace: 2, spirit: -1 }
+    - id: share_hope
+      label: "Bảo cụ biết đâu ngày ấy sẽ lại tới"
+      outcomes:
+        - weight: 1
+          text: "Cụ mỉm cười như nghe một câu quen. Hai người ngồi cạnh nhau cho tới khi ánh chiều xám lại."
+          effects: { grace: 1, sin: -1 }
+
+- id: aw6_circle_1_virtue_dispute
+  status: reviewed
+  scene: [day]
+  title: "Tranh luận bên hàng cột"
+  text: "Dưới hàng cột đá, mấy người thông thái cãi nhau xem nên sống dè sẻn hay rộng rãi mới là đức hạnh. Họ gọi bạn vào cho đủ số người phân xử."
+  realms: [circle_1]
+  weight: 3
+  choices:
+    - id: judge_fair
+      label: "Nghe đủ cả hai bên rồi mới nói"
+      outcomes:
+        - weight: 1
+          text: "Họ lắng nghe bạn lâu hơn bạn tưởng. Cuộc tranh luận không ngã ngũ, nhưng ai nấy đều vui vì có người chịu nghe."
+          effects: { spirit: 1, grace: 1 }
+    - id: slip_away
+      label: "Xin lỗi rồi lặng lẽ đi chỗ khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi dọc hàng cột, tiếng cãi vã nhỏ dần sau lưng. Không có gì mất đi, cũng không có gì thêm vào."
+          effects: { spirit: 1 }
+
+- id: aw6_circle_1_wordless_game
+  status: reviewed
+  scene: [day]
+  title: "Ván cờ không ai thắng"
+  text: "Hai người ngồi bên bàn cờ đá cạnh bờ suối, chơi từ bao giờ chẳng ai nhớ. Một người nhường chỗ, ngỏ ý mời bạn chơi thế."
+  realms: [circle_1]
+  weight: 3
+  choices:
+    - id: play
+      label: "Ngồi xuống chơi một ván"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi sai một nước, đối thủ cười hiền mà không bắt lỗi. Cả ván cờ chẳng ai muốn kết thúc."
+          effects: { spirit: 2 }
+    - id: watch
+      label: "Đứng xem và đoán nước đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đoán đúng ba nước liền. Người chơi gật gù, bảo xưa nay chưa ai xem cờ chăm chú đến thế."
+          effects: { spirit: 1, power: 1 }
+
+- id: aw6_circle_1_lost_mother
+  status: reviewed
+  sensitive: true
+  heavy: [death_of_child]
+  scene: [night, fog]
+  title: "Người mẹ đi tìm con"
+  text: "Một người phụ nữ đi dọc hàng rào, ngó vào từng nhóm trẻ con nô đùa trên đồng cỏ xám. Bà hỏi bạn có thấy một đứa bé đội khăn xanh không."
+  realms: [circle_1]
+  weight: 2
+  choices:
+    - id: help_look
+      label: "Đi cùng bà tìm một vòng"
+      outcomes:
+        - weight: 1
+          text: "Hai người đi hết đồng cỏ mà chưa gặp. Bà vẫn cảm ơn bạn, vì đã có người đi cùng trên đoạn đường ấy."
+          effects: { grace: 1, spirit: -1 }
+    - id: say_none
+      label: "Bảo thật rằng mình chưa thấy"
+      outcomes:
+        - weight: 1
+          text: "Bà gật đầu như đã đoán trước, rồi tiếp tục bước đi. Bạn nhìn theo tới khi bóng bà lẫn vào sương."
+          effects: { spirit: 1 }
+
+# --- Circle 4: the hoarders and the wasters ---
+
+- id: aw6_circle_4_lopsided_scale
+  status: reviewed
+  scene: [day]
+  title: "Cán cân lệch"
+  text: "Giữa bãi đá có một chiếc cân khổng lồ, một đĩa chất đầy tiền xu, đĩa kia trống không. Người giữ của và người phung phí cùng đứng hai bên, mỗi bên đều chờ bạn nói họ có lý."
+  realms: [circle_4]
+  weight: 3
+  choices:
+    - id: side_hoarder
+      label: "Bênh người giữ của: cẩn thận không có tội"
+      outcomes:
+        - weight: 1
+          text: "Ông ta hả hê được vài nhịp thở, rồi chợt nhận ra chẳng ai ở đây có thể tiêu món tiền ấy. Nụ cười tắt dần."
+          effects: { sin: 1, spirit: 1 }
+    - id: side_waster
+      label: "Bênh người phung phí: của cải sinh ra để tiêu"
+      outcomes:
+        - weight: 1
+          text: "Bà ta vỗ tay cười lớn, nhưng tiếng cười vang lên rỗng như một chiếc túi rách. Bà quay đi, tay trắng như lúc bạn gặp."
+          effects: { sin: 1 }
+    - id: neither
+      label: "Nhắc cả hai về những người từng cần số tiền ấy"
+      outcomes:
+        - weight: 1
+          text: "Cả hai im lặng. Chiếc cân khẽ rung rồi cân bằng hơn một chút, dù chỉ trong khoảnh khắc."
+          effects: { sin: -2, grace: 1 }
+
+- id: aw6_circle_4_wheel_of_fortune
+  status: reviewed
+  sensitive: true
+  scene: [night]
+  title: "Bánh xe vận may"
+  text: "Một bánh xe khổng lồ quay chậm trên đỉnh đồi, chuyển của cải từ người này sang người khác. Những kẻ đẩy đá ngước nhìn nó như nhìn một vị thần, rồi lại cúi xuống đẩy tiếp."
+  realms: [circle_4]
+  weight: 2
+  choices:
+    - id: curse_wheel
+      label: "Hùa theo họ mà oán trách bánh xe"
+      outcomes:
+        - weight: 1
+          text: "Lời oán trách khiến bạn nhẹ ngực trong chốc lát. Bánh xe vẫn quay, chẳng nghe ai."
+          effects: { sin: 2, power: 1 }
+    - id: accept_turn
+      label: "Nhận rằng của cải chỉ là vật cho mượn"
+      outcomes:
+        - weight: 1
+          text: "Ý nghĩ ấy đến chậm và đắng, nhưng nó làm hòn đá dưới tay bạn nhẹ đi một chút."
+          effects: { sin: -2, spirit: 1 }
+
+- id: aw6_circle_4_wasted_inheritance
+  status: reviewed
+  scene: [day]
+  title: "Gia tài đã tiêu"
+  text: "Một thanh niên ăn mặc lộng lẫy đi theo bạn suốt đoạn đường, kể đã tiêu sạch cơ nghiệp cha để lại chỉ trong ba năm. Anh ta hỏi bạn có nên hối hận không."
+  realms: [circle_4]
+  weight: 3
+  choices:
+    - id: say_regret
+      label: "Bảo hối hận là bước đầu tiên"
+      outcomes:
+        - weight: 1
+          text: "Anh ta ngẫm nghĩ, rồi đặt xuống chiếc nhẫn cuối cùng trên đá, như một lời hứa. Bạn không biết anh có giữ lời hay không."
+          effects: { grace: 1, sin: -1 }
+    - id: say_enjoy
+      label: "Bảo ít ra anh đã sống một thời huy hoàng"
+      outcomes:
+        - weight: 1
+          text: "Mắt anh sáng lên rồi tắt ngay. Anh gật đầu cho có lệ, bước đi, bóng đổ dài trên nền đá."
+          effects: { sin: 1, spirit: -1 }
+
+- id: aw6_circle_4_tired_pusher
+  status: reviewed
+  scene: [night, fog]
+  title: "Người đẩy đá dừng tay"
+  text: "Một người đẩy đá chợt buông tay, ngồi phịch xuống đất, thở dốc. Cả hàng ngừng lại nhìn ông, không ai dám lên tiếng."
+  realms: [circle_4]
+  weight: 3
+  choices:
+    - id: sit_with
+      label: "Ngồi xuống cạnh ông, cùng nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Hai người ngồi lặng. Một lúc sau, ông kể mình đã quên mất vì sao phải đẩy; câu chuyện ấy làm cả hai nhẹ nhõm đôi phần."
+          effects: { spirit: 1, sin: -1 }
+    - id: urge_on
+      label: "Giục ông đứng dậy kẻo bị quỷ gác để ý"
+      outcomes:
+        - weight: 1
+          text: "Ông đứng lên, nhìn bạn một cái buồn buồn rồi lại cắm vai vào tảng đá. Bạn tự hỏi mình đã giúp ông hay chỉ giúp mình khỏi lo."
+          effects: { power: 1, spirit: -1 }
+
+- id: aw6_circle_4_scale_keeper
+  status: reviewed
+  scene: [night, ledger]
+  title: "Người thợ cân"
+  text: "Một người đàn ông lưng còng chuyên cân đá trước khi người ta đẩy đi. Ông kể kiếp trước cân từng nén bạc cất hầm mà chẳng dám tiêu một xu; giờ ngày nào cũng cân đúng từng lạng cho kẻ khác."
+  realms: [circle_4]
+  weight: 2
+  choices:
+    - id: ask_trick
+      label: "Hỏi ông có còn nhớ hầm bạc xưa cất kỹ ra sao không"
+      outcomes:
+        - weight: 1
+          text: "Ông cười chua, bảo nén bạc nào ông cũng nhớ, chỉ không còn gì để mở hầm ra nhìn. Bạn biết mình vừa hỏi một câu không nên hỏi."
+          effects: { sin: 1, power: 1 }
+    - id: thank_him
+      label: "Cảm ơn ông vì đã cân đúng cho mọi người"
+      outcomes:
+        - weight: 1
+          text: "Ông ngẩn ra, rồi quay đi lau mắt bằng ống tay áo. Trong dãy đá nặng nề ấy, có một tảng chợt nhẹ bớt."
+          effects: { sin: -1, grace: 1 }
+
+# --- Circle 2 and 3 ---
+
+- id: aw6_circle_2_flying_scarf
+  status: reviewed
+  sensitive: true
+  scene: [night, fog]
+  title: "Chiếc khăn bay qua"
+  text: "Cơn lốc quăng tới trước mặt bạn một chiếc khăn quàng đã sờn, thơm mùi một người nào đó. Nó chạm vào tay bạn, rồi lại sắp bị gió cuốn đi."
+  realms: [circle_2]
+  weight: 3
+  choices:
+    - id: catch_scarf
+      label: "Giữ chặt chiếc khăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghì nó vào ngực mãi mới khỏi bị thổi tuột. Hương cũ làm bạn đau, mà vẫn không muốn buông."
+          effects: { spirit: 1, grace: 1 }
+    - id: let_go
+      label: "Để gió mang đi"
+      outcomes:
+        - weight: 1
+          text: "Chiếc khăn lượn vòng rồi mất hút. Lòng bạn trống đi một chút, cũng nhẹ đi một chút."
+          effects: { sin: -1, spirit: -1 }
+
+- id: aw6_circle_3_rain_bowl
+  status: reviewed
+  scene: [rain, night]
+  title: "Cái bát hứng mưa"
+  text: "Một linh hồn gầy gò chìa cái bát sứt ra hứng nước mưa, uống từng ngụm rồi nhăn mặt vì vị tanh. Ông ta đưa bát cho bạn, bảo uống cho đỡ khát."
+  realms: [circle_3]
+  weight: 3
+  choices:
+    - id: take_bowl
+      label: "Nhận bát và uống một ngụm"
+      outcomes:
+        - weight: 1
+          text: "Nước tanh và lạnh, nhưng chút sẻ chia làm bạn ấm lòng. Ông ta gật đầu, như vừa gặp được người cùng cảnh."
+          effects: { grace: 1, spirit: 1 }
+    - id: decline
+      label: "Lắc đầu, nhường lại cho ông"
+      outcomes:
+        - weight: 1
+          text: "Ông ta cầm bát, ngập ngừng một lúc rồi uống cạn. Mưa vẫn rơi, nhưng ông bớt cô đơn hơn."
+          effects: { sin: -1 }
+
+# --- Toll-houses ---
+
+- id: aw6_toll_houses_sloth
+  status: reviewed
+  sensitive: true
+  scene: [day, fog]
+  title: "Trạm lười biếng"
+  text: "Ở trạm này, con quỷ đếm từng buổi sáng bạn nằm lì trên giường khi việc nhà còn dở. Thiên thần giữ sổ lặng lẽ giở tới những buổi bạn dậy sớm giúp người ốm."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: own_it
+      label: "Thú nhận mình từng nhiều lần trốn việc"
+      outcomes:
+        - weight: 1
+          text: "Con quỷ ngừng đếm, thiên thần gật đầu và đặt thêm một quả cân nhỏ vào đĩa bên kia."
+          effects: { sin: -2, grace: 1 }
+    - id: point_to_deeds
+      label: "Nhắc lại những buổi sáng dậy giúp người"
+      outcomes:
+        - weight: 1
+          text: "Thiên thần xác nhận, nhưng khẽ nhắc rằng việc tốt không xóa việc bỏ bê. Con quỷ cười méo, bạn vẫn qua được."
+          effects: { sin: -1, grace: 1, spirit: 1 }
+
+- id: aw6_toll_houses_oaths
+  status: reviewed
+  sensitive: true
+  scene: [night, ledger]
+  title: "Trạm lời thề"
+  text: "Con quỷ ở trạm này giơ ra một nắm dây thắt nút, mỗi nút là một lời hứa bạn đã bỏ quên. Thiên thần chỉ một sợi dây đã được gỡ, lời hứa ấy bạn đã giữ."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: confess_oaths
+      label: "Xin nhớ lại từng lời hứa đã quên"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc lại từng nút, thấy mặt người đã tin bạn. Mỗi nút gỡ ra đều nặng, rồi nhẹ."
+          effects: { sin: -3, spirit: -1 }
+    - id: only_kept
+      label: "Chỉ nhắc đến những lời đã giữ"
+      outcomes:
+        - weight: 1
+          text: "Thiên thần bằng lòng nhưng không mỉm cười. Con quỷ ghi thêm vào sổ mình rằng bạn đã né tránh."
+          effects: { sin: 1, grace: 1 }
+
+- id: aw6_toll_houses_alms
+  status: reviewed
+  scene: [day]
+  title: "Trạm bố thí"
+  text: "Thiên thần giữ sổ mở cuốn sổ nhỏ: một bát cơm cho người ăn xin, một chiếc áo cho đứa bé hàng xóm. Con quỷ hỏi bạn làm những việc ấy vì lòng thương hay vì muốn được khen."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: honest_motive
+      label: "Thú nhận đôi khi cũng mong được khen"
+      outcomes:
+        - weight: 1
+          text: "Con quỷ ngạc nhiên vì không bắt được lỗi nào. Thiên thần nói rằng sự thành thật ấy cũng đáng ghi vào sổ."
+          effects: { sin: -2, grace: 2 }
+    - id: claim_pure
+      label: "Quả quyết mình làm chỉ vì thương người"
+      outcomes:
+        - weight: 1
+          text: "Thiên thần nhìn bạn rất lâu, rồi ghi một dòng mà bạn không đọc được. Bước chân bạn không còn nhẹ như trước."
+          effects: { sin: 1, spirit: 1 }
+
+# --- Hindu: Naraka, Patala, Svarga ---
+
+- id: aw6_naraka_vaitarani_bank
+  status: reviewed
+  sensitive: true
+  scene: [night, fire]
+  title: "Bờ sông Vaitarani"
+  text: "Dòng sông đục chắn ngang thung lũng, bờ bên kia mờ trong hơi nóng. Bạn chợt nhớ lời người ta kể: ai nắm được đuôi bò trong lễ tiễn người chết thì qua được sông."
+  realms: [naraka]
+  weight: 3
+  choices:
+    - id: recall_cow
+      label: "Nhớ tới lễ dâng bò con cháu làm cho mình"
+      outcomes:
+        - weight: 1
+          text: "Hình ảnh một bàn tay nắm chặt đuôi bò hiện lên rõ mồn một. Dòng sông vẫn đục, nhưng chân bạn vững hơn khi bước xuống."
+          effects: { papa: -2, prana: 1 }
+    - id: wait_bank
+      label: "Ngồi chờ bên bờ cho tới khi sức trở lại"
+      outcomes:
+        - weight: 1
+          text: "Không ai ép bạn sang sông. Bạn ngồi nghỉ bên bờ, ngắm dòng nước trôi, tin rồi sẽ có lúc qua được."
+          effects: { prana: 2, papa: 1 }
+
+- id: aw6_patala_maya_workshop
+  status: reviewed
+  sensitive: true
+  scene: [day, fire]
+  title: "Xưởng của Maya"
+  text: "Trong một hang rộng, những người thợ asura đang dựng một cung điện bằng ngọc theo ý của Maya, kiến trúc sư trứ danh. Ông ta ngẩng lên, hỏi bạn có biết nghề gì để giúp một tay."
+  realms: [patala]
+  weight: 3
+  choices:
+    - id: lend_hand
+      label: "Xin được phụ một tay"
+      outcomes:
+        - weight: 1
+          text: "Bạn khiêng ngọc, đo đạc, bị mắng vì sai một nét. Tối đến, thân rã rời mà lòng vui vì có ích."
+          effects: { prana: 2, punya: 1 }
+    - id: admire_only
+      label: "Đứng xem và khen ngợi bản vẽ"
+      outcomes:
+        - weight: 1
+          text: "Maya gật gù, kể về những công trình ông từng dựng cho cả thần lẫn quỷ. Bạn nghe cho tới khi ngọn đèn ngọc hết sáng."
+          effects: { prana: 1, papa: 1 }
+
+- id: aw6_svarga_mandakini
+  status: reviewed
+  sensitive: true
+  scene: [day, spring]
+  title: "Dòng Mandakini"
+  text: "Dòng sông trong vắt chảy qua cõi trời, người ta gọi là sông Ganga thiên giới. Một apsara ngồi bên bờ, thả từng cánh hoa xuống nước, đếm như đếm ngày."
+  realms: [svarga]
+  weight: 3
+  choices:
+    - id: ask_count
+      label: "Hỏi cô đang đếm những ngày nào"
+      outcomes:
+        - weight: 1
+          text: "Cô đáp đó là số ngày phước còn lại của mình, rồi mỉm cười. Bạn chợt nghĩ mình cũng nên đếm."
+          effects: { punya: 1, prana: -1 }
+    - id: float_petal
+      label: "Thả một cánh hoa theo dòng cùng cô"
+      outcomes:
+        - weight: 1
+          text: "Cánh hoa trôi chậm dưới ánh sáng dịu. Cả hai cùng nhìn theo, không ai nói gì thêm."
+          effects: { prana: 2, punya: -1 }

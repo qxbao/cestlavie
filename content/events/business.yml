@@ -141,7 +141,7 @@
   status: reviewed
   title: Tiệm mới mở sát vách
   text: Ngay sát bên vừa có người mở tiệm cùng nghề, giá lại rẻ hơn hẳn.
-  when: 'len(businesses) > 0 && age >= 18'
+  when: 'age >= 18 && (businesses["vegetable_stall"] || businesses["grocery"] || businesses["bakery"] || businesses["pharmacy"] || businesses["tailor_shop"] || businesses["farm_supply"] || businesses["cafe"] || businesses["bicycle_repair"] || businesses["carpentry_shop"] || businesses["print_shop"] || businesses["auto_repair"])' # a street-front trade; a company or a dark business has no shop next door
   scene: [market, market_stall]
   weight: 4
   choices:
@@ -201,7 +201,7 @@
   status: reviewed
   title: Nước vào kho hàng
   text: Mưa lớn kéo dài, nước tràn vào kho làm ướt sũng cả một lô hàng.
-  when: 'len(businesses) > 0 && age >= 18'
+  when: 'age >= 18 && (businesses["rice_mill"] || businesses["textile_mill"] || businesses["brick_kiln"] || businesses["vegetable_stall"] || businesses["tailor_shop"] || businesses["carpentry_shop"] || businesses["bakery"] || businesses["print_shop"] || businesses["pharmacy"] || businesses["grocery"] || businesses["farm_supply"] || businesses["cafe"])'
   scene: [village]
   weight: 3
   outcomes:
@@ -230,3 +230,24 @@
         - weight: 1
           text: Bạn lại vùi đầu vào sổ sách. Lời hứa ấy vẫn còn nằm đó.
           effects: { money: 0.02, relations: -2, health: -1 }
+
+# The Funding round card (ADR 0021): the engine shows it at the end of a year in which a Venture leaped or did well,
+# where a capital market exists, and puts the terms in its figures. Accepting is `business_round_accept`.
+- id: business_round
+  status: reviewed
+  title: Nhà đầu tư tìm đến
+  text: Thấy cơ nghiệp của bạn đang lên, một nhóm nhà đầu tư ngỏ ý rót vốn để đổi lấy một phần sở hữu.
+  when: 'false' # The engine offers it and fills the terms.
+  scene: [ledger, desk]
+  weight: 1
+  choices:
+    - id: business_round_accept
+      label: Nhận vốn, chia bớt phần sở hữu
+      outcomes:
+        - weight: 1
+          text: Bạn ký giấy nhận vốn.
+    - id: business_round_decline
+      label: Giữ nguyên phần của mình
+      outcomes:
+        - weight: 1
+          text: Bạn cảm ơn và từ chối; cơ nghiệp vẫn là của riêng bạn.

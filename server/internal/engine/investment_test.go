@@ -23,7 +23,7 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	})
 	c.Investment.Spends = append(c.Investment.Spends, content.Spend{ID: "test_move", Title: "Chuyển vào Nam", Price: .01, MoveTo: "vietnam_south", MaxPerYear: 1})
 	birth := engine.Birth{Year: 1984, Territory: "vietnam_north"}
-	const seed = 5
+	const seed = 4
 	life, err := engine.Start(c, seed, birth)
 	if err != nil {
 		t.Fatal(err)
@@ -98,7 +98,7 @@ func TestLifeInvestmentReplay(t *testing.T) {
 // the golden file recorded (with -update, the lowest seed that shows them).
 func goldenMortalInvestments(t *testing.T, c *content.Bundle, recorded uint64) map[string]any {
 	t.Helper()
-	seed := goldenSeed(t, recorded, 1, 2000, "investments", func(seed uint64) bool {
+	seed := goldenSeed(t, recorded, 1, 6000, "investments", func(seed uint64) bool {
 		_, why := mortalInvestments(t, c, seed)
 		return why == ""
 	})

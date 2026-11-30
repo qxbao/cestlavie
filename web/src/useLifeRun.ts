@@ -1,16 +1,21 @@
+import { deviceHasSeen, markDeviceSeen } from "./devicePreferences";
 import { vi } from "./i18n";
 import { play } from "./play/strings";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Api } from "./api";
+import { isStale, type Api } from "./api";
 import { gentleField } from "./safety";
 import type { ChoiceTaken, Decision, Entry, Figure, InvestmentView, KeptMoment, LifeFact, LifeView, Residence, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
+import { prefersReducedMotion } from "./readingPreferences";
 
 export const SPEEDS = [1, 2, 4, 8, 16] as const;
 export type Speed = (typeof SPEEDS)[number];
 
 /** About 15 seconds per year at 1× (design: Life, pacing). */
 export const MS_PER_YEAR = 15_000;
+const GUIDED_YEARS = 10; // the slowed years of the first Life
+const GUIDED_SLOWER = 1.5; // how much longer each of them lasts
+const GUIDED_DONE = "cestlavie.guidedDone";
 
 /** One line of the year stream: either a server year or the outcome after a choice. */
 export type FeedItem =
@@ -93,7 +98,7 @@ const passing = (notice: RunNotice | null) => (notice?.text ? notice : null);
 
 /** How long a run at 4× or faster rests on a big event, in real milliseconds. */
 const MAJOR_PAUSE_MS = 1_400;
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+const reducedMotion = () => typeof window !== "undefined" && prefersReducedMotion();
 
 /** A uniform random index, drawn once per card (kept out of the hook body so renders stay pure). */
 const randomIndex = (n: number) => Math.floor(Math.random() * n);
@@ -117,12 +122,22 @@ function withEarlierHistoryNotes(residence: Residence, earlier: Residence | unde
  * Pursuit only holds it for the round trip: the server re-simulates the years after the displayed
  * one and the queue is swapped.
  */
+/** The shortest gap between two automatic reopenings of a Soul another tab moved on. */
+const reloadGapMs = 10_000;
+
 export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife?: (id: string) => boolean, online = true) {
   const [life, setLife] = useState<LifeView | null>(null);
   const [snapshot, setSnapshot] = useState<LifeView | null>(null);
   const [queue, setQueue] = useState<Year[]>([]);
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [shown, setShown] = useState<ShownYear | null>(null); // the year the player is looking at
+  // The guided first Life (docs/ui-design.md "Guided first Life"): the first ten years of the first Life on this device
+  // run slower, so a new player can read along; once a first Life passes ten, no later Life is slowed.
+  const guided = life?.livesLived === 1 && (shown?.age ?? 0) < GUIDED_YEARS && !deviceHasSeen(GUIDED_DONE);
+  useEffect(() => {
+    if (life && (life.livesLived > 1 || (shown?.age ?? 0) >= GUIDED_YEARS)) markDeviceSeen(GUIDED_DONE);
+  }, [life, shown?.age]);
+  const yearMs = guided ? msPerYear * GUIDED_SLOWER : msPerYear;
   const [roster, setRoster] = useState<Roster | null>(null);
   const [facts, setFacts] = useState<LifeFact[]>([]);
   const [living, setLiving] = useState<Figure[]>([]); // the descendants and old enemies the Afterlife watches
@@ -136,6 +151,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [spendingOpen, setSpendingOpen] = useState(false);
   // The menu holds the year clock and auto mode while it is open, so no card opens over it mid-click.
   const [menuOpen, setMenuOpen] = useState(false);
+  // The Pursuit picker ("Đổi hướng đi") holds them the same way: the player reads and weighs paths at their own pace.
+  const [pursuitOpen, setPursuitOpen] = useState(false);
   // A Focus the player picked while a request was in flight: sent as soon as nothing else is (an Advance still in
   // flight would bring years simulated with the old Focus), and shown as chosen meanwhile.
   const [wantedFocus, setWantedFocus] = useState<{ lifeId: string; target: string } | null>(null);
@@ -154,15 +171,23 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     progress: () => {
       const c = clockState.current;
       const elapsed = c.resumedAt === null ? c.elapsed : c.elapsed + (Date.now() - c.resumedAt) * c.speed;
-      return Math.min(1, Math.max(0, elapsed / msPerYear));
+      return Math.min(1, Math.max(0, elapsed / yearMs));
     },
-  }), [msPerYear]);
+  }), [yearMs]);
   const shownYear = useRef(0);
   // The year this tab last showed of a reopened Soul: the server replays only to the last answer, so the years the
   // player already watched after it are put in the ledger at once instead of being played again from that answer.
   const resumeTo = useRef<ShownMark | undefined>(undefined);
   const bufferedYears = useRef<Year[]>([]);
   const reopenedLife = useRef<LifeView | undefined>(undefined);
+  // The Soul on screen. An answer that comes back after the player has left it (or opened another) is dropped, so a
+  // late Advance cannot overwrite the Soul now shown.
+  const openLifeId = useRef<string | undefined>(undefined);
+  const gone = (id?: string) => id !== undefined && id !== openLifeId.current;
+  // A choice on its way to the server: a second one (a key press racing auto mode) is not sent before it answers.
+  const choosing = useRef(false);
+  // When the last stale answer reopened the Soul: a second one within reloadGapMs shows the error instead of looping.
+  const reloadedAt = useRef(0);
 
   const updateFeedResidence = (year: number, residence?: Residence) => {
     if (!residence) return;
@@ -212,13 +237,17 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (year.living?.length) setLiving(year.living);
     }
     shownYear.current = last.year;
-    clockState.current.elapsed = msPerYear;
+    clockState.current.elapsed = yearMs;
     setShown(last);
   };
 
   const advance = useMutation({
     mutationFn: (cursor: Pick<LifeView, "lifeId" | "decisionNo">) => api.advance(cursor),
-    onSuccess: (res) => {
+    onError: (error, cursor) => {
+      if (!gone(cursor.lifeId)) reopenIfStale(error, () => advance.reset());
+    },
+    onSuccess: (res, cursor) => {
+      if (gone(cursor.lifeId)) return;
       setLife(res.life ?? null);
       const reopened = reopenedLife.current;
       const first = res.years[0];
@@ -260,6 +289,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       });
     }
     flush(years.length);
+    openLifeId.current = res.life?.lifeId;
     setFeed(rebuilt);
     setQueue([]);
     setYearOpen(false);
@@ -303,10 +333,22 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       open(res);
     },
   });
+  /** Another tab moved the Soul on: read it again from the server instead of asking for a reload. True when it did. */
+  const reopenIfStale = (error: Error, reset: () => void): boolean => {
+    const id = openLifeId.current;
+    if (!id || !isStale(error) || Date.now() - reloadedAt.current < reloadGapMs) return false;
+    reloadedAt.current = Date.now();
+    reset();
+    setAuto(false);
+    resume.mutate(id);
+    return true;
+  };
   const choose = useMutation({
     mutationFn: ({ choiceId }: { choiceId: string; spend?: boolean }) =>
       api.choose({ lifeId: life!.lifeId, decisionNo: life!.decisionNo, choiceId, ...gentleField() }),
+    onSettled: () => { choosing.current = false; },
     onSuccess: (res, { choiceId, spend }) => {
+      if (gone(res.life?.lifeId)) return;
       const next = res.life ?? null;
       const displayedStage = scene ? stage : shown ? (shown.realmId ? "afterlife" : "life") : stageOf(snapshot);
       const sameStage = next && stageOf(next) === displayedStage && life?.birthYear === next.birthYear;
@@ -358,7 +400,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         advance.mutate({ lifeId: next.lifeId, decisionNo: next.decisionNo });
       }
     },
-    onError: () => setAuto(false),
+    onError: (error) => {
+      if (!reopenIfStale(error, () => choose.reset())) setAuto(false);
+    },
   });
   const starMoment = useMutation({
     mutationFn: (moment: MomentTarget) => api.starMoment({ lifeId: life!.lifeId, moment }),
@@ -372,7 +416,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         atYear: shownYear.current || (snapshot?.realm ? snapshot.year : snapshot?.money?.year ?? life!.birthYear),
         ...p,
       }),
+    onError: (error) => { reopenIfStale(error, () => setPursuit.reset()); },
     onSuccess: (res, p) => {
+      if (gone(res.life?.lifeId)) return;
       // A change of Pursuit is the player's decision: it goes into the ledger like an answered card.
       setFeed((f) => [...f, pursuitLine(res.life ?? life, p.main, p.secondary, shown?.age, !!shown?.realmId)]);
       setLife(res.life ?? null);
@@ -393,7 +439,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     onSettled: (_res, _err, { action, target }) => {
       if (action === "focus") setWantedFocus((w) => (w?.target === target ? null : w));
     },
+    onError: (error) => { reopenIfStale(error, () => actOnWork.reset()); },
     onSuccess: (res, { action, target }) => {
+      if (gone(res.life?.lifeId)) return;
       if (res.outcome.length) setFeed((f) => [...f, { kind: "outcome", entries: res.outcome }]);
       setLife(res.life ?? null);
       if (action === "accept") {
@@ -448,7 +496,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const failedAdvance = advance.isError ? advance.variables : undefined;
   const retryAdvance = failedAdvance?.lifeId === lifeId && failedAdvance?.decisionNo === decisionNo ? failedAdvance : undefined;
   // A failed Advance must not reveal a partial skip or discard years already fetched.
-  const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !menuOpen && !decision
+  const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !menuOpen && !pursuitOpen && !decision
     && !deathScreen && !controlBusy && (queue.length > 0 || skipping || yearOpen);
   const hasPendingScene = life?.pending !== undefined;
   const askMore = advance.mutate;
@@ -460,7 +508,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     if (!ticking) return;
     const clock = clockState.current;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let point = msPerYear; // the base-time moment the pending reveal/end timer is set for
+    let point = yearMs; // the base-time moment the pending reveal/end timer is set for
     let q = queue;
     let cur = shown;
     let open = yearOpen;
@@ -501,7 +549,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     /** The open year ends; the next one follows unless a card, a death or a fetch stops the clock. */
     const endYear = () => {
       const year = cur;
-      clock.elapsed = msPerYear;
+      clock.elapsed = yearMs;
       open = false;
       setYearOpen(false);
       setRevealed(year ? countEntries(year) : 0);
@@ -525,7 +573,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     /** "Next decision": finish the open year at once, then reveal the queue up to the next card or death. */
     const skipStep = () => {
       if (open) {
-        clock.elapsed = msPerYear;
+        clock.elapsed = yearMs;
         open = false;
         setYearOpen(false);
         if (!cur) return;
@@ -567,7 +615,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         if (year.factsChanged) nextFacts = year.facts ?? [];
         if (year.living?.length) nextLiving = year.living;
       }
-      clock.elapsed = msPerYear;
+      clock.elapsed = yearMs;
       shownYear.current = last.year;
       setQueue(q.slice(years.length));
       setFeed((f) => withYears(f, shownItems));
@@ -587,7 +635,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       } else {
         // The next reveal point (line i of n at (i+1)/(n+1) of the year) or the year's end.
         const n = cur ? countEntries(cur) : 0;
-        point = rev < n ? ((rev + 1) / (n + 1)) * msPerYear : msPerYear;
+        point = rev < n ? ((rev + 1) / (n + 1)) * yearMs : yearMs;
         clock.speed = speed;
         clock.resumedAt = Date.now();
         timer = setTimeout(() => {
@@ -613,7 +661,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         clock.resumedAt = null;
       }
     };
-  }, [ticking, skipping, queue, shown, yearOpen, revealed, stage, lifeId, lifeNo, decisionNo, hasPendingScene, askMore, speed, msPerYear]);
+  }, [ticking, skipping, queue, shown, yearOpen, revealed, stage, lifeId, lifeNo, decisionNo, hasPendingScene, askMore, speed, yearMs]);
 
   // The scene of the stage the Soul is in, once the years before it have been played.
   // An Abiding Soul has left the Cycle: its last years are played, then the Soul rests.
@@ -631,9 +679,14 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       : undefined),
     [pickable, auto, autoDecision?.previous],
   );
-  const autoChoices = online && auto && !controlBusy && !spendingOpen && !menuOpen && pickable?.length ? pickable : undefined;
+  const autoChoices = online && auto && !controlBusy && !spendingOpen && !menuOpen && !pursuitOpen && pickable?.length ? pickable : undefined;
   // Auto mode stops at the death screen (it never acknowledges it): the looking-back page is for the player to read.
-  const submitChoice = choose.mutate;
+  const mutateChoice = choose.mutate; // stable across renders, so auto mode's timer is not restarted by every render
+  const submitChoice = useCallback((v: { choiceId: string; spend?: boolean }) => {
+    if (choosing.current) return;
+    choosing.current = true;
+    mutateChoice(v);
+  }, [mutateChoice]);
   useEffect(() => {
     if (!auto) return;
     const timer = autoChoices?.length ? setTimeout(() => {
@@ -691,6 +744,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     },
     closeSpending: () => setSpendingOpen(false),
     holdForMenu: setMenuOpen,
+    holdForPursuit: setPursuitOpen,
     spendingError: choose.variables?.spend && choose.isError,
     /** What the last purchase did, shown in the dialog until it is reopened. */
     spendOutcome: (choose.variables?.spend && choose.data?.outcome) || [],
@@ -705,6 +759,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     resume: (lifeId: string) => resume.mutate(lifeId),
     /** Back to the list of Souls (the Soul stays where it is on the server). */
     leave: () => {
+      openLifeId.current = undefined;
       setLife(null);
       setSnapshot(null);
       setQueue([]);
@@ -715,8 +770,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       bufferedYears.current = [];
       setAuto(false);
     },
-    choose: (choiceId: string) => choose.mutate({ choiceId }),
-    spend: (choiceId: string) => choose.mutate({ choiceId, spend: true }),
+    choose: (choiceId: string) => submitChoice({ choiceId }),
+    spend: (choiceId: string) => submitChoice({ choiceId, spend: true }),
     acceptJob: (target: string) => actOnWork.mutate({ action: "accept", target }),
     searchForWork: () => actOnWork.mutate({ action: "search" }),
     setFocus: (target: string) => { if (lifeId) setWantedFocus({ lifeId, target }); },
@@ -724,6 +779,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     acknowledgeDeath: () => setDead(false),
     setPursuit: (main: string, secondary: string) => setPursuit.mutate({ main, secondary }),
     togglePause: () => setPaused((p) => !p),
+    /** Stops the clock (idempotent): the birth page holds it for as long as it shows. */
+    hold: () => setPaused(true),
     setSpeed,
   };
 }

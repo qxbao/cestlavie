@@ -11,11 +11,18 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+type AccountImprint struct {
+	AccountID uuid.UUID
+	ImprintID string
+	FirstSeen pgtype.Timestamptz
+}
+
 type AccountSession struct {
 	TokenHash string
 	AccountID uuid.UUID
 	Csrf      string
 	ExpiresAt pgtype.Timestamptz
+	Email     string
 }
 
 type Life struct {
@@ -34,6 +41,8 @@ type Life struct {
 	ClosedAt       pgtype.Timestamptz
 	FirstLifeName  string
 	Moments        json.RawMessage
+	LotDay         pgtype.Text
+	BranchOf       pgtype.UUID
 }
 
 type LifeShare struct {
@@ -66,9 +75,10 @@ type OauthIdentity struct {
 }
 
 type Soul struct {
-	ID           uuid.UUID
-	TokenHash    string
-	CreatedAt    pgtype.Timestamptz
-	GuestRetired bool
-	MergedInto   pgtype.UUID
+	ID            uuid.UUID
+	TokenHash     string
+	CreatedAt     pgtype.Timestamptz
+	GuestRetired  bool
+	MergedInto    pgtype.UUID
+	CohortPrivate bool
 }

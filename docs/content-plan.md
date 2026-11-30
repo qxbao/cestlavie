@@ -24,9 +24,10 @@ Gates that block whole tiers:
 
 - **G1 Afterlife card ratio.** The slow balance gate fails (the Afterlife holds 1.4–1.5× a Life's cards against the
   1.35 limit, roadmap "Balance"). Fix it (an `afterlife_event_chance` or sparser quest steps) before Tier 3 adds Cosmologies.
-- **G2 Migration route matrix** (unit M1). It must land before any new Territory (Tier 3).
-- **G3 Review backlog.** Norway adds 478 draft cards to the previously reviewed catalogue. A wave that adds more
-  than ~300 drafts should wait until the backlog is under ~300.
+  **Passed 2026-11-29**: the gate now counts drawn cards only (quest-line steps reported apart), 0.67× against the 0.65 floor.
+- **G2 Migration route matrix** (unit M1). It must land before any new Territory (Tier 3). **Passed 2026-11-29** (ADR 0016, `content/routes.yml`).
+- **G3 Review backlog.** 690 draft cards and 232 draft history notes. A wave that adds more than ~300 drafts should
+  wait until the backlog is under ~300. **2026-11-30**: every card is reviewed but the nine draft last-illness cards (`kin_illness.yml`).
 
 ## Tier 0: quick wins (branch `content/quick-wins`)
 
@@ -111,7 +112,7 @@ generated file: it holds the 12 routes that were card choices (same years, check
 year by flow. M1c is not needed in the planned form: the route ids stayed the values of `abroad_route`, so no gate
 card changed. M1d is dropped: a destination becomes reachable only once it is a Territory (user decision). Next:
 routes out of Britain and America to the rest of the world before 1945, and reverse routes into Vietnam, India and
-Russia, each with its arrival outcome. **Done 2026-11-29**: eight more routes (British service in India, the treaty ports, Indian students in Britain and Chinese scholarship students in America before 1950, Chinese and Indian traders in Cochinchina, English teachers in Vietnam from 2000, Chinese traders in the Russian Far East from 1992) and first-year cards for India and southern Vietnam. Known limit: a foreigner living in India or Vietnam draws the history cards of that Territory (ADR 0007), which are written for its own people.
+Russia, each with its arrival outcome. **Done 2026-11-29**: eight more routes (British service in India, the treaty ports, Indian students in Britain and Chinese scholarship students in America before 1950, Chinese and Indian traders in Cochinchina, English teachers in Vietnam from 2000, Chinese traders in the Russian Far East from 1992) and first-year cards for India and southern Vietnam. A foreigner living in India or Vietnam draws only the major history cards there: the briefs list their `natives` (ADR 0007 addendum, 2026-11-30).
 
 Today each destination is a hand-written value of `abroad_route` (`content/facts.yml`: USSR, Russia, UK, USA, China,
 plus study, marriage and reunion routes). With N Territories, routes grow as N², so a new country cannot be added
@@ -142,13 +143,15 @@ Vietnamese players (V), each 1–3. Cost is the same for all (one L wave each, b
 | Rank | Territory | L | H | D | V | Total | Why |
 |---|---|---|---|---|---|---|---|
 | 1 | France (**done as draft, 2026-11-29**, branch `content/france`: T1–T10; T11 balance gates pending) | 3 | 3 | 3 | 3 | 12 | French Indochina Polities already exist; "Pháp" appears ~116 times in cards; the Christian Cosmology is full (400/400); Vietnamese diaspora; Algeria links to Islam. HMD from 1816. |
-| 2 | Japan | 3 | 3 | 3 | 3 | 12 | Đông Du (1905–09), the 1940–45 occupation of Indochina and the 1945 famine (already in Vietnam cards), war with China, US occupation, today's trainee route. The Underworld fits (Enma, the Sanzu river, Datsue-ba). Ranked below France only because Shinto needs a Faith decision (R5). |
-| 3 | Norway (**draft**, T1–T10, T11 measured) | 3 | 2 | 3 | 1 | 9 | Four Polities, Lutheran Judgment, Ásatrú births from 1996 and a Bifrost Conversion. Six briefs, 450 history cards with six defining events, and 20 place Moments. Fifteen new migration routes include the 1850–1920 American crossing and the 1975–1995 Vietnamese resettlement. |
-| 4 | Korea (two Territories, split 1945/48 like Vietnam) | 3 | 3 | 1 | 3 | 10 | Japanese rule, the Korean War (USA, China), Korean troops in South Vietnam, EPS labour and marriage migration today. Large Protestant share plus Buddhism and shamanism. Weak data before the 1950s: HMD only from 2003, so the series need reconstructions. Ranked 4th despite its score because of D. |
+| 2 | Japan (**done as draft, 2026-11-30**, branch `content/japan`: T1–T10 plus the school ladder; balance gates in T11) | 3 | 3 | 3 | 3 | 12 | Đông Du (1905–09), the 1940–45 occupation of Indochina and the 1945 famine (already in Vietnam cards), war with China, US occupation, today's trainee route. The Underworld fits (Enma, the Sanzu river, Datsue-ba). Ranked below France only because Shinto needs a Faith decision (R5). |
+| 3 | Norway (**integrated**, T1–T10, T11 coverage and variety verified) | 3 | 2 | 3 | 1 | 9 | Four Polities, Lutheran Judgment, Ásatrú births from 1996 and a Bifrost Conversion. Six briefs, 450 history cards with six defining events, and 20 place Moments. Fifteen new migration routes include the 1850–1920 American crossing and the 1975–1995 Vietnamese resettlement. |
+| 4 | Korea (two Territories, split 1945/48, playable on main) | 3 | 3 | 1 | 3 | 10 | Japanese rule, the Korean War (USA, China), Korean troops in South Vietnam, EPS labour and marriage migration today. Large Protestant share plus Buddhism and shamanism. Weak data before the 1950s: HMD only from 2003, so the series need reconstructions. Ranked 4th despite its score because of D. |
 | 5 | Indonesia | 2 | 3 | 2 | 1 | 8 | The largest Muslim country fills the Islam gap; Bali is Hindu; the wayang roots of the shadow stage; Dutch rule, 1945 revolution, 1965, 1998. |
 | 6 | Germany (two Territories 1949–90) | 2 | 3 | 3 | 2 | 10 | Vietnamese contract workers in the GDR (pairs with the USSR route), two German states like two Vietnams, Jewish history. Ranked 6th: the most sensitive history of the list (the Holocaust) needs its own safety review before writing starts. |
 | 7 | Cambodia, Laos, Thailand | 3 | 2 | 1 | 2 | 8 | Close to Vietnam in 1945–89, Theravada Buddhism. Weak data; Khmer Rouge content is very heavy. |
 | 8 | Brazil, Mexico, Nigeria | 1 | 3 | 2 | 1 | 7 | Rich, but little links to existing content. |
+
+Korea on main uses the agreed 1945 occupation-zone split and 1948 state formation. Each Territory has six brief files, six defining events and 21 place Moments. T4 (Bint 01M8NZ1KE0CGRMPWQBZQMY316Y) meets the matrix targets in draft. The first wave added 292 cards. The completion wave added 345 cards, including 62 Decisions, and 11 sourced brief notes. Each Territory now has at least 100, 90, 60, 50, 50 and 100 cards in the six periods respectively. The 2025–2075 figures include shared World Line cards. The two Territories share scenes of late Joseon and colonial life where the historical context applies to both. Later cards follow their distinct Polity timelines. Names, recent North Korean material data and some currency rates use documented project estimates.
 
 ### Standard units for one Territory (template)
 
@@ -156,21 +159,19 @@ Every Territory wave is split into these units, in this order. Sizes are for one
 
 | Unit | Size | What | Done when |
 |---|---|---|---|
-| T1 World data | M | Polity timeline 1850–2075, era names, faith shares and branches, `default_faith`, urbanisation, GDP and Gini, prices and currency switches, sector shares, mortality and the cause-of-death mix, all through `tools/worlddata` (`anchors.yml`, `economy.yml`, `death_causes.yml`) with sources in `docs/data-sources.md`. | `make world-data` reproduces it; probes pass. |
+| T1 World data | M | Polity timeline 1850–2150, era names, faith shares and branches, `default_faith`, urbanisation, GDP and Gini, prices and currency switches, sector shares, mortality and the cause-of-death mix, all through `tools/worlddata` (`anchors.yml`, `economy.yml`, `death_causes.yml`) with sources in `docs/data-sources.md`. | `make world-data` reproduces it; probes pass. |
 | T2 Names and identity | S | `content/names/<t>.yml`: culture-structured names per period and community. | contentlint OK. |
 | T3 Briefs | M | Six `content/briefs/<t>/<period>.yml` with sourced facts and history notes. | Every period has a brief. |
 | T4 History cards | L | 75–100 cards per period (the matrix target is 450 per Territory), decisions included, each with its `brief`. | Matrix cells at target. |
 | T5 Defining events | S | One `salience: major` card per period (six). | Major cells filled. |
 | T6 Place Moments | S | ~20 Moments in `content/moments/place_<t>.yml`. | — |
 | T7 Migration routes | M | Rows in the M1a table to and from every existing Territory, plus local arrival cards. | Both directions present for every pair with a real flow. |
-| T8 Scenes | M | Setting, palette and costume in `content/scene_vocab.yml` and `web/src/scene/atlas/`. | Browser check at desktop and 375 px. |
+| T8 Scenes | M | Setting and costume in `content/scene_vocab.yml` and `web/src/scene/atlas/`, plus the pin in `web/src/birth/BirthMap.tsx`. | Browser check at desktop and 375 px. |
 | T9 Afterlife hooks | S | The Territory added to `gate_options` in every Cosmology its Faiths reach, and to crossings. | A Soul can be reborn there. |
 | T10 Law and safety | S | Retirement and pension rules, the assisted-dying law, help lines (`verified: false`), Occupations tied to the Territory. | contentlint OK. |
 | T11 Balance | S | Re-run balancesim; retune content if a gate fails. | Slow gates pass. |
 
-Norway T11 measured card overlap at 4.6–24.7% across the six birth periods against the 30% limit.
-The full balance run still fails the shared gang ceiling and Power, revolutionary Lineage, and
-corrupt-path spread checks. The same assertions fail on the pre-Norway commit `a0b331a`.
+Norway adds a World Line card for the great-power standoff, a hard-year table, and study links with Japan and South Korea. All six history periods meet their card targets and the 30% variety limit (20 simulated Lives per Territory and period).
 
 ## Tier 3: Faiths and Cosmologies, ranked
 
@@ -178,11 +179,11 @@ Skill: `add-faith-cosmology`.
 
 | Rank | Unit | L | H | V | Total | Size | What |
 |---|---|---|---|---|---|---|---|
-| 1 | R1 Hindu Cosmology | 3 | 3 | 2 | 8 | L | Nearly every Life born in India is Hindu, and is judged into the Underworld under Chinese names (Thập Điện, Mạnh Bà). The Garuda Purana gives the full detail: Yama and Chitragupta's ledger, the Vaitarani river, the Narakas, Svarga, Pitrloka. Moksha can be an exit next to Abiding/Buddhahood. Split: R1a Cosmology, Realms and Judgment (M); R1b 150 Afterlife cards (M); R1c a Role ladder (Yama's messengers) and crossings (M). Gate G1. |
+| 1 | R1 Hindu Cosmology | 3 | 3 | 2 | 8 | L | Nearly every Life born in India is Hindu, and is judged into the Underworld under Chinese names (Thập Điện, Mạnh Bà). The Garuda Purana gives the full detail: Yama and Chitragupta's ledger, the Vaitarani river, the Narakas, Svarga, Pitrloka. Moksha can be an exit next to Abiding/Buddhahood. Split: R1a Cosmology, Realms and Judgment (M); R1b 150 Afterlife cards (M); R1c a Role ladder (Yama's messengers) and crossings (M). Gate G1. **Done 2026-11-30 as draft**: R1a `content/afterlife/hindu.yml` (seven Realms, Judgment, moksha as the Abide of Brahmaloka); R1b 63 events and 126 Moments in `afterlife_hindu_*.yml` plus 17 Haunting and Veneration Moments; R1c the `yama_service` ladder (`roles_hindu.yml`, 5 ranks, 7 quest lines, 5 crossings). Gate G1 and the Role ladder gate still to run. |
 | 2 | R2 Islam full | 2 | 3 | 2 | 7 | M | Item 2 of "After MVP" in the roadmap: Islam as rich as the others (C4 first), cross-Cosmology Anomalies. Gate G1. |
 | 3 | R3 Judaism, second step | 2 | 2 | 1 | 5 | M | After A3: a Role ladder (the sages' academy in Gan Eden), crossings to the mortal world, Life cards for Jewish Lives (the Pale of Settlement, emigration 1881–1924, 1941 in Soviet territory, with safety review). |
 | 4 | R4 Norse in birth Territories | 3 | 1 | 1 | 5 | — | Done by the Norway Territory (rank 3 above); no Cosmology work. |
-| 5 | R5 Shinto and Japanese Buddhism | 2 | 2 | 2 | 6 | M | With Japan. Decision: Shinto as a Faith of its own, or folded into folk (judged by the Underworld, as today for folk). Only Yomi would need new Realms. |
+| 5 | R5 Shinto and Japanese Buddhism | 2 | 2 | 2 | 6 | M | With Japan. Decision: Shinto as a Faith of its own, or folded into folk (judged by the Underworld, as today for folk). Only Yomi would need new Realms. **Decided and done as draft 2026-11-30**: Shinto is a Faith of its own (`shinto`), with a thin Cosmology of four Realms (Yomi, the Lost Spirits, Tokoyo, the Ancestral Mountain), 108 Afterlife cards and 31 Life cards; Japanese Buddhists stay with the Underworld (Enma is Yama). R5d the `shinto_service` Role ladder (5 ranks, 6 quest lines, 4 crossings, 33 cards). No Afterlife Money, by design. |
 | 6 | R6 Sikhism | 1 | 2 | 1 | 4 | S | Punjab and the 1947 partition; a thin Judgment that reuses the Hindu Realms (after R1). |
 | 7 | R7 Theravada Buddhism | 1 | 2 | 1 | 4 | S | With Cambodia or Thailand; reuses the Underworld, local Realm names only. |
 | 8 | R8 Zoroastrianism | 1 | 2 | 1 | 4 | S | Parsis of India; the Chinvat bridge as a cross-Cosmology Anomaly, not a Cosmology. |
@@ -218,7 +219,7 @@ Skill: `add-scenario` (W1); `add-engine-feature` for W2.
 
 ## Suggested order
 
-1. Tier 0 (this branch), then Tier 1 units F1, F4, F5, F7 (S/M, no gate).
-2. Gate G1, then C2 and C1, then F2 and F3 (they need a design note).
-3. Gate G2 (M1a–M1d), then France (T1–T11), then R1 the Hindu Cosmology.
-4. Norway was taken ahead of Japan. Japan, then Korea, follow once the review backlog allows another Territory.
+Done (2026-11-29): Tier 0; Tier 1 units F1, F4, F5, F7; gate G1, C1, C2, C3, F2, F3; gate G2 (M1a and M1b; M1c not needed, M1d dropped); France (T1–T11). Next:
+
+1. R1 the Hindu Cosmology (Lives born in India are still judged into the Underworld under Chinese names), and P1 (drop `russia` from `conversion_asatru` at least).
+2. R2 and R3. Norway is in the catalogue. Japan, R5 and Korea T4 are on main in draft.

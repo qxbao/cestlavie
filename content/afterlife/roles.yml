@@ -6,9 +6,9 @@
 #
 # A Soul takes up a Role at Judgment when `entry` holds (it sees the Faith, Devotion, Deeds, age and the
 # Realm chosen). Every year the rank's `promote` / `demote` conditions are checked; the top rank has no
-# `promote` and is a reign. `travel` lists the rights of a rank: own (the Role's Realm), cosmology (the other
-# Realms of the Cosmology) and mortal (crossings into the mortal world). A reign ends by the Rebirth Gate,
-# by an Abide Pursuit of the top rank, or by overthrow (a forced Rebirth Gate).
+# `promote` and is a reign. `travel: [mortal]` is the right to cross into the mortal world; between Realms a
+# rank moves only by its own `offers` (an errand, keeping the Role; ADR 0022). A reign ends by accepting a
+# rebirth Offer, by the top rank's Offer to Abide (`abide`), or by overthrow (a forced Rebirth Gate).
 roles:
   - id: underworld_service
     cosmology: underworld
@@ -21,41 +21,42 @@ roles:
       - id: wandering
         name: Cô hồn lang thang
         text: Linh hồn không nơi nương tựa, bạn vất vưởng giữa làn sương mù chưa ai gọi tên; chỉ đến rằm tháng Bảy mới được về dương gian.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         promote: year >= 8 && soul.merit >= 40 && soul.essence >= 30
       - id: guard
         name: Quỷ sai canh giữ
         text: Bạn nhận cây đinh ba, đứng gác cổng bên cạnh Ngưu Đầu, Mã Diện.
-        travel: [own, cosmology]
         promote: year >= 20 && soul.merit >= 50 && soul.essence >= 35
         demote: soul.essence < 20
+      # From the collector up, a rung also needs quest lines finished (`quests`): a playtest of 2026-11-30 reached the
+      # top by waiting, merit at 100 from the 24th year.
       - id: collector
         name: Câu hồn sứ
-        text: Cầm thẻ đen, thẻ trắng của Hắc Bạch Vô Thường, bạn bắt đầu đi đón người sắp lìa đời.
-        travel: [own, cosmology, mortal]
-        promote: year >= 34 && soul.merit >= 62 && soul.essence >= 35
+        text: Cầm thẻ đen, thẻ trắng của Hắc Bạch Vô Thường, bạn bắt đầu đi đón người sắp lìa đời. Từ bậc này, muốn lên cao hơn thì phải làm xong những việc được giao, không chỉ chờ năm tháng.
+        travel: [mortal]
+        promote: year >= 34 && soul.merit >= 62 && soul.essence >= 35 && quests >= 2
         demote: soul.essence < 25
       - id: judge
         name: Phán quan
         text: Tay cầm bút son, trước mặt là sổ sinh tử. Từ nay nét bút của bạn định đoạt nơi người ta phải đến.
-        travel: [own, cosmology, mortal]
-        promote: year >= 50 && soul.merit >= 74 && soul.essence >= 30
+        travel: [mortal]
+        promote: year >= 50 && soul.merit >= 74 && soul.essence >= 30 && quests >= 3
         demote: soul.essence < 25
       - id: court_king
         name: Vua một điện
         text: Bạn lên ngôi vua một trong Mười điện, ngồi ngai đen giữa hàng quần thần.
-        travel: [own, cosmology, mortal]
-        promote: year >= 55 && soul.merit >= 86 && soul.essence >= 30
+        travel: [mortal]
+        promote: year >= 55 && soul.merit >= 86 && soul.essence >= 30 && quests >= 4
         demote: soul.essence < 20
       - id: tenth_king
         name: Chuyển Luân Vương
         text: Bạn ngự điện thứ mười, định đoạt từng linh hồn sẽ rẽ vào nẻo nào trong sáu nẻo luân hồi.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_judge", name: "Phân định sáu nẻo luân hồi", growth: { merit: 2, essence: -1 } }
           - { id: "reign_audit", name: "Duyệt lại các bản án oan", growth: { merit: 3, essence: -2 } }
           - { id: "reign_feast", name: "Mở tiệc cho quần thần", growth: { merit: -2, essence: 2 } }
-          - { id: "reign_abide", name: "An trú trên ngai", abide: true }
+        abide: { label: "An trú trên ngai" }
     reign:
       text: Bạn ngự điện thứ mười. Mọi linh hồn bước vào sáu nẻo luân hồi đều qua tay bạn; kẻ dòm ngó ngai vàng cũng bắt đầu rình rập.
       abide_text: Bạn ngồi lại trên ngai, mặc bánh xe luân hồi tự xoay vần chẳng cần ai đẩy. Bạn đã dứt khỏi vòng luân hồi.
@@ -240,6 +241,7 @@ roles:
       - id: hard_case
         name: Vụ án khó
         ranks: [judge]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: case
             status: reviewed
@@ -276,6 +278,7 @@ roles:
       - id: court_intrigue
         name: Mưu toan giữa các điện
         ranks: [court_king]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: neighbor
             status: reviewed
@@ -315,6 +318,7 @@ roles:
       - id: wheel_of_rebirth
         name: Bánh xe sáu nẻo
         ranks: [tenth_king]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: wheel
             status: reviewed
@@ -387,6 +391,7 @@ roles:
       - id: underworld_service_trade_heir
         name: Nghề cũ có người nối
         ranks: [judge]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: underworld_service_trade_call
             status: reviewed
@@ -408,6 +413,7 @@ roles:
       - id: underworld_service_wedding_ancestors
         name: Lễ gia tiên ngày cưới
         ranks: [court_king, tenth_king]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: underworld_service_wedding_invite
             status: reviewed
@@ -502,7 +508,7 @@ roles:
         title: Chủ nợ trước cổng
         text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trước cổng một ngôi nhà, một ông chủ nợ già đứng đợi, tay cầm tờ giấy nhàu ghi con số mà gia chủ có vẻ chẳng bao giờ trả nổi."
         figure_roles: [child, spouse, sibling, friend]
-        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng trước ông chủ nợ già, hai tay run run đếm từng đồng để trả món nợ mà bạn để lại lúc ra đi."
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng trước ông chủ nợ già, hai tay run run đếm từng đồng để trả một món nợ của gia đình."
         refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
         choices:
           - { id: "soften", label: "Thổi một cơn gió nhẹ, mong ông chủ nợ động lòng", text: "Ông hạ tờ giấy xuống, thở dài rồi bảo cứ trả dần cũng được.", effects: { merit: 2, karma: -1 } }
@@ -544,7 +550,7 @@ end_of_worlds:
   scene_text: "Ba cõi đang sụp đổ quanh bạn: trời đất, cõi âm và thiên giới tan thành ánh sáng. Giữa khoảng không ấy mở ra hai lối: hoặc vượt qua đại kiếp để bước vào vòng thế giới mới từ năm 1850, hoặc thừa lúc ba cõi tan rã mà buông hết ràng buộc, dứt khỏi luân hồi."
   cross:
     label: Vượt qua đại kiếp
-    text: Bạn bước qua ranh giới của ba cõi đang tan. Mở mắt ra, một thế giới mới đã khởi đầu, mang theo ký ức mờ nhòe về năm 2075 chưa từng tồn tại ở đây.
+    text: Bạn bước qua ranh giới của ba cõi đang tan. Mở mắt ra, một thế giới mới đã khởi đầu, mang theo ký ức mờ nhòe về năm 2150 chưa từng tồn tại ở đây.
   abide:
     label: Buông hết, dứt khỏi luân hồi
     text: Bạn buông mọi ràng buộc đúng lúc ba cõi tan rã. Không còn kiếp sau, chẳng còn cõi nào níu giữ, chỉ còn lại khoảng tĩnh lặng vô biên.

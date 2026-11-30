@@ -124,7 +124,8 @@ func TestKinClosesBetweenBatches(t *testing.T) {
 		Rules: []content.JudgmentRule{{Realm: realm}},
 	}}
 	court := bundle.Afterlife.Realm(realm)
-	court.Pursuits = []content.RealmPursuit{{ID: "wait", Default: true}, {ID: "rebirth", Gate: true}}
+	court.Pursuits = []content.RealmPursuit{{ID: "wait", Default: true}}
+	court.Moves, court.Abide, court.Rebirth = nil, nil, content.RebirthOffer{After: 1} // rebirth is offered in the first year
 	court.Gate = []content.GateOption{{ID: "nearby", Years: [2]int{1960, 1960}, Territories: []string{territory}}}
 	client, setToken, stop := startServerWithContent(t, bundle)
 	defer stop()
@@ -200,17 +201,27 @@ func TestKinClosesBetweenBatches(t *testing.T) {
 			if tc.closeAtGate {
 				setOther(tc.status)
 			}
-			gate, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{
-				LifeId: observer.LifeId, DecisionNo: observer.DecisionNo, AtYear: observer.Year, Main: "rebirth",
-			}))
-			if err != nil {
-				t.Fatal(err)
+			var gate *pb.LifeView
+			for range 5 { // the arrival card may come first; then the rebirth Offer of the first year
+				offered := advance(observer)
+				card := lastDecision(offered)
+				if card.GetEventId() == "offer:rebirth" {
+					gate = choose(offered.Life, "accept")
+					break
+				}
+				if card == nil {
+					t.Fatal("the Afterlife ran on without the rebirth Offer")
+				}
+				observer = choose(offered.Life, card.GetChoices()[0].GetId())
 			}
-			g := gate.Msg.Life.GetGate()
+			if gate == nil {
+				t.Fatal("the rebirth Offer never came")
+			}
+			g := gate.GetGate()
 			if g == nil || g.Forced || slices.ContainsFunc(g.Options, func(o *pb.GateOption) bool { return o.Id == content.LineageGateID }) {
 				t.Fatalf("expected a chosen Gate without the closed Soul's lineage: %v", g)
 			}
-			choose(gate.Msg.Life, "nearby") // replay must reach the same Gate after the recorded Kin update
+			choose(gate, "nearby") // replay must reach the same Gate after the recorded Kin update
 		})
 	}
 }

@@ -127,10 +127,11 @@ func TestLint(t *testing.T) {
 		{"event with a scene tag outside the vocabulary", "", "scene-unknown-tag", "unknown scene tag \"no_such_tag\""},
 		{"Imprint lasts too many Lives", "", "imprint-bad-lives", "lives 5 is outside [1,3]"},
 		{"Realm of an unknown Cosmology", "", "realm-unknown-cosmology", "unknown cosmology \"nowhere\""},
-		{"Afterlife Money crosses Cosmologies", "", "money-cross-cosmology", "spending option \"invalid_guide\": target must be another Realm of the same Cosmology"},
-		{"Realm Pursuit travels to an unknown Realm", "", "realm-travel-unknown", "travel to \"nowhere\" must lead to another Realm of the same Cosmology"},
+		{"Afterlife Money crosses Cosmologies", "", "money-cross-cosmology", "spending option \"invalid_guide\": target must be a Realm this Realm makes an Offer to"},
+		{"Realm Offer leads to an unknown Realm", "", "realm-travel-unknown", "move to \"nowhere\": must lead to another Realm of the same Cosmology"},
+		{"Sentence without a condition", "", "realm-sentence-no-when", "a Sentence needs a `when` and a text"},
 		{"Realm Pursuit grows an unknown stat", "", "realm-pursuit-bad-stat", "growth: unknown stat \"luck\""},
-		{"Rebirth Gate with fewer than two options", "", "gate-too-few-options", "needs at least 2 options"},
+		{"Rebirth Gate with fewer than two options", "", "gate-too-few-options", "needs at least 2 low options"},
 		{"Faith judged twice", "", "judgment-faith-twice", "Faith \"hindu\" already has judgment rules"},
 		{"Judgment sends to an unknown Realm", "", "judgment-unknown-realm", "\"nowhere\" is not a Realm of the Cosmology"},
 		{"Judgment rules without a fallback", "", "judgment-no-fallback", "the last rule must have no condition"},
@@ -142,13 +143,14 @@ func TestLint(t *testing.T) {
 		{"crossing for a Role without mortal travel rights", "", "role-crossing-no-mortal", "no rank with the \"mortal\" travel right"},
 		{"Role of an unknown Realm", "", "role-unknown-realm", "realm \"nowhere\" is not a Realm of the Cosmology"},
 		{"rank with an unknown travel right", "", "role-bad-travel-right", "unknown travel right \"teleport\""},
-		{"top rank cannot Abide", "", "role-top-no-abide", "the top rank needs a Pursuit that lets the Soul Abide"},
+		{"top rank cannot Abide", "", "role-top-no-abide", "the top rank needs the Offer to Abide on the throne"},
 		{"Territory default Faith is none", "testdata/world-bad-default-faith", "", "default_faith \"none\" must be a Faith other than none"},
 		{"brief of an unknown Territory", "", "brief-unknown-territory", "brief of unknown Territory \"atlantis\""},
 		{"brief of an unknown period", "", "brief-bad-period", "brief period \"1999-2001\" is not one of"},
 		{"brief fact without a source", "", "brief-no-source", "fact 0 has no source"},
 		{"card follows an unknown brief", "", "card-unknown-brief", "broken reference brief=\"atlantis/1900-1945\""},
 		{"card with an invalid status", "", "card-bad-status", "status \"done\" must be \"draft\", \"checked\" or \"reviewed\""},
+		{"choice id reserved by the action log", "", "choice-reserved-id", "is reserved for the action log"},
 		{"card without a status", "", "card-missing-status", "status \"\" must be \"draft\", \"checked\" or \"reviewed\""},
 		{"sensitive that is not a boolean", "", "card-bad-sensitive", "cannot unmarshal"},
 		{"scenario window starts in the fixed past", "", "scenario-bad-window", "the past up to 2025 is fixed"},
@@ -360,5 +362,23 @@ func TestRelease(t *testing.T) {
 	set(map[string]string{flagged.Key: "draft"})
 	if got, err := release(); err == nil || !strings.Contains(got, "review it in full") {
 		t.Fatalf("a flagged card must reopen its group in full, got err=%v\n%s", err, got)
+	}
+}
+
+func TestLintRejectsSpendWiderThanItsPlannedCard(t *testing.T) {
+	t.Parallel()
+	d := shipped(t)
+	raw := d.read("investment.yml")
+	// The matchmaker row plans love_arranged_matchmaker (ages 16–32) a year on; opening the row up to 45 would take
+	// the fee from Lives the card never reaches.
+	wider := bytes.Replace(raw, []byte(`age >= 18 && age <= 31 && alive.partner == 0`), []byte(`age >= 18 && age <= 45 && alive.partner == 0`), 1)
+	if bytes.Equal(raw, wider) {
+		t.Fatal("fixture did not widen the matchmaker row")
+	}
+	d.write("investment.yml", wider)
+	var report bytes.Buffer
+	want := `spend "seek_partner_matchmaker" is open at ages 18–45, but the card "love_arranged_matchmaker"`
+	if err := d.lint(&report); err == nil || !strings.Contains(report.String(), want) {
+		t.Fatalf("want %s, got %v\n%s", want, err, report.String())
 	}
 }

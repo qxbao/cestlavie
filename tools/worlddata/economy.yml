@@ -1,6 +1,17 @@
 # Rates are old units per one new unit. A rate marked estimated is a gameplay
 # convention for a change without a single applicable rate. See docs/data-sources.md.
 currencies:
+  joseon_mun: {unit: văn, symbol: văn}
+  korean_yang: {unit: lạng, symbol: lạng}
+  korean_empire_won: {unit: won, symbol: won}
+  colonial_korean_yen: {unit: yên, symbol: ¥}
+  soviet_korean_won: {unit: won, symbol: won}
+  north_korean_won_1947: {unit: won, symbol: won}
+  north_korean_won_1959: {unit: won, symbol: won}
+  north_korean_won: {unit: won, symbol: won}
+  south_korean_won_1945: {unit: won, symbol: won}
+  south_korean_hwan: {unit: hwan, symbol: hwan}
+  south_korean_won: {unit: won, symbol: ₩}
   vn_quan: {unit: 'quan tiền', symbol: 'quan'}
   indochinese_piastre: {unit: 'đồng bạc Đông Dương', symbol: 'p.'}
   drv_dong_1946: {unit: 'đồng Việt Nam Dân chủ Cộng hòa', symbol: 'đ'}
@@ -33,10 +44,29 @@ currencies:
   frf_germinal: {unit: 'franc Pháp', symbol: 'F'}
   frf: {unit: 'franc Pháp mới', symbol: 'F'}
   eur: {unit: 'euro', symbol: '€'}
+  jp_ryo: {unit: 'lượng (ryō)', symbol: '両'}
+  jpy: {unit: 'yên Nhật', symbol: '円', modern_symbol: '¥', symbol_since: 1946}
   norwegian_speciedaler: {unit: 'speciedaler Na Uy', symbol: 'Spd'}
   nok: {unit: 'krone Na Uy', symbol: 'kr'}
 
 currency_timelines:
+  korea_north:
+    - {year: 1850, id: joseon_mun, source: korean_currency}
+    - {year: 1892, id: korean_yang, source: korean_currency, rate: 100}
+    - {year: 1902, id: korean_empire_won, source: korean_currency, rate: 5}
+    - {year: 1910, id: colonial_korean_yen, source: korean_currency, rate: 1}
+    - {year: 1945, id: soviet_korean_won, source: korean_currency, rate: 1, estimated: true, rate_estimated: true}
+    - {year: 1947, id: north_korean_won_1947, source: korean_currency, rate: 1}
+    - {year: 1959, id: north_korean_won_1959, source: korean_currency, rate: 100}
+    - {year: 2009, id: north_korean_won, source: korean_currency, rate: 100, rate_estimated: true}
+  korea_south:
+    - {year: 1850, id: joseon_mun, source: korean_currency}
+    - {year: 1892, id: korean_yang, source: korean_currency, rate: 100}
+    - {year: 1902, id: korean_empire_won, source: korean_currency, rate: 5}
+    - {year: 1910, id: colonial_korean_yen, source: korean_currency, rate: 1}
+    - {year: 1945, id: south_korean_won_1945, source: korean_currency, rate: 1}
+    - {year: 1953, id: south_korean_hwan, source: korean_currency, rate: 100}
+    - {year: 1962, id: south_korean_won, source: korean_currency, rate: 10}
   vietnam_north: &vn_north
     - {year: 1850, id: vn_quan, source: vn_currency, estimated: true}
     - {year: 1885, id: indochinese_piastre, source: vn_currency, rate: 1, rate_estimated: true}
@@ -94,9 +124,14 @@ currency_timelines:
   norway:
     - {year: 1850, id: norwegian_speciedaler, source: no_currency}
     - {year: 1875, id: nok, source: no_currency, rate: 0.25}
+  japan:
+    - {year: 1850, id: jp_ryo, source: jp_currency, estimated: true}
+    - {year: 1871, id: jpy, source: jp_currency, rate: 1}
 
 # Estimated price levels in a continuous index (2010 = 100). Interpolation is log-linear.
 price_estimates:
+  korea_north: {1850: 0.0000018, 1900: 0.0000022, 1920: 0.0000045, 1940: 0.0000099, 1945: 0.000033, 1953: 0.00035, 1959: 0.00060, 1970: 0.00075, 1990: 0.006, 1996: 0.07, 2002: 0.8, 2008: 20, 2010: 100, 2025: 295, 2050: 685, 2075: 1590}
+  korea_south: {1850: 0.000002, 1900: 0.0000025, 1920: 0.000005, 1940: 0.000011, 1945: 0.000038, 1950: 0.003, 1953: 0.23, 1960: 0.66, 1970: 2.5, 1980: 12, 1990: 37, 2000: 67, 2010: 100, 2025: 140, 2050: 233, 2075: 387}
   norway: {1850: 1.34, 1855: 1.71, 1873: 1.84, 1875: 1.90, 1896: 1.52, 1913: 2.01, 1918: 4.84, 1920: 6.03, 1925: 4.89, 1933: 2.96, 1939: 3.49, 1945: 5.34, 1952: 7.27, 1960: 8.95, 1970: 13.9, 1980: 31.1, 1990: 64.9, 2000: 81.9, 2010: 100, 2015: 108.6, 2020: 121.8, 2025: 149.5, 2050: 245, 2075: 402}
   vietnam_north: &vietnam_north_prices {
     1850: 1.0963204322e-09, 1884: 1.14191589128e-09, 1885: 9.55163646809e-10, 1900: 9.07036757274e-10,
@@ -148,6 +183,7 @@ price_estimates:
   usa: {1850: 3.45, 1860: 3.55, 1865: 6.15, 1875: 5, 1890: 4.25, 1900: 3.65, 2025: 148, 2050: 243, 2075: 399}
   india: {1850: 0.24, 1875: 0.27, 1900: 0.32, 1913: 0.42, 1920: 0.86, 1933: 0.51, 1940: 0.67, 1944: 1.8, 1950: 2.5, 1960: 3.4, 1970: 6.8, 1980: 15, 1990: 24, 2000: 53, 2005: 64, 2010: 100, 2015: 145, 2020: 181, 2025: 231, 2050: 616, 2075: 1643}
   france: {1850: 0.042, 1873: 0.046, 1896: 0.040, 1913: 0.045, 1918: 0.11, 1920: 0.157, 1926: 0.21, 1930: 0.246, 1935: 0.19, 1938: 0.30, 1944: 1.0, 1945: 1.52, 1948: 4.2, 1950: 5.08, 1958: 8.0, 1960: 10.5, 1970: 14.3, 1980: 34.9, 1990: 62, 2000: 76, 2010: 100, 2015: 105, 2020: 108, 2025: 125, 2050: 205, 2075: 335}
+  japan: {1850: 0.004, 1859: 0.0045, 1867: 0.011, 1871: 0.012, 1880: 0.019, 1885: 0.014, 1900: 0.024, 1914: 0.033, 1919: 0.072, 1920: 0.075, 1931: 0.045, 1937: 0.058, 1940: 0.08, 1944: 0.12, 1945: 0.2, 1946: 0.9, 1947: 2.7, 1948: 6.3, 1949: 10.5, 1950: 11.3, 1955: 15, 1960: 18.5, 1965: 24, 1970: 32.7, 1975: 56, 1980: 75.9, 1985: 85, 1990: 92.9, 1995: 101, 2000: 104.4, 2005: 101.5, 2010: 100, 2015: 103.6, 2020: 105.4, 2025: 116, 2050: 150, 2075: 195}
 
 # Nominal yearly income per person in the named circulating unit. Sources and
 # the derivation of period estimates are documented in docs/data-sources.md.
@@ -209,6 +245,8 @@ us_price_observations:
 
 # Estimated employment fractions in agriculture, industry and services, in that order.
 employment_estimates:
+  korea_north: {1850: [0.86, 0.06, 0.08], 1945: [0.70, 0.18, 0.12], 1970: [0.44, 0.34, 0.22], 2000: [0.42, 0.27, 0.31], 2025: [0.38, 0.26, 0.36], 2075: [0.3, 0.25, 0.45]}
+  korea_south: {1850: [0.86, 0.06, 0.08], 1945: [0.77, 0.10, 0.13], 1960: [0.63, 0.11, 0.26], 1980: [0.34, 0.29, 0.37], 2000: [0.11, 0.28, 0.61], 2025: [0.05, 0.25, 0.70], 2075: [0.02, 0.20, 0.78]}
   norway: {1850: [0.65, 0.16, 0.19], 1900: [0.43, 0.25, 0.32], 1930: [0.32, 0.28, 0.40], 1950: [0.25, 0.32, 0.43], 1970: [0.13, 0.33, 0.54], 1990: [0.06, 0.25, 0.69], 2010: [0.03, 0.21, 0.76], 2025: [0.025, 0.20, 0.775], 2050: [0.020, 0.17, 0.81], 2075: [0.015, 0.15, 0.835]}
   vietnam: {1850: [0.90, 0.04, 0.06], 1900: [0.87, 0.05, 0.08], 1950: [0.83, 0.07, 0.10], 1975: [0.76, 0.11, 0.13], 1991: [0.73, 0.12, 0.15], 2000: [0.65, 0.13, 0.22], 2010: [0.49, 0.21, 0.30], 2020: [0.33, 0.30, 0.37], 2025: [0.26, 0.33, 0.41], 2050: [0.12, 0.32, 0.56], 2075: [0.06, 0.28, 0.66]}
   china: {
@@ -237,3 +275,4 @@ employment_estimates:
   usa: {1850: [0.64, 0.19, 0.17], 1900: [0.40, 0.27, 0.33], 1930: [0.22, 0.32, 0.46], 1950: [0.12, 0.34, 0.54], 1970: [0.05, 0.33, 0.62], 1991: [0.03, 0.26, 0.71], 2000: [0.02, 0.23, 0.75], 2010: [0.02, 0.17, 0.81], 2025: [0.02, 0.19, 0.79], 2050: [0.02, 0.17, 0.81], 2075: [0.01, 0.16, 0.83]}
   india: {1850: [0.80, 0.12, 0.08], 1900: [0.76, 0.12, 0.12], 1950: [0.72, 0.11, 0.17], 1970: [0.69, 0.13, 0.18], 1991: [0.64, 0.15, 0.21], 2000: [0.60, 0.16, 0.24], 2010: [0.51, 0.21, 0.28], 2020: [0.43, 0.25, 0.32], 2025: [0.44, 0.25, 0.31], 2050: [0.27, 0.28, 0.45], 2075: [0.14, 0.27, 0.59]}
   france: {1850: [0.52, 0.27, 0.21], 1900: [0.43, 0.30, 0.27], 1930: [0.36, 0.33, 0.31], 1950: [0.31, 0.35, 0.34], 1970: [0.13, 0.39, 0.48], 1991: [0.06, 0.29, 0.65], 2000: [0.04, 0.24, 0.72], 2010: [0.03, 0.22, 0.75], 2025: [0.025, 0.19, 0.785], 2050: [0.02, 0.17, 0.81], 2075: [0.015, 0.15, 0.835]}
+  japan: {1850: [0.75, 0.10, 0.15], 1900: [0.66, 0.14, 0.20], 1930: [0.50, 0.21, 0.29], 1950: [0.48, 0.22, 0.30], 1970: [0.19, 0.35, 0.46], 1991: [0.07, 0.34, 0.59], 2000: [0.05, 0.31, 0.64], 2010: [0.04, 0.25, 0.71], 2025: [0.03, 0.23, 0.74], 2050: [0.025, 0.21, 0.765], 2075: [0.02, 0.19, 0.79]}

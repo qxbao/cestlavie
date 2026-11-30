@@ -41,6 +41,22 @@ service LifeService {
   // GetHelpLines returns the help lines for a Territory (and the general ones) and which heavy tags show the box.
   // Public: static content, no account needed.
   rpc GetHelpLines(GetHelpLinesRequest) returns (GetHelpLinesResponse);
+  // The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
+  rpc GetImprintBook(GetImprintBookRequest) returns (GetImprintBookResponse);
+  // The Cycle map: where one Soul (life_id) or every Soul of the account (empty life_id) has been born, which Faiths
+  // it lived and which Realms it reached, and the rarest birthplace not yet met. Read from saved rows, no replay.
+  rpc GetCycleMap(GetCycleMapRequest) returns (GetCycleMapResponse);
+  // GetDailyLot previews today's Fate Lot (UTC day): the birth every player who draws it gets. Public: no account.
+  rpc GetDailyLot(GetDailyLotRequest) returns (GetDailyLotResponse);
+  // "What if": the three answers of the Life in progress (or just ended) that moved it most, each with the card's
+  // other choices; BranchSoul replays the Soul up to one of them, answers it otherwise and saves that as a new Soul.
+  rpc GetTurningPoints(GetTurningPointsRequest) returns (GetTurningPointsResponse);
+  rpc BranchSoul(BranchSoulRequest) returns (StartLifeResponse);
+  // The Cohort Chronicle: anonymous figures of other players' finished Lives born in the same Territory and decade.
+  rpc GetCohort(GetCohortRequest) returns (GetCohortResponse);
+  // Whether this account's closed Souls count in other players' cohorts (counted by default).
+  rpc GetCohortPrivacy(GetCohortPrivacyRequest) returns (CohortPrivacy);
+  rpc SetCohortPrivacy(CohortPrivacy) returns (CohortPrivacy);
 }
 
 enum LifeStatus {
@@ -141,6 +157,7 @@ message AfterlifeSpendOption {
   int64 price = 5;
   bool affordable = 6;
   int64 shortfall = 7; // what the Afterlife Money lacks for the price (0 when affordable)
+  string risk = 8; // low | medium | high | reckless: how likely the spending fails (the price is spent either way)
 }
 
 message MoneyAmount {
@@ -174,6 +191,7 @@ message Money {
   MoneyAmount debt = 13;
   bool lives_with_parents = 14; // no money of its own yet: net_worth is not shown, household_net_worth is the family situation
   MoneyAmount household_net_worth = 15; // the family's wealth while the Life is at home
+  MoneyAmount partner_income = 16; // the spouse's part of yearly_income (ADR 0023); income_rank stays the Life's own
 }
 
 message AssetHolding {
@@ -187,25 +205,34 @@ message BusinessHolding {
   string id = 1;
   string title = 2;
   bool dark = 3;
-  int32 size = 4;
+  reserved 4; // was the integer size, replaced by scale (ADR 0021)
+  reserved "size";
   double value = 5;
   double last_profit = 6;
   int32 staff = 7;
   int32 years = 8;
   double pledged = 9; // a loan pledged on the business
-  string stage = 10; // the name of its size
+  string stage = 10; // the name of its scale band
   string tone = 11; // "good" or "hard" after a year of either
   repeated BusinessAction actions = 12;
+  bool trouble = 13; // a failed closure roll: one more in a row closes it
+  double scale = 14; // 1 is a one-person shop; grows and shrinks by factors (ADR 0021)
+  double owner_share = 15; // the part the Life owns, 1 until a Funding round
+  double valuation = 16; // the whole business's worth; value is the Life's part of it
+  double fund = 17; // investors' money still in the business
+  bool venture = 18; // a Venture: can leap in scale and take Funding rounds
+  bool managed = 19; // a hired manager runs it
 }
 
 // Something the player can do with a running business; submit choice_id with Choose.
 message BusinessAction {
-  string verb = 1; // expand | hire | borrow | sell | heir.<child id> | close
+  string verb = 1; // expand | shrink | manage | borrow | sell | heir.<child id> | close
   string choice_id = 2;
   string title = 3;
   MoneyAmount amount = 4; // what it costs, or what it brings when gain
   bool gain = 5;
   bool enabled = 6;
+  string reason = 7; // why it cannot be used now; empty when enabled
 }
 
 // An amount shown on an engine card to compare against.
@@ -278,6 +305,7 @@ message SpendOption {
   bool taken = 17; // the row was already used this year (the job search runs once a year); show it disabled
   MoneyAmount shortfall = 18; // what the savings lack for the price of an unaffordable row (unset when affordable)
   bool confirm = 19; // ask for a second press before the spend goes through (a move, a divorce filing)
+  string locked = 20; // why the row is shown but cannot be used now (the business plan row at the cap)
 }
 
 message InvestmentView {
@@ -305,6 +333,8 @@ message ChoiceOption {
   MoneyAmount price = 6; // what the option costs, when it has a price
   bool ends_soul = 7; // the option closes the Soul (Abiding): auto mode never takes it
   JobOffer offer = 8; // an option of the job board: the job's rank, pay and the reason it is offered
+  // The person a dating, matchmaking or wedding option brings together with the Life: name, age, sex, work (ADR 0023).
+  Figure prospect = 9;
 }
 
 // One effect hint on an option: the expected direction of a stat or of money, weighted over the
@@ -354,12 +384,15 @@ message Picture {
   bool ghostly = 13; // crossing: the mortal scene tinted ghostly, the Soul translucent
   string costume = 14; // the dress of the Figures by Territory and era (a name of the web atlas)
   string focal = 15;   // a prop tag of the card shown at the centre of the diorama ("" = none)
+  string outfit = 16;  // the Life's work outfit (a name of the web atlas), "student" at school, "" otherwise
+  string trade = 17;   // the household trade: the Life's largest business id, else the family_trade fact value
 }
 
 message ScenePerson {
   string role = 1;
   int32 age = 2;
   string sex = 3; // "male" | "female"
+  string outfit = 4; // the outfit of the Figure's work, "student" at school, "" at home or retired
 }
 
 // PictureSoul describes the Soul as it appears in this Picture; empty ids describe a wandering spirit.
@@ -422,6 +455,10 @@ message Figure {
   bool twin = 15; // born in a pair with a sibling or a child (the family panel says "sinh đôi")
   bool estranged = 16; // the player has turned away from this Figure until a reconciliation
   bool best_friend = 17; // the best friend of childhood or the teens
+  string sex = 18; // "male" | "female"
+  string kin_label = 19; // a sibling's birth-order name, Northern style: "Anh cả", "Chị hai", "Em gái út" (ADR 0023)
+  string work = 20; // the work the Figure holds now (Vietnamese): a rank name, "Nội trợ", "Đi học"…; empty for a small child
+  bool ill = 21; // in a last illness (figures.kin.illness): the panel says "ốm nặng"
 }
 
 // A Life fact the Life holds (ADR 0012): a flag shows its own label, a fact with a value the label of that value.
@@ -441,6 +478,8 @@ message PursuitInfo {
   string matters = 7;       // the stats and Skills that count, e.g. "Tri thức, Học vấn"
   string group = 8;         // the kind it is listed under in the picker
   string locked_reason = 9; // why it cannot be taken now; empty when open
+  reserved 10;              // was gate: Afterlife Pursuits no longer lead to the Rebirth Gate (ADR 0022)
+  reserved "gate";
 }
 
 // Something the Life did, recorded neutrally for the Faith to interpret at Judgment.
@@ -629,6 +668,7 @@ message GateOption {
 message GateView {
   bool forced = 1;
   repeated GateOption options = 2;
+  string grade = 3; // the Afterlife Record's grade: low, middle or high (ADR 0022)
 }
 
 message ImprintView {
@@ -637,6 +677,112 @@ message ImprintView {
   string text = 3;
   string kind = 4; // positive | negative | mixed
   int32 left = 5;  // Lives it still lasts
+  repeated ImprintEffect effects = 6;
+  string from = 7;   // where it was gained: a Realm's name; empty when the Soul started with it
+  int32 life_no = 8; // the Life whose Afterlife gave it (0 = the Soul started with it)
+}
+
+// ImprintEffect is one thing an Imprint does; the client words it with its own names.
+message ImprintEffect {
+  // start_stat (key: stat, value: delta at birth), start_skill (key: Skill), money (value: tenths of a median income
+  // year), skill_growth (key: Skill, value: percent), heat (percent), mortality (percent), temperament (key),
+  // gift (key: Skill), wipe_memory, card_weight_anomaly (value: percent), card_weight_pursuit (key: the Pursuit's name),
+  // card_weight_scene (key: scene tag), gate_option (key: the option's label).
+  string kind = 1;
+  string key = 2;
+  int32 value = 3;
+}
+
+message GetCohortRequest {
+  string territory = 1;
+  int32 birth_year = 2; // its decade is the cohort
+}
+message GetCohortResponse {
+  int32 lives = 1;        // finished Lives of other players in the cohort (0: too few to show, see min_lives)
+  int32 median_age = 2;   // their median age at death
+  repeated CycleCount realms = 3; // the Realms their Judgments chose most, at most three
+  int32 decade = 4;       // the cohort's first year (1930 for 1930–1939)
+}
+message GetCohortPrivacyRequest {}
+message CohortPrivacy {
+  bool private = 1;
+}
+
+message GetTurningPointsRequest {
+  string life_id = 1;
+}
+message GetTurningPointsResponse {
+  repeated TurningPoint points = 1; // at most three, in the order they happened
+}
+message TurningPoint {
+  int32 action = 1;  // the answer's index in the action log (BranchSoul's cut)
+  int32 age = 2;
+  string title = 3;  // the card
+  string label = 4;  // the answer given
+  repeated ChoiceOption others = 5; // the other choices of the card
+}
+message BranchSoulRequest {
+  string life_id = 1;
+  int32 action = 2;
+  string choice_id = 3; // one of the card's other choices
+}
+
+message GetDailyLotRequest {}
+message GetDailyLotResponse {
+  string day = 1; // YYYY-MM-DD, UTC
+  int32 birth_year = 2;
+  string territory_name = 3;
+}
+
+message KarmaLine {
+  string kind = 1;
+  string text = 2;
+  bool past = 3; // made in an earlier Life
+}
+
+message GetCycleMapRequest {
+  string life_id = 1; // one Soul; empty: every Soul of the account
+}
+message GetCycleMapResponse {
+  int32 lives = 1;                          // Lives counted
+  repeated string periods = 2;              // the period labels, the columns of every Territory row
+  repeated CycleTerritory territories = 3;  // every Territory, in world order
+  repeated CycleCount faiths = 4;           // Faith ids (the client names them) with the Lives of each (the Faith a Life ended with)
+  repeated CycleCosmology cosmologies = 5;  // every Cosmology with every Realm, reached or not
+  string rarest = 6;                        // one Vietnamese line naming the rarest unmet birthplace ("" when none is left)
+  string rarest_territory = 7;              // the Territory id and period index of that cell, to mark it
+  int32 rarest_period = 8;
+}
+message CycleTerritory {
+  string id = 1;
+  string name = 2;
+  repeated int32 lives = 3; // Lives born here in each period (same order as periods)
+}
+message CycleCount {
+  string id = 1;
+  string name = 2;
+  int32 count = 3;
+}
+message CycleCosmology {
+  string id = 1;
+  string name = 2;
+  repeated CycleCount realms = 3; // count: the Lives whose Afterlife reached the Realm
+}
+
+message GetImprintBookRequest {}
+message GetImprintBookResponse {
+  repeated ImprintBookEntry imprints = 1;
+}
+message ImprintBookEntry {
+  string id = 1;
+  string name = 2;
+  string kind = 3;
+  int32 lives = 4;
+  string hint = 5;     // how it is gained
+  bool met = 6;        // the account's Souls have received it: its text and effects are shown
+  bool pickable = 7;   // a new Soul may start with it once met
+  string text = 8;     // empty until met
+  repeated ImprintEffect effects = 9; // empty until met
 }
 
 // Identity is the birth identity of one Life.
@@ -684,6 +830,15 @@ message LifeView {
   RealmView realm = 25;   // set in the afterlife and gate stages
   GateView gate = 26;     // set in the gate stage
   repeated ImprintView imprints = 27; // the Imprints held (at most 3)
+  // The Karma Ledger (ADR 0028): the open debts the player remembers, and how many of earlier Lives were forgotten
+  // (Meng Po's soup); a forgotten debt still comes due.
+  repeated KarmaLine karma = 63;
+  int32 karma_forgotten = 64;
+  // The UTC day (YYYY-MM-DD) of the daily Fate Lot that started the Soul; empty for any other Soul.
+  string lot_day = 65;
+  // The birth page's rarity line: in the birth year, about one in birth_one_in of the world's newborns was born in the Life's
+  // Territory of birth (world_births.yml over the Territory's births); 0 when unknown.
+  int32 birth_one_in = 66;
   ImprintView arriving_imprint = 28; // the fourth Imprint, awaiting the drop-one choice
   int32 lives_lived = 29; // Lives started so far, the current one included
   int32 memory = 30;      // the shared past-life memory the Soul carries
@@ -691,6 +846,7 @@ message LifeView {
   repeated QuestLogEntry quests = 32; // the quest log of the Afterlife
   repeated Figure living = 33;  // the descendants and old enemies of the dead Life, in the Afterlife
   bool starving = 34;            // no living descendant remembers the Soul and its Veneration is gone
+  string starving_text = 62;     // the panel's line while starving, in the words of the Soul's Cosmology (Vietnamese)
   int32 heirs = 35;              // living descendants
   int32 kalpa = 36;              // the Kalpa the Soul lives in (1 = the first)
   repeated string scenarios = 37; // names of the World Line scenarios the Life lived through so far
@@ -752,7 +908,7 @@ message CreateGuestSoulResponse {
 }
 
 message StartLifeRequest {
-  // 0 = the engine draws the year uniformly over the World range (1850–2075).
+  // 0 = the engine draws the year uniformly from the first timeline year to world.yml last_birth (1850–2026); a later year is refused.
   int32 birth_year = 1;
   // Empty = the engine draws the Territory by the real births of the birth year.
   string territory = 2;
@@ -762,6 +918,11 @@ message StartLifeRequest {
   string country = 4;
   // "Bớt cảnh nặng": the Soul starts with heavy-tagged cards and Moments skipped. Recorded in the action log.
   bool gentle = 20;
+  // An Imprint the new Soul starts with: one the account has met and that can be picked (the Imprint Book, ADR 0022).
+  string imprint = 21;
+  // The daily Fate Lot: the seed, birth year and Territory of today's lot (UTC day), the same for every player.
+  // birth_year, territory, country and imprint must be empty; the name and gentle still apply.
+  bool daily_lot = 22;
 }
 message StartLifeResponse {
   LifeView life = 1;
@@ -853,12 +1014,13 @@ message SoulSummary {
   string status = 2; // running | dissolved | abided
   string stage = 3;  // where the Soul is in its cycle (see LifeView.stage)
   int32 lives_lived = 4;
-  int32 birth_year = 5; // of the first Life
+  int32 birth_year = 5; // of the Life the Soul lives now, or lived last (the first Life for rows saved before 2026-12)
   string territory_name = 6;
   string updated_at = 7; // RFC 3339
   // A running Soul made with older content: it cannot be played on; it can be restarted or deleted.
   bool outdated = 8;
   string name = 9; // the character the Soul is living now, or lived last
+  bool branch = 10; // a "what if" branch of another Soul
 }
 message ListSoulsRequest {}
 message ListSoulsResponse {
@@ -891,6 +1053,7 @@ message ChronicleLife {
   repeated string scenarios = 13; // names of the World Line scenarios the Life lived through
   Identity identity = 14;
   repeated Deed afterlife_deeds = 15;
+  string territory = 16; // the Territory id of birth (the cohort reads it)
 }
 message ChronicleSoul {
   string life_id = 1;
@@ -899,6 +1062,9 @@ message ChronicleSoul {
   repeated ChronicleLife lives = 4;
   int32 kalpa = 5; // the Kalpa the Soul was in when it closed
   repeated KeptMoment kept_moments = 6; // starred Moments of every Life, leading each Life's record
+  // The Soul's Marks ("Dấu ấn"): lines about the whole Cycle (born in many lands, crossed a Kalpa, reached both a
+  // heaven and a hell…), in Vietnamese. A record, never a score: nothing counts towards anything.
+  repeated string marks = 7;
 }
 message GetChronicleRequest {}
 message GetChronicleResponse {

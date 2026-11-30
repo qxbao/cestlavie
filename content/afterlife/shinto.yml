@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Shinto (unit R5 of docs/content-plan.md, decided 2026-11-30: a Faith of its own). Until now a Japanese Life of the
+# kami was folded into folk and judged into the Underworld – Six Paths under Chinese names.
+# Source note: the Kojiki and Nihon shoki myths as commonly retold, and the folk ancestor belief described by
+# Yanagita Kunio (Senzo no hanashi, 1946). Death is impurity (kegare): the newly dead go down to Yomi, the dark land
+# under the earth whose entrance Izanagi sealed with a boulder. The rites of the living (offerings at the household
+# altar, the memorial years, the summer return of the dead) wash the impurity away, and over some thirty-three years
+# the spirit loses its own name and joins the ancestral spirit of the house, which dwells on the mountain above the
+# village and comes down to the fields each spring. A spirit nobody tends, or one torn from life by violence, does
+# not settle: it wanders and may turn vengeful until a pacifying rite (chinkon) calms it. Tokoyo is the land beyond
+# the sea where nothing ages, from which the gods of good fortune come. The kami themselves are never drawn: they are
+# light, wind and the sound of a bell. Deeds are read neutrally and Devotion stands for sincerity (makoto) and the
+# rites, as in the other Cosmologies (ADR 0002). No Afterlife Money (Veneration models the offerings) and no Role
+# ladder yet. The war dead enshrined as kami are left out on purpose.
+cosmologies:
+  - id: shinto
+    name: Thần đạo – Yomi và Núi Tổ Tiên
+    stats:
+      - { id: tama, name: Hồn khí, start: 70 }
+      - { id: makoto, name: Lòng thành, start: 30 }
+      - { id: kegare, name: Ô uế, start: 40 }
+    vital: tama
+    # The Afterlife Record (ADR 0022): a high grade opens 3 Gate options, a middle 2, a low 1.
+    grades: { high: "soul.makoto >= 60 && soul.kegare <= 25 || peak >= 4", middle: "soul.makoto >= 35 && soul.kegare <= 45 || peak >= 2" }
+    second_death_text: Hồn khí tan như sương sớm trên mặt ruộng. Một cơn gió thổi qua, cuốn bạn đi trước khi kịp quay đầu nhìn lại.
+    gate_text: Một cánh cổng gỗ đỏ hiện ra giữa sương mù. Bên kia cổng vẳng tiếng chuông gió và tiếng khóc chào đời của một đứa trẻ.
+    second_death_imprint: shattered
+
+realms:
+  # Yomi: where the newly dead go down, still carrying the impurity of death.
+  - id: yomi
+    cosmology: shinto
+    name: Yomi – Hoàng Tuyền
+    text: Cõi đất tối dưới lòng núi, lối lên bị chặn bằng một tảng đá lớn. Hồn người mới mất còn mang ô uế của cái chết, ngồi trong bóng tối chờ lễ cúng của người nhà rửa sạch.
+    imprint: penance_mark
+    pursuits:
+      - { id: "yom_wait", name: "Ngồi chờ trong bóng tối", default: true, growth: { kegare: -2, tama: -1 } }
+      - { id: "yom_remember", name: "Nhớ lại những ngày còn sống", growth: { makoto: 1, kegare: -1 }, meets: [{ role: friend, chance: 0.08 }] }
+      - { id: "yom_altar", name: "Lắng nghe tiếng vỗ tay trước bàn thờ nhà", growth: { tama: 1, kegare: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "yom_grudge", name: "Oán giận người còn sống", growth: { kegare: 2, tama: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
+    rebirth: { when: "soul.kegare <= 30" }
+    moves:
+      - { to: ancestral_mountain, kind: offer, when: "soul.kegare <= 15 && soul.makoto >= 40", label: "Lên Núi Tổ Tiên", text: "Lễ cúng của con cháu đã rửa sạch ô uế. Từ trên núi, các bậc tổ tiên gọi bạn lên ngồi cùng." }
+      - { to: tokoyo, kind: offer, when: "soul.kegare <= 20 && soul.tama >= 60", after: 5, label: "Theo con thuyền ra biển", text: "Một con thuyền nhỏ không người chèo ghé vào bờ sông ngầm, chờ đưa bạn ra Tokoyo, vùng đất bên kia biển." }
+      - { to: lost_spirits, kind: sentence, when: "soul.kegare >= 70", text: "Ô uế đè nặng tới mức bạn lạc khỏi lối của người chết. Bạn trôi lên mặt đất, thành một hồn vất vưởng." }
+    gate_options:
+      - &jp_fishers
+        id: jp_tohoku_fishers
+        label: Một gia đình ngư dân ở bờ biển Tohoku
+        cost_text: Cái giá là biển động và những mùa cá thất bát.
+        years: [1850, 2026]
+        territories: [japan]
+        start: { money: -0.3 }
+      - &jp_tenants
+        id: jp_niigata_tenants
+        label: Một gia đình tá điền trồng lúa ở Niigata
+        cost_text: Cái giá là nửa vụ lúa phải nộp cho chủ đất.
+        years: [1850, 1946]
+        territories: [japan]
+        start: { money: -0.4, health: -1 }
+      - &jp_factory
+        id: jp_osaka_factory
+        label: Một gia đình công nhân ở khu nhà máy Osaka
+        cost_text: Cái giá là ca làm dài và căn nhà thuê chật chội.
+        years: [1890, 1990]
+        territories: [japan]
+        start: { money: -0.2 }
+  # The restless dead: no one tends them, or a violent death tore them from life.
+  - id: lost_spirits
+    cosmology: shinto
+    name: Chốn Lạc Hồn – Nơi hồn vất vưởng
+    text: Những con đường làng lúc chạng vạng, nơi ranh giới giữa người sống và người chết mỏng như tờ giấy dán cửa. Những hồn không ai thờ cúng lảng vảng ở đây, chẳng lên được núi, cũng chẳng về được Yomi.
+    pursuits:
+      - { id: "los_linger", name: "Lảng vảng quanh nơi mình mất", default: true, growth: { kegare: -1, tama: -1 } }
+      - { id: "los_dreams", name: "Ghé vào giấc mơ của người quen cũ", growth: { makoto: 1, tama: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "los_shrine", name: "Nương náu ở một miếu nhỏ ven đường", growth: { kegare: -2 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "los_omens", name: "Gieo điềm dữ cho kẻ từng hại mình", growth: { kegare: 2, tama: 1 }, meets: [{ role: enemy, chance: 0.1 }] }
+    rebirth: { when: "soul.kegare <= 30" }
+    moves:
+      - { to: yomi, kind: offer, when: "soul.kegare <= 50", after: 3, label: "Theo lễ trấn hồn về Yomi", text: "Ở ngôi đền làng, một lễ trấn hồn được cử hành cho những người chết không yên. Tiếng chuông gọi bạn về đúng lối của người đã khuất." }
+    gate_options:
+      - id: jp_chikuho_miners
+        label: Một gia đình thợ mỏ than ở Chikuho, Kyushu
+        cost_text: Cái giá là bụi than trong phổi và những vụ sập hầm.
+        years: [1890, 1970]
+        territories: [japan]
+        start: { money: -0.3, health: -2 }
+      - id: jp_tannery_family
+        label: Một gia đình làm nghề thuộc da ở rìa thị trấn
+        cost_text: Cái giá là những cánh cửa đóng lại vì gốc gác của bạn.
+        years: [1850, 1970]
+        territories: [japan]
+        standing: caste
+        start: { money: -0.3, relations: -2 }
+      - *jp_tenants
+  # Tokoyo: the land beyond the sea where nothing ages.
+  - id: tokoyo
+    cosmology: shinto
+    name: Tokoyo – Thường Thế
+    text: Một vùng đất bên kia biển, nơi mùa xuân không bao giờ tàn và chẳng ai già đi. Cây cam vàng trĩu quả quanh năm; sóng vỗ vào bờ cát trắng mà không cuốn đi thứ gì.
+    imprint: blessing
+    pursuits:
+      - { id: "tok_shore", name: "Dạo trên bờ biển không có mùa đông", default: true, growth: { tama: 1, makoto: 1 } }
+      - { id: "tok_fruit", name: "Hái quả cam vàng của Tokoyo", growth: { tama: 2, makoto: -1 } }
+      - { id: "tok_homeward", name: "Ngóng về phía quê nhà", growth: { makoto: 2, tama: -1 }, meets: [{ role: friend, chance: 0.12 }] }
+    moves:
+      - { to: ancestral_mountain, kind: offer, when: "soul.makoto >= 60", label: "Về Núi Tổ Tiên", text: "Gió mùa xuân thổi từ đất liền ra, mang theo khói hương của nhà bạn. Các bậc tổ tiên trên núi gọi bạn về." }
+    gate_options:
+      - id: jp_okinawa_fishers
+        label: Một gia đình đánh cá ở Okinawa
+        cost_text: Cái giá là những mùa bão và một hòn đảo xa trung tâm.
+        years: [1850, 2026]
+        territories: [japan]
+        start: { money: -0.2, happiness: 1 }
+      - id: jp_hawaii_cane
+        label: Một gia đình người Nhật làm đồn điền mía ở Hawaii
+        cost_text: Cái giá là nắng gắt trên ruộng mía và tiếng quản đốc quát tháo.
+        years: [1890, 1940]
+        territories: [usa]
+        start: { money: -0.3 }
+      - *jp_fishers
+  # The ancestral mountain: purified spirits watch over the house and come down to the fields each spring.
+  - id: ancestral_mountain
+    cosmology: shinto
+    name: Núi Tổ Tiên – Nơi tổ linh ngự
+    text: Một ngọn núi phủ tuyết phía trên làng cũ. Các bậc tổ tiên đã rửa sạch ô uế ngồi đây, nhìn xuống mái nhà con cháu; mỗi mùa xuân, họ theo dòng suối xuống giữ ruộng lúa.
+    imprint: blessing
+    pursuits:
+      - { id: "anc_watch", name: "Dõi theo con cháu từ trên núi", default: true, growth: { makoto: 1, tama: 1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "anc_fields", name: "Theo dòng suối xuống giữ ruộng mùa xuân", growth: { tama: 2, makoto: -1 } }
+      - { id: "anc_elders", name: "Ngồi cùng các bậc tổ tiên", growth: { makoto: 2 }, meets: [{ role: friend, chance: 0.12 }] }
+    moves:
+      - { to: tokoyo, kind: offer, after: 10, label: "Ra Tokoyo", text: "Một con thuyền nhỏ đợi ở cửa sông dưới chân núi, sẵn sàng đưa bạn ra vùng đất bên kia biển." }
+    abide: { when: "soul.makoto >= 85 && soul.kegare <= 10", label: "Hòa vào thần hộ mệnh của dòng họ" }
+    abide_text: Bạn thôi nhớ tên mình. Cái tôi hòa vào tổ linh của cả dòng họ, thành cơn gió đầu xuân thổi qua ruộng lúa và mái nhà con cháu. Bạn rời khỏi vòng tái sinh.
+    gate_options:
+      - id: jp_tokyo_salaried
+        label: Một gia đình nhân viên công ty ở ngoại ô Tokyo
+        cost_text: Cái giá là những chuyến tàu đông nghẹt mỗi sáng.
+        years: [1960, 2026]
+        territories: [japan]
+        start: { happiness: -1 }
+      - *jp_fishers
+      - id: jp_shrine_keepers
+        grade: middle
+        label: Một gia đình giữ đền thờ làng ở vùng núi Nara
+        cost_text: Cái giá là một đời gắn với ngôi đền và lễ hội của làng.
+        years: [1850, 2026]
+        territories: [japan]
+        start: { happiness: 2 }
+      - id: jp_osaka_rice_merchants
+        grade: high
+        skills: { commerce: 5 }
+        label: Một gia đình buôn gạo ở Osaka
+        cost_text: Cái giá là sổ sách phải giữ cho đúng từng đồng.
+        years: [1850, 1940]
+        territories: [japan]
+        start: { money: 0.5 }
+
+judgment:
+  - cosmology: shinto
+    faiths: [shinto]
+    rules:
+      # "Until seven, a child belongs to the kami": a small child returns to the land beyond the sea.
+      - when: "age < 7"
+        realm: tokoyo
+        text: Bạn ra đi khi còn chưa tới bảy tuổi, lúc đứa trẻ còn thuộc về thần linh. Một con thuyền nhỏ đưa bạn ra Tokoyo, nơi chẳng ai phải lớn lên trong đau khổ.
+      # A violent, untimely death leaves a restless spirit until it is pacified.
+      - when: 'age < 40 && death_cause in ["homicide", "war", "battle"]'
+        realm: lost_spirits
+        text: Cái chết tới quá đột ngột và dữ dội. Hồn bạn chưa kịp rời khỏi nơi mình ngã xuống, cứ lảng vảng ở đó chờ một lễ trấn hồn.
+      - when: "devotion >= 70 && deeds.charity + deeds.devotion + deeds.service >= 3 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud <= 1"
+        realm: ancestral_mountain
+        text: Bạn sống thành thật, giữ lễ với tổ tiên và tận tụy với người quanh mình. Ô uế của cái chết rửa sạch rất nhanh, các bậc tổ tiên đón bạn lên núi.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 5 && devotion < 50"
+        realm: lost_spirits
+        text: Những việc bạn làm khi còn sống để lại nhiều oán hận. Ô uế bám chặt tới mức bạn không tìm được lối xuống Yomi, đành lang thang giữa hai cõi.
+      # Assisted dying (ADR 0013 decision 10): Shinto has no doctrine against it; the Soul is judged like any other.
+      - realm: yomi
+        text: Như phần đông người chết, bạn còn mang ô uế của cái chết. Bạn xuống Yomi, ngồi chờ lễ cúng của người nhà rửa sạch dần.

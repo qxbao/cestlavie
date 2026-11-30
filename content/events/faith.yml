@@ -32,7 +32,7 @@
   title: Lời mời theo Phật
   text: Một vị sư ghé qua vùng bạn ở, ngỏ lời mời tìm hiểu giáo lý nhà Phật.
   when: "age >= 16 && faith != 'buddhist'"
-  once: true
+  still: "faith != 'buddhist' && !in_prison" # also planned by the spend row "Xin quy y Tam bảo"
   weight: 0.5
   choices:
     - id: follow
@@ -54,7 +54,7 @@
       label: Từ chối lời mời
       outcomes:
         - weight: 1
-          text: Bạn khéo léo khước từ, vẫn giữ trọn đức tin cũ.
+          text: Bạn khéo léo khước từ, vẫn sống theo lẽ mình tin.
           effects: { devotion: 2 }
 
 - id: conversion_christian
@@ -87,7 +87,7 @@
       label: Từ chối
       outcomes:
         - weight: 1
-          text: Bạn lịch sự từ chối, giữ vững niềm tin vốn có.
+          text: Bạn lịch sự từ chối, vẫn sống theo lẽ mình tin.
           effects: { devotion: 2 }
 
 - id: atheism_doubt

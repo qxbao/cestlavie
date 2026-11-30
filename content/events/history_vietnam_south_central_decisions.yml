@@ -333,6 +333,7 @@
           text: "Cụ được đưa lên chỗ cao. Gạo nhà bạn ướt một nửa."
           effects: { relations: 3, money: -0.2 }
           deeds: [service]
+          karma: { add: saved_a_life }
     - id: third
       label: "Chuyển gạo lên gác rồi vội sang giúp"
       outcomes:
@@ -453,7 +454,7 @@
   scene: [village, rain]
   title: "Đường tới lớp trên đồi"
   text: "Nhà bạn ở vùng đất mới trên cao nguyên. Lớp học xa, đường đất đỏ sau mưa rất trơn."
-  when: 'year >= 1980 && year <= 2000 && age >= 6 && age <= 14 && polity in ["rvn", "srv"]'
+  when: 'year >= 1980 && year <= 2000 && age >= 6 && age <= 14 && polity in ["rvn", "srv"] && residence == "rural" && in_school'
   weight: 8
   once: true
   choices:

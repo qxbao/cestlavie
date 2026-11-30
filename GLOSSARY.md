@@ -31,19 +31,35 @@ The permanent end of a Soul, which happens only when the player deliberately cho
 _Avoid_: game over, true death
 
 **Abiding** (An trú):
-The permanent end of a Soul chosen by the player by staying in a Realm forever; together with Dissolution, one of the two ways a Cycle closes.
+The permanent end of a Soul that accepts the offer to stay in a Realm forever (or on a throne); together with Dissolution, one of the two ways a Cycle closes.
 _Avoid_: win, good ending
 
 **Rebirth Gate** (Cửa luân hồi):
-A way out of a Realm into the next Life; some are chosen by the Soul, some are forced on it.
+A way out of a Realm into the next Life. The Soul never opens it at will: it opens when the Soul accepts an offer of rebirth, or is forced on it. Its options set where the next Life starts.
 _Avoid_: respawn
+
+**Offer** (Lời mời):
+The Afterlife proposing a step to a Soul (rebirth, a better Realm, Abiding) that the Soul may accept or decline; a declined Offer comes again later.
+_Avoid_: invite event, quest
+
+**Sentence** (Lệnh đày):
+A forced move of a Soul from one Realm to another, which it cannot refuse.
+_Avoid_: teleport, punishment event
+
+**Afterlife Record** (Hành trạng):
+What a Soul's Afterlife amounted to (where it ended, how it stood, how high it rose, whether it left willingly), which decides the options of its Rebirth Gate.
+_Avoid_: afterlife score, grade
+
+**Imprint Book** (Sổ dấu ấn):
+The list of every Imprint, showing those an account has met in full and the others only by a hint of how they are gained.
+_Avoid_: codex, collection
 
 **Afterlife Role** (Vai trò):
 A position a Soul holds in the Afterlife (hungry ghost, demon, soul-collector, Judge, Yama, Valkyrie…) with a rank ladder, travel rights between Realms and the mortal world, and its own quest lines.
 _Avoid_: class, job, afterlife career
 
 **End of the Three Worlds** (Diệt vong tam giới):
-The event at the last year of the timeline that ends the mortal world, the Afterlife and the heavens together; it moves when the timeline is extended.
+The event at the last year of the timeline (2150) that ends the mortal world, the Afterlife and the heavens together; it moves when the timeline is extended.
 _Avoid_: apocalypse, game over
 
 **Kalpa** (Đại kiếp):
@@ -51,12 +67,40 @@ One turn of the whole world from 1850 to the End of the Three Worlds; when it en
 _Avoid_: season, reset, new game
 
 **Cosmology** (Vũ trụ quan):
-The set of Realms and shared rules that one or more Faiths share (Underworld – Six Paths, Abrahamic, Norse).
+The set of Realms and shared rules that one or more Faiths share (Underworld – Six Paths, Abrahamic, Norse, Judaism, Hinduism, Shinto).
 _Avoid_: world, pantheon
 
 **Veneration** (Phụng tự):
 Worship and prayers by living descendants for the deceased, which become a resource for the Soul in the Afterlife.
 _Avoid_: descendant buff
+
+**Mark** (Dấu ấn):
+A plain line about a closed Soul's whole Cycle in the Chronicle ("Đã chào đời ở 4 vùng đất khác nhau"); a record, never a score or an unlock.
+_Avoid_: achievement, badge, trophy
+
+**Cohort** (Đồng lứa):
+Other players' finished Lives born in the same Territory and decade, shown only as anonymous figures (five Lives at least; an account may opt out).
+_Avoid_: leaderboard, ranking
+
+**Rite** (Lễ giỗ, bổn phận họ hàng):
+A yearly duty of kin where ancestors are honoured (a death anniversary, the clan fund): a small cost and a line each year, or Relations lost while neglected (ADR 0029).
+_Avoid_: tax, subscription
+
+**Branch** (Nhánh rẽ):
+A Soul made from another Soul's log, cut at one answered card and answered otherwise ("what if"); the original is untouched.
+_Avoid_: undo, rewind save, fork
+
+**Fate Lot** (Quẻ ngày):
+The one seed a UTC day shares among all players: every Soul started from it begins as the same person, in the same year and place.
+_Avoid_: daily challenge, seed of the day
+
+**Karma Ledger** (Nợ ân oán):
+The debts and favours a Soul carries between Lives, each tied to a person (a betrayed friend, a saviour, a life taken); one comes due in a later Life as a card about someone of that Life, and its answer settles it (ADR 0028).
+_Avoid_: karma points, morality score
+
+**Cycle map** (Dấu chân luân hồi):
+Where a Soul, or every Soul of an account, has been born (Territory × period), which Faiths it lived and which Realms it reached. A record to look at, never a score.
+_Avoid_: achievements, completion, progress
 
 **Chronicle** (Biên niên sử):
 The archive of Souls that have Dissolved or Abided, together with their whole Cycle.
@@ -83,6 +127,10 @@ _Avoid_: karma, morality points, sin
 A small passive line of everyday life with no choice (a card from `content/moments/` or a system line built from data); one to three a year fill the ledger between decision cards.
 _Avoid_: flavour text, filler, random event
 
+**Passage card** (Chặng đời):
+A card for a rite of passage that every Life in its window meets (a school entrance, an entrance exam), marked `salience: passage` and `once`: it comes in the first year its `when` holds, without the yearly event-chance roll; a failure may plan the same card again (a **retake**, *thi lại*), which comes back while the card's `when` and `still` hold (ADR 0020).
+_Avoid_: forced card, weight-10000 card, milestone (a Pursuit milestone is something else)
+
 **Heavy tag** (cảnh nặng):
 A label on a card or Moment (`heavy: [suicide, sexual_violence, violence, drugs, abuse, death_of_child]`) naming a hard subject it touches. The "Bớt cảnh nặng" setting of a Soul skips every heavy-tagged card; help lines show beside some tags and shares leave out others (`content/safety.yml`).
 _Avoid_: trigger warning, NSFW flag
@@ -96,7 +144,7 @@ A multi-axis summary of a Life (wealth, power, longevity, happiness, lineage, hi
 _Avoid_: score, points, achievement
 
 **Imprint** (Dấu ấn):
-A Soul trait received in the Afterlife and carried into the next Life (talent, obsession, memory, karmic debt, divine favor).
+A Soul trait received in the Afterlife and carried into the next Life (talent, obsession, memory, karmic debt, divine favor); it shapes the start of a Life and keeps acting on it, and some events happen only to a Soul that bears it.
 _Avoid_: buff, perk, trait
 
 ## Life stats
@@ -128,6 +176,10 @@ A pastime a Life takes up and levels (at most three), raising Happiness and some
 A recurring indulgence (tobacco, alcohol, opium, gambling) that may turn into addiction, costing Health and Money; it can be quit.
 _Avoid_: vice, addiction (as the general term)
 
+**Hard year** (Năm thiên tai):
+A year in which a Territory has a sourced disaster or a bad season (flood, typhoon, drought, famine, earthquake): a farming household loses part of the year's income and the year's own cards open (ADR 0027).
+_Avoid_: event, catastrophe mode
+
 **Residence** (Nơi ở):
 Where a Life lives now: rural or urban, within a Territory that may differ from its birth Territory after migrating.
 _Avoid_: location, home
@@ -149,8 +201,28 @@ A diploma, exam degree or certificate that opens some Occupations or ranks; vali
 _Avoid_: degree (as the general term), certificate
 
 **Business** (Cơ nghiệp):
-An enterprise a Life owns rather than works for (a brick kiln, a gambling den, a software firm). It is found through the plan row "Tìm hiểu việc khởi nghiệp", not bought from a list. It has a size (a small shop up to a leading firm), staff and a yearly profit, and can close, be sold, seized, borrowed against, handed to an adult child or inherited. A Life holds at most two.
+An enterprise a Life owns rather than works for (a brick kiln, a gambling den, a software firm). It is found through the plan row "Tìm hiểu việc khởi nghiệp", not bought from a list. It has a Scale (from a one-person shop to a multinational group), a Valuation, the Life's Owner share and a yearly profit; it can grow, shrink, close, be sold, seized, borrowed against, handed to an adult child or inherited. A Life holds at most two.
 _Avoid_: company, startup, shop (as the general term)
+
+**Venture** (Cơ nghiệp tăng trưởng):
+A kind of Business that can grow by leaps and raise Funding rounds (a software firm, an online marketplace). Never a dark Business.
+_Avoid_: startup, unicorn (as the term)
+
+**Scale** (Quy mô):
+How large a Business is, a number that grows and shrinks by factors; its stage name (Cửa tiệm nhỏ … Tập đoàn) is a band of it.
+_Avoid_: size, level, tier
+
+**Valuation** (Định giá):
+What a whole Business is worth: the highest of its liquidation floor, its profit times a multiple, and its last Funding round.
+_Avoid_: value (alone), price
+
+**Owner share** (Phần sở hữu):
+The part of a Business the Life owns; investors hold the rest.
+_Avoid_: equity, stake
+
+**Funding round** (Vòng gọi vốn):
+Money investors put into a Venture in exchange for part of the Owner share; it goes into the Business, never to the Life.
+_Avoid_: investment (for this), raise
 
 **Lifestyle** (Lối sống):
 The settings of Spend & invest that apply every year once a Life has left home: where savings are kept, gift-giving, insurance and diet, plus the recurring spends the player switches on (Tự động).
@@ -161,8 +233,24 @@ A thing a Life owns that has a price and may yield or cost Money each year (rice
 _Avoid_: item, inventory, belonging
 
 **Figure** (Nhân vật):
-A persistent person in a Life's roster (parent, spouse, child, rival, accomplice, patron) with their own age, fate, attachment and loyalty.
+A persistent person in a Life's roster (parent, spouse, child, rival, accomplice, patron) with their own age, fate, attachment and loyalty, and from school age their own work: an Occupation and rank, or staying at home, studying, looking for work, retired (ADR 0023).
 _Avoid_: NPC, contact
+
+**Old friend** (Bạn cũ):
+A friend the Life has drifted away from: pushed out when a new friend passes the cap of friends, or left at the floor of attachment without contact for years. Kept on the roster but out of the counts and the "Quan hệ" list (ADR 0023).
+_Avoid_: former friend, lost friend
+
+**Prospect** (Người được giới thiệu):
+The person a dating, matchmaking or wedding option would bring together with the Life, shown on the option with name, age and work before the choice; the outcome adds exactly that person (ADR 0023).
+_Avoid_: candidate, match (as the term)
+
+**Shared purse** (Chung một túi tiền):
+A married Life's yearly income includes its spouse's pay while it lives away from its parents; a divorce gives the ex half of what the net worth grew by since the wedding (ADR 0023).
+_Avoid_: joint account, household income (that is the parents' household)
+
+**Last illness** (Bệnh nặng cuối đời):
+The one to three years of illness that come before part of a Figure's deaths; while it lasts, cards read `kin.ill.<role>`, and the grief at the death is softer.
+_Avoid_: Figure illness arc (a Life's own illness is the illness arc)
 
 **Money** (Tiền):
 What a Life owns and owes, counted at real value; shown in the currency circulating in its Territory and year, converted when that currency changes. In the Afterlife each Cosmology has its own Money (spirit money, obols, gold rings), which never converts to or from mortal Money.

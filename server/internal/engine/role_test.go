@@ -11,7 +11,7 @@ import (
 
 // The sample Role (content/afterlife/roles.yml) is entered from the Realm of the shadows. These helpers walk a
 // Soul up its ladder through the public API only.
-const roleSeed = 5
+const roleSeed = 3
 
 var roleBirth = engine.Birth{Year: 1900, Territory: "uk"}
 
@@ -213,7 +213,7 @@ func TestReignEnds(t *testing.T) {
 	})
 	t.Run("abiding", func(t *testing.T) {
 		d := reign(t)
-		d.pursuit(d.s.Afterlife().Year(), "reign_abide", "")
+		d.goal = "abide" // accept the throne's Offer to Abide when it comes
 		d.until(engine.StageAbiding)
 		if d.s.Pending() != nil || d.s.Afterlife().Status() != engine.Abiding {
 			t.Fatalf("an Abiding Soul has left the Cycle: %+v", d.s.Pending())

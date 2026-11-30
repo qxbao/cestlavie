@@ -2,13 +2,14 @@
 # Schooling, second part (ADR 0013 decision 8): the limit on entrance-exam retakes lives in the `still` of the college
 # cards (schooling_college.yml); this file holds what comes after the doors close, and the ways back later in life:
 # evening classes (bổ túc, night school, equivalency courses) and open or distance universities, each opening in its own
-# Territory and era. Hand-written. Every card is a draft: only a human approves.
+# Territory and era. A player who wants it can also enrol through the spend rows `enrol_back_*` (investment.yml, group
+# "courses"), which plan adult_evening_class (events/adult_education.yml) for the next year. Hand-written. Every card is a draft: only a human approves.
 
 - id: school_exam_giveup
   status: reviewed
-  title: "Mấy mùa thi đã qua"
-  text: "Mấy mùa thi đi qua mà cánh cửa đại học vẫn khép. Tới tuổi này, cả nhà phải tính đường khác, chứ thêm một năm trắng tay nữa thì gánh nặng đè lên vai mọi người."
-  when: "age >= 19 && age <= 26 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_school"
+  title: "Cánh cửa đại học"
+  text: "Tuổi đi học đã qua mà cánh cửa đại học vẫn chưa mở ra với bạn. Tới tuổi này, cả nhà phải tính đường khác, chứ thêm một năm trắng tay nữa thì gánh nặng đè lên vai mọi người."
+  when: "age >= 19 && age <= 26 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_school && occupation == \"\" && len(businesses) == 0 && !in_service && !in_prison"
   scene: [desk]
   weight: 150
   once: true
@@ -20,7 +21,7 @@
           text: "Bạn gấp sách lại đi xin việc. Lòng còn chút nuối tiếc, nhưng cầm đồng lương đầu tiên trên tay, bạn thấy mình đã tự đứng vững."
           effects: { happiness: -1, money: 0.04 }
           skills: { craft: 1 }
-          facts: { set: [dropped_out] }
+          facts: { set: [dropped_out], clear: [enrolled] }
     - id: vocational
       label: "Đi học nghề"
       outcomes:
@@ -37,18 +38,17 @@
         - weight: 1
           text: "Người họ hàng dắt mối cho bạn vào làm ở chỗ quen. Lương bèo bọt, việc chẳng vừa ý, nhưng ít ra cũng có đồng ra đồng vào."
           effects: { relations: -1, money: 0.03 }
-          facts: { set: [dropped_out] }
+          facts: { set: [dropped_out], clear: [enrolled] }
 
 # --- Evening classes: the way back for a Life that left school early ----------------------------------------------------
 
 - id: school_back_vn_evening
   status: reviewed
   title: "Học bổ túc văn hóa"
-  text: "Bao năm trôi qua từ ngày bạn bỏ dở chuyện học. Gần chỗ ở có mở lớp bổ túc văn hóa buổi tối cho người đi làm, khiến bạn cứ đắn đo mãi chuyện ghi tên."
-  when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 50 && !in_school && territory startsWith \"vietnam\" && year >= 1950 && year < 2005"
+  text: "Chuyện học hành của bạn dang dở bao năm nay. Gần chỗ ở mới mở lớp bổ túc văn hóa buổi tối cho người đi làm, khiến bạn cứ phân vân mãi."
+  when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 50 && !in_school && territory startsWith \"vietnam\" && year >= 1950"
   scene: [desk]
   weight: 4
-  once: true
   choices:
     - id: enrol
       label: "Ghi tên học bổ túc buổi tối"
@@ -77,10 +77,9 @@
   status: reviewed
   title: "Trường học buổi tối"
   text: "Nỗi tiếc chuyện học dang dở vẫn đeo bám bạn. Gần nhà có lớp học đêm dành cho người đi làm, học phí cũng vừa túi tiền."
-  when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 55 && !in_school && ((territory == \"china\" && year >= 1950) || (territory == \"india\" && year >= 1947) || (territory == \"russia\" && year >= 1925))"
+  when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 55 && !in_school && ((territory == \"china\" && year >= 1950) || (territory == \"india\" && year >= 1947) || (territory == \"russia\" && year >= 1925))"
   scene: [desk]
   weight: 4
-  once: true
   choices:
     - id: enrol
       label: "Đăng ký học buổi tối"
@@ -108,10 +107,9 @@
   status: reviewed
   title: "Chứng chỉ tương đương"
   text: "Bạn chưa có tấm bằng trung học, cứ mỗi lần điền đơn xin việc lại ngắc ngứ ở ô học vấn. Gần nhà có mở lớp tối ôn thi lấy chứng chỉ tương đương."
-  when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 60 && !in_school && ((territory == \"uk\" && year >= 1950) || (territory == \"usa\" && year >= 1942))"
+  when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 60 && !in_school && ((territory == \"uk\" && year >= 1950) || (territory == \"usa\" && year >= 1942) || (territory == \"france\" && year >= 1956) || (territory == \"japan\" && year >= 1951))"
   scene: [desk]
   weight: 4
-  once: true
   choices:
     - id: enrol
       label: "Theo lớp tối ôn lấy chứng chỉ"
@@ -141,7 +139,7 @@
   status: reviewed
   title: "Học đại học từ xa"
   text: "Đi làm bao năm, bạn vẫn canh cánh tấm bằng đại học còn thiếu. Có hệ đào tạo từ xa cho người đi làm, học phí vừa tầm, giờ giấc lại linh hoạt."
-  when: "age >= 25 && age <= 60 && facts.edu == \"upper\" && facts.field == \"\" && !in_school && occupation != \"\" && ((territory == \"uk\" && year >= 1971) || (territory == \"china\" && year >= 1979) || (territory == \"india\" && year >= 1985) || (territory startsWith \"vietnam\" && year >= 1993) || (territory == \"russia\" && year >= 1992) || (territory == \"usa\" && year >= 1990))"
+  when: "age >= 25 && age <= 60 && facts.edu == \"upper\" && facts.field == \"\" && !in_school && occupation != \"\" && ((territory == \"uk\" && year >= 1971) || (territory == \"china\" && year >= 1979) || (territory == \"india\" && year >= 1985) || (territory startsWith \"vietnam\" && year >= 1993) || (territory == \"russia\" && year >= 1992) || (territory == \"usa\" && year >= 1990) || (territory == \"france\" && year >= 1970) || (territory == \"japan\" && year >= 1985))"
   scene: [desk]
   weight: 3
   once: true
@@ -154,6 +152,7 @@
           text: "Bạn nộp đơn ghi danh. Từ nay, những buổi tối chỉ còn giáo trình, bài tập và những đêm chong đèn thiếu ngủ."
           effects: { money: -0.15, happiness: 0, knowledge: 1 }
           plan: { event: school_open_graduation, in_years: 5 }
+          facts: { set: [enrolled] }
     - id: later
       label: "Để khi khác"
       outcomes:
@@ -166,6 +165,7 @@
   title: "Ngày nhận bằng muộn"
   text: "Sau mấy năm chắt chiu từng buổi tối và cuối tuần, kỳ thi tốt nghiệp cũng tới. Bạn ngồi trong phòng thi giữa những người cùng cảnh ngộ, mỗi người mang theo một câu chuyện riêng."
   when: "false"
+  still: 'in_school' # a graduation held over prison or service comes only if the Life is still enrolled
   scene: [desk]
   weight: 1
   outcomes:
@@ -173,7 +173,7 @@
       text: "Bạn bước lên nhận tấm bằng đại học, muộn hơn thiên hạ nhưng chẳng kém phần vẻ vang. Người nhà đứng dưới vỗ tay, còn bạn biết mình đã giữ trọn lời hứa với chính mình."
       effects: { knowledge: 3, happiness: 4, renown: 1 }
       skills: { scholarship: 3 }
-      facts: { set_values: { edu: bachelor } }
+      facts: { set_values: { edu: bachelor }, clear: [enrolled] }
       credential: bachelor_economics
       odds:
         - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
@@ -182,3 +182,4 @@
       bad: true
       text: "Việc nhà lẫn việc sở cứ cuốn lấy bạn, cuối cùng bạn đành bỏ dở giữa đường. Dẫu không có tấm bằng, những gì đã học vẫn theo bạn về sau."
       effects: { happiness: -2, knowledge: 1 }
+      facts: { clear: [enrolled] }

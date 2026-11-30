@@ -2,13 +2,16 @@
 # ESTIMATE ("true to the spirit of the era"), informed by published demographic and historical
 # literature but not copied from any dataset; every value derived from it is flagged estimated.
 #
-# National series are keyed by country (vietnam, china, usa, uk, russia, india, france, norway). Vietnam is split
-# into North/Central/South Territories by the population shares at the bottom.
+# National series are keyed by country (vietnam, china, usa, uk, russia, india, france, japan, norway). Vietnam is split
+# into North/Central/South Territories by the population shares at the bottom. Korea uses the two
+# modern-border series directly, including Gapminder’s reconstructions before partition.
 # Pre-1950 life expectancy and under-5 mortality are interpolated between these anchors and the
 # UN WPP 2024 value of 1950; later years come straight from WPP.
 
 # Life expectancy at birth, years, before 1950. Dips mark famines, epidemics, wars.
 e0:
+  korea_north: {1850: 29, 1890: 30, 1910: 32, 1918: 27, 1925: 34, 1935: 39, 1944: 37, 1949: 43}
+  korea_south: {1850: 29, 1890: 30, 1910: 32, 1918: 27, 1925: 35, 1935: 40, 1944: 38, 1949: 45}
   norway: {1850: 47, 1868: 49, 1880: 51, 1903: 56, 1913: 59, 1918: 51, 1923: 62, 1935: 67, 1939: 68, 1940: 65, 1944: 66, 1946: 70, 1949: 72}
   uk: {1850: 40, 1865: 41, 1880: 43, 1900: 47, 1915: 50, 1918: 47, 1921: 56, 1935: 62, 1941: 64, 1946: 67}
   france: {1850: 39, 1854: 36, 1860: 41, 1870: 35, 1871: 33, 1872: 42, 1900: 47, 1913: 50, 1914: 43, 1915: 39, 1918: 35, 1919: 47, 1921: 54, 1935: 60, 1939: 61, 1940: 53, 1941: 56, 1944: 52, 1946: 63, 1949: 66}
@@ -17,9 +20,12 @@ e0:
   china: {1850: 32, 1860: 25, 1864: 24, 1870: 30, 1877: 24, 1880: 29, 1900: 31, 1920: 30, 1928: 29, 1931: 27, 1937: 27, 1943: 27, 1946: 33, 1949: 41}
   india: {1850: 26, 1865: 25, 1877: 21, 1880: 25, 1897: 22, 1900: 24, 1908: 23, 1911: 22, 1918: 18, 1919: 22, 1921: 24, 1931: 27, 1941: 30, 1943: 25, 1946: 32, 1949: 38}
   vietnam: {1850: 30, 1900: 31, 1930: 36, 1944: 29, 1945: 25, 1946: 36, 1949: 45}
+  japan: {1850: 34, 1858: 31, 1860: 34, 1880: 37, 1891: 43, 1900: 44, 1917: 43, 1918: 37, 1920: 42, 1926: 45, 1935: 47, 1940: 48, 1943: 45, 1944: 36, 1945: 24, 1946: 45, 1947: 52, 1949: 57}
 
 # Probability of dying before age 5, before 1950.
 u5:
+  korea_north: {1850: 0.40, 1900: 0.37, 1918: 0.39, 1935: 0.29, 1949: 0.24}
+  korea_south: {1850: 0.40, 1900: 0.37, 1918: 0.39, 1935: 0.28, 1949: 0.22}
   norway: {1850: 0.21, 1868: 0.19, 1880: 0.17, 1903: 0.13, 1913: 0.105, 1918: 0.12, 1923: 0.085, 1935: 0.06, 1944: 0.055, 1949: 0.04}
   uk: {1850: 0.26, 1880: 0.24, 1900: 0.19, 1918: 0.12, 1925: 0.08, 1935: 0.055, 1946: 0.045}
   france: {1850: 0.28, 1880: 0.25, 1900: 0.21, 1918: 0.16, 1925: 0.11, 1935: 0.085, 1944: 0.09, 1946: 0.075}
@@ -28,9 +34,12 @@ u5:
   china: {1850: 0.40, 1900: 0.40, 1930: 0.38, 1946: 0.28, 1949: 0.23}
   india: {1850: 0.46, 1900: 0.45, 1918: 0.50, 1921: 0.46, 1946: 0.33, 1949: 0.30}
   vietnam: {1850: 0.40, 1900: 0.38, 1930: 0.28, 1945: 0.33, 1949: 0.17}
+  japan: {1850: 0.33, 1900: 0.25, 1918: 0.26, 1925: 0.22, 1940: 0.15, 1945: 0.20, 1947: 0.12, 1949: 0.09}
 
 # Income inequality (Gini, 0-1) before the first published point; published points take over.
 gini:
+  korea_north: {1850: 0.45, 1900: 0.45, 1945: 0.46, 1960: 0.27, 1990: 0.29, 2000: 0.34, 2025: 0.36, 2075: 0.36}
+  korea_south: {1850: 0.45, 1900: 0.45, 1945: 0.46, 1960: 0.34, 1980: 0.38, 2000: 0.33}
   norway: {1850: 0.49, 1900: 0.49, 1920: 0.45, 1945: 0.38, 1960: 0.31}
   uk: {1850: 0.52, 1900: 0.52, 1938: 0.46, 1960: 0.33}
   france: {1850: 0.50, 1900: 0.52, 1914: 0.53, 1945: 0.40, 1960: 0.36}
@@ -39,10 +48,13 @@ gini:
   china: {1850: 0.45, 1900: 0.46, 1950: 0.38, 1960: 0.30}
   india: {1850: 0.48, 1900: 0.48, 1950: 0.40, 1960: 0.37}
   vietnam: {1850: 0.42, 1900: 0.45, 1950: 0.45, 1975: 0.35}
+  japan: {1850: 0.45, 1900: 0.50, 1937: 0.55, 1945: 0.45, 1960: 0.36}
 
 # GDP-per-capita growth per year after the last published year: [first year, 2075], linear decline.
 # A neutral baseline extrapolation, not a forecast (authored futures belong to the World Line).
 gdp_growth:
+  korea_north: [0.005, 0.007]
+  korea_south: [0.023, 0.009]
   norway: [0.012, 0.01]
   vietnam: [0.05, 0.02]
   china: [0.04, 0.01]
@@ -51,9 +63,25 @@ gdp_growth:
   france: [0.011, 0.01]
   russia: [0.02, 0.01]
   india: [0.05, 0.02]
+  japan: [0.008, 0.007]
 
 # Faith shares at anchor years (linear in between, held outside). Categories as in the engine.
 faith:
+  korea_north:
+    1850: {folk: 0.87, buddhist: 0.12, christian: 0.005, other: 0.005}
+    1900: {folk: 0.8, buddhist: 0.12, christian: 0.04, other: 0.04}
+    1945: {folk: 0.66, buddhist: 0.12, christian: 0.09, other: 0.09, none: 0.04}
+    1970: {folk: 0.26, buddhist: 0.04, christian: 0.02, other: 0.03, none: 0.65}
+    2025: {folk: 0.14, buddhist: 0.025, christian: 0.015, other: 0.02, none: 0.80}
+    2075: {folk: 0.14, buddhist: 0.025, christian: 0.015, other: 0.02, none: 0.80}
+  korea_south:
+    1850: {folk: 0.87, buddhist: 0.12, christian: 0.005, other: 0.005}
+    1900: {folk: 0.83, buddhist: 0.12, christian: 0.02, other: 0.03}
+    1945: {folk: 0.70, buddhist: 0.16, christian: 0.045, other: 0.045, none: 0.05}
+    1970: {folk: 0.29, buddhist: 0.24, christian: 0.15, other: 0.02, none: 0.30}
+    2005: {folk: 0.015, buddhist: 0.225, christian: 0.29, other: 0.01, none: 0.46}
+    2015: {folk: 0.005, buddhist: 0.155, christian: 0.276, other: 0.004, none: 0.56}
+    2075: {folk: 0.005, buddhist: 0.13, christian: 0.225, other: 0.01, none: 0.63}
   norway:
     1850: {christian: 0.998, none: 0.002}
     1900: {christian: 0.991, jewish: 0.001, none: 0.008}
@@ -134,11 +162,26 @@ faith:
     2000: {folk: 0.2, buddhist: 0.25, christian: 0.1, none: 0.4, other: 0.05}
     2025: {folk: 0.2, buddhist: 0.25, christian: 0.1, none: 0.4, other: 0.05}
     2075: {folk: 0.18, buddhist: 0.22, christian: 0.1, none: 0.45, other: 0.05}
+  # Japan: most people take part in both Shinto and Buddhist rites; the share is the one a Life is judged by.
+  # Hidden Christians before 1873, the new religions (Tenrikyo, Soka Gakkai...) under other.
+  japan:
+    1850: {shinto: 0.45, buddhist: 0.53, christian: 0.002, other: 0.018}
+    1900: {shinto: 0.45, buddhist: 0.5, christian: 0.004, other: 0.046}
+    1950: {shinto: 0.35, buddhist: 0.45, christian: 0.005, none: 0.1, other: 0.095}
+    2000: {shinto: 0.25, buddhist: 0.3, christian: 0.01, none: 0.35, other: 0.09}
+    2025: {shinto: 0.22, buddhist: 0.25, christian: 0.01, none: 0.45, other: 0.07}
+    2075: {shinto: 0.2, buddhist: 0.2, christian: 0.01, none: 0.52, other: 0.07}
 
 # Birth Standing: share of births per non-free category at anchor years (linear in between, held
 # by the end anchors); `free` is the remainder. Categories not listed for a Territory are 0.
 # persecuted = a group under legal discrimination or organised persecution at that time.
 standing:
+  korea_north:
+    slave: {1850: 0.025, 1893: 0.01, 1894: 0}
+    persecuted: {1850: 0, 1909: 0, 1910: 0.025, 1944: 0.045, 1945: 0.01, 1960: 0.12, 2025: 0.10, 2075: 0.10}
+  korea_south:
+    slave: {1850: 0.025, 1893: 0.01, 1894: 0}
+    persecuted: {1850: 0, 1909: 0, 1910: 0.025, 1944: 0.045, 1945: 0.01, 1987: 0.005}
   norway:
     # Norwegianisation of Sámi and Kven communities, with added wartime persecution.
     persecuted: {1850: 0.012, 1900: 0.018, 1940: 0.020, 1942: 0.022, 1944: 0.022, 1945: 0.018, 1960: 0.012, 1989: 0.003, 2025: 0, 2075: 0}
@@ -147,6 +190,12 @@ standing:
     persecuted: {1850: 0.003, 1865: 0.003, 1866: 0.12, 1964: 0.12, 1965: 0.03, 1980: 0.005, 2000: 0.002, 2075: 0.002}
   france:
     persecuted: {1850: 0, 1939: 0, 1940: 0.008, 1944: 0.008, 1945: 0, 2075: 0}
+  # Japan: caste = the outcaste status groups (eta, hinin) until the 1871 emancipation edict, then the buraku
+  # communities that kept facing discrimination; persecuted = Koreans in Japan, colonial subjects from 1910 and
+  # foreigners without nationality from 1952 until the 1991 special permanent residence.
+  japan:
+    caste: {1850: 0.017, 1871: 0.017, 1900: 0.015, 1950: 0.012, 2000: 0.008, 2075: 0.005}
+    persecuted: {1850: 0, 1909: 0, 1910: 0.001, 1925: 0.006, 1940: 0.015, 1945: 0.015, 1946: 0.008, 1990: 0.006, 1991: 0.002, 2075: 0.001}
   russia:
     serf: {1850: 0.37, 1860: 0.37, 1861: 0.3, 1863: 0, 2075: 0}
     persecuted: {1850: 0.012, 1916: 0.012, 1917: 0.004, 1929: 0.004, 1930: 0.03, 1940: 0.04, 1953: 0.03, 1956: 0.005, 1990: 0.002, 2075: 0.002}
@@ -176,6 +225,8 @@ vietnam_split:
   2075: {north: 0.38, north_central: 0.09, south_central: 0.19, south: 0.34}
 # Project estimates. Historical and future knots use the same [0,1] scale as the world tables.
 urban_share:
+  korea_north: {1850: 0.05, 1900: 0.07, 1945: 0.20, 1960: 0.40, 1980: 0.56, 2000: 0.59, 2025: 0.63, 2075: 0.71}
+  korea_south: {1850: 0.05, 1900: 0.07, 1945: 0.17, 1960: 0.28, 1980: 0.57, 2000: 0.80, 2025: 0.82, 2075: 0.87}
   norway: {1850: 0.15, 1900: 0.35, 1950: 0.52, 1960: 0.57, 1980: 0.71, 2000: 0.77, 2020: 0.82, 2075: 0.90}
   china: {1850: 0.07, 1900: 0.09, 1950: 0.12, 1960: 0.16, 1980: 0.19, 2000: 0.36, 2020: 0.61, 2025: 0.67, 2050: 0.80, 2075: 0.86}
   india: {1850: 0.09, 1900: 0.11, 1950: 0.17, 1960: 0.18, 1980: 0.23, 2000: 0.28, 2020: 0.35, 2025: 0.37, 2050: 0.51, 2075: 0.62}
@@ -183,6 +234,7 @@ urban_share:
   uk: {1850: 0.50, 1900: 0.72, 1950: 0.79, 1960: 0.78, 1980: 0.79, 2000: 0.79, 2020: 0.84, 2075: 0.90}
   usa: {1850: 0.15, 1900: 0.40, 1950: 0.64, 1960: 0.70, 1980: 0.74, 2000: 0.79, 2020: 0.83, 2075: 0.92}
   france: {1850: 0.25, 1900: 0.41, 1950: 0.55, 1960: 0.62, 1980: 0.73, 2000: 0.76, 2020: 0.81, 2075: 0.89}
+  japan: {1850: 0.10, 1900: 0.16, 1920: 0.18, 1940: 0.38, 1950: 0.53, 1960: 0.63, 1980: 0.76, 2000: 0.79, 2020: 0.92, 2075: 0.95}
   vietnam_north: {1850: 0.05, 1900: 0.06, 1950: 0.10, 1975: 0.19, 2000: 0.26, 2020: 0.39, 2075: 0.65}
   vietnam_north_central: {1850: 0.03, 1900: 0.04, 1950: 0.06, 1975: 0.11, 2000: 0.18, 2020: 0.28, 2075: 0.53}
   vietnam_south_central: {1850: 0.04, 1900: 0.05, 1950: 0.08, 1975: 0.15, 2000: 0.23, 2020: 0.34, 2075: 0.59}

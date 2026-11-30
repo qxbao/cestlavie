@@ -50,7 +50,7 @@
   sensitive: true
   title: "Mùa Chay và bữa tiệc"
   text: "Giữa Mùa Chay, đồng nghiệp mời bạn đến tiệc mừng thăng chức của họ, bàn ăn toàn món thịt."
-  when: 'faith == "christian" && age >= 16 && age <= 70'
+  when: 'faith == "christian" && age >= 16 && age <= 70 && occupation != ""'
   scene: [night, hearth]
   weight: 5
   once: true
@@ -68,9 +68,10 @@
 - id: faith_w3_christian_after_loss
   status: reviewed
   sensitive: true
-  title: "Giận sau cái tang"
-  text: "Người thân của bạn mất quá sớm sau một trận bệnh. Mỗi lần nghe người ta nói 'đó là ý Chúa', bạn thấy nghẹn ở cổ."
-  when: 'faith == "christian" && age >= 20 && age <= 75'
+  title: "Giận giữa cơn bạo bệnh"
+  text: "Người thân của bạn lâm bệnh nặng, thuốc thang mãi không đỡ. Mỗi lần nghe người ta nói 'đó là ý Chúa', bạn thấy nghẹn ở cổ."
+  # The card speaks of a loss underway: a close Figure in its last illness (figures.kin.illness), not one long past.
+  when: 'faith == "christian" && age >= 20 && age <= 75 && (kin.ill.parent > 0 || kin.ill.spouse > 0 || kin.ill.child > 0 || kin.ill.sibling > 0)'
   scene: [rain, night]
   weight: 5
   once: true
@@ -171,7 +172,7 @@
   sensitive: true
   title: "Bữa tiệc cuối năm của công ty"
   text: "Công ty đặt tiệc cuối năm ở một nhà hàng không có món hợp phép đạo. Người quản lý nói ai vắng mặt sẽ bị coi là không hòa đồng."
-  when: 'faith == "muslim" && territory in ["uk", "usa", "russia", "china"] && age >= 20 && age <= 62'
+  when: 'faith == "muslim" && territory in ["uk", "usa", "russia", "china"] && age >= 20 && age <= 62 && occupation != ""'
   scene: [night]
   weight: 5
   once: true
@@ -293,7 +294,7 @@
   sensitive: true
   title: "Bữa ăn chung ở chỗ làm"
   text: "Ở xưởng, người quản lý mời tất cả mọi người ăn chung một bữa cơm vào ngày lễ. Có người trong nhóm mà gia đình bạn xưa nay không ngồi chung mâm."
-  when: 'faith == "hindu" && territory == "india" && year >= 1900 && age >= 16 && age <= 60'
+  when: 'faith == "hindu" && territory == "india" && year >= 1900 && age >= 16 && age <= 60 && occupation != ""'
   scene: [day]
   weight: 5
   once: true
@@ -313,7 +314,7 @@
   sensitive: true
   title: "Căng tin chỉ có món thịt"
   text: "Ở nơi làm việc mới, căng tin gần như chỉ bán món thịt. Bạn ăn chay từ nhỏ và đi tìm quán khác thì mất nửa giờ nghỉ trưa."
-  when: 'faith == "hindu" && territory in ["uk", "usa"] && year >= 1950 && age >= 18 && age <= 62'
+  when: 'faith == "hindu" && territory in ["uk", "usa"] && year >= 1950 && age >= 18 && age <= 62 && occupation != ""'
   scene: [day, desk]
   weight: 5
   once: true
@@ -435,7 +436,7 @@
   sensitive: true
   title: "Chuột trong kho"
   text: "Chuột phá hỏng cả mấy bao thóc trong kho bạn trông coi. Chủ kho giao cho bạn việc bẫy chuột, mà bạn đã thọ giới không sát sinh."
-  when: 'faith == "buddhist" && age >= 18 && age <= 62'
+  when: 'faith == "buddhist" && age >= 18 && age <= 62 && devotion >= 55 && office.rank == 0 && occupation in ["farmhand", "field_worker", "rice_farmer", "mill_worker", "dock_worker", "shop_assistant", "wholesale_trade", "estate_overseer"]'
   scene: [night]
   weight: 5
   once: true
@@ -475,7 +476,7 @@
   sensitive: true
   title: "Cúng dường và bữa cơm nhà"
   text: "Gần đến lễ lớn, nhà chùa kêu gọi cúng dường gạo. Nhà bạn cuối vụ chỉ còn đủ gạo ăn hết tháng."
-  when: 'faith == "buddhist" && age >= 25 && age <= 70'
+  when: 'faith == "buddhist" && age >= 25 && age <= 70 && wealth <= 35'
   scene: [autumn, hearth]
   weight: 5
   once: true
@@ -557,7 +558,7 @@
   sensitive: true
   title: "Cúng cô hồn tháng Bảy"
   text: "Đến rằm tháng Bảy, hàng xóm bày mâm cúng cô hồn đầy ắp ngoài ngõ. Nhà bạn đang chật vật, mà bỏ qua thì vợ chồng người cạnh nhà sẽ nhìn bằng con mắt khác."
-  when: 'faith == "folk" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"] && age >= 20 && age <= 75'
+  when: 'faith == "folk" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"] && age >= 20 && age <= 75 && wealth < 45'
   scene: [night, summer]
   weight: 5
   once: true
@@ -699,7 +700,7 @@
   sensitive: true
   title: "Tiệc lễ chung của công ty"
   text: "Công ty tổ chức tiệc lễ cuối năm với cây thông và quà tặng, mọi người đều được mời, còn các ngày lễ của bạn thì không ai nhắc tới."
-  when: 'faith == "jewish" && territory in ["uk", "usa"] && year >= 1950 && age >= 20 && age <= 62'
+  when: 'faith == "jewish" && territory in ["uk", "usa"] && year >= 1950 && age >= 20 && age <= 62 && occupation != ""'
   scene: [night]
   weight: 5
   once: true
@@ -727,7 +728,7 @@
     - id: apply
       label: "Nộp đơn và chịu hậu quả"
       outcomes:
-        - { weight: 2, text: "Bạn bị đuổi việc và phải làm thuê lặt vặt. Mỗi tối nhóm bạn trong cộng đồng gặp nhau học tiếng Do Thái và chờ tin.", effects: { devotion: 3, money: -0.6, relations: 1 } }
+        - { weight: 2, text: "Chỗ làm đuổi bạn ngay sau đó, từ nay bạn làm thuê lặt vặt. Mỗi tối nhóm bạn trong cộng đồng gặp nhau học tiếng Do Thái và chờ tin.", effects: { devotion: 3, money: -0.6, relations: 1 }, employment: dismiss }
         - { weight: 1, bad: true, text: "Đơn bị bác, người ta gọi bạn lên nhiều lần để răn đe.", effects: { devotion: 3, money: -0.6, happiness: -2 } }
     - id: wait
       label: "Chờ thời, giữ việc và giữ nghi lễ trong nhà"

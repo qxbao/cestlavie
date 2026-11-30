@@ -4,6 +4,11 @@ export const birthText = {
   drawing: "Bốc thăm đầu thai…",
   pageTitle: "Trang mới trong Sổ Nam Tào",
   scribe: "Nam Tào ghi tên bạn vào sổ sinh.",
+  // The odds line (UN WPP world births over the Territory's births of the year), with the map pin beside it.
+  odds: (n: number, place: string, year: number) =>
+    n <= 1 ? `Năm ${year}, phần lớn trẻ chào đời trên thế giới sinh ra ở ${place}.`
+      : `Năm ${year}, cứ khoảng ${n.toLocaleString("vi-VN")} trẻ chào đời trên thế giới thì có 1 trẻ sinh ra ở ${place}.`,
+  mapLabel: (place: string) => `Bản đồ thế giới, chấm đỏ ở ${place}`,
   yearAt: (year: number) => `Năm ${year}`,
   sealLabel: (stem: string, branch: string) => `Dấu son năm ${stem} ${branch}`,
   facts: {

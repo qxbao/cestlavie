@@ -11,7 +11,7 @@
   sensitive: true
   title: "Ca làm ngày Chủ nhật"
   text: "Chủ xưởng xếp bạn làm ca sáng Chủ nhật, trùng đúng giờ lễ nhà thờ. Người làm cùng ca ai cũng cần tiền công."
-  when: 'faith == "christian" && age >= 18 && age <= 60'
+  when: 'faith == "christian" && age >= 18 && age <= 60 && office.rank == 0 && occupation in ["loom_worker", "mill_worker", "brickmaker", "mechanic", "welder", "line_worker", "tailor", "seamstress_workshop", "miner", "smith", "carpenter", "dock_worker", "unsafe_foreman"]'
   scene: [day]
   weight: 6
   once: true
@@ -308,7 +308,7 @@
   sensitive: true
   title: "Ngày nhịn ăn và ca làm dài"
   text: "Hôm nay là ngày bạn thường nhịn ăn để giữ lời khấn. Cả ngày bạn phải làm việc chân tay nặng."
-  when: 'faith == "hindu" && age >= 16 && age <= 60'
+  when: 'faith == "hindu" && age >= 16 && age <= 60 && occupation != ""'
   scene: [altar, day]
   weight: 6
   once: true
@@ -413,7 +413,7 @@
   sensitive: true
   title: "Bữa tiệc ngày rằm"
   text: "Đồng nghiệp mời bạn dự bữa tiệc trúng ngày rằm, ngày bạn vẫn ăn chay. Cỗ bàn toàn món mặn."
-  when: 'faith == "buddhist" && age >= 18 && age <= 70'
+  when: 'faith == "buddhist" && age >= 18 && age <= 70 && occupation != ""'
   scene: [night]
   weight: 6
   once: true
@@ -777,7 +777,7 @@
   sensitive: true
   title: "Lời cầu nguyện nghe rỗng"
   text: "Sau một mất mát lớn, những lời cầu nguyện quen thuộc đột nhiên nghe rỗng với bạn. Bạn không còn biết nên tin điều gì."
-  when: 'faith != "none" && age >= 18 && age <= 75 && devotion <= 40'
+  when: 'faith != "none" && age >= 18 && age <= 75 && devotion <= 40 && (facts.widowed || alive.mother + alive.father < 2)'
   scene: [altar, night]
   weight: 5
   once: true
@@ -823,7 +823,7 @@
           odds:
             - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
     - id: decline
-      label: "Cảm ơn bạn và giữ nguyên đạo của mình"
+      label: "Cảm ơn bạn và chưa muốn đổi lòng tin"
       outcomes:
         - weight: 1
           text: "Bạn vẫn là bạn của họ, và thỉnh thoảng được mời lại."

@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Hinduism (unit R1a of docs/content-plan.md). Until now Hindu Lives were judged into the Underworld – Six Paths
+# and met the Ten Courts and Meng Po under Chinese names; this Cosmology gives them their own Afterlife.
+# Source note: the Garuda Purana (Preta Khanda) and the Bhagavata Purana (book 5) as commonly retold. The dead
+# first linger as a preta, a disembodied soul that the rites of the living (the pinda offerings and the shraddha)
+# give a body to travel; an untimely death leaves the soul a preta longer. Yama's messengers lead it across the
+# Vaitarani river to Yamapuri, where Chitragupta reads the ledger of its deeds. Narakas cleanse what is owed, and no
+# stay there is forever; Pitrloka is the world of the forefathers fed by the shraddha; Svarga, Indra's heaven,
+# lasts only while the merit (punya) lasts, then the soul falls back into birth (Bhagavad Gita 9.21); Patala, the
+# worlds under the earth, are the rich halls of the asuras and nagas, more splendid than heaven in the Bhagavata,
+# so a violent Life fares as well there as anywhere (ADR 0002). Brahmaloka is the highest world, whence the soul is
+# freed with Brahma at the end of the kalpa (krama-mukti): its Abide is moksha, the leaving of the Cycle.
+# Deeds are read neutrally and Devotion stands for bhakti and the rites, as in the other Cosmologies. No deity is
+# drawn: Yama and Chitragupta appear as the tradition shows them; the great gods are only light and sound. No Afterlife
+# Money (the living feed the dead with rites, which Veneration already models). Meng Po and the Ten Courts stay in
+# the Underworld; there is no potion here.
+cosmologies:
+  - id: hindu
+    name: Ấn Độ giáo – Yamaloka và Svarga
+    stats:
+      - { id: prana, name: Sinh khí, start: 70 }
+      - { id: punya, name: Phước báu, start: 30 }
+      - { id: papa, name: Nghiệp chướng, start: 40 }
+    vital: prana
+    # The Afterlife Record (ADR 0022): a high grade opens 3 Gate options, a middle 2, a low 1.
+    grades: { high: "soul.punya >= 60 && soul.papa <= 25 || peak >= 4", middle: "soul.punya >= 35 && soul.papa <= 45 || peak >= 2" }
+    second_death_text: Sinh khí cạn kiệt như ngọn đèn dầu hết bấc. Bánh xe luân hồi quay một vòng, cuốn bạn đi trước khi kịp gọi tên ai.
+    gate_text: Bánh xe luân hồi quay chậm trước mặt bạn. Một cánh cửa hé mở, bên kia vẳng tiếng tù và báo tin một đứa trẻ vừa chào đời.
+    second_death_imprint: shattered
+
+realms:
+  # Yamapuri: where the messengers bring every soul that is not sent elsewhere at once.
+  - id: yamapuri
+    cosmology: hindu
+    name: Yamapuri – Kinh thành của Yama
+    text: Một kinh thành rộng lớn bên kia sông Vaitarani, cổng mở về phương nam. Trên ngai cao, Yama ngồi lặng im; bên cạnh, Chitragupta lật từng trang sổ, đọc to những việc bạn đã làm.
+    pursuits:
+      - { id: "yam_wait", name: "Chờ Chitragupta đọc tới tên mình", default: true, growth: { papa: -1, prana: 1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "yam_confess", name: "Tự kể lại những việc mình đã làm", growth: { papa: -2, prana: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "yam_serve", name: "Phụ giúp các sứ giả dẫn người mới tới", growth: { punya: 2, prana: -1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "yam_argue", name: "Cãi lại từng dòng trong sổ", growth: { papa: 2, prana: 1 }, meets: [{ role: enemy, chance: 0.1 }] }
+    moves:
+      - { to: svarga, kind: offer, when: "soul.punya >= 60 && soul.papa <= 25", label: "Lên Svarga", text: "Chitragupta gấp sổ, gật đầu: phước báu của bạn đủ để lên Svarga, cõi trời của Indra." }
+      - { to: pitrloka, kind: offer, when: "soul.punya >= 40", label: "Về Pitrloka", text: "Khói lễ shraddha của con cháu bay tới, mở lối cho bạn về Pitrloka cùng các bậc tổ tiên." }
+      - { to: naraka, kind: sentence, when: "soul.papa >= 50", text: "Bản án đã định: bạn bị giải xuống Naraka – Cõi trả nghiệp." }
+    gate_options:
+      - &h_norway
+        id: oslo_temple_family
+        label: Một gia đình gốc Tamil ở ngoại ô Oslo
+        cost_text: Mỗi dịp lễ lớn, cả nhà dậy sớm để kịp chuyến xe đến đền.
+        when: origin == "norway"
+        years: [1998, 2026]
+        territories: [norway]
+        start: { relations: 1 }
+      - &h_ganga_village
+        id: ganga_farmers
+        label: Một làng nông dân bên bờ sông Hằng
+        cost_text: Cái giá là những năm mất mùa phải nhịn ăn nhường con.
+        years: [1850, 1947]
+        territories: [india]
+        start: { money: -0.4 }
+      - &h_bombay_mill
+        id: bombay_mill_family
+        label: Một gia đình công nhân nhà máy dệt ở Bombay
+        cost_text: Cái giá là căn phòng chật chội và tiếng máy dệt suốt ngày đêm.
+        years: [1880, 1965]
+        territories: [india]
+        start: { health: -3 }
+      # The diaspora homes (Leicester, New Jersey) are offered to a Soul whose last Life was born there.
+      - &h_leicester
+        id: leicester_grocers
+        label: Một gia đình gốc Gujarat mở tiệm tạp hóa ở Leicester, nước Anh
+        cost_text: Cái giá là những ngày dài sau quầy hàng và những ánh nhìn xa lạ.
+        when: origin == "uk"
+        years: [1972, 2026]
+        territories: [uk]
+        start: { relations: -2 }
+      - &h_new_jersey
+        id: new_jersey_family
+        label: Một gia đình gốc Ấn ở New Jersey, nước Mỹ
+        cost_text: Cái giá là sống giữa hai nền văn hóa, ở nhà một nếp, ra đường một nếp.
+        when: origin == "usa"
+        years: [1975, 2026]
+        territories: [usa]
+        start: { happiness: -2 }
+      - &h_cham
+        id: cham_balamon
+        label: Một gia đình người Chăm Bà-la-môn ở Ninh Thuận
+        cost_text: Cái giá là giữ lễ của ông bà trên mảnh đất khô cằn, giữa những người không hiểu lễ ấy.
+        years: [1850, 2026]
+        territories: [vietnam_south_central]
+        start: { money: -0.3 }
+      - &h_varanasi
+        id: varanasi_priests
+        grade: middle
+        skills: { spirituality: 6 }
+        label: Một gia đình thầy tế bên các bậc ghat ở Varanasi
+        cost_text: Cái giá là cả nhà trông vào bạn để giữ nghề tế lễ của dòng họ.
+        when: soul.punya >= 50
+        years: [1870, 2000]
+        territories: [india]
+        start: { happiness: -1 }
+        imprint: blessing
+  # Pretaloka: the souls whose rites are not done, who died before their time, or whose craving holds them.
+  - id: pretaloka
+    cosmology: hindu
+    name: Pretaloka – Cõi vong hồn
+    text: Một vùng sương xám lẩn khuất ngay sát dương gian. Bạn chưa có thân để đi tiếp, chỉ còn chờ những nắm cơm cúng của người thân để từng ngày gom đủ sức lên đường.
+    imprint: grievance
+    pursuits:
+      - { id: "pre_wait", name: "Chờ lễ cúng cơm của người thân", default: true, growth: { prana: 1, papa: -1 }, meets: [{ role: friend, chance: 0.08 }] }
+      - { id: "pre_home", name: "Quanh quẩn bên ngôi nhà cũ", growth: { prana: 2, punya: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "pre_let_go", name: "Buông dần những điều còn vướng bận", growth: { papa: -2, prana: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "pre_crave", name: "Đuổi theo mùi thức ăn của người sống", growth: { papa: 2, prana: 1 }, meets: [{ role: enemy, chance: 0.1 }] }
+    moves:
+      - { to: yamapuri, kind: sentence, when: "soul.prana >= 60", text: "Sứ giả của Yama tìm đến, đưa bạn qua sông về Yamapuri – Kinh thành của Yama." }
+      - { to: pitrloka, kind: offer, when: "soul.punya >= 45 && soul.papa <= 35", label: "Về với tổ tiên", text: "Lễ cúng của người nhà đã đủ, các bậc tổ tiên ở Pitrloka gọi bạn về đoàn tụ." }
+    gate_options:
+      - *h_norway
+      - &h_assam_tea
+        id: assam_tea_labourers
+        label: Một gia đình làm thuê ở đồn điền chè Assam
+        cost_text: Cái giá là món nợ với chủ đồn điền truyền từ cha sang con.
+        years: [1860, 1950]
+        territories: [india]
+        start: { money: -0.5, health: -2 }
+      - &h_calcutta_lane
+        id: calcutta_lane
+        label: Một con hẻm nghèo ở Calcutta
+        cost_text: Cái giá là tuổi thơ giữa những mái tôn dột và cơn đói không dứt.
+        years: [1900, 1990]
+        territories: [india]
+        start: { money: -0.6, health: -2 }
+      - *h_new_jersey
+      - *h_cham
+  # Naraka: the cleansing worlds of the Garuda Purana. Torment is never drawn in detail, and no stay is forever.
+  - id: naraka
+    cosmology: hindu
+    name: Naraka – Cõi trả nghiệp
+    text: Những thung lũng tối dưới chân kinh thành Yama, nóng như lò gạch giữa mùa hè. Mỗi linh hồn ở đây trả dần món nợ của chính mình; khi nợ hết, cửa tự mở.
+    imprint: penance_mark
+    pursuits:
+      - { id: "nar_endure", name: "Chịu đựng cho tới khi trả hết nợ", default: true, growth: { papa: -3, prana: -1 } }
+      - { id: "nar_recall", name: "Nhớ lại từng người mình đã làm tổn thương", growth: { papa: -3, punya: 1, prana: -1 }, meets: [{ role: friend, chance: 0.08 }] }
+      - { id: "nar_name", name: "Niệm danh hiệu thần linh mình thờ thuở nhỏ", growth: { papa: -1, prana: 1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "nar_rage", name: "Oán hận kẻ đã đẩy mình tới đây", growth: { papa: 2, prana: -1 }, meets: [{ role: enemy, chance: 0.08 }] }
+    rebirth: { when: "soul.papa <= 30" }
+    moves:
+      - { to: yamapuri, kind: sentence, when: "soul.papa <= 15", text: "Hạn phạt đã mãn, bạn được đưa về Yamapuri – Kinh thành của Yama." }
+    gate_options:
+      - *h_norway
+      - *h_calcutta_lane
+      - *h_assam_tea
+      - *h_bombay_mill
+      - *h_leicester
+  # Patala: the jewelled worlds under the earth, home of the asuras and the nagas. No torment: a Life of force fares well.
+  - id: patala
+    cosmology: hindu
+    name: Patala – Cõi dưới lòng đất
+    text: Dưới lòng đất sâu, những cung điện nạm ngọc sáng rực mà chẳng cần mặt trời. Người asura mở tiệc, người naga đội ngọc trên đầu; ai cũng đo nhau bằng sức mạnh và lòng can đảm.
+    imprint: asura_fury
+    pursuits:
+      - { id: "pat_feast", name: "Dự tiệc trong cung điện asura", default: true, growth: { prana: 2, punya: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "pat_contest", name: "Thách đấu các chiến binh asura", growth: { prana: 1, papa: 1 }, meets: [{ role: enemy, chance: 0.12 }] }
+      - { id: "pat_naga", name: "Hầu cận một vị vua naga", growth: { punya: 1, prana: 1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "pat_quiet", name: "Lánh vào một góc vắng để nghĩ về kiếp trước", growth: { papa: -2, prana: -1 } }
+    moves:
+      - { to: yamapuri, kind: offer, after: 3, label: "Lên Yamapuri xin xét lại", text: "Một sứ giả của Yama đi ngang các sảnh ngọc, hỏi bạn có muốn lên Yamapuri để được xét lại không." }
+    gate_options:
+      - *h_norway
+      - &h_punjab_soldiers
+        id: punjab_soldiers
+        label: Một gia đình nhà binh ở Punjab
+        cost_text: Cái giá là đời lính cha truyền con nối, đi xa nhà nhiều hơn ở nhà.
+        years: [1880, 1970]
+        territories: [india]
+        start: { health: -2 }
+      - *h_bombay_mill
+      - *h_new_jersey
+  # Pitrloka: the world of the forefathers, fed by the shraddha. It shares the Veneration of the living.
+  - id: pitrloka
+    cosmology: hindu
+    name: Pitrloka – Cõi tổ tiên
+    text: Một miền sáng dịu như buổi chiều sau mùa gặt. Những người đi trước ngồi thành vòng, nhận nắm cơm và nước mè con cháu dâng lên trong lễ shraddha, rồi chia nhau từng phần.
+    imprint: blessing
+    pursuits:
+      - { id: "pit_rest", name: "Ngồi nghỉ giữa những người đi trước", default: true, growth: { prana: 2 }, meets: [{ role: friend, chance: 0.15 }] }
+      - { id: "pit_bless", name: "Phù hộ cho con cháu còn sống", growth: { punya: 2, prana: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "pit_stories", name: "Nghe ông bà kể chuyện những đời xa xưa", growth: { punya: 1, papa: -1 } }
+    moves:
+      - { to: svarga, kind: offer, when: "soul.punya >= 65 && soul.papa <= 20", label: "Lên Svarga", text: "Một vệt sáng từ Svarga rọi xuống Pitrloka, gọi những linh hồn đủ phước báu đi lên." }
+    gate_options:
+      - *h_norway
+      - *h_ganga_village
+      - *h_leicester
+      - *h_cham
+      - id: kerala_teachers
+        grade: middle
+        skills: { scholarship: 5 }
+        label: Một gia đình nhà giáo ở một làng Kerala
+        cost_text: Cái giá là cả họ đặt kỳ vọng vào việc học của bạn.
+        when: soul.punya >= 45
+        years: [1930, 2026]
+        territories: [india]
+        start: { happiness: -1 }
+  # Svarga: Indra's heaven. Its pleasures spend the merit that brought the soul there; when it runs low, the soul falls.
+  - id: svarga
+    cosmology: hindu
+    name: Svarga – Cõi trời của Indra
+    text: Những khu vườn trên mây, tiếng nhạc của các gandharva không bao giờ dứt. Ở đây chẳng thiếu thứ gì, chỉ có điều phước báu đưa bạn lên cũng đang vơi dần theo từng ngày vui.
+    imprint: heavenly_grace
+    pursuits:
+      - { id: "sva_delight", name: "Tận hưởng vườn trời và tiếng nhạc", default: true, growth: { prana: 2, punya: -1 }, meets: [{ role: friend, chance: 0.12 }] }
+      - { id: "sva_listen", name: "Nghe các bậc hiền triết luận đạo", growth: { punya: 1, papa: -1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "sva_give", name: "Chia phước cho những linh hồn mới lên", growth: { punya: 1, prana: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+    moves:
+      - { to: brahmaloka, kind: offer, when: "soul.punya >= 85 && soul.papa <= 15", label: "Đi tiếp lên Brahmaloka", text: "Phía trên cả cõi trời của Indra, Brahmaloka mở ra cho những linh hồn đã gần buông bỏ hết." }
+      - { to: yamapuri, kind: sentence, when: "soul.punya <= 20", text: "Phước báu đã cạn, bạn rơi khỏi Svarga, xuống Yamapuri – Kinh thành của Yama." }
+    gate_options:
+      - *h_norway
+      - *h_ganga_village
+      - *h_new_jersey
+      - *h_leicester
+      - *h_varanasi
+      - id: bangalore_engineers
+        grade: high
+        gifts: [craft]
+        label: Một gia đình kỹ sư ở Bangalore
+        cost_text: Cái giá là những kỳ thi nối nhau từ khi bạn còn rất nhỏ.
+        when: soul.punya >= 60
+        years: [1995, 2026]
+        territories: [india]
+        start: { money: 0.6, happiness: -2 }
+      - id: delhi_officials
+        label: Một gia đình công chức ở New Delhi
+        cost_text: Cái giá là phải sống đúng với kỳ vọng của người khác.
+        years: [1950, 2026]
+        territories: [india]
+        start: { money: 0.3, happiness: -1 }
+  # Brahmaloka: the highest world. Its Abide is moksha: the soul leaves the Cycle.
+  - id: brahmaloka
+    cosmology: hindu
+    name: Brahmaloka – Cõi cao nhất
+    text: Không còn vườn, cũng chẳng còn nhạc, chỉ một vùng sáng lặng như mặt hồ lúc bình minh. Những linh hồn ở đây ngồi yên, chờ ngày cả vũ trụ khép lại để cùng được giải thoát.
+    abide_text: Bạn ngồi xuống giữa vùng sáng ấy và không đứng dậy nữa. Cái tôi tan dần như hạt muối trong nước. Bạn đã đạt moksha, rời khỏi vòng luân hồi.
+    pursuits:
+      - { id: "bra_meditate", name: "Ngồi thiền giữa vùng sáng lặng", default: true, growth: { punya: 2, papa: -1, prana: 1 } }
+      - { id: "bra_teach", name: "Dẫn dắt những linh hồn mới tới", growth: { punya: 1, papa: -1 }, meets: [{ role: friend, chance: 0.12 }] }
+    abide: { when: "soul.punya >= 90 && soul.papa <= 10", label: "Đạt moksha, thoát vòng luân hồi" }
+    gate_options:
+      - *h_norway
+      - *h_varanasi
+      - id: rishikesh_ashram
+        label: Một gia đình sống cạnh một đạo tràng ở Rishikesh
+        cost_text: Cái giá là một đời giản dị, ít của cải, ít người hiểu bạn.
+        years: [1880, 2026]
+        territories: [india]
+        start: { money: -0.4 }
+      - id: vow_cham_temple
+        label: Một gia đình giữ đền tháp Chăm ở Ninh Thuận
+        cost_text: Cái giá là gánh vác lễ nghi của cả làng khi người trẻ dần bỏ đi.
+        years: [1900, 2026]
+        territories: [vietnam_south_central]
+        start: { money: -0.3, happiness: -1 }
+      - *h_leicester
+
+judgment:
+  # Hindu Lives (and "no religion" Lives of India, whose default Faith is Hindu). The first rule that holds wins.
+  # Assisted dying has no rule (ADR 0013 decision 10): the tradition is not of one mind. Prayopavesa, the chosen fast
+  # to death of the very old or the gravely ill, is honoured by some schools and not by others, so the Deed is
+  # recorded and Judgment reads it as neutral, as the Underworld rules did for Hindu Lives before this Cosmology.
+  - cosmology: hindu
+    faiths: [hindu]
+    rules:
+      # A small child bears no karma of its own; it is not cremated but laid to rest, and the forefathers take it in.
+      - when: "age < 12"
+        realm: pitrloka
+        text: Bạn ra đi khi còn quá nhỏ, chưa kịp gây nghiệp gì. Ông bà tổ tiên đón bạn vào lòng, chẳng cần qua sổ của Chitragupta.
+      # A warrior who falls in battle goes to heaven (Bhagavad Gita 2.37).
+      - when: 'death_cause in ["war", "battle"] && devotion >= 30 && deeds.theft + deeds.bribery + deeds.fraud <= 2'
+        realm: svarga
+        text: Bạn ngã xuống nơi chiến trận, như người lính giữ trọn bổn phận của mình. Những cánh cổng trời mở ra đón bạn.
+      # Force is not punished: a Life of violence goes to the jewelled halls of Patala and fares well there (ADR 0002).
+      - when: "deeds.violence >= 3 && deeds.violence >= deeds.charity + deeds.service"
+        realm: patala
+        text: Chitragupta gấp sổ lại, chẳng cần đọc hết. Một đời sống bằng sức mạnh thuộc về các cung điện dưới lòng đất, nơi người ta chỉ kính kẻ mạnh.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 5 && devotion < 60"
+        realm: naraka
+        text: Chitragupta đọc từng dòng trong sổ, giọng đều đều. Các sứ giả dẫn bạn xuống Naraka, nơi bạn sẽ trả hết món nợ cũ.
+      - when: "deeds.theft + deeds.bribery >= 3 && devotion < 40"
+        realm: pretaloka
+        text: Lòng tham chưa buông theo bạn qua cửa tử. Bạn còn lơ lửng trong cõi vong hồn, thèm thuồng những gì đã bỏ lại.
+      - when: "devotion >= 90 && deeds.charity + deeds.devotion + deeds.service >= 5"
+        realm: brahmaloka
+        text: Bạn sống trọn lòng sùng kính và chẳng níu kéo gì. Ánh sáng dẫn bạn qua hết các cõi trời, lên thẳng Brahmaloka.
+      - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service >= 3"
+        realm: svarga
+        text: Sổ của Chitragupta ghi nhiều việc lành. Yama gật đầu, các sứ giả đưa bạn lên Svarga.
+      # An untimely death (akala mrityu) leaves the soul a preta until the rites are done.
+      - when: 'age < 30 && death_cause in ["homicide", "war", "battle"]'
+        realm: pretaloka
+        text: Bạn ra đi trước hạn, giữa chừng một đời người. Linh hồn chưa có thân để đi tiếp, đành chờ trong cõi vong hồn cho tới khi người thân làm xong lễ.
+      - when: "devotion >= 40"
+        realm: pitrloka
+        text: Con cháu đã làm lễ cúng cơm cho bạn đủ ngày. Khói lễ đưa bạn về Pitrloka, nơi người đi trước đang chờ.
+      - realm: yamapuri
+        text: Các sứ giả dẫn bạn qua sông Vaitarani tới kinh thành Yama. Bạn đứng chờ, nghe Chitragupta lật từng trang sổ.

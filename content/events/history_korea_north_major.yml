@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_korea_north_ganghwa
+  status: reviewed
+  brief: korea_north/1850-1900
+  once: true
+  salience: major
+  scene: [market]
+  title: "Hiệp ước Ganghwa"
+  text: "Sau hiệp ước với Nhật, người đi qua chợ bàn chuyện các cảng sắp mở. Một người đặt chiếc thúng xuống, hỏi nếu hàng từ tàu lên thì phải mua ở đâu."
+  when: "year >= 1876 && year <= 1878 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Hỏi người bán vải đến từ đâu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe kể đường đi của tấm vải, từ bến tàu qua mấy tay buôn."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Rảo bước về cho kịp bữa cơm"
+      outcomes:
+        - weight: 1
+          text: "Qua đầu chợ, bạn vẫn còn nghe người ta mặc cả sau lưng."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_north_march_first
+  status: reviewed
+  brief: korea_north/1900-1945
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town]
+  title: "Ngày mồng Một tháng Ba"
+  text: "Ngoài phố có tiếng hô đòi độc lập. Một người nhét vào tay bạn tờ tuyên ngôn đã gấp tư, rồi đi theo đoàn người."
+  when: "year == 1919 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Đọc bản tuyên ngôn cho người bên cạnh nghe"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn lúc đầu còn thấp. Đến dòng cuối, có thêm mấy người đứng lại nghe."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Cất tờ giấy để đọc sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp lại theo nếp cũ. Những tiếng hô nhỏ dần khi bạn rẽ vào ngõ."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_north_war
+  status: reviewed
+  brief: korea_north/1945-1975
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town, fog]
+  title: "Chỗ nào còn nhận người"
+  text: "Tin chiến sự đến trước những người chạy loạn. Ở đầu phố, họ hỏi đường đến nơi còn nhận người. Một người kê chiếc ghế ra cho người đi bộ đã quá mỏi."
+  when: "year == 1950 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Hỏi xem đoàn người cần gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi lại tên nơi họ muốn đến. Người ngồi nghỉ nhờ bạn nhắc lại địa danh để khỏi nghe nhầm."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Tìm tin xem đường nào còn thông"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe ba lời chỉ đường khác nhau. Đến tối, bạn mới tìm được một người vừa đi qua đó."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_north_famine
+  status: reviewed
+  brief: korea_north/1975-2000
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town, famine]
+  title: "Đến ngày lĩnh lương thực"
+  text: "Đã đến ngày lĩnh lương thực mà cửa kho vẫn đóng. Một người ngồi bên bậc thềm hỏi bạn có nghe tin ở chợ còn bán gì không."
+  when: "year >= 1995 && year <= 1998 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Cùng hỏi xem khi nào kho mở"
+      outcomes:
+        - weight: 1
+          text: "Đến trưa, hai người nghe báo chưa có hàng. Bạn nhường người kia chỗ ngồi lúc quay về đợi."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Ra chợ xem còn món gì mua được"
+      outcomes:
+        - weight: 1
+          text: "Quầy gần nhất đã hết hàng. Ở dãy sau, bạn tìm được một ít bột rồi mang về."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_north_summit
+  status: reviewed
+  brief: korea_north/2000-2025
+  once: true
+  salience: major
+  scene: [korean_town]
+  title: "Hai phái đoàn gặp nhau"
+  text: "Đài phát bản tin về cuộc gặp liên Triều. Có người ngồi nghe đến hết, rồi lấy trong ngăn kéo ra một phong thư đã bạc màu."
+  when: "year == 2000 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Ngồi nghe hết bản tin"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe đến đoạn nói về đoàn tụ. Khi người bên cạnh hỏi lại, bạn nhớ chính xác họ đã nói gì."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Hỏi xem hôm sau có phát lại không"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép giờ phát vào một mẩu giấy để ai đến muộn còn nghe được."
+          effects: { knowledge: 1 }
+
+# --- Defining events added after the fourth playtest of 2026-11-30 ------------------------------------------------------
+# Sources: well-known dates only. 8 July 1994 death of Kim Il-sung and the mourning period; 17 December 2011 death of
+# Kim Jong-il and the succession of Kim Jong-un; 30 November 2009 currency redenomination with a cap on the amount
+# exchanged, which wiped out savings held in cash.
+
+- id: hist_korea_north_mourning_1994
+  status: reviewed
+  brief: korea_north/1975-2000
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town]
+  title: "Tháng Bảy năm 1994"
+  text: "Loa phóng thanh báo tin lãnh tụ qua đời. Cả nước bước vào những ngày tang, người ta xếp hàng dài trước các bức tượng và chân dung."
+  when: "year == 1994 && age >= 6"
+  weight: 1
+  choices:
+    - id: mourn
+      label: "Xếp hàng đặt hoa cùng mọi người"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng trong hàng từ sáng tới trưa. Không ai dám đứng ngoài hàng, cũng không ai dám ra về sớm."
+          effects: { relations: 1, happiness: -1 }
+    - id: duty
+      label: "Ở lại chỗ làm theo phân công"
+      when: "age >= 16"
+      outcomes:
+        - weight: 2
+          text: "Tổ của bạn thay phiên nhau đi viếng. Những ngày ấy việc gì cũng chậm lại."
+          effects: { power: 1 }
+        - weight: 1
+          bad: true
+          text: "Có người báo lên rằng bạn khóc chưa đủ thành tâm. Bạn bị gọi lên viết bản kiểm điểm."
+          effects: { heat: 6, happiness: -2 }
+
+- id: hist_korea_north_succession_2011
+  status: reviewed
+  brief: korea_north/2000-2025
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town, night]
+  title: "Tháng Mười Hai năm 2011"
+  text: "Loa và đài báo tin nhà lãnh đạo qua đời. Giữa mùa đông, người ta lại xếp hàng trên tuyết, và người con trai trẻ của ông được tôn lên kế vị."
+  when: "year == 2011 && age >= 6"
+  weight: 1
+  choices:
+    - id: mourn
+      label: "Đứng trong hàng người trên tuyết"
+      outcomes:
+        - weight: 1
+          text: "Tuyết rơi suốt buổi. Bạn đứng cho đến lượt mình, rồi về nhà với đôi chân tê cứng."
+          effects: { health: -1, relations: 1 }
+    - id: market_closed
+      label: "Lo chuyện chợ búa phải đóng cửa mấy ngày"
+      when: "age >= 18"
+      outcomes:
+        - weight: 2
+          text: "Chợ đóng suốt kỳ tang. Bạn chia nhau chút đồ dự trữ với hàng xóm cho qua những ngày ấy."
+          effects: { money: -0.05, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn lén bán ít hàng trong kỳ tang và bị người tổ dân phố bắt gặp."
+          effects: { heat: 8, money: -0.1 }
+
+- id: hist_korea_north_currency
+  status: reviewed
+  brief: korea_north/2000-2025
+  once: true
+  salience: major
+  scene: [korean_town]
+  title: "Tờ tiền đổi lại"
+  text: "Cuối năm 2009, nhà nước đổi tiền mới và chỉ cho mỗi nhà đổi một số tiền nhất định. Phần tiền mặt vượt mức trở thành giấy vụn sau một đêm."
+  when: "year >= 2009 && year <= 2010 && age >= 16"
+  weight: 1
+  choices:
+    - id: exchange
+      label: "Mang tiền ra quầy đổi theo mức được phép"
+      outcomes:
+        - weight: 1
+          text: "Bạn đổi được phần được đổi. Số tiền dành dụm còn lại chỉ còn để nhìn."
+          effects: { money: -0.4, happiness: -3 }
+    - id: goods
+      label: "Chạy đi mua hàng hóa trước khi tiền cũ mất giá"
+      outcomes:
+        - weight: 2
+          text: "Bạn kịp đổi một phần tiền thành gạo và vải. Chợ loạn giá mấy tuần liền, nhưng nhà bạn còn cái để ăn."
+          effects: { money: -0.2, happiness: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Chợ đóng cửa trước khi bạn kịp mua. Gần hết số tiền để dành của bạn mất trắng."
+          effects: { money: -0.6, happiness: -4 }
+    - id: foreign
+      label: "Nhờ người quen đổi sang ngoại tệ"
+      when: "age >= 20 && wealth >= 50"
+      outcomes:
+        - weight: 2
+          text: "Người quen đổi giúp bạn ít tiền sang đồng nhân dân tệ. Bạn mất một khoản phí, nhưng giữ được phần lớn."
+          effects: { money: -0.1, heat: 3 }
+        - weight: 1
+          bad: true
+          text: "Vụ đổi tiền chui bị phát hiện. Bạn mất cả tiền lẫn yên ổn."
+          effects: { money: -0.5, heat: 12 }

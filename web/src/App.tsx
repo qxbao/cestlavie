@@ -74,14 +74,12 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   const birthing = !!life && stageOf(life) === "life" && !run.shown && !run.decision
     && !greeted.has(birthKey) && !run.dead && !run.abided;
 
-  // The clock must not run while the birth sequence shows: hold it, and let it go on "Bắt đầu Kiếp này".
-  const { paused, togglePause } = run;
-  const held = useRef("");
+  // The clock must not run while the birth sequence shows: hold it, and let it go on "Bắt đầu Kiếp này". The hold is
+  // kept, not taken once: reopening the Soul meanwhile (a stale answer reloads it) lets the clock go again.
+  const { paused, togglePause, hold } = run;
   useEffect(() => {
-    if (!birthing || paused || held.current === birthKey) return;
-    held.current = birthKey;
-    togglePause();
-  }, [birthing, paused, togglePause, birthKey]);
+    if (birthing && !paused) hold();
+  }, [birthing, paused, hold]);
 
   // Each screen opens at its top: the landing's scroll (the Soul list) must not carry into play or a death sequence.
   const screen = page === "chronicle" ? "chronicle" : !life ? "landing" : birthing ? "birth"
@@ -115,6 +113,6 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
     }} />;
   }
   if (stageOf(life) === "dissolved" || run.abided) return <EndScreen run={run} features={features} onChronicle={() => setPage("chronicle")} />;
-  if (run.dead) return <DeathScreen run={run} features={features} />;
+  if (run.dead) return <DeathScreen run={run} features={features} onBranch={(id) => { setResuming(true); run.resume(id); }} />;
   return <PlayScreen run={run} features={features} online={online} />;
 }

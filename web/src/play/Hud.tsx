@@ -7,6 +7,7 @@ import { canChi } from "./canChi";
 import { play } from "./strings";
 import { SpeedSwitch } from "./SpeedSwitch";
 import { Icon } from "../ui/icons";
+import { prefersReducedMotion } from "../readingPreferences";
 
 /** The sticky HUD, one row on desktop: Age (VT323, rolls on change) | name, year and place | controls | "⋯" menu,
  *  with the progress from birth to the life expectancy at birth underneath. Mobile wraps the controls to a second
@@ -19,7 +20,7 @@ export function Hud({ run, inAfterlife, age, year, name, realmName, kalpa, place
   const { ticking, yearClock } = run;
   // Paint the clock's position after every render (frozen states), and every frame while it runs.
   useEffect(() => {
-    const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
     const paint = () => {
       const p = yearClock.progress();
       if (fill.current) fill.current.style.transform = `scaleX(${reduced ? Math.floor(p * 4) / 4 : p})`;

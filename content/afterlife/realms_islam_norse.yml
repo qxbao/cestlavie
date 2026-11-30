@@ -14,22 +14,22 @@ realms:
       - { id: "bar_recall", name: "Nhớ lại những việc đã làm", growth: { burden: -1, iman: 1, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "bar_hear", name: "Lắng nghe lời cầu của người sống", growth: { iman: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "bar_doubt", name: "Cãi lại câu hỏi của hai thiên thần", growth: { burden: 2, spirit: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
-      - { id: "bar_to_jannah", name: "Được mở cổng khu vườn", when: "soul.iman >= 60 && soul.burden <= 35", to: "jannah" }
-      - { id: "bar_to_jahannam", name: "Bị đưa tới ngọn lửa", when: "soul.burden >= 60 && soul.iman < 45", to: "jahannam" }
-      - { id: "bar_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: jannah, kind: offer, when: "soul.iman >= 60 && soul.burden <= 35", label: "Vào khu vườn", text: "Cổng khu vườn hé mở; đức tin của bạn đủ để bước vào Jannah." }
+      - { to: jahannam, kind: sentence, when: "soul.burden >= 60 && soul.iman < 45", text: "Bản án đã định: bạn bị giải xuống Jahannam – Ngọn lửa." }
     gate_options:
       - id: no_new_neighbors
         label: Một gia đình mới dọn về khu ven Oslo
         cost_text: Bạn sẽ mất một thời gian mới quen đường và nhớ mặt hàng xóm.
         when: origin == "norway"
-        years: [1970, 2075]
+        years: [1970, 2026]
         territories: [norway]
         start: { relations: -2 }
       - id: fr_barzakh_marseille
         label: Một gia đình Hồi giáo ở Marseille
         cost_text: Cái giá là những lần phải chứng tỏ mình thuộc về nơi này.
         when: origin == "france"
-        years: [1960, 2075]
+        years: [1960, 2026]
         territories: [france]
         start: { happiness: -1 }
       - &g_weaver
@@ -55,6 +55,8 @@ realms:
         start: { relations: -3 }
       - &g_merchant
         id: kind_merchants
+        grade: high
+        gifts: [commerce]
         label: Một gia đình thương nhân giàu lòng nhân ái ở Ấn Độ
         cost_text: Cái giá là gánh nặng trách nhiệm với cả họ hàng đông đúc.
         when: soul.iman >= 60
@@ -71,21 +73,19 @@ realms:
       - { id: "jan_stroll", name: "Dạo bước giữa vườn", default: true, growth: { iman: 1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "jan_gather", name: "Quây quần bên người thân", growth: { iman: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "jan_praise", name: "Tụng niệm và ngợi ca", growth: { iman: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
-      - { id: "jan_to_barzakh", name: "Quay lại vùng chờ để đón người thân", to: "barzakh" }
-      - { id: "jan_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
       - id: no_shared_table
         label: Một gia đình thường dọn thêm chỗ bên bàn ăn
         cost_text: Bạn quen chia phần ăn ngay cả khi đi chợ về tay nhẹ.
         when: origin == "norway"
-        years: [1970, 2075]
+        years: [1970, 2026]
         territories: [norway]
         start: { relations: 2, money: -0.1 }
       - id: fr_jannah_family
         label: Một đại gia đình Hồi giáo đầm ấm ở Lyon
         cost_text: Cái giá là trách nhiệm với cả họ hàng đông đúc.
         when: origin == "france"
-        years: [1980, 2075]
+        years: [1980, 2026]
         territories: [france]
         start: { happiness: 3 }
       - *g_weaver
@@ -100,21 +100,22 @@ realms:
       - { id: "jah_endure", name: "Chịu sức nóng đã định", default: true, growth: { burden: -2, spirit: -1 } }
       - { id: "jah_repent", name: "Cầu xin ân xá", growth: { burden: -3, iman: 1, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "jah_defy", name: "Gào lên chống cự", growth: { burden: 2, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
-      - { id: "jah_up", name: "Được ân xá, bước ra khỏi lửa", when: "soul.burden <= 12", to: "barzakh" }
-      - { id: "jah_gate", name: "Đến Cửa tái sinh", gate: true }
+    rebirth: { when: "soul.burden <= 30" }
+    moves:
+      - { to: barzakh, kind: sentence, when: "soul.burden <= 12", text: "Hạn phạt đã mãn, bạn được đưa về Barzakh." }
     gate_options:
       - id: no_night_shift
         label: Một gia đình sống bằng những ca đêm ở Na Uy
         cost_text: Bạn thường thức giấc lúc người nhà vừa đặt lưng ngủ.
         when: origin == "norway"
-        years: [1970, 2075]
+        years: [1970, 2026]
         territories: [norway]
         start: { health: -2, happiness: -1 }
       - id: fr_jahannam_estate
         label: Một gia đình nghèo ở một khu nhà tập thể ven Paris
         cost_text: Cái giá là tuổi thơ giữa thất nghiệp và những con phố dễ sa ngã.
         when: origin == "france"
-        years: [1970, 2075]
+        years: [1970, 2026]
         territories: [france]
         start: { money: -0.5, happiness: -3 }
       - *g_weaver
@@ -134,14 +135,14 @@ realms:
       - { id: "val_feast", name: "Dự tiệc trong đại sảnh", default: true, growth: { glory: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "val_duel", name: "Giao đấu giữa sân", paid: true, growth: { glory: 2, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
       - { id: "val_listen", name: "Nghe thi nhân hát sử thi", growth: { glory: 1, rancor: -1 }, meets: [{ role: patron, chance: 0.08 }] }
-      - { id: "val_to_hel", name: "Xuống Hel thăm người thân", to: "hel" }
-      - { id: "val_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: hel, kind: sentence, when: "soul.rancor >= 70", text: "Oán hận đè nặng hơn mọi chiến công, bạn bị đuổi khỏi đại sảnh, xuống Hel." }
     gate_options:
       - id: no_lofoten_boat
         label: Một gia đình đi biển ở quần đảo Lofoten
         cost_text: Vào mùa cá, những người lớn trong nhà đi từ khi trời còn tối.
         when: origin == "norway"
-        years: [1850, 2075]
+        years: [1850, 2026]
         territories: [norway]
         start: { health: 2, happiness: -2 }
       - &g_east_coast
@@ -167,6 +168,9 @@ realms:
         start: { health: -3 }
       - &g_sailors
         id: sailor_family
+        grade: high
+        gifts: [combat]
+        temperament: steadfast
         label: Một gia đình thủy thủ ở bờ biển phía Bắc
         cost_text: Cái giá là người cha biền biệt quanh năm cùng nỗi thấp thỏm chờ tin.
         when: soul.glory >= 60
@@ -180,16 +184,16 @@ realms:
     text: Vương quốc lạnh lẽo phủ sương của nữ thần Hel, nơi không có sự trừng phạt. Những linh hồn chết vì bệnh tật hay tuổi già ngồi bên nhau dưới mái đá, lặng lẽ chờ ngày tận thế.
     pursuits:
       - { id: "hel_wait", name: "Ngồi chờ bên bếp lửa lạnh", default: true, growth: { rancor: -1, glory: 1 }, meets: [{ role: friend, chance: 0.12 }] }
-      - { id: "hel_tell", name: "Kể chuyện cho những hồn mới đến", paid: true, growth: { glory: 1, spirit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "hel_tell", name: "Kể chuyện cho những linh hồn mới đến", paid: true, growth: { glory: 1, spirit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "hel_rage", name: "Gầm lên chống lại bóng tối", growth: { rancor: 2, glory: 1, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
-      - { id: "hel_to_valhalla", name: "Được Valkyrie gọi lên đại sảnh", when: "soul.glory >= 60", to: "valhalla" }
-      - { id: "hel_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: valhalla, kind: offer, when: "soul.glory >= 60", label: "Lên đại sảnh", text: "Một Valkyrie cưỡi ngựa xuyên qua màn sương của Hel, gọi tên bạn lên Valhalla." }
     gate_options:
       - id: no_hearth_fjord
         label: Một mái nhà bên vịnh ở Na Uy
         cost_text: Mùa đông đến sớm, bạn phải quen với những buổi chiều dài trong nhà.
         when: origin == "norway"
-        years: [1850, 2075]
+        years: [1850, 2026]
         territories: [norway]
         start: { relations: 2, happiness: -1 }
       - *g_east_coast

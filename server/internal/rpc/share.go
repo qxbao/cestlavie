@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/json"
 	"errors"
+	"sync"
 
 	"connectrpc.com/connect"
 	"github.com/jackc/pgx/v5"
@@ -19,6 +20,31 @@ import (
 
 // The share's Chronicle supplies the cutoff year when this replay mode is stored.
 const shareThroughYear = "through_year"
+
+// sharedPages keeps the share pages already built. A page is a function of the share (its action log is cut at
+// ActionCount) and the content version, so it never goes stale; the cache only spares a public link from replaying
+// the whole Soul on every visit. It is cleared when full rather than ordered by use: a cold page costs one replay.
+type sharedPages struct {
+	mu    sync.Mutex
+	pages map[string]*pb.GetSharedLifeResponse
+}
+
+const maxSharedPages = 512
+
+func (c *sharedPages) get(key string) *pb.GetSharedLifeResponse {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.pages[key]
+}
+
+func (c *sharedPages) put(key string, page *pb.GetSharedLifeResponse) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.pages == nil || len(c.pages) >= maxSharedPages {
+		c.pages = make(map[string]*pb.GetSharedLifeResponse)
+	}
+	c.pages[key] = page
+}
 
 func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.CreateLifeShareRequest]) (*connect.Response[pb.CreateLifeShareResponse], error) {
 	row, err := s.ownedRow(ctx, req.Msg.LifeId)
@@ -43,7 +69,7 @@ func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.C
 		return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("displayed year precedes birth"))
 	}
 	if displayed < record.BirthYear+record.Age {
-		if row.ContentVersion != s.c.Version {
+		if row.ContentVersion != s.version {
 			return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("cannot replay the requested year"))
 		}
 		_, record, err = engine.ReplaySoulLife(s.c, uint64(row.Seed), originalBirth(row), row.Choices, no,
@@ -74,7 +100,7 @@ func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.C
 }
 
 func (s *Service) shareRecord(row store.Life, no int) (engine.LifeRecord, engine.Status, error) {
-	if row.ContentVersion == s.c.Version {
+	if row.ContentVersion == s.version {
 		var saved struct {
 			Lives  int           `json:"lives"`
 			Year   int           `json:"year"`
@@ -129,11 +155,15 @@ func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.Get
 	if err != nil {
 		return nil, err
 	}
+	key := share.KeyHash + "/" + s.version
+	if page := s.shared.get(key); page != nil {
+		return sharedResponse(page), nil
+	}
 	msg := &pb.GetSharedLifeResponse{Chronicle: &pb.ChronicleLife{}}
 	if err := protojson.Unmarshal(share.Chronicle, msg.Chronicle); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	if share.ContentVersion == s.c.Version {
+	if share.ContentVersion == s.version {
 		row, err := s.q.GetSharedSoul(ctx, share.KeyHash)
 		if err != nil {
 			return nil, connect.NewError(connect.CodeInternal, err)
@@ -157,9 +187,14 @@ func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.Get
 			msg.Replay.Deeds = append(msg.Replay.Deeds, deedPB(deed))
 		}
 	}
-	response := connect.NewResponse(msg)
+	s.shared.put(key, msg)
+	return sharedResponse(msg), nil
+}
+
+func sharedResponse(page *pb.GetSharedLifeResponse) *connect.Response[pb.GetSharedLifeResponse] {
+	response := connect.NewResponse(page)
 	response.Header().Set("Cache-Control", "private, no-store")
-	return response, nil
+	return response
 }
 
 func (s *Service) ReplaySharedLife(ctx context.Context, req *connect.Request[pb.ReplaySharedLifeRequest]) (*connect.Response[pb.StartLifeResponse], error) {
@@ -169,5 +204,5 @@ func (s *Service) ReplaySharedLife(ctx context.Context, req *connect.Request[pb.
 	}
 	return s.startLife(ctx, share.Seed, engine.Birth{
 		Year: int(share.BirthYear), Territory: share.Territory, Name: share.FirstLifeName,
-	}, false)
+	}, false, "")
 }

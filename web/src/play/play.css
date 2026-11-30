@@ -79,7 +79,7 @@
 
 /* Scene stage: the banner, then a caption block (place, household) and the narrator's line beneath it. */
 .stage { position: relative; overflow: hidden; border-radius: 14px; }
-.stage-caption { font-family: var(--font-display); font-style: italic; font-size: 1rem; line-height: 1.5; padding: 0.25rem 1rem 0.75rem; animation: caption-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; background: var(--skin-surface-2); color: var(--skin-fg); }
+.stage-caption { font-family: var(--font-display); font-style: italic; font-size: calc(1rem * var(--reading-scale)); line-height: 1.5; padding: 0.25rem 1rem 0.75rem; animation: caption-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; background: var(--skin-surface-2); color: var(--skin-fg); }
 @keyframes caption-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* Tab bar */
@@ -164,7 +164,7 @@
 .ledger-row {
   display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 0.75rem;
   padding: 0.55rem 1rem; border-top: 1px solid color-mix(in srgb, var(--skin-fg) 8%, transparent);
-  font-size: 0.875rem; line-height: 1.5;
+  font-size: calc(0.875rem * var(--reading-scale)); line-height: 1.5;
 }
 .ledger-age { padding-top: 0.05rem; font-size: 0.75rem; color: var(--skin-fg-2); font-variant-numeric: tabular-nums; }
 

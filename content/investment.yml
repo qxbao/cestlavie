@@ -8,6 +8,7 @@ assets:
     when: 'age >= 12 && year >= 1885'
   - id: rice_field
     title: "Mảnh ruộng"
+    appreciates: true
     price: 0.16
     yield: 0.022
     # No private land market under collectivisation: China 1956 on; the North from 1958 and the South
@@ -15,11 +16,15 @@ assets:
     when: >-
       age >= 18 && (territory == "india"
       || territory == "china" && year < 1956
+      || territory == "japan"
       || territory in ["vietnam_north", "vietnam_north_central"] && (year < 1958 || year >= 1993)
       || territory in ["vietnam_south", "vietnam_south_central"] && (year < 1976 || year >= 1993))
   - id: house
     title: "Căn nhà"
-    price: 0.8
+    appreciates: true
+    # Years of the median income. 0.8 made a house cheaper than a motorbike in 1970 Vietnam (2026-11-30 playtest);
+    # a modest home costs a few years of a median income nearly everywhere.
+    price: 2.0
     upkeep: 0.012
     effects: {happiness: 1}
     credit: true
@@ -64,12 +69,15 @@ assets:
       && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year < 1990)
   - id: shop
     title: "Gian hàng"
+    appreciates: true
     price: 0.31
     yield: 0.026
     upkeep: 0.006
-    when: 'age >= 18'
+    when: 'age >= 18 && !state_jobs'
   - id: gold
     title: "Vàng để dành"
+    # One holding only: a playtest (2026-11-30) wanted to buy gold every year through a hyperinflation.
+    hint: "Giữ giá khi tiền mất giá. Muốn giữ cả khoản để dành bằng vàng, hãy chọn trong Lối sống, mục Giữ tiền ở."
     price: 0.08
     when: 'age >= 16'
   - id: shares
@@ -79,6 +87,41 @@ assets:
     # A stock exchange open to private buyers (the years per Territory are `stock_exchange` in material.yml) and a
     # bank account to buy through.
     when: 'age >= 18 && stock_market && bank'
+  # Larger holdings for a rich Life (2026-11-30 playtest: one unit of each small asset left a tycoon's money idle).
+  # Land and rental buildings need private land rights: none under collectivised land (Vietnam before the 1993 Land
+  # Law, China after 1956, Soviet Russia).
+  - id: bonds
+    title: "Trái phiếu"
+    price: 0.5
+    yield: 0.025
+    when: 'age >= 18 && bank && year >= 1880'
+  - id: land_plot
+    title: "Lô đất để dành"
+    appreciates: true
+    price: 2.5
+    upkeep: 0.005
+    when: 'age >= 21 && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year < 1993) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year < 1993) && !(territory == "china" && year >= 1956) && !(territory == "russia" && year >= 1918 && year < 1992)'
+  - id: rental_flat
+    title: "Căn hộ cho thuê"
+    appreciates: true
+    price: 3.5
+    yield: 0.22
+    upkeep: 0.03
+    credit: true
+    when: 'age >= 21 && year >= 1900 && !(state_housing && residence == "urban") && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year < 1993) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year < 1993) && !(territory == "china" && year >= 1956) && !(territory == "russia" && year >= 1918 && year < 1992)'
+  - id: stock_portfolio
+    title: "Danh mục cổ phiếu lớn"
+    price: 6
+    yield: 0.6
+    when: 'age >= 25 && stock_market && bank && wealth >= 60'
+  - id: office_tower
+    title: "Tòa nhà văn phòng cho thuê"
+    appreciates: true
+    price: 20
+    yield: 1.5
+    upkeep: 0.2
+    credit: true
+    when: 'age >= 30 && year >= 1920 && wealth >= 80 && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year < 1993) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year < 1993) && !(territory == "china" && year >= 1956) && !(territory == "russia" && year >= 1918 && year < 1992)'
 
 # Businesses (Cơ nghiệp, ADR 0012). They are not bought from Spend & invest: the plan row "Tìm hiểu việc khởi nghiệp"
 # schedules the card business_offer, which lists the types that fit the Life (the trade it knows, the era and place,
@@ -96,7 +139,37 @@ assets:
 #          Territories and earlier eras, where no comparable series exists.
 # raid     (dark only) the yearly chance of being searched and seized, before the Heat of the Life is added.
 # trades   Occupations whose years count as experience; need_years of them are required before the type is offered.
+# Selling an asset of one's own (the Spend & invest row "Bán …", asked twice): the asset comes back as cash at this
+# share of its value; a forced sale under debt goes at debt.yml's lower rate instead.
+asset_sale:
+  rate: 0.9
+  title: "Bán {asset}"
+  text: "Bạn tìm được người mua {asset}. Trừ phí sang tên và tiền cò, số tiền về tay ít hơn lúc mua một chút."
+
+# Capital markets (ADR 0021): the years a Territory had investors who put money into young firms for a share, and how
+# deep that market was (1 = the United States after the 1979 pension rule opened venture funds). Estimates from the
+# history of each market; a Venture leaps and takes Funding rounds in proportion to the depth.
+capital_markets:
+  - {territories: [usa], from: 1946, to: 1978, depth: 0.4, note: "Các quỹ đầu tư mạo hiểm đầu tiên ra đời sau chiến tranh nhưng còn nhỏ."}
+  - {territories: [usa], from: 1979, depth: 1, note: "Từ 1979, quỹ hưu trí được rót tiền vào quỹ mạo hiểm; Thung lũng Silicon bùng nổ."}
+  - {territories: [uk], from: 1946, to: 1985, depth: 0.3, note: "Thị trường vốn London lớn nhưng ít rót tiền cho công ty non trẻ."}
+  - {territories: [uk], from: 1986, depth: 0.7, note: "Sau cải cách sàn London năm 1986, vốn đầu tư mạo hiểm tăng mạnh."}
+  - {territories: [france], from: 1946, to: 1995, depth: 0.3, note: "Vốn chủ yếu qua ngân hàng; ít quỹ chịu rót tiền cho công ty mới."}
+  - {territories: [france], from: 1996, depth: 0.5, note: "Sàn Nouveau Marché mở năm 1996 cho công ty công nghệ non trẻ."}
+  - {territories: [japan], from: 1963, to: 1998, depth: 0.25, note: "Vốn chủ yếu qua ngân hàng và tập đoàn; sàn giao dịch ngoài quầy mở năm 1963 còn nhỏ."}
+  - {territories: [japan], from: 1999, depth: 0.45, note: "Sàn Mothers mở năm 1999 cho công ty non trẻ niêm yết sớm."}
+  - {territories: [russia], from: 2000, depth: 0.25, note: "Sau khủng hoảng 1998, vài quỹ bắt đầu rót tiền cho công ty công nghệ."}
+  - {territories: [china], from: 1999, to: 2004, depth: 0.3, note: "Các quỹ nước ngoài bắt đầu rót tiền vào công ty internet Trung Quốc."}
+  - {territories: [china], from: 2005, depth: 0.7, note: "Từ giữa thập niên 2000, vốn mạo hiểm trong và ngoài nước đổ vào rất mạnh."}
+  - {territories: [india], from: 1995, to: 2007, depth: 0.3, note: "Sau mở cửa 1991, vốn mạo hiểm đến dần theo ngành phần mềm."}
+  - {territories: [india], from: 2008, depth: 0.6, note: "Từ cuối thập niên 2000, các quỹ lớn rót tiền cho công ty khởi nghiệp."}
+  - {territories: [vietnam_north, vietnam_north_central, vietnam_south, vietnam_south_central], from: 2007, to: 2014, depth: 0.25, note: "Sau khi vào WTO, vài quỹ ngoại bắt đầu rót tiền cho công ty công nghệ."}
+  - {territories: [vietnam_north, vietnam_north_central, vietnam_south, vietnam_south_central], from: 2015, depth: 0.4, note: "Từ giữa thập niên 2010, làn sóng khởi nghiệp kéo theo vốn ngoại."}
+
+  - {territories: [korea_south], from: 1996, depth: 0.55, note: "Sàn KOSDAQ mở thêm đường huy động vốn cho doanh nghiệp công nghệ."}
+
 business_bans:
+  - {territories: [korea_north], from: 1958, to: 2001, note: "Sau hợp tác hóa, việc kinh doanh tư nhân ngoài chợ phi chính thức bị hạn chế nghiêm ngặt."}
   # Private trade was abolished in these years; only the black market (a dark type) survived.
   - {territories: [china], from: 1956, to: 1978, note: "Sau cải tạo công thương nghiệp 1956 đến trước cải cách 1978, kinh doanh tư nhân không còn."}
   - {territories: [russia], from: 1918, to: 1920, note: "Thời cộng sản thời chiến, thương mại tư nhân bị cấm."}
@@ -105,9 +178,20 @@ business_bans:
   - {territories: [vietnam_south, vietnam_south_central], from: 1976, to: 1986, note: "Cải tạo tư sản thương nghiệp sau 1975 đến Đổi Mới 1986."}
 
 business_rules:
-  max_stakes: 2
-  leading_size: 5
-  stages: ["Cửa tiệm nhỏ", "Cơ sở có người làm", "Công ty", "Công ty lớn", "Hãng dẫn đầu"]
+  # 2026-11-30 playtest: two businesses capped a would-be tycoon; real business families run several (a group with a
+  # trading arm, a factory and real estate), so four.
+  max_stakes: 4
+  # Scale (ADR 0021): a number that grows and shrinks by factors; a one-person shop is 1. The stages are its display
+  # bands. A leading firm (from leading_scale) halves its closure risk and no recession closes it.
+  leading_scale: 12
+  stages:
+    - {from: 1, name: "Cửa tiệm nhỏ"}
+    - {from: 1.5, name: "Cơ sở có người làm"}
+    - {from: 3, name: "Công ty"}
+    - {from: 6, name: "Công ty lớn"}
+    - {from: 12, name: "Hãng dẫn đầu"}
+    - {from: 40, name: "Tập đoàn"}
+    - {from: 200, name: "Tập đoàn đa quốc gia"}
   first_year_closure: 1.8
   recession_closure: 1.7
   leading_closure: 0.5
@@ -118,7 +202,20 @@ business_rules:
   education_cut: 0.2
   staff_wage: 0.3
   staff_capacity: 0.75
-  staff_per_size: 2
+  staff_per_scale: 2
+  hire_scale: 1.5
+  expand_factor: 1.5
+  expand_cost: 3 # per unit of Scale added, in the type's opening price (of today's median income)
+  expand_max: 12 # past a leading firm only a Venture's leaps and Funding rounds make it grow
+  expand_shortfall: 0.15
+  shrink_recovery: 0.5
+  shrink_closure: 0.6
+  shrink_from: 2
+  expand_refund: 0.5
+  profit_multiple: 2.5
+  profit_smoothing: 0.25
+  scale_value: 1
+  limited_from: 3
   part_time: 0.6
   sell_rate: 0.85
   close_recovery: 0.3
@@ -143,7 +240,82 @@ business_rules:
     - "Năm nay {title} ế ẩm, tiền vào chẳng bõ tiền ra."
     - "Một năm khó khăn: khách thưa dần, {title} phải cắt bớt chi tiêu."
     - "Cả năm {title} vất vả, lãi mỏng hơn bạn nghĩ."
-    - "Giá nguyên liệu tăng khiến {title} gần như không còn lãi."
+    - "Chi phí đầu vào tăng khiến {title} gần như không còn lãi."
+  # The yearly closure roll reads last year's result, and a business past its first year gets a year of warning
+  # (trouble) before a second failed roll in a row closes it: the player can still sell, borrow or shrink.
+  good_year_closure: 0.4
+  hard_year_closure: 1.5
+  trouble:
+    - "{title} đang gặp khó: hàng tồn chất đống, nợ đọng chưa đòi được. Nếu năm tới không khá hơn, cơ sở khó trụ nổi."
+    - "Mối hàng lớn của {title} bỏ đi, sổ sách bắt đầu báo động. Năm tới mà vẫn thế thì khó giữ được cơ sở."
+  recovered:
+    - "{title} đã qua cơn khó, khách dần quay lại."
+    - "Sau một năm chật vật, {title} đứng vững trở lại."
+  expanded:
+    - "Bạn mở rộng {title}: thêm chỗ, thêm người, thêm mối hàng."
+    - "Bạn cho {title} lớn thêm một bậc: thuê thêm người, nhận thêm đơn hàng."
+  expanded_short:
+    - "Bạn bỏ tiền mở rộng {title}, nhưng khách không tăng như mong đợi: cơ sở chỉ lớn thêm được một chút."
+  shrunk:
+    - "Bạn thu hẹp {title}: cho bớt người nghỉ, trả bớt mặt bằng và thu về một phần tiền vốn."
+  forced_shrink:
+    - "Năm nay {title} hụt hơi: bạn phải cho bớt người nghỉ và đóng bớt một phần để giữ lấy phần còn lại."
+    - "Một mối hàng lớn bỏ đi, {title} phải co lại cho vừa với số khách còn lại."
+  closed_after:
+    good:
+      - "Dù năm qua đắt hàng, {title} vẫn sập: tiền hàng chưa thu về mà nợ nhà cung cấp đã đến hạn."
+      - "Năm qua {title} bán chạy, nhưng bạn nhập hàng quá tay; một khoản nợ lớn bị đòi gấp và cơ sở phải đóng cửa."
+    hard:
+      - "Sau một năm ế ẩm, {title} cạn vốn và phải đóng cửa."
+      - "Khách thưa dần từ năm trước, đến năm nay {title} không trụ nổi nữa nên phải đóng cửa."
+    plain:
+      - "Một đối thủ lớn mở ngay trong vùng, {title} mất dần khách và phải đóng cửa."
+      - "Chủ nhà đòi lại mặt bằng, {title} không tìm được chỗ mới nên phải đóng cửa."
+  refund_text: "Một phần tiền vừa bỏ ra mở rộng được trả lại."
+  locked:
+    scaled_this_year: "Năm nay đã mở rộng hoặc thu hẹp rồi."
+    too_large: "Cơ nghiệp đã lớn tới mức bỏ thêm vốn cũng không lớn thêm được nữa."
+    no_savings: "Tiền dành dụm chưa đủ."
+    smallest: "Cơ sở đã nhỏ nhất rồi."
+    pledged: "Cơ sở đang thế chấp để vay tiền."
+    no_lender: "Lúc này không có nơi nào cho vay."
+    stakes_full: "Bạn đang lo đủ số cơ nghiệp mình gánh nổi, không mở thêm được."
+    far_away: "Bạn đang ở xa, chỉ trông coi được qua người quản lý."
+  # A Venture (growth: venture) can leap in Scale and take Funding rounds; see capital_markets.
+  venture:
+    leaps:
+      # 2026-11-30: a billion-dollar Venture came to 1 founder in 36 (gate: 1 in 100-400); the leaps were cut.
+      - {odds: 0.002, factor: 20}
+      - {odds: 0.012, factor: 5}
+      - {odds: 0.06, factor: 2}
+    no_market_depth: 0.2
+    recession_leap: 0.3
+    recession_multiple: 0.4
+    round_odds: 0.5
+    recession_round: 0.3
+    min_share: 0.1
+    round_share: 0.2
+    round_premium: 1.3
+    round_growth: 1.3
+    round_decay: 0.15
+    runway_closure: 0.5
+    leaped:
+      - "Sản phẩm của {title} bỗng được khắp nơi tìm đến: đơn hàng tăng vọt, bạn thuê người không kịp."
+      - "Một hợp đồng lớn đến bất ngờ, {title} lớn vụt lên chỉ trong một năm."
+    accepted:
+      - "Bạn nhận vốn của nhà đầu tư: {title} có thêm tiền để lớn nhanh, đổi lại bạn chia bớt phần sở hữu."
+  # A founder whose business first reaches the Tập đoàn band gains Renown once (the Legacy historical mark).
+  founder:
+    scale: 40
+    renown: 8
+    line: "Báo chí bắt đầu nhắc đến {title} như một tập đoàn; tên bạn gắn liền với nó."
+  # A hired manager runs a business full time for a share of its profit (an old founder keeps an income).
+  manager:
+    fee: 0.3
+    quality_cut: 0.08
+    hired: "Bạn thuê người quản lý trông coi {title}; bạn vẫn là chủ và nhận phần lãi."
+    returned: "Bạn trở lại tự tay trông coi {title}."
+    abroad: "Bạn để {title} lại cho người quản lý trông coi; lãi vẫn gửi về cho bạn."
   first_year_failure:
     - "Mở cửa được vài tháng, {title} vắng khách đến mức bạn đành đóng cửa."
     - "Vài tháng sau ngày khai trương, tiền vốn cạn dần và {title} phải ngừng hoạt động."
@@ -169,7 +341,7 @@ businesses:
     profit: [0.05, 0.85]
     closure: 0.07
     trades: [rice_farmer, mill_worker, field_worker]
-    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india"])'
+    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india", "japan"])'
   - id: vegetable_stall
     title: "Sạp rau"
     text: "Bạn đã tìm được một chỗ ngồi gần lối vào chợ."
@@ -209,7 +381,8 @@ businesses:
     profit: [0.05, 0.7]
     closure: 0.07
     trades: [boat_operator, fisher]
-    when: 'age >= 18'
+    # A river ferry as a living: not in the rich West after 1950 (a playtest met one in the United States of 1995).
+    when: 'age >= 18 && (year < 1950 || !(territory in ["usa", "uk", "france"])) && !(territory == "japan" && year >= 1965) && !(territory == "korea_south" && year >= 1985)'
   - id: bakery
     title: "Lò bánh"
     text: "Chủ quán ngoài phố ngỏ ý lấy bánh đều đặn vào mỗi sáng."
@@ -279,7 +452,34 @@ businesses:
     profit: [-0.2, 1.8]
     closure: 0.1
     trades: [software_worker, laboratory_tech]
-    when: 'age >= 18 && year >= 1985'
+    when: 'age >= 18 && year >= 1985 && knowledge >= 40'
+    growth: venture
+    multiple: 12
+    good_year:
+      - "Năm nay {title} ký thêm mấy hợp đồng lớn, ai trong công ty cũng bận rộn."
+      - "Sản phẩm của {title} được nhiều nơi dùng, đơn đặt hàng đến đều."
+    hard_year:
+      - "Năm nay {title} mất một hợp đồng lớn vào tay đối thủ."
+      - "Một bản cập nhật lỗi khiến khách hàng của {title} bỏ đi hàng loạt."
+      - "Kỹ sư giỏi của {title} lần lượt sang chỗ khác trả lương cao hơn."
+  - id: online_marketplace
+    title: "Sàn bán hàng trực tuyến"
+    text: "Vài người bán quen nhờ bạn làm một trang web để rao hàng. Nếu đủ người bán và người mua cùng vào, trang ấy có thể thành một cái chợ."
+    status: reviewed
+    scene: [ledger]
+    price: 0.3
+    profit: [-0.4, 2]
+    closure: 0.12
+    trades: [software_worker, shop_assistant]
+    when: 'age >= 18 && year >= 1998'
+    growth: venture
+    multiple: 12
+    good_year:
+      - "Năm nay người bán kéo nhau lên {title}, đơn hàng chạy suốt ngày đêm."
+      - "Một đợt giảm giá lớn đưa {title} lên trang nhất các báo."
+    hard_year:
+      - "Một sàn lớn hơn tung khuyến mãi rầm rộ, khách của {title} chuyển sang bên ấy."
+      - "Hàng giả bị phát hiện trên {title}, người mua mất lòng tin."
   - id: pharmacy
     title: "Hiệu thuốc"
     text: "Một dãy nhà quanh đây chưa có hiệu thuốc nào. Bạn đã quen với các loại thuốc, đủ để tự đứng ra bán."
@@ -480,22 +680,158 @@ businesses:
 spend_groups:
   - {id: trip, title: "Đi chơi xa", text: "Một chuyến đi cho nhẹ người; đi với ai thì vui theo người ấy."}
   - {id: courses, title: "Học thêm", text: "Học thêm giúp bạn hiểu biết rộng hơn và mở thêm đường làm ăn."}
+  - {id: love, title: "Tìm người thương", text: "Chọn cách tìm: năm sau dễ gặp được một người hợp ý hơn."}
   - {id: gifts, title: "Mời cơm và quà biếu", text: "Giữ tình nghĩa bằng một bữa cơm hay một phần quà đúng lúc."}
   - {id: parents, title: "Giúp đỡ cha mẹ", text: "Gửi tiền chi tiêu cho cha mẹ, nhiều hay ít tùy sức bạn."}
   - {id: giving, title: "Góp phần làm việc thiện", text: "Quyên góp cho người khó khăn quanh bạn."}
   - {id: pocket, title: "Cho con cháu tiền tiêu", text: "Một khoản gửi cho con cháu đã lớn, nhiều hay ít tùy sức bạn."}
   - {id: hobbies, title: "Sở thích", text: "Chọn một sở thích để theo đuổi. Mỗi lần tập thêm, sở thích lên một bậc."}
+  - {id: gang_ops, title: "Việc giang hồ", text: "Những việc của người sống ngoài vòng pháp luật: tiền đến nhanh, Hiềm nghi cũng tăng nhanh."}
+  - {id: cool_heat, title: "Hạ Hiềm nghi", text: "Khi nhiều con mắt đã đổ dồn về phía bạn, tiền và sự kín đáo giúp bạn tránh một cuộc khám xét."}
 
 # A spend with `auto_every` can be switched on in "Lối sống > Tự động": it then repeats on its own while the
 # savings stay several times its price. `group` and `variant` fold rows into one row with a pill per variant.
 spends:
+  # The gang path (2026-11-30 playtest: a crime-boss run had nothing to do but wait for Underworld to grow). Open to a
+  # Life on the gang Pursuit (main or secondary) or with Underworld ties of 20 or more; the turf war and the new
+  # recruits come as a card the next year (events/gang_ops.yml).
+  - id: gang_protection
+    title: "Thu tiền bảo kê"
+    text: "Đàn em đi một vòng các sạp hàng, quán xá trong vùng. Không ai dám không đưa, nhưng ai cũng nhớ mặt."
+    hint: "Có tiền ngay, Mạng lưới ngầm và Hiềm nghi cùng tăng."
+    status: reviewed
+    scene: [market, night]
+    when: '(pursuit == "gang" || secondary == "gang" || underworld >= 20) && age >= 16 && underworld < 50 && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 0.12, underworld: 2, heat: 3}
+    deed: violence
+    dark: true
+    risk: medium
+    group: gang_ops
+    variant: "thu bảo kê"
+  - id: gang_protection_big
+    title: "Thu tiền bảo kê cả khu chợ"
+    text: "Cả khu chợ nộp tiền cho người của bạn mỗi tháng. Chủ sạp mới đến cũng được dặn trước phải nộp cho ai."
+    hint: "Tiền nhiều hơn, Hiềm nghi cũng nặng hơn."
+    status: reviewed
+    scene: [market, night]
+    when: '(pursuit == "gang" || secondary == "gang" || underworld >= 20) && age >= 16 && underworld >= 50 && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 0.4, underworld: 2, heat: 5, power: 1}
+    deed: violence
+    dark: true
+    risk: high
+    group: gang_ops
+    variant: "thu bảo kê"
+  - id: gang_recruit
+    title: "Nuôi thêm đàn em"
+    text: "Bạn cho người dò la quanh bến xe, quán bi-a, tìm mấy tay trẻ đang cần tiền và không ngại việc."
+    hint: "Năm sau sẽ có người tìm đến xin theo bạn."
+    status: reviewed
+    scene: [night]
+    when: '(pursuit == "gang" || secondary == "gang" || underworld >= 20) && age >= 18 && !in_prison && !in_service'
+    price: 0.1
+    max_per_year: 1
+    plan: {event: gang_recruit_card, in_years: 1}
+    dark: true
+    risk: medium
+    group: gang_ops
+    variant: "nuôi đàn em"
+  - id: gang_turf
+    title: "Giành địa bàn"
+    text: "Bạn cho người dò xem băng bên kia mạnh yếu ra sao, ai giữ mối nào, đêm nào họ lơi tay."
+    hint: "Năm sau sẽ phải ra tay: được thì có thêm thế lực, thua thì mất cả chì lẫn chài."
+    status: reviewed
+    scene: [night, fire]
+    when: '(pursuit == "gang" || secondary == "gang") && underworld >= 25 && age >= 18 && !in_prison && !in_service'
+    price: 0.05
+    max_per_year: 1
+    plan: {event: gang_turf_war, in_years: 1}
+    dark: true
+    risk: high
+    group: gang_ops
+    variant: "giành địa bàn"
+  # Faith levers (2026-11-30 playtest: a would-be monk had no way to seek the temple or take refuge).
+  - id: temple_service
+    title: "Lên chùa làm công quả"
+    text: "Bạn lên chùa quét sân, gánh nước, ngồi nghe giảng những buổi rảnh việc."
+    hint: "Năm sau, nhà chùa có thể nhận bạn ở lại học việc."
+    status: reviewed
+    scene: [altar, day]
+    when: '(pursuit == "monk" || secondary == "monk") && !facts.temple_novice && age >= 16 && !in_prison && !facts.in_service'
+    price: 0.01
+    max_per_year: 1
+    effects: {devotion: 1}
+    # A year of temple work is a good Deed, read at Judgment (a playtest monk of Devotion 77 had none and was judged
+    # "right in the middle").
+    deed: devotion
+    plan: {event: path_monk_1_threshold, in_years: 1}
+  - id: take_refuge
+    title: "Xin quy y Tam bảo"
+    text: "Bạn tìm đến một vị sư trong vùng, xin được nghe giảng và hỏi về lễ quy y."
+    hint: "Năm sau sẽ có dịp làm lễ quy y."
+    status: reviewed
+    scene: [altar]
+    when: 'faith != "buddhist" && age >= 16 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "india"] && !in_prison && !facts.in_service'
+    price: 0.01
+    max_per_year: 1
+    plan: {event: conversion_buddhist, in_years: 1}
+  # One-party Polities (content/offices.yml rules.party): no Office without Party membership; the card comes next year.
+  - id: party_apply
+    title: "Viết đơn xin vào Đảng"
+    text: "Bạn xin gặp bí thư chi bộ, nói rõ nguyện vọng và hỏi xem cần chuẩn bị những gì."
+    hint: "Năm sau chi bộ sẽ xét. Ở đây, muốn chạy chức thì trước hết phải là đảng viên."
+    status: reviewed
+    scene: [desk]
+    # A career soldier (army_service) may apply; a conscript is confined and never sees the row (ADR 0015).
+    when: 'polity in ["drv", "srv", "prc", "ussr"] && age >= 18 && age <= 50 && !facts.party_member && !in_prison'
+    price: 0
+    max_per_year: 1
+    plan: {event: party_admission, in_years: 1}
+  # Cooling Heat before a raid or an arrest, for every dark path (raids on a dark business grow with Heat).
+  - id: cool_heat_police
+    title: "Lót tay người có chức trách trong vùng"
+    text: "Một phong bì dày đến tay đúng người. Mấy tháng sau đó, các cuộc kiểm tra cứ đi lướt qua cửa nhà bạn."
+    hint: "Hiềm nghi giảm mạnh, nhưng đây cũng là một lần đưa hối lộ."
+    status: reviewed
+    scene: [night, envelope]
+    when: 'heat >= 10 && age >= 18 && !in_prison && !facts.in_service'
+    price: 0.08
+    max_per_year: 1
+    effects: {heat: -10}
+    deed: bribery
+    dark: true
+    risk: medium
+    group: cool_heat
+    variant: "lót tay"
+  - id: cool_heat_lie_low
+    title: "Lánh mặt một thời gian"
+    text: "Bạn dừng mọi việc mờ ám, về ở nhờ một nơi xa, sống như người bình thường cho đến khi mọi chuyện lắng xuống."
+    hint: "Hiềm nghi giảm, nhưng anh em bên ngoài cũng nhạt dần với bạn."
+    status: reviewed
+    scene: [village, night]
+    when: 'heat >= 10 && age >= 18 && !in_prison && !facts.in_service'
+    price: 0.03
+    max_per_year: 1
+    effects: {heat: -6, underworld: -2, happiness: -2}
+    # Lying low stops the dark work of the year: no protection money, turf war or recruiting the same year.
+    excludes: [gang_protection, gang_protection_big, gang_recruit, gang_turf]
+    dark: true
+    risk: low
+    group: cool_heat
+    variant: "lánh mặt"
   - id: explore_business
     title: "Tìm hiểu việc khởi nghiệp"
     text: "Bạn bắt đầu hỏi thăm chỗ nhập hàng, chỗ thuê và giá cả quanh vùng."
     hint: "Miễn phí. Năm sau sẽ có thẻ gợi ý những nghề làm ăn hợp với bạn."
     status: reviewed
     scene: [market, desk]
-    when: 'age >= 18 && !(abroad && facts.status_abroad == "worker")' # a visa tied to an employer forbids starting a business
+    when: 'age >= 18 && !state_jobs' # none while private business is banned
+    locked:
+      - when: 'abroad && facts.status_abroad == "worker"'
+        why: "Thị thực lao động của bạn gắn với chủ thuê, nên chưa được tự mở cơ sở. Khi có quyền cư trú lâu dài thì mới làm được."
     price: 0
     max_per_year: 1
     plan: {event: business_offer, in_years: 1}
@@ -522,13 +858,42 @@ spends:
   - id: study_civil_service
     title: "Ôn thi công chức"
     text: "Bạn dành một năm ôn đề, mượn sách cũ và hỏi người đã đỗ trước."
-    hint: "Miễn phí. Năm sau bạn sẽ ngồi vào phòng thi, và chỉ thi được đến một độ tuổi nhất định."
+    hint: "Miễn phí. Năm sau bạn sẽ ngồi vào phòng thi, và chỉ thi được đến một độ tuổi nhất định. Có đỗ mới lên được viên chức."
     status: reviewed
     scene: [desk]
-    when: 'age >= 18 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1946) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || territory == "france")'
+    when: 'age >= 18 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1946) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || territory == "france" || (territory == "japan" && year >= 1894))'
     price: 0
     max_per_year: 1
     plan: {event: civil_exam, in_years: 1}
+  # A career soldier (army_service, env in_service) courts and marries; only a conscript (the fact) cannot.
+  - id: seek_partner_friends
+    title: "Nhờ bạn bè giới thiệu"
+    text: "Bạn năng ra ngoài hơn và ngỏ ý với vài người bạn: có ai hợp thì giới thiệu giúp."
+    hint: "Năm sau dễ gặp được một người hợp ý hơn."
+    status: reviewed
+    scene: [hearth]
+    # Mirrors love_meet_friends one year on (the card it plans): up to 40, outside an arranged-marriage setting unless the
+    # Life refused a match, and not on the gang, corrupt or con paths.
+    when: 'age >= 18 && age <= 39 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && pursuit not in ["gang", "corrupt", "con"] && !in_prison && !facts.in_service && alive.friend > 0 && (!((territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year < 1959 || (residence == "rural" && year < 1974))) || (territory == "china" && (year < 1949 || (residence == "rural" && year < 1954))) || (territory == "india" && year < 1974) || (territory == "russia" && year < 1916) || (territory == "japan" && year < 1965)) || facts.refused_match)'
+    price: 0.02
+    max_per_year: 1
+    plan: {event: love_meet_friends, in_years: 1}
+    group: love
+    variant: "nhờ bạn bè"
+  - id: seek_partner_matchmaker
+    title: "Nhờ người mai mối"
+    text: "Bạn nhờ một người chuyên mai mối có tiếng trong vùng tìm giúp một mối phù hợp."
+    hint: "Tốn kém hơn, nhưng năm sau gần như chắc chắn có người được giới thiệu."
+    status: reviewed
+    scene: [hearth]
+    # Mirrors love_arranged_matchmaker one year on (the card it plans): up to 32 and only where matches were still
+    # arranged, so the fee never buys nothing.
+    when: 'age >= 18 && age <= 31 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && !in_prison && !facts.in_service && !facts.refused_match && !facts.matchmade && ((territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year < 1959 || (residence == "rural" && year < 1974))) || (territory == "china" && (year < 1949 || (residence == "rural" && year < 1954))) || territory == "india" || (territory == "russia" && year < 1916) || (territory == "japan" && year < 1965))'
+    price: 0.08
+    max_per_year: 1
+    plan: {event: love_arranged_matchmaker, in_years: 1}
+    group: love
+    variant: "nhờ mai mối"
   - id: trip_friends
     title: "Đi chơi xa cùng bạn bè"
     text: "Cả nhóm cùng đi một chuyến, về ai cũng nhẹ người."
@@ -596,6 +961,56 @@ spends:
     effects: {knowledge: 4, happiness: 1}
     group: courses
     variant: "học nghề"
+  - id: enrol_back_vn
+    title: "Đăng ký học bổ túc văn hóa"
+    text: "Bạn ghi tên vào lớp học dành cho người đi làm. Năm sau lớp khai giảng."
+    hint: "Năm sau bạn bắt đầu theo học; học xong được cấp bằng tốt nghiệp trung học."
+    status: reviewed
+    scene: [desk]
+    when: '(facts.dropped_out || facts.edu == "") && facts.edu in ["", "primary", "lower"] && age >= 18 && !in_school && !in_prison && age <= 50 && territory startsWith "vietnam" && year >= 1950'
+    price: 0.02
+    max_per_year: 1
+    plan: {event: adult_evening_class, in_years: 1}
+    group: courses
+    variant: "bổ túc văn hóa"
+  - id: enrol_back_night
+    title: "Đăng ký lớp học buổi tối"
+    text: "Bạn ghi tên vào lớp học dành cho người đi làm. Năm sau lớp khai giảng."
+    hint: "Năm sau bạn bắt đầu theo học; học xong được cấp bằng tốt nghiệp trung học."
+    status: reviewed
+    scene: [desk]
+    when: '(facts.dropped_out || facts.edu == "") && facts.edu in ["", "primary", "lower"] && age >= 18 && !in_school && !in_prison && age <= 55 && ((territory == "china" && year >= 1950) || (territory == "india" && year >= 1947) || (territory == "russia" && year >= 1925))'
+    price: 0.02
+    max_per_year: 1
+    plan: {event: adult_evening_class, in_years: 1}
+    group: courses
+    variant: "lớp buổi tối"
+  - id: enrol_back_equivalency
+    title: "Đăng ký lớp ôn chứng chỉ tương đương"
+    text: "Bạn ghi tên vào lớp học dành cho người đi làm. Năm sau lớp khai giảng."
+    hint: "Năm sau bạn bắt đầu theo học; học xong được cấp bằng tốt nghiệp trung học."
+    status: reviewed
+    scene: [desk]
+    when: '(facts.dropped_out || facts.edu == "") && facts.edu in ["", "primary", "lower"] && age >= 18 && !in_school && !in_prison && age <= 60 && ((territory == "uk" && year >= 1950) || (territory == "usa" && year >= 1942) || (territory == "france" && year >= 1956) || (territory == "japan" && year >= 1951))'
+    price: 0.03
+    max_per_year: 1
+    plan: {event: adult_evening_class, in_years: 1}
+    group: courses
+    variant: "lớp tương đương"
+  - id: course_exam_prep
+    title: "Xin bố mẹ cho học thêm, luyện thi"
+    text: "Bố mẹ dành dụm cho bạn đi học thêm. Tối nào bạn cũng ôn bài và giải đề cho kỳ thi sắp tới."
+    hint: "Bố mẹ trả tiền nếu nhà đủ sức. Tri thức tăng; kỳ thi vào trường trên dễ đỗ hơn khi Tri thức từ 45 trở lên."
+    status: reviewed
+    scene: [desk]
+    when: 'age >= 12 && age <= 21 && alive.mother + alive.father > 0 && !facts.dropped_out && !in_prison && (in_school || (facts.edu == "upper" && facts.field == ""))'
+    price: 0.06
+    max_per_year: 1
+    household: true
+    effects: {knowledge: 3}
+    auto_every: 1
+    group: courses
+    variant: "luyện thi"
   - id: gift_dinner
     title: "Mời bạn bè một bữa cơm"
     text: "Bạn nấu hoặc đặt một mâm cơm để mời bạn bè đến nhà."
@@ -734,7 +1149,7 @@ spends:
     text: "Bạn trả tiền đi đường và thuê chỗ trọ cho những ngày đầu ở miền Nam."
     status: reviewed
     scene: [market]
-    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central"]'
+    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central"] && !in_prison && !in_service'
     price: 0.04
     max_per_year: 1
     move_to: vietnam_south
@@ -744,7 +1159,7 @@ spends:
     text: "Bạn trả tiền đi đường và thuê chỗ trọ cho những ngày đầu ở miền Bắc."
     status: reviewed
     scene: [market]
-    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north_central", "vietnam_south_central", "vietnam_south"]'
+    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north_central", "vietnam_south_central", "vietnam_south"] && !in_prison && !in_service'
     price: 0.04
     max_per_year: 1
     move_to: vietnam_north
@@ -755,7 +1170,7 @@ spends:
     text: "Bạn bán bớt đồ đạc, xuống chuyến xe sớm rồi thuê một chỗ ngủ chung trong khu phố thợ."
     status: reviewed
     scene: [city]
-    when: 'age >= 16 && residence == "rural" && year < 1950'
+    when: 'age >= 16 && residence == "rural" && year < 1950 && !in_prison && !in_service'
     price: 0.03
     max_per_year: 1
     residence: urban
@@ -765,7 +1180,7 @@ spends:
     text: "Bạn lo giấy tờ cư trú, thuê một góc phòng ở thành phố và gửi lại ruộng vườn cho người nhà."
     status: reviewed
     scene: [city]
-    when: 'age >= 16 && residence == "rural" && year >= 1950 && year < 1990 && !(territory == "china" && year < 1984)'
+    when: 'age >= 16 && residence == "rural" && year >= 1950 && year < 1990 && !(territory == "china" && year < 1984) && !in_prison && !in_service'
     price: 0.05
     max_per_year: 1
     residence: urban
@@ -775,7 +1190,7 @@ spends:
     text: "Bạn đặt cọc một phòng trọ, thuê xe chở đồ và bắt đầu tìm việc ở thành phố."
     status: reviewed
     scene: [city]
-    when: 'age >= 16 && residence == "rural" && year >= 1990 && year < 2025'
+    when: 'age >= 16 && residence == "rural" && year >= 1990 && year < 2025 && !in_prison && !in_service'
     price: 0.09
     max_per_year: 1
     residence: urban
@@ -785,7 +1200,7 @@ spends:
     text: "Bạn đặt cọc một căn phòng nhỏ qua ứng dụng, chuyển đồ đạc lên thành phố và tìm việc ở đó."
     status: reviewed
     scene: [city]
-    when: 'age >= 16 && residence == "rural" && year >= 2025'
+    when: 'age >= 16 && residence == "rural" && year >= 2025 && !in_prison && !in_service'
     price: 0.12
     max_per_year: 1
     residence: urban
@@ -795,7 +1210,7 @@ spends:
     text: "Bạn gom đồ đạc, thanh toán tiền nhà và đi chuyến xe về quê."
     status: reviewed
     scene: [village]
-    when: 'age >= 16 && residence == "urban"'
+    when: 'age >= 16 && residence == "urban" && !in_prison && !in_service'
     price: 0.025
     max_per_year: 1
     residence: rural
@@ -943,7 +1358,9 @@ spends:
     text: "Bạn tiêu một phần tiền dành dụm vào thuốc phiện."
     status: reviewed
     scene: [night]
-    when: 'age >= 18 && year < 1980 && (territory startsWith "vietnam" || territory in ["china", "india"])'
+    # Not where the state stamped opium out: the DRV from the 1950s campaigns, the PRC from 1953 (a playtest met it in
+    # the DRV of 1968).
+    when: 'age >= 18 && year < 1980 && ((territory startsWith "vietnam" && !(polity in ["drv", "srv"])) || (territory == "china" && year < 1953) || territory == "india")'
     price: 0.013
     max_per_year: 1
     habit: opium
@@ -969,7 +1386,7 @@ spends:
     text: "Bạn nộp đơn và đóng lệ phí. Tòa sẽ hẹn ngày xét vào năm sau."
     status: reviewed
     scene: [desk]
-    when: 'age >= 18 && alive.spouse > 0 && facts.married && ((territory == "uk" && year >= 1858) || territory == "usa" || (territory == "france" && year >= 1884) || (territory == "norway" && year >= 1909) || (territory == "russia" && year >= 1918) || (territory == "china" && year >= 1931) || (territory == "india" && year >= 1955) || (territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && year >= 1950))'
+    when: 'age >= 18 && alive.spouse > 0 && facts.married && ((territory == "uk" && year >= 1858) || territory == "usa" || territory == "japan" || (territory == "france" && year >= 1884) || (territory == "norway" && year >= 1909) || (territory == "russia" && year >= 1918) || (territory == "china" && year >= 1931) || (territory == "india" && year >= 1955) || (territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && year >= 1950))'
     price: 0.03
     max_per_year: 1
     plan: { event: love_divorce_hearing, in_years: 1 }
@@ -1076,14 +1493,14 @@ lifestyle:
         title: "Quỹ cổ phiếu chỉ số"
         text: "Lãi cao hơn về lâu dài, nhưng có năm sụt mạnh."
         # Index funds (1976) in a Territory-year with a stock exchange open to private buyers.
-        when: 'year >= 1976 && stock_market && bank && (territory in ["uk", "usa", "france", "norway"] || territory == "india" && year >= 1992 || territory == "china" && year >= 1992 || territory == "russia" && year >= 1996 || territory startsWith "vietnam" && year >= 2005)'
+        when: 'year >= 1976 && stock_market && bank && (territory in ["uk", "usa", "france", "norway"] || territory == "japan" && year >= 1985 || territory == "korea_south" && year >= 2002 || territory == "india" && year >= 1992 || territory == "china" && year >= 1992 || territory == "russia" && year >= 1996 || territory startsWith "vietnam" && year >= 2005)'
         return: 0.045
         spread: 0.14
         keeps_value: true
       - id: property_fund
         title: "Quỹ bất động sản"
         text: "Thu nhập từ cho thuê, biến động vừa phải."
-        when: 'year >= 1990 && stock_market && bank && (territory in ["uk", "usa", "france", "norway"] || territory == "india" && year >= 2000 || territory == "china" && year >= 2000 || territory == "russia" && year >= 2000 || territory startsWith "vietnam" && year >= 2010)'
+        when: 'year >= 1990 && stock_market && bank && (territory in ["uk", "usa", "france", "norway"] || territory == "japan" && year >= 2001 || territory == "korea_south" && year >= 2010 || territory == "india" && year >= 2000 || territory == "china" && year >= 2000 || territory == "russia" && year >= 2000 || territory startsWith "vietnam" && year >= 2010)'
         return: 0.035
         spread: 0.08
         keeps_value: true

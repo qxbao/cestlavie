@@ -303,6 +303,7 @@ var (
 		"Bắc Kỳ", "Cần Vương", "Hòn Gai", "Phủ Lạng Thương", "Lạng Sơn", "Long Biên",
 		"Đông Kinh Nghĩa Thục", "Hà Thành", "Cẩm Phả", "Yên Bái", "Hải Phòng", "Ba Đình",
 		"Tuyên ngôn Độc lập", "Việt Nam Dân chủ Cộng hòa", "Điện Biên Phủ", "Genève", "Nhân Văn", "Giai Phẩm",
+		"Triều Tiên", "Hàn Quốc", "Bình Nhưỡng", "Đế quốc Đại Hàn", "Đông Học", "Giáp Ngọ",
 		"Paris", "Đông Đức", "Thái Bình", "Hà Tây", "Bắc Ninh", "Thái Nguyên",
 		"Tổ chức Thương mại Thế giới", "Thăng Long", "Cát Linh", "Hà Đông", "Bát Tràng", "Đông Hồ",
 		"Yagi", "Nghệ An", "Hà Tĩnh", "Văn Thân", "Công giáo", "Trung Kỳ",
@@ -319,6 +320,7 @@ var (
 		"Rokeya Sakhawat Hossain", "Altaf Hussain Hali", "Sultan Jahan Begum", "Shah Jahan Begum", "Taj-ul-Masajid",
 		"Christina Rossetti", "George Müller", "Bristol", "Florence Nightingale", "Krym", "Dương Văn Hội", "Ấn Quang",
 		"Thái Hư", "Vũ Xương", "Ramakrishna", "Kali", "Dakshineswar",
+		"Yamapuri", "Pretaloka", "Pitrloka", "Svarga", "Brahmaloka", "Patala", "Naraka", "Yamaloka", "Chitragupta", "Vaitarani", "Indra", "Ninh Thuận", "Rishikesh", "Varanasi", "Leicester", "New Jersey", "Kerala", "Bangalore", "Assam", "Gujarat",
 		"Altai", "Ấn Độ", "Bắc Ireland", "Belfast", "Bộ Ấn Độ", "Bryansk", "Caribe", "Chernobyl", "Hoàng gia Anh", "Ireland", "Leningrad", "Liên minh châu Âu",
 		"Liverpool", "London", "Moskva", "Petrograd", "Sabantuy", "Siberia", "Soho", "Suez", "Sydenham", "Tatarstan", "Thames", "Trái Đất", "Volga",
 		"Chicago", "Ellis", "Hawaii", "Hoa Kỳ", "Katrina", "Mặt Trăng", "New York", "Trung Quốc",
@@ -327,10 +329,14 @@ var (
 		"Công xã Paris", "Đệ Nhị Cộng hòa", "Đệ Tam Cộng hòa", "Đệ Tứ Cộng hòa", "Đệ Ngũ Cộng hòa", "Đệ Nhị Đế chế", "Mặt trận Bình dân",
 		"Vichy", "Marseille", "Lyon", "Bretagne", "Alsace", "Lorraine", "Verdun", "Strasbourg", "Bordeaux", "Corse", "Normandie",
 		"Hội chợ Thế giới", "tháp Eiffel", "Pondichéry",
+		"Yomi", "Hoàng Tuyền", "Tokoyo", "Thường Thế", "Núi Tổ Tiên", "Chốn Lạc Hồn", "Nhật Bản", "Thần đạo", "Mạc phủ",
+		"Minh Trị", "Đại Chính", "Chiêu Hòa", "Bình Thành", "Lệnh Hòa", "Mãn Châu Quốc", "Quan Đông", "Hội Quốc Liên", "Triều Tiên",
+		"Trân Châu Cảng", "Đài Loan", "Bình Nhưỡng", "Lư Cầu", "Phụng Thiên", "Tokyo", "Osaka", "Kyoto", "Hokkaido", "Okinawa",
+		"Hiroshima", "Nagasaki", "Yokohama", "Tohoku", "Kyushu", "Fukushima", "Kanto", "Edo",
 		"Na Uy", "Thụy Điển", "Bergen", "Eidsvoll", "Ekofisk", "Finnmark", "Finse", "Fosen", "Hovedbanen",
 		"Lågheller", "Oslo", "Sámi", "Troms", "Utøya", "Biển Bắc", "Biển Barents", "Đại Tây Dương",
 		"Alexander L. Kielland", "Kven", "Lillehammer", "Thế vận hội",
-		"Bifrost", "Biển Trắng", "Christiania", "Hardanger", "Kola", "Lofoten", "Tromsø", "Trondheim", "Voss"}
+		"Bifrost", "Biển Trắng", "Christiania", "Hardanger", "Kola", "Lofoten", "Tromsø", "Trondheim", "Vesleofsen", "Voss"}
 	lowerOK = map[string]bool{"Sơn Thần": true, "Hà Bá": true, "Thổ Địa": true}
 	nameRe  = func() map[string]*regexp.Regexp {
 		m := map[string]*regexp.Regexp{}

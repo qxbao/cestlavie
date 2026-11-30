@@ -1,20 +1,23 @@
 /** What the landing's Tùy chọn block can ask of a new Soul. Both fields go straight into StartLifeRequest; an
  *  empty one lets the server draw it (year uniformly, Territory by real births of that year). The player picks a
  *  country; within one the server draws the Territory by real births (docs/reference/1in8b-deviations.md, row 21). */
-export interface StartOptions { birthYear?: number; country?: string }
+/** dailyLot: the daily Fate Lot fixes the seed, year and place (the server refuses it with any of the others). */
+export interface StartOptions { birthYear?: number; country?: string; imprint?: string; dailyLot?: boolean }
 
-export type Era = "random" | "past" | "present" | "future";
-export const eras: readonly Era[] = ["random", "past", "present", "future"];
+export type Era = "random" | "past" | "present";
+export const eras: readonly Era[] = ["random", "past", "present"];
+// A new Life is never born after the present: content/world/world.yml last_birth (ADR 0026).
 const eraYears: Record<Exclude<Era, "random">, readonly [number, number]> = {
-  past: [1850, 1949], present: [1950, 2025], future: [2026, 2045], // a future birth keeps 30 years before 2075
+  past: [1850, 1949], present: [1950, 2026],
 };
 
 /** The country ids of content/world/world.yml, in the order the options list them. */
-export const countryIds = ["vietnam", "china", "india", "russia", "uk", "usa", "france", "norway"] as const;
+export const countryIds = ["vietnam", "china", "india", "russia", "uk", "usa", "france", "japan", "korea", "norway"] as const;
 
 /** A chosen era becomes one year inside its span; "random" leaves the draw to the server. */
-export function resolveStartOptions(era: Era, country = "", pick: () => number = Math.random): StartOptions {
+export function resolveStartOptions(era: Era, country = "", pick: () => number = Math.random, imprint = ""): StartOptions {
   const options: StartOptions = {};
+  if (imprint) options.imprint = imprint; // a starting Imprint from the Imprint Book (ADR 0022)
   if (era !== "random") {
     const [from, to] = eraYears[era];
     options.birthYear = from + Math.floor(pick() * (to - from + 1));

@@ -1,6 +1,8 @@
 package engine
 
 import (
+	"strings"
+
 	"cestlavie/server/content"
 )
 
@@ -22,16 +24,20 @@ type Verdict struct {
 // Deed log and Devotion (ADR 0002). Only a confirmed deliberate atheism leads to Dissolution; "no religion"
 // at birth is judged as the default Faith its Territory declares in world.yml.
 func JudgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, devotion, age int, deeds []Deed) *Verdict {
-	return judgeAs(c, territory, faith, branch, atheist, devotion, age, deeds, "")
+	return judgeAs(c, territory, faith, branch, atheist, devotion, age, deeds, "", nil)
 }
 
-func judgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, devotion, age int, deeds []Deed, deathCause string) *Verdict {
+func judgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, devotion, age int, deeds []Deed, deathCause string, facts map[string]any) *Verdict {
 	a := c.Afterlife
 	if atheist {
 		return &Verdict{Faith: "none", Dissolution: true, Text: a.Texts.Dissolution}
 	}
+	note := ""
 	if faith == "none" {
 		faith = c.World.Territory(territory).DefaultFaith
+		if sl := c.Life.SystemLines; sl != nil && sl.Faith.JudgedAs != "" && sl.Faith.Names[faith] != "" {
+			note = strings.ReplaceAll(sl.Faith.JudgedAs, "{dao}", sl.Faith.Names[faith]) + " "
+		}
 	}
 	if branch == "" { // "no religion" judged as the Territory's default Faith joins its main denomination
 		branch = c.World.Territory(territory).MainBranch(faith)
@@ -44,13 +50,13 @@ func judgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, d
 		counts[d.Kind]++
 	}
 	j := a.JudgmentForBranch(faith, branch)
-	env := content.JudgmentEnv{Faith: faith, Branch: branch, Devotion: devotion, Deeds: counts, Age: age, DeathCause: deathCause}
+	env := content.JudgmentEnv{Faith: faith, Branch: branch, Devotion: devotion, Deeds: counts, Age: age, DeathCause: deathCause, Facts: facts}
 	r := j.Decide(env)
 	label := faith
 	if branch != "" {
 		label = faith + ":" + branch
 	}
-	v := &Verdict{Faith: label, Cosmology: j.Cosmology, Realm: r.Realm, Text: r.Text}
+	v := &Verdict{Faith: label, Cosmology: j.Cosmology, Realm: r.Realm, Text: note + r.Text}
 	env.Realm = r.Realm
 	if role := a.RoleFor(j.Cosmology, env); role != nil {
 		v.Role = role.ID

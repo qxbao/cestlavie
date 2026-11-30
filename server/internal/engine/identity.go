@@ -21,8 +21,6 @@ type Identity struct {
 	override       string
 }
 
-var temperaments = [...]string{"calm", "curious", "outgoing", "steadfast", "cautious", "impetuous"}
-
 const giftSkillBonus = 8
 
 func birthNameOverride(name string) (string, error) {
@@ -35,7 +33,7 @@ func birthNameOverride(name string) (string, error) {
 
 func (l *Life) applyBirthTraits() {
 	rng := newRand(mix(l.seed, 0, 13))
-	l.identity.Temperament = temperaments[rng.IntN(len(temperaments))]
+	l.identity.Temperament = content.Temperaments[rng.IntN(len(content.Temperaments))]
 	count := rng.IntN(3)
 	if count == 0 {
 		return
@@ -51,6 +49,19 @@ func (l *Life) applyBirthTraits() {
 	}
 	for _, skill := range l.identity.Gifts {
 		l.skills[skill] = clamp100(l.skills[skill] + giftSkillBonus)
+	}
+}
+
+// applyGateTraits sets the Temperament and adds the Gifts a Rebirth Gate option chose (ADR 0022) over the drawn ones.
+func (l *Life) applyGateTraits(temperament string, gifts []string) {
+	if temperament != "" {
+		l.identity.Temperament = temperament
+	}
+	for _, skill := range gifts {
+		if !slices.Contains(l.identity.Gifts, skill) {
+			l.identity.Gifts = append(l.identity.Gifts, skill)
+			l.skills[skill] = clamp100(l.skills[skill] + giftSkillBonus)
+		}
 	}
 }
 

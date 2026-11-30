@@ -26,3 +26,19 @@ jobs:
             tools/go.sum
       - name: Run the balance gates
         run: make balance-gates
+
+  golden-arm64:
+    # The server runs on arm64; the golden replay is made on amd64. A Life must be the same bits on both (Makefile,
+    # GOCOMPILEDEBUG and server/internal/fmath), so the replay is checked on arm64 under emulation.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Enable arm64 emulation
+        run: docker run --privileged --rm tonistiigi/binfmt:qemu-v9.2.2 --install arm64
+      - name: Golden replay on arm64
+        run: |
+          docker run --rm --platform linux/arm64 -e GOCOMPILEDEBUG=fmahash=qn -v "$PWD:/src" -w /src/server \
+            golang:1.26.0-alpine go test -count=1 ./internal/engine -run '^TestGoldenSoulReplay$'

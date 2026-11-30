@@ -22,7 +22,10 @@ func (l *Life) seenWeight(id string, w float64) float64 {
 // drawWeight is a card's weight in the year's ordinary random draw: lowered when the Soul met it before, raised
 // when the card belongs to the Life's main Pursuit or, less, to its secondary one (life.yml pursuit_weight).
 func (l *Life) drawWeight(e *content.Event) float64 {
-	w := l.seenWeight(e.ID, e.Weight)
+	w := e.Weight
+	if !e.Recurring {
+		w = l.seenWeight(e.ID, w)
+	}
 	if pw := l.c.Life.PursuitWeight; pw != nil && len(e.Pursuits) > 0 {
 		switch {
 		case slices.Contains(e.Pursuits, l.main):
@@ -30,6 +33,9 @@ func (l *Life) drawWeight(e *content.Event) float64 {
 		case l.second != "" && slices.Contains(e.Pursuits, l.second):
 			w *= pw.Secondary
 		}
+	}
+	for _, im := range l.imprintFx.order { // an Imprint may draw some cards more or less often (ADR 0022)
+		w *= im.CardWeight(e.ID, e.Pursuits, e.Scene)
 	}
 	return w
 }
@@ -81,7 +87,7 @@ func (l *Life) stateSignature() string {
 	}
 	s := l.stats
 	return fmt.Sprintf("%s/%d/%s/%s/%s/%t/%d/%d.%d.%d.%d.%d.%d.%d.%d", job, rank, l.main, l.second, l.residenceKind, l.money.Debt > 0, alive,
-		s.Health/25, s.Happiness/25, s.Relations/25, s.Knowledge/25, s.Power/25, s.Heat/25, s.Devotion/25, s.Renown/25)
+		s.Health/25, s.Happiness/25, s.Relations/25, s.Knowledge/25, s.Power/25, s.Heat/25, s.Devotion/25, (s.Renown+100)/25) // Renown runs -100..100: shifted so infamy and fame fall in different bands
 }
 
 // seenWeight is an Afterlife card's draw weight, lowered when the Soul met the card in an earlier Life or Afterlife.

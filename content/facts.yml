@@ -48,6 +48,19 @@ facts:
       - { value: rice_mill, share: 0.03, when: 'residence == "rural"' }
       - { value: vegetable_stall, share: 0.04, when: 'residence == "rural"' }
 
+  # Japan's peoples outside the Yamato majority, drawn at birth for a Life born in Japan (rough shares of births):
+  # Okinawans from the 1879 annexation of the Ryukyu Kingdom (about 1.1-1.2% of Japan's population; Okinawa was
+  # under US administration 1945-1972 and stays in the Territory throughout, docs/data-sources.md), and the Ainu of
+  # Hokkaido (some tens of thousands, well under 0.1%; kept at 0.1% so the cards can be met). Cards for these Lives
+  # read facts.jp_people.
+  - id: jp_people
+    values:
+      - { id: okinawan, label: "Người Okinawa" }
+      - { id: ainu, label: "Người Ainu" }
+    at_birth:
+      - { value: okinawan, share: 0.012, when: 'territory == "japan" && year >= 1879' }
+      - { value: ainu, share: 0.001, when: 'territory == "japan"' }
+
   # Emigration arc (ADR 0012, second arc). migrated holds the Territory the Life lives in abroad; abroad_route is
   # the file being processed (cleared on arrival or when the Life gives up); status_abroad is the legal footing
   # abroad, which later gates read; kin_abroad is the Territory where a relative has settled.
@@ -63,6 +76,9 @@ facts:
       - { id: vietnam_north, label: "Đang sống ở Bắc Bộ" }
       - { id: vietnam_south_central, label: "Đang sống ở Nam Trung Bộ" }
       - { id: france, label: "Đang sống ở Pháp" }
+      - { id: japan, label: "Đang sống ở Nhật Bản" }
+      - { id: korea_north, label: "Đang sống ở phía bắc bán đảo Triều Tiên" }
+      - { id: korea_south, label: "Đang sống ở phía nam bán đảo Triều Tiên" }
   - id: status_abroad
     values:
       - { id: irregular, label: "Ở nước ngoài không giấy tờ hợp lệ" }
@@ -114,6 +130,45 @@ facts:
       - { id: france_refugee, label: "Đang làm hồ sơ định cư ở Pháp" }
       - { id: france_work, label: "Đang làm hồ sơ sang Pháp làm việc" }
       - { id: marriage_france, label: "Đang làm hồ sơ kết hôn sang Pháp" }
+      - { id: dong_du, label: "Đang chuẩn bị xuất dương sang Nhật học" }
+      - { id: oyatoi_japan, label: "Đang chuẩn bị sang Nhật làm cố vấn cho chính phủ" }
+      - { id: japan_treaty_port, label: "Đang chuẩn bị sang Nhật buôn bán ở cảng mở cửa" }
+      - { id: japan_mission, label: "Đang chuẩn bị sang Nhật truyền giáo" }
+      - { id: china_students_japan, label: "Đang chuẩn bị sang Nhật du học" }
+      - { id: scap_service, label: "Đang làm hồ sơ sang Tokyo làm việc cho bộ máy chiếm đóng" }
+      - { id: study_japan, label: "Đang làm hồ sơ du học Nhật" }
+      - { id: japan_jet, label: "Đang làm hồ sơ sang Nhật dạy tiếng Anh" }
+      - { id: japan_work, label: "Đang làm hồ sơ sang Nhật làm việc" }
+      - { id: japan_it_india, label: "Đang làm hồ sơ sang Nhật làm kỹ sư phần mềm" }
+      - { id: japan_trainee, label: "Đang làm hồ sơ thực tập kỹ năng ở Nhật" }
+      - { id: japan_skill_dev, label: "Đang làm hồ sơ phát triển kỹ năng ở Nhật" }
+      - { id: japan_ssw, label: "Đang làm hồ sơ lao động kỹ năng đặc định ở Nhật" }
+      - { id: japan_refugee, label: "Đang làm hồ sơ định cư ở Nhật" }
+      - { id: marriage_japan, label: "Đang làm hồ sơ kết hôn sang Nhật" }
+      - { id: japan_usa_labour, label: "Đang làm hồ sơ đi lao động ở Mỹ" }
+      - { id: picture_bride_usa, label: "Đang làm hồ sơ sang Mỹ theo hôn nhân qua ảnh" }
+      - { id: war_bride_japan, label: "Đang làm hồ sơ sang Mỹ theo chồng là quân nhân" }
+      - { id: meiji_study_uk, label: "Đang chuẩn bị sang Anh du học" }
+      - { id: meiji_study_usa, label: "Đang chuẩn bị sang Mỹ du học" }
+      - { id: meiji_study_france, label: "Đang chuẩn bị sang Pháp học luật, học vẽ" }
+      - { id: manchuria_settlers, label: "Đang chuẩn bị đi di dân sang Mãn Châu" }
+      - { id: japan_vietnam_expat, label: "Đang làm hồ sơ sang Việt Nam làm việc cho công ty Nhật" }
+      - { id: japan_vladivostok_trade, label: "Đang chuẩn bị sang Vladivostok buôn bán" }
+      - { id: usa_eb5, label: "Đang làm hồ sơ nhà đầu tư sang Mỹ" }
+      - { id: uk_investor, label: "Đang làm hồ sơ nhà đầu tư sang Anh" }
+      - { id: japan_business_manager, label: "Đang làm hồ sơ lập công ty ở Nhật" }
+      - { id: rok_eps, label: "Đăng ký sang Hàn Quốc theo chương trình cấp phép lao động" }
+      - { id: rok_marriage, label: "Làm hồ sơ sang Hàn Quốc theo diện kết hôn" }
+      - { id: study_korea, label: "Nộp hồ sơ du học Hàn Quốc" }
+      - { id: rok_refugees, label: "Tìm chỗ nương thân ở phía nam" }
+      - { id: dprk_return, label: "Trở về phía bắc bán đảo Triều Tiên" }
+      - { id: dprk_exchange, label: "Xin đi học theo diện trao đổi ở Triều Tiên" }
+      - { id: dprk_vietnam_training, label: "Xin đi học theo diện đào tạo ở Triều Tiên" }
+      - { id: dprk_russia_labour, label: "Đăng ký đi lao động theo hợp đồng ở Nga" }
+      - { id: rok_vietnam_work, label: "Xin sang Nam Bộ làm việc" }
+      - { id: rok_india_work, label: "Xin sang Ấn Độ theo hợp đồng của công ty" }
+      - { id: dprk_china_displacement, label: "Đang tìm nơi tạm trú ở Trung Quốc" }
+      - { id: korean_far_east, label: "Đang thu xếp sang vùng Viễn Đông" }
       - { id: study_usa, label: "Đang làm hồ sơ du học Mỹ" }
       - { id: study_uk, label: "Đang làm hồ sơ du học Anh" }
       - { id: study_russia, label: "Đang làm hồ sơ du học Nga" }
@@ -130,6 +185,9 @@ facts:
       - { id: usa, label: "Có người thân định cư ở Mỹ" }
       - { id: china, label: "Có người thân định cư ở Trung Quốc" }
       - { id: france, label: "Có người thân định cư ở Pháp" }
+      - { id: japan, label: "Có người thân định cư ở Nhật Bản" }
+      - { id: korea_north, label: "Có người thân ở phía bắc bán đảo Triều Tiên" }
+      - { id: korea_south, label: "Có người thân ở phía nam bán đảo Triều Tiên" }
   - id: studied_abroad
     label: "Từng du học nước ngoài"
   - id: smuggler_debt
@@ -170,6 +228,11 @@ facts:
       - { id: military, label: "Quân sự" }
   - id: dropped_out
     label: "Bỏ học giữa chừng"
+  # Enrolment: the Life is at school now (the `in_school` condition reads it). The stage cards (schooling_*.yml) set it
+  # where a stage or a course begins and clear it at graduation and when the Life drops out; the engine also lets it
+  # lapse (server/internal/engine/home.go, lapseSchooling).
+  - id: enrolled
+    label: "Đang đi học"
   # The love and family arc (content/events/love_family.yml).
   - id: married
     label: "Đã kết hôn"
@@ -189,6 +252,8 @@ facts:
     label: "Đã ly hôn"
   - id: widowed
     label: "Góa bạn đời"
+  - id: neglects_rites
+    label: "Đã bỏ việc cúng giỗ"
   - id: children_live_with
     values:
       - { id: me, label: "Các con sống cùng bạn" }
@@ -324,6 +389,19 @@ facts:
     label: "Đã đỗ kỳ thi công chức"
   - id: assigned
     label: "Đã được nhà nước phân công công tác"
+  # The ruling party of a one-party Polity (content/events/office_party.yml): membership, then the cadre course and
+  # the planning list on the way to its Offices.
+  # Set by the front cards (content/events/service.yml): the Life went into battle, so old wounds and veterans'
+  # memories may come later.
+  # Taken in by a temple as a novice (content/events/path_monk.yml): the entry card stops coming.
+  - id: temple_novice
+    label: "Đã vào chùa tu học"
+  - id: war_veteran
+    label: "Từng ra trận"
+  - id: party_member
+    label: "Đảng viên"
+  - id: party_planned
+    label: "Trong diện quy hoạch"
 
   # Confinement (ADR 0015; content/events/prison.yml, content/events/service.yml). in_prison a Life serving a
   # sentence and in_service one away on conscripted service: both live apart from the household, hold no job board
@@ -353,3 +431,55 @@ facts:
     label: "Từng cầm đầu một cuộc đảo chính"
   - id: coup_failed
     label: "Từng dự mưu đảo chính bất thành"
+
+  # Courts and trials (content/events/courts_trials.yml). case is where a Life's case stands: charged (a charge was
+  # laid and the defence card is planned), on_trial (the verdict card is planned), convicted (a sentence or fine; the
+  # prison arc takes it from there), appealing (an appeal is heard) and acquitted (a short aftermath). Every state
+  # leaves through a card that clears it: the verdict, the appeal result, the closing card after release, an amnesty,
+  # or the lapse card after four years. The flags are the Life's side of the story: falsely_accused picks the
+  # false-charge cards, has_lawyer and pleaded move the verdict odds, on_the_run is a Life that fled, and
+  # wrongly_convicted and amnestied stay as the aftermath (the Judgment can read wrongly_convicted).
+  - id: case
+    values:
+      - { id: charged, label: "Đang bị truy tố" }
+      - { id: on_trial, label: "Đang chờ xét xử" }
+      - { id: convicted, label: "Đã bị kết án" }
+      - { id: appealing, label: "Đang kháng cáo" }
+      - { id: acquitted, label: "Được tuyên vô tội" }
+  - id: falsely_accused
+    label: "Bị buộc tội oan"
+  - id: has_lawyer
+    label: "Có người bào chữa"
+  - id: pleaded
+    label: "Đã nhận tội"
+  - id: on_the_run
+    label: "Đang trốn tránh truy nã"
+  - id: wrongly_convicted
+    label: "Từng bị kết án oan"
+  - id: amnestied
+    label: "Từng được ân xá"
+
+  # Women's lives (content/events/women_arc.yml). The arc of the bans: passing_as_man is the active state (a woman who
+  # studies, trades or holds a post against the era's ban under a man's name), ban_door says which door it is; both are
+  # cleared by wa_ban_exposed, wa_ban_resolve, wa_ban_aged_out or wa_ban_times_changed. ban_exposed (found out) and
+  # ban_broken (a door opened) are what stays afterwards, read by wa_ban_afterglow and the entry cards. dowry_debt is a
+  # debt taken to pay a dowry (set by wa_dowry_india_talk, cleared by wa_dowry_debt_due). widow_vow (thủ tiết) is set by
+  # the virtue and restriction cards and cleared by wa_wid_vow_release; widow_estate is the late spouse's land or shop
+  # in the widow's hands, cleared by wa_wid_estate_season.
+  - id: passing_as_man
+    label: "Đang giấu thân phận để học và làm"
+  - id: ban_door
+    values:
+      - { id: study, label: "Đang học trái lệnh cấm" }
+      - { id: trade, label: "Đang làm nghề trái lệnh cấm" }
+      - { id: post, label: "Đang giữ chức việc trái lệnh cấm" }
+  - id: ban_exposed
+    label: "Từng bị lộ thân phận"
+  - id: ban_broken
+    label: "Đã mở được một cánh cửa bị cấm"
+  - id: dowry_debt
+    label: "Còn nợ vì của hồi môn"
+  - id: widow_vow
+    label: "Đang thủ tiết"
+  - id: widow_estate
+    label: "Đang giữ cơ nghiệp của người đã khuất"

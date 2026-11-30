@@ -1,0 +1,1053 @@
+# yaml-language-server: $schema=schema/events.schema.json
+# Draft history cards for the Japan 1850-1900 fact brief (content/briefs/japan/1850-1900.yml), part 1: 1850-1875.
+
+- id: hist_jp_1850_rice_planting
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, spring, day]
+  title: "Cấy lúa chung cả xóm"
+  text: "Đầu hè, cả xóm kéo ra ruộng nước cấy lúa chung, người cấy thành hàng, người ngồi bờ ruộng hát nhịp. Ai lỡ tay cấy lệch hàng bị trêu cả buổi."
+  when: 'year >= 1850 && year <= 1867 && age >= 6 && age <= 60 && polity == "tokugawa_shogunate" && residence == "rural"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Chiều xuống, bạn lội bùn lên bờ, lưng mỏi rã rời. Bát cơm nắm với dưa muối ăn giữa đồng lại ngon lạ."
+      effects: { health: 1, relations: 1 }
+      skills: { craft: 1 }
+
+- id: hist_jp_1850_terakoya
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, day, desk]
+  title: "Trường làng trong chùa"
+  text: "Sư trụ trì dạy trẻ làng đọc, viết và gẩy bàn tính ngay trong chính điện. Bạn được cho đi học vài buổi mỗi tuần, nhưng nhà vẫn cần người đỡ việc."
+  when: 'year >= 1850 && year <= 1867 && age >= 6 && age <= 12 && polity == "tokugawa_shogunate"'
+  weight: 10
+  once: true
+  choices:
+    - id: study
+      label: "Chăm đi học, tập chép chữ mỗi ngày"
+      outcomes:
+        - weight: 3
+          text: "Bạn chép chữ trên giấy tận dụng đến lúc nét mực đều tay. Sư khen bạn đã đọc được cả tờ thông báo của làng."
+          effects: { knowledge: 3 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+        - weight: 1
+          bad: true
+          text: "Bạn đi học đều nhưng hay bị gọi về đỡ việc, chữ nghĩa học được chắp vá."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: help
+      label: "Nghỉ học đỡ việc đồng áng"
+      outcomes:
+        - weight: 1
+          text: "Bạn ra đồng sớm hơn các bạn cùng tuổi. Tay thạo việc nhanh, nhưng chữ nghĩa thì quên dần."
+          effects: { money: 0.1, knowledge: -1 }
+          skills: { craft: 1 }
+
+- id: hist_jp_1850_danka_funeral
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, altar, day]
+  title: "Lễ cúng ở chùa gia đình"
+  text: "Nhà nào cũng đăng ký với một ngôi chùa, chùa lo việc tang, giấy tờ và lễ cúng giỗ. Nhà bạn có đám, sư báo tiền làm lễ."
+  when: 'year >= 1850 && year <= 1867 && age >= 16 && age <= 70 && polity == "tokugawa_shogunate"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Cả xóm đến tiễn, sư tụng kinh suốt buổi. Tiền làm lễ cạn đi nhiều, nhưng nhà bạn giữ được thể diện."
+      effects: { money: -0.3, relations: 2, devotion: 1 }
+    - weight: 1
+      bad: true
+      text: "Nhà bạn đành làm lễ đơn giản cho vừa túi. Có người trong xóm xì xào nhà bạn keo kiệt với người đã khuất, bạn nghe mà tủi."
+      effects: { money: -0.15, relations: -2, happiness: -2 }
+
+- id: hist_jp_1850_rice_tax
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, autumn, ledger]
+  title: "Nộp thuế gạo"
+  text: "Sau mùa gặt, trưởng làng đứng ở sân đình đếm từng bao gạo để nộp cho lãnh chúa. Năm nay mùa không được, bao gạo nào cũng nhẹ hơn thường lệ."
+  when: 'year >= 1850 && year <= 1867 && age >= 18 && age <= 65 && polity == "tokugawa_shogunate" && residence == "rural"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Nhà bạn nộp đủ số gạo, mùa đông ăn cháo loãng độn rau khô. Đầu xuân, bụng đói nhưng không nợ ai."
+      effects: { money: -0.2, health: -1 }
+    - weight: 1
+      text: "Trưởng làng thay mặt cả xóm trình xin giảm. Được giảm một phần nhỏ, ai cũng thở phào."
+      effects: { money: 0.1, relations: 2 }
+
+- id: hist_jp_1850_black_ships
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Tàu đen ngoài khơi Uraga"
+  text: "Tháng Bảy năm 1853, bốn chiếc tàu hơi nước sơn đen, nhả khói, thả neo ngoài khơi Uraga, gần Edo. Tin lan khắp các làng, bài vè chế giễu ra đời chỉ sau mấy hôm."
+  when: 'year >= 1853 && year <= 1854 && age >= 10 && age <= 65 && polity == "tokugawa_shogunate"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn theo đám đông ra bờ biển, nhìn khói đen cuộn lên từ ống tàu. Về nhà, bạn kể mãi chuyện chiếc tàu không cần buồm."
+      effects: { knowledge: 2, happiness: 1 }
+    - weight: 1
+      text: "Mỗi người đi chợ về kể một khác: có người nói tàu to bằng núi, có người nói họ đến để đánh. Bạn nghe và chẳng biết tin ai."
+      effects: { knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Lính canh đuổi dân ra khỏi bờ, bạn bị xô ngã giữa đám người hoảng hốt."
+      effects: { health: -1, happiness: -1 }
+
+- id: hist_jp_1850_ports_open
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, market, day]
+  title: "Hai cảng mở cửa"
+  text: "Năm 1854, Mạc phủ ký điều ước mở Shimoda và Hakodate cho tàu Mỹ, rồi lần lượt cho tàu Anh, Nga, Hà Lan. Ngoài chợ, các thương nhân bàn tán xem hàng ngoại sẽ bán chạy hay ế."
+  when: 'year >= 1854 && year <= 1855 && age >= 12 && age <= 65 && polity == "tokugawa_shogunate"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe người lớn bàn chuyện cảng mở, mỗi người một vẻ lo âu. Mấy hôm sau chợ vẫn họp như cũ, giá gạo chưa đổi."
+      effects: { knowledge: 1 }
+
+- id: hist_jp_1850_ansei_quake
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [city, night, fire]
+  title: "Đêm động đất ở Edo"
+  text: "Đêm cuối mùa thu năm 1855, một trận động đất lớn làm sập nhà ở Edo, lửa bốc lên từ nhiều dãy phố. Cả khu phố chạy ra đường, tay ôm những gì với được."
+  when: 'year == 1855 && age >= 5 && age <= 70 && polity == "tokugawa_shogunate" && residence == "urban"'
+  weight: 11
+  once: true
+  choices:
+    - id: flee
+      label: "Bồng người nhỏ chạy ra bãi đất trống"
+      outcomes:
+        - weight: 3
+          text: "Cả nhà ngồi co ro ngoài bãi trống đến sáng, nhìn ngọn lửa liếm hết dãy phố. Trời sáng thì còn nguyên người, nhà thì không."
+          effects: { money: -0.3, happiness: -3 }
+        - weight: 1
+          bad: true
+          text: "Giữa lúc chạy, bạn bị mảnh ngói rơi trúng. Vết thương lâu lành, nhà cửa cháy trơ nền."
+          effects: { health: -3, money: -0.4, happiness: -3 }
+    - id: help
+      label: "Quay lại đào người bị đè dưới nhà sập"
+      when: "age >= 14"
+      outcomes:
+        - weight: 2
+          text: "Bạn cùng mấy người hàng xóm bới đống gỗ cho đến sáng, kéo ra được hai người còn thở."
+          effects: { relations: 3, renown: 1, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Lửa tạt tới nhanh hơn dự tính, bạn thoát ra với bàn tay bỏng rộp và tai ù đặc."
+          effects: { health: -3, happiness: -2 }
+          deeds: [service]
+
+- id: hist_jp_1850_cholera_1858
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [city, summer, day]
+  title: "Bệnh thổ tả mùa hè"
+  text: "Mùa hè năm 1858, bệnh thổ tả từ Nagasaki lan khắp các thành, người chết nhiều đến mức quan tài không kịp đóng. Phố nào cũng treo bùa, đốt hương trước cửa."
+  when: 'year == 1858 && age >= 4 && age <= 70 && polity == "tokugawa_shogunate"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Cả nhà bạn uống nước đun sôi, ăn cháo trắng, bước ra đường rất ít. Dịch qua, nhà bạn vẫn đủ người."
+      effects: { happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Người nhà ngã bệnh giữa đêm, nôn mửa và co giật. Bạn thức trắng mấy đêm chăm nom, người sút đi thấy rõ."
+      effects: { health: -3, happiness: -4 }
+
+- id: hist_jp_1850_harris_treaty
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [city, market, day]
+  title: "Phố Yokohama mới mọc"
+  text: "Từ năm 1859, Yokohama mở cảng. Chỉ một làng chài bỗng đầy nhà kho, thương nhân ngoại quốc và lái buôn tơ, trà từ khắp nơi đổ về."
+  when: 'year >= 1859 && year <= 1867 && age >= 16 && age <= 60 && polity == "tokugawa_shogunate"'
+  weight: 9
+  once: true
+  choices:
+    - id: sell
+      label: "Mang tơ và trà lên bán cho lái buôn"
+      outcomes:
+        - weight: 3
+          text: "Giá cao hơn ngoài chợ làng nhiều. Bạn về làng với túi nặng, và mấy nhà kế bên bắt đầu hỏi chuyện làm ăn."
+          effects: { money: 0.4, relations: 1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Tiền trả bằng đồng bạc lạ, đổi ra tiền ta thì hụt nhiều. Bạn rút ra bài học đầu tiên về tỷ giá."
+          effects: { money: -0.1, knowledge: 1 }
+    - id: local
+      label: "Vẫn bán ở chợ làng như cũ"
+      outcomes:
+        - weight: 1
+          text: "Chợ làng ít tiền hơn nhưng quen mặt. Giá gạo trong vùng lên dần, bạn thấy lo cho mùa tới."
+          effects: { money: 0.1 }
+
+- id: hist_jp_1850_silkworm_eggs
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, spring, hearth]
+  title: "Tấm giấy trứng tằm"
+  text: "Nhà nào trong vùng cũng nuôi tằm. Từ khi tơ châu Âu mất mùa vì dịch bệnh tằm, lái buôn ở cảng chịu mua giấy trứng tằm của làng với giá cao."
+  when: 'year >= 1862 && year <= 1867 && age >= 12 && age <= 65 && polity == "tokugawa_shogunate" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: sell
+      label: "Bán số trứng tằm cho lái buôn"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận về một khoản tiền mà cả vụ gặt cũng không mang lại. Bếp lửa nhà bạn ấm hơn mùa đông ấy."
+          effects: { money: 0.5, happiness: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Mẻ trứng bị hỏng vì ấp lệch nhiệt, lái buôn trả giá thấp. Bạn tiếc đến mấy ngày."
+          effects: { money: 0.05, happiness: -1 }
+    - id: raise
+      label: "Giữ lại nuôi, tự kéo tơ"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà thức đêm thay lá dâu cho tằm. Tơ kéo ra mịn, bán không được cao như lái buôn mua trứng, nhưng bạn học thêm nghề."
+          effects: { money: 0.2, health: -1 }
+          skills: { craft: 1 }
+
+- id: hist_jp_1850_sakuradamon
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  scene: [city, snow, day]
+  title: "Tuyết ngoài cổng Sakuradamon"
+  text: "Một sáng tháng Ba năm 1860, tuyết rơi dày ở Edo. Người ta xầm xì rằng đại lão Ii Naosuke bị các võ sĩ chặn giết ngay trước cổng thành, và triều đình giấu tin mấy tuần."
+  when: 'year == 1860 && age >= 10 && age <= 65 && polity == "tokugawa_shogunate" && residence == "urban"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cả phố nói khẽ chuyện tuyết thấm máu. Bạn nghe người lớn thì thầm rằng Mạc phủ không còn vững như xưa."
+      effects: { happiness: -1, knowledge: 1 }
+
+- id: hist_jp_1850_namamugi
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Đoàn rước của lãnh chúa"
+  text: "Năm 1862, đoàn rước của lãnh chúa Satsuma đi qua con đường Tokaido gần Namamugi. Dân trên đường phải quỳ rạp xuống mặt đất, nhưng vài người nước ngoài cưỡi ngựa không biết lệ."
+  when: 'year == 1862 && age >= 12 && age <= 60 && polity == "tokugawa_shogunate"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn quỳ rạp, áp trán xuống bụi đường, nghe tiếng la hét phía xa. Chuyện một người Anh bị chém đến tối đã lan khắp vùng."
+      effects: { happiness: -2, heat: 1 }
+
+- id: hist_jp_1850_kagoshima_guns
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Tàu chiến Anh ngoài vịnh"
+  text: "Mùa hè năm 1863, hải quân Anh bắn vào thành Kagoshima để đòi bồi thường vụ Namamugi. Tin lan đi: pháo của người ngoài mạnh hơn mọi người từng nghĩ."
+  when: 'year == 1863 && age >= 10 && age <= 60 && polity == "tokugawa_shogunate"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người ở bến cảng bàn nhau về chuyện võ sĩ Satsuma, từng hô đuổi người ngoài, nay lại đi mua tàu và súng của họ. Bạn nghe mà thấy lạ."
+      effects: { knowledge: 1 }
+
+- id: hist_jp_1850_shimonoseki
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  scene: [village, rain]
+  title: "Pháo đài ở eo biển Shimonoseki"
+  text: "Phiên Choshu nã pháo vào tàu nước ngoài đi qua eo biển Shimonoseki. Năm 1863 và 1864, tàu chiến các nước đáp trả, phá sạch pháo đài ven biển."
+  when: 'year >= 1863 && year <= 1864 && age >= 12 && age <= 60 && polity == "tokugawa_shogunate"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Ngư dân kể chuyện pháo đài đổ sập, lính Choshu tháo chạy ra bãi. Sau trận ấy, người ta không còn nói đuổi người ngoài nữa mà nói học hỏi người ngoài."
+      effects: { knowledge: 1, happiness: -1 }
+
+- id: hist_jp_1850_kyoto_patrol
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [city, night]
+  title: "Kiếm sáng trên phố Kyoto"
+  text: "Đêm đến, Kyoto đầy võ sĩ vô chủ, quân tuần tra của Mạc phủ và những toán người đeo kiếm cãi nhau ngoài quán rượu. Chủ quán ở phố bạn cẩn thận cài then từ sớm."
+  when: 'year >= 1863 && year <= 1867 && age >= 14 && age <= 60 && polity == "tokugawa_shogunate" && residence == "urban"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cả phố đóng cửa sớm. Bạn nghe tiếng guốc, tiếng kiếm lách cách ngoài phố mà không dám ló đầu. Sáng ra, tường nhà bên bị xước sâu."
+      effects: { happiness: -1 }
+
+- id: hist_jp_1850_pilgrim_ise
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, spring, day]
+  title: "Đi hành hương đền Ise"
+  text: "Cả xóm góp tiền cử người đi hành hương đền Ise mỗi năm. Năm nay, xóm bạn rút thăm và tên bạn được chọn."
+  when: 'year >= 1850 && year <= 1867 && age >= 16 && age <= 60 && polity == "tokugawa_shogunate"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đi bộ nhiều tuần, được người dọc đường cho ăn nghỉ. Về làng, ai cũng chen đến xin bùa và nghe kể chuyện."
+      effects: { knowledge: 2, relations: 2, devotion: 1, money: -0.1 }
+    - weight: 1
+      bad: true
+      text: "Giữa đường bạn đau chân, phải nằm lại ở quán trọ mấy ngày, tiền đi đường vơi quá nửa."
+      effects: { money: -0.3, health: -1 }
+
+- id: hist_jp_1850_edo_fire
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [city, winter, fire]
+  title: "Hỏa hoạn mùa gió"
+  text: "Mùa đông ở Edo gió khô, nhà gỗ liền nhau, chỉ cần một đốm lửa là cháy cả dãy. Chuông báo cháy vang lên ngay đêm nay."
+  when: 'year >= 1850 && year <= 1867 && age >= 8 && age <= 65 && polity == "tokugawa_shogunate" && residence == "urban"'
+  weight: 9
+  once: true
+  choices:
+    - id: bucket
+      label: "Theo đội cứu hỏa của phố, xách nước dập lửa"
+      when: "age >= 14"
+      outcomes:
+        - weight: 2
+          text: "Bạn cùng cả phố dội nước, kéo đổ vách nhà trước mặt đám cháy để chặn lửa lan. Ngọn lửa dừng ở ngõ bên kia."
+          effects: { relations: 2, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Lửa tạt sang quá nhanh, nhà bạn cháy trơ nền. Bạn còn lại hai bộ áo và mấy cái nồi."
+          effects: { money: -0.4, happiness: -3 }
+    - id: save
+      label: "Khuân đồ đạc ra chỗ đất trống"
+      outcomes:
+        - weight: 2
+          text: "Bạn cõng được hai cái rương và tấm đệm. Lửa dừng trước ngõ, của cải nhà bạn còn gần nguyên vẹn."
+          effects: { money: -0.05 }
+        - weight: 1
+          bad: true
+          text: "Đồ đạc chất giữa phố bị kẻ gian vơ mất trong cảnh hỗn loạn. Bạn mất gần hết."
+          effects: { money: -0.3, happiness: -2 }
+
+- id: hist_jp_1850_umbrella_samurai
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Võ sĩ nghèo làm ô"
+  text: "Nhà hàng xóm có người là võ sĩ cấp thấp, lương gạo của lãnh chúa không đủ ăn. Cả nhà ngồi dán ô giấy bán cho tiệm, bên hông vẫn đeo thanh kiếm cũ."
+  when: 'year >= 1850 && year <= 1867 && age >= 8 && age <= 60 && polity == "tokugawa_shogunate"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn được người ấy cho xem cách bôi dầu lên giấy ô cho khỏi thấm nước. Bạn nhận ra danh phận võ sĩ chẳng đỡ nổi cái bụng đói."
+      effects: { knowledge: 1, relations: 1 }
+      skills: { craft: 1 }
+
+- id: hist_jp_1850_leather_work
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Làng làm da"
+  text: "Làng bạn làm da thuộc, gác cổng và đưa tang cho các làng khác, những việc mà người trong thân phận khác không muốn làm. Ngoài chợ, người ta không cho bạn ngồi chung chiếu."
+  when: 'year >= 1850 && year <= 1867 && age >= 8 && age <= 60 && polity == "tokugawa_shogunate" && standing == "caste"'
+  weight: 11
+  once: true
+  choices:
+    - id: work
+      label: "Nhận việc của làng, giữ lấy cái nghề"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm việc cho đến khi tay thạo, được quan phủ đặt hàng da cho trống và giày. Thu nhập ổn nhưng người ngoài vẫn né."
+          effects: { money: 0.2, relations: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị người làng bên cấm đi ngang qua ruộng của họ. Đi đường vòng thêm nửa ngày."
+          effects: { happiness: -2, health: -1 }
+    - id: leave
+      label: "Lặng lẽ xin làm thuê ở nơi chẳng ai biết"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn xin được việc vài ngày thì có người nhận ra gốc gác. Chủ cho bạn nghỉ, không nói lý do."
+          effects: { happiness: -3, money: -0.1 }
+
+- id: hist_jp_1850_hidden_christians
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  scene: [village, night, altar]
+  title: "Người giữ đạo ở Urakami"
+  text: "Làng bạn ở Urakami, gần Nagasaki, có những nhà bí mật giữ đạo của tổ tiên, vẫn vào chùa đăng ký như mọi người. Năm 1867, quan lại bắt đầu lùng bắt họ."
+  when: 'year == 1867 && age >= 10 && age <= 65 && polity == "tokugawa_shogunate" && faith == "christian"'
+  weight: 12
+  once: true
+  choices:
+    - id: hide
+      label: "Cất tượng và chuỗi hạt, lặng im"
+      outcomes:
+        - weight: 2
+          text: "Bạn chôn tượng dưới nền bếp, cầu nguyện thầm trong bóng tối. Mùa ấy, nhiều người trong làng bị bắt, nhà bạn thoát."
+          effects: { devotion: 1, happiness: -3 }
+        - weight: 1
+          bad: true
+          text: "Quan lại lục soát và tìm thấy chuỗi hạt. Bạn bị giam hỏi mấy ngày, sức khỏe và lòng tin đều lung lay."
+          effects: { heat: 3, health: -2, happiness: -4 }
+    - id: openly
+      label: "Đứng cùng làng nhận đạo trước quan"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn bị đem đi giam cùng nhiều người trong làng, rồi bị chia ra đưa đi các nơi xa. Đạo vẫn giữ, nhưng người thân thì mất liên lạc."
+          effects: { devotion: 3, heat: 3, health: -3, happiness: -4 }
+          deeds: [devotion]
+
+- id: hist_jp_1850_inflation_rice
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, market, day]
+  title: "Giá gạo leo thang"
+  text: "Từ khi cảng mở, tơ, trà, vàng chảy ra nước ngoài, còn giá gạo ngoài chợ cứ nhích lên từng tháng. Tiền công cả năm chỉ đủ mua ít hơn mùa trước."
+  when: 'year >= 1863 && year <= 1867 && age >= 16 && age <= 65 && polity == "tokugawa_shogunate"'
+  weight: 9
+  once: true
+  choices:
+    - id: cut
+      label: "Cắt bớt bữa, ăn độn khoai và ngũ cốc"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà ăn độn suốt mùa đông. Ai cũng gầy đi, nhưng nhà bạn không mắc nợ."
+          effects: { health: -1, happiness: -1 }
+    - id: borrow
+      label: "Vay chủ cầm đồ để đủ qua năm"
+      outcomes:
+        - weight: 2
+          text: "Bạn cầm tấm áo bông và cái nồi, vay đủ qua mùa rét. Mùa xuân lãi dồn lên không nhỏ."
+          effects: { money: -0.2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Mất mùa kéo dài, tiền lãi cứ dồn mãi. Bạn mất luôn cái áo bông đã cầm."
+          effects: { money: -0.4, happiness: -3 }
+    - id: work
+      label: "Đi làm thuê thêm ở thành thị"
+      outcomes:
+        - weight: 2
+          text: "Bạn xuống thành làm phu khuân vác, mùa đông về làng với ít tiền mặt."
+          effects: { money: 0.2, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Việc ở thành không chắc, bạn ngủ ngoài hiên chùa nhiều đêm mà vẫn trắng tay."
+          effects: { health: -2, happiness: -2 }
+
+- id: hist_jp_1850_yonaoshi
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  scene: [city, day]
+  title: "Dân đập phá tiệm gạo"
+  text: "Năm 1866, giá gạo tăng vọt, dân nghèo ở Edo, Osaka và nhiều thị trấn kéo nhau đập phá các tiệm gạo, hô đòi đổi đời. Phố bạn chỉ cách một ngõ."
+  when: 'year == 1866 && age >= 14 && age <= 55 && polity == "tokugawa_shogunate"'
+  weight: 9
+  once: true
+  choices:
+    - id: join
+      label: "Nhập vào đám đông đập tiệm"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn vơ được vài bao gạo, rồi bị lính đuổi tan đám đông. Một người cùng xóm bị bắt, bạn chạy thoát thật gấp."
+          effects: { money: 0.1, heat: 3, happiness: -2 }
+          deeds: [violence]
+    - id: watch
+      label: "Đứng xem từ xa, không tham gia"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy đám đông phá cửa, mở kho. Hôm sau tiệm gạo dán thông báo bán rẻ trong ba ngày."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: guard
+      label: "Giúp chủ tiệm gạo trông cửa kho"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng canh đến sáng với một cây gậy trong tay. Chủ tiệm trả công hậu, nhưng cả phố nhìn bạn khác đi."
+          effects: { money: 0.2, relations: -2 }
+
+- id: hist_jp_1850_levy_choshu
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, summer, day]
+  title: "Giấy gọi đi phu"
+  text: "Mạc phủ đem quân đánh phiên Choshu lần nữa, và làng bạn phải nộp người khuân lương thực, đạn dược. Trưởng làng đọc tên người đi phu."
+  when: 'year == 1866 && age >= 18 && age <= 45 && sex == "male" && polity == "tokugawa_shogunate" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: go
+      label: "Đi phu, nhận tiền công và khẩu phần"
+      outcomes:
+        - weight: 2
+          text: "Bạn khuân bao gạo qua núi trong nóng bức. Quân Mạc phủ tan tác, bạn kịp theo đoàn rút về làng."
+          effects: { money: 0.1, health: -2 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị lạc trong cảnh hỗn loạn, phải đi bộ về cả tháng mới đến quê."
+          effects: { health: -3, happiness: -3 }
+    - id: pay
+      label: "Nhờ người đi thay, trả một khoản bạc"
+      outcomes:
+        - weight: 1
+          text: "Một người cùng xóm chịu đi thay, bạn trả hết số bạc dành dụm. Bạn thấy mắc nợ ân tình."
+          effects: { money: -0.3, relations: 1 }
+
+- id: hist_jp_1850_ee_ja_nai_ka
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, autumn, night]
+  title: "Bùa từ trời rơi xuống"
+  text: "Cuối năm 1867, người ta nói bùa của đền Ise rơi từ trời xuống nhà dân. Cả xóm nhảy múa ngoài đường, hô to ee ja nai ka, mặc đồ lòe loẹt và vào nhà ai cũng được ăn uống."
+  when: 'year == 1867 && age >= 6 && age <= 60 && polity == "tokugawa_shogunate"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nhảy theo đám đông đến khản giọng, ăn cơm với mấy nhà lạ. Đêm ấy không ai nhớ mình là ai."
+      effects: { happiness: 3, health: -1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Trong đám đông, bạn mất túi tiền và một chiếc guốc."
+      effects: { money: -0.1, happiness: -1 }
+
+- id: hist_jp_1850_restoration_major
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  salience: major
+  once: true
+  scene: [village, day, rifle]
+  title: "Vương chính phục hồi và chiến tranh Boshin"
+  text: "Đầu năm 1868, phe Satsuma và Choshu tuyên bố trả quyền lại cho Thiên hoàng, rồi quân Mạc phủ thua ở Toba và Fushimi. Chiến sự lan lên phương Bắc, đến Edo, Aizu và Hakodate. Làng bạn nằm giữa đường hành quân của hai bên."
+  when: "year >= 1868 && year <= 1869 && age >= 8"
+  weight: 1
+  choices:
+    - id: shelter
+      label: "Đóng cửa ở nhà, giấu lương thực"
+      outcomes:
+        - weight: 3
+          text: "Cả nhà bạn đóng cửa, nghe tiếng giày lính qua làng. Quân qua rồi đi, chuồng gà vơi đi một nửa."
+          effects: { money: -0.2, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Một toán lính xông vào lục lương thực, mang đi gần hết. Mùa đông năm ấy bạn phải đi xin gạo."
+          effects: { money: -0.5, health: -2, happiness: -3 }
+    - id: porter
+      label: "Theo đội phu khuân lương cho quân"
+      when: "age >= 16"
+      outcomes:
+        - weight: 2
+          text: "Bạn khuân gạo và đạn dược qua núi theo quân. Tiền công vừa đủ, nhưng bạn thấy những điều không nên thấy."
+          effects: { money: 0.2, health: -2, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Đoàn phu bị bắn giữa đường, bạn bị thương nhẹ và mất sạch tiền công."
+          effects: { health: -4, happiness: -4 }
+    - id: refuge
+      label: "Cho người chạy loạn trú nhờ"
+      outcomes:
+        - weight: 3
+          text: "Một nhà tị nạn gõ cửa lúc đêm. Bạn nhường góc nhà và chia khẩu phần, họ ở lại cho đến khi đường yên."
+          effects: { relations: 3, money: -0.1, happiness: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Toán lính tới tìm người tị nạn, bạn bị gặng hỏi suốt đêm."
+          effects: { heat: 2, happiness: -3 }
+          deeds: [charity]
+
+- id: hist_jp_1850_edo_surrender
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [city, spring, day]
+  title: "Edo mở cửa không đánh"
+  text: "Mùa xuân năm 1868, thành Edo giao cho quân triều đình mà không đánh nhau. Dân thành bàn tán xem lệ lạt có đổi không, nhưng chợ vẫn họp."
+  when: 'year == 1868 && age >= 10 && age <= 65 && polity == "empire_of_japan" && residence == "urban"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thấy lính lạ đi thành hàng qua phố, mang cờ mới. Hôm sau thợ rèn vẫn nhóm lò, quán cơm vẫn mở cửa."
+      effects: { knowledge: 1 }
+
+- id: hist_jp_1850_aizu_refugees
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  scene: [village, autumn, day]
+  title: "Người chạy loạn từ Aizu"
+  text: "Cuối năm 1868, phiên Aizu ở miền Bắc thất thủ sau một tháng bị vây. Từng nhóm dân lẫn võ sĩ cũ rách rưới đi qua làng, xin nước và chỗ nghỉ."
+  when: 'year >= 1868 && year <= 1869 && age >= 10 && age <= 65 && polity == "empire_of_japan"'
+  weight: 7
+  once: true
+  choices:
+    - id: help
+      label: "Chia cơm và nước cho họ"
+      outcomes:
+        - weight: 3
+          text: "Bạn đưa những người lạ chén cháo nóng. Một người cúi đầu thật sâu, không nói được lời nào."
+          effects: { relations: 2, money: -0.05 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Có người trong xóm sợ liên lụy, nhìn bạn bằng ánh mắt trách."
+          effects: { relations: -2, heat: 1 }
+          deeds: [charity]
+    - id: ignore
+      label: "Đóng cửa, không dây vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe họ gõ cửa vài nhà rồi đi khuất. Cả tuần sau bạn vẫn nghĩ về những đôi chân sưng tấy."
+          effects: { happiness: -2 }
+
+- id: hist_jp_1850_hakodate_1869
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [city, summer, day]
+  title: "Pháo đài cuối cùng ở Hakodate"
+  text: "Tháng Sáu năm 1869, những người cuối cùng của Mạc phủ đầu hàng ở Hakodate, thành Goryokaku đóng cửa sau hàng tháng bị vây. Chiến tranh Boshin chấm dứt."
+  when: 'year == 1869 && age >= 10 && age <= 65 && polity == "empire_of_japan"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Tin chiến tranh kết thúc đến làng bạn bằng miệng thợ khuân và người bán rong. Người ta thở ra, nhưng chẳng ai biết thế nào sẽ là mới."
+      effects: { happiness: 1, knowledge: 1 }
+
+- id: hist_jp_1850_emperor_to_tokyo
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [city, spring, day]
+  title: "Thiên hoàng vào thành Tokyo"
+  text: "Edo được đổi tên thành Tokyo, kinh đô phía Đông. Năm 1869, đoàn rước Thiên hoàng vào thành, quan phát rượu cho dân phố đứng hai bên đường."
+  when: 'year == 1869 && age >= 6 && age <= 65 && polity == "empire_of_japan" && residence == "urban"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chen giữa đám đông, kiễng chân nhìn mãi mà chỉ thấy cỗ kiệu sơn son thếp vàng đi qua. Bát rượu được phát làm mặt bạn đỏ bừng."
+      effects: { happiness: 2, knowledge: 1 }
+
+- id: hist_jp_1850_charter_oath
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Tờ yết thị năm điều"
+  text: "Ở làng dựng một tấm bảng gỗ lớn dán Lời thề Năm điều của Thiên hoàng: lập hội nghị bàn việc nước, học hỏi nước ngoài và bỏ lệ cũ. Người biết chữ đọc to cho dân nghe."
+  when: 'year == 1868 && age >= 12 && age <= 65 && polity == "empire_of_japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng nghe loáng thoáng ý được học nước ngoài và tìm tri thức khắp thiên hạ. Chuyện ấy xa vời với mảnh ruộng của bạn."
+      effects: { knowledge: 1 }
+    - weight: 1
+      text: "Bạn đứng sát tấm bảng, chăm chú nghe người biết chữ đọc từng dòng và giải thích những chữ khó. Cả xóm bàn tán đến tối."
+      effects: { renown: 1, relations: 1, knowledge: 1 }
+
+- id: hist_jp_1850_famine_1869
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, autumn, famine]
+  title: "Mùa gặt hỏng ở miền Bắc"
+  text: "Mùa hè lạnh và ẩm làm lúa không chín ở miền Bắc, lại thêm chiến tranh vừa qua. Năm 1869, nhiều làng chỉ còn rau dại và vỏ cây."
+  when: 'year >= 1869 && year <= 1870 && age >= 4 && age <= 65 && polity == "empire_of_japan" && residence == "rural"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Cả xóm gom lương thực, mỗi nhà ăn cháo loãng qua ngày. Có người gầy rộc, nhưng cả xóm qua được mùa đói."
+      effects: { relations: 3, health: -1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Lương thực cạn sớm hơn tính. Bạn phải đi xa xin gạo, về thì có người nhà ốm."
+      effects: { health: -3, happiness: -3 }
+
+- id: hist_jp_1850_haibutsu
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, altar, day]
+  title: "Tách thần khỏi Phật"
+  text: "Chính quyền mới ra lệnh tách đền thần đạo khỏi chùa Phật. Có nơi người ta đập tượng Phật, đốt kinh, trong khi sư trụ trì chùa làng bạn đang khóc."
+  when: 'year >= 1868 && year <= 1870 && age >= 12 && age <= 65 && polity == "empire_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: hide
+      label: "Cất giúp tượng Phật vào kho nhà"
+      outcomes:
+        - weight: 2
+          text: "Bạn giấu tượng sau đống rơm, chờ qua đợt này. Sư nhìn bạn và chắp tay hồi lâu."
+          effects: { devotion: 2, relations: 1 }
+          deeds: [devotion]
+        - weight: 1
+          bad: true
+          text: "Có người trong làng tố bạn với quan, bạn bị gọi lên hỏi và nhận cái nhìn lạnh nhạt."
+          effects: { heat: 2, happiness: -2 }
+    - id: obey
+      label: "Làm theo lệnh, không dây vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng nhìn người ta khiêng tượng đi. Sau đó bạn tránh đi ngang chùa."
+          effects: { happiness: -2 }
+
+- id: hist_jp_1850_domain_abolished
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, autumn, day]
+  title: "Lãnh chúa rời làng"
+  text: "Mùa thu năm 1871, chính quyền bãi bỏ các phiên và đặt quan tỉnh. Lãnh chúa nơi bạn sống phải lên Tokyo, nhà quan cũ treo bảng trống."
+  when: 'year == 1871 && age >= 8 && age <= 70 && polity == "empire_of_japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người trong làng kéo ra tiễn xe lãnh chúa đi, có người khóc. Sáng hôm sau quan mới đến, mặc áo bành tô và chẳng biết mặt ai."
+      effects: { knowledge: 1, happiness: -1 }
+
+- id: hist_jp_1850_topknot
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Cắt búi tóc"
+  text: "Thợ cạo đi từng nhà, nói rằng ai theo lối mới thì cắt búi tóc cho đầu gọn. Người già trong xóm lắc đầu, người trẻ thì thích thú."
+  when: 'year >= 1871 && year <= 1873 && age >= 14 && age <= 60 && sex == "male" && polity == "empire_of_japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn cắt búi tóc, mặc áo kiểu mới. Đầu nhẹ đi nhưng lạnh gáy. Ra đường, vài người cười, vài người nhìn bạn như người mới."
+      effects: { happiness: 1, knowledge: 1, relations: -1 }
+    - weight: 1
+      bad: true
+      text: "Người lớn tuổi trong nhà giận dữ, cho rằng bạn bỏ gốc rễ. Mấy ngày liền không ai nói chuyện với bạn."
+      effects: { relations: -3, happiness: -1 }
+
+- id: hist_jp_1850_emancipation_edict
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Chiếu giải phóng"
+  text: "Năm 1871, một chiếu chỉ xóa các tên gọi eta và hinin, bảo rằng người trong thân phận ấy nay là thường dân. Làng bạn nghe tin, và những người hàng xóm phản ứng khác nhau."
+  when: 'year >= 1871 && year <= 1873 && age >= 8 && age <= 65 && polity == "empire_of_japan" && standing == "caste"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Quan mới ghi tên bạn vào sổ hộ như mọi nhà. Bạn cầm tờ giấy mà tay hơi run."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Hàng xóm vẫn không cho bạn ngồi chung chiếu. Tờ chiếu đổi được cái tên, chưa đổi được ánh nhìn."
+      effects: { happiness: -2, relations: -1 }
+
+- id: hist_jp_1850_emancipation_neighbors
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Người cùng làng nay là thường dân"
+  text: "Trong làng có một nhà vốn làm nghề da, nay được ghi vào sổ như mọi nhà. Có người bảo thế là loạn lề thói, có người chỉ nhún vai."
+  when: 'year >= 1871 && year <= 1874 && age >= 12 && age <= 65 && polity == "empire_of_japan" && standing != "caste"'
+  weight: 8
+  once: true
+  choices:
+    - id: accept
+      label: "Mời họ vào chung việc làng"
+      outcomes:
+        - weight: 2
+          text: "Bạn mời nhà ấy cùng dọn mương. Có người không bằng lòng, nhưng việc làng vẫn xong."
+          effects: { relations: 1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Vài người trong xóm quay lưng với bạn, nói bạn hạ thấp cả làng."
+          effects: { relations: -2 }
+    - id: shun
+      label: "Làm theo lệ cũ, tránh qua lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ khoảng cách như ông bà vẫn dạy. Tối về, bạn không chắc mình đã làm đúng."
+          effects: { relations: 1, happiness: -1 }
+
+- id: hist_jp_1850_mimasaka_attack
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  scene: [village, summer, fire]
+  title: "Làng bị đốt vì lời đồn"
+  text: "Mùa hè năm 1873, tin đồn rằng nhà nước đòi máu người để làm thuế, và rằng nhóm hạ tiện vừa được tự do nên bị coi là kẻ làm hại. Một đám đông tràn đến làng bạn."
+  when: 'year == 1873 && age >= 8 && age <= 65 && polity == "empire_of_japan" && standing == "caste"'
+  weight: 11
+  once: true
+  choices:
+    - id: flee
+      label: "Chạy lên đồi, trốn đến sáng"
+      outcomes:
+        - weight: 2
+          text: "Cả nhà trốn trong rừng tre, nhìn lửa bốc lên từ làng. Sáng ra, nhiều nhà cháy sạch."
+          effects: { money: -0.4, happiness: -4 }
+        - weight: 1
+          bad: true
+          text: "Đám đông đuổi theo, bạn bị đánh trúng lưng khi chạy. Vết thương lâu lành."
+          effects: { health: -3, money: -0.4, happiness: -4 }
+    - id: appeal
+      label: "Chạy lên quan xin cứu"
+      outcomes:
+        - weight: 1
+          text: "Quan cho lính đến bắt đám cầm đầu. Nhiều người bị xử, nhưng bạn vẫn mất nhà."
+          effects: { heat: 1, happiness: -3, money: -0.3 }
+
+- id: hist_jp_1850_surname
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, day]
+  title: "Phải chọn họ"
+  text: "Từ năm 1875, nhà nào cũng phải có họ. Ông trưởng làng ghi sổ, bắt mỗi hộ nói họ ngay tại chỗ."
+  when: 'year == 1875 && age >= 12 && age <= 70 && polity == "empire_of_japan"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn chọn cái họ gắn với cây thông đầu xóm. Ai nghe cũng bảo dễ nhớ, cả nhà lấy làm vui."
+      effects: { happiness: 1 }
+    - weight: 1
+      text: "Ông trưởng làng gợi cho nhà bạn một cái họ đẹp, nghe như nhà quan. Người chép sổ nhếch môi mà vẫn ghi. Cái họ lạ tai ấy theo nhà bạn nhiều đời."
+      effects: { renown: 1, happiness: 1 }
+
+- id: hist_jp_1850_christian_ban_lifted
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, day, altar]
+  title: "Bảng cấm đạo được gỡ"
+  text: "Năm 1873, bảng cấm đạo Cơ Đốc được gỡ khỏi các làng. Những người từng giữ đạo trong im lặng bắt đầu dám nhìn thẳng vào người khác."
+  when: 'year == 1873 && age >= 10 && age <= 70 && polity == "empire_of_japan" && faith == "christian"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng nhìn người ta gỡ tấm bảng cũ bằng gỗ. Tối ấy, nhà bạn lần đầu đọc kinh to trong nhà mà không phải hạ giọng."
+      effects: { devotion: 2, happiness: 2 }
+
+- id: hist_jp_1850_conscription
+  status: reviewed
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, autumn, rifle]
+  title: "Lệnh gọi nhập ngũ"
+  text: "Từ năm 1873, mọi thanh niên hai mươi tuổi đều phải đi lính ba năm. Chủ hộ, con trai trưởng và người nộp 270 yên được miễn, những người còn lại bốc thăm."
+  when: 'year >= 1873 && year <= 1885 && age >= 19 && age <= 21 && sex == "male" && polity == "empire_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: serve
+      label: "Đi lính theo lệnh"
+      outcomes:
+        - weight: 3
+          text: "Bạn ra trại, ăn bữa cơm trắng đầu tiên trong đời. Ba năm sau, bạn về làng với dáng đi khác và biết thêm ít chữ."
+          effects: { health: 1, knowledge: 1, relations: 1 }
+          skills: { combat: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn mắc bệnh phù chân trong trại vì ăn toàn gạo trắng. Hết hạn, bạn về nhà ốm yếu."
+          effects: { health: -3, happiness: -2 }
+    - id: adopt
+      label: "Xin làm con nuôi cho một chủ hộ để được miễn"
+      outcomes:
+        - weight: 2
+          text: "Nhà ông họ hàng nhận bạn vào sổ làm con nuôi. Bạn thoát lệnh gọi, nhưng cả làng đều biết cách làm."
+          effects: { relations: -1, money: -0.1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Quan huyện tra sổ và phát hiện việc nhận con nuôi sát ngày gọi lính. Bạn bị bắt đi đúng ngày và mang tiếng."
+          effects: { heat: 2, happiness: -3 }
+          deeds: [fraud]
+    - id: pay
+      label: "Nộp khoản miễn dịch 270 yên"
+      when: "wealth >= 60"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa khoản tiền khổng lồ ra mà đau như cắt thịt. Giấy miễn nằm trong ngực áo."
+          effects: { money: -2, happiness: 1 }
+
+- id: hist_jp_1850_blood_tax
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1850-1900
+  scene: [village, summer, day]
+  title: "Tin đồn thuế máu"
+  text: "Tờ chiếu chỉ có chữ thuế máu, nghĩa là đi lính để đền ơn nước, nhưng dân nghe thành nhà nước thật sự lấy máu người. Ở một số vùng, dân nổi dậy, đốt công sở."
+  when: 'year >= 1873 && year <= 1874 && age >= 14 && age <= 60 && polity == "empire_of_japan" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: join
+      label: "Theo đám đông kéo đến công sở"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn theo đám đông kéo tới cổng công sở, ném đá rồi bỏ chạy. Lính ập tới bắt hàng chục người; bạn thoát được mà tim vẫn đập thình thịch."
+          effects: { heat: 3, happiness: -2 }
+          deeds: [violence]
+    - id: explain
+      label: "Giải thích cho xóm hiểu chữ thuế máu"
+      when: "knowledge >= 35"
+      outcomes:
+        - weight: 2
+          text: "Bạn nói đây chỉ là cách gọi nghĩa vụ đi lính. Có người nghe, có người vẫn lắc đầu, nhưng xóm bạn không nổi dậy."
+          effects: { renown: 1, relations: 1 }
+          skills: { persuasion: 1 }
+    - id: stay
+      label: "Ở yên trong nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tin dữ từ làng bên, rồi thấy lính đi hàng qua làng mình. Cả tháng sau, người làng chẳng dám nói to."
+          effects: { happiness: -2 }
+
+- id: hist_jp_1850_land_tax_1873
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, autumn, ledger]
+  title: "Giấy chứng nhận ruộng đất"
+  text: "Từ năm 1873, quan đo lại ruộng, cấp giấy chứng nhận cho chủ đất và thu thuế bằng tiền, bằng ba phần trăm giá ruộng. Năm được mùa hay mất mùa, mức thuế vẫn như nhau."
+  when: 'year >= 1873 && year <= 1876 && age >= 20 && age <= 65 && polity == "empire_of_japan" && residence == "rural"'
+  weight: 10
+  once: true
+  choices:
+    - id: sell_rice
+      label: "Bán gạo để lấy tiền nộp thuế"
+      outcomes:
+        - weight: 2
+          text: "Bạn bán gạo ngay sau gặt, lúc giá thấp nhất vì ai cũng cần nộp thuế. Đủ nộp, nhưng chẳng còn dư."
+          effects: { money: -0.2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Mùa ấy giá gạo rớt, bạn bán xong vẫn thiếu tiền thuế. Bạn đi vay chủ nợ trong xóm."
+          effects: { money: -0.4, happiness: -2 }
+    - id: borrow
+      label: "Vay người giàu trong làng, cầm một mảnh ruộng"
+      outcomes:
+        - weight: 2
+          text: "Bạn nộp thuế đúng hạn, chỉ còn lại mảnh ruộng bị cầm. Mỗi năm bạn lại phải trả lãi bằng gạo."
+          effects: { money: -0.3, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Ba mùa liền mất mùa, bạn không chuộc nổi mảnh ruộng. Từ đó bạn thuê lại chính đất của mình."
+          effects: { money: -0.6, happiness: -4 }
+
+- id: hist_jp_1850_calendar
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [village, winter, day]
+  title: "Năm mới đến sớm"
+  text: "Cuối năm 1872, chính phủ bỏ âm lịch, tuyên bố ngày 3 tháng Mười Hai sẽ là mồng 1 tháng Một. Cả làng chưa kịp sắm đồ Tết thì năm mới đã tới, mọi lễ hội và việc đồng áng thêm rối."
+  when: 'year >= 1872 && year <= 1873 && age >= 8 && age <= 70 && polity == "empire_of_japan"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Nhà bạn vội vàng giã bánh, dọn nhà theo lịch mới. Hàng xóm cười vì bánh còn mềm, trời thì chưa ấm."
+      effects: { knowledge: 1 }
+    - weight: 1
+      text: "Cả làng cứ làm lễ khi hoa mơ nở theo lịch cũ, nhà bạn làm theo, chỉ quan huyện nhíu mày."
+      effects: { relations: 1, happiness: 1 }
+
+- id: hist_jp_1850_first_railway
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [city, autumn, day]
+  title: "Chuyến tàu hỏa đầu tiên"
+  text: "Mùa thu năm 1872, tuyến đường sắt từ Shinbashi đến Yokohama khai trương, dài 29 cây số. Người ta xếp hàng mua vé, cởi guốc ở cửa ga như vào nhà."
+  when: 'year >= 1872 && year <= 1874 && age >= 8 && age <= 65 && polity == "empire_of_japan" && residence == "urban"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn xếp hàng mua vé, ngồi nhìn cảnh vụt qua cửa sổ. Quãng đường đi bộ cả ngày nay chỉ một giờ, bạn về nhà nói mãi."
+      effects: { happiness: 3, money: -0.05, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn quên cởi guốc nên bị nhân viên nhắc, rồi đôi guốc bị xô lạc giữa đám đông."
+      effects: { happiness: -1 }
+
+- id: hist_jp_1850_beef
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [city, day]
+  title: "Món lẩu thịt bò"
+  text: "Từ khi Thiên hoàng ăn thịt trước công chúng, những quán bán thịt bò mọc khắp thành. Người trẻ khen là văn minh, người già cho rằng ăn thịt là mang tội."
+  when: 'year >= 1872 && year <= 1880 && age >= 14 && age <= 60 && polity == "empire_of_japan" && residence == "urban"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn theo bạn bè vào quán ăn thử. Nồi lẩu bò nấu đường và xì dầu ngọt đậm, bạn ăn hết một bát lại gọi thêm. Về nhà, bạn phải nói nhỏ kẻo người già nghe thấy."
+      effects: { happiness: 2, money: -0.03 }
+    - weight: 1
+      bad: true
+      text: "Người già trong nhà ngửi thấy mùi trên áo bạn và bắt bạn đi tẩy uế ở đền."
+      effects: { relations: -1, happiness: -1 }
+
+- id: hist_jp_1850_postal
+  status: reviewed
+  brief: japan/1850-1900
+  scene: [city, spring, day]
+  title: "Tem thư đầu tiên"
+  text: "Từ năm 1871, bưu điện của chính phủ đưa thư giữa Tokyo, Kyoto và Osaka bằng tem. Chuyến thư nhanh hơn nhiều so với người đưa thư tư ngày trước."
+  when: 'year >= 1871 && year <= 1880 && age >= 12 && age <= 65 && polity == "empire_of_japan" && residence == "urban"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cầm bức thư gửi người họ hàng xa, dán con tem đầu tiên trong đời. Mười ngày sau thư hồi âm đã tới."
+      effects: { knowledge: 1, relations: 1 }

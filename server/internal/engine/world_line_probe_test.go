@@ -328,16 +328,21 @@ func TestWorldLineProbe(t *testing.T) {
 	})
 
 	t.Run("Souls of different seeds living the same years 2026–2075", func(t *testing.T) {
+		// Living through every scenario window is enough: the timeline itself runs on past them (ADR 0026).
+		windowsEnd := 0
+		for _, s := range c.Scenarios {
+			windowsEnd = max(windowsEnd, s.Years[1])
+		}
 		sets := map[string][]uint64{}
 		for _, l := range lived {
-			if l.from == 2026 && l.to >= c.World.To && l.territory == terrs[0] {
+			if l.from == 2026 && l.to >= windowsEnd && l.territory == terrs[0] {
 				k := strings.Join(l.scen, ",")
 				sets[k] = append(sets[k], l.seed)
 			}
 		}
 		more := wlLiveMany(t, c, wlSeeds(30, 104729), terrs[:1], []int{2026})
 		for _, l := range more {
-			if l.to >= c.World.To {
+			if l.to >= windowsEnd {
 				k := strings.Join(l.scen, ",")
 				sets[k] = append(sets[k], l.seed)
 			}
@@ -347,11 +352,11 @@ func TestWorldLineProbe(t *testing.T) {
 			n += len(s)
 		}
 		if n < 5 {
-			t.Fatalf("test premise: at least 5 Lives born in 2026 must reach %d, got %d", c.World.To, n)
+			t.Fatalf("test premise: at least 5 Lives born in 2026 must reach %d, got %d", windowsEnd, n)
 		}
 		if len(sets) < 2 {
 			t.Fatalf("%d Souls living 2026–%d in %s all lived through the same scenarios %v: the World Line does not depend on the Soul",
-				n, c.World.To, terrs[0], sets)
+				n, windowsEnd, terrs[0], sets)
 		}
 	})
 
@@ -633,8 +638,12 @@ func TestKalpaProbe(t *testing.T) {
 		for range 30 {
 			r.step(t, wlPolicy{})
 		}
+		// Both sides play on to the next decision: an unlogged Advance after the last answer is not part of the log.
+		wlSettle(r.s)
 		want := wlSnapOf(r.s)
-		if got := wlSnapOf(wlReplay(t, r, r.log)); got != want {
+		replayed := wlReplay(t, r, r.log)
+		wlSettle(replayed)
+		if got := wlSnapOf(replayed); got != want {
 			t.Fatalf("seed %d: ReplaySoul is not exact across the Kalpa turn:\n got %s\nwant %s", r.seed, got, want)
 		}
 	})

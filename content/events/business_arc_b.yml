@@ -10,7 +10,7 @@
   status: reviewed
   title: "Cửa hàng lớn mở đầu phố"
   text: "Cửa hàng lớn vừa khai trương đầu phố, bày đủ thứ giống hệt hàng nhà bạn mà giá rẻ hơn thấy rõ. Khách quen vẫn ghé, nhưng khách vãng lai thưa hẳn."
-  when: 'len(businesses) > 0 && age >= 18'
+  when: 'age >= 18 && (businesses["vegetable_stall"] || businesses["grocery"] || businesses["bakery"] || businesses["pharmacy"] || businesses["tailor_shop"] || businesses["farm_supply"])' # a shop selling goods, never a workshop or a dark business
   scene: [market, market_stall]
   weight: 3
   choices:
@@ -124,7 +124,7 @@
 - id: biz_closing_choice
   status: reviewed
   title: "Giữ hay buông cơ nghiệp?"
-  text: "Trọn một năm chật vật trôi qua mà sổ sách vẫn chẳng khá hơn. Đã đến lúc bạn phải tính xem có nên theo tiếp cơ nghiệp này nữa không."
+  text: "Từ lúc gặp chuyện khó, cơ nghiệp của bạn cứ lên xuống thất thường, chưa biết đâu mà lần. Đã đến lúc bạn phải tính xem có nên theo tiếp nữa không." # the year line may have been a good one: no claim on the last year
   when: 'len(businesses) > 0'
   still: 'len(businesses) > 0 && facts.business_hard != ""'
   planned: true

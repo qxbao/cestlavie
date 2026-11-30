@@ -65,6 +65,7 @@
   choices:
     - id: wait_ashore
       label: "Neo thuyền chờ tin, ăn tiền dành dụm"
+      when: 'occupation in ["fisher", "boat_operator", "dock_worker"]'
       outcomes:
         - weight: 3
           text: "Bạn neo thuyền chờ hết mùa, bóp mồm bóp miệng sống qua ngày. Tới lúc biển được báo an toàn, bạn ra khơi lại mà lòng vẫn dè chừng."
@@ -73,8 +74,15 @@
           bad: true
           text: "Tiền cất tủ cạn sạch trước khi chợ cá đông lại. Bạn phải chạy vạy vay hàng xóm sống qua mấy tháng."
           effects: { money: -0.6, happiness: -3, relations: -1 }
+    - id: avoid_seafood
+      label: "Kiêng đồ biển, chờ tin chính thức"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà bỏ hẳn món cá biển mấy tháng liền. Bữa cơm đạm bạc hơn, nhưng bạn thấy yên tâm."
+          effects: { happiness: -1 }
     - id: other_work
       label: "Đi làm thuê xa, chờ biển yên"
+      when: 'office.rank == 0 && occupation_kind != "dark"'
       outcomes:
         - weight: 3
           text: "Bạn xin làm phụ hồ trong khu công nghiệp. Việc nặng nhọc, nhưng cuối tháng có đồng lương gửi về quê."
@@ -85,7 +93,7 @@
           effects: { money: -0.3, health: -2, happiness: -3 }
     - id: speak_up
       label: "Cùng bà con ký đơn đòi hỗ trợ"
-      when: "age >= 18"
+      when: "age >= 18 && office.rank == 0"
       outcomes:
         - weight: 2
           text: "Bạn ký tên vào lá đơn chung của xóm biển. Tiền hỗ trợ tới chậm, chẳng thấm vào đâu, nhưng bà con đỡ thấy đơn độc."
@@ -152,20 +160,28 @@
   sensitive: true
   scene: [city, night]
   title: "Mùa giãn cách"
-  text: "Năm 2021, đợt dịch lớn khiến Thành phố Hồ Chí Minh siết chặt phong tỏa. Hẻm nào cũng giăng dây, chợ búa đóng cửa, dân phòng trọ ngồi đếm từng lon gạo. Các nhóm tình nguyện len từng con ngõ phát đồ tiếp tế."
-  when: "year == 2021 && age >= 8"
+  text: "Năm 2021, đợt dịch lớn khiến Thành phố Hồ Chí Minh siết chặt phong tỏa. Hẻm nào cũng giăng dây, chợ búa đóng cửa, nhiều nhà ngồi đếm từng lon gạo. Các nhóm tình nguyện len từng con ngõ phát đồ tiếp tế."
+  when: 'year == 2021 && age >= 8 && residence == "urban"'
   weight: 1
   choices:
     - id: stay_put
-      label: "Ở lại phòng trọ, ăn dè từng bữa"
+      label: "Ở yên trong nhà, ăn dè từng bữa"
+      when: "wealth < 60"
       outcomes:
         - weight: 3
           text: "Bạn dè sẻn từng bữa, trông vào túi quà tiếp tế của tình nguyện viên. Qua đợt phong tỏa, người gầy rộc nhưng vẫn bình an."
           effects: { money: -0.3, happiness: -3 }
         - weight: 1
           bad: true
-          text: "Thu nhập đứt hẳn, tiền trọ dồn cục. Bạn phải năn nỉ chủ nhà cho khất nợ, lắm hôm nhịn đói qua ngày."
+          text: "Thu nhập đứt hẳn, tiền nhà, tiền điện nước dồn cục. Bạn phải năn nỉ xin khất nợ, lắm hôm nhịn đói qua ngày."
           effects: { money: -0.6, health: -2, happiness: -4 }
+    - id: stay_stocked
+      label: "Ở yên trong nhà, gửi tiền nhờ nhóm phát gạo cho hẻm nghèo"
+      when: "wealth >= 60"
+      outcomes:
+        - weight: 1
+          text: "Nhà bạn đủ ăn suốt mùa giãn cách. Bạn gửi tiền cho nhóm tình nguyện mua gạo, rau phát cho mấy con hẻm nghèo gần đó."
+          effects: { money: -0.2, relations: 2, happiness: -1 }
     - id: go_home
       label: "Theo đoàn người về quê khi mở đường"
       outcomes:
@@ -223,6 +239,18 @@
           bad: true
           text: "Khu công nghiệp dời đi nơi khác, khách quen vắng bóng. Bạn đành sang lại sạp với giá rẻ mạt."
           effects: { money: -0.4, happiness: -2 }
+    - id: export_orders
+      label: "Nhận gia công đơn hàng xuất khẩu"
+      when: "len(businesses) > 0"
+      outcomes:
+        - weight: 3
+          text: "Bạn ký được hợp đồng gia công với một hãng nước ngoài. Xưởng chạy suốt ngày đêm, tiền về đều mà người cũng rạc đi."
+          effects: { money: 0.8, health: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Đối tác ép giá rồi trả chậm, bạn phải vay thêm để kịp giao hàng. Lô hàng cuối cùng bị trả về vì sai quy cách."
+          effects: { money: -0.4, happiness: -2 }
     - id: study_trade
       label: "Theo học nghề kỹ thuật"
       outcomes:
@@ -267,8 +295,21 @@
           bad: true
           text: "Hồ sơ ngâm hàng tuần trời rồi bị bác thẳng thừng. Bạn đành bán tháo nhà, dọn sang ở thuê."
           effects: { money: -0.5, happiness: -3 }
+    - id: hold_business
+      label: "Gồng cơ nghiệp qua cơn bão"
+      when: "len(businesses) > 0"
+      outcomes:
+        - weight: 2
+          text: "Bạn cắt bớt chi phí, giữ lại những người làm giỏi nhất và chờ thời. Cơ nghiệp gầy đi nhưng vẫn đứng vững."
+          effects: { money: -0.5, happiness: -2 }
+          skills: { commerce: 2 }
+        - weight: 1
+          bad: true
+          text: "Khách nợ không trả, ngân hàng đòi tiền gấp. Bạn phải đem tiền nhà ra đắp vào cơ nghiệp."
+          effects: { money: -1.5, happiness: -4 }
     - id: move_for_work
       label: "Sang bang khác tìm việc"
+      when: "len(businesses) == 0"
       outcomes:
         - weight: 2
           text: "Bạn lái xe suốt mấy ngày tới vùng còn tuyển thợ. Việc mới lương ít hơn trước, được cái đều đặn."

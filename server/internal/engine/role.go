@@ -177,19 +177,12 @@ func (a *Afterlife) pursuit(id string) *content.RealmPursuit {
 	return nil
 }
 
-// available reports whether the Soul can take the Pursuit now: its condition holds and, for a trip to
-// another Realm, the rank has the right to travel there.
+// available reports whether the Soul can take the Pursuit now: its condition holds.
 func (a *Afterlife) available(p *content.RealmPursuit) bool {
 	if p.ID == content.WatchPursuit {
 		return a.canWatch()
 	}
-	if !p.Available(a.env()) {
-		return false
-	}
-	if p.To == "" || a.role == nil {
-		return true
-	}
-	return p.To == a.role.Realm || a.role.Ranks[a.rank].Can(content.TravelCosmology)
+	return p.Available(a.env())
 }
 
 // rankYear applies the growth of the rank for one year.
@@ -235,7 +228,12 @@ func (a *Afterlife) climb(y *Year) bool {
 
 func (a *Afterlife) enterRank(y *Year, event string) {
 	k := &a.role.Ranks[a.rank]
-	y.Entries = append(y.Entries, Entry{EventID: event, Title: k.Name, Text: k.Text})
+	a.peak = max(a.peak, a.rank+1)
+	text := k.Text
+	if t := a.c.Afterlife.Texts.RankDown; event == "rank_down" && t != "" { // a demotion says so before the rank's description
+		text = fmt.Sprintf(t, k.Name) + " " + k.Text
+	}
+	y.Entries = append(y.Entries, Entry{EventID: event, Title: k.Name, Text: text})
 	a.queueMilestone(content.MilestoneRankPrefix + a.role.ID + "_" + k.ID)
 	if a.role.Top(a.rank) {
 		y.Entries = append(y.Entries, Entry{EventID: "reign", Title: a.role.Name, Text: a.role.Reign.Text})
@@ -243,8 +241,11 @@ func (a *Afterlife) enterRank(y *Year, event string) {
 }
 
 // forcedImprint is the mark of the forced Rebirth Gate the Afterlife ended in: the second death's, or the
-// fall of an overthrown ruler's (content-defined, possibly none).
+// fall of an overthrown ruler's (content-defined, possibly none); a Gate forced after declined Offers leaves none.
 func (a *Afterlife) forcedImprint() string {
+	if a.expelled {
+		return ""
+	}
 	if a.overthrown {
 		return a.role.Reign.Overthrow.Imprint
 	}
@@ -254,7 +255,7 @@ func (a *Afterlife) forcedImprint() string {
 // questCard plays the quest line for the year: it starts the first quest that opens (one at a time) and
 // raises the card of the step waiting. It reports whether a card is now pending (the year is sealed).
 func (a *Afterlife) questCard(y *Year) bool {
-	if a.role == nil {
+	if a.role == nil || a.errand { // away on an errand: the Role's quests wait until the Soul is home
 		return false
 	}
 	var st *questState
@@ -313,16 +314,24 @@ func (a *Afterlife) questCard(y *Year) bool {
 
 // mortalFigure picks the first Figure of the dead Life, among the roles the crossing meets, that is still
 // alive on the mortal clock: it aged as many years as the Afterlife has run and survived each of them by
-// its Territory's mortality tables. The Figure returned carries the age it has now.
+// its Territory's mortality tables, or until a last illness it had at the Life's death ends. The Figure returned
+// carries the age it has now.
 func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
+	abroad := a.death.terr != nil && a.death.terr.ID != a.death.origin
 	for _, f := range a.death.figures {
 		if !f.Alive || !slices.Contains(cr.FigureRoles, f.Role) {
 			continue
+		}
+		if abroad && f.Apart {
+			continue // the scene is where the Life died abroad; kin who stayed home are not there (2026-11-30 playtest)
 		}
 		alive := true
 		for i := 1; i <= a.year && alive; i++ {
 			f.Age++
 			alive = a.rng.Float64() >= a.death.terr.At(a.death.year+i).Mortality.Q(f.Age)
+			if f.IllUntil > 0 { // a last illness begun in the Life ends when it was due
+				alive = a.death.year+i < f.IllUntil
+			}
 		}
 		if alive {
 			return &f

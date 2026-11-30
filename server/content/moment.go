@@ -9,7 +9,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
 )
 
@@ -90,6 +89,11 @@ func (m *Moment) Ready(last, year int) bool {
 	return !m.Single() && year-last >= m.Cooldown
 }
 
+// ForOrigin is Event.ForOrigin for a Moment (a Moment is never a defining event).
+func (m *Moment) ForOrigin(origin string) bool {
+	return m.bucket == nil || len(m.bucket.natives) == 0 || slices.Contains(m.bucket.natives, origin)
+}
+
 // InBucket is Event.InBucket for a Moment: a Moment with a brief is drawn only in that Territory and period.
 func (m *Moment) InBucket(territory string, year int) bool {
 	return m.bucket == nil || m.bucket.territory == territory && year >= m.bucket.from && year <= m.bucket.to
@@ -127,6 +131,17 @@ type SystemLines struct {
 	Occupation OccupationLine `yaml:"occupation"`
 	Figures    []FigureLine   `yaml:"figures"`
 	Money      MoneyLines     `yaml:"money"`
+	// Faith is the line a Conversion adds to its outcome, so a change of Faith never passes unseen (optional).
+	Faith FaithLine `yaml:"faith"`
+}
+
+// FaithLine closes the ledger line of an outcome that changes the Life's Faith. {dao} is replaced by the new
+// Faith's name from Names (a Faith without a name adds no line).
+type FaithLine struct {
+	Text  string            `yaml:"text"`
+	Names map[string]string `yaml:"names"`
+	// JudgedAs opens the Judgment text of a Life of no religion, judged as its Territory's default Faith ({dao}).
+	JudgedAs string `yaml:"judged_as"`
 }
 
 // OccupationLine is shown when the Life has held its Occupation for one of Years years.
@@ -267,7 +282,7 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 		bad("effect money %v is outside ±%v", x, MomentMoneyLimit)
 	}
 	if m.When != "" {
-		p, err := expr.Compile(m.When, expr.Env(Env{}), expr.AsBool())
+		p, err := compileCond(m.When)
 		if err != nil {
 			bad("when expression %q is invalid: %v", m.When, err)
 		}
@@ -284,7 +299,7 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 		if err1 != nil || err2 != nil {
 			bad("brief %q must be <territory>/<from>-<to>", m.Brief)
 		} else {
-			m.bucket = &bucket{territory: terr, from: f, to: t}
+			m.bucket = b.bucketOf(m.Brief, terr, f, t)
 			// Never eligible: nobody can be that young in the period (the timeline starts in 1850).
 			if agesOK && t-m.Ages[0] < 1850 {
 				bad("ages %v can never be lived in %s", m.Ages, m.Brief)

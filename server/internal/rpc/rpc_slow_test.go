@@ -52,6 +52,8 @@ var dsn string
 
 func TestMain(m *testing.M) {
 	ctx := context.Background()
+	// Every Soul the cache hands out is checked against a fresh replay (ADR 0025).
+	_ = os.Setenv("CLV_SOULCACHE_VERIFY", "1")
 	pg, err := tcpostgres.Run(ctx, "postgres:17-alpine",
 		tcpostgres.WithDatabase("cestlavie"), tcpostgres.WithUsername("test"), tcpostgres.WithPassword("test"),
 		tcpostgres.BasicWaitStrategies(), testcontainers.WithWaitStrategy(wait.ForListeningPort("5432/tcp")),
@@ -248,13 +250,22 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Random seed: the Life may die before a decision card; retry with a new Life if so.
-	// The first card must come at age 7 or later: the Pursuit change below needs a Pursuit open at that age.
+	// The card used below must come at age 7 or later (the Pursuit change needs a Pursuit open at that age), so
+	// earlier cards (the primary-school passage card comes at 6, ADR 0020) are answered with their first choice.
 	for tries := 0; (lastDecision(adv.Msg) == nil || adv.Msg.Years[len(adv.Msg.Years)-1].Age < 7) && tries < 200; tries++ {
-		dropSoul(t, ctx, client, lifeID)
-		if start, err = client.StartLife(ctx, connect.NewRequest(startReq)); err != nil {
-			t.Fatal(err)
+		if d := lastDecision(adv.Msg); d != nil {
+			if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+				LifeId: lifeID, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: d.Choices[0].Id,
+			})); err != nil {
+				t.Fatal(err)
+			}
+		} else {
+			dropSoul(t, ctx, client, lifeID)
+			if start, err = client.StartLife(ctx, connect.NewRequest(startReq)); err != nil {
+				t.Fatal(err)
+			}
+			lifeID = start.Msg.Life.LifeId
 		}
-		lifeID = start.Msg.Life.LifeId
 		if adv, err = client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID})); err != nil {
 			t.Fatal(err)
 		}
@@ -616,7 +627,10 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 	b.Events = slices.DeleteFunc(b.Events, func(e *content.Event) bool { return len(e.Realms) > 0 })
 	underworld := b.Afterlife.Cosmology("underworld").Money
 	underworld.FuneralEndowment, underworld.OfferingPerWealth, underworld.PursuitPay = 1, 1, 100_000_000
-	b.Afterlife.Realm("ten_courts").DefaultPursuit().Paid = true
+	courts := b.Afterlife.Realm("ten_courts")
+	courts.DefaultPursuit().Paid = true
+	// No Offer breaks the first capped batch of 30 years: rebirth is first offered in year 31 (ADR 0022).
+	courts.Moves, courts.Rebirth = nil, content.RebirthOffer{After: 31}
 	client, setToken, stop := startServerWithContent(t, b)
 	soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
 	if err != nil {
@@ -662,8 +676,8 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 						count++
 					}
 				}
-				if count < 2 || count > 3 {
-					t.Fatalf("a chosen Gate offers 2–3 options before the lineage offer, got %d", count)
+				if want := map[string]int{"low": 1, "middle": 2, "high": 3}[v.Gate.Grade]; count != want {
+					t.Fatalf("a chosen Gate of grade %q offers %d options before the lineage offer, got %d", v.Gate.Grade, want, count)
 				}
 			}
 			choose(choice)
@@ -731,20 +745,22 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 					t.Fatalf("the rejected purchase changed the replayed Life: %v, %v", reloaded, err)
 				}
 			}
-			var gate string
-			for _, p := range v.Pursuits {
-				if strings.HasSuffix(p.Id, "_gate") {
-					gate = p.Id
-				}
-			}
-			if gate == "" {
-				t.Fatalf("no Pursuit opens the Rebirth Gate: %+v", v.Pursuits)
-			}
-			res, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{LifeId: id, DecisionNo: v.DecisionNo, AtYear: v.Year, Main: gate}))
+			// Play on to the rebirth Offer (ADR 0022) and accept it; every other Offer is declined.
+			a, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
 			if err != nil {
 				t.Fatal(err)
 			}
-			v = res.Msg.Life
+			v = a.Msg.Life
+			if d := lastDecision(a.Msg); d != nil && v.Stage == "afterlife" {
+				switch {
+				case d.EventId == "offer:rebirth":
+					choose("accept")
+				case strings.HasPrefix(d.EventId, "offer:"):
+					choose("decline")
+				default:
+					choose(pick(d))
+				}
+			}
 		default: // life: play to the next card or the end of the Life
 			a, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
 			if err != nil {
@@ -781,6 +797,28 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 	if !sameView(v, after.Msg.Life) || after.Msg.Life.Stage != v.Stage || after.Msg.Life.LivesLived != v.LivesLived ||
 		len(after.Msg.Life.Imprints) != len(v.Imprints) {
 		t.Fatalf("rebuilt Soul differs from before the restart:\n%v\n%v", v, after.Msg.Life)
+	}
+
+	// The Cycle map reads the two Lives from the saved row: the UK birth of 1900 and the Ten Courts reached.
+	cmap, err := client.GetCycleMap(ctx, connect.NewRequest(&pb.GetCycleMapRequest{LifeId: id}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cells := map[string][]int32{}
+	for _, row := range cmap.Msg.Territories {
+		cells[row.Id] = row.Lives
+	}
+	courtsReached := int32(0)
+	for _, c := range cmap.Msg.Cosmologies {
+		for _, r := range c.Realms {
+			if r.Id == "ten_courts" {
+				courtsReached = r.Count
+			}
+		}
+	}
+	if cmap.Msg.Lives != 2 || cells["uk"][1] < 1 || courtsReached != 1 || cmap.Msg.Rarest == "" ||
+		cells[cmap.Msg.RarestTerritory][cmap.Msg.RarestPeriod] != 0 {
+		t.Fatalf("the Cycle map must show both Lives, the 1900 UK birth, the Ten Courts and an unmet rarest cell: %v", cmap.Msg)
 	}
 
 	share, err := client.CreateLifeShare(ctx, connect.NewRequest(&pb.CreateLifeShareRequest{
@@ -860,4 +898,114 @@ func TestCountryBirthAndReopenedLedger(t *testing.T) {
 		return
 	}
 	t.Fatal("never reached a decision card")
+}
+
+// The daily Fate Lot: every player who draws today's lot is born in the same year and Territory, the one the public
+// preview names, and the Soul keeps the day; a lot that also names a year is refused.
+func TestDailyLotIsSharedBetweenPlayers(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	lot, err := client.GetDailyLot(ctx, connect.NewRequest(&pb.GetDailyLotRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var births []*pb.LifeView
+	for range 2 {
+		soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		setToken(soul.Msg.Token)
+		res, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{DailyLot: true}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		births = append(births, res.Msg.Life)
+	}
+	for _, b := range births {
+		if b.BirthYear != lot.Msg.BirthYear || b.TerritoryName != lot.Msg.TerritoryName || b.LotDay != lot.Msg.Day {
+			t.Fatalf("a lot birth %d %q (day %q) differs from the preview %v", b.BirthYear, b.TerritoryName, b.LotDay, lot.Msg)
+		}
+	}
+	if births[0].Identity.GetName() != births[1].Identity.GetName() {
+		t.Errorf("two players drew different people from the same lot: %q, %q", births[0].Identity.GetName(), births[1].Identity.GetName())
+	}
+	reopened, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: births[1].LifeId}))
+	if err != nil || reopened.Msg.Life.LotDay != lot.Msg.Day {
+		t.Fatalf("the reopened Soul lost its lot day: %v", err)
+	}
+	if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{DailyLot: true, BirthYear: 1900})); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Errorf("a lot with a chosen year must be refused, got %v", err)
+	}
+}
+
+// "What if": after a few answers, the turning points name answered cards with other choices, and a branch taken at one
+// is a new Soul (marked as a branch) that stands on the same card's other answer, while the original is untouched.
+func TestTurningPointBranchesIntoANewSoul(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(soul.Msg.Token)
+	var lifeID string
+	answered := 0
+	for tries := 0; answered < 4 && tries < 20; tries++ {
+		start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1950, Territory: "uk"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		lifeID, answered = start.Msg.Life.LifeId, 0
+		for range 40 {
+			adv, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			d := lastDecision(adv.Msg)
+			if d == nil || adv.Msg.Life.Stage != "life" {
+				break
+			}
+			if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+				LifeId: lifeID, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: d.Choices[0].Id,
+			})); err != nil {
+				t.Fatal(err)
+			}
+			if answered++; answered >= 4 {
+				break
+			}
+		}
+		if answered < 4 {
+			dropSoul(t, ctx, client, lifeID)
+		}
+	}
+	points, err := client.GetTurningPoints(ctx, connect.NewRequest(&pb.GetTurningPointsRequest{LifeId: lifeID}))
+	if err != nil || len(points.Msg.Points) == 0 || len(points.Msg.Points) > 3 {
+		t.Fatalf("want one to three turning points after four answers: %v %v", points, err)
+	}
+	p := points.Msg.Points[0]
+	branch, err := client.BranchSoul(ctx, connect.NewRequest(&pb.BranchSoulRequest{LifeId: lifeID, Action: p.Action, ChoiceId: p.Others[0].Id}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if branch.Msg.Life.LifeId == lifeID {
+		t.Fatal("the branch must be a new Soul")
+	}
+	list, err := client.ListSouls(ctx, connect.NewRequest(&pb.ListSoulsRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range list.Msg.Souls {
+		if (s.LifeId == branch.Msg.Life.LifeId) != s.Branch {
+			t.Errorf("only the branch is marked as one: %v", s)
+		}
+	}
+	if _, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: branch.Msg.Life.LifeId})); err != nil {
+		t.Errorf("the branch does not reopen: %v", err)
+	}
+	if _, err := client.BranchSoul(ctx, connect.NewRequest(&pb.BranchSoulRequest{LifeId: lifeID, Action: p.Action, ChoiceId: "not-a-choice"})); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Errorf("a choice the card does not have must be refused, got %v", err)
+	}
 }

@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Hindu Cosmology, realm Yamapuri. Restrained, sensitive, draft: only a human approves.
+
+- id: al_hindu_yam_ledger_read
+  status: reviewed
+  sensitive: true
+  scene: [ledger, throne]
+  title: "Trang sổ của Chitragupta"
+  text: "Chitragupta lật tới trang có tên bạn và bắt đầu đọc, chậm rãi, không nhấn giọng vào dòng nào. Việc lớn việc nhỏ đều được đọc bằng một nhịp như nhau."
+  realms: [yamapuri]
+  weight: 3
+  choices:
+    - id: listen_through
+      label: "Đứng im nghe đến dòng cuối"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe hết, không chen lời nào. Đến khi trang sổ khép lại, vai bạn nhẹ đi như vừa đặt xuống một gánh dài."
+          effects: { papa: -1, prana: 1 }
+    - id: ask_again
+      label: "Xin ông đọc lại những dòng khó nghe"
+      outcomes:
+        - weight: 1
+          text: "Chitragupta đọc lại, không bớt không thêm. Nghe lần hai, bạn hiểu thêm vì sao mình đã làm thế, và sức bạn cạn đi đôi chút."
+          effects: { papa: -3, prana: -1 }
+
+- id: al_hindu_yam_southern_gate
+  status: reviewed
+  sensitive: true
+  scene: [night, fog]
+  title: "Cổng phương nam"
+  text: "Cổng kinh thành mở về phía nam, và hàng người chờ vào dài đến khuất tầm mắt. Không ai xô đẩy; ai cũng giữ chỗ của mình bằng sự im lặng."
+  realms: [yamapuri]
+  weight: 3
+  choices:
+    - id: keep_place
+      label: "Giữ yên chỗ của mình trong hàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng đó cho tới khi chân quen với việc chờ. Hàng người nhích lên từng bước nhỏ, và bạn nhích theo."
+          effects: { prana: 1, papa: -1 }
+    - id: step_back
+      label: "Nhường chỗ cho một cụ già phía sau"
+      outcomes:
+        - weight: 1
+          text: "Cụ chắp tay cảm ơn rồi bước lên. Bạn lùi xuống cuối hàng, chờ lâu hơn, nhưng lòng thấy thong thả."
+          effects: { punya: 2, prana: -1 }
+
+- id: al_hindu_yam_vaitarani_memory
+  status: reviewed
+  sensitive: true
+  scene: [night, fog]
+  title: "Bờ sông Vaitarani"
+  text: "Dòng Vaitarani vừa băng qua vẫn còn lạnh trên da. Bạn nhớ trước lúc đi, người nhà đã đặt vào tay bạn một đồng xu và nhờ thầy tế đọc kinh về con bò dắt người qua sông."
+  realms: [yamapuri]
+  weight: 2
+  choices:
+    - id: thank_family
+      label: "Thầm cảm ơn những người đã lo liệu cho mình"
+      outcomes:
+        - weight: 1
+          text: "Lời cảm ơn không có ai nghe, vậy mà bạn thấy nó đi xa, như làn khói đèn dầu bay ngược lên mặt sông."
+          effects: { punya: 1, prana: 1 }
+    - id: look_back
+      label: "Quay lại nhìn bờ bên kia"
+      outcomes:
+        - weight: 1
+          text: "Bờ bên kia chỉ còn là một dải sương mờ. Bạn đứng nhìn mãi, đến khi chắc chắn mình chẳng thể quay lại được nữa mới xoay người bước đi."
+          effects: { papa: -1, prana: -1 }
+
+- id: al_hindu_yam_yama_dogs
+  status: reviewed
+  sensitive: true
+  scene: [fog, throne]
+  title: "Hai con chó của Yama"
+  text: "Hai con chó đốm, bốn mắt, nằm dọc lối vào sảnh. Chúng ngẩng đầu nhìn bạn đi qua, không gầm, cũng không rời mắt."
+  realms: [yamapuri]
+  weight: 2
+  choices:
+    - id: offer_hand
+      label: "Chìa tay cho chúng ngửi"
+      outcomes:
+        - weight: 1
+          text: "Con đầu hít hơi từ lòng bàn tay bạn rồi gục xuống ngủ tiếp. Bạn đi qua mà tim vẫn đập nhanh một lúc."
+          effects: { prana: -1, punya: 1 }
+    - id: walk_slow
+      label: "Đi qua thật chậm, mắt nhìn xuống đất"
+      outcomes:
+        - weight: 1
+          text: "Chúng dõi theo bạn tới tận bậc cuối. Không điều gì xảy ra, và bạn thở ra khi cánh cửa sảnh đã sau lưng."
+          effects: { prana: 1 }
+
+- id: al_hindu_yam_waiting_elder
+  status: reviewed
+  sensitive: true
+  scene: [night]
+  title: "Người chờ bên cạnh"
+  text: "Một người đàn ông tóc bạc ngồi cạnh bạn trên bậc đá, đã chờ từ lâu hơn bạn nhiều. Ông hỏi khẽ: bạn nghĩ sổ ghi gì về bạn?"
+  realms: [yamapuri]
+  weight: 3
+  choices:
+    - id: tell_truth
+      label: "Kể ra những việc mình nhớ"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể từ việc nhỏ tới việc lớn. Ông nghe xong, chỉ gật đầu; nói ra rồi, những việc ấy bớt đè lên ngực bạn."
+          effects: { papa: -2, prana: -1 }
+    - id: ask_him
+      label: "Hỏi lại ông đã làm nghề gì"
+      outcomes:
+        - weight: 1
+          text: "Ông từng là thợ gốm ở Khurja. Ông kể về cái bàn xoay và mùi đất ướt, và hai người quên mất mình đang chờ."
+          effects: { prana: 1, punya: 1 }
+
+- id: al_hindu_yam_messenger_thirst
+  status: reviewed
+  sensitive: true
+  scene: [day, fog]
+  title: "Sứ giả khát nước"
+  text: "Một Yamaduta ngồi nghỉ bên giếng, áo bụi phủ đầy sau chặng đường dẫn người qua sông. Ông không xin gì, nhưng gáo nước cạnh ông đã cạn."
+  realms: [yamapuri]
+  weight: 2
+  choices:
+    - id: fetch_water
+      label: "Múc nước đưa ông"
+      outcomes:
+        - weight: 1
+          text: "Ông uống một hơi dài rồi gật đầu. Cánh tay bạn hơi mỏi, nhưng đây là việc đầu tiên ở chốn này bạn tự nguyện làm."
+          effects: { punya: 2, prana: -1 }
+    - id: leave_him
+      label: "Để ông nghỉ yên, không làm phiền"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi qua giếng và không ngoái lại. Ông vẫn ngồi đó, thở đều, như người đã quen với im lặng."
+          effects: { prana: 1 }
+
+- id: al_hindu_yam_ledger_dispute
+  status: reviewed
+  sensitive: true
+  scene: [ledger]
+  title: "Một dòng bạn không nhận"
+  text: "Giữa trang sổ có một dòng ghi việc bạn không nhận là của mình. Chitragupta dừng bút, chờ xem bạn có lên tiếng."
+  realms: [yamapuri]
+  weight: 3
+  choices:
+    - id: contest
+      label: "Nói rõ rằng dòng ấy chưa đúng"
+      outcomes:
+        - weight: 1
+          text: "Ông lật lại vài trang, đối chiếu từng ngày từng chốn. Có dòng được sửa, có dòng giữ nguyên; hóa ra ký ức của mình cũng chỉ là một trang sổ."
+          effects: { papa: 1, prana: 1 }
+        - weight: 1
+          text: "Ông so xong và dòng ấy hóa ra đúng. Bạn im lặng nhận lấy, mệt hơn trước nhưng nhẹ lòng hơn."
+          effects: { papa: -1, prana: -1 }
+    - id: accept_line
+      label: "Chấp nhận dòng ấy như ông đã đọc"
+      outcomes:
+        - weight: 1
+          text: "Cây bút lại chạy đều trên giấy. Bạn đứng yên, thấy mình bớt phải bảo vệ một điều gì."
+          effects: { papa: -1, prana: -1 }
+
+- id: al_hindu_yam_tarpana_arrives
+  status: reviewed
+  sensitive: true
+  scene: [day, altar]
+  title: "Nước mè từ dương gian"
+  text: "Một giọt nước mát rơi xuống lòng bàn tay bạn, thoang thoảng mùi mè rang. Dưới dương gian, ai đó vừa dâng tarpana và gọi tên bạn."
+  realms: [yamapuri]
+  weight: 3
+  choices:
+    - id: drink_it
+      label: "Uống giọt nước ấy"
+      outcomes:
+        - weight: 1
+          text: "Nước mát chạy xuống cổ họng khô. Bạn thấy người đứng vững hơn, và nghe lại tên mình đọc rất khẽ."
+          effects: { prana: 3 }
+    - id: share_it
+      label: "Chia giọt nước cho người đang chờ bên cạnh"
+      outcomes:
+        - weight: 1
+          text: "Hai bàn tay chụm lại, mỗi người được một ngụm nhỏ. Không đủ cho khát, nhưng đủ cho tấm lòng."
+          effects: { punya: 2, prana: 1 }
+
+- id: al_hindu_yam_yama_question
+  status: reviewed
+  sensitive: true
+  scene: [throne, night]
+  title: "Câu hỏi của Yama"
+  text: "Trước khi khép sổ, Yama cất tiếng, giọng trầm và đều: bạn có điều gì muốn nói về kiếp sống vừa qua không? Ông hỏi như người đã nghe hàng triệu lời tự bạch mà vẫn muốn lắng nghe."
+  realms: [yamapuri]
+  weight: 2
+  choices:
+    - id: speak
+      label: "Nói điều mình còn giữ trong lòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói chậm, nhiều lần dừng lại. Yama không ngắt lời, và khi bạn xong, ông khẽ nghiêng đầu như một lời đáp."
+          effects: { papa: -2, prana: -1 }
+    - id: stay_silent
+      label: "Cúi đầu, không nói gì"
+      outcomes:
+        - weight: 1
+          text: "Im lặng kéo dài, nhưng không ai thấy nó nặng nề. Yama gật đầu như thể ông cũng hiểu một sự im lặng."
+          effects: { prana: 1, punya: 1 }

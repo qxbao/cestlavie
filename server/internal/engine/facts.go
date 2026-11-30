@@ -17,10 +17,13 @@ type FactView struct {
 	Value string `json:"value,omitempty"`
 }
 
-// plan is a card scheduled for a year (from a `plan` hook).
+// plan is a card scheduled for a year (from a `plan` hook). A retry is a plan a card wrote for itself (an exam
+// sat again after a failure): it brings a `once` card back, but only while the card's `when` holds then.
 type plan struct {
 	event string
 	year  int
+	retry bool
+	until int // the last year the card still makes sense (0 = no limit): a plan held over past it is dropped
 }
 
 // Facts returns the facts the Life holds now, in the order facts.yml declares them.
@@ -126,10 +129,10 @@ func (l *Life) fadeApart() {
 	}
 }
 
-// schedule applies a `plan` hook: the card is due InYears after `from`.
-func (l *Life) schedule(h *content.PlanHook, from int) {
+// schedule applies a `plan` hook of the card `by` (empty for a spend): the card is due InYears after `from`.
+func (l *Life) schedule(h *content.PlanHook, from int, by string) {
 	if h != nil {
-		l.plans = append(l.plans, plan{event: h.Event, year: from + h.InYears})
+		l.plans = append(l.plans, plan{event: h.Event, year: from + h.InYears, retry: by != "" && h.Event == by})
 	}
 }
 
@@ -142,6 +145,10 @@ func (l *Life) duePlan(jobID string) *content.Event {
 			i++
 			continue
 		}
+		if p.until > 0 && l.year > p.until { // too late to say it: news of a job lost years ago
+			l.plans = slices.Delete(l.plans, i, i+1)
+			continue
+		}
 		// A confined Life (ADR 0015) keeps a plan written for the outside until it is free again.
 		if e := l.c.Event(p.event); place != "" && e != nil && !e.DrawableIn(place) {
 			l.plans[i].year = l.year + 1
@@ -149,8 +156,9 @@ func (l *Life) duePlan(jobID string) *content.Event {
 			continue
 		}
 		l.plans = slices.Delete(l.plans, i, i+1)
-		// A `once` card already played (drawn at random before its plan came due) is not asked twice.
-		if e := l.c.Event(p.event); e != nil && !(e.Once && l.used[e.ID]) && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) {
+		// A `once` card already played (drawn at random before its plan came due) is not asked twice, unless the card
+		// planned itself (a retry), which then needs its `when` to hold as a planned card does.
+		if e := l.c.Event(p.event); e != nil && !(e.Once && l.used[e.ID] && !p.retry) && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.ForOrigin(l.origin.Territory) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) && (!p.retry || l.holdsNow(e)) {
 			return e
 		}
 	}
@@ -160,9 +168,11 @@ func (l *Life) duePlan(jobID string) *content.Event {
 // plannedHolds reports whether a follow-up or planned card may still be drawn: a `planned` card needs its `when`
 // to hold now, any other follows regardless.
 func (l *Life) plannedHolds(e *content.Event) bool {
-	if !e.Planned {
-		return true
-	}
+	return !e.Planned || l.holdsNow(e)
+}
+
+// holdsNow reports whether the card's `when` holds for the Life now.
+func (l *Life) holdsNow(e *content.Event) bool {
 	ok, err := e.Eligible(l.env())
 	return err == nil && ok
 }
@@ -189,17 +199,18 @@ func (l *Life) hookPursuit(h *content.PursuitHook, e *Entry) {
 }
 
 // hookPartner applies a `partner` hook.
-func (l *Life) hookPartner(h *content.PartnerHook) {
+func (l *Life) hookPartner(h *content.PartnerHook, eventID string, e *Entry) {
 	switch {
 	case h == nil:
 	case h.Add != "":
-		l.addPartner(h.Add)
+		l.addPartner(h.Add, eventID)
 	case h.Promote:
 		if i := l.firstAlive(content.RolePartner); i >= 0 && !l.hasAlive(content.RoleSpouse) {
 			f := &l.figures[i]
 			f.Role = content.RoleSpouse
 			f.Attachment = min(100, f.Attachment+l.c.Facts.Partner.PromoteAttachment)
 			l.marryNames(f)
+			l.weddingWorth = l.money.NetWorth
 			l.figDirty = true
 		}
 	case h.Friend:
@@ -211,6 +222,9 @@ func (l *Life) hookPartner(h *content.PartnerHook) {
 		}
 		if i >= 0 {
 			f := &l.figures[i]
+			if f.Role == content.RoleSpouse {
+				l.divorce(f, e)
+			}
 			f.Role = content.RoleEx
 			f.Attachment = max(0, f.Attachment-l.c.Facts.Partner.EndAttachmentLoss)
 			l.figDirty = true
@@ -279,14 +293,16 @@ func (l *Life) firstAlive(role string) int {
 
 // addPartner adds a new partner or spouse unless the roster is full or the Life already has one. The sex follows
 // the content's historical shares, drawn from a stream of its own.
-func (l *Life) addPartner(role string) {
-	if len(l.figures) >= l.c.Life.Figures.Max || l.hasAlive(content.RoleSpouse) ||
-		(role == content.RolePartner && l.hasAlive(content.RolePartner)) {
-		return
+// addPartner adds the prospect of the choice being resolved (ADR 0023): the person the card showed.
+func (l *Life) addPartner(role, eventID string) {
+	if l.canAddPartner(role) {
+		l.addBuilt(l.prospect(role, eventID, l.choosing))
 	}
-	d := meetDefaults[role]
-	age := max(l.Age()+l.rng.IntN(9)-4, 16)
-	l.newFigureAs(role, age, d[0], d[1], l.partnerSex())
+}
+
+// canAddPartner: room on the roster, no living spouse, and no living partner when the role is partner.
+func (l *Life) canAddPartner(role string) bool {
+	return !l.rosterFull() && !l.hasAlive(content.RoleSpouse) && (role != content.RolePartner || !l.hasAlive(content.RolePartner))
 }
 
 // partnerSex draws the sex of a new partner: the player's own sex at the share of that year, else the other.
@@ -304,7 +320,7 @@ func (l *Life) marryNames(f *Figure) {
 		return
 	}
 	if f.Sex == "female" {
-		f.takeSurname(l.identity.BirthName.Surname)
+		f.takeSurname(l.identity.BirthName.Surname, l.terr.ID)
 		return
 	}
 	id := &l.identity

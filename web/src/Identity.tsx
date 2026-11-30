@@ -17,7 +17,7 @@ function Portrait({ frame, alt, stamp }: { frame: IndexedFrame; alt: string; sta
     <div className="relative shrink-0">
       <div className="overflow-hidden rounded-xl bg-surface ring-1 ring-line">
         {/* 48 px frame at a whole 2x, so the pixels stay square. */}
-        <canvas ref={canvas} width={48} height={48} className="pixel-image w-24" role="img" aria-label={alt} />
+        <canvas ref={canvas} width={96} height={96} className="pixel-image w-24" role="img" aria-label={alt} />
       </div>
       {stamp}
     </div>
@@ -85,7 +85,9 @@ export function LifeIdentity({ identity, portrait, birth, residence, work, faith
   const stage = degrees || facts?.find((fact) => fact.id === "edu")?.label || "";
   const education = stage && fieldLabel ? `${stage} · ${fieldLabel}` : stage;
   const shownFacts = (facts ?? []).filter((fact) => fact.id !== "edu" && fact.id !== "field");
-  const job = work?.occupationName || (work?.retired ? vi.work.retired : "");
+  const job = work?.occupationName
+    ? (work.retired ? vi.work.retiredFrom(work.occupationName) : work.occupationName)
+    : work?.retired ? vi.work.retired : "";
   const rows: [string, ReactNode][] = ([
     [f.sex, label(vi.identity.sexes, identity.sex)],
     birth ? [f.born, play.identity.bornAt(birth.place, birth.year)] : undefined,

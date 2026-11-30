@@ -1,4 +1,7 @@
 # yaml-language-server: $schema=schema/occupations.schema.json
+# An Occupation's `when` also keeps it to the places and years it existed (estimates: dairy farms in Vietnam from 1990,
+# tractors in Vietnam from 1958, call centres and software jobs in Asia and Russia from the 1990s, degree professions in
+# Vietnam from 1910, no river ferrymen in the post-1950 West). The job board and the people around a Life read it.
 occupations:
   - id: field_worker
     outfit: farmer
@@ -73,6 +76,7 @@ occupations:
     sector: agriculture
     kind: bright
     skill: craft
+    when: '!(territory startsWith "vietnam" && year < 1990) && !(territory == "china" && year < 1950)'
     ranks:
       - {id: entry, name: Người phụ vắt sữa, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_land_first_shift, work_dairy_worker_milking_dawn]}
       - {id: established, name: Thợ chăm bò sữa, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_land_read_the_weather, work_dairy_worker_spoiled_milk]}
@@ -184,7 +188,7 @@ occupations:
     sector: agriculture
     kind: bright
     skill: craft
-    when: 'territory startsWith "vietnam" || territory in ["china", "india"]'
+    when: 'territory startsWith "vietnam" || territory startsWith "korea" || territory in ["china", "india", "japan"]'
     ranks:
       - {id: entry, name: Người phụ cấy, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_land_first_shift, work_rice_farmer_water_turn]}
       - {id: established, name: Người làm lúa, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_land_read_the_weather, work_rice_farmer_seed_choice]}
@@ -196,7 +200,7 @@ occupations:
     sector: agriculture
     kind: bright
     skill: craft
-    when: 'territory startsWith "vietnam" || territory in ["china", "india", "russia"]'
+    when: 'territory startsWith "vietnam" || territory in ["china", "india", "russia", "korea_south", "japan"]'
     ranks:
       - {id: entry, name: Người hái chè, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_land_first_shift, work_tea_worker_first_flush]}
       - {id: established, name: Thợ sao chè, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_land_read_the_weather, work_tea_worker_damp_leaf]}
@@ -208,7 +212,7 @@ occupations:
     sector: agriculture
     kind: bright
     skill: craft
-    when: 'year >= 1925'
+    when: 'year >= 1925 && !(territory startsWith "vietnam" && year < 1958) && !(territory in ["china", "india"] && year < 1950)'
     ranks:
       - {id: entry, name: Người phụ máy, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_land_first_shift, work_tractor_operator_stuck]}
       - {id: established, name: Thợ lái máy cày, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_land_read_the_weather, work_tractor_operator_fuel]}
@@ -242,6 +246,9 @@ occupations:
     sector: industry
     kind: bright
     skill: craft
+    # The village forge outlives the factory only where incomes stay low (a playtest found a rich factory owner's
+    # wife turned master smith in the South Korea of 1992).
+    when: 'year < 1950 || gdp < 10' # gdp in thousand international dollars
     ranks:
       - {id: entry, name: Thợ phụ lò rèn, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_shop_first_task, work_smith_cracked_blade]}
       - {id: established, name: Thợ rèn, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_shop_flawed_batch, work_smith_overnight_order]}
@@ -370,9 +377,9 @@ occupations:
     skill: deception
     when: 'year >= 1900'
     ranks:
-      - {id: entry, name: Người phụ đóng gói, income: 0.98, growth: {skills: {deception: 1}}, cards: [work_discreet_first_task, work_counterfeit_workshop_sample]}
-      - {id: established, name: Thợ làm hàng nhái, income: 1.04, min_years: 2, growth: {skills: {deception: 1}}, cards: [work_discreet_delayed_pay, work_counterfeit_workshop_inspection]}
-      - {id: lead, name: Người coi xưởng, income: 1.11, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_discreet_group_dispute, work_counterfeit_workshop_w4_bigger_batch, work_counterfeit_workshop_w4_cheat_buyer, work_counterfeit_workshop_w4_quality_upgrade]}
+      - {id: entry, name: Người phụ đóng gói, income: 1.13, growth: {skills: {deception: 1}}, cards: [work_discreet_first_task, work_counterfeit_workshop_sample]}
+      - {id: established, name: Thợ làm hàng nhái, income: 1.20, min_years: 2, growth: {skills: {deception: 1}}, cards: [work_discreet_delayed_pay, work_counterfeit_workshop_inspection]}
+      - {id: lead, name: Người coi xưởng, income: 1.28, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_discreet_group_dispute, work_counterfeit_workshop_w4_bigger_batch, work_counterfeit_workshop_w4_cheat_buyer, work_counterfeit_workshop_w4_quality_upgrade]}
   - id: illegal_miner
     outfit: worker
     name: Đào quặng trái phép
@@ -429,8 +436,9 @@ occupations:
     kind: bright
     skill: scholarship
     ranks:
-      - {id: entry, name: Người làm văn thư, income: 0.98, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_civil_office_lost_file]}
-      - {id: established, name: Viên chức, income: 1.04, min_years: 2, growth: {stats: {power: 1}, skills: {scholarship: 1}}, cards: [civil_promotion, work_service_taking_over, work_civil_office_stamp_queue, work_civil_office_w4_rival_for_post]}
+      - {id: entry, name: Người làm văn thư, income: 0.98, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_civil_office_lost_file, work_civil_office_tenure_exam]}
+      # Tenure needs the civil-service exam where the state recruits by exam (or a state assignment).
+      - {id: established, name: Viên chức, income: 1.04, min_years: 2, when: 'facts.civil_pass || facts.assigned || !(territory == "france" || (territory == "japan" && year >= 1894) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || (territory == "china" && year >= 1994) || (territory startsWith "vietnam" && year >= 1991))', growth: {stats: {power: 1}, skills: {scholarship: 1}}, cards: [civil_promotion, work_service_taking_over, work_civil_office_stamp_queue, work_civil_office_w4_rival_for_post]}
       - {id: lead, name: Người đứng đầu công sở, income: 1.11, min_years: 4, when: '!(territory == "china" && year < 1906) && !(territory startsWith "vietnam" && year <= 1919 && !(territory == "vietnam_south" && year > 1867)) || credentials.imperial_degree', growth: {skills: {persuasion: 1}}, cards: [work_service_handover, work_civil_office_w4_inspection_visit]}
   - id: wholesale_trade
     outfit: trader
@@ -452,7 +460,8 @@ occupations:
     sector: services
     kind: bright
     skill: combat
-    when: 'sex == "male" || year >= 1940'
+    when: '(sex == "male" || year >= 1940) && !facts.reeducation' # a man marked by a re-education camp is never taken into the new army
+    offer_when: 'age <= 35' # no recruit's offer at 62 (2026-11-30 playtest)
     ranks:
       - {id: entry, name: Binh nhì, income: 0.98, growth: {skills: {combat: 1}}, cards: [work_service_first_day, work_army_service_drill]}
       - {id: established, name: Hạ sĩ quan, income: 1.04, min_years: 2, growth: {skills: {combat: 1}}, cards: [military_promotion, work_service_taking_over, work_army_service_hard_order, work_army_service_w4_short_rations, work_army_service_officer_course]}
@@ -467,8 +476,10 @@ occupations:
     skill: combat
     ranks:
       - {id: entry, name: Người chạy việc, income: 0.98, growth: {skills: {combat: 1}}, cards: [work_discreet_first_task, work_gang_network_protection_money]}
-      - {id: established, name: Người cầm đầu một toán, income: 1.04, min_years: 2, growth: {skills: {combat: 1}}, cards: [gang_boss, work_discreet_delayed_pay, work_gang_network_rival_scout, work_gang_network_w4_informer_hunt]}
+      - {id: established, name: Người cầm đầu một toán, income: 1.04, min_years: 2, growth: {skills: {combat: 1}}, cards: [work_discreet_delayed_pay, work_gang_network_rival_scout, work_gang_network_w4_informer_hunt]}
       - {id: lead, name: Người đứng đầu băng nhóm, income: 1.11, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_discreet_group_dispute, work_gang_network_w4_territory_pact]}
+      - {id: boss, name: Trùm một vùng, income: 1.35, min_years: 4, growth: {stats: {power: 1}, skills: {persuasion: 1}}, cards: [work_gang_boss_regional_carve, work_gang_boss_front_business, work_gang_boss_paid_officials]}
+      - {id: kingpin, name: Trùm đường dây xuyên vùng, income: 1.7, min_years: 5, growth: {stats: {underworld: 1}}, cards: [work_gang_kingpin_crown, work_gang_kingpin_corridor, work_gang_kingpin_old_debt]}
   - id: corrupt_office
     outfit: office
     proof_path: true
@@ -491,9 +502,9 @@ occupations:
     kind: dark
     skill: deception
     ranks:
-      - {id: entry, name: Người chạy việc, income: 0.98, growth: {skills: {deception: 1}}, cards: [work_discreet_first_task, work_confidence_trickster_mark]}
-      - {id: established, name: Kẻ mạo danh, income: 1.04, min_years: 2, growth: {skills: {deception: 1}}, cards: [con_partner, work_discreet_delayed_pay, work_confidence_trickster_old_victim, work_confidence_trickster_w4_partner_cut]}
-      - {id: lead, name: Kẻ cầm đầu nhóm lừa đảo, income: 1.11, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_discreet_group_dispute, work_confidence_trickster_w4_old_mark]}
+      - {id: entry, name: Người chạy việc, income: 1.13, growth: {skills: {deception: 1}}, cards: [work_discreet_first_task, work_confidence_trickster_mark]}
+      - {id: established, name: Kẻ mạo danh, income: 1.20, min_years: 2, growth: {skills: {deception: 1}}, cards: [con_partner, work_discreet_delayed_pay, work_confidence_trickster_old_victim, work_confidence_trickster_w4_partner_cut]}
+      - {id: lead, name: Kẻ cầm đầu nhóm lừa đảo, income: 1.28, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_discreet_group_dispute, work_confidence_trickster_w4_old_mark]}
   - id: school_teacher
     outfit: student
     name: Dạy học
@@ -569,6 +580,7 @@ occupations:
     sector: services
     kind: bright
     skill: craft
+    when: '!(territory in ["uk", "usa", "france"] && year >= 1950) && !(territory == "japan" && year >= 1965)'
     ranks:
       - {id: entry, name: Người phụ đò, income: 0.98, growth: {skills: {craft: 1}}, cards: [work_service_first_day, work_boat_operator_flooded_river]}
       - {id: established, name: Người lái đò, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_service_taking_over, work_boat_operator_fare_dispute, work_boat_operator_w4_storm_crossing]}
@@ -677,7 +689,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1980'
+    when: 'year >= 1980 && !(territory startsWith "vietnam" && year < 1995) && !(territory == "china" && year < 1985)'
     ranks:
       - {id: entry, name: Lập trình viên tập sự, income: 0.98, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_software_worker_failed_build]}
       - {id: established, name: Lập trình viên, income: 1.04, min_years: 2, growth: {skills: {scholarship: 1}}, cards: [work_service_taking_over, work_software_worker_overtime_release, work_software_worker_w4_late_night_bug]}
@@ -689,7 +701,7 @@ occupations:
     sector: services
     kind: bright
     skill: persuasion
-    when: 'year >= 1970'
+    when: 'year >= 1970 && !((territory startsWith "vietnam" || territory in ["china", "india", "russia"]) && year < 2000)'
     ranks:
       - {id: entry, name: Nhân viên tập sự, income: 0.98, growth: {skills: {persuasion: 1}}, cards: [work_service_first_day, work_call_centre_angry_caller]}
       - {id: established, name: Nhân viên tư vấn, income: 1.04, min_years: 2, growth: {skills: {persuasion: 1}}, cards: [work_service_taking_over, work_call_centre_script_dilemma, work_call_centre_w4_angry_caller]}
@@ -701,7 +713,7 @@ occupations:
     sector: services
     kind: bright
     skill: commerce
-    when: 'year >= 1970'
+    when: 'year >= 1970 && !((territory startsWith "vietnam" || territory in ["china", "india", "russia"]) && year < 1990)'
     ranks:
       - {id: entry, name: Người ghi đơn, income: 0.98, growth: {skills: {commerce: 1}}, cards: [work_service_first_day, work_delivery_dispatch_missed_order]}
       - {id: established, name: Nhân viên điều phối, income: 1.04, min_years: 2, growth: {skills: {commerce: 1}}, cards: [work_service_taking_over, work_delivery_dispatch_bad_weather, work_delivery_dispatch_w4_double_booked]}
@@ -781,9 +793,9 @@ occupations:
     skill: deception
     when: 'year >= 1880'
     ranks:
-      - {id: entry, name: Người nhận mối, income: 0.98, growth: {skills: {deception: 1}}, cards: [work_discreet_first_task, work_document_fraud_clumsy_forgery]}
-      - {id: established, name: Người bán giấy tờ giả, income: 1.04, min_years: 2, growth: {skills: {deception: 1}}, cards: [work_discreet_delayed_pay, work_document_fraud_honest_buyer, work_document_fraud_w4_perfect_forgery]}
-      - {id: lead, name: Người quản đường dây, income: 1.11, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_discreet_group_dispute, work_document_fraud_w4_new_security_mark, work_document_fraud_w4_apprentice_forger]}
+      - {id: entry, name: Người nhận mối, income: 1.13, growth: {skills: {deception: 1}}, cards: [work_discreet_first_task, work_document_fraud_clumsy_forgery]}
+      - {id: established, name: Người bán giấy tờ giả, income: 1.20, min_years: 2, growth: {skills: {deception: 1}}, cards: [work_discreet_delayed_pay, work_document_fraud_honest_buyer, work_document_fraud_w4_perfect_forgery]}
+      - {id: lead, name: Người quản đường dây, income: 1.28, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_discreet_group_dispute, work_document_fraud_w4_new_security_mark, work_document_fraud_w4_apprentice_forger]}
   - id: ticket_scalper
     outfit: trader
     name: Phe vé
@@ -792,6 +804,7 @@ occupations:
     kind: grey
     skill: commerce
     when: 'year >= 1900'
+    offer_when: 'residence == "urban"' # tickets are scalped at city stations and cinemas
     ranks:
       - {id: entry, name: Người gom vé, income: 0.98, growth: {skills: {commerce: 1}}, cards: [work_service_first_day, work_ticket_scalper_big_event]}
       - {id: established, name: Người bán vé chợ đen, income: 1.04, min_years: 2, growth: {skills: {commerce: 1}}, cards: [work_service_taking_over, work_ticket_scalper_fake_ticket, work_ticket_scalper_w4_fake_ticket_seller]}
@@ -804,9 +817,9 @@ occupations:
     kind: dark
     skill: commerce
     ranks:
-      - {id: entry, name: Người ghi cược, income: 0.98, growth: {skills: {commerce: 1}}, cards: [work_discreet_first_task, work_underground_bookmaker_big_winner]}
-      - {id: established, name: Người nhận cược, income: 1.04, min_years: 2, growth: {skills: {commerce: 1}}, cards: [work_discreet_delayed_pay, work_underground_bookmaker_police_tip, work_underground_bookmaker_w4_huge_winner]}
-      - {id: lead, name: Người đứng đầu đường dây cá cược, income: 1.11, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_discreet_group_dispute, work_underground_bookmaker_w4_rigged_match, work_underground_bookmaker_w4_police_sweep]}
+      - {id: entry, name: Người ghi cược, income: 1.13, growth: {skills: {commerce: 1}}, cards: [work_discreet_first_task, work_underground_bookmaker_big_winner]}
+      - {id: established, name: Người nhận cược, income: 1.20, min_years: 2, growth: {skills: {commerce: 1}}, cards: [work_discreet_delayed_pay, work_underground_bookmaker_police_tip, work_underground_bookmaker_w4_huge_winner]}
+      - {id: lead, name: Người đứng đầu đường dây cá cược, income: 1.28, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_discreet_group_dispute, work_underground_bookmaker_w4_rigged_match, work_underground_bookmaker_w4_police_sweep]}
   - id: disinformation_broker
     outfit: office
     name: Bán tin bịa đặt
@@ -816,9 +829,9 @@ occupations:
     skill: deception
     when: 'year >= 2000'
     ranks:
-      - {id: entry, name: Người soạn tin, income: 0.98, growth: {skills: {deception: 1}}, cards: [work_service_first_day, work_disinformation_broker_viral_story]}
-      - {id: established, name: Người phân phối tin, income: 1.04, min_years: 2, growth: {skills: {deception: 1}}, cards: [work_service_taking_over, work_disinformation_broker_rival_check, work_disinformation_broker_w4_paying_client]}
-      - {id: lead, name: Người điều phối nhóm, income: 1.11, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_service_handover, work_disinformation_broker_w4_truth_fights_back, work_disinformation_broker_w4_cause_a_panic]}
+      - {id: entry, name: Người soạn tin, income: 1.13, growth: {skills: {deception: 1}}, cards: [work_service_first_day, work_disinformation_broker_viral_story]}
+      - {id: established, name: Người phân phối tin, income: 1.20, min_years: 2, growth: {skills: {deception: 1}}, cards: [work_service_taking_over, work_disinformation_broker_rival_check, work_disinformation_broker_w4_paying_client]}
+      - {id: lead, name: Người điều phối nhóm, income: 1.28, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_service_handover, work_disinformation_broker_w4_truth_fights_back, work_disinformation_broker_w4_cause_a_panic]}
   # Professions that open with a degree of the schooling arc (credentials.yml).
   - id: engineer
     outfit: worker
@@ -827,7 +840,7 @@ occupations:
     sector: industry
     kind: bright
     skill: craft
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_engineering]
     ranks:
       - {id: entry, name: Kỹ sư tập sự, income: 1.15, growth: {skills: {craft: 1}}, cards: [work_shop_first_task, work_engineer_design_flaw]}
@@ -840,7 +853,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_medicine]
     ranks:
       - {id: entry, name: Bác sĩ tập sự, income: 1.2, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_physician_hard_diagnosis]}
@@ -853,7 +866,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_education]
     ranks:
       - {id: entry, name: Giáo viên tập sự, income: 1.0, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_graduate_teacher_struggling_pupil]}
@@ -866,7 +879,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [master_degree]
     ranks:
       - {id: entry, name: Trợ giảng, income: 1.2, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_lecturer_plagiarism_case]}
@@ -879,7 +892,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [doctorate_degree]
     ranks:
       - {id: entry, name: Cộng tác viên nghiên cứu, income: 1.3, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_researcher_surprising_result]}
@@ -892,7 +905,7 @@ occupations:
     sector: services
     kind: bright
     skill: persuasion
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_law]
     ranks:
       - {id: entry, name: Luật sư tập sự, income: 1.15, growth: {skills: {persuasion: 1}}, cards: [work_service_first_day, work_lawyer_guilty_client]}
@@ -918,7 +931,7 @@ occupations:
     sector: industry
     kind: bright
     skill: scholarship
-    when: 'year >= 1890'
+    when: 'year >= 1890 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_chemistry]
     ranks:
       - {id: entry, name: Phụ tá phòng thí nghiệm, income: 1.1, growth: {skills: {scholarship: 1}}, cards: [work_shop_first_task, work_chemist_unlabeled_sample]}
@@ -931,7 +944,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1975'
+    when: 'year >= 1975 && !(territory startsWith "vietnam" && year < 1995) && !(territory == "china" && year < 1985) && !(territory == "india" && year < 1980)'
     credentials: [bachelor_it]
     ranks:
       - {id: entry, name: Kỹ sư phần mềm tập sự, income: 1.2, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_software_engineer_legacy_code]}
@@ -957,24 +970,30 @@ occupations:
     sector: services
     kind: bright
     skill: combat
-    when: 'sex == "male" || year >= 1940'
+    when: '(sex == "male" || year >= 1940) && !facts.reeducation'
     credentials: [bachelor_military]
     ranks:
       - {id: entry, name: Thiếu úy, income: 1.1, growth: {skills: {combat: 1}}, cards: [work_service_first_day, work_military_officer_hard_order]}
       - {id: established, name: Đại úy, income: 1.3, min_years: 2, growth: {skills: {combat: 1}}, cards: [work_service_taking_over, work_military_officer_inspection, work_military_officer_w4_order_dilemma]}
       - {id: lead, name: Thiếu tá, income: 1.55, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_service_handover, work_military_officer_w4_soldier_discipline, work_military_officer_w4_promotion_board]}
 retirement:
-  - {polity: ussr, from: 1956, to: 1991, age: 60, pension: 0.45}
+  # female_age: the age for women where the law differed (USSR 1956 law, PRC 1951/1978 rules for cadres, Vietnam's
+  # Labour Code until the 2019 code raised it from 2021 toward 62/60, Russia's 2018 reform, the UK until equalisation).
+  - {polity: ussr, from: 1956, to: 1991, age: 60, female_age: 55, pension: 0.45}
   # Old Age Pensions Act 1908, first paid in 1909 at age 70. Model the flat,
   # means-tested allowance as a share of median income.
   - {polity: uk_gb_ireland, from: 1909, to: 1921, age: 70, pension: 0.25}
   - {polity: uk_gb_ni, from: 1922, to: 1924, age: 70, pension: 0.25}
-  - {polity: uk_gb_ni, from: 1925, to: 2075, age: 65, pension: 0.45}
-  - {polity: usa, from: 1940, to: 2075, age: 65, pension: 0.40}
-  - {polity: prc, from: 1951, to: 2075, age: 60, pension: 0.40}
-  - {polity: srv, from: 1995, to: 2075, age: 60, pension: 0.42}
-  - {polity: republic_of_india, from: 1995, to: 2075, age: 60, pension: 0.32}
-  - {polity: russian_federation, from: 1992, to: 2075, age: 65, pension: 0.40}
+  - {polity: uk_gb_ni, from: 1925, to: 1939, age: 65, pension: 0.45}
+  - {polity: uk_gb_ni, from: 1940, to: 2010, age: 65, female_age: 60, pension: 0.45}
+  - {polity: uk_gb_ni, from: 2011, to: 2150, age: 65, pension: 0.45}
+  - {polity: usa, from: 1940, to: 2150, age: 65, pension: 0.40}
+  - {polity: prc, from: 1951, to: 2150, age: 60, female_age: 55, pension: 0.40}
+  - {polity: srv, from: 1995, to: 2020, age: 60, female_age: 55, pension: 0.42}
+  - {polity: srv, from: 2021, to: 2150, age: 62, female_age: 60, pension: 0.42}
+  - {polity: republic_of_india, from: 1995, to: 2150, age: 60, pension: 0.32}
+  - {polity: russian_federation, from: 1992, to: 2018, age: 60, female_age: 55, pension: 0.40}
+  - {polity: russian_federation, from: 2019, to: 2150, age: 65, female_age: 60, pension: 0.40}
   # France: the 1910 workers' and peasants' pensions (first paid 1911), the 1941 old-workers' allowance, the 1945
   # Sécurité sociale, retirement at 60 from 1983, then 62 (2010 reform) and 64 (2023 reform, phased to 2030).
   - {polity: french_third_republic, from: 1911, to: 1939, age: 65, pension: 0.15}
@@ -984,7 +1003,16 @@ retirement:
   - {polity: french_fifth_republic, from: 1958, to: 1982, age: 65, pension: 0.4}
   - {polity: french_fifth_republic, from: 1983, to: 2010, age: 60, pension: 0.55}
   - {polity: french_fifth_republic, from: 2011, to: 2022, age: 62, pension: 0.52}
-  - {polity: french_fifth_republic, from: 2023, to: 2075, age: 64, pension: 0.5}
+  - {polity: french_fifth_republic, from: 2023, to: 2150, age: 64, pension: 0.5}
+  # Japan: the Workers' Pension of 1942 (Employees' Pension Insurance from 1944, its value lost to the postwar
+  # inflation), the 1954 reform (pension at 60 for men, phased in), the universal National Pension of 1961, the
+  # 1985 basic pension, and the move to 65 phased in from 2001 to 2025.
+  - {polity: empire_of_japan, from: 1942, to: 1944, age: 55, pension: 0.15}
+  - {polity: allied_occupation_of_japan, from: 1945, to: 1951, age: 55, pension: 0.05}
+  - {polity: state_of_japan, from: 1952, to: 1960, age: 55, pension: 0.2}
+  - {polity: state_of_japan, from: 1961, to: 1985, age: 60, pension: 0.4}
+  - {polity: state_of_japan, from: 1986, to: 2012, age: 60, pension: 0.5}
+  - {polity: state_of_japan, from: 2013, to: 2150, age: 65, pension: 0.45}
   # Norway introduced national, means-tested old-age support in 1936 and a flat universal pension in 1959.
   # The 1967 National Insurance Scheme added earnings-related benefits, and the standard age fell in 1973.
   - {polity: norway_prewar, from: 1936, to: 1939, age: 70, pension: 0.16}
@@ -992,12 +1020,19 @@ retirement:
   - {polity: norway_kingdom, from: 1945, to: 1958, age: 70, pension: 0.16}
   - {polity: norway_kingdom, from: 1959, to: 1966, age: 70, pension: 0.27}
   - {polity: norway_kingdom, from: 1967, to: 1972, age: 70, pension: 0.43}
-  - {polity: norway_kingdom, from: 1973, to: 2075, age: 67, pension: 0.48}
+  - {polity: norway_kingdom, from: 1973, to: 2150, age: 67, pension: 0.48}
 
 # The job search (server/internal/engine/jobsearch.go): the "Tìm việc" button and the free row "Tìm việc khác"
 # (investment.yml) start the same search, once a year. The next year brings the job board or one line naming the
 # strongest reason against the search (the `why` of the lowest multiplier that applied, else fail_why). Each offer on
 # the board shows its rank, yearly pay, the change against the current pay and one reason line.
+  - {polity: rok, from: 1988, to: 2012, age: 60, pension: 0.38}
+  - {polity: rok, from: 2013, to: 2017, age: 61, pension: 0.38}
+  - {polity: rok, from: 2018, to: 2022, age: 62, pension: 0.38}
+  - {polity: rok, from: 2023, to: 2027, age: 63, pension: 0.38}
+  - {polity: rok, from: 2028, to: 2032, age: 64, pension: 0.38}
+  - {polity: rok, from: 2033, to: 2150, age: 65, pension: 0.38}
+
 job_search:
   base: 0.78
   min_raise: 0.05

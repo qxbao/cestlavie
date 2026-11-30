@@ -80,7 +80,11 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 				q *= r.HauntedMortality
 			}
 		}
-		if ly.rng.Float64() < min(q, 1) {
+		dies := ly.rng.Float64() < min(q, 1) // drawn every year, ill or not, so the draws after it stay in step
+		if f.IllUntil > 0 {
+			dies = year >= f.IllUntil // a last illness begun in the Life ends when it was due
+		}
+		if dies {
 			f.Alive, ly.dirty = false, true
 			ly.news = append(ly.news, lineageNews{kind: "died", name: f.Name, blessing: f.Blessing})
 			if ly.children[f.ID] > 0 && (f.Money > 0 || len(f.InheritedBusinesses) > 0) {
@@ -97,7 +101,7 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 			if f.Sex == "female" {
 				father = ly.partner(c, terr, year, *f)
 				if westernMarriage(terr.ID, year, mix(ly.nameSeed, f.ID, 15)) {
-					f.takeSurname(father.Name.Surname)
+					f.takeSurname(father.Name.Surname, terr.ID)
 				}
 			}
 			ly.married[f.ID], ly.dirty, married = father, true, true
@@ -196,20 +200,31 @@ func (ly *lineage) birthFamily(c *content.Bundle, terr *content.Territory, year 
 		name := c.DrawName(rng, terr.ID, year-age, "male", ly.faith, ly.standing, f.BirthName)
 		return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing}, IncomeFifth: fifth(f)}
 	}
-	// A lineage of minors can welcome a new sibling through their paternal family.
-	if f.paternal != nil && f.paternal.Name.Surname != "" {
-		return BirthFamily{Father: *f.paternal, IncomeFifth: fifth(f)}
+	// A lineage of minors can welcome a new sibling through their paternal family, while that father is still of
+	// the age of parenthood.
+	if p := f.paternal; p != nil && p.Name.Surname != "" && year-p.BirthYear >= lo && year-p.BirthYear <= hi {
+		return BirthFamily{Father: *p, IncomeFifth: fifth(f)}
 	}
 	rng := newRand(mix(ly.nameSeed, f.ID, 14))
-	age := f.Age + 25
+	age := max(lo, min(hi, f.Age+25))
 	name := c.DrawName(rng, terr.ID, year-age, "male", ly.faith, ly.standing, f.BirthName)
 	return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing}, IncomeFifth: fifth(f)}
 }
 
-// yield is the Veneration the living descendants give this year, and whether anyone alive still remembers
-// the ancestor (a descendant of a generation the yield table covers).
+// yield is the Veneration the living descendants and the surviving spouse give this year, and whether anyone alive
+// still remembers the ancestor (the spouse, or a descendant of a generation the yield table covers).
 func (ly *lineage) yield(v *content.Veneration, faith string) (gain int, remembered bool, wealth int) {
 	for _, f := range ly.members {
+		if f.Alive && f.Generation == 0 && f.Role == content.RoleSpouse {
+			// A surviving spouse keeps the altar like a child does (2026-11-30 playtest: a childless Soul starved
+			// in its first Afterlife year while its widow still lived).
+			wealth += f.Wealth
+			remembered = true
+			if len(v.Yield) > 0 {
+				gain += v.Yield[0]
+			}
+			continue
+		}
 		if !f.Alive || f.Generation < 1 {
 			continue
 		}
@@ -292,12 +307,18 @@ func (a *Afterlife) Veneration() int { return a.stats[content.StatVeneration] }
 // Starving reports whether the Soul goes hungry: nobody remembers it and its stock is empty.
 func (a *Afterlife) Starving() bool { return a.starving }
 
+// StarvingText is the living panel's line for a starving Soul of this Cosmology (cycle.veneration).
+func (a *Afterlife) StarvingText() string {
+	return a.c.Afterlife.Cycle.Veneration.TextsFor(a.cosmo.ID).Panel
+}
+
 // lineageYear runs one year of the living world and of the offerings it makes.
 func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 	if a.ly == nil {
 		return nil
 	}
 	cfg := &a.c.Afterlife.Cycle.Veneration
+	texts := cfg.TextsFor(a.cosmo.ID)
 	a.ly.step(a.c, a.death.terr, a.death.year+a.year)
 	gain, remembered, wealth := a.ly.yield(cfg, a.death.faith)
 	if m := a.cosmo.Money; m != nil {
@@ -310,9 +331,9 @@ func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 	out := a.livingLines(gain)
 	if !remembered && !a.ly.said.gone {
 		a.ly.said.gone = true
-		text := cfg.Extinct
+		text := texts.Extinct
 		if heirs, _ := a.ly.alive(); len(heirs) > 0 {
-			text = cfg.Forgotten
+			text = texts.Forgotten
 		}
 		out = append(out, Entry{EventID: "lineage_gone", Text: text})
 	}
@@ -320,7 +341,7 @@ func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 	if a.starving {
 		if !a.ly.said.starving {
 			a.ly.said.starving = true
-			out = append(out, Entry{EventID: "starving", Text: cfg.Starving})
+			out = append(out, Entry{EventID: "starving", Text: texts.Starving})
 		}
 		if a.year%cfg.StarveEvery == 0 && cfg.StarveDrain > 0 {
 			a.apply(a.cosmo.Vital, -cfg.StarveDrain)
@@ -412,4 +433,24 @@ func (a *Afterlife) chooseWatch(id string) ([]Entry, error) {
 	a.qp, a.cur = nil, nil
 	a.status = Running
 	return []Entry{e}, nil
+}
+
+// remit is money burnt back to the living lineage (ADR 0022): every living descendant gains `points` of Wealth (and
+// as much of its Money, so the next year's market keeps the rise).
+func (a *Afterlife) remit(points int) {
+	if a.ly == nil {
+		return
+	}
+	for i := range a.ly.members {
+		f := &a.ly.members[i]
+		if !f.Alive || f.Generation < 1 {
+			continue
+		}
+		f.Wealth = min(100, f.Wealth+points)
+		if f.Money > 0 {
+			f.Money *= 1 + float64(points)/100
+		}
+		a.ly.dirty = true
+	}
+	a.livingDirty = true
 }

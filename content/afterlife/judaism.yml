@@ -15,6 +15,8 @@ cosmologies:
       - { id: mitzvah, name: Việc lành, start: 30 }
       - { id: stain, name: Vết nhơ, start: 40 }
     vital: spirit
+    # The Afterlife Record (ADR 0022): a high grade opens 3 Gate options, a middle 2, a low 1.
+    grades: { high: "soul.mitzvah >= 60 && soul.stain <= 25 || peak >= 4", middle: "soul.mitzvah >= 35 && soul.stain <= 45 || peak >= 2" }
     second_death_text: Linh hồn bạn mờ dần như ngọn nến cháy tới chân. Cửa tái sinh cuốn bạn đi trước khi kịp đọc xong lời cầu nguyện.
     gate_text: Một cánh cửa hé mở, ánh nến lung linh phía bên kia; tiếng ai đó gọi bạn về một kiếp người mới.
     second_death_imprint: shattered
@@ -30,14 +32,15 @@ realms:
       - { id: "geh_amends", name: "Nhớ lại người mình từng làm tổn thương", growth: { stain: -3, mitzvah: 1, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "geh_kaddish", name: "Lắng nghe lời Kaddish của người còn sống", growth: { stain: -1, spirit: 1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "geh_bitter", name: "Than trách số phận", growth: { stain: 2, spirit: -1 }, meets: [{ role: enemy, chance: 0.08 }] }
-      - { id: "geh_up", name: "Được rửa sạch, bước vào Vườn Địa Đàng", when: "soul.stain <= 12", to: "gan_eden" }
-      - { id: "geh_gate", name: "Đến Cửa tái sinh", gate: true }
+    rebirth: { when: "soul.stain <= 30" }
+    moves:
+      - { to: gan_eden, kind: sentence, when: "soul.stain <= 12", text: "Hạn phạt đã mãn, bạn được đưa về Gan Eden – Vườn Địa Đàng." }
     gate_options:
       - id: no_trondheim_coat
         label: Một gia đình thợ may ở Trondheim
         cost_text: Bạn phải dùng lại cả những mảnh vải nhỏ nhất.
         when: origin == "norway"
-        years: [1893, 2075]
+        years: [1893, 2026]
         territories: [norway]
         start: { money: -0.2 }
       - id: fr_gehinnom_marais
@@ -77,27 +80,27 @@ realms:
       - { id: "ged_study", name: "Học sách thánh cùng các bậc hiền nhân", default: true, growth: { mitzvah: 1, spirit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "ged_gather", name: "Quây quần bên người thân đã khuất", growth: { spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "ged_rest", name: "Nghỉ ngơi trong ngày Sabbath không dứt", growth: { spirit: 2, mitzvah: -1 } }
-      - { id: "ged_to_sheol", name: "Xuống cõi lặng tìm một người thân", to: "sheol" }
-      - { id: "ged_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
       - id: no_oslo_bookshop
         label: Một gia đình trông hiệu sách ở Oslo
         cost_text: Có những tối bạn phải ở lại kiểm sổ đến khi phố tắt đèn.
         when: origin == "norway"
-        years: [1925, 2075]
+        years: [1925, 2026]
         territories: [norway]
         start: { knowledge: 2 }
       - id: fr_gan_eden_strasbourg
         label: Một gia đình Do Thái gắn bó với giáo đường ở Strasbourg
         cost_text: Cái giá là giữ đạo giữa một xã hội thế tục.
         when: origin == "france"
-        years: [1950, 2075]
+        years: [1950, 2026]
         territories: [france]
         start: { happiness: 2 }
       - *g_lower_east
       - *g_east_end
       - &g_scholar
         id: brooklyn_teachers
+        grade: high
+        skills: { scholarship: 5 }
         label: Một gia đình thầy giáo ở Brooklyn, New York
         cost_text: Cái giá là sự kỳ vọng khắt khe của cả nhà vào việc học của bạn.
         when: soul.mitzvah >= 60
@@ -113,22 +116,22 @@ realms:
       - { id: "she_rest", name: "Ngồi yên giữa những bóng người", default: true, growth: { stain: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "she_prayers", name: "Nhớ lại những lời cầu nguyện thuở nhỏ", growth: { mitzvah: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "she_wander", name: "Lang thang tìm lối ra", growth: { stain: 1, spirit: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
-      - { id: "she_to_gan_eden", name: "Được gọi lên Vườn Địa Đàng", when: "soul.mitzvah >= 55 && soul.stain <= 25", to: "gan_eden" }
-      - { id: "she_to_gehinnom", name: "Tự xin vào lửa thanh tẩy", when: "soul.stain >= 30", to: "gehinnom" }
-      - { id: "she_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: gan_eden, kind: offer, when: "soul.mitzvah >= 55 && soul.stain <= 25", label: "Lên Vườn Địa Đàng", text: "Giữa chốn lặng im có tiếng gọi tên bạn: những việc thiện bạn từng làm đã mở lối lên Vườn Địa Đàng." }
+      - { to: gehinnom, kind: sentence, when: "soul.stain >= 30", text: "Bản án đã định: bạn bị giải xuống Gehinnom – Nơi thanh tẩy." }
     gate_options:
       - id: no_old_photographs
         label: Một gia đình giữ lại ảnh của những người đi xa
         cost_text: Mỗi lần giở tập ảnh, bạn lại nghe thêm một tên người cần nhớ.
         when: origin == "norway"
-        years: [1893, 2075]
+        years: [1893, 2026]
         territories: [norway]
         start: { relations: 2 }
       - id: fr_sheol_paris
         label: Một gia đình Do Thái bình thường ở Paris
         cost_text: Cái giá là một đời lặng lẽ, ít ai nhớ tên.
         when: origin == "france"
-        years: [1950, 2075]
+        years: [1950, 2026]
         territories: [france]
         start: { relations: 1 }
       - *g_east_end

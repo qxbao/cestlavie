@@ -2,11 +2,11 @@ package engine
 
 import (
 	"fmt"
-	"math"
 	"math/rand/v2"
 	"slices"
 
 	"cestlavie/server/content"
+	"cestlavie/server/internal/fmath"
 )
 
 // Birth selects where and when a Life is born. A zero field means "draw it".
@@ -62,18 +62,14 @@ func (o *Origin) inherit(t *content.Territory, father BirthParent) {
 	}
 }
 
-// randomBirthRoom is how many years a randomly drawn birth leaves before the end of the timeline.
-const randomBirthRoom = 50
-
 // draw resolves the birth of a Life. The random draws are always consumed in the same order,
 // so a Life born with an override replays identically when it is later rebuilt from the
 // resolved (year, Territory) alone.
 func draw(c *content.Bundle, rng *rand.Rand, b Birth) (Origin, *content.Territory, float64, error) {
 	w := c.World
-	// An undrawn year leaves room for a Life before the timeline ends: a random birth in 2060 lived 15 years and
-	// died at the End of the Three Worlds. A later year is still open to a chosen birth (the "future" era).
-	last := max(w.From, w.To-randomBirthRoom)
-	yearDraw := w.From + rng.IntN(last-w.From+1)
+	// An undrawn year is never after the present (ADR 0026): the End of the Three Worlds lies far beyond it.
+	// A chosen year may still be any timeline year: a Life born into its lineage keeps its own time.
+	yearDraw := w.From + rng.IntN(w.LastBirth-w.From+1)
 	terrDraw, standingDraw, faithDraw, fifthDraw := rng.Float64(), rng.Float64(), rng.Float64(), rng.Float64()
 
 	year := yearDraw
@@ -158,8 +154,8 @@ func hazardModifier(m content.MortalityModifiers, ty *content.TerritoryYear, o O
 	w := make([]float64, fifths)
 	var wMean float64
 	for k := range w {
-		share := math.Pow(float64(k+1)/fifths, a) - math.Pow(float64(k)/fifths, a)
-		w[k] = math.Pow(share*fifths, -m.IncomeExponent)
+		share := fmath.Pow(float64(k+1)/fifths, a) - fmath.Pow(float64(k)/fifths, a)
+		w[k] = fmath.Pow(share*fifths, -m.IncomeExponent)
 		wMean += w[k] / fifths
 	}
 	return standing * w[o.IncomeFifth-1] / wMean

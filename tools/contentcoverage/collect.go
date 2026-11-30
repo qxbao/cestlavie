@@ -95,8 +95,13 @@ var arcs = []arcDef{
 	{"kin", []string{"kin"}},
 	{"assisted_dying", []string{"assisted_dying*"}},
 	{"milestones", []string{"milestones*"}},
-	{"prison", []string{"prison"}},   // ADR 0015 confinement
-	{"service", []string{"service"}}, // ADR 0015 conscription
+	{"prison", []string{"prison"}},                    // ADR 0015 confinement
+	{"service", []string{"service"}},                  // ADR 0015 conscription
+	{"hard_years", []string{"disasters_hard_years*"}}, // ADR 0027
+	{"karma", []string{"karma_due"}},                  // ADR 0028
+	{"kin_duties", []string{"kin_duties"}},            // ADR 0029
+	{"courts", []string{"courts_trials"}},
+	{"women", []string{"women_arc"}},
 }
 
 func arcOf(file string) string {

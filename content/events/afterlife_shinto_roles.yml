@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Shinto Role ladder (shinto_service, content/afterlife/roles_shinto.yml). The kami are never drawn as people: they are light, wind and the sound of a bell. Restrained, sensitive, draft: only a human approves.
+
+- id: al_shinto_role_shrine_sweep
+  status: reviewed
+  sensitive: true
+  scene: [day, altar]
+  title: "Quét sân đền buổi sớm"
+  text: "Lá ngân hạnh rơi dày trên sân đền suốt đêm qua. Chổi tre dựa vào cột torii, như đang đợi người cầm."
+  realms: [ancestral_mountain]
+  when: "role == 'shinto_service'"
+  weight: 2
+  choices:
+    - id: sweep_all
+      label: "Quét hết sân từ cổng đến bậc thềm"
+      outcomes:
+        - weight: 1
+          text: "Bạn quét đến khi mặt sân lộ ra lớp sỏi trắng. Tiếng chổi đều đặn làm đầu óc lắng xuống; một vết nhơ nhỏ trên vai bạn cũng rơi theo lá."
+          effects: { kegare: -1, makoto: 1 }
+    - id: leave_leaves
+      label: "Chỉ quét lối đi, để lá phủ phần còn lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn chừa lại những chỗ lá vàng như tấm thảm. Một đứa trẻ trong làng chạy qua, giẫm lên lá, cười khúc khích."
+          effects: { tama: 1 }
+
+- id: al_shinto_role_fox_at_dusk
+  status: reviewed
+  sensitive: true
+  scene: [night, altar]
+  title: "Con cáo trên bậc đá"
+  text: "Một con cáo ngồi trên bậc đá của đền, đuôi quấn quanh chân. Nó nhìn bạn rồi nhìn xuống phía làng, như muốn hỏi bạn có nhà nào cần được dõi theo đêm nay không."
+  realms: [ancestral_mountain]
+  when: "role == 'shinto_service'"
+  weight: 2
+  choices:
+    - id: follow_fox
+      label: "Đi theo con cáo xuống làng"
+      outcomes:
+        - weight: 1
+          text: "Con cáo dẫn bạn qua mấy con ngõ nhỏ tới một căn nhà có người ốm. Bạn ngồi bên cửa sổ tới sáng, hơi thở trong nhà cũng đều dần."
+          effects: { makoto: 2, tama: -1 }
+    - id: stay_shrine
+      label: "Ở lại giữ đèn trong đền"
+      outcomes:
+        - weight: 1
+          text: "Con cáo chờ một lúc rồi thong thả bước xuống một mình. Bạn nghe tiếng chuông gió ngân khẽ khi nó khuất sau bậc đá."
+          effects: { tama: 1 }
+
+- id: al_shinto_role_bell_in_wind
+  status: reviewed
+  sensitive: true
+  scene: [day, clear]
+  title: "Tiếng chuông không ai rung"
+  text: "Giữa trưa lặng gió, chiếc chuông trên hiên đền bỗng ngân lên một hồi dài. Chẳng tay ai chạm vào dây chuông, ngoài sân cũng chỉ có mỗi bạn."
+  realms: [ancestral_mountain]
+  when: "role == 'shinto_service'"
+  weight: 1.5
+  once: true
+  choices:
+    - id: bow_low
+      label: "Cúi đầu hai lần, vỗ tay hai lần, cúi thêm một lần"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm đúng nghi thức người làng vẫn giữ. Tiếng chuông tắt dần, người nhẹ đi như vừa được gật đầu cho phép."
+          effects: { makoto: 2 }
+    - id: listen_only
+      label: "Đứng im lắng nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn không làm gì cả. Một cơn gió thổi qua rặng tuyết tùng, mang theo mùi nhựa thông, rồi cửa đền lại yên như cũ."
+          effects: { tama: 1, kegare: -1 }

@@ -118,8 +118,9 @@ type life struct {
 }
 
 func birthRange(c *content.Bundle, cohort BirthCohort) (int, int, error) {
-	from, to := c.World.From, c.World.To
+	from, to := c.World.From, c.World.LastBirth // a random birth is never after the present (ADR 0026)
 	if cohort != (BirthCohort{}) {
+		to = c.World.To // an explicit cohort may still be born in any timeline year
 		if c.World.Territory(cohort.Territory) == nil {
 			return 0, 0, fmt.Errorf("unknown cohort Territory %q", cohort.Territory)
 		}
@@ -425,7 +426,8 @@ func wantsFamily(eventID string) bool {
 	return false
 }
 
-// drawnDirectly lists the cards that skip the event-chance roll by design: defining events (salience major),
+// drawnDirectly lists the cards that skip the event-chance roll by design: defining events (salience major), rites
+// of passage (salience passage),
 // cards that follow a brief, and planned or follow-up cards (the targets of a `plan`, and `planned: true`).
 func drawnDirectly(c *content.Bundle) map[string]bool {
 	out := map[string]bool{}
@@ -449,7 +451,7 @@ func drawnDirectly(c *content.Bundle) map[string]bool {
 		planTo(s.Plan)
 	}
 	for _, e := range c.Events {
-		if e.Salience == content.SalienceMajor || e.Brief != "" || e.Planned {
+		if e.Salience == content.SalienceMajor || e.Salience == content.SaliencePassage || e.Brief != "" || e.Planned {
 			out[e.ID] = true
 		}
 	}

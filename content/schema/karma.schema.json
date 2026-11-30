@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The Karma Ledger's kinds of debt (ADR 0028)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kinds"],
+  "properties": {
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "lives"],
+        "properties": {
+          "text": { "type": "string" },
+          "lives": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

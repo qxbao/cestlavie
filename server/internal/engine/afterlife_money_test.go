@@ -32,6 +32,8 @@ func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 	t.Parallel()
 	c := loadFixture(t)
 	c.Afterlife.Roles = nil
+	courts := c.Afterlife.Realm("ten_courts") // no Offer interrupts the stretch this test measures
+	courts.Moves, courts.Rebirth.After = nil, 1000
 	d, seed := tenCourts(t, c)
 	years := d.s.AdvanceWithSpending()
 	if len(years) != 30 || d.s.Pending() != nil {
@@ -166,5 +168,34 @@ func TestAfterlifeMoneyIncomeAndCurrency(t *testing.T) {
 				t.Fatal("Afterlife Money changed mortal Money or displaced Veneration")
 			}
 		})
+	}
+}
+
+// A declined rebirth Offer counts toward the forced Gate; the ease spend takes it back (ADR 0022).
+func TestEaseTakesBackADeclinedRebirthOffer(t *testing.T) {
+	t.Parallel()
+	c := loadFixture(t)
+	c.Afterlife.Roles = nil
+	c.Afterlife.Realm("ten_courts").Moves = nil // only the rebirth Offer comes
+	spending := c.Afterlife.Cosmology("underworld").Money.Spending
+	i := slices.IndexFunc(spending, func(o content.AfterlifeSpend) bool { return o.Kind == content.SpendEase && o.Realm == "ten_courts" })
+	if i < 0 {
+		t.Fatal("the Ten Courts need an ease spend")
+	}
+	spending[i].Chance = 99
+	d, _ := tenCourts(t, c)
+	for n := 0; n < 100 && d.s.Stage() == engine.StageAfterlife && d.s.Afterlife().Offers().Refusals == 0; n++ {
+		d.tick(d.realm().DefaultPursuit().ID, 1) // the driver declines the Offer
+	}
+	if got := d.s.Afterlife().Offers().Refusals; got != 1 {
+		t.Fatalf("one declined rebirth Offer counts once, got %d", got)
+	}
+	j := slices.IndexFunc(d.s.AfterlifeMoneyOptions(), func(o engine.AfterlifeSpendOption) bool { return o.ID == spending[i].ID })
+	if j < 0 {
+		t.Fatal("the ease spend is quoted once an Offer was declined")
+	}
+	d.choose(d.s.AfterlifeMoneyOptions()[j].ChoiceID)
+	if got := d.s.Afterlife().Offers().Refusals; got != 0 {
+		t.Fatalf("the ease spend takes the decline back, %d left", got)
 	}
 }

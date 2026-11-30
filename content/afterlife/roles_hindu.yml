@@ -1,0 +1,336 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Afterlife Role of the Hindu Cosmology (unit R1c of docs/content-plan.md): the service of Yama, from a preta who
+# has no body yet to the head of Yama's messengers. Source note: the Garuda Purana (the Yamadutas who fetch the
+# dying and lead them across the Vaitarani, Chitragupta who keeps the ledger of deeds) and the Bhagavata Purana
+# (the story of Ajamila, where Yama's messengers are turned back by a name called at the hour of death). Yama and
+# Chitragupta appear as the tradition shows them, dignified; no great god is drawn. A Soul does not become Yama:
+# the top of the ladder serves him. All cards are draft.
+roles:
+  - id: yama_service
+    cosmology: hindu
+    name: Sứ giả của Yama
+    text: Sổ của Chitragupta đã ghi tên bạn vào hàng người phục dịch. Từ một vong hồn chưa có thân, bạn có thể đi lên từng bậc trong kinh thành Yama.
+    realm: yamapuri
+    # The pretas, the Souls of force in Patala and the most heavily indebted of Naraka are taken into service too (ADR 0002).
+    entry: realm == "yamapuri" || realm == "pretaloka" || realm == "patala" || (realm == "naraka" && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 10)
+    ranks:
+      - id: preta
+        name: Vong hồn chờ thân
+        text: Bạn chưa có thân để đi tiếp, chỉ quanh quẩn gần dương gian, chờ những nắm cơm pinda của người thân. Mỗi mùa Pitru Paksha, lối về nhà lại mở.
+        travel: [mortal]
+        promote: year >= 8 && soul.punya >= 40 && soul.prana >= 30
+      - id: gate_guard
+        name: Sứ giả gác cổng phương nam
+        text: Bạn nhận cây gậy của người gác cổng, đứng ở cổng phương nam của kinh thành, nơi mọi linh hồn mới tới đều phải qua.
+        growth: { prana: 1 }
+        promote: year >= 20 && soul.punya >= 50 && soul.prana >= 35
+        demote: soul.prana < 20
+      - id: messenger
+        name: Sứ giả đi đón người
+        text: Bạn được giao sợi dây của Yamaduta và tên những người sắp lìa đời. Từ nay bạn đi đón họ, dẫn họ qua sông Vaitarani.
+        travel: [mortal]
+        growth: { prana: 1 }
+        promote: year >= 34 && soul.punya >= 62 && soul.prana >= 35
+        demote: soul.prana < 25
+      - id: scribe
+        name: Người chép sổ dưới trướng Chitragupta
+        text: Bạn ngồi cạnh Chitragupta, chép lại từng việc người đời đã làm. Một nét bút của bạn quyết định tên ai được đọc trước.
+        travel: [mortal]
+        promote: year >= 50 && soul.punya >= 74 && soul.prana >= 30
+        demote: soul.prana < 25
+      - id: chief_messenger
+        name: Trưởng các sứ giả của Yama
+        text: Bạn đứng đầu hàng sứ giả, nhận lệnh thẳng từ Yama. Mọi linh hồn được đón về kinh thành đều qua tay những người bạn sai đi.
+        travel: [mortal]
+        pursuits:
+          - { id: "reign_dispatch", name: "Sai sứ giả đi đón người đúng hạn", growth: { punya: 2, prana: -1 } }
+          - { id: "reign_review", name: "Xét lại những lần đón nhầm người", growth: { punya: 3, prana: -2, papa: -1 } }
+          - { id: "reign_rest", name: "Nghỉ ngơi bên bờ Vaitarani", growth: { punya: -2, prana: 2 } }
+        abide: { label: "Ở lại phục dịch Yama mãi mãi" }
+    reign:
+      text: Bạn đứng đầu hàng sứ giả của Yama. Không linh hồn nào tới kinh thành mà không qua tay người của bạn; có kẻ dưới trướng đã bắt đầu dòm ngó chỗ bạn đứng.
+      abide_text: Bạn ở lại bên ngai Yama, chẳng xin đi đâu nữa. Bánh xe luân hồi vẫn quay, nhưng không còn cuốn bạn theo. Bạn đã rời khỏi vòng luân hồi.
+      overthrow:
+        when: soul.punya < 70
+        chance: 0.2
+        text: Một lần đón nhầm người đến tai Yama, các sứ giả khác chẳng ai đứng ra nói giúp. Bạn bị tước sợi dây, lại bị bánh xe luân hồi cuốn đi.
+        imprint: scar
+    quests:
+      - id: yama_pinda_days
+        name: Mười ba ngày nắm cơm pinda
+        ranks: [preta]
+        steps:
+          - id: pinda_first
+            status: reviewed
+            sensitive: true
+            scene: [night, fog]
+            title: Nắm cơm đầu tiên
+            text: Bạn chưa có thân, chỉ là một bóng mờ lảng vảng ngoài bờ sông. Đêm nay có nắm cơm pinda đầu tiên đặt xuống, bạn bỗng thấy mình thành hình một bàn tay.
+            choices:
+              - { id: "draw_near", label: "Lại gần nắm cơm", text: "Bạn đứng sát nắm cơm đến khi hơi ấm của nó thấm vào bàn tay vừa thành hình.", effects: { prana: 2 }, next: "pinda_middle" }
+              - { id: "wait_far", label: "Đứng xa chờ người đặt xong", text: "Bạn đợi người đặt cơm quay đi mới bước tới. Hơi ấm đến chậm hơn, nhưng đều.", effects: { punya: 1 }, next: "pinda_middle" }
+          - id: pinda_middle
+            status: reviewed
+            sensitive: true
+            scene: [day, village]
+            title: Bên giàn hỏa của người khác
+            text: Ngày thứ bảy, mỗi nắm cơm lại thêm cho bạn một phần thân. Trên bậc đá cạnh sông, người ta đang làm lễ cho một người khác.
+            crossing: yama_service_cremation
+            next: pinda_last
+          - id: pinda_last
+            status: reviewed
+            sensitive: true
+            scene: [night, fog]
+            title: Ngày thứ mười ba
+            text: Nắm cơm cuối cùng đã đặt xuống. Bạn có đủ tay, đủ chân, đủ bóng để đi tiếp. Chỉ còn một lối về nhà cũ ở phía sau lưng.
+            choices:
+              - { id: "go_on", label: "Quay lưng, đi theo lối phía nam", text: "Bạn bước đi bằng đôi chân mới. Lối nhà cũ khép lại sau lưng, không tiếng động.", effects: { punya: 2 } }
+              - { id: "look_back", label: "Nhìn nhà một lần nữa", text: "Bạn đứng nhìn ánh đèn diya đến khi nó nhỏ như một hạt gạo, rồi mới đi.", effects: { prana: 1, papa: 1 } }
+      - id: yama_pitru_fortnight
+        name: Hai tuần Pitru Paksha
+        ranks: [preta]
+        steps:
+          - id: fortnight_open
+            status: reviewed
+            sensitive: true
+            scene: [day, autumn]
+            title: Lối về mở ra
+            text: Pitru Paksha bắt đầu. Trong mười lăm ngày, lối từ kinh thành Yama về dương gian mở ra cho những người chưa có chỗ đi như bạn.
+            choices:
+              - { id: "go_home", label: "Đi về phía nhà cũ", text: "Bạn theo mùi gạo nấu và hạt mè rang, đến thẳng bờ sông trước nhà.", next: "fortnight_home" }
+              - { id: "stay_edge", label: "Ở lại nơi lối mở", text: "Bạn ngồi bên lối mở, nhìn những bóng khác lần lượt đi qua, rồi mới theo sau.", effects: { prana: 1 }, next: "fortnight_home" }
+          - id: fortnight_home
+            status: reviewed
+            sensitive: true
+            scene: [day, village]
+            title: Nước mè bên bờ sông
+            text: Bạn đến nơi một gia đình đang lội xuống nước, khum tay rót nước pha mè xuống dòng sông.
+            crossing: yama_service_tarpana
+            next: fortnight_close
+          - id: fortnight_close
+            status: reviewed
+            sensitive: true
+            scene: [night]
+            title: Ngày cuối của kỳ lễ
+            text: Ngày cuối của Pitru Paksha, hoa cúc vạn thọ trôi xa theo dòng nước. Lối về nhà sắp khép lại cho đến năm sau.
+            choices:
+              - { id: "bring_back", label: "Mang theo chút hơi ấm của nước mè", text: "Bạn nhận lấy phần hơi ấm cuối rồi lên đường, chậm mà vững.", effects: { prana: 2 } }
+              - { id: "leave_it", label: "Để lại phần ấy cho người đến sau", text: "Bạn lùi lại một bước, nhường hơi ấm cho bóng nhỏ hơn đang đứng sau lưng.", effects: { punya: 2, prana: -1 } }
+      - id: yama_southern_gate
+        name: Người mới ở cổng phương nam
+        ranks: [gate_guard]
+        steps:
+          - id: gate_newcomer
+            status: reviewed
+            sensitive: true
+            scene: [night, fog]
+            title: Một người đứng trước dòng sông
+            text: Một linh hồn mới tới đứng sững trước cổng phương nam, mắt nhìn sông Vaitarani mà không chịu bước xuống. Người ấy bảo mình còn việc chưa xong ở bên kia.
+            choices:
+              - { id: "wait_by", label: "Đứng cạnh, chờ người ấy sẵn sàng", text: "Bạn đứng yên cạnh người ấy, không giục lời nào. Dòng sông vẫn chảy.", effects: { punya: 1 }, next: "gate_dogs" }
+              - { id: "show_way", label: "Chỉ lối sang bờ bên kia", text: "Bạn chỉ vào chiếc bè nhỏ và nói rõ từng bước. Người ấy gật đầu nhưng chân vẫn chưa nhúc nhích.", next: "gate_dogs" }
+          - id: gate_dogs
+            status: reviewed
+            sensitive: true
+            scene: [night]
+            title: Hai con chó bốn mắt
+            text: Hai con chó bốn mắt của Yama ngồi hai bên cổng, đuôi không động. Chúng nhìn người mới tới rồi nhìn bạn, như đang chờ bạn lên tiếng.
+            choices:
+              - { id: "speak_dogs", label: "Nói với chúng bằng giọng thấp", text: "Bạn khẽ bảo người này cần thêm chút thời gian. Một con cúi đầu, con kia nằm rạp xuống.", effects: { punya: 1, prana: -1 }, next: "gate_cross" }
+              - { id: "hold_staff", label: "Giữ yên cây gậy, không nói gì", text: "Bạn đứng thẳng, cây gậy chạm đất. Lũ chó thôi nhìn, hơi thở người mới cũng chậm lại.", effects: { prana: 1 }, next: "gate_cross" }
+          - id: gate_cross
+            status: reviewed
+            sensitive: true
+            scene: [night, fog]
+            title: Bước xuống nước
+            text: Cuối cùng người mới tới cũng đặt chân lên bè. Họ quay lại nhìn bạn, như muốn hỏi liệu bên kia có ai chờ không.
+            choices:
+              - { id: "answer", label: "Nói thật điều bạn biết", text: "Bạn nói bạn không rõ, nhưng có người ngồi ghi tên họ ở bên kia. Người ấy khẽ gật đầu.", effects: { punya: 2 } }
+              - { id: "silent_nod", label: "Chỉ gật đầu", text: "Bạn gật đầu rất khẽ. Tấm bè rời bờ trong tiếng nước.", effects: { prana: 1, punya: 1 } }
+      - id: yama_fetching
+        name: Đi đón một người sắp lìa đời
+        ranks: [messenger]
+        steps:
+          - id: fetching_name
+            status: reviewed
+            sensitive: true
+            scene: [night]
+            title: Tên trên sợi dây
+            text: Tên một người hiện lên trên sợi dây của sứ giả, kèm nơi ở và giờ định. Hôm nay bạn đi đón người ấy.
+            choices:
+              - { id: "go_early", label: "Đến sớm, đợi bên cửa", text: "Bạn tới trước một canh giờ và ngồi chờ ngoài hiên, nghe mưa nhỏ xuống mái.", effects: { prana: 1 }, next: "fetching_bed" }
+              - { id: "go_on_time", label: "Đến đúng giờ ghi trong sổ", text: "Bạn đi theo đúng nhịp của sợi dây, không sớm không muộn.", effects: { punya: 1 }, next: "fetching_bed" }
+          - id: fetching_bed
+            status: reviewed
+            sensitive: true
+            scene: [night, rain]
+            title: Giờ định đã gần
+            text: Trong căn phòng, người ấy thở rất nhẹ, người nhà ngồi quanh giường.
+            crossing: yama_service_sickbed
+            next: fetching_road
+          - id: fetching_road
+            status: reviewed
+            sensitive: true
+            scene: [day, village]
+            title: Đoàn người trên đường làng
+            text: Sáng hôm sau, người nhà khiêng thân xác người ấy ra bờ sông. Người ấy đứng cạnh bạn, nhìn theo đoàn người mà chưa muốn rời.
+            crossing: yama_service_procession
+            next: fetching_lead
+          - id: fetching_lead
+            status: reviewed
+            sensitive: true
+            scene: [night, fog]
+            title: Dắt người sang sông
+            text: Người ấy đã đứng bên bạn, nhẹ như một cái bóng. Họ hỏi đường đi còn xa không.
+            choices:
+              - { id: "walk_slow", label: "Đi chậm cho vừa bước chân họ", text: "Bạn đi chậm lại. Đến bờ sông, họ vẫn còn đủ sức quay lại nhìn lần cuối.", effects: { punya: 2 } }
+              - { id: "walk_brisk", label: "Giữ nhịp đều, đừng dừng lại", text: "Bạn giữ nhịp, không dừng. Người ấy đi được nhờ tay bạn dẫn.", effects: { prana: 1 } }
+      - id: yama_sacred_name
+        name: Cái tên được gọi
+        ranks: [messenger]
+        steps:
+          - id: sacred_arrive
+            status: reviewed
+            sensitive: true
+            scene: [night, rain]
+            title: Hai sứ giả trước cửa
+            text: Bạn đi cùng một sứ giả khác tới đón một ông già cả đời đi xa những lời cha mẹ dạy. Hai người dừng bước ngoài cửa, đợi đến giờ.
+            choices:
+              - { id: "go_in", label: "Bước vào trong phòng", text: "Bạn vào phòng, đứng ở chân giường. Ông già không nhìn thấy bạn.", next: "sacred_called" }
+              - { id: "stay_door", label: "Đứng chờ ngay ngưỡng cửa", text: "Bạn chờ ở ngưỡng cửa, nghe tiếng thở dốc của ông.", effects: { prana: 1 }, next: "sacred_called" }
+          - id: sacred_called
+            status: reviewed
+            sensitive: true
+            scene: [night]
+            title: Tên người con út
+            text: Trong hơi thở cuối, ông già gọi tên người con út, Narayana, cái tên ông vẫn hay gọi từ thuở nhỏ. Một luồng sáng nhẹ chạm vào sợi dây trên tay bạn, và sợi dây chùng xuống.
+            crossing: yama_service_sickbed
+            next: sacred_turn
+          - id: sacred_turn
+            status: reviewed
+            sensitive: true
+            scene: [night, fog]
+            title: Quay bước trở về
+            text: Người sứ giả kia cúi đầu, bảo theo lệ, khi cái tên ấy đã cất lên thì không ai được dẫn ông đi nữa. Bạn ngẫm xem sẽ thưa lại với Yama thế nào.
+            choices:
+              - { id: "accept", label: "Chấp nhận, thu sợi dây lại", text: "Bạn cuộn sợi dây, cúi chào căn phòng rồi rời đi, nhẹ như khi đến.", effects: { punya: 2 } }
+              - { id: "report", label: "Quay về thưa với Yama rồi mới tính", text: "Bạn trình lại việc ấy từ đầu đến cuối. Yama nghe hết, gật đầu.", effects: { punya: 1, prana: 1 } }
+      - id: yama_ledger_line
+        name: Một dòng không khớp
+        ranks: [scribe]
+        steps:
+          - id: ledger_gap
+            status: reviewed
+            sensitive: true
+            scene: [day, ledger]
+            title: Con số không cộng nổi
+            text: "Cuối một trang sổ, Chitragupta nhờ bạn cộng lại. Một dòng không khớp: tuổi thọ ghi bốn mươi hai, nhưng việc làm của người ấy dường như thuộc về ai đó nhiều tuổi hơn."
+            choices:
+              - { id: "check_page", label: "Lật lại những trang trước", text: "Bạn lật ngược từng trang, ngón tay lướt qua những cái tên đã nhiều năm không ai đọc.", effects: { prana: -1 }, next: "ledger_name" }
+              - { id: "ask_chitragupta", label: "Hỏi thẳng Chitragupta", text: "Ông ngẩng đầu, bảo bạn đưa trang ấy ra ánh đèn và đọc lại từng nét.", next: "ledger_name" }
+          - id: ledger_name
+            status: reviewed
+            sensitive: true
+            scene: [day, ledger]
+            title: Hai cái tên gần nhau
+            text: Bạn thấy hai cái tên chỉ khác nhau một nét bút. Có thể một người chép nhầm chữ của người khác, và một người khỏe mạnh đã được ghi vào sổ trước ngày.
+            crossing: yama_service_wrong_name
+            next: ledger_fix
+          - id: ledger_fix
+            status: reviewed
+            sensitive: true
+            scene: [day, ledger]
+            title: Nét bút phải sửa
+            text: Bạn đứng trước trang sổ, cây bút trong tay. Sửa một chữ trong sổ của Chitragupta không phải việc nhỏ.
+            choices:
+              - { id: "correct", label: "Sửa chữ ngay và ghi rõ lý do", text: "Bạn gạch nhẹ nét sai, viết nét đúng và ghi một dòng nhỏ bên lề.", effects: { punya: 2 } }
+              - { id: "bring_up", label: "Trình trang sổ để ông tự sửa", text: "Chitragupta nhận trang sổ, nhìn bạn rất lâu, rồi tự tay sửa lại.", effects: { punya: 1, prana: 1 } }
+      - id: yama_before_time
+        name: Hai sứ giả, một linh hồn
+        ranks: [chief_messenger]
+        steps:
+          - id: before_quarrel
+            status: reviewed
+            sensitive: true
+            scene: [day]
+            title: Hai tiếng nói cùng lúc
+            text: Hai sứ giả đứng trước bạn, mỗi người một đầu sợi dây, cùng nhận mình được giao đón một linh hồn. Người ấy lặng lẽ ngồi giữa hai người.
+            choices:
+              - { id: "hear_both", label: "Nghe từng người nói hết", text: "Bạn để mỗi người nói trọn câu. Sau hai lượt, giọng cả hai đều dịu xuống.", effects: { punya: 1 }, next: "before_check" }
+              - { id: "ask_soul", label: "Hỏi chính linh hồn ấy", text: "Người ấy nói họ không nhớ ai đến trước. Họ chỉ nhớ giường mình còn ấm.", next: "before_check" }
+          - id: before_check
+            status: reviewed
+            sensitive: true
+            scene: [day, ledger]
+            title: Giờ chưa tới
+            text: Bạn đối chiếu với sổ. Giờ định của người ấy còn ba năm nữa, một sứ giả đã đến sớm vì đọc nhầm một con số.
+            crossing: yama_service_wrong_name
+            next: before_return
+          - id: before_return
+            status: reviewed
+            sensitive: true
+            scene: [night]
+            title: Trả người về
+            text: Bạn phải quyết định ai sẽ đưa người ấy về dương gian, và nói thế nào với người sứ giả đã nhầm.
+            choices:
+              - { id: "send_back_self", label: "Đích thân đưa người ấy về", text: "Bạn đi cùng đến tận đầu ngõ. Người ấy tỉnh dậy với tiếng gà gáy sớm.", effects: { punya: 2, prana: -1 } }
+              - { id: "send_with_duta", label: "Giao cho người sứ giả đã nhầm đưa về", text: "Bạn giao cho người ấy tự đưa về, để lần sau nhớ mặt con số này.", effects: { punya: 1 } }
+    crossings:
+      - id: yama_service_sickbed
+        status: reviewed
+        sensitive: true
+        scene: [night, rain]
+        title: Bên giường người sắp mất
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người đang nằm yên trong đêm, người nhà ngồi quanh, đèn diya cháy nhỏ. Bạn chờ giờ định mà không ai thấy."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, ngồi canh bên giường, tay giữ chặt tay người bệnh. Cây đèn diya bên cạnh khẽ chao khi bạn đi qua."
+        refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
+        choices:
+          - { id: "wait_hour", label: "Đứng yên cho đến giờ định", text: "Bạn chờ trong im lặng. Hơi thở cuối đến nhẹ như một cái chạm.", effects: { punya: 1 } }
+          - { id: "give_more", label: "Cho thêm một khoảnh khắc để người nhà nói chuyện", text: "Bạn lùi ra cửa. Người nhà thì thầm vài câu cuối, rồi bạn mới tiến lại.", effects: { punya: 2, prana: -1 } }
+      - id: yama_service_cremation
+        status: reviewed
+        sensitive: true
+        scene: [day, fire]
+        title: Giàn hỏa bên sông
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trên bậc đá cạnh sông, người ta xếp củi cho một giàn hỏa, hoa cúc vạn thọ rải trên tấm vải trắng."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng gần giàn hỏa, tay cầm bó củi nhỏ. Người ấy ngẩng lên nhìn về phía bạn một thoáng, rồi lại cúi xuống."
+        refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
+        choices:
+          - { id: "stand_by", label: "Đứng cùng họ đến khi lửa tàn", text: "Bạn đứng suốt buổi, nhìn khói bay lên rồi tan trên mặt sông.", effects: { punya: 2 } }
+          - { id: "go_ahead", label: "Đi trước dọc bờ sông", text: "Bạn đi ra phía bậc đá cuối, nơi nước chảy sạch hơn, và đợi ở đó.", effects: { prana: 1 } }
+      - id: yama_service_tarpana
+        status: reviewed
+        sensitive: true
+        scene: [day, autumn]
+        title: Nước mè trong lòng bàn tay
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trong những ngày Pitru Paksha, một gia đình lội xuống nước, rót nước pha mè từ lòng bàn tay, đọc tên tổ tiên đã khuất và đặt những nắm cơm pinda lên lá."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng dưới sông đọc từng cái tên, giọng chậm và rõ. Đến tên bạn, người ấy dừng lại một nhịp."
+        refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
+        choices:
+          - { id: "take_water", label: "Đến gần nhận nước mè", text: "Bạn đưa tay ra hứng. Hơi mát của nước thấm qua cánh tay còn mỏng mảnh.", effects: { prana: 3 } }
+          - { id: "give_blessing", label: "Đứng sau lưng họ, lặng lẽ chúc phúc", text: "Bạn chỉ đứng sau, nhìn họ rót hết nước xuống sông.", effects: { punya: 2 } }
+      - id: yama_service_wrong_name
+        status: reviewed
+        sensitive: true
+        scene: [day, village]
+        title: Căn nhà ghi nhầm tên
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trong sân một ngôi nhà, một người khỏe mạnh đang phơi áo, hát khe khẽ. Tên họ nằm trong sổ của bạn, nhưng giờ định chưa tới."
+        refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
+        choices:
+          - { id: "watch_day", label: "Ở lại nhìn thêm một ngày", text: "Bạn đi theo người ấy qua bữa trưa, buổi chợ, bóng chiều. Mọi thứ đều cho thấy sổ đã ghi nhầm.", effects: { punya: 1 } }
+          - { id: "note_house", label: "Ghi lại nhà và tên để trình lại", text: "Bạn chép rõ tên làng, tên người, giờ ghi trong sổ. Rồi bạn lặng lẽ rời sân.", effects: { punya: 2, prana: -1 } }
+      - id: yama_service_procession
+        status: reviewed
+        sensitive: true
+        scene: [day, village]
+        title: Đoàn người khiêng kiệu
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trên con đường làng, bốn người khiêng một chiếc kiệu tre phủ vải trắng và hoa cúc vạn thọ, đều giọng gọi theo nhịp bước: \"Ram naam satya hai.\""
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đi sau kiệu, môi mấp máy theo tiếng gọi nhưng không thành tiếng."
+        refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
+        choices:
+          - { id: "walk_along", label: "Đi theo đoàn người đến tận bờ sông", text: "Bạn đi sau cùng, bước chân hòa vào nhịp gọi, qua từng ngã rẽ quen thuộc.", effects: { punya: 2 } }
+          - { id: "listen_call", label: "Đứng bên đường nghe tiếng gọi đi qua", text: "Bạn đứng yên. Tiếng gọi lướt qua, nhẹ như hơi thở.", effects: { prana: 1, punya: 1 } }

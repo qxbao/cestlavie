@@ -12,7 +12,8 @@
   status: reviewed
   title: "Đến tuổi nghỉ hưu"
   text: "Bạn đã đến tuổi được nghỉ theo quy định. Lương hưu đủ để sống, nhưng ngày nào cũng ở nhà thì bạn chưa biết mình có quen không."
-  when: 'occupation != "" && !retired && age >= retire_age && age < retire_age + 15 && (year <= 2075 && ((polity == "ussr" && year >= 1956) || (polity == "uk_gb_ireland" && year >= 1909) || polity == "uk_gb_ni" || polity == "russian_federation" || (polity == "usa" && year >= 1940) || (polity == "prc" && year >= 1951) || (polity in ["srv", "republic_of_india"] && year >= 1995)))'
+  # Not for a dark trade or an Office holder (2026-11-30 playtest: a gang head and a General Secretary were asked).
+  when: 'occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && age >= retire_age && age < retire_age + 15 && pension'
   scene: [desk, day]
   weight: 10000
   once: true
@@ -44,9 +45,9 @@
   status: reviewed
   title: "Nghỉ hưu sớm"
   text: "Bạn có đủ tiền dành dụm để nghỉ sớm vài năm trước tuổi quy định. Lương hưu sẽ thấp hơn, nhưng thời gian là thứ không mua lại được."
-  when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 2 && (year <= 2075 && ((polity == "ussr" && year >= 1956) || (polity == "uk_gb_ireland" && year >= 1909) || polity == "uk_gb_ni" || polity == "russian_federation" || (polity == "usa" && year >= 1940) || (polity == "prc" && year >= 1951) || (polity in ["srv", "republic_of_india"] && year >= 1995)))'
+  when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 1 && pension'
   scene: [desk, day]
-  weight: 12
+  weight: 30
   once: true
   choices:
     - id: retire
@@ -107,7 +108,7 @@
   status: reviewed
   title: "Nghỉ hẳn chưa?"
   text: "Làm nửa ngày đã thành nếp. Hôm nay nơi làm việc hỏi bạn có muốn nghỉ hẳn không."
-  when: 'facts.part_time && occupation != "" && !retired'
+  when: 'facts.part_time && occupation != "" && office.rank == 0 && !retired'
   planned: true
   weight: 1
   scene: [desk, day]
@@ -145,7 +146,7 @@
   status: reviewed
   title: "Hợp đồng không được gia hạn"
   text: "Nơi bạn làm việc báo sẽ không gia hạn hợp đồng nữa. Họ nói lời cảm ơn, nhưng chỗ của bạn đã có người khác."
-  when: 'occupation != "" && !retired && age >= 50 && age < retire_age + 5 && (year <= 2075 && ((polity == "ussr" && year >= 1956) || (polity == "uk_gb_ireland" && year >= 1909) || polity == "uk_gb_ni" || polity == "russian_federation" || (polity == "usa" && year >= 1940) || (polity == "prc" && year >= 1951) || (polity in ["srv", "republic_of_india"] && year >= 1995)))'
+  when: 'occupation != "" && occupation != "army_service" && occupation != "military_officer" && !retired && age >= 50 && age < retire_age + 5 && pension'
   scene: [desk, day]
   weight: 3
   once: true
@@ -654,3 +655,40 @@
         - weight: 1
           text: "Bạn nghe đọc lại từng dòng rồi gật đầu giữ nguyên cách chia cũ. Những cân nhắc năm xưa, giờ ngẫm lại vẫn thấy xuôi lòng."
           effects: { happiness: 1 }
+
+# --- Mandatory leaving by age for state posts (2026-11-30) -----------------------------------------------------------
+# Armies and state offices send people home at an age even where there is no pension regime (the retire_* cards above
+# need `pension` and cover the rest): soldiers and NCOs at 55, officers at 60, civil servants at 65 ("về trí sĩ").
+# Automatic passage cards (ADR 0020), so an old soldier no longer keeps the rank and the Office bids for ever.
+# Earlier ages (50/55, and in pension regimes too) narrowed the military proof path's spread out of its balance gate.
+- id: retire_army_age
+  status: reviewed
+  title: "Ra quân theo tuổi"
+  text: "Đến tuổi ra quân theo quy định, bạn nhận quyết định nghỉ, bàn giao đơn vị cho lớp sau rồi xếp quân phục vào đáy tủ."
+  when: '!retired && ((occupation == "army_service" && age >= 55) || (occupation == "military_officer" && age >= 60)) && !pension'
+  scene: [rifle]
+  salience: passage
+  weight: 10000
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đồng đội tiễn bạn ra cổng doanh trại. Những năm cầm súng giờ chỉ còn trong mấy tấm ảnh cũ."
+      effects: { happiness: 1 }
+      retire: retire
+      facts: { set_values: { retired_because: legal }, clear: [part_time] }
+
+- id: retire_civil_age
+  status: reviewed
+  title: "Về trí sĩ"
+  text: "Tuổi đã cao, theo lệ bạn phải rời công sở, nhường chỗ cho lớp trẻ."
+  when: '!retired && occupation == "civil_office" && age >= 65 && !pension'
+  scene: [desk, day]
+  salience: passage
+  weight: 10000
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bàn giao sổ sách, chào mọi người trong sở lần cuối rồi về nhà. Từ nay ngày dài hơn, việc công không còn là phần của bạn nữa."
+      effects: { happiness: 1 }
+      retire: retire
+      facts: { set_values: { retired_because: legal }, clear: [part_time] }

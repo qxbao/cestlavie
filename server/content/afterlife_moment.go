@@ -186,7 +186,7 @@ func (b *Bundle) checkAfterlifeMoment(m *AfterlifeMoment) []error {
 		m.Years = nil
 	}
 	if m.When != "" {
-		p, err := expr.Compile(m.When, expr.Env(Env{}), expr.AsBool())
+		p, err := compileCond(m.When)
 		if err != nil {
 			bad("when expression %q is invalid: %v", m.When, err)
 		}

@@ -45,18 +45,30 @@ type OfficeBook struct {
 
 // OfficeRules are the numbers of the bid, the vote and the years in Office.
 type OfficeRules struct {
-	Group     OfficeGroup  `yaml:"group"`
-	Odds      OfficeOdds   `yaml:"odds"`
-	Reelect   OfficeOdds   `yaml:"reelect"`
-	Labels    []OddsLabel  `yaml:"labels"` // the words for the odds of a bid, by rising upper bound
-	Growth    Growth       `yaml:"growth"` // applied each year in Office
-	Dark      OfficeDark   `yaml:"dark"`
-	Honest    OfficeHonest `yaml:"honest"`
-	Retire    int          `yaml:"retire"`     // the default age at which an Office is left
-	Locked    string       `yaml:"locked"`     // the line shown when a row closes Offices to the Life's sex
-	Lines     OfficeLines  `yaml:"lines"`      // the ledger lines of the system
-	PriceStep float64      `yaml:"price_step"` // added to the price for each rank above the first, in median-income years
-	Coup      OfficeCoup   `yaml:"coup"`
+	Group   OfficeGroup  `yaml:"group"`
+	Odds    OfficeOdds   `yaml:"odds"`
+	Reelect OfficeOdds   `yaml:"reelect"`
+	Labels  []OddsLabel  `yaml:"labels"` // the words for the odds of a bid, by rising upper bound
+	Growth  Growth       `yaml:"growth"` // applied each year in Office, times the rung (1 for the first Office)
+	Enter   Growth       `yaml:"enter"`  // applied once on taking a higher Office, times its rung
+	Dark    OfficeDark   `yaml:"dark"`
+	Honest  OfficeHonest `yaml:"honest"`
+	Retire  int          `yaml:"retire"` // the default age at which an Office is left
+	// Aspirants are the Pursuits whose Lives see what an Office still asks before a bid opens.
+	Aspirants []string    `yaml:"aspirants"`
+	Locked    string      `yaml:"locked"`     // the line shown when a row closes Offices to the Life's sex
+	Lines     OfficeLines `yaml:"lines"`      // the ledger lines of the system
+	PriceStep float64     `yaml:"price_step"` // added to the price for each rank above the first, in median-income years
+	Coup      OfficeCoup  `yaml:"coup"`
+	// Party is the ruling party of one-party Polities: there, a bid needs the Life to hold Fact (membership).
+	Party OfficeParty `yaml:"party"`
+}
+
+// OfficeParty: in Polities, no Office is bid for without the Fact; Text is the note that says so.
+type OfficeParty struct {
+	Fact     string   `yaml:"fact"`
+	Polities []string `yaml:"polities"`
+	Text     string   `yaml:"text"`
 }
 
 // OfficeCoup says who may attempt a Coup where a row allows one: a holder of the army track at rung ArmyRank or
@@ -157,7 +169,8 @@ type OfficeRow struct {
 	Follows  []string  `yaml:"follows"`
 	Politics []*Office `yaml:"politics"`
 	Army     []*Office `yaml:"army"`
-	// Crossings let the holder of From (or a higher Office on its track) bid for To on the other track.
+	// Crossings let the holder of From (or a higher Office on its track) bid for To on the other track, or for a
+	// higher Office of its own track past the rungs between (a Prime Minister who becomes General Secretary).
 	Crossings []OfficeCrossing `yaml:"crossings"`
 }
 
@@ -170,6 +183,12 @@ type Office struct {
 	Price    float64 `yaml:"price"`     // 0: the first rank's price plus rules.price_step per rank
 	Term     int     `yaml:"term"`      // an elected Office faces a vote every Term years (0: no vote)
 	Terms    int     `yaml:"terms"`     // the most terms in a row (0: no limit)
+	// Retire (0: the row's) is the age at which this Office is left; the top of a one-party ladder (the Politburo,
+	// the generals of the high command) serves past the age at which the cadres below it go.
+	Retire int `yaml:"retire"`
+	// Was lists the ids under which a Polity this row follows held the same post (Bí thư thứ nhất became Tổng Bí
+	// thư in 1976): an Office of one of those ids is carried into this one when the Polity changes.
+	Was []string `yaml:"was"`
 }
 
 type OfficeCrossing struct {
@@ -207,7 +226,7 @@ func (r *OfficeRow) Track(track string) []*Office {
 // Find returns the track and 0-based rung of the Office id.
 func (r *OfficeRow) Find(id string) (string, int) {
 	for _, track := range []string{TrackPolitics, TrackArmy} {
-		if i := slices.IndexFunc(r.Track(track), func(o *Office) bool { return o.ID == id }); i >= 0 {
+		if i := slices.IndexFunc(r.Track(track), func(o *Office) bool { return o.ID == id || slices.Contains(o.Was, id) }); i >= 0 {
 			return track, i
 		}
 	}
@@ -222,8 +241,11 @@ func (b *OfficeBook) PriceOf(ladder []*Office, i int) float64 {
 	return ladder[0].Price + float64(i)*b.Rules.PriceStep
 }
 
-// RetireAge is the age at which an Office of the row is left.
-func (b *OfficeBook) RetireAge(r *OfficeRow) int {
+// RetireAge is the age at which the Office o (nil: any Office) of the row is left.
+func (b *OfficeBook) RetireAge(r *OfficeRow, o *Office) int {
+	if o != nil && o.Retire > 0 {
+		return o.Retire
+	}
 	if r.Retire > 0 {
 		return r.Retire
 	}
@@ -357,10 +379,10 @@ func (b *Bundle) checkOfficeRow(row *OfficeRow, bad func(error)) {
 		}
 	}
 	for _, c := range row.Crossings {
-		ft, _ := row.Find(c.From)
-		tt, _ := row.Find(c.To)
-		if ft == "" || tt == "" || ft == tt {
-			bad(fmt.Errorf("%s: crossing %s → %s must join two Offices of different tracks", name, c.From, c.To))
+		ft, fi := row.Find(c.From)
+		tt, ti := row.Find(c.To)
+		if ft == "" || tt == "" || ft == tt && ti <= fi+1 {
+			bad(fmt.Errorf("%s: crossing %s → %s must join two tracks or skip a rung upward", name, c.From, c.To))
 		}
 	}
 }

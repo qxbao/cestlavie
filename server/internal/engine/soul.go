@@ -41,6 +41,8 @@ const (
 type HeldImprint struct {
 	ID   string `json:"id"`
 	Left int    `json:"left"`
+	From string `json:"from,omitempty"` // the Realm it was gained in ("" when the Soul started with it)
+	Life int    `json:"life,omitempty"` // the Life whose Afterlife gave it (0 when the Soul started with it)
 }
 
 // GateOption is a rebirth option as the player sees it.
@@ -54,6 +56,7 @@ type GateOption struct {
 // death) holds exactly one random option.
 type Gate struct {
 	Forced  bool         `json:"forced"`
+	Grade   string       `json:"grade"` // the Afterlife Record's grade: low, middle or high (a forced Gate is low)
 	Options []GateOption `json:"options"`
 	opts    []content.GateOption
 }
@@ -76,6 +79,7 @@ type Soul struct {
 	rebirth       *content.GateOption // the option taken, until the next Life starts
 	incoming      []string            // Imprints waiting to be taken
 	forced        string              // the second-death Imprint waiting: it cannot be refused
+	from          string              // where the waiting Imprints come from (the Realm's name)
 	kin           []Kin               // the player's other Souls, as recorded input (see KinAction)
 	gentle        bool                // "Bớt cảnh nặng" (safety.go)
 	gentlePending *bool               // a change of it that waits for the next answer
@@ -86,6 +90,7 @@ type Soul struct {
 	trace         []Year
 	cardsSeen     map[string]bool // card ids met in finished Lives: drawn less often in later Lives (repetition control)
 	taken         []TakenChoice   // the cards answered in the current Life and its Afterlife (replays only)
+	replayAt      int             // the index in the action log of the action being replayed (replays only)
 }
 
 // TakenChoice is a card the player answered, with where it sits among the PlayedYears: it follows
@@ -99,6 +104,11 @@ type TakenChoice struct {
 	Label     string
 	Outcome   []Entry
 	Kind      string // "" for a card, a work action or a purchase; "pursuit" for a change of Pursuit
+	// Action is the answer's index in the action log, Card the card it answered and Others the card's other choices:
+	// what a "what if" branch needs to cut the log there and answer otherwise (turning.go).
+	Action int
+	Card   string
+	Others []ChoiceOption
 }
 
 // TakenChoices returns the answers given in the current Life and its Afterlife so far, in order. Only
@@ -107,11 +117,11 @@ func (s *Soul) TakenChoices() []TakenChoice { return slices.Clone(s.taken) }
 
 // record keeps an answered card when the Soul traces its years. A choice that started a new Life
 // (and so cleared the trace) belongs to the old one and is left out.
-func (s *Soul) record(lives int, title, label string, entries []Entry) {
+func (s *Soul) record(lives int, title, label string, entries []Entry, card string, others []ChoiceOption) {
 	if !s.tracing || s.lives != lives || (title == "" && len(entries) == 0) {
 		return
 	}
-	t := TakenChoice{After: len(s.trace), Title: title, Label: label, Outcome: entries}
+	t := TakenChoice{After: len(s.trace), Title: title, Label: label, Outcome: entries, Action: s.replayAt, Card: card, Others: others}
 	if n := len(s.trace); n > 0 {
 		t.Age, t.HasAge, t.Afterlife = s.trace[n-1].Age, true, s.trace[n-1].RealmID != ""
 	}
@@ -179,7 +189,7 @@ func ReplaySoul(c *content.Bundle, seed uint64, b Birth, log []string) (*Soul, e
 // ReplaySoulBeforeChoice rebuilds the logged state for a proposed choice. An Afterlife spending
 // choice can stop the latest capped Advance at the year the player actually reached.
 func ReplaySoulBeforeChoice(c *content.Bundle, seed uint64, b Birth, log []string, choice string) (*Soul, error) {
-	return replaySoul(c, seed, b, log, choice, 0, nil, 0)
+	return replaySoul(c, seed, b, log, choice, 0, nil, 0, nil)
 }
 
 // LifePosition records the visible end of a Life replay, which can be ahead of the last logged choice.
@@ -199,7 +209,7 @@ func ReplaySoulLife(c *content.Bundle, seed uint64, b Birth, log []string, no in
 	if position.ThroughYear {
 		cutoff = position.Year
 	}
-	s, err := replaySoul(c, seed, b, log, "", no, &life, cutoff)
+	s, err := replaySoul(c, seed, b, log, "", no, &life, cutoff, nil)
 	if err != nil {
 		return nil, LifeRecord{}, err
 	}
@@ -271,7 +281,9 @@ func LifeSeed(soulSeed uint64, no int) uint64 {
 	return mix(soulSeed, no-1, 1)
 }
 
-func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice string, lifeNo int, selected **Life, cutoff int) (*Soul, error) {
+// replaySoul plays log. An answer logged with its card (ADR 0024) must meet that card, or the replay stops there; with
+// annotate (a copy of log) each bare answer is written back joined to the card it met.
+func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice string, lifeNo int, selected **Life, cutoff int, annotate []string) (*Soul, error) {
 	s, err := StartSoul(c, seed, b)
 	if err != nil {
 		return nil, err
@@ -284,7 +296,16 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 		} else if done {
 			continue
 		}
-		if (i == 0 || i == 1 && strings.HasPrefix(log[0], birthGentlePfx)) && strings.HasPrefix(id, birthKinPrefix+kinPrefix) {
+		if imprint, ok := strings.CutPrefix(id, birthImprintPfx); ok {
+			if !birthEntries(log[:i]) {
+				return nil, fmt.Errorf("replay action #%d: birth-imprint comes before anything happens", i)
+			}
+			if err := s.SetBirthImprint(imprint); err != nil {
+				return nil, fmt.Errorf("replay action #%d: %w", i, err)
+			}
+			continue
+		}
+		if birthEntries(log[:i]) && strings.HasPrefix(id, birthKinPrefix+kinPrefix) {
 			kin, ok := parseKinAction(strings.TrimPrefix(id, birthKinPrefix))
 			if !ok {
 				return nil, fmt.Errorf("replay action #0: invalid birth Kin")
@@ -346,7 +367,21 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 			}
 			continue
 		}
+		id, card, annotated := cutCard(id)
 		s.AdvanceForChoice(id)
+		if annotated && card != "" {
+			if p := s.Pending(); p == nil || p.EventID != card {
+				return nil, fmt.Errorf("replay action #%d: the answer was given to card %q, which is no longer drawn here", i, card)
+			}
+		}
+		if annotate != nil && !annotated && isAnswer(id) {
+			card := "" // "<choice>@" is an answer known to have no card to check
+			if p := s.Pending(); p != nil {
+				card = p.EventID
+			}
+			annotate[i] = id + cardSep + card
+		}
+		s.replayAt = i
 		if _, err := s.Choose(id); err != nil {
 			return nil, fmt.Errorf("replay action #%d: %w", i, err)
 		}
@@ -355,6 +390,16 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 		s.AdvanceForChoice(choice)
 	}
 	return s, nil
+}
+
+// birthEntries reports whether every entry is a setting a new Soul starts with (gentle, then a starting Imprint).
+func birthEntries(log []string) bool {
+	for _, id := range log {
+		if !strings.HasPrefix(id, birthGentlePfx) && !strings.HasPrefix(id, birthImprintPfx) {
+			return false
+		}
+	}
+	return true
 }
 
 const birthKinPrefix = "birth-"
@@ -380,7 +425,7 @@ func (s *Soul) UpdateKin(kin []Kin) {
 
 // AdvanceAction is the action-log entry of an Afterlife stretch the client has played to its cap
 // without a decision, so a replay resumes after it instead of repeating it.
-const AdvanceAction = "advance"
+const AdvanceAction = content.AdvanceAction // content refuses it as a choice id
 
 // Content returns the content the Soul is played with.
 func (s *Soul) Content() *content.Bundle { return s.c }
@@ -555,20 +600,23 @@ func (s *Soul) Pending() *Decision {
 // Choose answers Pending: an event card of the Life or Afterlife, the Judgment scene, a Rebirth Gate
 // option (or ChoiceStay) or the Imprint to drop.
 func (s *Soul) Choose(id string) ([]Entry, error) {
-	var title, label string
+	var title, label, card string
+	var others []ChoiceOption
 	// A purchase is answered in a dialog, not on the pending card.
 	if p := s.Pending(); s.tracing && p != nil && !isInvestmentAction(id) && !strings.HasPrefix(id, afterlifeSpendPrefix) {
-		title = p.Title
+		title, card = p.Title, p.EventID
 		for _, c := range p.Choices {
 			if c.ID == id {
 				label = c.Label
+			} else {
+				others = append(others, c)
 			}
 		}
 	}
 	lives := s.lives
 	entries, err := s.choose(id)
 	if err == nil {
-		s.record(lives, title, label, entries)
+		s.record(lives, title, label, entries, card, others)
 		for _, e := range entries {
 			if main, second, ok := strings.Cut(e.Pursuit, "|"); ok && s.lives == lives {
 				s.recordPursuit(main, second)
@@ -594,7 +642,11 @@ func (s *Soul) choose(id string) ([]Entry, error) {
 		}
 		return entries, err
 	case StageAfterlife:
-		return s.after.Choose(id)
+		entries, err := s.after.Choose(id)
+		if err == nil {
+			s.settle() // an accepted Offer may end the Afterlife (rebirth, Abiding)
+		}
+		return entries, err
 	case StageJudgment:
 		return s.leaveJudgment(id)
 	case StageGate:
@@ -626,7 +678,7 @@ func (s *Soul) ApplyWorkAction(action string) ([]Entry, error) {
 		s.endLife()
 	}
 	if err == nil {
-		s.record(lives, "", "", entries)
+		s.record(lives, "", "", entries, "", nil)
 	}
 	return entries, err
 }
@@ -682,7 +734,7 @@ func (s *Soul) endLife() {
 		s.cardsSeen = map[string]bool{}
 	}
 	l.markSeen(s.cardsSeen)
-	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause)
+	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause, l.factEnv())
 	s.stage = StageJudgment
 	faith, _, _ := strings.Cut(s.verdict.Faith, ":")
 	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Origin().Territory, Faith: faith, Age: l.Age(),
@@ -719,6 +771,9 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 		in.role = s.c.Afterlife.Role(s.verdict.Role)
 	}
 	s.after = startAfterlife(s.c, mix(s.seed, s.lives-1, 2), s.verdict.Realm, s.memory, in)
+	for _, h := range s.imprints {
+		s.after.held = append(s.after.held, h.ID)
+	}
 	s.wireTrace()
 	e.AfterlifeMoneyChange = s.after.endow(s.life)
 	s.stage = StageAfterlife
@@ -741,14 +796,52 @@ func (s *Soul) settle() {
 	}
 }
 
+// gateOptionView is an option of the Gate as the player reads it: its cost, then where and when the next Life is
+// born (the countries of its Territories and its era), so a choice is not made blind.
+func gateOptionView(c *content.Bundle, o content.GateOption) GateOption {
+	var names []string
+	for _, id := range o.Territories {
+		t := c.World.Territory(id)
+		if t == nil {
+			continue
+		}
+		name := t.NameAt(o.Years[0])
+		for _, country := range c.World.Countries {
+			if country.ID == t.Country {
+				name = country.NameVI
+			}
+		}
+		if !slices.Contains(names, name) {
+			names = append(names, name)
+		}
+	}
+	where := "bất cứ đâu trên thế gian"
+	if len(names) > 0 {
+		where = strings.Join(names, ", ")
+	}
+	when := ""
+	switch {
+	case o.Years[0] > 0 && o.Years[0] == o.Years[1]:
+		when = fmt.Sprintf(", năm %d", o.Years[0])
+	case o.Years[0] > 0:
+		when = fmt.Sprintf(", khoảng %d–%d", o.Years[0], o.Years[1])
+	}
+	text := strings.TrimSpace(o.CostText + " Nơi đến: " + where + when + ".")
+	return GateOption{ID: o.ID, Label: o.Label, CostText: text}
+}
+
 // openGate opens the Rebirth Gate of the Realm the Afterlife ended in. A forced Gate (second death)
 // holds one random option; a chosen one the options the Afterlife qualifies for.
 func (s *Soul) openGate(forced bool) {
 	s.stage = StageGate
 	s.grng = newRand(mix(s.seed, s.lives-1, 3))
-	opts := s.after.GateOptions()
+	grade := "low"
+	if !forced {
+		grade = s.after.Grade()
+	}
+	opts := s.after.GateOptions(grade)
 	if forced {
-		all := s.after.gateEligible()
+		all := s.after.gateEligible(grade)
 		opts = []content.GateOption{all[s.grng.IntN(len(all))]}
 	}
 	s.heir = nil
@@ -757,9 +850,9 @@ func (s *Soul) openGate(forced bool) {
 			opts = append(slices.Clone(opts), s.lineageOption())
 		}
 	}
-	g := &Gate{Forced: forced, opts: opts}
+	g := &Gate{Forced: forced, Grade: grade, opts: opts}
 	for _, o := range opts {
-		g.Options = append(g.Options, GateOption{ID: o.ID, Label: o.Label, CostText: o.CostText})
+		g.Options = append(g.Options, gateOptionView(s.c, o))
 	}
 	s.gate = g
 }
@@ -782,13 +875,13 @@ func (s *Soul) takeGateOption(opt content.GateOption) []Entry {
 	s.seen = s.Lineage()
 	s.closeRecord(EndingReborn)
 	s.memory = s.after.Stats()[content.StatMemory]
-	s.incoming, s.forced = nil, ""
+	s.incoming, s.forced, s.from = nil, "", s.after.realm.Name
 	if s.gate.Forced {
 		if s.forced = s.after.forcedImprint(); s.forced != "" {
 			s.incoming = append(s.incoming, s.forced)
 		}
 	}
-	for _, im := range []string{s.after.realm.Imprint, opt.Imprint} {
+	for _, im := range append([]string{s.after.realm.Imprint, opt.Imprint}, s.after.bought...) {
 		if im != "" {
 			s.incoming = append(s.incoming, im)
 		}
@@ -853,7 +946,7 @@ func (s *Soul) absorbImprints() bool {
 }
 
 func (s *Soul) hold(im *content.Imprint) {
-	s.imprints = append(s.imprints, HeldImprint{ID: im.ID, Left: im.Lives})
+	s.imprints = append(s.imprints, HeldImprint{ID: im.ID, Left: im.Lives, From: s.from, Life: s.lives})
 	if im.WipeMemory {
 		s.memory = 0
 	}
@@ -899,20 +992,15 @@ func (s *Soul) reborn() {
 			b.Territory = opt.Territories[s.grng.IntN(len(opt.Territories))]
 		}
 	}
-	for _, h := range s.imprints {
-		im := s.c.Afterlife.Imprint(h.ID)
-		m.Money += im.Start.Money
-		for k, v := range im.Start.Stats {
-			m.Stats[k] += v
-		}
-		for k, v := range im.Skills {
-			m.Skills[k] += v
-		}
-	}
+	imprintMods(s.c, s.imprints, &m)
 	m.Money += opt.Start.Money
 	for k, v := range opt.Start.Stats {
 		m.Stats[k] += v
 	}
+	for k, v := range opt.Skills {
+		m.Skills[k] += v
+	}
+	m.Standing, m.Temperament, m.Gifts = opt.Standing, opt.Temperament, opt.Gifts
 	m.Memory, m.Familiar = s.memory, len(s.kin)
 	m.Kalpa, m.WorldSeed = s.kalpa, s.seed
 	if s.after != nil {
@@ -924,6 +1012,7 @@ func (s *Soul) reborn() {
 	m.seen = maps.Clone(s.cardsSeen)
 	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
 	m.Gentle = s.gentle
+	m.Karma, m.LifeNo = carriedKarma(s.c, s.life.karma, s.lives+1), s.lives+1
 
 	l, err := StartWith(s.c, LifeSeed(s.seed, s.lives+1), b, m)
 	if err != nil { // the content linter guarantees a valid era and Territories
@@ -962,7 +1051,7 @@ func (s *Soul) leaveEnd(id string) ([]Entry, error) {
 		s.heir = nil
 		s.grng = newRand(mix(s.seed, s.lives-1, 3))
 		s.rebirth = &content.GateOption{ID: kalpaRebirth, Years: [2]int{s.c.World.From, s.c.World.From}}
-		s.incoming, s.forced = []string{e.Imprint}, ""
+		s.incoming, s.forced, s.from = []string{e.Imprint}, "", e.Title
 		if s.absorbImprints() {
 			s.stage = StageKalpa // the scene of the new Kalpa; the Life starts when it is answered
 		}

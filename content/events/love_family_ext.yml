@@ -527,12 +527,14 @@
           partner: { bond: -5 }
           deeds: [infidelity]
           plan: { event: love_affair_exposed, in_years: 1 }
+          karma: { add: wronged_partner }
         - weight: 2
           text: "Bạn khéo léo hơn lần trước, và vài tháng trôi qua êm ả. Nhưng cái giá giấu giếm vẫn tăng đều, chỉ chờ một dịp bật ra."
           effects: { money: -0.08, happiness: -1 }
           partner: { bond: -4 }
           deeds: [infidelity]
           plan: { event: love_affair_exposed, in_years: 2 }
+          karma: { add: wronged_partner }
     - id: tell
       label: "Tự nói với người bạn đời"
       outcomes:
@@ -582,6 +584,7 @@
           effects: { happiness: -4, relations: -4 }
           partner: { bond: -30 }
           facts: { clear: [affair] }
+          karma: { add: wronged_partner }
     - id: let_go
       label: "Chấp nhận để người ấy ra đi"
       outcomes:
@@ -723,6 +726,7 @@
           kin: [{ role: child, bond: -4 }]
           odds:
             - { when: "alive.child < 3", mult: 0.000001, why: "mức cấp dưỡng tính theo số con" }
+          karma: { add: unpaid_debt }
     - id: none
       label: "Không trả được"
       outcomes:
@@ -731,6 +735,7 @@
           text: "Bạn không gửi được đồng nào. Người cũ không nói thêm, nhưng các con thì hiểu, và bạn thấy khoảng cách giữa mình với chúng rộng thêm."
           effects: { happiness: -2, relations: -2 }
           kin: [{ role: child, bond: -12 }]
+          karma: { add: abandoned_family }
 
 - id: love_child_support_asks
   status: reviewed

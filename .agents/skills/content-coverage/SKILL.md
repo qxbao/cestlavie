@@ -20,7 +20,7 @@ It writes `docs/reports/content-coverage-<date>.json` and `.html` (git-ignored s
 against the latest earlier JSON in that folder (the deltas `+N`/`-N`), and prints a text summary. Pick
 the label language from the language the user is chatting in.
 
-Ad hoc runs: `cd tools && go run ./contentcoverage -format json ../content` (or `-format text`).
+Ad hoc runs: `cd tools && go run ./contentcoverage -format json ../content` (or `-format text`; other flags: `-lang vi|en`, `-targets <yml>`, `-compare <json>|auto|none`, `-out`).
 If the tool fails, content does not load: run `make content-lint` and report that instead.
 
 ## 2. Read the JSON
@@ -47,7 +47,7 @@ Read the JSON, not the HTML: the HTML holds the same data on one line. What it c
 Dimensions added for the ADR 0012 and 0013 systems (each is an ordinary entry of `dimensions[]`):
 - `arc`: cards and Moments per life arc: love_family, schooling, emigration, business (Cơ nghiệp), work,
   illness, late_life (with debt), kin, assisted_dying, milestones, prison and service (the confinement arcs
-  of ADR 0015). The arc comes from the file the card lives in, through the `arcs` table in
+  of ADR 0015), hard_years (`disasters_hard_years*`, ADR 0027), karma (`karma_due`, ADR 0028), kin_duties (`kin_duties`, ADR 0029), courts (`courts_trials`) and women (`women_arc`). The arc comes from the file the card lives in, through the `arcs` table in
   `tools/contentcoverage/collect.go` (base-name globs, events and moments alike); a new arc file must
   match a glob there, or the glob must be added (and its target in `assets/targets.yml`). `detail` splits events/decisions from Moments; the
   `_any` row is every card outside those files.
@@ -58,9 +58,9 @@ Dimensions added for the ADR 0012 and 0013 systems (each is an ordinary entry of
 - `heavy`: cards and Moments per heavy tag (`HeavyTags` in `server/content/safety.go`); `sensitive` on the
   row is how many also carry `sensitive: true`. No target.
 - `small`: `small: true` cards per life stage; the `_any` row has no age window.
-- `env`: cards whose `when` reads each household or material guard: `home.*`, `home_has.*`, `kin.*` (one row
+- `env`: cards whose `when` reads each household or material guard: `home.*`, `home_has.*`, `kin.*`, `karma.*` (the Karma Ledger, ADR 0028; one row
   per family, `detail` lists the keys with counts) and `abroad`, `in_school`, `in_service`, `in_prison`,
-  `in_care`, `bank`, `stock_market`, `state_housing`. Any polarity counts (`!abroad` is a read). No target:
+  `in_care`, `bank`, `stock_market`, `state_housing`, `disaster`, `disaster_event` (ADR 0027, hard years). Any polarity counts (`!abroad` is a read). No target:
   it shows which guards have play and which are declared but unread (`empty`). `in_prison` and
   `in_service` are confinement conditions (ADR 0015): a confined Life draws only cards that name them, so a
   low count there means a thin prison or barracks year, not an unused guard.
@@ -77,6 +77,7 @@ What the tool does not count, so check it by hand when the plan needs it:
   `grep -c 'office.way == "election"' content/events/office_*.yml` (and `appointment`, `court`, `office.track == "army"`),
   and check each Polity has a row (contentlint refuses one without). A Territory whose Polities have only the shared
   cards has no Office card of its own yet; that is the next wave (ADR 0017, Consequences).
+- Rites (`content/rites.yml`, ADR 0029) and the sourced disasters and seasons (`content/disasters.yml`, ADR 0027) are tables, not cards; their cards are counted under the `kin_duties` and `hard_years` arcs.
 - Haunting and Veneration have no card kind: the watching scene is engine code (`content/afterlife/cycle.yml`
   `watch:`); their texts are Afterlife Moments, counted under their Realm and Cosmology.
 

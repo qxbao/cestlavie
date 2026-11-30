@@ -12,6 +12,34 @@ import (
 	"github.com/google/uuid"
 )
 
+const annotateChoices = `-- name: AnnotateChoices :execrows
+UPDATE lives
+SET choices = $1::text[]
+WHERE id = $2 AND content_version = $3 AND cardinality(choices) = $4::int
+  AND status = 'running'
+`
+
+type AnnotateChoicesParams struct {
+	Choices        []string
+	ID             uuid.UUID
+	ContentVersion string
+	ActionCount    int32
+}
+
+// Writes back a log whose answers now carry their cards (ADR 0024): same version, same length, nothing appended since.
+func (q *Queries) AnnotateChoices(ctx context.Context, arg AnnotateChoicesParams) (int64, error) {
+	result, err := q.db.Exec(ctx, annotateChoices,
+		arg.Choices,
+		arg.ID,
+		arg.ContentVersion,
+		arg.ActionCount,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const appendChoice = `-- name: AppendChoice :execrows
 UPDATE lives
 SET choices = array_append(choices, $2::text), snapshot = $4, updated_at = now()
@@ -89,6 +117,34 @@ func (q *Queries) CloseSoul(ctx context.Context, arg CloseSoulParams) error {
 	return err
 }
 
+const cohortChronicles = `-- name: CohortChronicles :many
+SELECT lives.chronicle FROM lives JOIN souls ON souls.id = lives.soul_id
+WHERE lives.status <> 'running' AND NOT souls.cohort_private AND lives.soul_id <> $1::uuid
+ORDER BY lives.closed_at DESC NULLS LAST
+LIMIT 5000
+`
+
+// The Cohort Chronicle: the Chronicles of other accounts' closed Souls that count, newest first (bounded).
+func (q *Queries) CohortChronicles(ctx context.Context, accountID uuid.UUID) ([]json.RawMessage, error) {
+	rows, err := q.db.Query(ctx, cohortChronicles, accountID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []json.RawMessage
+	for rows.Next() {
+		var chronicle json.RawMessage
+		if err := rows.Scan(&chronicle); err != nil {
+			return nil, err
+		}
+		items = append(items, chronicle)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const consumeOAuthAttempt = `-- name: ConsumeOAuthAttempt :one
 DELETE FROM oauth_attempts
 WHERE state_hash = $1 AND browser_hash = $2 AND provider = $3 AND expires_at > now()
@@ -117,7 +173,6 @@ const countRunningSouls = `-- name: CountRunningSouls :one
 SELECT count(*) FROM lives WHERE soul_id = $1 AND status = 'running'
 `
 
-// The Souls of an account that can still be played (the limit counts these; closed Souls live in the Chronicle).
 func (q *Queries) CountRunningSouls(ctx context.Context, soulID uuid.UUID) (int64, error) {
 	row := q.db.QueryRow(ctx, countRunningSouls, soulID)
 	var count int64
@@ -126,18 +181,24 @@ func (q *Queries) CountRunningSouls(ctx context.Context, soulID uuid.UUID) (int6
 }
 
 const createAccountSession = `-- name: CreateAccountSession :exec
-INSERT INTO account_sessions (token_hash, account_id, csrf, expires_at)
-VALUES ($1, $2, $3, now() + interval '30 days')
+INSERT INTO account_sessions (token_hash, account_id, csrf, email, expires_at)
+VALUES ($1, $2, $3, $4, now() + interval '30 days')
 `
 
 type CreateAccountSessionParams struct {
 	TokenHash string
 	AccountID uuid.UUID
 	Csrf      string
+	Email     string
 }
 
 func (q *Queries) CreateAccountSession(ctx context.Context, arg CreateAccountSessionParams) error {
-	_, err := q.db.Exec(ctx, createAccountSession, arg.TokenHash, arg.AccountID, arg.Csrf)
+	_, err := q.db.Exec(ctx, createAccountSession,
+		arg.TokenHash,
+		arg.AccountID,
+		arg.Csrf,
+		arg.Email,
+	)
 	return err
 }
 
@@ -148,7 +209,7 @@ SELECT souls.id, $1::bigint, $2::integer, $3::text,
 FROM souls
 WHERE souls.id = $7 AND merged_into IS NULL AND (NOT guest_retired OR $8::boolean)
 FOR SHARE
-RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments
+RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments, lot_day, branch_of
 `
 
 type CreateLifeParams struct {
@@ -190,6 +251,8 @@ func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, e
 		&i.ClosedAt,
 		&i.FirstLifeName,
 		&i.Moments,
+		&i.LotDay,
+		&i.BranchOf,
 	)
 	return i, err
 }
@@ -325,23 +388,35 @@ func (q *Queries) DeleteLifeShares(ctx context.Context, lifeID uuid.UUID) error 
 }
 
 const getAccountSession = `-- name: GetAccountSession :one
-SELECT account_id, csrf FROM account_sessions WHERE token_hash = $1 AND expires_at > now()
+SELECT account_id, csrf, email FROM account_sessions WHERE token_hash = $1 AND expires_at > now()
 `
 
 type GetAccountSessionRow struct {
 	AccountID uuid.UUID
 	Csrf      string
+	Email     string
 }
 
 func (q *Queries) GetAccountSession(ctx context.Context, tokenHash string) (GetAccountSessionRow, error) {
 	row := q.db.QueryRow(ctx, getAccountSession, tokenHash)
 	var i GetAccountSessionRow
-	err := row.Scan(&i.AccountID, &i.Csrf)
+	err := row.Scan(&i.AccountID, &i.Csrf, &i.Email)
 	return i, err
 }
 
+const getCohortPrivate = `-- name: GetCohortPrivate :one
+SELECT cohort_private FROM souls WHERE id = $1
+`
+
+func (q *Queries) GetCohortPrivate(ctx context.Context, id uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, getCohortPrivate, id)
+	var cohort_private bool
+	err := row.Scan(&cohort_private)
+	return cohort_private, err
+}
+
 const getLife = `-- name: GetLife :one
-SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments FROM lives WHERE id = $1 AND soul_id = $2
+SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments, lot_day, branch_of FROM lives WHERE id = $1 AND soul_id = $2
 `
 
 type GetLifeParams struct {
@@ -368,6 +443,8 @@ func (q *Queries) GetLife(ctx context.Context, arg GetLifeParams) (Life, error) 
 		&i.ClosedAt,
 		&i.FirstLifeName,
 		&i.Moments,
+		&i.LotDay,
+		&i.BranchOf,
 	)
 	return i, err
 }
@@ -415,7 +492,7 @@ const getOrCreateSoul = `-- name: GetOrCreateSoul :one
 INSERT INTO souls (token_hash) VALUES ($1)
 ON CONFLICT (token_hash) DO UPDATE SET token_hash = EXCLUDED.token_hash
 WHERE NOT souls.guest_retired
-RETURNING id, token_hash, created_at, guest_retired, merged_into
+RETURNING id, token_hash, created_at, guest_retired, merged_into, cohort_private
 `
 
 // A guest account is its device token: the same token reaches the same account.
@@ -428,12 +505,13 @@ func (q *Queries) GetOrCreateSoul(ctx context.Context, tokenHash string) (Soul, 
 		&i.CreatedAt,
 		&i.GuestRetired,
 		&i.MergedInto,
+		&i.CohortPrivate,
 	)
 	return i, err
 }
 
 const getSharedSoul = `-- name: GetSharedSoul :one
-SELECT lives.id, lives.soul_id, lives.seed, lives.birth_year, lives.content_version, lives.choices, lives.status, lives.snapshot, lives.created_at, lives.updated_at, lives.territory, lives.chronicle, lives.closed_at, lives.first_life_name, lives.moments FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHERE key_hash = $1
+SELECT lives.id, lives.soul_id, lives.seed, lives.birth_year, lives.content_version, lives.choices, lives.status, lives.snapshot, lives.created_at, lives.updated_at, lives.territory, lives.chronicle, lives.closed_at, lives.first_life_name, lives.moments, lives.lot_day, lives.branch_of FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHERE key_hash = $1
 `
 
 func (q *Queries) GetSharedSoul(ctx context.Context, keyHash string) (Life, error) {
@@ -455,12 +533,14 @@ func (q *Queries) GetSharedSoul(ctx context.Context, keyHash string) (Life, erro
 		&i.ClosedAt,
 		&i.FirstLifeName,
 		&i.Moments,
+		&i.LotDay,
+		&i.BranchOf,
 	)
 	return i, err
 }
 
 const getSoulByTokenHash = `-- name: GetSoulByTokenHash :one
-SELECT id, token_hash, created_at, guest_retired, merged_into FROM souls WHERE token_hash = $1 AND NOT guest_retired
+SELECT id, token_hash, created_at, guest_retired, merged_into, cohort_private FROM souls WHERE token_hash = $1 AND NOT guest_retired
 `
 
 func (q *Queries) GetSoulByTokenHash(ctx context.Context, tokenHash string) (Soul, error) {
@@ -472,12 +552,76 @@ func (q *Queries) GetSoulByTokenHash(ctx context.Context, tokenHash string) (Sou
 		&i.CreatedAt,
 		&i.GuestRetired,
 		&i.MergedInto,
+		&i.CohortPrivate,
 	)
 	return i, err
 }
 
+const listAccountImprints = `-- name: ListAccountImprints :many
+SELECT imprint_id FROM account_imprints WHERE account_id = $1 ORDER BY imprint_id
+`
+
+func (q *Queries) ListAccountImprints(ctx context.Context, accountID uuid.UUID) ([]string, error) {
+	rows, err := q.db.Query(ctx, listAccountImprints, accountID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var imprint_id string
+		if err := rows.Scan(&imprint_id); err != nil {
+			return nil, err
+		}
+		items = append(items, imprint_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listRunningKin = `-- name: ListRunningKin :many
+SELECT id, territory, birth_year, coalesce(snapshot -> 'lineage', 'null')::jsonb AS lineage
+FROM lives WHERE soul_id = $1 AND status = 'running' ORDER BY created_at, id
+`
+
+type ListRunningKinRow struct {
+	ID        uuid.UUID
+	Territory string
+	BirthYear int32
+	Lineage   json.RawMessage
+}
+
+// What a Soul knows of the account's other running Souls (rpc kinOf): only the place of each, never the whole row.
+// Same order as ListSouls: the Kin list is recorded in the action log.
+func (q *Queries) ListRunningKin(ctx context.Context, soulID uuid.UUID) ([]ListRunningKinRow, error) {
+	rows, err := q.db.Query(ctx, listRunningKin, soulID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListRunningKinRow
+	for rows.Next() {
+		var i ListRunningKinRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Territory,
+			&i.BirthYear,
+			&i.Lineage,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listSouls = `-- name: ListSouls :many
-SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments FROM lives WHERE soul_id = $1 ORDER BY created_at, id
+SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments, lot_day, branch_of FROM lives WHERE soul_id = $1 ORDER BY created_at, id
 `
 
 func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, error) {
@@ -505,6 +649,8 @@ func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, erro
 			&i.ClosedAt,
 			&i.FirstLifeName,
 			&i.Moments,
+			&i.LotDay,
+			&i.BranchOf,
 		); err != nil {
 			return nil, err
 		}
@@ -514,6 +660,19 @@ func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, erro
 		return nil, err
 	}
 	return items, nil
+}
+
+const lockAccount = `-- name: LockAccount :one
+SELECT id FROM souls WHERE id = $1 FOR UPDATE
+`
+
+// The Souls of an account that can still be played (the limit counts these; closed Souls live in the Chronicle).
+// Starting or replacing a Soul locks the account row first, so two requests cannot both pass the running-Soul limit.
+func (q *Queries) LockAccount(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, lockAccount, id)
+	var id_2 uuid.UUID
+	err := row.Scan(&id_2)
+	return id_2, err
 }
 
 const lockGuest = `-- name: LockGuest :one
@@ -567,6 +726,23 @@ func (q *Queries) MigrateLife(ctx context.Context, arg MigrateLifeParams) (int64
 	return result.RowsAffected(), nil
 }
 
+const recordImprints = `-- name: RecordImprints :exec
+INSERT INTO account_imprints (account_id, imprint_id)
+SELECT $1::uuid, unnest($2::text[])
+ON CONFLICT DO NOTHING
+`
+
+type RecordImprintsParams struct {
+	AccountID uuid.UUID
+	Imprints  []string
+}
+
+// The Imprint Book (ADR 0022): remember the Imprints a Soul holds for its account.
+func (q *Queries) RecordImprints(ctx context.Context, arg RecordImprintsParams) error {
+	_, err := q.db.Exec(ctx, recordImprints, arg.AccountID, arg.Imprints)
+	return err
+}
+
 const retireGuest = `-- name: RetireGuest :exec
 UPDATE souls SET guest_retired = true, merged_into = NULLIF($1::uuid, id)
 WHERE id = $2
@@ -604,6 +780,50 @@ func (q *Queries) SaveProgress(ctx context.Context, arg SaveProgressParams) erro
 	return err
 }
 
+const setBranchOf = `-- name: SetBranchOf :exec
+UPDATE lives SET branch_of = $1::uuid WHERE id = $2 AND branch_of IS NULL
+`
+
+type SetBranchOfParams struct {
+	BranchOf uuid.UUID
+	ID       uuid.UUID
+}
+
+// A "what if" branch: the Soul it branched from (set once, right after CreateLife).
+func (q *Queries) SetBranchOf(ctx context.Context, arg SetBranchOfParams) error {
+	_, err := q.db.Exec(ctx, setBranchOf, arg.BranchOf, arg.ID)
+	return err
+}
+
+const setCohortPrivate = `-- name: SetCohortPrivate :exec
+UPDATE souls SET cohort_private = $1::boolean WHERE id = $2
+`
+
+type SetCohortPrivateParams struct {
+	Private bool
+	ID      uuid.UUID
+}
+
+func (q *Queries) SetCohortPrivate(ctx context.Context, arg SetCohortPrivateParams) error {
+	_, err := q.db.Exec(ctx, setCohortPrivate, arg.Private, arg.ID)
+	return err
+}
+
+const setLotDay = `-- name: SetLotDay :exec
+UPDATE lives SET lot_day = $1::text WHERE id = $2 AND lot_day IS NULL
+`
+
+type SetLotDayParams struct {
+	LotDay string
+	ID     uuid.UUID
+}
+
+// The daily Fate Lot: the day whose lot started the Soul (set once, right after CreateLife).
+func (q *Queries) SetLotDay(ctx context.Context, arg SetLotDayParams) error {
+	_, err := q.db.Exec(ctx, setLotDay, arg.LotDay, arg.ID)
+	return err
+}
+
 const setMoments = `-- name: SetMoments :exec
 UPDATE lives SET moments = $3 WHERE id = $1 AND soul_id = $2
 `
@@ -616,6 +836,23 @@ type SetMomentsParams struct {
 
 func (q *Queries) SetMoments(ctx context.Context, arg SetMomentsParams) error {
 	_, err := q.db.Exec(ctx, setMoments, arg.ID, arg.SoulID, arg.Moments)
+	return err
+}
+
+const transferImprints = `-- name: TransferImprints :exec
+INSERT INTO account_imprints (account_id, imprint_id, first_seen)
+SELECT $1::uuid, imprint_id, first_seen FROM account_imprints WHERE account_id = $2::uuid
+ON CONFLICT DO NOTHING
+`
+
+type TransferImprintsParams struct {
+	OwnerID uuid.UUID
+	GuestID uuid.UUID
+}
+
+// A guest's Imprint Book follows its Souls into the account it merges into.
+func (q *Queries) TransferImprints(ctx context.Context, arg TransferImprintsParams) error {
+	_, err := q.db.Exec(ctx, transferImprints, arg.OwnerID, arg.GuestID)
 	return err
 }
 

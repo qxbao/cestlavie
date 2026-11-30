@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Shinto Cosmology, Realm Tokoyo (Thường Thế, the land beyond the sea where nothing ages). Restrained, sensitive, draft: only a human approves.
+
+- id: al_shinto_tok_golden_fruit
+  status: reviewed
+  sensitive: true
+  scene: [day, spring]
+  title: "Quả cam vàng"
+  text: "Một cây tachibana, giống cam quýt dại của vùng đất này, trĩu những quả vàng óng giữa tán lá xanh. Người ta kể quả ấy không héo, và người ăn nó không già đi."
+  realms: [tokoyo]
+  weight: 3
+  choices:
+    - id: eat_fruit
+      label: "Hái một quả, bóc vỏ ăn ngay"
+      outcomes:
+        - weight: 1
+          text: "Vị chua thanh rồi ngọt dịu, hương vỏ thoảng mãi trên tay. Người nhẹ bẫng như vừa ngủ một giấc dài."
+          effects: { tama: 2 }
+    - id: carry_seed
+      label: "Giữ lại hạt, định trồng ở bờ biển"
+      outcomes:
+        - weight: 1
+          text: "Bạn vùi hạt xuống cát ẩm rồi ngồi trông. Chưa thấy gì nhú lên, nhưng lòng có điều để đợi."
+          effects: { makoto: 1, tama: 1 }
+
+- id: al_shinto_tok_boats_of_fortune
+  status: reviewed
+  sensitive: true
+  scene: [day, clear]
+  title: "Những chiếc thuyền ra khơi"
+  text: "Vào đầu năm, từ bờ Tokoyo những chiếc thuyền buồm trắng nhẹ nhàng ra khơi, chở theo gió lành, tiếng chuông nhỏ và mùi gạo mới. Người ta bảo các vị thần mang may mắn đi qua biển trên những chuyến thuyền như vậy, nhưng chẳng ai thấy ai lái."
+  realms: [tokoyo]
+  weight: 3
+  choices:
+    - id: wave_boats
+      label: "Đứng trên bãi cát, vẫy tay tiễn thuyền"
+      outcomes:
+        - weight: 1
+          text: "Thuyền từ từ trôi xa, nhỏ dần thành một chấm trắng. Lòng bạn như theo thuyền sang bờ bên kia, nơi có người đang ngóng may mắn."
+          effects: { makoto: 2 }
+    - id: ask_for_nothing
+      label: "Không xin gì, chỉ đứng nhìn"
+      outcomes:
+        - weight: 1
+          text: "Gió lành lùa qua tóc rồi theo thuyền ra khơi. Hình như bạn chẳng còn thiếu thứ gì."
+          effects: { tama: 2 }
+
+- id: al_shinto_tok_hands_unchanged
+  status: reviewed
+  sensitive: true
+  scene: [day, spring]
+  title: "Đôi bàn tay không đổi"
+  text: "Bạn nhìn xuống đôi bàn tay. Những nếp nhăn quen thuộc chẳng sâu thêm, vết chai cũng không dày lên. Ở đây chẳng ai già đi, cũng chẳng ai còn vội."
+  realms: [tokoyo]
+  weight: 3
+  choices:
+    - id: enjoy_stillness
+      label: "Thả mình vào sự đứng yên ấy"
+      outcomes:
+        - weight: 1
+          text: "Một ngày dài như một mùa. Bạn ngồi mà không phải nghĩ mình đang bỏ lỡ điều gì."
+          effects: { tama: 2, makoto: -1 }
+    - id: miss_the_seasons
+      label: "Chợt nhớ mùa đông, nhớ tiết trời lạnh buốt"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ hơi thở thành khói, nhớ cái ấm khi bước vào nhà. Nỗi nhớ ấy giữ cho bạn còn là một người."
+          effects: { makoto: 2 }
+
+- id: al_shinto_tok_children_return
+  status: reviewed
+  sensitive: true
+  scene: [day, clear]
+  title: "Những đứa trẻ nhỏ"
+  text: "Trên bờ cát, một tốp trẻ nhỏ đang nhặt vỏ sò. Người ta kể những đứa trẻ mất sớm thường về Tokoyo trước, được chăm bẵm bằng những bàn tay không biết mỏi."
+  realms: [tokoyo]
+  weight: 3
+  choices:
+    - id: sit_near_children
+      label: "Ngồi gần, nhìn chúng chơi"
+      outcomes:
+        - weight: 1
+          text: "Tiếng cười của chúng trong như nước suối. Bạn ngồi đến khi mặt trời đổi hướng, lòng yên ổn lạ thường."
+          effects: { tama: 1, makoto: 1 }
+    - id: pick_shell
+      label: "Nhặt giúp một vỏ sò đẹp đưa cho chúng"
+      outcomes:
+        - weight: 1
+          text: "Một đứa nhận lấy bằng cả hai tay rồi chạy đi khoe với bạn. Bạn mỉm cười cho đến khi mất bóng chúng."
+          deeds: [charity]
+          effects: { makoto: 2 }
+
+- id: al_shinto_tok_wave_names
+  status: reviewed
+  sensitive: true
+  scene: [day, clear]
+  title: "Tên viết trên cát"
+  text: "Bạn lấy ngón tay viết tên người nhà trên cát. Sóng liếm lên rồi rút về, nhưng không xóa một nét nào. Ở bờ này, biển chỉ chạm vào mà không cuốn đi."
+  realms: [tokoyo]
+  weight: 3
+  choices:
+    - id: write_all_names
+      label: "Viết thêm cả tên những người đã mất từ lâu"
+      outcomes:
+        - weight: 1
+          text: "Hàng tên nối dài theo bờ cát. Chẳng còn ai bị bỏ lại phía sau."
+          effects: { makoto: 2, tama: -1 }
+    - id: write_own_name
+      label: "Viết tên mình, cho chắc là mình còn nhớ"
+      outcomes:
+        - weight: 1
+          text: "Nét chữ nằm đó, rõ như vừa viết. Bạn nhìn nó lâu, như nhìn người bạn cũ."
+          effects: { tama: 1 }
+
+- id: al_shinto_tok_homeward_smoke
+  status: reviewed
+  sensitive: true
+  scene: [day, clear]
+  title: "Khói bếp nhà ai bên kia biển"
+  text: "Ở chân trời, bạn thấy một sợi khói rất mảnh bay lên từ đất liền. Gió từ bên kia đưa tới mùi rơm cháy và nồi canh miso, mùi của bếp nhà bạn ngày xưa."
+  realms: [tokoyo]
+  weight: 3
+  choices:
+    - id: gaze_long
+      label: "Đứng nhìn về phía ấy cho tới tối"
+      outcomes:
+        - weight: 1
+          text: "Khói tan dần trong ráng chiều. Nỗi nhớ dâng lên, nhưng lòng vẫn ấm vì biết có nơi còn thắp lửa."
+          deeds: [devotion]
+          effects: { makoto: 2, tama: -1 }
+    - id: turn_to_shore
+      label: "Quay về phía bờ cát, ngồi xuống nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Sóng vỗ nhịp đều. Bạn nghe tiếng ấy cho đến lúc mùi khói nhạt hẳn."
+          effects: { tama: 1 }
+
+- id: al_shinto_tok_wind_bell
+  status: reviewed
+  sensitive: true
+  scene: [day, spring]
+  title: "Chuông gió dưới mái hiên"
+  text: "Trên mái hiên một túp lều ven biển có chiếc chuông gió bằng thủy tinh. Mỗi khi gió qua, nó ngân lên một tiếng trong veo. Bạn không thấy ai sống trong lều, nhưng tách trà trên bậu cửa vẫn còn ấm."
+  realms: [tokoyo]
+  weight: 3
+  choices:
+    - id: sit_on_step
+      label: "Ngồi xuống bậc cửa, uống tách trà"
+      outcomes:
+        - weight: 1
+          text: "Trà có vị lá dại và nắng. Mỗi tiếng chuông gió như lời người chủ nhà nhắn rằng cứ tự nhiên."
+          effects: { tama: 2 }
+    - id: leave_thanks
+      label: "Đặt lại tách, để một chiếc lá làm lời cảm ơn"
+      outcomes:
+        - weight: 1
+          text: "Chiếc lá nằm trên bậu cửa như một lá thư nhỏ. Gió đi qua, chuông ngân lên như đáp lễ."
+          effects: { makoto: 1, tama: 1 }
+
+- id: al_shinto_tok_net_mender
+  status: reviewed
+  sensitive: true
+  scene: [day, clear]
+  title: "Tấm lưới không rách"
+  text: "Một người đánh cá ngồi vá lưới trên bờ, vá đúng chỗ chưa từng rách. Ông bảo đã vá thế từ rất lâu, chỉ để tay có việc mà làm."
+  realms: [tokoyo]
+  weight: 3
+  choices:
+    - id: help_mend
+      label: "Ngồi xuống vá cùng ông"
+      outcomes:
+        - weight: 1
+          text: "Hai người im lặng đan từng mắt lưới. Bạn nhận ra làm một việc quen tay cũng là cách để nhớ mình từng là ai."
+          effects: { makoto: 1, tama: 1 }
+    - id: ask_him_about_home
+      label: "Hỏi ông về quê nhà"
+      outcomes:
+        - weight: 1
+          text: "Ông kể về làng chài, về con thuyền tên vợ ông đặt. Ông kể mãi mà không thấy mệt, bạn nghe mãi mà không thấy chán."
+          effects: { makoto: 2 }
+
+- id: al_shinto_tok_stay_or_go
+  status: reviewed
+  sensitive: true
+  scene: [night, fog]
+  title: "Làn sương cuối bãi"
+  text: "Cuối bãi cát, sương trắng dâng lên mỏng như tấm voan. Bạn nghe phía bên kia tiếng khóc của một đứa trẻ vừa chào đời. Ở Tokoyo mãi mãi là mùa xuân, còn phía kia là một đời người mới với đủ mọi mùa."
+  realms: [tokoyo]
+  weight: 3
+  choices:
+    - id: walk_to_mist
+      label: "Bước tới mép sương, lắng nghe"
+      outcomes:
+        - weight: 1
+          text: "Tiếng khóc rõ dần, rồi bật thành tiếng cười. Đứng ở mép sương, bạn thấy mình đã sẵn sàng hơn bao giờ hết."
+          effects: { makoto: 2, tama: -1 }
+    - id: stay_in_spring
+      label: "Quay lại bờ cát, nơi mọi thứ bình yên"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi lại bên sóng. Làn sương rút xuống, nhẹ như hơi thở; mùa xuân vẫn còn nguyên đó."
+          effects: { tama: 2, makoto: -1 }

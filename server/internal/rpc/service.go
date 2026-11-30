@@ -11,13 +11,19 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"log/slog"
+	"math"
 	"net/http"
+	"slices"
 	"sort"
 	"strings"
+	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"google.golang.org/protobuf/proto"
 
 	"cestlavie/server/content"
@@ -38,8 +44,15 @@ type principal struct {
 
 // A Life row is a whole Soul: its action log runs through every Life and Afterlife. Its status stays
 // running until a deliberate atheism dissolves the Soul.
-// minDeviceToken is the shortest device token accepted (a guessable one would let anyone in).
-const minDeviceToken = 32
+// minDeviceToken is the shortest device token accepted (a guessable one would let anyone in); maxDeviceToken the
+// longest (it is hashed as sent).
+const (
+	minDeviceToken = 32
+	maxDeviceToken = 256
+)
+
+// maxRequestBytes caps every request body: the largest real request (a choice, a name) is a few hundred bytes.
+const maxRequestBytes = 64 << 10
 
 const (
 	statusRunning   = "running"
@@ -51,15 +64,61 @@ type Service struct {
 	q        *store.Queries
 	c        *content.Bundle
 	accounts *Accounts
+	pool     *pgxpool.Pool // runs multi-step writes in one transaction; nil in tests without a database pool
+	shared   sharedPages   // share pages already built (GetSharedLife)
+	limiter  windowLimiter // per-address limits on the public and row-creating procedures
+	version  string        // what a Soul is saved on: SoulVersion of the bundle
+	souls    soulCache     // the live Souls of the last requests (ADR 0025)
+}
+
+// SoulVersion is the version a Soul is saved on: the content version plus the engine's rules fingerprint. A Soul
+// saved on another one is moved by replaying its log (ADR 0018), whether the content or the engine changed.
+func SoulVersion(c *content.Bundle) string {
+	return c.Version + "+" + engine.RulesFingerprint()
 }
 
 // NewHandler returns the path and http.Handler of LifeService (with guest auth attached).
 func NewHandler(q *store.Queries, c *content.Bundle, accounts ...*Accounts) (string, http.Handler) {
-	s := &Service{q: q, c: c}
-	if len(accounts) > 0 {
-		s.accounts = accounts[0]
+	s := &Service{q: q, c: c, limiter: windowLimiter{now: time.Now}}
+	if c != nil {
+		s.version = SoulVersion(c)
 	}
-	return cestlaviev1connect.NewLifeServiceHandler(s, connect.WithInterceptors(s.auth()))
+	if len(accounts) > 0 && accounts[0] != nil {
+		s.accounts, s.pool = accounts[0], accounts[0].pool
+	}
+	return cestlaviev1connect.NewLifeServiceHandler(s, connect.WithInterceptors(hideInternal(), rateLimit(&s.limiter), s.auth()),
+		connect.WithReadMaxBytes(maxRequestBytes), connect.WithRecover(recoverPanic))
+}
+
+// hideInternal logs the cause of an Internal error and sends the client a fixed message, so database and replay
+// errors do not reach the wire.
+func hideInternal() connect.Interceptor {
+	return connect.UnaryInterceptorFunc(func(next connect.UnaryFunc) connect.UnaryFunc {
+		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
+			res, err := next(ctx, req)
+			if connect.CodeOf(err) == connect.CodeInternal {
+				slog.ErrorContext(ctx, "rpc internal error", "procedure", req.Spec().Procedure, "err", err)
+				return nil, connect.NewError(connect.CodeInternal, errors.New("internal error"))
+			}
+			return res, err
+		}
+	})
+}
+
+// recoverPanic turns a panic in a handler (a replay that trips on changed content) into an Internal error for that
+// request, logged with its value.
+func recoverPanic(ctx context.Context, spec connect.Spec, _ http.Header, p any) error {
+	slog.ErrorContext(ctx, "rpc panic", "procedure", spec.Procedure, "panic", p)
+	return connect.NewError(connect.CodeInternal, errors.New("internal error"))
+}
+
+// inTx runs f on queries bound to one transaction (rolled back when f fails), or on the plain queries when the
+// service has no pool.
+func (s *Service) inTx(ctx context.Context, f func(q *store.Queries) error) error {
+	if s.pool == nil {
+		return f(s.q)
+	}
+	return pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error { return f(s.q.WithTx(tx)) })
 }
 
 func hashToken(t string) string {
@@ -71,7 +130,8 @@ func (s *Service) auth() connect.Interceptor {
 	return connect.UnaryInterceptorFunc(func(next connect.UnaryFunc) connect.UnaryFunc {
 		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
 			procedure := req.Spec().Procedure
-			if procedure == cestlaviev1connect.LifeServiceGetSharedLifeProcedure || procedure == cestlaviev1connect.LifeServiceGetHelpLinesProcedure {
+			if procedure == cestlaviev1connect.LifeServiceGetSharedLifeProcedure || procedure == cestlaviev1connect.LifeServiceGetHelpLinesProcedure ||
+				procedure == cestlaviev1connect.LifeServiceGetDailyLotProcedure {
 				return next(ctx, req)
 			}
 			if s.accounts != nil {
@@ -111,7 +171,8 @@ func (s *Service) auth() connect.Interceptor {
 func readOnlyRPC(procedure string) bool {
 	switch procedure {
 	case cestlaviev1connect.LifeServiceGetLifeProcedure, cestlaviev1connect.LifeServiceListSoulsProcedure,
-		cestlaviev1connect.LifeServiceGetChronicleProcedure:
+		cestlaviev1connect.LifeServiceGetChronicleProcedure, cestlaviev1connect.LifeServiceGetCycleMapProcedure,
+		cestlaviev1connect.LifeServiceGetCohortProcedure, cestlaviev1connect.LifeServiceGetCohortPrivacyProcedure:
 		return true
 	default:
 		return false
@@ -123,8 +184,8 @@ func soulID(ctx context.Context) uuid.UUID    { return accountOf(ctx).id }
 
 func (s *Service) CreateGuestSoul(ctx context.Context, msg *connect.Request[pb.CreateGuestSoulRequest]) (*connect.Response[pb.CreateGuestSoulResponse], error) {
 	tok := msg.Msg.DeviceToken // the device's own token: the same one always reaches the same account
-	if tok != "" && len(tok) < minDeviceToken {
-		return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("device_token is too short"))
+	if tok != "" && (len(tok) < minDeviceToken || len(tok) > maxDeviceToken) {
+		return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("device_token must hold 32 to 256 bytes"))
 	}
 	if tok == "" {
 		var raw [32]byte
@@ -145,6 +206,9 @@ func (s *Service) CreateGuestSoul(ctx context.Context, msg *connect.Request[pb.C
 
 func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLifeRequest]) (*connect.Response[pb.StartLifeResponse], error) {
 	req := msg.Msg
+	if req.BirthYear != 0 && int(req.BirthYear) > s.c.World.LastBirth { // a new Life is never born after the present (ADR 0026)
+		return nil, connect.NewError(connect.CodeInvalidArgument, fmt.Errorf("birth year %d is after %d", req.BirthYear, s.c.World.LastBirth))
+	}
 	var raw [8]byte
 	if _, err := rand.Read(raw[:]); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
@@ -154,18 +218,46 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Country: req.Country, Name: strings.TrimSpace(req.Name)}, req.Gentle, kin...)
+	if req.DailyLot {
+		return s.startLot(ctx, req, kin)
+	}
+	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Country: req.Country, Name: strings.TrimSpace(req.Name)}, req.Gentle, req.Imprint, kin...)
 }
 
-func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
-	if err := s.roomForSoul(ctx); err != nil { // at most MaxRunningSouls playable Souls per account
-		return nil, err
+func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, gentle bool, imprint string, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
+	var res *connect.Response[pb.StartLifeResponse]
+	err := s.inTx(ctx, func(q *store.Queries) error {
+		if err := s.lockAccount(ctx, q); err != nil {
+			return err
+		}
+		if err := roomForSoul(ctx, q); err != nil { // at most MaxRunningSouls playable Souls per account
+			return err
+		}
+		var err error
+		res, err = s.startLifeChecked(ctx, q, seed, birth, gentle, imprint, kin...)
+		return err
+	})
+	return res, err
+}
+
+// lockAccount locks the account row for the rest of the transaction, so the running-Soul count read after it cannot
+// change under it.
+func (s *Service) lockAccount(ctx context.Context, q *store.Queries) error {
+	if s.pool == nil {
+		return nil // no transaction to hold the lock
 	}
-	return s.startLifeChecked(ctx, seed, birth, gentle, kin...)
+	_, err := q.LockAccount(ctx, soulID(ctx))
+	if errors.Is(err, pgx.ErrNoRows) {
+		return connect.NewError(connect.CodeUnauthenticated, errors.New("inactive account"))
+	}
+	if err != nil {
+		return connect.NewError(connect.CodeInternal, err)
+	}
+	return nil
 }
 
 // startLifeChecked starts a Soul once the caller has made room for it.
-func (s *Service) startLifeChecked(ctx context.Context, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
+func (s *Service) startLifeChecked(ctx context.Context, q *store.Queries, seed int64, birth engine.Birth, gentle bool, imprint string, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
 	sl, err := engine.StartSoul(s.c, uint64(seed), birth)
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
@@ -177,12 +269,25 @@ func (s *Service) startLifeChecked(ctx context.Context, seed int64, birth engine
 		sl.SetGentle(true)
 		choices = append(choices, engine.BirthGentleAction(true))
 	}
+	if imprint != "" { // a starting Imprint from the Imprint Book (ADR 0022): one the account has met
+		met, err := q.ListAccountImprints(ctx, account.id)
+		if err != nil {
+			return nil, connect.NewError(connect.CodeInternal, err)
+		}
+		if !slices.Contains(met, imprint) {
+			return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("the account has not met that Imprint"))
+		}
+		if err := sl.SetBirthImprint(imprint); err != nil {
+			return nil, connect.NewError(connect.CodeInvalidArgument, err)
+		}
+		choices = append(choices, engine.BirthImprintAction(imprint))
+	}
 	if len(kin) > 0 {
 		sl.SetKin(kin)
 		choices = append(choices, engine.BirthKinAction(kin))
 	}
-	row, err := s.q.CreateLife(ctx, store.CreateLifeParams{
-		SoulID: account.id, Oauth: account.oauth, Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.c.Version, FirstLifeName: birth.Name,
+	row, err := q.CreateLife(ctx, store.CreateLifeParams{
+		SoulID: account.id, Oauth: account.oauth, Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.version, FirstLifeName: birth.Name,
 		Choices: choices,
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -264,7 +369,7 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 			}
 		}
 	}
-	sl, err := s.replay(replayRow, "")
+	sl, err := s.replayLive(replayRow, "")
 	if err != nil {
 		return nil, err
 	}
@@ -293,6 +398,9 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 	}
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	if !recoverBatch {
+		s.souls.put(row, s.version, sl, false)
 	}
 	out := &pb.AdvanceResponse{Life: view(row, sl)}
 	for _, y := range years {
@@ -325,7 +433,7 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 	if row.Status != statusRunning {
 		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("the Soul is closed"))
 	}
-	sl, err := s.replay(row, req.ChoiceId)
+	sl, err := s.replayLive(row, req.ChoiceId)
 	if err != nil {
 		return nil, err
 	}
@@ -354,6 +462,7 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 		actions = append(actions, gateKin...)
 	}
 	residenceBefore := sl.Life().Residence().Territory
+	entry := sl.LogEntry(req.ChoiceId) // the answer with its card (ADR 0024)
 	entries, err := sl.Choose(req.ChoiceId)
 	if err != nil {
 		if len(gateKin) > 0 { // the lineage is gone: keep the refreshed Gate, so the next view no longer offers it
@@ -364,12 +473,13 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 		}
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
-	if err := s.appendChoices(ctx, &row, sl, append(actions, req.ChoiceId)); err != nil {
+	if err := s.appendChoices(ctx, &row, sl, append(actions, entry)); err != nil {
 		return nil, err
 	}
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil { // Dissolution ends the Soul into the Chronicle
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
+	s.souls.put(row, s.version, sl, true)
 	out := &pb.ChooseResponse{Life: view(row, sl)}
 	if r := out.Life.Residence; r != nil && r.Territory != residenceBefore {
 		l := sl.Life()
@@ -386,7 +496,7 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 // play instead.
 func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPursuitRequest]) (*connect.Response[pb.SetPursuitResponse], error) {
 	req := msg.Msg
-	row, sl, err := s.load(ctx, req.LifeId)
+	row, sl, err := s.loadLive(ctx, req.LifeId)
 	if err != nil {
 		return nil, err
 	}
@@ -411,6 +521,7 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
+	s.souls.put(row, s.version, sl, false)
 	out := &pb.SetPursuitResponse{Life: view(row, sl)}
 	for _, y := range years {
 		out.Years = append(out.Years, yearPB(sl, y))
@@ -421,7 +532,7 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 // ActOnWork logs a dated Life action and returns the replacement stretch for the client clock.
 func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWorkRequest]) (*connect.Response[pb.ActOnWorkResponse], error) {
 	req := msg.Msg
-	row, sl, err := s.load(ctx, req.LifeId)
+	row, sl, err := s.loadLive(ctx, req.LifeId)
 	if err != nil {
 		return nil, err
 	}
@@ -449,6 +560,7 @@ func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWo
 	if err := s.appendChoices(ctx, &row, sl, append([]string{action}, kinActions...)); err != nil {
 		return nil, err
 	}
+	s.souls.put(row, s.version, sl, false)
 	out := &pb.ActOnWorkResponse{Life: view(row, sl)}
 	for _, y := range years {
 		out.Years = append(out.Years, yearPB(sl, y))
@@ -474,14 +586,11 @@ func (s *Service) loadRow(ctx context.Context, id string) (store.Life, error) {
 	if err != nil {
 		return store.Life{}, err
 	}
-	if row.ContentVersion != s.c.Version {
-		if row, err = s.migrate(ctx, row); err != nil {
-			return store.Life{}, err
-		}
-		if row.ContentVersion != s.c.Version {
-			return store.Life{}, connect.NewError(connect.CodeFailedPrecondition,
-				errors.New("the Life was created with a different content version and cannot be reproduced"))
-		}
+	if row, err = s.migrate(ctx, row); err != nil { // also writes the cards into an older log (ADR 0024)
+		return store.Life{}, err
+	}
+	if row.ContentVersion != s.version {
+		return store.Life{}, connect.NewError(connect.CodeFailedPrecondition, errUnreproducible)
 	}
 	return row, nil
 }
@@ -498,6 +607,34 @@ func (s *Service) ownedRow(ctx context.Context, id string) (store.Life, error) {
 		return store.Life{}, connect.NewError(connect.CodeInternal, err)
 	}
 	return row, nil
+}
+
+// loadLive is load for a request that plays the Soul on and saves it: the Soul may come from the cache (ADR 0025).
+func (s *Service) loadLive(ctx context.Context, id string) (store.Life, *engine.Soul, error) {
+	row, err := s.loadRow(ctx, id)
+	if err != nil {
+		return store.Life{}, nil, err
+	}
+	sl, err := s.replayLive(row, "")
+	return row, sl, err
+}
+
+// replayLive is replay through the Soul cache: the Soul the last request on this row ended with, when it is the state
+// the replay would build (soulCache.take), else a replay. The caller puts the Soul back once its request succeeded.
+func (s *Service) replayLive(row store.Life, choice string) (*engine.Soul, error) {
+	if sl := s.souls.take(row, s.version, choice); sl != nil {
+		obs.SoulCache.Inc("hit")
+		if verifySoulCache() {
+			fresh, err := s.replay(row, choice)
+			if err != nil {
+				return nil, err
+			}
+			checkCached(row, sl, fresh)
+		}
+		return sl, nil
+	}
+	obs.SoulCache.Inc("miss")
+	return s.replay(row, choice)
 }
 
 func (s *Service) replay(row store.Life, choice string) (*engine.Soul, error) {
@@ -536,14 +673,26 @@ func (s *Service) appendChoices(ctx context.Context, row *store.Life, sl *engine
 		return connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
 	}
 	row.Choices = append(row.Choices, actions...)
+	if held := sl.Imprints(); len(held) > 0 { // the Imprint Book remembers every Imprint the account's Souls received
+		ids := make([]string, len(held))
+		for i, h := range held {
+			ids[i] = h.ID
+		}
+		if err := s.q.RecordImprints(ctx, sqlcgen.RecordImprintsParams{AccountID: row.SoulID, Imprints: ids}); err != nil {
+			return connect.NewError(connect.CodeInternal, err)
+		}
+	}
 	return nil
 }
 
 func snapshot(sl *engine.Soul) []byte {
 	l := sl.Life()
+	o := l.Origin()
 	b, _ := json.Marshal(map[string]any{
 		"stage": sl.Stage(), "life_status": l.Status(), "lives": sl.Lives(), "lineage": sl.Lineage(), "name": l.Identity().Name,
+		"birth_year": o.Year, "territory_name": l.Territory().NameAt(o.Year),
 		"year": l.Year(), "age": l.Age(), "stats": l.Stats(), "skills": l.Skills(), "facts": l.Facts(),
+		"cycle": soulVisits(sl), // the Cycle map reads it (cyclemap.go)
 	})
 	return b
 }
@@ -578,6 +727,15 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Facts:       factsPB(l.Facts()),
 		KeptMoments: keptMomentsPB(row.Moments), FocusYears: focusYearsPB(l.FocusYears()),
 	}
+	v.LotDay = row.LotDay.String
+	if births := t.At(o.Year).Births; births > 0 {
+		v.BirthOneIn = int32(math.Round(sl.Content().WorldBirths.At(o.Year) / births))
+	}
+	karma, forgotten := l.KarmaLines()
+	v.KarmaForgotten = int32(forgotten)
+	for _, k := range karma {
+		v.Karma = append(v.Karma, &pb.KarmaLine{Kind: k.Kind, Text: k.Text, Past: k.Past})
+	}
 	if sl.Stage() == engine.StageLife {
 		v.Residence = residencePB(sl.Content(), l.Residence(), l.Money().Year)
 		investments := l.Investments()
@@ -606,6 +764,9 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		v.PursuitMain, v.PursuitSecondary = a.Pursuit()
 		v.Figures = figuresPB(a.Figures())
 		v.Living, v.Starving, v.Heirs = figuresPB(a.Living()), a.Starving(), int32(a.Heirs())
+		if v.Starving {
+			v.StarvingText = a.StarvingText()
+		}
 		v.Year, v.Age = int32(a.Year()), int32(a.Year())
 		v.Realm = &pb.RealmView{Id: a.Realm().ID, Name: a.Realm().Name, Cosmology: a.Cosmology().ID}
 		for id, val := range a.Stats() {
@@ -653,14 +814,15 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		}
 	}
 	if g := sl.Gate(); g != nil {
-		v.Gate = &pb.GateView{Forced: g.Forced}
+		v.Gate = &pb.GateView{Forced: g.Forced, Grade: g.Grade}
 		for _, op := range g.Options {
 			v.Gate.Options = append(v.Gate.Options, &pb.GateOption{Id: op.ID, Label: op.Label, CostText: op.CostText})
 		}
 	}
 	for _, h := range sl.Imprints() {
 		im := sl.Content().Afterlife.Imprint(h.ID)
-		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(h.Left)})
+		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(h.Left),
+			Effects: imprintEffects(sl.Content(), im), From: h.From, LifeNo: int32(h.Life)})
 	}
 	switch sl.Stage() { // the scenes between stages are answered with Choose; event cards come with the years
 	case engine.StageJudgment, engine.StageGate, engine.StagePotion, engine.StageImprint, engine.StageEnd, engine.StageKalpa:
@@ -709,6 +871,7 @@ func figuresPB(fs []engine.Figure) []*pb.Figure {
 			Attachment: int32(f.Attachment), Loyalty: int32(f.Loyalty), Blessing: int32(f.Blessing), Generation: int32(f.Generation),
 			Wealth: int32(f.Wealth), Money: f.Money, InheritedMoney: f.InheritedMoney, Apart: f.Apart,
 			Twin: f.Twin, Estranged: f.Estranged, BestFriend: f.BestOf != "",
+			Sex: f.Sex, KinLabel: f.KinLabel, Work: f.WorkLabel, Ill: f.Alive && f.IllUntil > 0,
 		}
 		for _, business := range f.InheritedBusinesses {
 			figure.InheritedBusinesses = append(figure.InheritedBusinesses, businessPB(business, 0))
@@ -839,11 +1002,12 @@ func amountPB(real, factor float64) *pb.MoneyAmount {
 }
 
 func businessPB(b engine.BusinessHolding, factor float64) *pb.BusinessHolding {
-	out := &pb.BusinessHolding{Id: b.ID, Title: b.Title, Dark: b.Dark, Size: int32(b.Size), Value: b.Value, LastProfit: b.LastProfit,
-		Staff: int32(b.Staff), Years: int32(b.Years), Pledged: b.Pledged, Stage: b.Stage, Tone: b.Tone}
+	out := &pb.BusinessHolding{Id: b.ID, Title: b.Title, Dark: b.Dark, Scale: b.Scale, Value: b.Value, LastProfit: b.LastProfit,
+		Staff: int32(b.Staff), Years: int32(b.Years), Pledged: b.Pledged, Stage: b.Stage, Tone: b.Tone, Trouble: b.Trouble,
+		OwnerShare: b.OwnerShare, Valuation: b.Valuation, Fund: b.Fund, Venture: b.Venture, Managed: b.Managed}
 	for _, a := range b.Actions {
 		out.Actions = append(out.Actions, &pb.BusinessAction{Verb: a.Verb, ChoiceId: a.ChoiceID, Title: a.Title,
-			Amount: amountPB(a.Amount, factor), Gain: a.Gain, Enabled: a.Enabled})
+			Amount: amountPB(a.Amount, factor), Gain: a.Gain, Enabled: a.Enabled, Reason: a.Reason})
 	}
 	return out
 }
@@ -867,7 +1031,7 @@ func investmentsPB(v engine.InvestmentView, factor float64) *pb.InvestmentView {
 			Id: s.ID, ChoiceId: s.ChoiceID, Kind: s.Kind, Title: s.Title, Risk: s.Risk, Dark: s.Dark,
 			Affordable: s.Affordable, Price: amountPB(s.Price, factor),
 			Effects: effectsPB(s.Effects), Group: s.Group, GroupTitle: s.GroupTitle, GroupText: s.GroupText,
-			Variant: s.Variant, Hint: s.Hint, Plan: s.Plan, JobSearch: s.JobSearch, Taken: s.Taken, Confirm: s.Confirm,
+			Variant: s.Variant, Hint: s.Hint, Plan: s.Plan, JobSearch: s.JobSearch, Taken: s.Taken, Confirm: s.Confirm, Locked: s.Locked,
 		})
 		if s.Shortfall > 0 {
 			out.Options[len(out.Options)-1].Shortfall = amountPB(s.Shortfall, factor)
@@ -895,7 +1059,7 @@ func spendingPB(options []engine.AfterlifeSpendOption) []*pb.AfterlifeSpendOptio
 	for _, o := range options {
 		out = append(out, &pb.AfterlifeSpendOption{
 			Id: o.ID, ChoiceId: o.ChoiceID, Title: o.Title, Kind: o.Kind, Price: o.Price, Affordable: o.Affordable,
-			Shortfall: o.Shortfall,
+			Shortfall: o.Shortfall, Risk: o.Risk,
 		})
 	}
 	return out
@@ -960,6 +1124,7 @@ func moneyPB(m engine.Money) *pb.Money {
 		LastYearChange: amount(m.LastYearChange), Savings: amount(m.Savings), Debt: amount(m.Debt),
 		HouseholdIncome: m.HouseholdIncome, BelowSubsistence: m.BelowSubsistence,
 		LivesWithParents: m.LivesWithParents, HouseholdNetWorth: amount(m.HouseholdNetWorth),
+		PartnerIncome: amount(m.PartnerIncome),
 		Budget: &pb.Budget{Food: amount(m.Budget.Food), Housing: amount(m.Budget.Housing),
 			Transport: amount(m.Budget.Transport), Health: amount(m.Budget.Health), Other: amount(m.Budget.Other),
 			Savings: amount(m.Budget.Savings), DebtPayment: amount(m.Budget.DebtPayment)},
@@ -973,9 +1138,10 @@ func picturePB(p *engine.Picture, afterlife *content.Afterlife) *pb.Picture {
 	out := &pb.Picture{
 		Kind: p.Kind, Setting: p.Setting, Era: p.Era, Time: p.Time, Season: p.Season, Weather: p.Weather,
 		Costume: p.Costume, Focal: p.Focal, Props: p.Props, Overlays: p.Overlays, Realm: p.Realm, Depth: int32(p.Depth), Ghostly: p.Ghostly,
+		Outfit: p.Outfit, Trade: p.Trade,
 	}
 	for _, f := range p.Figures {
-		out.Figures = append(out.Figures, &pb.ScenePerson{Role: f.Role, Age: int32(f.Age), Sex: f.Sex})
+		out.Figures = append(out.Figures, &pb.ScenePerson{Role: f.Role, Age: int32(f.Age), Sex: f.Sex, Outfit: f.Outfit})
 	}
 	if s := p.Soul; s != nil {
 		out.Soul = &pb.PictureSoul{Role: s.Role, Rank: s.Rank, RankNo: int32(s.RankNo), Ranks: int32(s.Ranks)}
@@ -1018,6 +1184,9 @@ func decisionPB(d *engine.Decision, afterlife *content.Afterlife, factor float64
 		if o := c.Offer; o != nil {
 			option.Offer = &pb.JobOffer{Id: o.ID, Name: o.Name, Pursuit: o.Pursuit, Sector: o.Sector, RankName: o.RankName,
 				Pay: amountPB(o.Pay, factor), Compared: o.Compared, PayChange: int32(o.PayChange), Reason: o.Reason}
+		}
+		if c.Prospect != nil {
+			option.Prospect = figuresPB([]engine.Figure{*c.Prospect})[0]
 		}
 		pd.Choices = append(pd.Choices, option)
 	}

@@ -60,7 +60,7 @@
           odds:
             - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
     - id: decline
-      label: "Chia buồn và giữ nguyên đạo của mình"
+      label: "Chia buồn rồi thôi, chưa muốn đổi lòng tin"
       outcomes:
         - weight: 1
           text: "Bạn ở lại giúp dọn dẹp sau buổi tang. Gia đình ông ghi nhớ nghĩa cử ấy."
@@ -87,7 +87,7 @@
             - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
         - weight: 1
           bad: true
-          text: "Bạn nghe và suy nghĩ rất lâu, nhưng cuối cùng vẫn thấy mình thuộc về đạo cũ. Bạn nói thật với ông, và ông không giận."
+          text: "Bạn nghe và suy nghĩ rất lâu, nhưng cuối cùng vẫn thấy đạo ấy chưa hợp với mình. Bạn nói thật với ông, và ông không giận."
           effects: { happiness: -1 }
           odds:
             - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
@@ -124,7 +124,7 @@
           odds:
             - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
     - id: decline
-      label: "Cùng thắp đèn nhưng giữ đạo cũ"
+      label: "Cùng thắp đèn cho vui rồi thôi"
       outcomes:
         - weight: 1
           text: "Bạn thắp một ngọn đèn nhỏ bên cửa sổ nhà mình. Hàng xóm mỉm cười khi nhìn thấy."
@@ -295,7 +295,7 @@
   sensitive: true
   title: "Nhóm đọc sách cổ"
   text: "Một người đồng nghiệp mời bạn dự nhóm đọc sách cổ của cộng đồng Do Thái. Nhóm cãi nhau rất vui về từng câu chữ, và họ muốn nghe ý kiến của bạn."
-  when: 'age >= 18 && faith != "jewish" && territory in ["uk", "usa"] && year >= 1950'
+  when: 'age >= 18 && faith != "jewish" && territory in ["uk", "usa"] && year >= 1950 && occupation != ""'
   scene: [night, desk]
   once: true
   weight: 0.4

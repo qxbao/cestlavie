@@ -14,6 +14,12 @@ const (
 	SpendGuide  = "guide"
 	SpendRank   = "rank"
 	SpendRite   = "rite"
+	// ADR 0022: Afterlife Money buys time and chances, never a route.
+	SpendStay    = "stay"    // a bribe that holds the Realm's Sentences off for `delta` years
+	SpendCleanse = "cleanse" // drops the held negative Imprint `target`
+	SpendImprint = "imprint" // buys the Imprint `target` at the Rebirth Gate
+	SpendRemit   = "remit"   // burns money back to the living lineage: each living descendant gains `delta` Wealth
+	SpendEase    = "ease"    // takes back `delta` declined rebirth Offers
 )
 
 // AfterlifeCurrency defines a Cosmology's balance and income in its own units.
@@ -92,8 +98,9 @@ func (b *Bundle) checkMoney(a *Afterlife, m *AfterlifeCurrency, bad func(error))
 		}
 		switch o.Kind {
 		case SpendGuide:
-			if to := a.Realm(o.Target); to == nil || to.Cosmology != m.ID || to.ID == o.Realm {
-				f("target must be another Realm of the same Cosmology")
+			// A guide hastens the Realm's Offer to its target (ADR 0022): it never opens a route of its own.
+			if !slices.ContainsFunc(r.Moves, func(mv Move) bool { return mv.To == o.Target && mv.Kind == MoveOffer }) {
+				f("target must be a Realm this Realm makes an Offer to")
 			}
 		case SpendGate:
 			if !slices.ContainsFunc(r.Gate, func(g GateOption) bool { return g.ID == o.Target && g.When != "" }) {
@@ -107,9 +114,35 @@ func (b *Bundle) checkMoney(a *Afterlife, m *AfterlifeCurrency, bad func(error))
 			if o.Delta == 0 || !slices.Contains(c.StatIDs(), o.Stat) || o.Stat == c.DepthStat {
 				f("needs a nonzero change to a Cosmology stat")
 			}
+		case SpendStay, SpendRemit, SpendEase:
+			if o.Delta <= 0 {
+				f("needs a positive delta (years deferred, Wealth remitted or declines taken back)")
+			}
+			if o.Kind == SpendStay && !slices.ContainsFunc(r.Moves, func(mv Move) bool { return mv.Kind == MoveSentence }) {
+				f("defers Sentences: its Realm must have one")
+			}
+		case SpendCleanse:
+			im := a.Imprint(o.Target)
+			if im == nil || im.Kind != "negative" || forcedCost(a, im.ID) {
+				f("target must be a negative Imprint that is not a forced cost (a second death, a refused potion)")
+			}
+		case SpendImprint:
+			if im := a.Imprint(o.Target); im == nil || im.Kind == "negative" || o.Target == a.EndOfWorlds.Imprint {
+				f("target must be a positive or mixed Imprint other than the Kalpa-crosser's")
+			}
 		case SpendBridge, SpendRank:
 		default:
 			f("unknown spending kind")
 		}
 	}
+}
+
+// forcedCost reports whether the Imprint is a cost no Soul may shed: a second death's mark or a refused potion's.
+func forcedCost(a *Afterlife, id string) bool {
+	for _, c := range a.Cosmologies {
+		if c.SecondDeathImprint == id || c.Potion != nil && c.Potion.Refuse.Imprint == id {
+			return true
+		}
+	}
+	return false
 }

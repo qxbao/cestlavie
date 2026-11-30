@@ -104,6 +104,50 @@ type KinConfig struct {
 	Remembrance   RemembranceConfig   `yaml:"remembrance"`
 	Twins         KinTwins            `yaml:"twins"`
 	Names         KinNames            `yaml:"names"`
+	// Illness lets a Figure's death come after a last illness instead of without warning (optional).
+	Illness *FigureIllness `yaml:"illness"`
+	// Friends caps the friends a Life keeps (ADR 0023); zero Max keeps every friend.
+	Friends KinFriends `yaml:"friends"`
+	// DeathCards plans a card for the year after a Figure of the role dies (the spouse: widowhood), so the Life's
+	// state follows the death instead of waiting for a random draw (2026-11-30 playtest: widowhood came 20 years
+	// late; a measure found 18% of widowed Lives never met the card).
+	DeathCards map[string]string `yaml:"death_cards"`
+}
+
+// KinFriends is life.yml `figures.kin.friends`: a new friend past Max turns the faintest friend into an old friend,
+// and so does FadeAfter years without contact at the floor of attachment.
+type KinFriends struct {
+	Max       int `yaml:"max"`
+	FadeAfter int `yaml:"fade_after"`
+}
+
+// FigureIllness is life.yml `figures.kin.illness`: when the yearly death draw takes a Figure, a share of those
+// deaths (by the Figure's age) becomes a last illness instead, and the Figure dies one of Years later. The Life is
+// told when the illness begins (Onset, or OnsetAs for the role), cards read `kin.ill.<role>`, and the grief at the
+// death is multiplied by GriefMult, since the loss was seen coming.
+type FigureIllness struct {
+	Shares    []FigureIllnessShare `yaml:"shares"` // ascending by from_age; the last row at or below the age applies
+	Years     []int                `yaml:"years"`  // years from the onset to the death, one drawn
+	GriefMult float64              `yaml:"grief_mult"`
+	Onset     string               `yaml:"onset"`    // the line when the illness begins; {name} is replaced
+	OnsetAs   map[string]string    `yaml:"onset_as"` // per role; a role without one uses Onset
+}
+
+// FigureIllnessShare is the share of the deaths of Figures from FromAge on that come after a last illness.
+type FigureIllnessShare struct {
+	FromAge int     `yaml:"from_age"`
+	Share   float64 `yaml:"share"`
+}
+
+// ShareAt is the share of deaths at age that come after a last illness.
+func (f *FigureIllness) ShareAt(age int) float64 {
+	share := 0.0
+	for _, r := range f.Shares {
+		if age >= r.FromAge {
+			share = r.Share
+		}
+	}
+	return share
 }
 
 // KinEnv is the `kin` map of Env: who the Life is close to and who it is estranged from, by role (and "parent" for
@@ -113,6 +157,11 @@ type KinEnv struct {
 	Estranged map[string]int `expr:"estranged"` // living Figures the Life has turned away from
 	Friend    int            `expr:"friend"`    // close friends who could become a partner now
 	Best      int            `expr:"best"`      // living best friends
+	Ill       map[string]int `expr:"ill"`       // living Figures in their last illness (figures.kin.illness)
+	Baby      int            `expr:"baby"`      // living brothers and sisters aged two or less (a new baby at home)
+	// Eldest is the age of the eldest living child (-1 without one): a first school day, a child moving out or
+	// grandchildren read it rather than the parent's age (2026-11-30 playtest: a child of one went to school).
+	Eldest int `expr:"eldest"`
 }
 
 // KinHook is the `kin` hook of an outcome or a Moment: it changes the attachment of the closest living Figure of a role.
@@ -195,6 +244,26 @@ func (b *Bundle) checkKin(k *KinConfig, bad func(string, ...any)) {
 	for role, w := range g.Weights {
 		if role != "default" && !slices.Contains(Roles, role) || w < 0 {
 			bad("figures.kin.grief.weights[%s] is invalid", role)
+		}
+	}
+	if il := k.Illness; il != nil {
+		if len(il.Shares) == 0 || len(il.Years) == 0 || il.GriefMult < 0 || il.GriefMult > 1 || !strings.Contains(il.Onset, "{name}") {
+			bad("figures.kin.illness needs shares, years, a grief_mult in [0,1] and an onset line with {name}")
+		}
+		for i, r := range il.Shares {
+			if r.Share < 0 || r.Share > 1 || r.FromAge < 0 || i > 0 && r.FromAge <= il.Shares[i-1].FromAge {
+				bad("figures.kin.illness.shares[%d] is invalid (share in [0,1], from_age ascending)", i)
+			}
+		}
+		for _, y := range il.Years {
+			if y < 1 || y > 5 {
+				bad("figures.kin.illness.years: %d is outside [1,5]", y)
+			}
+		}
+		for role, t := range il.OnsetAs {
+			if !slices.Contains(Roles, role) || !strings.Contains(t, "{name}") {
+				bad("figures.kin.illness.onset_as[%s] needs a known role and a {name} placeholder", role)
+			}
 		}
 	}
 	rm := k.Remembrance

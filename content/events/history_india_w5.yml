@@ -357,7 +357,7 @@
   scene: [city, desk]
   title: "Tờ chỉ tiêu cuối tháng"
   text: "Cơ quan bạn nhận một tờ chỉ tiêu về kế hoạch hóa gia đình phải báo cáo vào cuối tháng. Mọi người đẩy tờ giấy qua lại trên bàn, chưa ai muốn ký."
-  when: 'year >= 1976 && year <= 1977 && age >= 24 && age <= 55 && polity == "republic_of_india"'
+  when: 'year >= 1976 && year <= 1977 && age >= 24 && age <= 55 && polity == "republic_of_india" && occupation != ""'
   weight: 6
   once: true
   choices:
@@ -869,13 +869,13 @@
   brief: india/2000-2025
   scene: [city, day]
   title: "Lần đầu bấm nút"
-  text: "Đây là lần đầu bạn đủ tuổi đi bầu. Máy bỏ phiếu phát ra một tiếng bíp, còn một khung nhỏ cho thấy tờ giấy đối chiếu trong vài giây."
+  text: "Lần đầu bạn đủ tuổi đi bầu. Ngón tay vừa bấm nút, máy bỏ phiếu kêu một tiếng bíp, ô kính nhỏ hiện ra tờ giấy đối chiếu vài giây rồi tắt."
   when: 'year == 2019 && age >= 18 && age <= 21 && polity == "republic_of_india"'
   weight: 10
   once: true
   outcomes:
     - weight: 1
-      text: "Khi ra khỏi buồng, bạn giơ ngón tay có vệt mực lên cho cả nhà thấy. Mẹ chụp lại bằng chiếc điện thoại cũ."
+      text: "Bước ra khỏi buồng phiếu, bạn giơ ngón tay còn vệt mực cho cả nhà xem. Mẹ nhìn vệt mực ấy hồi lâu rồi mỉm cười."
       effects: { happiness: 2, knowledge: 1 }
 
 - id: hist_in_w5_aadhaar_camp

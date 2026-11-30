@@ -8,10 +8,12 @@
 @import "@fontsource/alegreya/vietnamese-400.css";
 @import "@fontsource/alegreya/vietnamese-500.css";
 @import "@fontsource/alegreya/vietnamese-700.css";
+@import "@fontsource/alegreya/vietnamese-800.css";
 @import "@fontsource/alegreya/vietnamese-400-italic.css";
 @import "@fontsource/alegreya/latin-400.css";
 @import "@fontsource/alegreya/latin-500.css";
 @import "@fontsource/alegreya/latin-700.css";
+@import "@fontsource/alegreya/latin-800.css";
 @import "@fontsource/alegreya/latin-400-italic.css";
 @import "@fontsource/vt323/vietnamese-400.css";
 @import "@fontsource/vt323/latin-400.css";
@@ -88,13 +90,38 @@
 .game-shell[data-realm-light="hell"] { --skin-glow: var(--color-realm-hell); }
 .game-shell[data-realm-light="heaven"] { --skin-glow: var(--color-realm-heaven); }
 
+/* Calmer motion (readingPreferences.tsx): the system setting until the player picks one in the "⋯" menu. */
 @media (prefers-reduced-motion: reduce) {
-  .game-shell *, .game-shell *::before, .game-shell *::after {
+  :root:not([data-motion="full"]) *, :root:not([data-motion="full"]) *::before, :root:not([data-motion="full"]) *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
 }
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Text size: only the text that is read grows (the record, the scene caption, decision text and choices, spend
+   rows); the HUD, buttons, tabs and headings keep their size, so the layout holds at 375 px. Each of those rules
+   multiplies its size by --reading-scale. */
+:root { --reading-scale: 1; }
+:root[data-text-size="large"] { --reading-scale: 1.12; }
+:root[data-text-size="larger"] { --reading-scale: 1.25; }
+
+/* "Chữ dễ đọc": Lexend for every face (the serif display, the pixel digits and the body), upright, a little looser. */
+:root[data-font="legible"] {
+  --font-sans: "Lexend", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Lexend", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-pixel: "Lexend", "Be Vietnam Pro", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  word-spacing: 0.04em;
+}
+:root[data-font="legible"] body { line-height: 1.6; }
+:root[data-font="legible"] *, :root[data-font="legible"] *::before { font-style: normal !important; }
 
 @theme {
   --color-page-background: light-dark(#fbf9f6, #171310);
@@ -121,6 +148,12 @@
     radial-gradient(ellipse at 20% 0%, light-dark(var(--color-paper-sheen), #1c1410) 0%, transparent 60%),
     var(--skin-surface);
   color: var(--skin-fg);
+}
+
+/* Alegreya draws old-style figures, whose zero reads as an "o" in amounts ("0 Đồng obol"); lining figures
+   everywhere keep numbers legible (inherited by every element). */
+:root {
+  font-variant-numeric: lining-nums;
 }
 
 :root[data-theme="light"] {
@@ -284,6 +317,19 @@
 }
 [aria-pressed="true"] > .menu-switch { background: var(--skin-accent); }
 [aria-pressed="true"] > .menu-switch::after { transform: translateX(0.9rem); background: var(--skin-accent-fg); }
+/* The text-size row: three "A"s of growing size, the chosen one filled. */
+.menu-steps { display: inline-flex; gap: 0.25rem; }
+.menu-step {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--skin-fg) 20%, transparent); color: var(--skin-fg);
+}
+.menu-step:hover { background: color-mix(in srgb, var(--skin-fg) 8%, transparent); }
+.menu-step:focus-visible { outline: 2px solid var(--skin-accent); outline-offset: 1px; }
+.menu-step[aria-pressed="true"] { background: var(--skin-accent); border-color: var(--skin-accent); color: var(--skin-accent-fg); }
+.menu-step-glyph { font-weight: 600; line-height: 1; }
+.menu-step-normal { font-size: 0.75rem; }
+.menu-step-large { font-size: 0.95rem; }
+.menu-step-larger { font-size: 1.25rem; }
 
 /* No field ever spills out of its box: selects and inputs shrink with their container. */
 .game-shell select,
@@ -304,3 +350,25 @@
 .life-map-year[data-expected="true"] { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--skin-fg) 70%, transparent); }
 .life-map-year[data-now="true"] { box-shadow: inset 0 0 0 2px var(--color-son); }
 .life-map-swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; }
+
+/* The Cycle map ("Dấu chân luân hồi", CycleMap.tsx): a Territory × period grid, Faith and Realm chips. A met cell or
+   chip is filled with the accent; the rarest unmet cell is outlined. */
+.cycle-heading { font-size: 0.8125rem; font-weight: 600; color: var(--skin-fg-2); margin-bottom: 0.375rem; }
+.cycle-rarest { font-family: var(--font-display); font-style: italic; font-size: calc(1rem * var(--reading-scale)); line-height: 1.45; }
+.cycle-grid-scroll { overflow-x: auto; }
+.cycle-grid { border-collapse: separate; border-spacing: 2px; font-size: 0.6875rem; }
+.cycle-grid th { font-weight: 500; color: var(--skin-fg-2); text-align: left; padding: 0 0.25rem 0 0; white-space: nowrap; }
+.cycle-grid thead th { text-align: center; padding: 0 0 0.125rem; }
+.cycle-grid td {
+  width: 1.75rem; height: 1.4rem; text-align: center; border-radius: 4px; font-weight: 600;
+  background: color-mix(in srgb, var(--skin-fg) 7%, transparent);
+}
+.cycle-grid td.cycle-met { background: var(--skin-accent); color: var(--skin-accent-fg); }
+.cycle-grid td.cycle-rarest-cell { box-shadow: inset 0 0 0 1.5px var(--skin-accent); color: var(--skin-accent); }
+.cycle-chips { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.cycle-chip {
+  border-radius: 999px; padding: 0.125rem 0.5rem; font-size: 0.75rem; color: var(--skin-fg-2);
+  border: 1px solid color-mix(in srgb, var(--skin-fg) 14%, transparent);
+}
+.cycle-chip.cycle-met { background: color-mix(in srgb, var(--skin-accent) 18%, transparent); border-color: var(--skin-accent); color: var(--skin-fg); }
+.cycle-unmet > summary { cursor: pointer; margin-top: 0.25rem; font-size: 0.75rem; color: var(--skin-fg-2); }

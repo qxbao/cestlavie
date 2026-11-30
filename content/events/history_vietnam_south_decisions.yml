@@ -770,8 +770,9 @@
   brief: vietnam_south/2000-2025
   scene: [village, day]
   title: "Ao tôm cạnh ruộng"
-  text: "Nhiều nhà quanh đây chuyển sang nuôi thủy sản theo thị trường. Một người họ hàng khuyên bạn đào ao cạnh ruộng lúa và vay thêm tiền."
-  when: 'year >= 2005 && year <= 2025 && age >= 25 && age <= 60 && polity == "srv"'
+  text: "Nhiều nhà quanh đây chuyển sang nuôi thủy sản theo thị trường. Một người họ hàng khuyên bạn đào ao trên phần ruộng của nhà và vay thêm tiền."
+  # It speaks of the family's paddy: a Life in the countryside (the playtest met it in town, with no field at all).
+  when: 'year >= 2005 && year <= 2025 && age >= 25 && age <= 60 && polity == "srv" && residence == "rural"'
   weight: 8
   once: true
   choices:
@@ -877,7 +878,7 @@
   scene: [city, desk]
   title: "Đồng lương gửi về quê"
   text: "Bạn làm công nhân ở Thành phố Hồ Chí Minh, xa nhà ở đồng bằng. Cuối tháng lương về, nhà ở quê gọi báo cần sửa mái."
-  when: 'year >= 2000 && year <= 2012 && age >= 20 && age <= 40 && polity == "srv"'
+  when: 'year >= 2000 && year <= 2012 && age >= 20 && age <= 40 && polity == "srv" && residence == "urban" && occupation in ["line_worker", "loom_worker", "mill_worker", "brickmaker", "smith", "dock_worker"]'
   weight: 8
   once: true
   choices:
@@ -981,7 +982,7 @@
   scene: [city, market_stall]
   title: "Quán cơm trong hẻm"
   text: "Quán cơm hộ gia đình của bạn có thêm khách trưa. Muốn bán thêm cần đặt bàn ra lối đi chung của hẻm."
-  when: 'year >= 2000 && year <= 2025 && age >= 25 && age <= 66 && polity == "srv"'
+  when: 'year >= 2000 && year <= 2025 && age >= 25 && age <= 66 && polity == "srv" && (occupation in ["cook", "innkeeper"] || businesses["cafe"])'
   weight: 8
   once: true
   choices:
@@ -1657,7 +1658,7 @@
   scene: [city, day]
   title: "Đi chung xe buổi sáng"
   text: "Một đồng nghiệp ở gần nhà đề nghị đi chung xe máy mỗi sáng cho đỡ tốn xăng và đỡ kẹt xe. Bạn quen đi một mình."
-  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 55 && polity == "srv"'
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 55 && polity == "srv" && occupation != ""'
   weight: 8
   once: true
   choices:
@@ -1679,7 +1680,7 @@
   scene: [city, night]
   title: "Ca tối kết thúc muộn"
   text: "Ca tối của bạn kết thúc sau giờ tàu cuối. Một đồng nghiệp trẻ không có xe và chưa quen đường về."
-  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 60 && polity == "srv"'
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 60 && polity == "srv" && occupation != ""'
   weight: 8
   once: true
   choices:

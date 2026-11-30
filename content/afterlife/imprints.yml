@@ -6,6 +6,9 @@ imprints:
     name: Hồn vỡ
     text: Hồn bạn từng vỡ một lần. Ký ức tiền kiếp tan sạch, thân thể sinh ra cũng yếu ớt.
     kind: negative
+    hint: Chết lần thứ hai ở Hậu kiếp.
+    pickable: false
+    mortality: 15
     lives: 3
     start: { health: -30, happiness: -10 }
     wipe_memory: true
@@ -13,12 +16,17 @@ imprints:
     name: Vết hằn khổ đau
     text: Những tháng ngày chịu khổ vẫn hằn trong lòng bạn, kiếp nào cũng vậy.
     kind: negative
+    hint: Đầu thai từ một tầng địa ngục, hoặc bị lật đổ khỏi ngai ở cõi sau.
+    mortality: 5
     lives: 2
     start: { happiness: -12, health: -5 }
   - id: oath
     name: Lời thề cũ
     text: Lời thề từ kiếp trước thúc bạn dốc sức học hành, nhưng cũng đè nặng trong lòng.
     kind: mixed
+    hint: Chọn đầu thai vào nhà khoa bảng ở Cửa luân hồi của Thập Điện.
+    card_weights: { "pursuit:study": 30, "scene:desk": 20 }
+    skill_growth: { scholarship: 20 }
     lives: 2
     start: { knowledge: 10, happiness: -8 }
     skills: { scholarship: 8 }
@@ -26,24 +34,41 @@ imprints:
     name: Phúc ấm
     text: Phúc đức từ cõi cũ vẫn che chở cho bạn.
     kind: positive
+    hint: Đầu thai từ cõi tổ tiên hay Vườn Địa Đàng, hoặc chọn một mái nhà nhân hậu ở Cửa luân hồi.
+    gate_options:
+      - id: blessing_home
+        label: Một gia đình nền nếp, có của ăn của để ở Hà Nội
+        cost_text: Cái giá là những kỳ vọng nặng trĩu về chuyện học hành.
+        years: [1990, 2025]
+        territories: [vietnam_north]
+        start: { happiness: -2 }
+    mortality: -10
     lives: 2
     start: { health: 8, relations: 6 }
   - id: unquenched_memory
     name: Ký ức không nguôi
     text: Bạn đã không uống canh Mạnh Bà. Những gương mặt cũ vẫn theo bạn qua kiếp mới, vừa là chỗ nương tựa vừa là nỗi day dứt.
     kind: mixed
+    hint: Từ chối bát canh của Mạnh Bà bên cầu Nại Hà.
+    card_weights: { anomaly: 100 }
     lives: 2
     start: { knowledge: 6, happiness: -10 }
   - id: hungry_gnaw
     name: Cơn đói cũ
     text: Cơn đói cõi ngạ quỷ vẫn âm ỉ gặm nhấm. Mâm cơm đầy trước mặt mà bạn vẫn chẳng thấy no.
     kind: negative
+    hint: Đầu thai từ cõi ngạ quỷ.
+    card_weights: { "scene:famine": 50 }
     lives: 2
     start: { money: -0.6, happiness: -6 }
   - id: asura_fury
     name: Chiến ý
     text: Tiếng trống trận cõi A-tu-la vẫn dội trong huyết quản. Bạn mạnh mẽ hơn, nhưng cũng dễ nổi nóng.
     kind: mixed
+    hint: Đầu thai từ cõi A-tu-la hoặc Patala.
+    card_weights: { "pursuit:military": 40, "scene:rifle": 30 }
+    skill_growth: { combat: 25 }
+    heat: 15
     lives: 2
     start: { health: 4, relations: -8 }
     skills: { combat: 8 }
@@ -51,24 +76,34 @@ imprints:
     name: Bản năng loài vật
     text: Kiếp thú để lại cho bạn bản năng nhạy bén, nhưng đầu óc có phần chậm chạp.
     kind: mixed
+    hint: Đầu thai sau một kiếp súc sinh.
+    card_weights: { "scene:village": 20 }
+    skill_growth: { stealth: 20 }
     lives: 1
     start: { health: 6, knowledge: -6 }
   - id: heavenly_grace
     name: Thiên ân
     text: Ánh sáng Thiên Đình vẫn còn vương lại; người đời dễ mến bạn mà chẳng hiểu vì sao.
     kind: positive
+    hint: Đầu thai từ Thiên Đình, Jannah hoặc Svarga.
+    card_weights: { "pursuit:healer": 30 }
+    skill_growth: { persuasion: 15 }
     lives: 2
     start: { happiness: 8, relations: 6 }
   - id: grievance
     name: Oan khuất
     text: Rời cõi tạm quá sớm hoặc quá oan, nỗi ấm ức ấy theo bạn sang kiếp mới, hóa thành một thứ nghị lực lạ lùng.
     kind: mixed
+    hint: Chết oan rồi đầu thai từ Uổng Tử Thành hay Pretaloka.
+    mortality: -5
     lives: 2
     start: { happiness: -6, health: 6 }
   - id: homesick
     name: Nỗi nhớ quê
     text: Từng đứng trên Vọng Hương Đài ngóng về nhà, bạn mang theo nỗi nhớ ấy sang kiếp mới, biết trân trọng người bên cạnh hơn.
     kind: mixed
+    hint: Lên Vọng Hương Đài nhìn về quê nhà rồi đầu thai từ đó.
+    temperament: steadfast
     lives: 2
     start: { relations: 8, happiness: -4 }
 
@@ -77,5 +112,9 @@ imprints:
     name: Kẻ vượt đại kiếp
     text: Bạn đã bước qua ngày ba cõi sụp đổ để sang một vòng thế giới mới. Ký ức về thế giới đã mất vẫn bám theo, khiến bạn thấu hiểu hơn người đồng trang lứa nhưng cũng thêm lẻ loi.
     kind: mixed
+    hint: Bước qua ngày Diệt vong tam giới để sang một Đại kiếp mới.
+    card_weights: { anomaly: 60 }
+    pickable: false
+    skill_growth: { scholarship: 10 }
     lives: 3
     start: { knowledge: 8, happiness: -5 }

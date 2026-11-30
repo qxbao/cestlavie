@@ -28,6 +28,31 @@
         "next": { "type": "string", "description": "the step it leads to; empty completes the quest" }
       }
     },
+    "move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["to", "kind", "text"],
+      "properties": {
+        "to": { "type": "string", "description": "another Realm of the same Cosmology" },
+        "kind": { "enum": ["sentence", "offer"] },
+        "when": { "type": "string", "description": "expr-lang over the Soul; required for a Sentence" },
+        "every": { "type": "integer", "minimum": 0, "description": "Offers: years between two asks (10)" },
+        "after": { "type": "integer", "minimum": 0, "description": "Offers: years in the Realm before the first ask (0)" },
+        "text": { "type": "string", "description": "the line of a Sentence, or the text of an Offer's card" },
+        "label": { "type": "string", "description": "Offers: the accept button" }
+      }
+    },
+    "abideOffer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "properties": {
+        "when": { "type": "string" },
+        "every": { "type": "integer", "minimum": 0 },
+        "after": { "type": "integer", "minimum": 0 },
+        "label": { "type": "string" }
+      }
+    },
     "rankPursuit": {
       "type": "object",
       "additionalProperties": false,
@@ -40,9 +65,6 @@
         "paid": { "type": "boolean" },
         "growth": { "type": "object", "additionalProperties": { "type": "integer" } },
         "meets": { "type": "array", "items": { "type": "object" } },
-        "to": { "type": "string" },
-        "gate": { "type": "boolean" },
-        "abide": { "type": "boolean", "description": "Abiding on the throne: only a top rank can" },
         "summary": { "type": "string", "description": "optional one line for the picker (derived when absent)" },
         "locked": { "type": "string", "description": "optional reason shown while shut (derived from `when` when absent)" }
       }
@@ -60,7 +82,9 @@
       "additionalProperties": false,
       "required": [
         "judgment_title", "judgment_continue", "dissolution_title", "dissolution",
-        "gate_title", "gate_text", "gate_stay", "imprint_title", "imprint_text"
+        "gate_title", "gate_text", "gate_stay", "imprint_title", "imprint_text",
+        "rebirth_title", "rebirth_text", "rebirth_accept", "rebirth_count", "rebirth_forced",
+        "offer_decline", "offer_declined", "abide_title", "return_text", "return_label"
       ],
       "properties": {
         "judgment_title": { "type": "string" },
@@ -68,6 +92,19 @@
         "dissolution_title": { "type": "string" },
         "dissolution": { "type": "string" },
         "gate_title": { "type": "string" },
+        "rebirth_title": { "type": "string" },
+        "rebirth_text": { "type": "string" },
+        "rebirth_accept": { "type": "string" },
+        "rebirth_count": { "type": "string", "description": "two %d: declines so far, the limit" },
+        "rebirth_final": { "type": "string", "description": "optional: replaces rebirth_count on the last Offer that may still be declined" },
+        "rebirth_wait": { "type": "string", "description": "under the stay choice of a rebirth Offer; %d: years to the next one" },
+        "rebirth_last": { "type": "string", "description": "under the stay choice when the End of the Three Worlds comes before the next Offer" },
+        "rebirth_forced": { "type": "string" },
+        "offer_decline": { "type": "string" },
+        "offer_declined": { "type": "string" },
+        "abide_title": { "type": "string" },
+        "return_text": { "type": "string", "description": "%s: the Role's Realm" },
+        "return_label": { "type": "string" },
         "gate_text": { "type": "string" },
         "gate_stay": { "type": "string" },
         "imprint_title": { "type": "string" },
@@ -101,6 +138,12 @@
           "second_death_text": { "type": "string" },
           "gate_text": { "type": "string" },
           "second_death_imprint": { "type": "string", "description": "id of a negative Imprint" },
+          "grades": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "the Afterlife Record's grades (ADR 0022): conditions over soul.*, realm, year, role and peak (the highest rank reached); neither = low; absent = middle",
+            "properties": { "high": { "type": "string" }, "middle": { "type": "string" } }
+          },
           "potion": {
             "type": "object",
             "additionalProperties": false,
@@ -162,7 +205,7 @@
                 "scene": { "$ref": "#/definitions/cardScene" },
                 "title": { "type": "string", "minLength": 1 },
                 "realm": { "type": "string" },
-                "kind": { "enum": ["bribe", "bridge", "gate", "potion", "guide", "rank", "rite"] },
+                "kind": { "enum": ["bribe", "bridge", "gate", "potion", "guide", "rank", "rite", "stay", "cleanse", "imprint", "remit", "ease"] },
                 "target": { "type": "string" },
                 "price": { "type": "integer", "minimum": 1 },
                 "chance": { "type": "integer", "minimum": 1, "maximum": 99 },
@@ -189,7 +232,24 @@
           "text": { "type": "string" },
           "imprint": { "type": "string", "description": "the mark left on a Soul reborn from this Realm" },
           "depth": { "type": "integer", "minimum": 0, "description": "level of the Realm in its Cosmology (e.g. 1–18 of the hell levels); 0 = not layered" },
-          "abide_text": { "type": "string", "description": "shown when a Soul leaves the Cycle from this Realm; a Realm Pursuit with `abide` needs it and a `when`" },
+          "abide_text": { "type": "string", "description": "shown when a Soul accepts the Offer to Abide from this Realm (abide)" },
+          "moves": {
+            "type": "array",
+            "description": "ADR 0022: the Sentences (moved at once) and Offers (asked, may be declined) to other Realms of the Cosmology",
+            "items": { "$ref": "#/definitions/move" }
+          },
+          "rebirth": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "when the Realm offers rebirth: once `when` holds, no earlier than `after` Afterlife years (5), then every `every` years (10); after `refusals` declines (5) the Gate is forced",
+            "properties": {
+              "when": { "type": "string" },
+              "after": { "type": "integer", "minimum": 0 },
+              "every": { "type": "integer", "minimum": 0 },
+              "refusals": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "abide": { "$ref": "#/definitions/abideOffer" },
           "pursuits": {
             "type": "array",
             "items": {
@@ -212,9 +272,6 @@
                     "properties": { "role": { "type": "string" }, "chance": { "type": "number", "minimum": 0, "maximum": 1 } }
                   }
                 },
-                "to": { "type": "string", "description": "travel to another Realm of the same Cosmology" },
-                "gate": { "type": "boolean", "description": "opens the Rebirth Gate" },
-                "abide": { "type": "boolean", "description": "only a Pursuit of a top rank (see roles) can Abide" },
                 "summary": { "type": "string", "description": "optional one line for the picker (derived when absent)" },
                 "locked": { "type": "string", "description": "optional reason shown while shut (derived from `when` when absent)" }
               }
@@ -222,7 +279,7 @@
           },
           "gate_options": {
             "type": "array",
-            "description": "at least two options without `when`; the ones whose `when` holds are the better ones; at most three are offered",
+            "description": "at least two low options without `when`; a Gate offers those of the Afterlife Record's grade and below whose `when` holds, best grade first: 3 at high, 2 at middle, 1 at low (ADR 0022)",
             "items": {
               "type": "object",
               "additionalProperties": false,
@@ -235,7 +292,12 @@
                 "years": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
                 "territories": { "type": "array", "items": { "type": "string" } },
                 "start": { "$ref": "#/definitions/lifeEffects" },
-                "imprint": { "type": "string" }
+                "imprint": { "type": "string" },
+                "grade": { "enum": ["low", "middle", "high"], "description": "the lowest Record grade offered it (low)" },
+                "standing": { "enum": ["free", "slave", "serf", "caste", "persecuted"], "description": "the next Life's Birth Standing, where the Territory-year has it" },
+                "temperament": { "enum": ["calm", "curious", "outgoing", "steadfast", "cautious", "impetuous"] },
+                "gifts": { "type": "array", "items": { "type": "string" }, "description": "Skills added to the drawn Gifts" },
+                "skills": { "type": "object", "additionalProperties": { "type": "integer" } }
               }
             }
           }
@@ -272,25 +334,27 @@
           "cosmology": { "type": "string" },
           "name": { "type": "string" },
           "text": { "type": "string", "description": "shown when the Soul takes the Role up" },
-          "realm": { "type": "string", "description": "the Role's own Realm (travel right own)" },
+          "realm": { "type": "string", "description": "the Role's own Realm (its home; an errand Offer takes the Soul away from it)" },
           "entry": { "type": "string", "description": "expr-lang over the Judgment: faith, devotion, deeds.<kind>, age, realm. The first Role of the Cosmology that holds takes the Soul in" },
           "ranks": {
             "type": "array",
             "minItems": 2,
-            "description": "bottom first; every rank but the top has promote, the top rank is a reign and needs an abide Pursuit",
+            "description": "bottom first; every rank but the top has promote, the top rank is a reign and needs an abide Offer",
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["id", "name", "text", "travel"],
+              "required": ["id", "name", "text"],
               "properties": {
                 "id": { "type": "string" },
                 "name": { "type": "string" },
                 "text": { "type": "string" },
-                "travel": { "type": "array", "items": { "enum": ["own", "cosmology", "mortal"] } },
+                "travel": { "type": "array", "items": { "enum": ["mortal"] }, "description": "mortal: crossings into the mortal world" },
                 "growth": { "type": "object", "additionalProperties": { "type": "integer" } },
                 "promote": { "type": "string", "description": "expr-lang over the Soul: soul.<stat>, year (the Afterlife year), realm" },
                 "demote": { "type": "string" },
-                "pursuits": { "type": "array", "items": { "$ref": "#/definitions/rankPursuit" } }
+                "pursuits": { "type": "array", "items": { "$ref": "#/definitions/rankPursuit" } },
+                "offers": { "type": "array", "items": { "$ref": "#/definitions/move" }, "description": "the rank's errands to other Realms (kind: offer), keeping the Role" },
+                "abide": { "$ref": "#/definitions/abideOffer", "description": "the top rank's Offer to Abide on the throne (required there)" }
               }
             }
           },

@@ -15,6 +15,10 @@ const (
 	kinNameStream = 18 // mix salt of the redraws of a clashing name
 	kinTwinStream = 19 // mix salt of the twin draws
 	kinRememberAt = 20 // mix salt of the choice of a remembrance offset and line
+	// figureIllStream is the mix salt of the draws that turn a Figure's death into a last illness.
+	figureIllStream = 21
+	// youngerSiblingStream is the mix salt of the yearly draw of a younger brother or sister.
+	youngerSiblingStream = 22
 )
 
 // remembrance is a line scheduled for a year after a close Figure died.
@@ -67,8 +71,8 @@ func (l *Life) kinDrift(f *Figure, focus string, apart map[string]bool) {
 }
 
 // grief is the Happiness and Relations lost when the Figure dies: (attachment/AttachmentDiv + years known/YearsDiv)
-// × the weight of the role, softer for a Figure who died after a long life, heavier for a best friend. Zeros when
-// the death is not felt.
+// × the weight of the role, softer for a Figure who died after a long life or a last illness, heavier for a best
+// friend. Zeros when the death is not felt.
 func (l *Life) grief(f Figure) (happiness, relations int) {
 	g := &l.c.Life.Figures.Kin.Grief
 	if g.AttachmentDiv == 0 || f.Attachment < g.MinAttachment {
@@ -88,6 +92,9 @@ func (l *Life) grief(f Figure) (happiness, relations int) {
 	}
 	if g.LongLifeAge > 0 && f.Age >= g.LongLifeAge {
 		points *= g.LongLifeMult
+	}
+	if il := l.c.Life.Figures.Kin.Illness; il != nil && f.IllUntil > 0 { // the loss was seen coming
+		points *= il.GriefMult
 	}
 	lost := max(0, min(g.Max, int(points+0.5)))
 	if lost == 0 {
@@ -215,13 +222,7 @@ func (l *Life) friendBecomesPartner() {
 	if l.hasAlive(content.RolePartner) || l.hasAlive(content.RoleSpouse) {
 		return
 	}
-	pick := -1
-	for i, f := range l.figures {
-		if l.fitsAsPartner(f) && (pick < 0 || f.Attachment > l.figures[pick].Attachment) {
-			pick = i
-		}
-	}
-	if pick >= 0 {
+	if pick := l.friendPartnerPick(); pick >= 0 {
 		f := &l.figures[pick]
 		f.Role = content.RolePartner
 		f.Attachment = min(100, f.Attachment+l.c.Life.Figures.Kin.FriendPartner.Bonus)
@@ -229,13 +230,27 @@ func (l *Life) friendBecomesPartner() {
 	}
 }
 
+// friendPartnerPick is the index of the closest friend who fits as the partner (-1 if none).
+func (l *Life) friendPartnerPick() int {
+	pick := -1
+	for i, f := range l.figures {
+		if l.fitsAsPartner(f) && (pick < 0 || f.Attachment > l.figures[pick].Attachment) {
+			pick = i
+		}
+	}
+	return pick
+}
+
 // kinEnv counts who the Life is close to and estranged from, by role (mother and father also as "parent").
 func (l *Life) kinEnv() content.KinEnv {
 	k := &l.c.Life.Figures.Kin
-	env := content.KinEnv{Close: map[string]int{}, Estranged: map[string]int{}}
+	env := content.KinEnv{Close: map[string]int{}, Estranged: map[string]int{}, Ill: map[string]int{}, Eldest: -1}
 	for _, f := range l.figures {
 		if !f.Alive {
 			continue
+		}
+		if f.Role == content.RoleChild {
+			env.Eldest = max(env.Eldest, f.Age)
 		}
 		bump := func(m map[string]int) {
 			m[f.Role]++
@@ -249,8 +264,14 @@ func (l *Life) kinEnv() content.KinEnv {
 		if f.Estranged {
 			bump(env.Estranged)
 		}
+		if f.IllUntil > 0 {
+			bump(env.Ill)
+		}
 		if f.BestOf != "" {
 			env.Best++
+		}
+		if f.Role == content.RoleSibling && f.Age <= 2 && !f.Twin {
+			env.Baby++
 		}
 		if l.fitsAsPartner(f) {
 			env.Friend++
@@ -331,6 +352,12 @@ func (l *Life) nameTaken(given string) bool {
 		return f.Alive && (f.Role == content.RoleSibling || f.Role == content.RoleChild || isParent(f.Role)) &&
 			namesClash(f.BirthName.Given, given, near)
 	})
+}
+
+// displayTaken reports whether a full name is the Life's own or any Figure's, living or dead.
+func (l *Life) displayTaken(display string) bool {
+	return display == l.identity.Name || display == l.identity.BirthName.Display ||
+		slices.ContainsFunc(l.figures, func(f Figure) bool { return f.Name == display || f.BirthName.Display == display })
 }
 
 func isParent(role string) bool { return role == content.RoleMother || role == content.RoleFather }

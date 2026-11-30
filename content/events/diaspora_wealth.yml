@@ -1,0 +1,640 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# A rich Life living abroad and its tie to home: remittances, a house or a school in the home village, the home
+# country's opening to investors from the diaspora, being cheated or tangled in red tape, buying property at home, a
+# land dispute, honours, children who do not speak the home language, a grave at home. Vietnam (Việt kiều) first, then
+# China (Hoa kiều) and India (kiều dân Ấn). Every card needs `abroad`, the Territory of birth (`origin`), a Wealth
+# threshold (Wealth is read in the country where the Life lives, so these are the well-off of that country) and a
+# year window that matches the history: Vietnam's Foreign Investment Law of December 1987, the Land Law of 1993,
+# Politburo Resolution 36 of 2004 on work with Vietnamese abroad, the Housing Law of 2005 and the housing rules
+# that followed; China's equity joint venture law of 1979 and the special economic zones of 1980; India's
+# liberalisation of 1991. Draft: only a human approves.
+
+# --- Vietnam: family -----------------------------------------------------------------------------------------------
+- id: dw_vn_remit_parents
+  status: reviewed
+  title: "Gửi tiền về cho người lớn trong nhà"
+  text: "Thư nhà kể người lớn tuổi trong nhà đã yếu, mái nhà dột mỗi mùa mưa, thuốc men tốn hơn trước. Hồi bạn đi, người nhà không đòi gì cả. Giờ trong họ, bạn là người có của nhất."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1980 && age >= 25 && wealth >= 65 && (alive.mother > 0 || alive.father > 0)'
+  scene: [envelope, ledger]
+  weight: 3
+  once: true
+  choices:
+    - id: monthly
+      label: "Gửi tiền đều đặn mỗi tháng"
+      outcomes:
+        - weight: 4
+          text: "Từ đó tháng nào cũng có một khoản gửi về. Thuốc men không còn là nỗi lo; cả xóm nhắc nhau nhà ấy có người đi nước ngoài."
+          effects: { money: -0.2, relations: 3, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Tiền qua tay người đưa hộ, lần nào cũng hao hụt một ít trước khi tới nơi. Mấy tháng sau bạn mới biết vì sao nhà nhận ít hơn số mình gửi."
+          effects: { money: -0.3, happiness: -2 }
+          odds:
+            - { when: 'year <= 1994', mult: 4, why: "thời đó chưa có đường chuyển tiền chính thức thuận tiện cho người ở nước ngoài" }
+    - id: lump
+      label: "Gửi một khoản lớn để sửa nhà và lo cho tuổi già của người trong nhà"
+      outcomes:
+        - weight: 3
+          text: "Căn nhà được lợp lại, gian thờ được sơn mới. Trong lá thư hồi âm, những dòng chữ run run cảm ơn bạn nhiều hơn tiền bạc cần nghe."
+          effects: { money: -0.8, relations: 4, happiness: 3 }
+        - weight: 1
+          bad: true
+          text: "Khoản tiền lớn làm cả họ xôn xao. Người đến hỏi vay, kẻ trách bạn thiên vị; người ở nhà phải hứng trọn những lời ấy."
+          effects: { money: -0.8, relations: -1, happiness: -1 }
+          odds:
+            - { when: 'alive.sibling >= 2', mult: 2, why: "anh chị em khác cũng nghĩ mình xứng được phần" }
+    - id: sponsor
+      label: "Bảo lãnh cho người lớn tuổi sang ở cùng"
+      when: 'facts.status_abroad in ["resident", "citizen"]'
+      outcomes:
+        - weight: 2
+          text: "Người lớn tuổi sang nơi bạn sống. Có người chăm sóc bữa cơm, có bàn tay bế cháu, nhưng cũng có những buổi chiều ngồi bên cửa sổ nhìn ra con đường lạ."
+          effects: { money: -0.3, relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Mấy tháng sau người lớn tuổi muốn về lại quê, nói ở đây không ai để chuyện trò. Bạn đưa về, lòng vừa thương vừa day dứt."
+          effects: { money: -0.4, happiness: -3 }
+    - id: gifts
+      label: "Chỉ gửi quà mỗi dịp Tết"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi một thùng quà và ít tiền lì xì. Quê nhận được, cảm ơn đàng hoàng, nhưng trong thư không còn những dòng kể chuyện như trước."
+          effects: { money: -0.03, relations: -1 }
+
+- id: dw_vn_remit_siblings
+  status: reviewed
+  title: "Tiền cho anh chị em ở quê"
+  text: "Anh chị em ở quê nhắn các cháu sắp lên lớp lớn, lại có người trong họ muốn mở quán. Chẳng ai nói thẳng chuyện tiền nong, nhưng ai cũng biết bạn ở xa và khá giả."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1985 && age >= 25 && wealth >= 70 && alive.sibling > 0'
+  scene: [hearth, envelope]
+  weight: 2
+  once: true
+  choices:
+    - id: tuition
+      label: "Lo học phí cho các cháu"
+      outcomes:
+        - weight: 3
+          text: "Các cháu học tiếp lên lớp lớn. Năm nào cũng có một tấm ảnh bằng khen gửi sang, kèm dòng chữ nắn nót cảm ơn bác hoặc cô, chú."
+          effects: { money: -0.3, relations: 3, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Tiền học phí về đến nơi, nhưng một phần bị dùng cho việc khác. Bạn nghe tin qua miệng người thứ ba và không biết nên giận hay thương."
+          effects: { money: -0.3, relations: -1, happiness: -1 }
+    - id: shop
+      label: "Cho vốn mở quán"
+      outcomes:
+        - weight: 2
+          text: "Quán mở vào đầu mùa mưa, đông khách quen ngay tuần đầu. Anh chị em bạn gửi tấm ảnh trước cửa quán, có cả tên bạn viết ở một góc bảng."
+          effects: { money: -0.5, relations: 3, happiness: 2 }
+        - weight: 1.5
+          bad: true
+          text: "Quán ế, vốn tan dần vào tiền thuê mặt bằng và nợ hàng. Chẳng ai nhắc lại khoản vốn bạn góp; chính sự im lặng ấy làm bạn cấn lòng."
+          effects: { money: -0.5, relations: -2, happiness: -2 }
+          odds:
+            - { when: 'temperament == "cautious"', mult: 0.7, why: "bạn đã hỏi kỹ kế hoạch trước khi đưa tiền" }
+    - id: limits
+      label: "Giúp những việc thật cần, không cho vốn làm ăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ gửi tiền thuốc men và học phí, nói thẳng rằng chuyện làm ăn xin để người nhà tự lo. Có người hiểu, có người không nói gì suốt mấy năm."
+          effects: { money: -0.15, relations: -1 }
+
+- id: dw_vn_village_house
+  status: reviewed
+  title: "Căn nhà ở làng"
+  text: "Những lần về quê, bạn nhận ra đời mình giờ có hai chỗ: nơi đang sống và nơi mình lớn lên. Ngôi nhà cũ ở quê đã xuống cấp, và cả xóm hay hỏi khi nào bạn xây lại."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1990 && age >= 35 && wealth >= 75'
+  scene: [village, day]
+  weight: 2
+  once: true
+  choices:
+    - id: big_house
+      label: "Xây một căn nhà lớn, khang trang nhất xóm"
+      outcomes:
+        - weight: 2.5
+          text: "Căn nhà ba tầng mọc lên giữa xóm, mái ngói đỏ, cổng sắt sơn vàng. Người nhà ở trông giùm, bạn về thì có chỗ nghỉ, còn cả xóm chỉ tay gọi là nhà Việt kiều."
+          effects: { money: -1.2, renown: 2, relations: 2, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Người họ hàng trông coi xây dựng kê khống vật liệu. Căn nhà xong muộn, đắt hơn dự tính, và bạn chẳng nỡ làm lớn chuyện với người nhà."
+          effects: { money: -1.6, relations: -1, happiness: -2 }
+          odds:
+            - { when: 'alive.sibling == 0 && alive.mother == 0 && alive.father == 0', mult: 2, why: "không có người ruột thịt đứng ra trông coi thay bạn" }
+    - id: restore
+      label: "Sửa lại nhà cũ và gian thờ tổ tiên"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ lại nếp nhà cũ, chỉ thay mái, đổ nền và sơn lại bàn thờ. Ngày khánh thành, cả họ tới thắp hương; lòng nhẹ như vừa trả xong một món nợ."
+          effects: { money: -0.4, relations: 3, happiness: 3 }
+    - id: skip
+      label: "Để đó, chưa tính"
+      outcomes:
+        - weight: 1
+          text: "Bạn bảo người nhà tạm giữ nhà, rồi lại trở về với công việc. Xóm chẳng nói gì, nhưng mái dột thêm một mùa nữa."
+          effects: { happiness: -1 }
+
+- id: dw_vn_village_school
+  status: reviewed
+  title: "Một việc cho quê hương"
+  text: "Về quê, bạn thấy ngôi trường dột và con đường lầy lội mỗi mùa mưa, trẻ con đi học phải xách dép. Người trong xã gợi ý nhẹ nhàng rằng quê mình cần một người có lòng và có của."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1995 && age >= 40 && wealth >= 80'
+  scene: [village, day]
+  weight: 2
+  once: true
+  choices:
+    - id: school
+      label: "Xây lại ngôi trường của xã"
+      outcomes:
+        - weight: 3
+          text: "Ngôi trường mới có mái tôn, bảng đen, cả một dãy bàn ghế đóng ở xưởng gần đó. Ngày khai giảng, cô hiệu trưởng đọc tên bạn trước hàng trăm học sinh mà bạn chưa quen mặt."
+          effects: { money: -1, renown: 3, relations: 2, happiness: 3 }
+        - weight: 1
+          bad: true
+          text: "Công trình bị kéo dài vì đủ thứ giấy phép và những khoản phí không ai chịu ghi vào sổ. Trường xây xong, nhưng bạn phải ký thêm nhiều lần tiền bổ sung."
+          effects: { money: -1.4, happiness: -2 }
+    - id: clinic
+      label: "Lo cho trạm y tế và xe cấp cứu"
+      outcomes:
+        - weight: 1
+          text: "Trạm y tế có thêm máy móc và một chiếc xe cũ còn chạy tốt. Mùa lũ năm sau, một sản phụ được đưa kịp lên huyện; cả xã nhắc mãi chuyện đó."
+          effects: { money: -0.8, renown: 2, relations: 3, happiness: 3 }
+    - id: road
+      label: "Đổ bê tông con đường vào làng"
+      outcomes:
+        - weight: 1
+          text: "Con đường mới nối thẳng từ quốc lộ vào xóm. Mùa mưa, trẻ đi học không còn phải xách dép; tấm bảng ghi công có tên bạn đứng đầu."
+          effects: { money: -0.6, renown: 2, relations: 2, happiness: 2 }
+
+# --- Vietnam: investment at home -----------------------------------------------------------------------------------
+- id: dw_vn_foreign_investment_law
+  status: reviewed
+  title: "Chính sách mới đón Việt kiều về đầu tư"
+  text: "Từ Luật Đầu tư nước ngoài cuối năm 1987, nhà nước mở lời mời người Việt ở nước ngoài về làm ăn. Trong cộng đồng người háo hức, kẻ nghi ngờ; còn bạn vừa nghe một người bạn cũ nhắc tới cơ hội ở quê."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1988 && year <= 2003 && age >= 30 && age <= 70 && wealth >= 70'
+  scene: [city, desk]
+  weight: 2
+  once: true
+  choices:
+    - id: factory
+      label: "Về mở xưởng cùng một đối tác trong nước"
+      outcomes:
+        - weight: 2
+          text: "Xưởng chạy sau một năm lo giấy tờ. Hàng xuất đi đều, công nhân đông dần; mỗi dịp về nước, bạn được đón như người mang việc làm về quê."
+          effects: { money: 1, renown: 2, happiness: 2 }
+          odds:
+            - { when: 'knowledge >= 50', mult: 1.3, why: "bạn đọc kỹ hợp đồng và hiểu từng điều khoản" }
+        - weight: 1.2
+          bad: true
+          text: "Giấy phép qua hết cửa này tới cửa khác, mỗi cửa lại đẻ thêm thủ tục. Hơn một năm tốn kém, xưởng vẫn chưa dựng xong."
+          effects: { money: -0.4, happiness: -2 }
+          odds:
+            - { when: 'year <= 1995', mult: 1.5, why: "khung pháp luật về đầu tư còn mới, nhiều khâu chưa có hướng dẫn rõ ràng" }
+        - weight: 1
+          bad: true
+          text: "Đối tác trong nước dùng chính vốn góp của bạn để lập một công ty khác. Bạn chỉ nhận ra khi sổ sách không còn khớp."
+          effects: { money: -1, happiness: -3, relations: -2 }
+          plan: { event: dw_vn_partner_trouble, in_years: 1 }
+          odds:
+            - { when: 'knowledge >= 50', mult: 0.6, why: "bạn đọc kỹ hợp đồng và hiểu từng điều khoản" }
+            - { when: 'year <= 1995', mult: 1.5, why: "hợp đồng liên doanh thời đầu còn nhiều kẽ hở" }
+    - id: kin
+      label: "Góp vốn nhỏ cho người họ hàng làm ăn"
+      outcomes:
+        - weight: 2
+          text: "Người họ hàng làm ăn chắc tay. Mỗi dịp Tết lại có phong bì lãi gửi sang, không nhiều nhưng đều; bạn có thêm phần gắn bó với cơ ngơi quê nhà."
+          effects: { money: 0.2, relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Khoản vốn nhỏ bị đem đi trả nợ cũ cho người nhà, còn làm ăn thì đâu vẫn hoàn đấy."
+          effects: { money: -0.3, relations: -2 }
+    - id: look
+      label: "Chỉ về xem rồi tính"
+      outcomes:
+        - weight: 1
+          text: "Bạn về mấy tuần, gặp các cán bộ và vài doanh nhân. Bạn ghi đầy một cuốn sổ, và quyết định chưa bỏ tiền ra vội."
+          effects: { money: -0.08, knowledge: 1 }
+
+- id: dw_vn_partner_trouble
+  status: reviewed
+  title: "Đối tác trong nước"
+  text: "Cuộc làm ăn ở quê không còn là chuyện hợp đồng nữa. Đối tác tránh mặt, sổ sách không khớp, còn nhà máy hay cửa hàng vẫn mở cửa mỗi sáng như chưa có gì xảy ra."
+  when: "false"
+  still: 'abroad && origin startsWith "vietnam"'
+  scene: [desk, ledger]
+  weight: 1
+  choices:
+    - id: sue
+      label: "Kiện ra tòa kinh tế"
+      outcomes:
+        - weight: 1
+          text: "Vụ kiện kéo dài mấy năm, phải đi về đi lại nhiều lần. Cuối cùng bạn lấy lại được một phần đáng kể, nhưng không còn tin ai dễ dàng như xưa."
+          effects: { money: 0.4, happiness: -2 }
+          odds:
+            - { when: 'power >= 30', mult: 1.6, why: "bạn có người quen trong cơ quan chức năng hiểu rõ vụ việc" }
+        - weight: 2
+          bad: true
+          text: "Vụ kiện kéo dài, phí luật sư nuốt gần hết số tiền đòi được. Bạn rã rời, tiền hao mà chuyện vẫn chưa ngã ngũ."
+          effects: { money: -0.5, happiness: -3 }
+    - id: settle
+      label: "Thương lượng lấy lại một phần"
+      outcomes:
+        - weight: 3
+          text: "Một buổi cà phê dài với người trung gian cho bạn thấy đối tác cũng muốn xong chuyện. Bạn nhận lại chừng một nửa số vốn và ký giấy chấm dứt."
+          effects: { money: 0.3, happiness: -1 }
+    - id: walk
+      label: "Bỏ khoản vốn, quay về nơi mình đang sống"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạch tên mình khỏi công ty, khóa lại số tài khoản và trở về nơi đang sống. Bài học này đắt, nhưng bạn không phải trả thêm lần nào nữa."
+          effects: { happiness: -2 }
+
+- id: dw_vn_resolution_36
+  status: reviewed
+  title: "Quê nhà mở rộng cửa đón Việt kiều"
+  text: "Từ khi Nghị quyết số 36 của Bộ Chính trị về công tác đối với người Việt Nam ở nước ngoài ra đời năm 2004, các đoàn Việt kiều về nước ngày càng đông, thủ tục cũng gọn dần. Lần này, không ai mời bạn đến xem cho biết nữa. Họ mời bạn bỏ vốn."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 2004 && age >= 30 && age <= 70 && wealth >= 75'
+  scene: [city, desk]
+  weight: 2
+  once: true
+  choices:
+    - id: company
+      label: "Mở công ty gia công phần mềm hoặc dịch vụ ở quê"
+      outcomes:
+        - weight: 2.5
+          text: "Văn phòng khai trương với vài chục kỹ sư trẻ, nhiều người chưa từng rời tỉnh. Hợp đồng đầu tiên đến từ chính những người quen của bạn ở nơi đang sống."
+          effects: { money: 0.8, renown: 2, happiness: 2 }
+        - weight: 1.2
+          bad: true
+          text: "Giấy phép lao động cho chuyên gia, thuế, bảo hiểm, mỗi thứ một cơ quan và mỗi cơ quan một cách hiểu. Công ty chạy được, nhưng chậm hơn bạn dự tính rất nhiều."
+          effects: { money: -0.3, happiness: -2 }
+        - weight: 0.8
+          bad: true
+          text: "Người quản lý mà bạn tin tưởng cho nhận hoa hồng ngoài sổ sách. Bạn phát hiện sau gần hai năm."
+          effects: { money: -0.8, happiness: -3 }
+          plan: { event: dw_vn_partner_trouble, in_years: 1 }
+    - id: fund
+      label: "Góp vốn vào một quỹ hoặc dự án do hội doanh nhân Việt kiều lập"
+      outcomes:
+        - weight: 2
+          text: "Bạn góp vào một dự án đã có các bạn cùng cảnh. Cả nhóm chia nhau việc đi lại, kiểm tra tiến độ, còn bạn chỉ phải có mặt vào những buổi họp lớn."
+          effects: { money: 0.3, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Dự án hứa nhiều hơn khả năng thực hiện. Khoản vốn góp bị treo lại mấy năm giữa những cuộc họp không ai dám chịu trách nhiệm."
+          effects: { money: -0.5, happiness: -2 }
+    - id: decline
+      label: "Cảm ơn lời mời, giữ tiền ở nơi đang sống"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối khéo, nói rằng mình còn nhiều việc ở đây. Người mời vẫn gửi thiệp chúc Tết, đều đặn, như một cánh cửa không đóng hẳn."
+          effects: { happiness: 0 }
+
+- id: dw_vn_buy_property
+  status: reviewed
+  title: "Mua nhà ở quê"
+  text: "Nhiều năm bạn tưởng người Việt ở nước ngoài chỉ có thể thuê chứ không được đứng tên nhà ở trong nước. Nhưng luật nhà ở đã nới ra cho Việt kiều, giá nhà ở các thành phố lớn thì cứ lên mãi."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 2008 && age >= 30 && wealth >= 70'
+  scene: [city, day]
+  weight: 2
+  once: true
+  choices:
+    - id: apartment
+      label: "Mua một căn hộ ở thành phố lớn"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận chìa khóa căn hộ trên tầng cao, nhìn ra cả con đường bạn từng đi học. Giá nhà quanh đó tăng thêm một lớp mỗi năm, còn mỗi lần về quê bạn có chỗ ở riêng."
+          effects: { money: 0.3, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Dự án đình lại vì vướng giấy tờ đất; tiền cọc của bạn nằm chết mấy năm trong tay chủ đầu tư."
+          effects: { money: -0.8, happiness: -3 }
+          odds:
+            - { when: 'knowledge >= 55', mult: 0.6, why: "bạn nhờ luật sư kiểm tra pháp lý dự án trước khi đặt cọc" }
+    - id: land
+      label: "Mua đất gần quê, nhờ người thân đứng tên"
+      outcomes:
+        - weight: 2
+          text: "Mảnh đất gần quê được người thân đứng tên giùm. Mọi việc êm xuôi, và giá đất tăng khi con đường mới được mở."
+          effects: { money: 0.4, relations: 1 }
+        - weight: 1.2
+          bad: true
+          text: "Người đứng tên giùm mất, hàng thừa kế không chịu nhận lời hứa miệng. Mảnh đất bạn mua bỗng thành chuyện kiện tụng."
+          effects: { money: -0.6, relations: -2, happiness: -3 }
+          odds:
+            - { when: 'alive.sibling > 0', mult: 0.7, why: "anh chị em bạn biết rõ chuyện này và đứng ra làm chứng" }
+    - id: rent
+      label: "Cứ thuê khi về, không buộc mình vào đất"
+      outcomes:
+        - weight: 1
+          text: "Bạn quen với một căn nhà thuê nhỏ ở mỗi chuyến về. Giá nhà tăng bao nhiêu thì bạn cũng chỉ ngồi nghe người khác kể."
+          effects: { happiness: 0 }
+
+- id: dw_vn_land_dispute
+  status: reviewed
+  title: "Tranh chấp nhà đất với họ hàng"
+  text: "Mảnh đất và ngôi nhà ở quê, ngày xưa chẳng ai muốn tranh, giờ giá lên gấp nhiều lần. Người này đòi chia theo giấy tờ, người kia nhắc công trông nom nhiều năm, còn bạn là người ở xa và có của."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1993 && age >= 30 && wealth >= 65 && (alive.sibling + alive.mother + alive.father) > 0'
+  scene: [village, day]
+  weight: 2
+  once: true
+  choices:
+    - id: yield
+      label: "Nhường phần của mình cho người ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn gọi điện và nói thẳng: phần của mình xin nhường. Bên kia im lặng một lúc, rồi người ta khóc. Từ đó, những cuộc gọi về quê ấm hơn."
+          effects: { money: -0.5, relations: 4, happiness: 2 }
+    - id: court
+      label: "Nhờ luật sư kiện để giữ phần của mình"
+      outcomes:
+        - weight: 1.5
+          text: "Bạn thắng một phần, còn cả họ thì từ mặt nhau. Mảnh đất vẫn đó, nhưng căn nhà không còn ai bước vào thắp chung nén hương."
+          effects: { money: 0.3, relations: -5, happiness: -3 }
+        - weight: 1.5
+          bad: true
+          text: "Vụ kiện kéo dài, tốn kém hơn cả phần đất đòi được; từ đó người nhà chỉ nhắc tới bạn bằng những lời cay đắng."
+          effects: { money: -0.6, relations: -5, happiness: -3 }
+    - id: mediate
+      label: "Về quê dàn xếp trước bàn thờ họ"
+      outcomes:
+        - weight: 2.5
+          text: "Bạn về, ngồi trước bàn thờ tổ tiên cùng các cụ trong họ, và cả nhà thống nhất cách chia. Không ai thật sự hài lòng, nhưng ai cũng giữ được mặt."
+          effects: { money: -0.2, relations: 2, happiness: 1 }
+          odds:
+            - { when: 'relations >= 55', mult: 1.4, why: "bạn được cả họ nể trọng" }
+        - weight: 1
+          bad: true
+          text: "Cuộc họp tan giữa chừng vì những câu nói cũ bị nhắc lại. Bạn về lại nơi mình sống mà chuyện vẫn chưa xong."
+          effects: { money: -0.1, relations: -2, happiness: -2 }
+
+# --- Vietnam: standing in the diaspora and at home ----------------------------------------------------------------
+- id: dw_vn_charity_gala
+  status: reviewed
+  title: "Đêm từ thiện của cộng đồng"
+  text: "Hội đồng hương nhờ bạn đứng ra bảo trợ một đêm gây quỹ giúp đồng bào vùng bão lụt ở quê nhà. Tên bạn sẽ in lên thiệp mời, và không ai quên rằng bạn là một trong những người khá giả nhất cộng đồng."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1995 && age >= 35 && wealth >= 80'
+  scene: [western_street, night]
+  weight: 2
+  once: true
+  choices:
+    - id: host
+      label: "Đứng ra bảo trợ chính cho cả đêm"
+      outcomes:
+        - weight: 3
+          text: "Phòng tiệc chật kín người, tiếng vỗ tay vang khi tổng số tiền được xướng lên. Mấy tuần sau, bạn nhận ảnh những mái nhà mới lợp ở vùng lũ."
+          effects: { money: -0.6, renown: 3, relations: 3, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Tiền qua tay người trung gian ở quê rồi bốc hơi mất một khoản không rõ đi đâu. Báo chí cộng đồng đưa tin, tên bạn cũng bị réo trong đó."
+          effects: { money: -0.6, renown: -2, happiness: -3 }
+          odds:
+            - { when: 'knowledge >= 50', mult: 0.6, why: "bạn yêu cầu kiểm toán độc lập khoản tiền gửi về" }
+    - id: table
+      label: "Mua một bàn lớn và ủng hộ vừa phải"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi bàn đầu cùng vài người cùng cảnh, bỏ vào hòm một khoản đủ để tên mình được đọc lên, nhưng không quá đến mức thành người bảo trợ."
+          effects: { money: -0.15, renown: 1, relations: 2 }
+    - id: quiet
+      label: "Gửi tiền, xin không ghi tên"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa phong bì cho người phụ trách và dặn đừng đọc tên. Không ai biết người ủng hộ nhiều nhất là bạn, trừ hội trưởng, người chỉ mỉm cười."
+          effects: { money: -0.4, happiness: 2 }
+
+- id: dw_vn_home_honour
+  status: reviewed
+  title: "Bằng khen từ quê nhà"
+  text: "Một cán bộ từ cơ quan phụ trách người Việt ở nước ngoài mời bạn về dự buổi gặp mặt các Việt kiều tiêu biểu, nơi bạn sẽ nhận bằng khen vì những đóng góp cho quê hương. Lời mời lịch sự và rất trang trọng."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 2004 && age >= 40 && wealth >= 85 && relations >= 40'
+  scene: [desk, day]
+  weight: 1.5
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận lời, về dự buổi gặp mặt"
+      outcomes:
+        - weight: 3
+          text: "Bạn bước lên bục trong tiếng nhạc nghi lễ, nhận tờ bằng khen đóng khung đỏ. Người nhà ngồi ở hàng ghế dưới, mắt đỏ hoe, còn cả xã sẽ kể câu chuyện này đến nhiều năm sau."
+          effects: { money: -0.1, renown: 3, relations: 2, happiness: 3 }
+        - weight: 1
+          bad: true
+          text: "Ảnh bạn nhận bằng khen được chia sẻ trong cộng đồng. Vài người bạn cũ, mang theo ký ức nặng nề về năm 1975 và những năm sau đó, không bằng lòng và nhìn bạn khác đi."
+          effects: { renown: 1, relations: -3, happiness: -2 }
+          odds:
+            - { when: 'origin in ["vietnam_south", "vietnam_south_central"]', mult: 3, why: "nhiều người cùng quê bạn mang theo ký ức nặng nề về năm 1975 và những năm sau đó" }
+    - id: decline
+      label: "Từ chối lịch sự, không muốn dính đến chính trị"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết thư cảm ơn và nói mình chỉ là người làm ăn, có việc gì giúp được cho quê thì cứ làm lặng lẽ. Người nhận thư chắc cũng hiểu."
+          effects: { happiness: 1 }
+
+- id: dw_vn_children_language
+  status: reviewed
+  title: "Con không nói được tiếng Việt"
+  text: "Bạn nghe các con cười nói với bạn bè, thứ tiếng của nơi này, nhanh và trôi chảy. Khi bạn gọi về quê, các con đứng cạnh, hiểu lõm bõm, và không biết nói câu nào với ông bà."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1985 && age >= 35 && years_here >= 10 && wealth >= 60 && alive.child > 0'
+  scene: [hearth, day]
+  weight: 2
+  once: true
+  choices:
+    - id: class
+      label: "Cho các con học tiếng Việt vào cuối tuần"
+      outcomes:
+        - weight: 2
+          text: "Mỗi sáng thứ bảy, các con ngồi trong lớp tiếng Việt của hội đồng hương, hát bài đồng dao mà bạn từng hát. Có hôm các con làu bàu, nhưng cuối năm đứa nào cũng đọc được vài câu thơ."
+          effects: { money: -0.05, relations: 2, happiness: 2 }
+        - weight: 1
+          text: "Các con học mà không hứng thú, chỉ thích khi cuối buổi có bánh. Dù vậy, chúng đọc được thư ông bà gửi sang, và ông bà vui đến rơi nước mắt."
+          effects: { money: -0.05, relations: 1 }
+    - id: summer
+      label: "Đưa các con về quê ở một mùa hè"
+      outcomes:
+        - weight: 2
+          text: "Các con tắm sông, ăn cơm với ông bà, bị muỗi đốt và chê nóng. Trên máy bay về, chúng hỏi bao giờ lại được về, bằng thứ tiếng Việt vụng về của mình."
+          effects: { money: -0.2, relations: 3, happiness: 3 }
+        - weight: 1
+          bad: true
+          text: "Các con bực dọc vì lạ lẫm, cuối chuyến chỉ mong ngày bay về. Bạn nhận ra khoảng cách giữa quê mình và quê chúng lớn hơn tưởng tượng."
+          effects: { money: -0.2, happiness: -2 }
+    - id: accept
+      label: "Chấp nhận chuyện các con thuộc về nơi này"
+      outcomes:
+        - weight: 1
+          text: "Bạn thôi ép các con. Chúng vẫn gọi bạn là cha hoặc mẹ bằng thứ tiếng của bạn, còn bao nhiêu thứ khác thì nói bằng ngôn ngữ của chúng."
+          effects: { happiness: 0 }
+
+- id: dw_vn_buried_home
+  status: reviewed
+  title: "Nằm lại ở đâu?"
+  text: "Càng có tuổi, bạn càng nghĩ đến chuyện sau cùng. Người ở nơi đang sống bảo cứ chôn ở đây cho gần con cháu, còn trong lòng bạn có một mảnh đất ở quê, nơi tổ tiên đã nằm."
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1990 && age >= 60 && wealth >= 60'
+  scene: [altar, night]
+  weight: 2
+  once: true
+  choices:
+    - id: home
+      label: "Dặn người nhà đưa tro cốt về quê"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết ý nguyện ra giấy, nhờ luật sư xác nhận và gửi bản sao về quê. Cả hai bên đều lặng đi khi đọc, rồi cùng gật đầu."
+          effects: { money: -0.1, relations: 2, happiness: 2 }
+    - id: here
+      label: "Chọn phần mộ ở nơi mình đang sống"
+      outcomes:
+        - weight: 1
+          text: "Bạn mua phần đất ở nghĩa trang gần nhà con cháu, thuê người dựng tấm bia viết bằng hai thứ tiếng. Mỗi mùa Thanh minh, cả nhà có nơi để thắp hương."
+          effects: { money: -0.1, relations: 1, happiness: 1 }
+    - id: both
+      label: "Dựng mộ gió ở quê và chọn phần mộ ở đây"
+      outcomes:
+        - weight: 1
+          text: "Một ngôi mộ gió ở quê, một phần đất ở nơi mình sống. Người hai nơi đều có chỗ hương khói, lòng bạn nhẹ bớt một nỗi bận tâm cuối đời."
+          effects: { money: -0.2, relations: 3, happiness: 2 }
+
+# --- China: Hoa kiều -----------------------------------------------------------------------------------------------
+- id: dw_cn_qiaoxiang
+  status: reviewed
+  title: "Quê hương mời người xa xứ về đầu tư"
+  text: "Từ khi Trung Quốc ban hành luật liên doanh với nước ngoài năm 1979 và mở các đặc khu ven biển, những huyện quê của người đi xa gửi thư mời Hoa kiều về làm ăn. Nhiều người trong hội đồng hương đã về, và bạn nghe họ kể chuyện nhà máy mới."
+  when: 'abroad && origin == "china" && !in_prison && year >= 1979 && age >= 30 && age <= 70 && wealth >= 70'
+  scene: [city, desk]
+  weight: 2
+  once: true
+  choices:
+    - id: factory
+      label: "Về mở xưởng ở khu kinh tế gần quê"
+      outcomes:
+        - weight: 2.5
+          text: "Xưởng đi vào sản xuất khi khu công nghiệp còn nhiều bãi đất trống. Hàng của bạn xuất đi đều, và người trong huyện coi bạn là người đã mang việc làm về quê."
+          effects: { money: 1, renown: 2, happiness: 2 }
+        - weight: 1.5
+          bad: true
+          text: "Từ cấp huyện đến cấp tỉnh, mỗi cửa có một người cần được mời ăn, được tặng quà và được hứa hẹn. Bạn mất cả năm để hiểu rằng ở đây quan hệ quan trọng hơn hợp đồng."
+          effects: { money: -0.5, happiness: -2 }
+          odds:
+            - { when: 'year <= 1990', mult: 1.4, why: "khung pháp luật còn mới và mỗi địa phương hiểu một cách" }
+    - id: hall
+      label: "Quyên tiền xây trường và sửa từ đường dòng họ"
+      outcomes:
+        - weight: 1
+          text: "Tên bạn được khắc trên tấm bia đá ở sân trường, cạnh tên các Hoa kiều khác trong vùng. Mùa lễ tảo mộ, cả họ đứng sau lưng bạn khi thắp hương."
+          effects: { money: -0.8, renown: 3, relations: 3, happiness: 3 }
+    - id: wait
+      label: "Chưa vội, đợi xem chính sách có ổn định không"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe ngóng thêm mấy năm. Có người bạn thắng lớn, kẻ mất trắng; chính bạn cũng chẳng biết nên mừng hay tiếc."
+          effects: { happiness: 0 }
+
+- id: dw_cn_remit_family
+  status: reviewed
+  title: "Tiền gửi về cho người thân ở quê"
+  text: "Từ nước ngoài, bạn vẫn giữ thói quen gửi tiền về cho người thân qua tiệm chuyển tiền của người đồng hương, như bao Hoa kiều trước bạn. Lần này người nhà viết thư kể họ cần sửa nhà, và người em muốn đi học nghề."
+  when: 'abroad && origin == "china" && !in_prison && year >= 1979 && age >= 25 && wealth >= 65 && (alive.mother + alive.father + alive.sibling) > 0'
+  scene: [envelope, ledger]
+  weight: 3
+  once: true
+  choices:
+    - id: send
+      label: "Gửi khoản lớn để sửa nhà và lo học phí"
+      outcomes:
+        - weight: 3
+          text: "Mấy tháng sau, ảnh căn nhà đã lợp lại đến tay bạn, kèm lời cảm ơn viết bằng nét bút của người lớn tuổi. Cả làng biết nhà đó có người đi xa."
+          effects: { money: -0.6, relations: 3, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Khoản tiền lớn làm quan hệ trong họ lủng củng. Người này cho rằng bạn thiên vị, người kia đòi bạn lo cả nhà."
+          effects: { money: -0.6, relations: -1, happiness: -1 }
+          odds:
+            - { when: 'alive.sibling >= 2', mult: 2, why: "anh chị em khác cũng nghĩ mình đáng được phần" }
+    - id: some
+      label: "Gửi vừa đủ giúp việc cần thiết"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi một khoản vừa phải, chia đều cho các việc. Không ai trách, và không ai kêu cứu nữa trong một thời gian."
+          effects: { money: -0.15, relations: 1 }
+    - id: bring
+      label: "Bảo lãnh người em sang học nghề"
+      when: 'facts.status_abroad in ["resident", "citizen"]'
+      outcomes:
+        - weight: 1
+          text: "Người em sang, học nghề ở một xưởng quen của bạn. Hai anh chị em ăn bữa cơm tối với nhau lần đầu sau nhiều năm."
+          effects: { money: -0.3, relations: 3, happiness: 2 }
+
+# --- India: kiều dân Ấn ------------------------------------------------------------------------------------------
+- id: dw_in_nri_invest
+  status: reviewed
+  title: "Ấn Độ mở cửa cho người xa xứ"
+  text: "Từ khi Ấn Độ nới nền kinh tế vào năm 1991, những người Ấn ở nước ngoài thấy quê nhà đổi từng năm: tài khoản ngoại tệ lãi cao, ngành phần mềm nở rộ, những khu nhà mới ở các thành phố lớn. Bạn nghe bạn bè nói về cơ hội, và cũng nghe nói về những cú ngã."
+  when: 'abroad && origin == "india" && !in_prison && year >= 1991 && age >= 30 && age <= 70 && wealth >= 70'
+  scene: [city, desk]
+  weight: 2
+  once: true
+  choices:
+    - id: startup
+      label: "Góp vốn vào một công ty khởi nghiệp của người quen"
+      outcomes:
+        - weight: 2
+          text: "Công ty lớn dần cùng ngành phần mềm. Bạn nhận cổ phần, và mỗi lần về quê bạn được mời dự cuộc họp hội đồng quản trị trong căn phòng có điều hòa."
+          effects: { money: 0.8, renown: 2, happiness: 2 }
+          odds:
+            - { when: 'year >= 1998 && year <= 2008', mult: 1.4, why: "ngành phần mềm ở Ấn Độ đang bùng nổ" }
+        - weight: 1.5
+          bad: true
+          text: "Công ty gặp khó vì thiếu vốn lưu động rồi bị đối thủ lớn nuốt mất. Bạn mất phần lớn khoản góp vốn và học được cách đọc báo cáo tài chính thật kỹ."
+          effects: { money: -0.6, happiness: -2 }
+    - id: property
+      label: "Mua căn hộ ở thành phố quê nhà"
+      outcomes:
+        - weight: 2
+          text: "Bạn mua một căn hộ trong khu nhà mới của thành phố. Người nhà ở đó, giá nhà lên đều, và những lần về bạn có nơi quen thuộc để ở."
+          effects: { money: 0.3, relations: 2, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Chủ đầu tư giao nhà chậm gần ba năm, và bạn phải nhờ người nhà chạy đi chạy lại các văn phòng để giữ quyền lợi."
+          effects: { money: -0.4, happiness: -2 }
+    - id: deposit
+      label: "Gửi tiền vào tài khoản ngoại tệ ở ngân hàng quê nhà"
+      outcomes:
+        - weight: 1
+          text: "Lãi suất cao hơn nhiều so với nơi bạn đang sống. Mỗi cuối năm, thư báo lãi về đúng hẹn và bạn thấy yên tâm như có thêm một cái neo."
+          effects: { money: 0.15 }
+
+- id: dw_in_parents_care
+  status: reviewed
+  title: "Chăm sóc cha mẹ từ xa"
+  text: "Ở quê, người lớn tuổi trong nhà ngày càng yếu và nhắn rằng không muốn làm phiền bạn. Trong khi đó, giữa hai nơi, bạn tự hỏi liệu chuyện thuê người chăm sóc có thay được bàn tay con cái hay không."
+  when: 'abroad && origin == "india" && !in_prison && year >= 1975 && age >= 35 && wealth >= 65 && (alive.mother > 0 || alive.father > 0)'
+  scene: [hearth, night]
+  weight: 3
+  once: true
+  choices:
+    - id: bring
+      label: "Đưa người lớn tuổi sang ở cùng"
+      when: 'facts.status_abroad in ["resident", "citizen"]'
+      outcomes:
+        - weight: 2
+          text: "Người lớn tuổi sang ở cùng, nấu những bữa cơm quê mà lũ cháu chê cay nhưng vẫn ăn sạch. Nhà đông hơn, ấm hơn; bạn nhẹ lòng vì làm tròn bổn phận với quê nhà."
+          effects: { money: -0.3, relations: 3, happiness: 3 }
+        - weight: 1
+          bad: true
+          text: "Mùa đông ở đây quá lạnh với người quen khí hậu quê. Mấy tháng sau, người lớn tuổi xin về lại nhà cũ, nói muốn nằm giường cũ."
+          effects: { money: -0.3, happiness: -3 }
+    - id: care
+      label: "Thuê người chăm sóc và gửi tiền đều cho người ở quê"
+      outcomes:
+        - weight: 3
+          text: "Một người giúp việc tin cậy và một bác sĩ quen trong khu, cùng khoản tiền đều gửi về. Bạn gọi điện mỗi tối, và mỗi lần nghe giọng người lớn tuổi trả lời, bạn mới thở được."
+          effects: { money: -0.3, relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Người chăm sóc bỏ việc không báo trước, và mấy ngày liền không ai ở cạnh người lớn tuổi. Bạn nhận tin giữa buổi họp, qua người quen ở quê."
+          effects: { money: -0.2, happiness: -4, relations: -1 }
+    - id: visit
+      label: "Về ở cạnh một thời gian"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin nghỉ mấy tháng, về ngủ lại giường cũ trong căn phòng quen thuộc. Thời gian ấy ngắn, và có lẽ vì ngắn nên bạn nhớ rõ từng buổi sáng."
+          effects: { money: -0.15, relations: 4, happiness: 3 }

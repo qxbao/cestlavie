@@ -67,7 +67,7 @@ export const play = {
     },
     bornAt: (place: string, year: number) => place ? `${place} · ${year}` : `${year}`,
     income: (fifth: number) => `Nhóm thu nhập ${fifth} trên 5, từ thấp đến cao`,
-    wandering: "Hồn lang thang",
+    wandering: "Chưa nhận vai trò",
   },
   caption: {
     /** "Nông thôn Miền Bắc · sống cùng cha mẹ và 2 anh chị em" from the living household roles. */
@@ -157,6 +157,9 @@ export const play = {
     noOwnMoney: "Bạn chưa có tiền riêng",
     livesWithParents: "Vẫn sống cùng bố mẹ",
     lastYear: (amount: string) => `Tài sản ròng năm qua: ${amount}`,
+    /** The year in one line: what came in, what the budget spent and how the net worth moved. */
+    yearSummary: (income: string, spent: string, change: string) =>
+      `Năm qua: thu nhập ${income} · chi tiêu ${spent} · tài sản ròng ${change}`,
     holdings: "Những thứ bạn có",
     /** What the home has (InvestmentView.home_items), listed after the holdings. */
     homeItems: {
@@ -174,6 +177,7 @@ export const play = {
     howCalculated: "Số tiền được tính thế nào?",
     howCalculatedBody: "Số tiền ghi bằng đơn vị tiền của lãnh thổ vào thời kỳ bạn sống. Số đô la tính theo giá cả ngày nay, để so sánh được giữa các thời.",
     monthly: (amount: string) => `${amount} mỗi tháng`,
+    partnerShare: (amount: string) => `trong đó vợ/chồng góp ${amount}`,
     where: "Thu nhập một năm được chi vào đâu (ước tính)",
     rank: {
       top: "Nhóm thu nhập cao nhất lãnh thổ",

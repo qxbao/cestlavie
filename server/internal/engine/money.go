@@ -7,19 +7,22 @@ import (
 	"strings"
 
 	"cestlavie/server/content"
+	"cestlavie/server/internal/fmath"
 )
 
 // Money is the economic snapshot of a Life. Amounts are in constant international dollars.
 type Money struct {
-	Year             int     `json:"year"`
-	NetWorth         float64 `json:"net_worth"`
-	YearlyIncome     float64 `json:"yearly_income"`
-	IncomeRank       int     `json:"income_rank"`
-	LastYearChange   float64 `json:"last_year_change"`
-	Savings          float64 `json:"savings"`
-	Debt             float64 `json:"debt,omitempty"`
-	Budget           Budget  `json:"budget"`
-	HouseholdIncome  bool    `json:"household_income,omitempty"`
+	Year            int     `json:"year"`
+	NetWorth        float64 `json:"net_worth"`
+	YearlyIncome    float64 `json:"yearly_income"`
+	IncomeRank      int     `json:"income_rank"`
+	LastYearChange  float64 `json:"last_year_change"`
+	Savings         float64 `json:"savings"`
+	Debt            float64 `json:"debt,omitempty"`
+	Budget          Budget  `json:"budget"`
+	HouseholdIncome bool    `json:"household_income,omitempty"`
+	// PartnerIncome is the part of YearlyIncome the spouse earns (ADR 0023); the income rank stays the Life's own.
+	PartnerIncome    float64 `json:"partner_income,omitempty"`
 	BelowSubsistence bool    `json:"below_subsistence,omitempty"`
 	CurrencyID       string  `json:"currency_id"`
 	CurrencyUnit     string  `json:"currency_unit"`
@@ -91,8 +94,8 @@ func economyAt(terr *content.Territory, year int, line []*content.Scenario) year
 }
 
 func (e yearlyEconomy) market() moneyMarket {
-	sigma := math.Sqrt2 * math.Erfinv(e.gini)
-	return moneyMarket{medianIncome: e.gdp * math.Exp(-sigma*sigma/2), incomeSpread: max(0.01, sigma)}
+	sigma := math.Sqrt2 * fmath.Erfinv(e.gini)
+	return moneyMarket{medianIncome: e.gdp * fmath.Exp(-sigma*sigma/2), incomeSpread: max(0.01, sigma)}
 }
 
 const (
@@ -106,19 +109,19 @@ func (m moneyMarket) incomeAtRank(rank int) float64 {
 	if rank == 50 {
 		return m.medianIncome
 	}
-	return m.medianIncome * math.Exp(m.incomeSpread*math.Sqrt2*math.Erfinv(float64(rank)/50-1))
+	return m.medianIncome * fmath.Exp(m.incomeSpread*math.Sqrt2*fmath.Erfinv(float64(rank)/50-1))
 }
 
 func (m moneyMarket) wealthAtRank(rank float64) float64 {
-	return m.medianIncome * wealthMedianYears * math.Exp(2*m.incomeSpread*math.Sqrt2*math.Erfinv(2*rank-1))
+	return m.medianIncome * wealthMedianYears * fmath.Exp(2*m.incomeSpread*math.Sqrt2*fmath.Erfinv(2*rank-1))
 }
 
 func (m moneyMarket) wealthRank(netWorth float64) int {
 	if netWorth <= 0 {
 		return 0
 	}
-	z := math.Log(netWorth/(m.medianIncome*wealthMedianYears)) / (2 * m.incomeSpread * math.Sqrt2)
-	return int(math.Round(50 * (1 + math.Erf(z))))
+	z := fmath.Log(netWorth/(m.medianIncome*wealthMedianYears)) / (2 * m.incomeSpread * math.Sqrt2)
+	return int(math.Round(50 * (1 + fmath.Erf(z))))
 }
 
 // Money returns the same economic snapshot as the latest Life Year, including any choice made in it.
@@ -150,6 +153,12 @@ func (l *Life) openMoneyYear() {
 	if l.work.job != nil || l.work.retired || l.office.held() {
 		l.updateIncomeRank()
 	}
+	l.money.PartnerIncome = 0
+	if !l.money.HouseholdIncome { // the shared purse of a marriage (ADR 0023)
+		l.money.PartnerIncome = l.spousePay()
+		l.money.YearlyIncome += l.money.PartnerIncome
+	}
+	l.openDisaster()
 	l.money.LastYearChange, l.money.Budget, l.money.BelowSubsistence = 0, Budget{}, false
 }
 
@@ -166,8 +175,8 @@ func (l *Life) setMoneyMarket(year int) {
 }
 
 func (l *Life) updateIncomeRank() {
-	z := math.Log(max(0, l.money.YearlyIncome)/l.market.medianIncome) / (l.market.incomeSpread * math.Sqrt2)
-	l.money.IncomeRank = int(math.Round(50 * (1 + math.Erf(z))))
+	z := fmath.Log(max(0, l.money.YearlyIncome-l.money.PartnerIncome)/l.market.medianIncome) / (l.market.incomeSpread * math.Sqrt2)
+	l.money.IncomeRank = int(math.Round(50 * (1 + fmath.Erf(z))))
 }
 
 func (l *Life) changeMoney(amount float64) {
@@ -270,6 +279,13 @@ func holdingQuote(holding content.CurrencyHoldingRate, oldNominal float64) Nomin
 	return quote
 }
 
+const (
+	ownHomeAsset         = "house" // the asset that is the Life's own home
+	ownedHousingKept     = 0.25    // the share of the housing budget an owner still pays (repairs, utilities)
+	retiredTransportKept = 0.5     // the share of the transport budget a retiree still spends
+	spendAboveFloor      = 0.75    // the share of each unit of income above the subsistence floor that is spent
+)
+
 func (l *Life) settleBudget() (entry Entry, short bool) {
 	income := l.money.YearlyIncome
 	home, savings, payment := l.atHome(), l.money.Savings, 0.0
@@ -278,13 +294,38 @@ func (l *Life) settleBudget() (entry Entry, short bool) {
 	} else {
 		payment = l.workOffDebt(max(0, income))
 	}
-	floor := 0.55 * l.market.medianIncome
-	spend := max(0, min(income-payment+savings, max(floor, 0.94*income)))
-	// Food takes a larger share of smaller budgets. Split the remainder among other needs.
-	foodShare := min(0.75, max(0.12, 0.28*l.market.medianIncome/max(0, income)))
-	food := spend * foodShare
-	other := spend - food
-	l.money.Budget = Budget{Food: food, Housing: 0.45 * other, Transport: 0.15 * other,
+	// A Life that owns its home (away from the parents) pays only the upkeep of the housing share, and a retiree
+	// no longer commutes: both lower what the year costs, and the subsistence floor with it.
+	housingKept, transportKept := 1.0, 1.0
+	if !home && l.ownsAsset(ownHomeAsset) {
+		housingKept = ownedHousingKept
+	}
+	if l.work.retired {
+		transportKept = retiredTransportKept
+	}
+	needs := func(spend float64) (food, other, housing, transport float64) {
+		// Food takes a larger share of smaller budgets. Split the remainder among other needs.
+		foodShare := min(0.75, max(0.12, 0.28*l.market.medianIncome/max(0, income)))
+		food = spend * foodShare
+		other = spend - food
+		return food, other, 0.45 * other * housingKept, 0.15 * other * transportKept
+	}
+	net := func(spend float64) float64 {
+		_, other, housing, transport := needs(spend)
+		return spend - (0.45*other - housing) - (0.15*other - transport)
+	}
+	floor := net(0.55 * l.market.medianIncome)
+	// Spending grows slower than income above the floor (spendAboveFloor of each extra unit, at most 94% of income), so
+	// a better-paid Life saves a larger share: a colonel can put money aside for a bid, a founder for a business.
+	base := 0.55 * l.market.medianIncome
+	gross := max(base, min(0.94*income, base+spendAboveFloor*(income-base)))
+	spend := max(0, min(income-payment+savings, net(gross)))
+	food, other, housing, transport := needs(gross)
+	if gross > 0 && spend < net(gross) { // short of money: every line shrinks alike
+		k := spend / net(gross)
+		food, other, housing, transport = food*k, other*k, housing*k, transport*k
+	}
+	l.money.Budget = Budget{Food: food, Housing: housing, Transport: transport,
 		Health: 0.15 * other, Other: 0.25 * other, Savings: income - spend - payment, DebtPayment: payment}
 	if home {
 		l.household.wealth = max(0, l.household.wealth+income-spend)

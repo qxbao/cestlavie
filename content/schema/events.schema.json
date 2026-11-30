@@ -89,6 +89,7 @@
           "type": "string",
           "description": "Conversion: the Life now holds this Faith"
         },
+        "join": { "type": "object", "additionalProperties": false, "required": ["occupation"], "properties": { "occupation": { "type": "string" }, "rank": { "type": "string" } }, "description": "take this Occupation at this rank id (or the highest open rank below it), as an accepted job offer would; nothing happens when the Occupation is closed to the Life" },
         "employment": { "enum": ["demote", "dismiss", "search"], "description": "demote or dismiss the current job; search opens the job board next year (a friend, a relative or an exam result puts you forward). A dismissal above the lowest step makes the next job in the same Occupation restart one step lower than the lost one." },
         "business": {
           "type": "object",
@@ -98,6 +99,12 @@
         },
         "retire": { "enum": ["retire", "forced", "part_time"], "description": "Ends the working life (retire, or forced by health, caregiving or the end of a contract) at a pension cut by the years before the legal age, or keeps the job part-time at a share of the pay (life.yml late_life)." },
         "move_to": { "type": "string", "minLength": 1, "description": "Destination Territory of a successful move, or \"origin\" for the Territory of birth (a return or a deportation)." },
+        "residence": { "enum": ["urban", "rural"], "description": "Moves the Life within its Territory, to town or to the countryside (ADR 0027)." },
+        "karma": {
+          "type": "object", "additionalProperties": false,
+          "description": "Writes a debt into the Soul's Karma Ledger or settles one (ADR 0028, content/karma.yml).",
+          "properties": { "add": { "type": "string" }, "settle": { "type": "string" } }
+        },
         "facts": { "$ref": "#/definitions/factHook" },
         "plan": { "$ref": "#/definitions/planHook" },
         "pursuit": {
@@ -217,7 +224,7 @@
         "sensitive": { "type": "boolean", "description": "Vietnamese politics, religion, sex, children or genocide: reviewed 100% by a human" },
         "heavy": { "type": "array", "uniqueItems": true, "items": { "enum": ["suicide", "sexual_violence", "violence", "drugs", "abuse", "death_of_child"] }, "description": "heavy subjects the card touches: Bớt cảnh nặng skips it, help lines may show beside it, shares may leave it out (content/safety.yml). A card tagged suicide or sexual_violence is never a choice and never names a method" },
         "brief": { "type": "string", "pattern": "^[a-z_]+/[0-9]{4}-[0-9]{4}$", "description": "id of the fact brief the card follows: <territory>/<period>" },
-        "salience": { "const": "major", "description": "a defining event of its Territory and period (needs once): in a year where one is eligible the draw takes it before ordinary cards and skips the event-chance roll, so it reaches every Life it touches" },
+        "salience": { "enum": ["major", "passage"], "description": "major: a defining event of its Territory and period (needs once): in a year where one is eligible the draw takes it before ordinary cards and skips the event-chance roll, so it reaches every Life it touches. passage: a rite of passage (a school entrance, an entrance exam; needs once): it comes in the first year its when holds, after a due plan and a major card, without the event-chance roll; a retake comes from the card's own plan (ADR 0020)" },
         "scene": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" }, "description": "scene tags from the vocabulary of scene_vocab.yml (checked by contentlint)" },
         "id": {
           "type": "string"
@@ -239,6 +246,10 @@
         },
         "once": {
           "type": "boolean"
+        },
+        "recurring": {
+          "type": "boolean",
+          "description": "keep the full weight after the Soul has met the card (no repetition.seen_weight)"
         },
         "small": {
           "type": "boolean",

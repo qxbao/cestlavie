@@ -7,7 +7,6 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
 )
 
@@ -49,11 +48,13 @@ type OccupationRank struct {
 }
 
 type RetirementRule struct {
-	Polity  string  `yaml:"polity"`
-	From    int     `yaml:"from"`
-	To      int     `yaml:"to"`
-	Age     int     `yaml:"age"`
-	Pension float64 `yaml:"pension"` // fraction of the Territory-year median income
+	Polity string `yaml:"polity"`
+	From   int    `yaml:"from"`
+	To     int    `yaml:"to"`
+	Age    int    `yaml:"age"`
+	// FemaleAge is the age for women where the law set a different one (0 = Age for everyone).
+	FemaleAge int     `yaml:"female_age"`
+	Pension   float64 `yaml:"pension"` // fraction of the Territory-year median income
 }
 
 func (b *Bundle) Occupation(id string) *Occupation { return b.occupations[id] }
@@ -213,7 +214,7 @@ func compileWorkWhen(where, when string, bad func(error)) *vm.Program {
 	if when == "" {
 		return nil
 	}
-	p, err := expr.Compile(when, expr.Env(Env{}), expr.AsBool())
+	p, err := compileCond(when)
 	if err != nil {
 		bad(fmt.Errorf("%s when expression: %w", where, err))
 	}

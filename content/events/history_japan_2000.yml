@@ -1,0 +1,806 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Draft cards for the Japan fact brief 2000-2025 (content/briefs/japan/2000-2025.yml), first half: the lost decades,
+# precarious work, the 2008 crisis, the ageing countryside, care work, foreign workers, and 11 March 2011. All drafts.
+
+# brief fact history-japan-2000-2025 (the Studio Ghibli film of 2001, cool Japan).
+- id: hist_jp_2000_spirited_away
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, day]
+  title: "Hàng người trước rạp chiếu phim"
+  text: "Cả xóm rủ nhau đi xem bộ phim hoạt hình mới của hãng Ghibli. Rạp chật kín, người lớn lẫn trẻ con ngồi im phăng phắc cho đến tận dòng chữ cuối."
+  when: 'year >= 2001 && year <= 2003 && age >= 6 && age <= 60 && polity == "state_of_japan"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Ra khỏi rạp, ai cũng nói nhỏ như sợ làm vỡ giấc mơ. Mấy hôm sau bạn vẫn còn nhớ mãi cảnh nhà tắm của các vị thần."
+      effects: { happiness: 2, knowledge: 1 }
+
+# brief fact (the 2002 football World Cup, co-hosted with Korea).
+- id: hist_jp_2000_world_cup_2002
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, summer]
+  title: "Tháng Sáu bóng đá"
+  text: "Tháng Sáu năm 2002, Nhật cùng Hàn Quốc tổ chức giải bóng đá thế giới. Quán ăn đầu phố kéo màn hình lớn ra ngoài cửa, người ta đứng chật cả vỉa hè, tay cầm cốc bia và lá cờ nhỏ."
+  when: 'year == 2002 && age >= 8 && age <= 75 && polity == "state_of_japan"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Mỗi lần có bàn thắng, cả phố reo lên như một nhà. Bạn về muộn, khản cả giọng mà vẫn cười."
+      effects: { happiness: 3, relations: 1 }
+
+# brief fact (long-term care insurance, in force from April 2000).
+- id: hist_jp_2000_care_insurance
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, desk]
+  title: "Tờ đơn xét mức cần chăm sóc"
+  text: "Từ tháng Tư năm 2000, Nhật có bảo hiểm chăm sóc điều dưỡng: nhà nào có người cao tuổi yếu sức đều có thể xin ngành phúc lợi tới xét. Một người thân của bạn đã đến lúc cần người đỡ đần, và quầy tư vấn ở tòa thị chính phát cho bạn một xấp giấy."
+  when: 'year >= 2000 && year <= 2003 && age >= 35 && age <= 70 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: apply
+      label: "Điền đơn xin xét, nhờ người điều phối đến nhà"
+      outcomes:
+        - weight: 3
+          text: "Người điều phối đến nhà, ghi chép rất tỉ mỉ rồi sắp lịch người đến giúp tắm rửa hai buổi mỗi tuần. Gánh nặng nhẹ đi trông thấy."
+          effects: { relations: 2, happiness: 2, money: -0.1 }
+        - weight: 1
+          bad: true
+          text: "Thủ tục kéo dài mấy tháng, giấy tờ bị trả lại hai lần. Trong lúc chờ, bạn vẫn phải gánh một mình."
+          effects: { happiness: -2, health: -1 }
+    - id: alone
+      label: "Giữ việc chăm sóc trong nhà, không phiền người ngoài"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn tự lo hết, ngày nào cũng mệt rã người. Cái tiếng chu toàn có đó, nhưng sức bạn thì cạn dần."
+          effects: { health: -2, happiness: -2, relations: -1 }
+
+# brief fact (hikikomori).
+- id: hist_jp_2000_hikikomori
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, night]
+  title: "Cánh cửa phòng đóng suốt mùa"
+  text: "Đã mấy tuần bạn không ra khỏi phòng. Ban ngày kéo rèm kín, ban đêm mới ra bếp tìm đồ ăn. Người nhà đặt khay cơm trước cửa rồi lặng lẽ đi."
+  when: 'year >= 2000 && year <= 2025 && age >= 13 && age <= 28 && polity == "state_of_japan"'
+  weight: 7
+  once: true
+  choices:
+    - id: open_door
+      label: "Hé cửa cho người bạn cũ vào ngồi"
+      outcomes:
+        - weight: 3
+          text: "Bạn kia ngồi im, chỉ chơi trò chơi trên màn hình cùng bạn. Hai ba lần sau, bạn mới nói được vài câu."
+          effects: { relations: 2, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Người bạn vào được vài buổi rồi thôi đến. Cánh cửa lại khép, lần này lặng hơn trước."
+          effects: { happiness: -2 }
+    - id: support
+      label: "Chịu đến trung tâm hỗ trợ ở quận"
+      outcomes:
+        - weight: 3
+          text: "Nhân viên ở đó không hỏi dồn, chỉ mời bạn ngồi uống trà. Cuối tháng, bạn đã bước vào nhóm sinh hoạt nhỏ của họ."
+          effects: { relations: 2, happiness: 2, health: 1 }
+        - weight: 1
+          bad: true
+          text: "Ngồi giữa người lạ khiến bạn nghẹt thở. Bạn bỏ về giữa chừng, ngại không dám quay lại."
+          effects: { happiness: -2 }
+    - id: stay_in
+      label: "Ở yên trong phòng thêm một thời gian"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Ngày trôi chậm và giống nhau. Có lúc bạn không nhớ nổi hôm nay là thứ mấy."
+          effects: { happiness: -3, health: -1, relations: -2 }
+
+# brief fact (freeters and non-regular work after the lost decade).
+- id: hist_jp_2000_freeter
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, market_stall]
+  title: "Hợp đồng ba tháng, rồi lại ba tháng"
+  text: "Bạn xoay ca ở cửa hàng tiện lợi, cuối tuần phát đồ ăn nhanh. Bạn bè cùng tuổi đã vào công ty lớn, có thẻ nhân viên chính thức và tiền thưởng hai kỳ mỗi năm, còn bạn mỗi lần hết hợp đồng lại đi tìm chỗ mới."
+  when: 'year >= 2000 && year <= 2013 && age >= 20 && age <= 38 && occupation == "" && !in_school && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: keep_going
+      label: "Cứ làm thêm, được ngày nào hay ngày ấy"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Tiền vừa đủ trả tiền nhà. Qua một năm, bạn thấy mình vẫn đứng ở chỗ cũ, còn đồng trang lứa đã đi xa."
+          effects: { money: 0.05, happiness: -2 }
+    - id: study
+      label: "Dành buổi tối học lấy chứng chỉ"
+      outcomes:
+        - weight: 3
+          text: "Mỗi tối bạn ngồi ôn trong căn phòng nhỏ. Cuối năm, tấm chứng chỉ mở cho bạn một vòng phỏng vấn mà trước kia bạn không được mời."
+          effects: { knowledge: 2, money: -0.1, happiness: 1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi, tiền lệ phí và sách vở thành vô ích. Bạn chán nản mất một thời gian."
+          effects: { money: -0.15, happiness: -2 }
+    - id: take_post
+      label: "Nhận một chỗ làm hợp đồng dài hơn dù lương thấp"
+      outcomes:
+        - weight: 1
+          text: "Lương thấp, nhưng có bảo hiểm và ngày nghỉ có lương. Bạn thấy mình đứng được trên nền đất chắc hơn."
+          effects: { money: 0.1, happiness: 1, health: 1 }
+
+# brief fact (the job-hunting season, shukatsu).
+- id: hist_jp_2000_shukatsu
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, spring]
+  title: "Mùa xin việc áo vest đen"
+  text: "Cả khóa sinh viên cùng mặc vest đen, tóc buộc gọn, ôm xấp hồ sơ chạy từ buổi giới thiệu công ty này sang công ty khác. Ai cũng biết: công ty tuyển cả khóa một lần mỗi năm, lỡ mùa này thì khó có mùa sau."
+  when: 'year >= 2000 && year <= 2025 && age >= 21 && age <= 23 && occupation == "" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: big_firms
+      label: "Nộp đơn vào các công ty lớn"
+      outcomes:
+        - weight: 2
+          text: "Qua hơn chục vòng phỏng vấn, cuối cùng một công ty gọi bạn. Cả nhà thở phào."
+          effects: { money: 0.1, happiness: 2, knowledge: 1 }
+        - weight: 2
+          bad: true
+          text: "Thư từ chối đến đều đặn, câu nào cũng lịch sự. Sang mùa thu bạn vẫn chưa có chỗ nào."
+          effects: { happiness: -3 }
+    - id: local_firm
+      label: "Tìm một xí nghiệp nhỏ gần quê"
+      outcomes:
+        - weight: 3
+          text: "Ông chủ xí nghiệp nhận bạn ngay sau buổi nói chuyện đầu tiên. Lương không cao, nhưng bạn được về gần người nhà."
+          effects: { money: 0.05, happiness: 2, relations: 1 }
+    - id: skip_season
+      label: "Bỏ mùa này, đi du lịch bụi một năm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ra chuyến đi vui, nhưng hồ sơ có khoảng trống một năm khiến nhiều nhà tuyển dụng nhíu mày."
+          effects: { happiness: 2, knowledge: 1, money: -0.15 }
+
+# brief fact (restructuring in the lost decades).
+- id: hist_jp_2000_early_retirement
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, desk]
+  title: "Gói nghỉ việc tự nguyện"
+  text: "Công ty ra thông báo cắt giảm nhân sự. Cả phòng thì thầm về gói nghỉ việc tự nguyện, ai cũng hiểu đó không hẳn là tự nguyện. Cấp trên mời bạn vào phòng họp nhỏ."
+  when: 'year >= 2000 && year <= 2005 && age >= 45 && age <= 60 && occupation != "" && occupation != "army_service" && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: take_package
+      label: "Nhận gói, nghỉ việc"
+      outcomes:
+        - weight: 2
+          text: "Bạn mang tiền trợ cấp về, mở một cửa hàng nhỏ ở quê. Những tháng đầu rất chật vật."
+          effects: { money: 0.3, happiness: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Tìm việc ở tuổi này khó hơn bạn tưởng. Tiền trợ cấp cứ vơi dần theo mỗi tháng."
+          effects: { money: 0.1, happiness: -3, health: -1 }
+    - id: stay_quiet
+      label: "Ở lại, nhận bị chuyển sang chi nhánh xa"
+      outcomes:
+        - weight: 1
+          text: "Bạn chuyển nhà đến một thành phố nhỏ, ngồi ở bàn làm việc nhìn ra bãi đậu xe. Lương giữ nguyên, nhưng người nhà đi theo phải làm quen với nơi lạ."
+          effects: { money: -0.05, happiness: -2, relations: -1 }
+
+# brief fact (Koizumi government, postal privatisation election of 2005).
+- id: hist_jp_2000_post_election
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, autumn]
+  title: "Cuộc bầu cử vì cái Bưu điện"
+  text: "Tháng Chín năm 2005, cả nước đi bỏ phiếu chỉ xoay quanh một chuyện: có tư nhân hóa Bưu điện hay không. Các cụ ở xóm gửi tiền dành dụm cả đời ở đó, còn người trẻ đến quầy chỉ để nhận bưu kiện."
+  when: 'year == 2005 && age >= 20 && age <= 90 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng xếp hàng trước trường học cùng đám đông, rồi tối ngồi xem kết quả. Phe cải cách thắng lớn, và cả xóm bàn tán xem Bưu điện rồi sẽ đổi khác ra sao."
+      effects: { knowledge: 1 }
+    - weight: 1
+      text: "Bạn nghĩ đến quầy Bưu điện ở đầu làng, nơi mọi người vẫn gặp nhau, rồi bỏ phiếu cho nó. Tối xem kết quả, phiếu của bạn nằm về phía thua cuộc."
+      effects: { knowledge: 1, happiness: -1 }
+
+# brief fact (Worker Dispatch Law relaxed in 2004).
+- id: hist_jp_2000_dispatch
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, desk]
+  title: "Công ty phái cử gọi lúc sáng sớm"
+  text: "Luật mới cho phép công ty phái cử đưa người vào cả dây chuyền nhà máy. Một người môi giới gọi bạn: có việc ngay tuần sau, ký hợp đồng ba tháng, có thể ở ký túc xá của công ty."
+  when: 'year >= 2004 && year <= 2008 && age >= 20 && age <= 45 && occupation == "" && !in_school && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: sign
+      label: "Ký hợp đồng, vào nhà máy"
+      outcomes:
+        - weight: 3
+          text: "Việc đều tay, lương theo giờ khá hơn bạn nghĩ. Bạn gửi về nhà ít tiền mỗi tháng."
+          effects: { money: 0.2, health: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Mới đến tháng thứ hai, quản lý báo hợp đồng không gia hạn. Bạn lại ra đi với tay xách nách mang."
+          effects: { money: 0.05, happiness: -3 }
+    - id: decline
+      label: "Từ chối, tìm việc có hợp đồng dài hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn tiếp tục đi xem các tin tuyển người ở bảng thông báo. Chậm hơn, nhưng bạn không phải dọn khỏi nhà trọ chỉ vì một cuộc gọi."
+          effects: { money: -0.05, happiness: 1 }
+
+# brief fact (net cafe refugees; everyday life of the lost decade).
+- id: hist_jp_2000_net_cafe
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, night]
+  title: "Căn phòng ngăn bằng tấm vách"
+  text: "Muốn thuê nhà phải có tiền đặt cọc, tiền lễ cho chủ nhà và người bảo lãnh, bạn chưa có thứ nào. Quán truyện tranh mở suốt đêm cho thuê từng ngăn nhỏ theo giờ, và nhiều người như bạn ngủ lại ở đó."
+  when: 'year >= 2007 && year <= 2010 && age >= 20 && age <= 55 && occupation == "" && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: ask_kin
+      label: "Nhờ người thân cho ở nhờ"
+      outcomes:
+        - weight: 2
+          text: "Người thân nhận lời dù không mấy vui. Bạn ngủ ở góc phòng khách, nhưng chí ít không phải đếm giờ nữa."
+          effects: { happiness: -1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Người thân lắc đầu, bảo nhà đang chật. Bạn quay lại cái ngăn nhỏ, lòng nặng hơn."
+          effects: { happiness: -3, relations: -1 }
+    - id: office
+      label: "Đến văn phòng hỗ trợ đời sống ở quận"
+      outcomes:
+        - weight: 2
+          text: "Nhân viên chỉ bạn quỹ vay tiền thuê nhà và cho một danh sách chỗ tuyển người. Bạn nộp giấy tờ trong ngày."
+          effects: { money: 0.1, happiness: 1, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn chờ cả buổi sáng rồi bị trả lời là chưa đủ điều kiện. Tay vẫn trắng."
+          effects: { happiness: -2 }
+    - id: stay_night
+      label: "Cứ ở quán, đi làm thêm ban ngày"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Ngủ không sâu, ăn uống thất thường. Bạn tiết kiệm được tí tiền nhưng người xơ xác."
+          effects: { money: 0.1, health: -2, happiness: -2 }
+
+# brief fact (the Chuetsu earthquake in Niigata, October 2004; everyday regional disaster).
+- id: hist_jp_2000_niigata_quake
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [village, autumn]
+  title: "Đêm thu rung chuyển ở Niigata"
+  text: "Cuối tháng Mười năm 2004, một trận động đất mạnh làm rung chuyển vùng núi Niigata. Đường sạt, nhà lung lay, nhiều làng bị cô lập vài ngày. Bạn nghe tin từ người quen ở đó."
+  when: 'year == 2004 && age >= 10 && age <= 85 && polity == "state_of_japan"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cả khu phố góp quần áo và gạo gửi lên. Bạn nhét thêm vào thùng một tấm chăn len."
+      effects: { relations: 1, happiness: -1, money: -0.03 }
+      deeds: [charity]
+
+# brief fact (population peak in 2008, birth decline).
+- id: hist_jp_2000_school_merge
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [village, autumn]
+  title: "Trường làng sáp nhập"
+  text: "Trường tiểu học làng chỉ còn mười mấy học sinh, cả khối chung một lớp học. Nhà trường báo năm sau sáp nhập vào trường lớn ở thị trấn, đi xe buýt đưa đón."
+  when: 'year >= 2003 && year <= 2025 && age >= 6 && age <= 14 && polity == "state_of_japan"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hôm bế giảng, các cụ trong làng đứng thành hàng trước cổng trường, vẫy tay đến khi chiếc xe buýt khuất sau góc đường. Bạn nhìn ngôi trường trống phía sau lưng."
+      effects: { happiness: -1, relations: 1 }
+
+# brief fact (the countryside ageing; villages where over half are 65+).
+- id: hist_jp_2000_bus_route
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [village, day]
+  title: "Tuyến xe buýt bị cắt"
+  text: "Công ty xe buýt báo ngưng chuyến vào làng vì quá ít khách. Mấy cụ ở đây mỗi tuần vẫn ra trạm khám bệnh và mua đồ, giờ không biết đi bằng gì."
+  when: 'year >= 2008 && year <= 2025 && age >= 50 && age <= 95 && polity == "state_of_japan"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Cả xóm lập lịch chở nhau vào thị trấn, bạn cũng nhận một phần. Mỗi chuyến mất cả buổi, nhưng ai cũng kịp giờ khám."
+      effects: { relations: 3, money: -0.05, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Mấy người lái xe cũng đã già, bắt đầu ngại đường núi. Lịch chở sớm rối tung, và có người phải nhịn đau thêm mấy tháng."
+      effects: { happiness: -1, relations: -1 }
+
+# brief fact (shrinking countryside; festivals short of young people).
+- id: hist_jp_2000_matsuri_carry
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [village, autumn]
+  title: "Khiêng kiệu hội làng"
+  text: "Hội làng năm nay thiếu người khiêng kiệu: trai làng đi làm xa hết, người còn ở lại đã bạc đầu. Trưởng xóm đi từng nhà hỏi xem ai còn khiêng nổi."
+  when: 'year >= 2008 && year <= 2025 && age >= 16 && age <= 60 && polity == "state_of_japan"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nhận khiêng một đòn. Vai đau ê ẩm sau ba vòng quanh làng, nhưng tiếng hô chung làm bạn thấy mình thuộc về nơi này."
+      effects: { relations: 3, happiness: 2, health: -1 }
+    - weight: 1
+      bad: true
+      text: "Chiếc kiệu nghiêng khi qua dốc, bạn trẹo cổ chân. Hội vẫn đi tiếp, bạn thì ngồi chờ ở bên đường."
+      effects: { health: -2, relations: 1 }
+
+# brief fact (shrines and temples without resident priests).
+- id: hist_jp_2000_shrine_sweep
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [village, autumn]
+  title: "Ngôi đền không có thầy tế"
+  text: "Ngôi đền đầu làng đã nhiều năm không có thầy tế thường trực. Mỗi tháng các hộ thay phiên quét sân, thay dải giấy, đón người từ xa lên làm lễ."
+  when: 'year >= 2008 && year <= 2025 && age >= 30 && age <= 85 && polity == "state_of_japan"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Đến lượt hộ bạn, sáng sớm bạn quét lá dưới cây long não. Nghe tiếng chim và tiếng chổi tre, bạn thấy lòng yên."
+      effects: { relations: 2, happiness: 1, devotion: 1 }
+    - weight: 1
+      text: "Hôm đến lượt, bạn bận việc nên nộp tiền nhờ người khác làm thay. Trưởng xóm nhận tiền, hơi trầm ngâm: người trong xóm còn đông cũng không làm nổi việc này nữa."
+      effects: { money: -0.03, relations: -1 }
+
+# brief fact (funerals, mostly Buddhist, and small family funerals).
+- id: hist_jp_2000_small_funeral
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, day]
+  title: "Đám tang chỉ trong gia đình"
+  text: "Một cụ trong họ qua đời. Nhà tang lễ báo giá trọn gói, còn người thân bảo bây giờ nhiều nhà chỉ làm đám nhỏ cho người trong nhà thôi, khỏi mời cả xóm."
+  when: 'year >= 2010 && year <= 2025 && age >= 30 && age <= 85 && faith != "christian" && polity == "state_of_japan"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Nhà bạn làm đám nhỏ, hỏa táng rồi cúng tại chùa. Chỉ mươi người đến, nhưng ai cũng ở lại đến tận khi tro nguội. Có người khóc nhẹ, có người kể chuyện cũ."
+      effects: { money: -0.1, happiness: -1, relations: 1 }
+    - weight: 1
+      text: "Nhà bạn mời cả xóm như thuở trước. Người già nhắc chuyện xưa đến tận khuya. Tiền chi thì nhiều, nhưng nhà bạn không đơn độc trong lúc tang."
+      effects: { money: -0.2, relations: 3, happiness: 1 }
+
+# brief fact (centenarians, about 13,000 in 2000 to 95,000 in 2024).
+- id: hist_jp_2000_centenarian
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [village, day]
+  title: "Cụ bà tròn một trăm tuổi"
+  text: "Cụ bà đầu ngõ tròn một trăm tuổi. Người ở tòa thị chính mang đến chén bạc làm quà, cả xóm kéo đến chúc, còn cụ thì ngồi thẳng lưng, mắt sáng."
+  when: 'year >= 2005 && year <= 2025 && age >= 6 && age <= 80 && polity == "state_of_japan"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cụ nắm tay bạn, bảo hồi trẻ mình đã gặp bao điều chẳng ai kể được. Bạn nghe mãi đến chiều."
+      effects: { happiness: 2, knowledge: 1 }
+
+# brief fact (older people living alone, lonely deaths).
+- id: hist_jp_2000_lonely_neighbour
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, night]
+  title: "Hộp thư đầy giấy quảng cáo"
+  text: "Căn hộ cuối hành lang là của một cụ ông sống một mình. Mấy hôm nay hộp thư nhét đầy giấy quảng cáo, cửa sổ tối om. Chẳng ai trong tòa nhà biết con cái cụ ở đâu."
+  when: 'year >= 2010 && year <= 2025 && age >= 22 && age <= 80 && polity == "state_of_japan"'
+  weight: 7
+  once: true
+  choices:
+    - id: knock
+      label: "Gõ cửa, gọi to tên cụ"
+      outcomes:
+        - weight: 3
+          text: "Cụ ra mở cửa, ngơ ngác vì mới ốm một trận. Từ đó, chiều chiều bạn ghé qua hỏi thăm."
+          effects: { relations: 3, happiness: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Không ai trả lời. Bạn báo người quản lý, và cuối cùng họ phải gọi đến cơ quan có thẩm quyền. Bạn đứng ngoài hành lang, nghe tim mình đập."
+          effects: { happiness: -3, health: -1 }
+    - id: tell_office
+      label: "Báo người quản lý tòa nhà"
+      outcomes:
+        - weight: 1
+          text: "Người quản lý nói sẽ ghé. Mấy hôm sau, bạn thấy cụ vẫn chống gậy ra nhận thư."
+          effects: { relations: 1, happiness: 1 }
+    - id: ignore
+      label: "Không chen vào chuyện nhà người ta"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Cả tuần sau, bạn đi qua cánh cửa ấy mà không dám nhìn. Rồi một chiều có xe đến, và bạn hiểu là mình đã đến muộn."
+          effects: { happiness: -3 }
+
+# brief fact (care work; needs of about 2.8 million care workers by 2040).
+- id: hist_jp_2000_care_night
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, night]
+  title: "Ca đêm ở viện dưỡng lão"
+  text: "Đêm nay chỉ có hai người trông cả tầng gần ba chục cụ. Chuông gọi reo từ phòng này sang phòng khác, và bạn đã đi hết vòng thứ năm."
+  when: 'year >= 2005 && year <= 2025 && age >= 20 && age <= 65 && occupation == "care_worker" && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn dừng lại ngồi nghe cụ bà không ngủ được kể chuyện. Cụ kể về chiếc thuyền cha mình từng chèo. Đến sáng, cụ ngủ thiếp đi trong tay bạn."
+      effects: { relations: 2, happiness: 2 }
+    - weight: 2
+      text: "Bạn giữ nhịp đi hết các phòng, nói chuyện ngắn thôi. Không ai ngã, bảng ghi chép đủ. Bạn về ca sáng, lưng mỏi rã rời."
+      effects: { health: -1, money: 0.03 }
+    - weight: 1
+      bad: true
+      text: "Mải ở với một cụ, bạn trễ một chuông gọi khác. Cụ kia tự đứng dậy và suýt ngã."
+      effects: { happiness: -2, heat: 1 }
+
+# brief fact (EPA nurse and care candidates from Indonesia, the Philippines, Vietnam).
+- id: hist_jp_2000_epa_candidate
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, desk]
+  title: "Cô y tá thực tập học chữ Hán"
+  text: "Một ứng viên hộ lý từ nước ngoài vừa vào khoa, chữ Hán trong bệnh án làm chị toát mồ hôi. Chị có vài năm để đỗ kỳ thi quốc gia bằng tiếng Nhật, nếu không phải về nước."
+  when: 'year >= 2008 && year <= 2025 && age >= 20 && age <= 60 && occupation in ["care_worker", "nurse"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Mỗi tối bạn cùng chị ngồi lật bản từ vựng sau giờ làm. Mùa thi sau, chị đỗ và khóc bên bàn làm việc của bạn."
+      effects: { relations: 3, happiness: 2, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn giúp chị ôn mấy buổi, nhưng chị vẫn trượt kỳ thi vì mất ba điểm. Chị hỏi, giọng nghèn nghẹn, rằng có còn cơ hội nào không."
+      effects: { happiness: -2, relations: 1 }
+
+# brief fact (TITP trainees in factories, debts to brokers).
+- id: hist_jp_2000_trainee_factory
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, day]
+  title: "Người thực tập sinh cùng tổ"
+  text: "Dây chuyền có thêm vài người nước ngoài sang theo chương trình thực tập kỹ năng. Một bạn trong số đó, người Việt, kể rằng đã trả cho môi giới ở quê một món tiền rất lớn để được sang đây, và vẫn đang trả nợ."
+  when: 'year >= 2010 && year <= 2025 && age >= 18 && age <= 60 && occupation in ["line_worker", "welder", "mill_worker", "mechanic", "loom_worker", "seamstress_workshop", "brickmaker"] && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: befriend
+      label: "Rủ bạn ăn trưa cùng, chỉ cách xin nghỉ phép"
+      outcomes:
+        - weight: 3
+          text: "Bạn kia dần quen, nhờ bạn giải nghĩa tờ thông báo của công ty. Hai người cùng uống chai trà lạnh sau giờ làm."
+          effects: { relations: 3, happiness: 1 }
+          deeds: [service]
+    - id: report
+      label: "Hỏi ban lao động về quy định làm thêm giờ của bạn ấy"
+      outcomes:
+        - weight: 2
+          text: "Ban lao động nhắc nhở lại quản lý. Ít hôm sau, giờ làm thêm của bạn ấy được ghi đủ."
+          effects: { relations: 1, heat: 1, happiness: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Quản lý khó chịu vì bạn xen vào, giao cho bạn những việc nặng nhất tuần ấy."
+          effects: { relations: -1, health: -1 }
+    - id: mind_own
+      label: "Không phải chuyện của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm xong ca rồi về. Người thực tập sinh vẫn ngồi một mình ở góc nhà ăn."
+          effects: { happiness: -1 }
+
+# brief fact (TITP trainees on farms; no free change of employer).
+- id: hist_jp_2000_trainee_farm
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [village, summer]
+  title: "Người làm vườn mới ở nhà bên"
+  text: "Nhà bên trồng rau, người thì già, con cái đã lên thành phố. Từ năm nay có hai người trẻ nước ngoài ở trong căn nhà phụ, làm đến tối mịt. Họ không được tự ý đổi chủ, và lương tuy đều nhưng bị trừ tiền nhà."
+  when: 'year >= 2010 && year <= 2025 && age >= 18 && age <= 70 && occupation in ["field_worker", "farmhand", "rice_farmer", "orchard_worker", "market_gardener", "fisher"] && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn mang rau, cá sang tặng và mời hai người qua ăn tối. Họ ăn ngon lành, cứ cúi chào mãi. Bạn học được vài câu tiếng quê họ."
+      effects: { relations: 2, happiness: 1 }
+    - weight: 1
+      text: "Mùa gặt đến, hai người trẻ làm xong việc của hai người già. Bạn chỉ gật đầu chào qua hàng rào và nhìn họ mà không nói gì."
+      effects: { happiness: 0 }
+
+# brief fact (trainees in debt and without papers).
+- id: hist_jp_2000_trainee_runaway
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, night]
+  title: "Tiếng gõ cửa lúc khuya"
+  text: "Nửa đêm có người gõ cửa khẽ. Là một cô gái trẻ người nước ngoài, nói rằng mình bỏ nơi thực tập vì bị giữ hộ chiếu và làm không đủ lương, giờ không biết đi đâu."
+  when: 'year >= 2012 && year <= 2025 && age >= 22 && age <= 65 && polity == "state_of_japan"'
+  weight: 6
+  once: true
+  choices:
+    - id: shelter
+      label: "Cho vào nhà, chỉ chỗ tư vấn của công đoàn"
+      outcomes:
+        - weight: 2
+          text: "Hôm sau bạn đưa cô đến văn phòng công đoàn. Người ở đó nghe, ghi lại, hứa sẽ liên hệ chủ cũ và cơ quan quản lý."
+          effects: { relations: 2, happiness: 1, heat: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Nhà bạn chật, cô chỉ ở được hai đêm. Cô cám ơn rồi đi, và bạn không biết cô đi đâu."
+          effects: { happiness: -2 }
+    - id: call_office
+      label: "Gọi cơ quan có thẩm quyền, để họ xử lý"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Cô sợ hãi bỏ chạy ngay khi nghe bạn gọi. Bạn đứng nhìn bóng cô mất hút ở đầu đường."
+          effects: { happiness: -2, relations: -1 }
+
+# brief fact (Vietnamese students working 28 hours a week; convenience stores).
+- id: hist_jp_2000_konbini_student
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, night]
+  title: "Ca đêm ở cửa hàng tiện lợi"
+  text: "Bạn làm thêm ở cửa hàng tiện lợi gần ga. Người cùng ca, một du học sinh người Việt, phải rời đi lúc đủ hai mươi tám giờ mỗi tuần, cố xếp sao cho kịp đóng tiền học và trả nợ môi giới."
+  when: 'year >= 2013 && year <= 2025 && age >= 18 && age <= 50 && (occupation == "shop_assistant" || occupation == "") && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đổi ca giúp người cùng ca mỗi khi bạn ấy có kỳ thi. Bạn ấy gửi lại hộp bánh nhỏ sau kỳ thi. Giữa những ca đêm dài, hai người thành bạn thật."
+      effects: { relations: 3, happiness: 1, health: -1 }
+    - weight: 1
+      text: "Bạn chỉ cho bạn ấy cách gọi món, chào hỏi tự nhiên. Chỉ vài tuần, bạn ấy đã chào khách trôi chảy và quản lý cho thêm ca ban ngày."
+      effects: { relations: 2, knowledge: 1 }
+
+# brief fact (Tohoku earthquake, tsunami and the Fukushima accident of 11 March 2011): the defining event.
+- id: hist_jp_2000_tohoku_major
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  salience: major
+  once: true
+  scene: [city, fire]
+  title: "Hai giờ bốn mươi sáu phút chiều"
+  text: "Chiều ngày 11 tháng Ba năm 2011, mặt đất chao đảo rất lâu. Cả nước thấy trên bản tin cảnh báo sóng thần, rồi những đợt nước đen cuốn nhà cửa, tàu thuyền và xe cộ ở bờ biển Tohoku. Đêm đó, nhà máy điện hạt nhân Fukushima Daiichi mất hết nguồn làm mát. Sáng hôm sau, lệnh sơ tán được ban ra quanh nhà máy."
+  when: "year == 2011 && age >= 6"
+  weight: 1
+  choices:
+    - id: run_high
+      label: "Chạy lên cao, đưa người già cùng đi"
+      outcomes:
+        - weight: 3
+          text: "Bạn dìu mấy người già lên đồi sau trường học. Tiếng còi báo động vẫn rền khi nước dâng, nhưng ai cũng đã ở trên chỗ cao."
+          effects: { relations: 2, happiness: -2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Đường lên đồi nghẽn xe, bạn phải bỏ cả giấy tờ và vật dụng ở lại. Đêm đó cả nhóm run rẩy trong gió lạnh, không biết còn nhà để về hay không."
+          effects: { money: -0.4, health: -2, happiness: -4 }
+    - id: evacuate_zone
+      label: "Theo lệnh sơ tán rời vùng quanh nhà máy"
+      outcomes:
+        - weight: 3
+          text: "Cả nhà lên xe trong buổi sáng với vài túi đồ, tin rằng chỉ vài hôm là về. Bạn không ngờ ngày về lại xa đến thế."
+          effects: { money: -0.3, happiness: -3, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Nơi tạm trú đầy ắp người, đứng ngồi chen nhau. Bạn bị tách khỏi người thân suốt mấy ngày vì lạc tin."
+          effects: { happiness: -4, health: -2, relations: -1 }
+    - id: far_away
+      label: "Ở xa, gom đồ tiếp tế gửi lên"
+      when: "age >= 14"
+      outcomes:
+        - weight: 3
+          text: "Bạn góp gạo, khăn, nước và tã vào những thùng lớn gửi đi từ điểm tập kết ở quận. Mấy tuần sau, một mẩu giấy cảm ơn tới nơi."
+          effects: { money: -0.1, relations: 2, happiness: -1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Sốt ruột, bạn chạy đi mua gom hàng ở siêu thị, rồi thấy kệ đã trống trơn vì ai cũng nghĩ giống bạn."
+          effects: { money: -0.1, happiness: -2, relations: -1 }
+
+# brief fact (aftermath: rolling blackouts and saving electricity in spring and summer 2011).
+- id: hist_jp_2000_setsuden
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, summer]
+  title: "Mùa hè tiết kiệm điện"
+  text: "Sau trận động đất, các nhà máy điện hạt nhân lần lượt ngừng chạy. Mùa hè năm đó, cả nước thi nhau tiết kiệm: thang cuốn ở ga tắt bớt, đèn quảng cáo vặn nhỏ, công sở nới lỏng quy định cà vạt, người ta mặc áo mỏng đi làm."
+  when: 'year == 2011 && age >= 10 && age <= 75 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn quen dần với căn phòng hơi nóng và những buổi tối đèn mờ. Có người than phiền, cũng có người nói thành phố bỗng nhìn rõ sao trời hơn."
+      effects: { happiness: -1, health: -1, knowledge: 1 }
+
+# brief fact (evacuee children and the aftermath at Fukushima).
+- id: hist_jp_2000_evacuee_child
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, day]
+  title: "Em học sinh chuyển trường từ Fukushima"
+  text: "Một bạn nhỏ từ Fukushima chuyển đến trường bạn sau vụ tai nạn. Có mấy đứa thì thầm rằng bạn ấy mang chất phóng xạ, và không đứa nào muốn ngồi gần."
+  when: 'year >= 2011 && year <= 2014 && age >= 8 && age <= 15 && in_school && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: sit_beside
+      label: "Ngồi cạnh bạn ấy giờ ăn trưa"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhỏ kia nhìn bạn ngạc nhiên rồi mỉm cười. Từ đó hai đứa cùng nhau đi học về."
+          effects: { relations: 3, happiness: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Mấy đứa kia quay sang chế nhạo bạn luôn. Bạn đỏ mặt nhưng vẫn ngồi nguyên chỗ."
+          effects: { happiness: -2, relations: -1 }
+    - id: tell_teacher
+      label: "Nói với cô giáo về những lời thì thầm"
+      outcomes:
+        - weight: 1
+          text: "Cô gọi cả lớp lại giải thích, nói thật chậm. Nhiều đứa im lặng cúi đầu."
+          effects: { relations: 1, happiness: 1 }
+    - id: say_nothing
+      label: "Im lặng, không muốn dính vào"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Cuối học kỳ, bạn nhỏ chuyển đi lần nữa. Bạn thấy tiếc, nhưng không biết nói gì."
+          effects: { happiness: -2 }
+
+# brief fact (volunteers in the Tohoku coast, 2011-2012).
+- id: hist_jp_2000_tohoku_volunteer
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [village, flood]
+  title: "Xúc bùn ở thị trấn ven biển"
+  text: "Mùa hè năm 2011, trung tâm tình nguyện dựng trên bãi đất trống nhận từng đoàn xe buýt chở người từ khắp nơi đến. Hôm nay có việc dọn bùn và rác khỏi tầng trệt các ngôi nhà ven biển."
+  when: 'year >= 2011 && year <= 2012 && age >= 16 && age <= 65 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đăng ký đi cuối tuần, mang găng tay và ủng. Cả ngày bạn xúc bùn, tìm lại những khung ảnh và bát đĩa. Cụ chủ nhà cúi chào bạn mãi, mắt đỏ hoe."
+      effects: { relations: 3, happiness: 1, health: -1, renown: 1 }
+    - weight: 1
+      bad: true
+      text: "Tay bạn phồng rộp, lưng đau mấy ngày sau chuyến đi dọn bùn. Nhưng cảnh đổ nát đã in sâu trong đầu bạn."
+      effects: { health: -2, happiness: -2, relations: 1 }
+
+# brief fact (lost decades and the weak labour market, 2009 recession).
+- id: hist_jp_2000_hours_cut
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, desk]
+  title: "Đơn hàng sụt, giờ làm bị cắt"
+  text: "Từ khi khủng hoảng tài chính lan sang, đơn hàng xuất khẩu sụt hẳn. Xưởng bạn rút giờ làm thêm, tiền thưởng nửa năm bị hoãn, và cấp trên nói rằng ai cũng phải chịu."
+  when: 'year >= 2009 && year <= 2010 && age >= 22 && age <= 62 && occupation != "" && occupation != "army_service" && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn chấp nhận làm ít giờ để giữ chỗ. Lương mỏng đi nhưng chỗ làm còn. Mỗi tháng bạn lại tính lại từng khoản chi."
+      effects: { money: -0.1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn xin làm thêm ca tối ở nhà hàng gần ga, nhưng làm hai nơi khiến bạn đuối sức, sai sót ở chỗ làm chính bị nhắc nhở."
+      effects: { health: -2, heat: 1, happiness: -2 }
+
+# brief fact (the year-end tent village in Hibiya Park, 2008-2009; haken-giri).
+- id: hist_jp_2000_haken_giri
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, winter]
+  title: "Thông báo chấm dứt hợp đồng giữa mùa đông"
+  text: "Cuối năm 2008, nhà máy báo không gia hạn hợp đồng phái cử, và ký túc xá của công ty phải trả lại trong vài ngày. Hành lý của bạn gói gọn trong hai túi."
+  when: 'year >= 2008 && year <= 2009 && age >= 20 && age <= 55 && (occupation == "" || occupation in ["line_worker", "welder", "mill_worker", "mechanic", "loom_worker", "seamstress_workshop"]) && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: union
+      label: "Đến văn phòng công đoàn hỗ trợ lao động phái cử"
+      outcomes:
+        - weight: 2
+          text: "Người ở công đoàn nghe bạn kể rồi đưa danh sách nhà ở khẩn cấp. Bạn có chỗ ngủ tạm trong một tuần."
+          effects: { relations: 2, happiness: 1, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Văn phòng chật cứng người, bạn xếp hàng cả buổi mà không đến lượt. Đêm ấy bạn ngủ ngoài ga."
+          effects: { health: -2, happiness: -3 }
+    - id: kin
+      label: "Về quê nhờ người thân"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi chuyến tàu đêm về quê. Người nhà không nói nhiều, chỉ dọn bữa cơm nóng. Bạn bắt đầu đi tìm việc từ đầu."
+          effects: { happiness: -1, relations: 1, money: -0.05 }
+        - weight: 1
+          bad: true
+          text: "Người thân tiếp đón gượng gạo. Bạn nhận ra mình là gánh nặng, và lại lên tàu quay ra thành phố."
+          effects: { happiness: -3, relations: -1 }
+    - id: other_city
+      label: "Đi thành phố lớn tìm việc thời vụ"
+      outcomes:
+        - weight: 1
+          text: "Bạn kiếm được việc bốc xếp theo ngày, tối đến ngủ nhờ nhà trọ rẻ. Chưa chắc chắn, nhưng bạn có thu nhập."
+          effects: { money: 0.1, health: -1, happiness: -1 }
+
+# brief fact (the volunteer tent village for laid-off workers, New Year 2009).
+- id: hist_jp_2000_tent_village
+  status: reviewed
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, winter]
+  title: "Làng lều ở công viên Hibiya"
+  text: "Cuối năm 2008, giữa công viên Hibiya ngay cạnh các cơ quan nhà nước, một nhóm tình nguyện dựng những dãy lều cho người mất việc và mất cả chỗ ở. Bếp lớn nấu cháo, tình nguyện viên phát chăn."
+  when: '(year == 2008 || year == 2009) && age >= 16 && age <= 75 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đến phụ nấu cháo, rửa nồi. Người xếp hàng nhận cháo có người trẻ, có người trung niên, đa phần cúi đầu cảm ơn rồi lặng lẽ đi."
+      effects: { relations: 2, happiness: 1 }
+    - weight: 1
+      text: "Bạn để thùng gạo và chăn ở điểm nhận quyên góp rồi về. Mùa đông năm ấy bạn hay nghĩ đến những người ở ngoài trời."
+      effects: { money: -0.05, relations: 1 }
+
+# brief fact (the marriage rate falls from about 800,000 a year to 485,000).
+- id: hist_jp_2000_konkatsu
+  status: reviewed
+  brief: japan/2000-2025
+  scene: [city, night]
+  title: "Buổi gặp mặt ghép đôi"
+  text: "Bạn bè rủ bạn đến buổi gặp mặt của hội ghép đôi, người tham gia ngồi từng cặp, mỗi cặp nói chuyện mười phút rồi đổi bàn. Ai cũng cố cười tự nhiên và nói về sở thích của mình."
+  when: 'year >= 2008 && year <= 2025 && age >= 26 && age <= 42 && polity == "state_of_japan"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đến buổi gặp mặt, nói chuyện được với một người cùng thích đi bộ đường núi. Hai bên trao nhau địa chỉ liên lạc."
+      effects: { happiness: 1, relations: 2 }
+    - weight: 2
+      text: "Chuyện trò khá gượng, nhưng bạn có vài người quen mới và một buổi tối ngoài căn phòng quen thuộc."
+      effects: { happiness: 1, relations: 1 }

@@ -48,6 +48,15 @@ func (l *Life) payFromHousehold(amount float64) {
 	l.household.wealth = max(0, l.household.wealth-amount)
 }
 
+// spendCash is the money a spend draws on: the household's wealth for a spend asked of the parents while the Life
+// lives at home, the Life's own savings otherwise.
+func (l *Life) spendCash(def content.Spend) float64 {
+	if def.Household && l.atHome() {
+		return l.household.wealth
+	}
+	return l.money.Savings
+}
+
 // leaveHome gives the Life its gift from the family on the day it leaves the household.
 func (l *Life) leaveHome() (Entry, bool) {
 	h := l.c.Life.Household
@@ -55,9 +64,13 @@ func (l *Life) leaveHome() (Entry, bool) {
 		return Entry{}, false
 	}
 	amount := h.LeaveHomeGift[l.origin.IncomeFifth-1] * l.market.medianIncome
+	if h.LeaveHomeShare > 0 { // a family gives what it has, not what its income fifth suggests
+		amount = min(amount, h.LeaveHomeShare*max(0, l.household.wealth))
+	}
 	if amount <= 0 {
 		return Entry{}, false
 	}
+	l.household.wealth -= amount
 	l.changeMoney(amount)
 	return Entry{EventID: "leave_home_gift", Text: h.GiftText, MoneyChange: amount, Kind: KindSystem, Tone: content.ToneGood}, true
 }

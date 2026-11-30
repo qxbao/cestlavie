@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hard years by Territory (ADR 0027): kinds, seasons and sourced disasters",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kinds"],
+  "properties": {
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "farm_loss", "farm_text"],
+        "properties": {
+          "name": { "type": "string" },
+          "farm_loss": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 },
+          "town_loss": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 },
+          "farm_text": { "type": "string" },
+          "town_text": { "type": "string" }
+        }
+      }
+    },
+    "seasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "chance"],
+          "properties": {
+            "kind": { "type": "string" },
+            "chance": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 0.5 },
+            "from": { "type": "integer" },
+            "to": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "territories", "from", "to", "name", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "territories": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "from": { "type": "integer" },
+          "to": { "type": "integer" },
+          "name": { "type": "string" },
+          "text": { "type": "string" },
+          "farm_loss": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 },
+          "town_loss": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 },
+          "source": { "type": "string" }
+        }
+      }
+    }
+  }
+}

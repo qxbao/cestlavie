@@ -24,10 +24,10 @@ import (
 const uwContentDir = "../../../content"
 
 // The Faiths of the Underworld – Six Paths Cosmology (docs/game-design.md, Cosmologies).
-var uwFaiths = []string{"buddhist", "folk", "hindu"}
+var uwFaiths = []string{"buddhist", "folk"}
 
 // Territories whose "no religion" Lives are judged by a Faith of this Cosmology (world.yml default_faith).
-var uwTerritories = []string{"vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "india"}
+var uwTerritories = []string{"vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"}
 
 // Realm kinds listed in docs/game-design.md (Realms of the first Cosmologies), matched on id + name.
 var uwRealmKinds = []struct {
@@ -275,7 +275,12 @@ func uwMentions(r *content.Realm, re *regexp.Regexp) bool {
 		return true
 	}
 	for _, p := range r.Pursuits {
-		if re.MatchString(p.ID + " " + p.Name + " " + p.To) {
+		if re.MatchString(p.ID + " " + p.Name) {
+			return true
+		}
+	}
+	for _, m := range r.Moves {
+		if re.MatchString(m.To + " " + m.Label + " " + m.Text) {
 			return true
 		}
 	}
@@ -302,10 +307,11 @@ func uwKeys(m map[string]bool) []string {
 // ---------- driving Souls ----------
 
 type uwPlay struct {
-	t   *testing.T
-	c   *content.Bundle
-	s   *engine.Soul
-	rng *rand.Rand
+	t      *testing.T
+	c      *content.Bundle
+	s      *engine.Soul
+	rng    *rand.Rand
+	reborn bool // accept the rebirth Offer
 }
 
 func uwStart(t *testing.T, c *content.Bundle, seed uint64) *uwPlay {
@@ -319,8 +325,15 @@ func uwStart(t *testing.T, c *content.Bundle, seed uint64) *uwPlay {
 	return &uwPlay{t: t, c: c, s: s, rng: r}
 }
 
-// pick answers a card at random, never confirming deliberate atheism.
+// pick answers a card at random, never confirming deliberate atheism and never accepting rebirth (the probe does not
+// ask for the Rebirth Gate itself; a Gate forced after the declines still ends the Afterlife).
 func (p *uwPlay) pick(d *engine.Decision) string {
+	if d.EventID == "offer:rebirth" {
+		if p.reborn {
+			return engine.OfferAccept
+		}
+		return engine.OfferDecline
+	}
 	if strings.Contains(d.EventID, "atheism") {
 		for _, ch := range d.Choices {
 			if ch.ID == "hold" || ch.ID == "retreat" {
@@ -369,48 +382,11 @@ func (p *uwPlay) judgment() bool {
 	return p.s.Stage() == engine.StageAfterlife
 }
 
-// pursuitDef finds the content of an Afterlife Pursuit id among the Realm's and the Role ranks'.
-func (p *uwPlay) pursuitDef(id string) *content.RealmPursuit {
-	a := p.s.Afterlife()
-	for i := range a.Realm().Pursuits {
-		if a.Realm().Pursuits[i].ID == id {
-			return &a.Realm().Pursuits[i]
-		}
-	}
-	if rv := a.Role(); rv != nil {
-		if r := p.c.Afterlife.Role(rv.ID); r != nil {
-			for _, rk := range r.Ranks {
-				for i := range rk.Pursuits {
-					if rk.Pursuits[i].ID == id {
-						return &rk.Pursuits[i]
-					}
-				}
-			}
-		}
-	}
-	return nil
-}
-
-// available returns the open Afterlife Pursuits that pass the filter.
-func (p *uwPlay) available(keep func(*content.RealmPursuit) bool) []string {
-	var out []string
-	for _, pi := range p.s.Afterlife().Pursuits() {
-		if !pi.Available {
-			continue
-		}
-		if d := p.pursuitDef(pi.ID); d != nil && keep(d) {
-			out = append(out, pi.ID)
-		}
-	}
-	return out
-}
-
-// afterlife plays the Afterlife for up to maxYears, answering every card at random and, when explore is
-// set, taking a random travel Pursuit every few years. It never asks for the Rebirth Gate itself.
-// It returns the years played, the cards answered and whether the Afterlife ended on its own.
-func (p *uwPlay) afterlife(maxYears int, explore bool, onYear func(engine.Year)) (years, cards int, ended bool) {
+// afterlife plays the Afterlife for up to maxYears, answering every card at random: the Offers to other Realms are
+// accepted or declined at random (ADR 0022), rebirth is always declined. It returns the years played, the cards
+// answered and whether the Afterlife ended on its own.
+func (p *uwPlay) afterlife(maxYears int, onYear func(engine.Year)) (years, cards int, ended bool) {
 	p.t.Helper()
-	lastTravel := 0
 	for i := 0; i < 5000; i++ {
 		if p.s.Stage() != engine.StageAfterlife {
 			if a := p.s.Afterlife(); a != nil {
@@ -427,13 +403,6 @@ func (p *uwPlay) afterlife(maxYears int, explore bool, onYear func(engine.Year))
 		years = a.Year()
 		if years >= maxYears {
 			return years, cards, false
-		}
-		if explore && years-lastTravel >= 6 {
-			lastTravel = years
-			if to := p.available(func(d *content.RealmPursuit) bool { return d.To != "" }); len(to) > 0 {
-				_ = p.s.SetPursuit(years+1, to[p.rng.IntN(len(to))], "")
-				continue
-			}
 		}
 		ys := p.s.Advance()
 		for _, y := range ys {
@@ -480,7 +449,7 @@ func TestUnderworldProbeAfterlifeLengthAndRealms(t *testing.T) {
 		}
 		lifeAges, lifeCards = append(lifeAges, age), append(lifeCards, lc)
 		visited[v.Realm] = true
-		ay, ac, _ := p.afterlife(150, true, func(y engine.Year) {
+		ay, ac, _ := p.afterlife(150, func(y engine.Year) {
 			visited[y.RealmID] = true
 		})
 		afterYears, afterCards = append(afterYears, ay), append(afterCards, ac)
@@ -510,53 +479,53 @@ func TestUnderworldProbeAfterlifeLengthAndRealms(t *testing.T) {
 	})
 
 	t.Run("hell_depth_stat", func(t *testing.T) {
-		// Find a fixed-seed Life that enters the Ten Courts before exercising the descent.
-		// A change in Life cards may change the verdict for a particular seed.
-		var p *uwPlay
-		for seed := uint64(4119); seed < 4139; seed++ {
-			candidate := uwStart(t, c, seed)
-			candidate.life()
-			if candidate.judgment() && candidate.s.Afterlife().Realm().ID == "ten_courts" {
-				p = candidate
-				break
+		// A Soul that keeps arguing with the Judges builds karma until a Sentence sends it to the first hell level;
+		// defying there sinks it to the second. The Ten Courts' other Sentences (the hungry ghosts, the Asura realm)
+		// would take an arguing Soul first, so this test keeps only the one to the hells: it checks the depth stat,
+		// not where the Courts send a Soul.
+		courts := c.Afterlife.Realm("ten_courts")
+		courts.Moves = slices.DeleteFunc(slices.Clone(courts.Moves), func(m content.Move) bool {
+			return m.Kind == content.MoveSentence && m.To != "hell_1"
+		})
+		for seed := uint64(4100); seed < 4700; seed++ {
+			p := uwStart(t, c, seed)
+			p.life()
+			if !p.judgment() || p.s.Afterlife().Realm().ID != "ten_courts" && p.s.Afterlife().Realm().ID != "hell_1" {
+				continue
 			}
-		}
-		if p == nil {
-			t.Fatal("none of the fixed seeds reached the Ten Courts for the descent")
-		}
-		levelOne := false
-		for p.s.Stage() == engine.StageAfterlife && p.s.Afterlife().Year() < 150 {
-			a := p.s.Afterlife()
-			main := "courts_argue"
-			destination := "hell_1"
-			if levelOne {
-				main, destination = "hell_defy", "hell_2"
-			}
-			if travel := p.available(func(d *content.RealmPursuit) bool { return d.To == destination }); len(travel) > 0 {
-				main = travel[0]
-			}
-			if err := p.s.SetPursuit(a.Year(), main, ""); err != nil {
-				t.Fatal(err)
-			}
-			for _, y := range p.s.Advance() {
-				switch y.RealmID {
-				case "hell_1":
-					if y.Realm["depth"] != 1 {
-						t.Fatalf("first level: depth = %d, want 1", y.Realm["depth"])
+			levelOne := p.s.Afterlife().Realm().ID == "hell_1" // judged straight into the first level
+			for p.s.Stage() == engine.StageAfterlife && p.s.Afterlife().Year() < 150 {
+				a := p.s.Afterlife()
+				main := "courts_argue"
+				if a.Realm().ID == "hell_1" {
+					main = "hell_defy"
+				}
+				if a.Realm().ID != "ten_courts" && a.Realm().ID != "hell_1" {
+					break // another Sentence took this Soul
+				}
+				if err := p.s.SetPursuit(a.Year(), main, ""); err != nil {
+					t.Fatal(err)
+				}
+				for _, y := range p.s.Advance() {
+					switch y.RealmID {
+					case "hell_1":
+						if y.Realm["depth"] != 1 {
+							t.Fatalf("first level: depth = %d, want 1", y.Realm["depth"])
+						}
+						levelOne = true
+					case "hell_2":
+						if !levelOne || y.Realm["depth"] != 2 {
+							t.Fatalf("second level: depth = %d after first level = %v, want 2 after 1", y.Realm["depth"], levelOne)
+						}
+						return
 					}
-					levelOne = true
-				case "hell_2":
-					if !levelOne || y.Realm["depth"] != 2 {
-						t.Fatalf("second level: depth = %d after first level = %v, want 2 after 1", y.Realm["depth"], levelOne)
-					}
-					return
+				}
+				if d := p.s.Pending(); d != nil && p.s.Stage() == engine.StageAfterlife {
+					p.choose(p.pick(d))
 				}
 			}
-			if d := p.s.Pending(); d != nil && p.s.Stage() == engine.StageAfterlife {
-				p.choose(p.pick(d))
-			}
 		}
-		t.Fatalf("descent stopped before the second level (first level reached: %v)", levelOne)
+		t.Fatal("no Soul of the fixed seeds was sentenced down to the second hell level")
 	})
 }
 
@@ -620,17 +589,8 @@ func uwSoupRun(t *testing.T, c *content.Bundle, seed uint64, refuse bool) *uwSou
 	if !p.judgment() {
 		return nil
 	}
-	p.afterlife(25, false, nil)
-	if p.s.Stage() == engine.StageAfterlife && p.s.Pending() == nil {
-		a := p.s.Afterlife()
-		if g := p.available(func(d *content.RealmPursuit) bool { return d.Gate }); len(g) > 0 {
-			if err := p.s.SetPursuit(a.Year()+1, g[0], ""); err != nil {
-				return nil
-			}
-		} else {
-			return nil
-		}
-	}
+	p.afterlife(25, nil)
+	p.reborn = true // from now on the rebirth Offer is accepted
 	out := &uwSoup{}
 	for i := 0; i < 2000 && p.s.Stage() != engine.StageLife; i++ {
 		st := p.s.Stage()

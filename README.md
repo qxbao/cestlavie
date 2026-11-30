@@ -7,7 +7,7 @@
 <h3 align="center">Live one life. Then another. Every choice follows you through all of them.</h3>
 
 <p align="center">
-  <b>C'est la vie</b> is a life simulation grounded in real history, from 1850 to 2075.<br>
+  <b>C'est la vie</b> is a life simulation grounded in real history, with a timeline from 1850 to 2150.<br>
   You are born somewhere real, in a year that really happened, live until you die,<br>
   face Judgment by the faith you kept, spend an Afterlife in its Realms, and are born again.
 </p>
@@ -53,10 +53,10 @@ Most life simulators hand you a random life and a score. C'est la vie keeps thre
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>8,091</h3>hand-curated cards<br>(7,488 human-reviewed)</td>
-    <td align="center" width="25%"><h3>225 years</h3>of timeline, 1850–2075,<br>with 12 future scenarios</td>
-    <td align="center" width="25%"><h3>10</h3>Territories in 7 countries,<br>32 emigration routes</td>
-    <td align="center" width="25%"><h3>5 · 48</h3>afterlife Cosmologies<br>and their Realms</td>
+    <td align="center" width="25%"><h3>11,290</h3>hand-curated cards<br>(11,289 reviewed)</td>
+    <td align="center" width="25%"><h3>300 years</h3>of timeline, 1850–2150,<br>with 12 future scenarios</td>
+    <td align="center" width="25%"><h3>14</h3>Territories in 10 countries,<br>86 emigration routes</td>
+    <td align="center" width="25%"><h3>7 · 59</h3>afterlife Cosmologies<br>and their Realms</td>
   </tr>
   <tr>
     <td align="center"><h3>16</h3>Pursuits, from monk<br>to spy to trafficker</td>
@@ -133,9 +133,9 @@ collector, crossing back to the mortal world on the seventh-month ghost festival
 
 <p align="center"><img src="docs/assets/screenshots/afterlife.jpg" alt="The Afterlife screen in the Ten Courts: the Soul's Role and rank, Afterlife stats, a quest journal with finished quest lines, and the ledger of years in the Underworld" width="900"></p>
 
-When it is ready, the Soul walks through a Rebirth Gate (or is thrown through one) into a new Life anywhere in
-1850–2075, carrying Imprints of what it did before. And when the timeline reaches its end, the End of the Three Worlds
-asks every Soul still in the Cycle whether to let go or cross into a new Kalpa that starts again in 1850.
+When it is ready, the Soul walks through a Rebirth Gate (or is thrown through one) into a new Life, carrying Imprints
+of what it did before. The Gate offers births from 1850 to 2026, and a lineage birth keeps its own year. At the End
+of the Three Worlds in 2150, each Soul still in the Cycle can let go or cross into a new Kalpa that starts in 1850.
 
 <p align="center"><img src="docs/assets/screenshots/end-of-worlds.jpg" alt="The Diệt vong tam giới card: the three worlds collapse into light, and the Soul chooses to leave the Cycle or cross into a new Kalpa" width="900"></p>
 

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schema/afterlife.schema.json
 # Realms of the Underworld – Six Paths (phase 4b), except the eighteen hells (hells.yml). `growth` changes
-# Cosmology stats every year; `to` moves the Soul to another Realm of the same Cosmology; `gate` opens the
-# Rebirth Gate. A Gate always offers the options without `when`, plus the ones whose `when` holds (the
+# Cosmology stats every year; `moves` are the Sentences (the Soul is moved at once) and Offers (it may decline) to
+# other Realms of the Cosmology, `rebirth` and `abide` the Offers to leave (ADR 0022). A Gate always offers the options without `when`, plus the ones whose `when` holds (the
 # "better" ones, listed first), at most three. Source note: docs/game-design.md (Realms of the first
 # Cosmologies); the Ten Courts, the Homeward Terrace, the City of the Wrongly Dead, the six paths and the
 # Pure Land follow the common East Asian tradition.
@@ -16,20 +16,83 @@ realms:
       - { id: "courts_serve", name: "Làm việc vặt cho các điện", paid: true, growth: { merit: 2, essence: -1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "courts_atone", name: "Làm việc thiện để chuộc lỗi", growth: { merit: 1, karma: -2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "courts_argue", name: "Cãi lý với phán quan", growth: { merit: -1, karma: 1, essence: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
-      - { id: "courts_to_terrace", name: "Lên Vọng Hương Đài", to: "homeward_terrace" }
-      - { id: "courts_to_heaven", name: "Xin lên Thiên Đình", when: "soul.merit >= 70 && soul.karma <= 35", to: "heaven" }
-      - { id: "courts_to_ancestors", name: "Về với tổ tiên", when: "soul.merit >= 40 && soul.karma <= 45", to: "ancestors" }
-      - { id: "courts_to_hell", name: "Nhận án xuống địa ngục", when: "soul.karma >= 60", to: "hell_1" }
-      - { id: "courts_to_hungry", name: "Rơi vào cõi ngạ quỷ", when: "soul.karma >= 50 && soul.merit < 30", to: "hungry_ghosts" }
-      - { id: "courts_to_asura", name: "Theo tiếng trống chiến", when: "soul.karma >= 50 && soul.essence >= 50", to: "asura" }
-      - { id: "courts_to_animal", name: "Chịu kiếp súc sinh", when: "soul.karma >= 55 && soul.merit < 40", to: "animal" }
-      - { id: "courts_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: homeward_terrace, kind: offer, after: 2, label: "Lên Vọng Hương Đài", text: "Một quỷ sai chỉ tay về phía đài cao: ai muốn nhìn lại quê nhà lần cuối thì được lên Vọng Hương Đài." }
+      - { to: heaven, kind: offer, when: "soul.merit >= 70 && soul.karma <= 35", label: "Lên Thiên Đình", text: "Sứ giả Thiên Đình tới Thập Điện, đọc tên bạn trong danh sách những người được mời lên trời." }
+      - { to: ancestors, kind: offer, when: "soul.merit >= 40 && soul.karma <= 45 && remembered", label: "Về với tổ tiên", text: "Hương khói của con cháu dẫn tới một lối nhỏ: ông bà tổ tiên đang chờ bạn ở cõi tổ tiên." }
+      - { to: hell_1, kind: sentence, when: "soul.karma >= 60", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
+      - { to: hungry_ghosts, kind: sentence, when: "soul.karma >= 50 && soul.merit < 30", text: "Bản án đã định: bạn bị giải xuống Cõi ngạ quỷ." }
+      - { to: asura, kind: sentence, when: "soul.karma >= 50 && soul.essence >= 50", text: "Bản án đã định: bạn bị giải xuống Cõi A-tu-la." }
+      - { to: animal, kind: sentence, when: "soul.karma >= 55 && soul.merit < 40", text: "Bản án đã định: bạn bị giải xuống Cõi súc sinh." }
     gate_options:
+      - &g_korean_north_home
+        id: korean_north_home
+        label: Một mái nhà dưới chân núi phía bắc bán đảo Triều Tiên
+        cost_text: Cái giá là những mùa đông dài và thiếu củi.
+        when: origin == "korea_north"
+        years: [1850, 2026]
+        territories: [korea_north]
+        start: { health: -3 }
+      - &g_korean_south_home
+        id: korean_south_home
+        label: Một mái nhà ven sông ở phía nam bán đảo Triều Tiên
+        cost_text: Cái giá là căn nhà chật và ít tiền dành dụm.
+        when: origin == "korea_south"
+        years: [1850, 2026]
+        territories: [korea_south]
+        start: { money: -0.3 }
+      - &g_home_china
+        id: wd_home_china
+        label: Một gia đình nhỏ ở một thị trấn Trung Hoa
+        cost_text: Cái giá là những năm đầu đời ở với ông bà, vì cha mẹ đi làm ăn xa.
+        when: origin == "china"
+        years: [1980, 2020]
+        territories: [china]
+        start: { relations: -5 }
+      - &g_home_india
+        id: wd_home_india
+        label: Một gia đình đông anh em ở vùng quê Ấn Độ
+        cost_text: Cái giá là bát cơm phải chia cho nhiều miệng ăn.
+        when: origin == "india"
+        years: [1950, 2000]
+        territories: [india]
+        start: { money: -0.4 }
+      - &g_home_russia
+        id: wd_home_russia
+        label: Một căn hộ chung cư ở một thành phố nước Nga
+        cost_text: Cái giá là những mùa đông dài trong căn bếp dùng chung chật chội.
+        when: origin == "russia"
+        years: [1955, 1990]
+        territories: [russia]
+        start: { health: -3 }
+      - &g_home_uk
+        id: wd_home_uk
+        label: Một gia đình thợ ở một thị trấn công nghiệp nước Anh
+        cost_text: Cái giá là khói than và những ca làm dài của cha mẹ.
+        when: origin == "uk"
+        years: [1880, 1950]
+        territories: [uk]
+        start: { health: -4 }
+      - &g_home_usa
+        id: wd_home_usa
+        label: Một gia đình ở một thị trấn nhỏ miền Trung Tây nước Mỹ
+        cost_text: Cái giá là sống ở nơi nhà ai có chuyện gì cả phố đều biết.
+        when: origin == "usa"
+        years: [1950, 2000]
+        territories: [usa]
+        start: { happiness: -3 }
+      - id: jp_courts_tokyo
+        label: Một gia đình thợ thủ công ở khu phố cũ của Tokyo
+        cost_text: Cái giá là căn nhà gỗ chật và những đêm thức làm hàng.
+        when: origin == "japan"
+        years: [1880, 1990]
+        territories: [japan]
+        start: { money: -0.3 }
       - id: no_dock_apprentice
         label: Một gia đình thợ sửa tàu ở Bergen
         cost_text: Bạn phải học nghề giữa tiếng búa dội suốt ngày.
         when: origin == "norway"
-        years: [1880, 2075]
+        years: [1880, 2026]
         territories: [norway]
         start: { health: 1, happiness: -2 }
       - id: fr_courts_paris
@@ -41,6 +104,8 @@ realms:
         start: { money: -0.3 }
       - &g_scholar
         id: scholar_house
+        grade: high
+        gifts: [scholarship]
         label: Một gia đình khoa bảng ở Bắc Kỳ cuối thế kỷ XIX
         cost_text: Cái giá là một lời thề phải giữ, nặng như xiềng xích.
         when: soul.merit >= 60
@@ -49,6 +114,9 @@ realms:
         imprint: oath
       - &g_temple
         id: temple_village
+        grade: middle
+        temperament: calm
+        skills: { spirituality: 6 }
         label: Một ngôi làng có chùa cổ ở miền Bắc
         cost_text: Cái giá là một nếp sống nhiều ràng buộc lễ nghi.
         when: soul.merit >= 45
@@ -86,23 +154,28 @@ realms:
       - { id: "terrace_gaze", name: "Nhìn về quê nhà", default: true, growth: { memory: 2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "terrace_pray", name: "Cầu nguyện cho người ở lại", growth: { merit: 2 } }
       - { id: "terrace_rest", name: "Ngồi lặng lẽ cạnh những linh hồn khác", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
-      - { id: "terrace_down", name: "Xuống lại Thập Điện", to: "ten_courts" }
-      - { id: "terrace_gate", name: "Đến Cửa luân hồi", gate: true }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: no_homeward_fjord
         label: Một mái nhà ven vịnh ở miền tây Na Uy
         cost_text: Bạn sẽ nhớ tiếng chân người thân mỗi khi căn nhà vắng.
         when: origin == "norway"
-        years: [1850, 2075]
+        years: [1850, 2026]
         territories: [norway]
         start: { happiness: -2 }
       - id: homeland
+        grade: middle
         label: Một mái nhà quen thuộc ở quê cũ
         cost_text: Cái giá là nỗi nhớ những người đã khuất theo bạn suốt đời.
         when: soul.merit >= 40
         years: [1900, 1990]
         territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
         start: { happiness: -4 }
+      # The good births of the Ten Courts too: taking the Terrace must not cost a Soul of great merit its best Gate
+      # (2026-11-30 playtest: a Chuyển Luân Vương was offered three poor homes only).
+      - *g_scholar
+      - *g_temple
       - *g_farm
       - *g_village
       - *g_coast
@@ -116,17 +189,26 @@ realms:
       - { id: "city_wait", name: "Chờ được xét lại", default: true, growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "city_comfort", name: "An ủi những người cùng cảnh", growth: { merit: 2, essence: -1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "city_petition", name: "Nộp đơn kêu oan", growth: { karma: -1, merit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
-      - { id: "city_to_courts", name: "Ra trình diện Thập Điện", to: "ten_courts" }
-      - { id: "city_to_heaven", name: "Xin lên Thiên Đình", when: "soul.merit >= 55 && soul.karma <= 40", to: "heaven" }
-      - { id: "city_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: ten_courts, kind: offer, after: 3, label: "Ra trình diện Thập Điện", text: "Quan coi thành đến báo: Thập Điện đã có chỗ xét lại vụ của bạn, nếu bạn muốn ra trình diện." }
+      - { to: heaven, kind: offer, when: "soul.merit >= 55 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Thiên Đình nghe tiếng kêu oan của bạn và cho người xuống mời bạn lên." }
     # A Soul from outside Vietnam is first offered a home like the one it lost (`origin`: the Territory its last
     # Life was born in), so the Gate never shows it only Vietnamese villages.
     gate_options:
+      - id: jp_wrongly_dead_war
+        label: Một gia đình ở một thành phố công nghiệp của Nhật Bản
+        cost_text: Cái giá là những năm chiến tranh, còi báo động và tem phiếu.
+        when: origin == "japan"
+        years: [1925, 1940]
+        territories: [japan]
+        start: { happiness: -6 }
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: no_rebuilding_house
         label: Một gia đình dựng lại nhà ở Finnmark
         cost_text: Những mùa đầu cả nhà phải ở nhờ dưới một mái chật.
         when: origin == "norway"
-        years: [1945, 2075]
+        years: [1945, 2026]
         territories: [norway]
         start: { money: -0.3, relations: 2 }
       - id: fr_wrongly_dead_front
@@ -136,43 +218,14 @@ realms:
         years: [1900, 1945]
         territories: [france]
         start: { happiness: -6 }
-      - id: wd_home_china
-        label: Một gia đình nhỏ ở một thị trấn Trung Hoa
-        cost_text: Cái giá là những năm đầu đời ở với ông bà, vì cha mẹ đi làm ăn xa.
-        when: origin == "china"
-        years: [1980, 2020]
-        territories: [china]
-        start: { relations: -5 }
-      - id: wd_home_india
-        label: Một gia đình đông anh em ở vùng quê Ấn Độ
-        cost_text: Cái giá là bát cơm phải chia cho nhiều miệng ăn.
-        when: origin == "india"
-        years: [1950, 2000]
-        territories: [india]
-        start: { money: -0.4 }
-      - id: wd_home_russia
-        label: Một căn hộ chung cư ở một thành phố nước Nga
-        cost_text: Cái giá là những mùa đông dài trong căn bếp dùng chung chật chội.
-        when: origin == "russia"
-        years: [1955, 1990]
-        territories: [russia]
-        start: { health: -3 }
-      - id: wd_home_uk
-        label: Một gia đình thợ ở một thị trấn công nghiệp nước Anh
-        cost_text: Cái giá là khói than và những ca làm dài của cha mẹ.
-        when: origin == "uk"
-        years: [1880, 1950]
-        territories: [uk]
-        start: { health: -4 }
-      - id: wd_home_usa
-        label: Một gia đình ở một thị trấn nhỏ miền Trung Tây nước Mỹ
-        cost_text: Cái giá là sống ở nơi nhà ai có chuyện gì cả phố đều biết.
-        when: origin == "usa"
-        years: [1950, 2000]
-        territories: [usa]
-        start: { happiness: -3 }
+      - *g_home_china
+      - *g_home_india
+      - *g_home_russia
+      - *g_home_uk
+      - *g_home_usa
       - &g_warm
         id: warm_home
+        grade: middle
         label: Một gia đình êm ấm ở miền Trung
         cost_text: Cái giá là nỗi sợ mất mát không bao giờ nguôi.
         when: soul.merit >= 35
@@ -197,22 +250,32 @@ realms:
       - { id: "ghost_wander", name: "Lang thang tìm cúng phẩm", default: true, growth: { essence: -2, karma: -1 }, meets: [{ role: enemy, chance: 0.08 }] }
       - { id: "ghost_beg", name: "Đứng xin nơi cổng chùa", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "ghost_raid", name: "Giành giật đồ cúng của kẻ khác", growth: { essence: 2, karma: 2 }, meets: [{ role: enemy, chance: 0.15 }] }
-      - { id: "ghost_to_courts", name: "Nghe kinh siêu độ rồi về Thập Điện", when: "soul.merit >= 35", to: "ten_courts" }
-      - { id: "ghost_to_hell", name: "Rơi xuống địa ngục", when: "soul.karma >= 70", to: "hell_1" }
-      - { id: "ghost_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: animal, kind: sentence, when: "soul.essence <= 20", text: "Đói khát quá lâu, hồn bạn mòn lại chỉ còn bản năng, rồi bị đày đi chịu kiếp súc sinh." }
+      - { to: ten_courts, kind: sentence, when: "soul.merit >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
+      - { to: hell_1, kind: sentence, when: "soul.karma >= 70", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
     gate_options:
+      - id: jp_ghosts_tenant
+        label: Một gia đình tá điền nghèo ở vùng Tohoku
+        cost_text: Cái giá là những mùa đói và món nợ với chủ ruộng.
+        when: origin == "japan"
+        years: [1850, 1946]
+        territories: [japan]
+        start: { money: -0.5, happiness: -3 }
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: no_fish_warehouse
         label: Một gia đình làm thuê ở kho cá
         cost_text: Tiền công khi có khi không, còn mùa đông vẫn dài.
         when: origin == "norway"
-        years: [1870, 2075]
+        years: [1870, 2026]
         territories: [norway]
         start: { money: -0.3 }
       - id: fr_ghosts_estate
         label: Một gia đình nghèo ở một khu nhà tập thể vùng ven
         cost_text: Cái giá là thiếu thốn và những ánh nhìn nghi ngại.
         when: origin == "france"
-        years: [1960, 2075]
+        years: [1960, 2026]
         territories: [france]
         start: { money: -0.5, happiness: -3 }
       - *g_village
@@ -240,15 +303,24 @@ realms:
       - { id: "asura_fight", name: "Tham gia chiến trận", default: true, growth: { essence: -1, karma: 1 }, meets: [{ role: enemy, chance: 0.15 }, { role: friend, chance: 0.1 }] }
       - { id: "asura_rest", name: "Dưỡng sức sau trận đánh", growth: { essence: 2, karma: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "asura_conquer", name: "Đánh chiếm thêm đất", growth: { essence: -2, karma: 2 }, meets: [{ role: accomplice, chance: 0.12 }] }
-      - { id: "asura_to_courts", name: "Rời chiến trường để về Thập Điện", when: "soul.karma <= 40", to: "ten_courts" }
-      - { id: "asura_to_heaven", name: "Nhận lời chiêu hàng của Thiên Đình", when: "soul.merit >= 65", to: "heaven" }
-      - { id: "asura_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường về Thập Điện", text: "Tiếng trống tạm lắng. Một sứ giả Thập Điện đứng bên rìa chiến trường, chờ ai muốn buông giáo theo về." }
+      - { to: heaven, kind: offer, when: "soul.merit >= 65", label: "Nhận lời chiêu hàng", text: "Thiên Đình gửi lời chiêu hàng tới các chiến binh A-tu-la, hứa cho một chỗ đứng nơi điện ngọc." }
     gate_options:
+      - id: jp_asura_garrison
+        label: Một gia đình nhà binh ở thành phố có đồn lính của Nhật Bản
+        cost_text: Cái giá là kỷ luật sắt và những lần chuyển nhà.
+        when: origin == "japan"
+        years: [1873, 1940]
+        territories: [japan]
+        start: { happiness: -2 }
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: no_mountain_road
         label: Một gia đình làm đường qua núi
         cost_text: Bạn lớn lên bên những người phải xa nhà nhiều tháng liền.
         when: origin == "norway"
-        years: [1890, 2075]
+        years: [1890, 2026]
         territories: [norway]
         start: { health: 2, happiness: -2 }
       - id: fr_asura_garrison
@@ -259,6 +331,9 @@ realms:
         territories: [france]
         start: { happiness: -2 }
       - id: power_family
+        grade: middle
+        gifts: [persuasion]
+        temperament: impetuous
         label: Một gia đình quyền thế ở Sài Gòn
         cost_text: Cái giá là bao cặp mắt dòm ngó và những kẻ thù chưa từng gặp.
         when: soul.karma >= 50
@@ -271,7 +346,7 @@ realms:
         id: modern_city
         label: Một thành phố đang đổi thay đầu thế kỷ XXI
         cost_text: Cái giá là áp lực phải thành công thật sớm.
-        years: [2000, 2030]
+        years: [2000, 2026]
         territories: [vietnam_north, vietnam_south]
         start: { happiness: -6 }
   # The Animal path: a short existence in an animal body, not a full Life.
@@ -284,14 +359,16 @@ realms:
       - { id: "animal_live", name: "Sống đời loài vật", default: true, growth: { essence: -2, karma: -2, memory: -1 } }
       - { id: "animal_serve", name: "Tận tụy với chủ", growth: { essence: -1, merit: 1, karma: -2 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "animal_roam", name: "Bỏ chuồng đi lang thang", growth: { essence: -1, karma: -1 }, meets: [{ role: friend, chance: 0.1 }] }
-      - { id: "animal_to_courts", name: "Mãn kiếp vật rồi trở về Thập Điện", when: "soul.karma <= 20", to: "ten_courts" }
-      - { id: "animal_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: ten_courts, kind: sentence, when: "soul.karma <= 20", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: no_upland_farm
         label: Một gia đình nuôi cừu ở vùng cao
         cost_text: Bạn phải dậy sớm cả những ngày gió buốt.
         when: origin == "norway"
-        years: [1850, 2075]
+        years: [1850, 2026]
         territories: [norway]
         start: { health: 2, money: -0.2 }
       - *g_farm
@@ -307,28 +384,40 @@ realms:
       - { id: "heaven_serve", name: "Giúp việc cho Thiên Đình", default: true, growth: { merit: 1, essence: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "heaven_feast", name: "Dự yến tiệc trên mây", growth: { essence: 2, merit: -2 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "heaven_study", name: "Nghe giảng đạo", growth: { merit: 2, karma: -1, essence: -1 } }
-      - { id: "heaven_to_courts", name: "Xuống Thập Điện", to: "ten_courts" }
-      - { id: "heaven_to_pure", name: "Hướng về Tịnh Độ", when: "soul.merit >= 85 && soul.karma <= 20", to: "pure_land" }
-      - { id: "heaven_to_ancestors", name: "Thăm cõi tổ tiên", to: "ancestors" }
-      - { id: "heaven_gate", name: "Đến Cửa luân hồi", gate: true }
+    # A Soul serving the Heavenly Court may decline rebirth longer: the Jade Emperor's throne takes nearly 60 years.
+    rebirth: { refusals: 8 }
+    moves:
+      - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Tiếng chuông từ phương Tây vọng đến: Tịnh Độ mở cửa đón những linh hồn đã sạch nghiệp." }
     gate_options:
+      - id: jp_heaven_kyoto
+        label: Một gia đình buôn bán khấm khá ở Kyoto
+        cost_text: Cái giá là những kỳ vọng nặng nề của cả dòng họ.
+        when: origin == "japan"
+        years: [1950, 2026]
+        territories: [japan]
+        start: { money: 0.5 }
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: no_coastal_library
         label: Một gia đình coi thư viện ở thị trấn ven biển
         cost_text: Bạn thường nhường bàn học trong nhà cho người khác.
         when: origin == "norway"
-        years: [1900, 2075]
+        years: [1900, 2026]
         territories: [norway]
         start: { knowledge: 2, happiness: -1 }
       - id: fr_heaven_lyon
+        grade: middle
         label: Một gia đình khá giả ở Lyon
         cost_text: Cái giá là những kỳ vọng lớn của người lớn trong nhà.
         when: soul.merit >= 50
-        years: [1950, 2075]
+        years: [1950, 2026]
         territories: [france]
         start: { money: 0.5 }
       - *g_scholar
       - &g_rich
         id: rich_house
+        grade: high
+        gifts: [commerce]
         label: Một gia đình giàu có ở đất Nam Kỳ
         cost_text: Cái giá là phải sống đúng với kỳ vọng của người khác.
         when: soul.merit >= 60
@@ -338,7 +427,7 @@ realms:
       - *g_city
       - *g_modern
       - *g_village
-  # The ancestors' realm: rest for venerated Souls (the Hindu Pitrloka is the same Realm).
+  # The ancestors' realm: rest for venerated Souls (Hindu Lives have their own Pitrloka in hindu.yml).
   - id: ancestors
     cosmology: underworld
     name: Cõi tổ tiên
@@ -347,22 +436,35 @@ realms:
     pursuits:
       - { id: "ancestors_rest", name: "Nghỉ ngơi bên người thân", default: true, growth: { essence: 2 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "ancestors_watch", name: "Dõi theo con cháu", growth: { merit: 1, essence: -1, memory: 1 }, meets: [{ role: friend, chance: 0.1 }] }
-      - { id: "ancestors_to_courts", name: "Xuống Thập Điện", to: "ten_courts" }
-      - { id: "ancestors_to_heaven", name: "Xin lên Thiên Đình", when: "soul.merit >= 60 && soul.karma <= 40", to: "heaven" }
-      - { id: "ancestors_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: heaven, kind: offer, when: "soul.merit >= 60 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Ngọc Hoàng ban chiếu mời những linh hồn nhiều công đức ở cõi tổ tiên lên Thiên Đình." }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
+      - *g_home_china
+      - *g_home_india
+      - *g_home_russia
+      - *g_home_uk
+      - *g_home_usa
+      - id: jp_ancestors_village
+        label: Một gia đình nông dân giữ nếp nhà ở một làng ven núi của Nhật Bản
+        cost_text: Cái giá là việc đồng áng và giỗ chạp quanh năm.
+        when: origin == "japan"
+        years: [1850, 2026]
+        territories: [japan]
+        start: { happiness: 2 }
       - id: no_family_letters
         label: Một gia đình giữ thư từ của nhiều đời
         cost_text: Bạn sẽ mất nhiều năm để hiểu vì sao có những lá thư luôn nằm úp.
         when: origin == "norway"
-        years: [1850, 2075]
+        years: [1850, 2026]
         territories: [norway]
         start: { relations: 2 }
       - id: fr_ancestors_viet
         label: Một gia đình người Việt ở quận 13 của Paris
         cost_text: Cái giá là nỗi nhớ một quê nhà chỉ biết qua lời kể.
         when: origin == "france"
-        years: [1980, 2075]
+        years: [1980, 2026]
         territories: [france]
         start: { happiness: 2 }
       - *g_temple
@@ -379,22 +481,33 @@ realms:
     pursuits:
       - { id: "pure_listen", name: "Nghe pháp bên hồ sen", default: true, growth: { merit: 2, karma: -1, essence: 1 } }
       - { id: "pure_serve", name: "Giúp những linh hồn mới tới", growth: { merit: 1, karma: -1 }, meets: [{ role: friend, chance: 0.15 }] }
-      - { id: "pure_abide", name: "Nhập Niết bàn", when: "soul.merit >= 90 && soul.karma <= 10", abide: true }
-      - { id: "pure_to_courts", name: "Trở lại Thập Điện vì thương chúng sinh", to: "ten_courts" }
-      - { id: "pure_gate", name: "Đến Cửa luân hồi", gate: true }
+    abide: { when: "soul.merit >= 90 && soul.karma <= 10", label: "Nhập Niết bàn" }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
+      - *g_home_china
+      - *g_home_india
+      - *g_home_russia
+      - *g_home_uk
+      - *g_home_usa
+      - id: jp_pure_land_temple
+        label: Một gia đình giữ chùa ở một thị trấn nhỏ của Nhật Bản
+        cost_text: Cái giá là một đời gắn với ngôi chùa và các lễ cầu siêu của xóm giềng.
+        when: origin == "japan"
+        years: [1850, 2026]
+        territories: [japan]
       - id: no_community_garden
         label: Một gia đình chăm vườn chung ngoài Oslo
         cost_text: Bạn phải chờ mùa xuân rất lâu mới thấy luống đất đổi màu.
         when: origin == "norway"
-        years: [1975, 2075]
+        years: [1975, 2026]
         territories: [norway]
         start: { happiness: 2 }
       - id: fr_pure_land_pagoda
         label: Một gia đình Phật tử người Việt gần một ngôi chùa ở ngoại ô Paris
         cost_text: Cái giá là sống giữa hai nền văn hóa.
         when: origin == "france"
-        years: [1980, 2075]
+        years: [1980, 2026]
         territories: [france]
         start: { happiness: 2 }
       - id: vow_village
@@ -406,7 +519,7 @@ realms:
       - id: vow_city
         label: Một thành phố nhiều người cần giúp đỡ
         cost_text: Cái giá là nỗi đau của người đời mà bạn chẳng nỡ làm ngơ.
-        years: [1990, 2050]
+        years: [1990, 2026]
         territories: [vietnam_north, vietnam_south, usa]
         start: { happiness: -5 }
       - id: vow_river

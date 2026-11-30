@@ -1,0 +1,302 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Defining events the 2026-11-30 playtest found missing for some Lives: the Great Chinese Famine for a young child,
+# the year 1976 in China, the first COVID-19 wave where no card spoke of it, and what became of a soldier of the
+# Republic of Vietnam in 1975. Hand-written; every card is a draft until a human reviews it.
+
+# china: brief china/1945-1975 (the famine of 1959-1961; hist_cn_empty_pot covers ages 10-17).
+- id: hist_cn_famine_child
+  status: reviewed
+  sensitive: true
+  brief: china/1945-1975
+  salience: major
+  once: true
+  scene: [village, famine]
+  title: "Nồi cháo loãng"
+  text: "Bếp ăn tập thể đã thôi đỏ lửa. Bữa nào cũng chỉ có cháo loãng lõng bõng, người lớn nhịn để phần cho trẻ con mà bụng ai cũng sôi."
+  when: 'year >= 1959 && year <= 1961 && age >= 3 && age <= 9 && polity == "prc"'
+  weight: 1
+  choices:
+    - id: share
+      label: "Nhường bớt phần cho người nhà"
+      outcomes:
+        - weight: 3
+          text: "Bạn đẩy bát cháo sang cho người nằm ốm. Cả nhà nhìn bạn, chẳng ai nói gì, nhưng tối ấy mẹ ôm bạn ngủ thật lâu."
+          effects: { relations: 3, health: -3 }
+        - weight: 1
+          bad: true
+          text: "Bạn gầy rộc đi, mới chạy vài bước đã hoa mắt. Người lớn phải bắt bạn ăn hết phần của mình."
+          effects: { health: -6, relations: 1 }
+    - id: forage
+      label: "Theo người lớn đi đào rễ, hái rau dại"
+      outcomes:
+        - weight: 3
+          text: "Bạn thuộc từng bờ ruộng có rau má, từng gốc cây đào được củ. Giỏ rau nhỏ của bạn cũng góp được vào nồi."
+          effects: { health: -2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn ăn phải thứ rau lạ, đau bụng quằn quại mấy ngày liền."
+          effects: { health: -5, happiness: -2 }
+    - id: own_share
+      label: "Ăn hết phần của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn húp cạn bát cháo, liếm cả thành bát. Đói vẫn hoàn đói, nhưng bạn qua được thêm một ngày."
+          effects: { health: -1, happiness: -1 }
+
+# china: brief china/1975-2000 (the Tangshan earthquake, 28 July 1976; the death of Mao Zedong, 9 September 1976).
+- id: hist_cn_1976
+  status: reviewed
+  sensitive: true
+  brief: china/1975-2000
+  salience: major
+  once: true
+  scene: [city, night]
+  title: "Năm 1976"
+  text: "Tháng Bảy, một trận động đất san phẳng Đường Sơn chỉ trong một đêm. Tháng Chín, loa phóng thanh báo tin Chủ tịch Mao Trạch Đông từ trần; cả nước đứng lặng mặc niệm. Ai cũng đoán rồi đây mọi thứ sẽ khác."
+  when: 'year == 1976 && age >= 8 && polity == "prc"'
+  weight: 1
+  choices:
+    - id: mourn
+      label: "Đeo băng tang dự lễ truy điệu"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng giữa hàng người đeo băng đen trên sân đơn vị. Tiếng còi kéo dài ba phút, không ai dám nhúc nhích."
+          effects: { relations: 1 }
+    - id: relief
+      label: "Góp tiền góp gạo gửi vùng động đất"
+      when: "age >= 14"
+      outcomes:
+        - weight: 1
+          text: "Bạn góp mấy cân phiếu gạo và ít tiền dành dụm. Nghe kể người Đường Sơn phải dựng lều ngủ ngoài đường, bạn thấy chừng ấy vẫn còn ít."
+          effects: { money: -0.05, relations: 2 }
+          deeds: [charity]
+    - id: quiet
+      label: "Giữ kín suy nghĩ trong lòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn lặng lẽ làm việc của mình, nghe ngóng xem gió sẽ đổi chiều ra sao."
+          effects: { knowledge: 1 }
+
+# china: brief china/2000-2025 (COVID-19 measures, 2020-2022).
+- id: major_2000_cn_covid
+  status: reviewed
+  sensitive: true
+  brief: china/2000-2025
+  salience: major
+  once: true
+  scene: [city, winter]
+  title: "Cái Tết năm 2020"
+  text: "Đúng dịp Tết năm 2020, tin về một bệnh dịch lạ từ Vũ Hán lan đi khắp nơi. Đường làng chặn barie, tổ dân phố đo nhiệt độ từng nhà, ai ra khỏi khu ở cũng phải trình mã sức khỏe."
+  when: "year == 2020 && age >= 8 && !in_prison && !in_service"
+  weight: 1
+  choices:
+    - id: stay_home
+      label: "Ở yên trong nhà theo lệnh"
+      outcomes:
+        - weight: 3
+          text: "Cả nhà quanh quẩn trong mấy gian phòng suốt nhiều tuần, rau thịt do khu phố gom về phát. Hết đợt, ai nấy đều bình an."
+          effects: { happiness: -3, money: -0.1 }
+        - weight: 1
+          bad: true
+          text: "Một người trong khu nhiễm bệnh, cả dãy nhà bị niêm phong. Bạn thấp thỏm chờ từng đợt xét nghiệm."
+          effects: { health: -2, happiness: -4 }
+    - id: volunteer
+      label: "Xung phong trực chốt, phát đồ cho khu phong tỏa"
+      when: "age >= 18"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng chốt từ sáng tới tối, chuyển từng túi rau lên tận cửa. Hàng xóm gọi bạn bằng tên, lần đầu sau nhiều năm."
+          effects: { relations: 3, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn lây bệnh từ một ca chưa phát hiện, phải đi cách ly tập trung mấy tuần."
+          effects: { health: -5, relations: 1 }
+          deeds: [service]
+    - id: keep_trade
+      label: "Chuyển sang bán hàng qua mạng"
+      when: "age >= 16 && !retired && home_has.mobile"
+      outcomes:
+        - weight: 3
+          text: "Bạn chụp ảnh hàng, nhận đơn qua điện thoại rồi để hàng ở cổng khu. Lãi mỏng nhưng không phải đóng cửa hẳn."
+          effects: { money: 0.1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Kho hàng bị kẹt ở khu phong tỏa suốt hai tháng. Bạn mất trắng cả lô."
+          effects: { money: -0.4, happiness: -3 }
+
+# russia: brief russia/2000-2025 (non-working days with pay from 30 March 2020; Moscow stay-at-home order).
+- id: major_2000_ru_covid
+  status: reviewed
+  sensitive: true
+  brief: russia/2000-2025
+  salience: major
+  once: true
+  scene: [city, spring]
+  title: "Những ngày nghỉ không ai muốn"
+  text: "Cuối tháng Ba năm 2020, cả nước được lệnh nghỉ làm vẫn hưởng lương. Ở Moskva, người dân chỉ được ra đường mua thức ăn, đi khám bệnh hay dắt chó đi dạo quanh nhà."
+  when: "year == 2020 && age >= 8 && !in_prison && !in_service"
+  weight: 1
+  choices:
+    - id: stay_home
+      label: "Ở nhà, đợi qua đợt dịch"
+      outcomes:
+        - weight: 3
+          text: "Bạn đọc lại mấy cuốn sách cũ, nấu những món lâu rồi chưa nấu. Mấy tuần trôi qua chậm chạp mà yên ổn."
+          effects: { happiness: -2, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Người nhà ngã bệnh, xe cứu thương phải chờ cả buổi mới tới. Mấy ngày ấy bạn gần như không ngủ."
+          effects: { health: -2, happiness: -5 }
+    - id: keep_working
+      label: "Vẫn đi làm ở chỗ không được nghỉ"
+      when: "age >= 16 && !retired"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi làm trên những chuyến tàu điện vắng tanh. Lương đều, nhưng ngày nào về nhà cũng rửa tay đến rát."
+          effects: { money: 0.1, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Bạn lây bệnh ở chỗ làm, sốt hầm hập gần hai tuần."
+          effects: { health: -6, money: -0.1 }
+    - id: help
+      label: "Đi chợ hộ người già trong tòa nhà"
+      when: "age >= 16"
+      outcomes:
+        - weight: 1
+          text: "Bạn dán tờ giấy ở cửa thang máy, nhận đi chợ hộ các cụ. Từ đó, gặp bạn ở cầu thang ai cũng gật đầu chào."
+          effects: { relations: 3 }
+          deeds: [service]
+
+# usa: stay-at-home orders of spring 2020, school closures, mass layoffs.
+- id: major_2000_usa_covid
+  status: reviewed
+  sensitive: true
+  salience: major
+  once: true
+  scene: [western_street, spring]
+  title: "Mùa xuân đóng cửa"
+  text: "Mùa xuân năm 2020, các bang lần lượt ra lệnh ở nhà. Trường học chuyển sang học qua mạng, hàng triệu người mất việc chỉ trong vài tuần, kệ siêu thị trống trơn."
+  when: 'year == 2020 && age >= 8 && !in_prison && !in_service && territory == "usa"'
+  weight: 1
+  choices:
+    - id: stay_home
+      label: "Ở nhà, làm và học qua màn hình"
+      outcomes:
+        - weight: 3
+          text: "Bàn ăn thành bàn làm việc, phòng ngủ thành chỗ học bài. Cả nhà va vào nhau suốt ngày mà cũng thân nhau hơn."
+          effects: { happiness: -2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Phố xá đóng cửa im lìm, tiền vào nhà bạn thưa hẳn. Mấy tháng liền cả nhà sống nhờ trợ cấp và chút tiền để dành."
+          effects: { money: -0.4, happiness: -4 }
+          employment: dismiss # only a Life with a job loses it (the engine adds the line); a child reads the household's loss
+    - id: essential
+      label: "Vẫn đi làm ở chỗ không được đóng cửa"
+      when: "age >= 16 && !retired"
+      outcomes:
+        - weight: 2
+          text: "Bạn đeo khẩu trang suốt ca làm, về nhà là thay đồ ngay ở cửa. Lương có thêm phụ cấp, người thì mệt rã."
+          effects: { money: 0.2, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Bạn nhiễm bệnh, nằm liệt giường gần một tháng."
+          effects: { health: -7, money: -0.1 }
+    - id: help
+      label: "Góp sức cho bếp ăn từ thiện"
+      when: "age >= 16"
+      outcomes:
+        - weight: 1
+          text: "Bạn phát từng hộp thức ăn cho dòng xe xếp hàng dài trước nhà thờ. Có người hạ kính xe, nói cảm ơn mà giọng nghẹn lại."
+          effects: { relations: 3 }
+          deeds: [charity]
+
+# vietnam_north, vietnam_north_central: the nationwide social distancing of April 2020 (Directive 16/CT-TTg).
+- id: major_2000_vn_north_distancing
+  status: reviewed
+  sensitive: true
+  salience: major
+  once: true
+  scene: [city, spring]
+  title: "Cách ly toàn xã hội"
+  text: "Đầu tháng Tư năm 2020, cả nước thực hiện cách ly toàn xã hội. Phố xá vắng tanh, loa phường nhắc mọi người ở nhà, ai ra đường cũng phải có lý do chính đáng."
+  when: 'year == 2020 && age >= 8 && !in_prison && !in_service && territory in ["vietnam_north", "vietnam_north_central"]'
+  weight: 1
+  choices:
+    - id: stay_home
+      label: "Ở nhà nghe bản tin mỗi tối"
+      outcomes:
+        - weight: 3
+          text: "Cả nhà nấu nướng cùng nhau, tối nào cũng ngồi nghe bản tin đếm số ca. Hết ba tuần, ai nấy đều bình an."
+          effects: { happiness: -1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Người nhà tiếp xúc gần ca bệnh, phải đi cách ly tập trung hai tuần. Bạn đếm từng ngày chờ người về."
+          effects: { happiness: -4 }
+    - id: keep_trade
+      label: "Bán hàng qua mạng, giao tận cửa"
+      when: "age >= 16 && !retired && home_has.mobile"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận đơn qua tin nhắn rồi treo hàng ở cổng từng nhà. Lãi chẳng là bao, nhưng không phải đóng cửa hẳn."
+          effects: { money: 0.1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Khách thưa dần, hàng tồn chất đống. Hết giãn cách, bạn đành bán lỗ cho xong."
+          effects: { money: -0.3, happiness: -2 }
+    - id: help
+      label: "Góp gạo cho điểm phát gạo miễn phí"
+      when: "age >= 16"
+      outcomes:
+        - weight: 1
+          text: "Bạn chở mấy bao gạo tới điểm phát gạo đầu phố. Người xếp hàng nhận từng túi, ai cũng cúi đầu cảm ơn."
+          effects: { relations: 3, money: -0.05 }
+          deeds: [charity]
+
+# vietnam_south, vietnam_south_central: soldiers of the Republic of Vietnam after 30 April 1975.
+- id: hist_vn_rvn_soldier_1975
+  status: reviewed
+  sensitive: true
+  salience: major
+  once: true
+  scene: [village, desk]
+  title: "Lệnh trình diện"
+  text: "Chế độ cũ sụp đổ. Chính quyền mới yêu cầu sĩ quan và binh lính quân đội Việt Nam Cộng hòa ra trình diện, nộp lại vũ khí và quân phục."
+  when: 'year >= 1975 && year <= 1976 && origin in ["vietnam_south", "vietnam_south_central"] && !facts.reeducation && (facts.in_service || occupation in ["army_service", "military_officer"]) && pursuit != "revolutionary"'
+  weight: 1
+  choices:
+    - id: report
+      label: "Ra trình diện"
+      outcomes:
+        - weight: 3
+          text: "Bạn học tập mấy tuần rồi được về. Lý lịch có thêm hai chữ \"ngụy binh\", theo bạn đi xin việc nhiều năm sau."
+          effects: { happiness: -3 }
+          employment: dismiss
+          facts: { set: [served], clear: [in_service] }
+          odds:
+            - { when: 'occupation == "military_officer"', mult: 0.3, why: "sĩ quan phải đi học tập lâu hơn binh lính" }
+        - weight: 2
+          bad: true
+          text: "Bạn bị đưa đi học tập cải tạo. Mười ngày như lời hẹn kéo dài thành nhiều năm ở trại."
+          effects: { health: -6, happiness: -6 }
+          employment: dismiss
+          facts: { set: [reeducation, served], clear: [in_service] }
+          odds:
+            - { when: 'occupation == "military_officer"', mult: 3, why: "sĩ quan phải đi học tập lâu hơn binh lính" }
+    - id: hide
+      label: "Đốt giấy tờ, về quê làm ruộng"
+      outcomes:
+        - weight: 2
+          text: "Bạn về quê cày cuốc, cố quên những năm khoác áo lính. Người trong làng biết, nhưng không ai nói ra."
+          effects: { happiness: -2, heat: 4 }
+          employment: dismiss
+          facts: { set: [served], clear: [in_service] }
+        - weight: 1
+          bad: true
+          text: "Có người chỉ điểm. Bạn bị bắt ngay giữa đồng, đưa thẳng đi trại cải tạo."
+          effects: { health: -6, happiness: -6 }
+          employment: dismiss
+          facts: { set: [reeducation, served], clear: [in_service] }

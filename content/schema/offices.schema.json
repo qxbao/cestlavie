@@ -28,7 +28,9 @@
         "min_years": { "type": "integer", "minimum": 0, "description": "years in the Office below before a bid" },
         "price": { "type": "number", "description": "median-income years; 0: first rung's price + rules.price_step per rung" },
         "term": { "type": "integer", "minimum": 0, "description": "an elected Office faces a vote every term years" },
-        "terms": { "type": "integer", "minimum": 0, "description": "most terms in a row (0: no limit)" }
+        "terms": { "type": "integer", "minimum": 0, "description": "most terms in a row (0: no limit)" },
+        "retire": { "type": "integer", "description": "the age this Office is left (0: the row's)" },
+        "was": { "type": "array", "items": { "type": "string" }, "description": "ids of the same post in a followed Polity, carried into this one" }
       }
     },
     "ladder": { "type": "array", "items": { "$ref": "#/$defs/office" } }
@@ -48,7 +50,8 @@
           "type": "array",
           "items": { "type": "object", "additionalProperties": false, "properties": { "below": { "type": "number" }, "text": { "type": "string" } } }
         },
-        "growth": { "type": "object", "description": "stats and skills added each year in Office" },
+        "growth": { "type": "object", "description": "stats and skills added each year in Office, times the rung" },
+        "enter": { "type": "object", "description": "stats and skills added once on taking a higher Office, times its rung" },
         "dark": {
           "type": "object", "additionalProperties": false,
           "properties": { "heat": { "type": "integer" }, "deed": { "type": "string" }, "title": { "type": "string" } }
@@ -58,6 +61,11 @@
           "properties": { "years": { "type": "integer" }, "heat_below": { "type": "integer" }, "deed": { "type": "string" } }
         },
         "retire": { "type": "integer" },
+        "party": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "fact": { "type": "string" }, "polities": { "type": "array", "items": { "type": "string" } }, "text": { "type": "string" } }
+        },
+        "aspirants": { "type": "array", "items": { "type": "string" }, "description": "Pursuits whose Lives see what an Office still asks before a bid opens" },
         "price_step": { "type": "number" },
         "locked": { "type": "string" },
         "lines": { "type": "object", "additionalProperties": { "type": "string" } }

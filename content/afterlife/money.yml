@@ -36,12 +36,12 @@ money:
       - id: nai_he_passage
         status: reviewed
         scene: [fog]
-        title: Trả tiền qua cầu Nại Hà
+        title: Mua lượt qua cầu Nại Hà
         kind: bridge
         realm: ten_courts
         price: 500000000
         chance: 75
-        text: Người gác cầu vẫy bạn sang. Bên kia là Cửa luân hồi.
+        text: Người gác cầu cất tiền, hẹn năm sau gọi tên bạn sang cầu tới Cửa luân hồi.
         refused_text: Người gác cầu cuộn xấp tiền lại, bảo lượt qua cầu hôm nay đã hết.
       - id: buy_rebirth_gate
         status: reviewed
@@ -66,13 +66,13 @@ money:
       - id: underworld_guide
         status: reviewed
         scene: [fog]
-        title: Thuê người dẫn đường lên Vọng Hương Đài
+        title: Thuê người lên Vọng Hương Đài
         kind: guide
         realm: ten_courts
         target: homeward_terrace
         price: 250000000
         chance: 70
-        text: Người dẫn đường đưa bạn qua một lối bên hông điện rồi lên đài.
+        text: Người dẫn đường nhận tiền, hứa năm tới sẽ xin cho bạn một chỗ trên đài.
         refused_text: Người dẫn đường nhận tiền, đi trước một đoạn rồi mất hút giữa đám đông.
       - id: buy_rank
         status: reviewed
@@ -83,6 +83,72 @@ money:
         chance: 40
         text: Người giữ sổ bổ nhiệm ghi tên bạn vào chỗ trống.
         refused_text: Tiền đã trao tay, nhưng tên bạn vẫn vắng trong sổ bổ nhiệm.
+      - id: defer_sentence
+        status: reviewed
+        scene: [envelope]
+        title: Lo lót để hoãn án
+        kind: stay
+        realm: ten_courts
+        price: 800000000
+        chance: 55
+        delta: 5
+        text: Phán quan gấp sổ lại, bảo án của bạn để dành vài năm nữa hẵng xét.
+        refused_text: Phán quan đẩy xấp tiền ra, bảo án đã định thì chẳng ai sửa được.
+      - id: cleanse_scar
+        status: reviewed
+        scene: [altar]
+        title: Tụng kinh giải vết hằn
+        kind: cleanse
+        realm: ten_courts
+        target: scar
+        price: 2000000000
+        chance: 50
+        text: Tiếng kinh vang suốt bảy ngày. Vết hằn trong lòng bạn mờ dần rồi tan hẳn.
+        refused_text: Kinh đã tụng xong, nhưng vết hằn vẫn còn nguyên đó.
+      - id: cleanse_hunger
+        status: reviewed
+        scene: [altar]
+        title: Cúng thí thực dứt cơn đói
+        kind: cleanse
+        realm: hungry_ghosts
+        target: hungry_gnaw
+        price: 1000000000
+        chance: 55
+        text: Mâm cỗ thí thực bày ra giữa đêm rằm. Lần đầu tiên sau bao năm, bạn thấy mình no.
+        refused_text: Mâm cỗ dọn lên rồi bị giành sạch, cơn đói vẫn gặm nhấm như cũ.
+      - id: buy_blessing
+        status: reviewed
+        scene: [ledger]
+        title: Mua bùa phúc ấm đầu thai
+        kind: imprint
+        realm: ten_courts
+        target: blessing
+        price: 1000000000
+        chance: 70
+        text: Thư lại đóng dấu son lên một lá bùa rồi dặn bạn giữ kỹ khi qua cầu.
+        refused_text: Thư lại nhận tiền rồi bảo bùa phúc ấm đã phát hết từ hôm qua.
+      - id: remit_lineage
+        status: reviewed
+        scene: [altar]
+        title: Gửi lộc về cho con cháu
+        kind: remit
+        realm: ancestors
+        price: 500000000
+        chance: 80
+        delta: 8
+        text: Khói vàng mã bay ngược về dương gian. Năm ấy con cháu bạn làm ăn khấm khá hẳn lên.
+        refused_text: Tiền cháy thành tro mà chẳng tới được tay ai.
+      - id: ease_refusals
+        status: reviewed
+        scene: [ledger]
+        title: Đút lót thư lại sổ luân hồi
+        kind: ease
+        realm: ten_courts
+        price: 600000000
+        chance: 60
+        delta: 2
+        text: Thư lại cầm tiền, lấy bút son gạch đi hai dòng ghi những lần bạn khước từ.
+        refused_text: Thư lại cất tiền vào tay áo, nhưng cuốn sổ vẫn y nguyên.
   - id: christianity
     name: Đồng obol
     denominations: [1]
@@ -117,6 +183,61 @@ money:
         delta: -6
         text: Lời cầu nguyện đem lại chút an ủi giữa những ngày thanh luyện.
         refused_text: Bạn chờ mãi mà phần khổ hạnh vẫn chưa vơi.
+      - id: toll_bribe_delay
+        status: reviewed
+        scene: [envelope]
+        title: Dúi đồng obol xin khất
+        kind: stay
+        realm: toll_houses
+        price: 2
+        chance: 50
+        delta: 3
+        text: Con quỷ giữ trạm cắn thử đồng xu rồi cho bạn khất thêm vài năm.
+        refused_text: Con quỷ nuốt đồng xu rồi cười khẩy, chẳng khất cho ai.
+      - id: cleanse_scar_west
+        status: reviewed
+        scene: [altar]
+        title: Xin lễ giải vết thương cũ
+        kind: cleanse
+        realm: purgatory
+        target: scar
+        price: 4
+        chance: 50
+        text: Sau thánh lễ, vết hằn trong lòng bạn lặng lẽ khép miệng.
+        refused_text: Thánh lễ đã xong mà lòng bạn vẫn nhói như trước.
+      - id: buy_penance_mark
+        status: reviewed
+        scene: [altar]
+        title: Xin dấu sám hối sang kiếp sau
+        kind: imprint
+        realm: purgatory
+        target: penance_mark
+        price: 3
+        chance: 70
+        text: Thiên thần giữ cổng vạch lên trán bạn một dấu thánh giá mờ.
+        refused_text: Thiên thần lắc đầu, bảo dấu ấy phải tự mình mà có.
+      - id: remit_mass
+        status: reviewed
+        scene: [altar]
+        title: Xin lễ cầu an cho con cháu
+        kind: remit
+        realm: purgatory
+        price: 3
+        chance: 75
+        delta: 6
+        text: Ở nhà thờ quê cũ, người ta đọc tên con cháu bạn trong thánh lễ. Năm ấy nhà họ yên ấm, làm ăn khá lên.
+        refused_text: Thánh lễ có, nhưng tên con cháu bạn không ai đọc tới.
+      - id: ease_refusals_west
+        status: reviewed
+        scene: [ledger]
+        title: Xin xóa bớt dòng khước từ
+        kind: ease
+        realm: purgatory
+        price: 2
+        chance: 60
+        delta: 2
+        text: Thiên thần ghi sổ mỉm cười, xóa đi hai dòng trong cuốn sổ dày.
+        refused_text: Thiên thần ghi sổ bảo mọi điều đã viết thì phải giữ nguyên.
   - id: norse
     name: Vòng vàng
     denominations: [1]
@@ -127,12 +248,67 @@ money:
     spending:
       - id: norse_guide
         status: reviewed
-        scene: [snow]
-        title: Thuê người dẫn đường xuống Hel
+        scene: [fog]
+        title: Nhờ dẫn đường lên Valhalla
         kind: guide
-        realm: valhalla
-        target: hel
+        realm: hel
+        target: valhalla
         price: 3
-        chance: 70
-        text: Người dẫn đường xỏ vòng vàng vào tay rồi đưa bạn tới Hel.
+        chance: 60
+        text: Người dẫn đường nhận vòng vàng, hứa sẽ báo tên bạn với các Valkyrie ngay trong năm tới.
         refused_text: Người dẫn đường đã cầm vàng, nhưng đến hẹn vẫn chẳng thấy đâu.
+      - id: norse_hold_seat
+        status: reviewed
+        scene: [hearth]
+        title: Giữ chỗ trong đại sảnh
+        kind: stay
+        realm: valhalla
+        price: 2
+        chance: 55
+        delta: 4
+        text: Valkyrie nhận vòng vàng, dặn người giữ cửa đừng đuổi bạn đi thêm ít lâu nữa.
+        refused_text: "Valkyrie ném trả chiếc vòng: chỗ trong đại sảnh không mua được bằng vàng."
+      - id: norse_cleanse_scar
+        status: reviewed
+        scene: [fog]
+        title: Nhờ bà đồng hát xua vết hằn
+        kind: cleanse
+        realm: hel
+        target: scar
+        price: 2
+        chance: 50
+        text: Bà đồng hát suốt đêm bên bếp lửa lạnh. Sáng ra, vết hằn trong lòng bạn đã nhạt hẳn.
+        refused_text: Bà đồng hát khản giọng mà vết hằn vẫn không chịu đi.
+      - id: norse_valor
+        status: reviewed
+        scene: [hearth]
+        title: Xin khắc dấu dũng khí lên khiên
+        kind: imprint
+        realm: valhalla
+        target: valor_mark
+        price: 3
+        chance: 65
+        text: "Valkyrie khắc một ký tự rune lên tấm khiên: kiếp sau nó sẽ theo bạn ra trận."
+        refused_text: Valkyrie bảo dấu ấy phải giành lấy giữa sân, không ai cho không.
+      - id: norse_remit
+        status: reviewed
+        scene: [fog]
+        title: Gửi vòng vàng qua giấc mơ
+        kind: remit
+        realm: hel
+        price: 2
+        chance: 70
+        delta: 5
+        text: Đêm ấy con cháu bạn mơ thấy một chiếc vòng vàng. Sáng ra họ đào được một món của chôn giấu.
+        refused_text: Giấc mơ đến, nhưng tỉnh dậy chẳng ai nhớ gì.
+      - id: norse_ease
+        status: reviewed
+        scene: [fog]
+        title: Nhờ gạch bớt lời khước từ
+        kind: ease
+        realm: hel
+        price: 1
+        chance: 60
+        delta: 2
+        text: Người giữ sổ cầm vòng vàng, lấy móng tay cạo đi vài dòng trên tấm da.
+        refused_text: Người giữ sổ cất vòng vàng rồi quay lưng đi.

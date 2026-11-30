@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"math"
 	"strings"
-
-	"github.com/expr-lang/expr"
 )
 
 // JobSearch is the job search of occupations.yml (`job_search`): a search started in one year (the "Tìm việc"
@@ -109,7 +107,7 @@ func (b *Bundle) checkJobSearch(j *JobSearch, bad func(error)) {
 		if od.When == "" {
 			continue
 		}
-		p, err := expr.Compile(od.When, expr.Env(Env{}), expr.AsBool())
+		p, err := compileCond(od.When)
 		if err != nil {
 			bad(fmt.Errorf("%s expression %q is invalid: %w", where, od.When, err))
 		}

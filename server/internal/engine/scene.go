@@ -32,6 +32,10 @@ type Picture struct {
 	Depth    int             `json:"depth,omitempty"` // Afterlife: level of the Realm in its Cosmology
 	Soul     *PictureSoul    `json:"soul,omitempty"`  // Afterlife and crossing: the silhouette of the Soul
 	Ghostly  bool            `json:"ghostly,omitempty"`
+	// What the Life does, so the scene can dress it and hand it its tools: its work outfit (a name of the vocabulary's
+	// outfits, "student" at school) and the household trade (the Life's largest business, else the family_trade fact).
+	Outfit string `json:"outfit,omitempty"`
+	Trade  string `json:"trade,omitempty"`
 }
 
 // PictureFigure is a Figure standing in the scene.
@@ -39,6 +43,8 @@ type PictureFigure struct {
 	Role string `json:"role"`
 	Age  int    `json:"age"`
 	Sex  string `json:"sex,omitempty"` // drawn from the Figure, not its role (a spouse or partner may be either)
+	// Outfit is the outfit of the Figure's work (ADR 0023): its Occupation's, "student" at school, "" otherwise.
+	Outfit string `json:"outfit,omitempty"`
 }
 
 // PictureSoul is the Soul's silhouette: by Role and rank, a faint wandering spirit without a Role.
@@ -119,14 +125,54 @@ func (l *Life) picture(tags []string) *Picture {
 	apart, abroad := l.apartRoles(), l.terr.ID != l.origin.Territory
 	for _, f := range l.figures {
 		if l.underRoof(f, apart, abroad) || f.Alive && !apart[f.Role] && !isHousehold(f.Role) {
-			p.Figures = append(p.Figures, PictureFigure{Role: f.Role, Age: f.Age, Sex: f.Sex})
+			p.Figures = append(p.Figures, PictureFigure{Role: f.Role, Age: f.Age, Sex: f.Sex, Outfit: l.figureOutfit(&f)})
 		}
 	}
+	p.Outfit, p.Trade = l.sceneOutfit(), l.sceneTrade()
 	for _, id := range []string{l.main, l.second} {
 		p.Props = addOnce(p.Props, v.PursuitProps[id])
 	}
 	p.tag(v, tags)
 	return p
+}
+
+// sceneOutfit is the outfit of the Life's work: its Occupation's while it holds one, "student" at school.
+func (l *Life) sceneOutfit() string {
+	if job := l.work.job; job != nil && !l.work.retired {
+		return job.Outfit
+	}
+	if l.inSchool() {
+		return content.WorkStudent
+	}
+	return ""
+}
+
+// figureOutfit is the outfit of a Figure's work: its Occupation's, "student" at school, "" at home or retired.
+func (l *Life) figureOutfit(f *Figure) string {
+	switch f.Work {
+	case "", content.WorkHomemaker, content.WorkUnemployed, content.WorkRetired:
+		return ""
+	case content.WorkStudent:
+		return content.WorkStudent
+	}
+	if o := l.c.Occupation(f.Work); o != nil {
+		return o.Outfit
+	}
+	return ""
+}
+
+// sceneTrade is the household's trade: the Life's largest business, else the family_trade fact drawn at birth.
+func (l *Life) sceneTrade() string {
+	trade, scale := "", 0.0
+	for _, b := range l.investment.businesses {
+		if b.Scale > scale {
+			trade, scale = b.def.ID, b.Scale
+		}
+	}
+	if trade == "" {
+		trade = l.facts["family_trade"]
+	}
+	return trade
 }
 
 // soulPicture is the silhouette of the Soul by Role and rank.

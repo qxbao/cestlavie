@@ -80,7 +80,7 @@ func (l *Life) setLifestyle(action, id string) ([]Entry, error) {
 			l.investment.lifestyle = make(map[string]string)
 		}
 		l.investment.lifestyle[g.ID] = o.ID
-		return []Entry{{EventID: action, Title: g.Title, Text: g.Title + ": " + o.Title + ".", Kind: KindSystem, Tone: content.TonePlain}}, nil
+		return []Entry{{EventID: action, Title: g.Title, Text: o.Title + ".", Kind: KindSystem, Tone: content.TonePlain}}, nil
 	}
 	return nil, fmt.Errorf("lifestyle setting %q is unavailable", id)
 }
@@ -129,6 +129,42 @@ func (l *Life) toggleAuto(action, id string) ([]Entry, error) {
 
 // advanceLifestyle applies the year of every setting: the return on the savings, the yearly cost, and the stat
 // changes every few years. A child at home keeps no savings and pays nothing of its own.
+// idleSavingsNudge tells a Life whose savings lie in cash or a plain deposit, at more than idleSavingsYears of the
+// median income, that bonds or an index fund are on offer in "Lối sống" (2026-11-30 playtest: a founder kept 82,000
+// idle for decades without knowing). At most once every idleNudgeEvery years, and only where a better option exists.
+func (l *Life) idleSavingsNudge() (Entry, bool) {
+	median := l.market.medianIncome
+	if l.atHome() || median <= 0 || l.money.Savings < idleSavingsYears*median || l.year < l.investment.idleNudged+idleNudgeEvery {
+		return Entry{}, false
+	}
+	env := l.envAt(l.year)
+	for gi := range l.c.Investment.Lifestyle {
+		g := &l.c.Investment.Lifestyle[gi]
+		if g.ID != savingsGroup {
+			continue
+		}
+		cur := l.lifestyleOption(g, env)
+		if cur == nil || cur.Return > idleReturn {
+			return Entry{}, false
+		}
+		for _, o := range g.Options {
+			if o.Return > idleReturn && o.Available(env) {
+				l.investment.idleNudged = l.year
+				return Entry{EventID: "idle_savings", Kind: KindSystem, Tone: content.TonePlain,
+					Text: "Tiền để dành của bạn đã nhiều mà gần như không sinh lời. Trong Lối sống, mục Giữ tiền ở, bạn có thể chuyển sang " +
+						strings.ToLower(o.Title) + " để tiền tự lớn lên."}, true
+			}
+		}
+	}
+	return Entry{}, false
+}
+
+const (
+	idleSavingsYears = 2.0   // savings above this many years of the median income count as idle
+	idleNudgeEvery   = 10    // years between two nudges
+	idleReturn       = 0.008 // a yearly real return at or below this is "almost nothing"
+)
+
 func (l *Life) advanceLifestyle() []Entry {
 	groups := l.c.Investment.Lifestyle
 	if len(groups) == 0 || l.atHome() {
@@ -162,7 +198,7 @@ func (l *Life) advanceLifestyle() []Entry {
 			if loss := l.cashLoss(l.year); loss > 0 && l.money.Savings > 0 {
 				lost := l.money.Savings * loss
 				l.changeMoney(-lost)
-				entries = append(entries, Entry{EventID: "lifestyle_inflation", Title: o.Title, Text: "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.", MoneyChange: -lost, Kind: KindSystem, Tone: content.ToneHard})
+				entries = append(entries, Entry{EventID: "lifestyle_inflation", Title: o.Title, Text: "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn: bạn có thể đổi nơi giữ tiền trong mục Lối sống của Chi tiêu và đầu tư.", MoneyChange: -lost, Kind: KindSystem, Tone: content.ToneHard})
 			}
 		}
 		l.money.YearlyIncome -= o.Cost * median
@@ -220,8 +256,8 @@ func (l *Life) advanceAutos() []Entry {
 	for _, def := range l.autoSpends() {
 		price := def.Price * l.market.medianIncome
 		last, taken := l.investment.autoLast[def.ID]
-		if !l.investment.auto[def.ID] || taken && l.year-last < def.AutoEvery || !def.Available(env) || !l.canSpend(def) ||
-			l.money.Savings < autoSafety*price {
+		if !l.investment.auto[def.ID] || taken && l.year-last < def.AutoEvery || !def.Available(env) || def.LockedBy(env) != "" || !l.canSpend(def) ||
+			l.spendCash(def) < autoSafety*price {
 			continue
 		}
 		if l.investment.autoLast == nil {

@@ -3,8 +3,10 @@
 # want?" and answer through the `pursuit` hook. All are draft. The player can always change the Pursuit later
 # with "Đổi hướng đi"; these cards only offer the moment.
 #
-# Life: the two age cards are drawn once, at the first card of the age window, because a single year is easily
-# missed (the yearly card chance is below one). The job-loss and retirement cards are scheduled by the engine
+# Life: the two age cards are drawn once, at the first card of the age window (weight 10000), with windows wide
+# enough that the yearly card chance rarely misses them (14-17 and 18-21; a narrower 15-17 / 18-20 missed about
+# a fifth of Lives). They stay ordinary draws rather than passage cards (ADR 0020) to keep the Life's random-card
+# pacing inside the balance gates. The job-loss and retirement cards are scheduled by the engine
 # (content.MilestoneJobLost / MilestoneRetired) and so carry `when: "false"`. A choice without a `pursuit` keeps
 # the current one.
 #
@@ -13,7 +15,7 @@
   status: reviewed
   title: "Ngã rẽ tuổi mới lớn"
   text: "Bạn đã lớn đến mức người nhà thôi hỏi bạn thích gì, mà bắt đầu hỏi bạn định làm gì. Con đường sắp tới còn rộng, nhưng bạn nên chọn một hướng để dồn sức."
-  when: 'age >= 15 && age <= 17 && standing != "slave" && standing != "serf"'
+  when: 'age >= 14 && age <= 17 && standing != "slave" && standing != "serf"'
   scene: [day, hearth]
   weight: 10000
   once: true
@@ -34,13 +36,20 @@
       label: "Tìm đến nơi tu hành"
       outcomes:
         - weight: 1
-          text: "Bạn dành ngày càng nhiều thời gian nơi thờ tự, lòng thấy nhẹ đi lạ thường."
+          text: "Bạn lui tới nơi thờ tự ngày càng nhiều, lòng nhẹ bẫng lạ thường."
           pursuit: { main: faith }
+    - id: gang
+      label: "Theo đám anh chị ngoài phố"
+      outcomes:
+        - weight: 1
+          text: "Bạn bắt đầu đi theo mấy đàn anh có tiếng ngoài phố, chạy việc vặt và học luật ngầm của họ."
+          effects: { underworld: 3, heat: 1 }
+          pursuit: { main: gang }
     - id: daily
       label: "Cứ sống bình thường đã"
       outcomes:
         - weight: 1
-          text: "Bạn chưa vội chọn. Ngày tháng cứ thế trôi, và mọi lối rẽ vẫn còn đó."
+          text: "Bạn chưa vội chọn. Ngày tháng cứ thế trôi, mọi lối rẽ vẫn còn nguyên đó."
           effects: { happiness: 1 }
           pursuit: { main: daily }
 
@@ -48,7 +57,7 @@
   status: reviewed
   title: "Ngã rẽ tuổi mới lớn"
   text: "Cổng trường không mở cho thân phận của bạn, nhưng không ai cấm bạn nghĩ về ngày mai. Bạn đã đủ lớn để tìm một lối đi cho riêng mình."
-  when: 'age >= 15 && age <= 17 && (standing == "slave" || standing == "serf")'
+  when: 'age >= 14 && age <= 17 && (standing == "slave" || standing == "serf")'
   scene: [day, hearth]
   weight: 10000
   once: true
@@ -83,7 +92,7 @@
   status: reviewed
   title: "Tuổi trưởng thành"
   text: "Bạn bước vào tuổi trưởng thành. Cả nhà, hàng xóm và chính bạn đều đang đợi xem bạn sẽ chọn đời mình ra sao."
-  when: "age >= 18 && age <= 20"
+  when: "age >= 18 && age <= 21"
   scene: [day]
   weight: 10000
   once: true
@@ -97,7 +106,7 @@
       label: "Thi cử, tìm đường công danh"
       outcomes:
         - weight: 1
-          text: "Bạn sửa soạn bút nghiên, nhắm đến con đường quan trường dài và hẹp."
+          text: "Bạn dốc sức ôn luyện, nhắm tới con đường công danh dài và hẹp."
           pursuit: { main: civil }
     - id: military
       label: "Nhập ngũ"
@@ -115,8 +124,9 @@
       label: "Theo con đường giang hồ"
       outcomes:
         - weight: 1
-          text: "Bạn chọn lối đi ngoài vòng pháp luật, nơi tiền đến nhanh và nợ cũng đến nhanh."
+          text: "Bạn chọn lối đi ngoài vòng pháp luật, nơi tiền đến nhanh và nợ cũng đến nhanh. Một đàn anh nhận bạn vào băng, giao cho chạy việc vặt."
           pursuit: { main: gang }
+          join: { occupation: gang_network, rank: entry }
     - id: family
       label: "Lo cho gia đình trước"
       outcomes:
@@ -129,6 +139,7 @@
   title: "Hết việc"
   text: "Công việc không còn là của bạn nữa. Căn nhà bỗng yên ắng lạ, và bạn có thời gian để hỏi mình muốn làm gì tiếp theo."
   when: "false"
+  still: 'occupation == "" && !retired' # a plan held over a stretch of service or prison comes only if it still fits
   scene: [day]
   weight: 1
   choices:
@@ -162,11 +173,13 @@
   title: "Nghỉ hưu"
   text: "Bạn đã nghỉ làm. Buổi sáng đầu tiên không có việc để đi, bạn tự hỏi những năm tháng còn lại sẽ dành cho điều gì."
   when: "false"
+  still: 'retired' # a plan held over a stretch of service or prison comes only if it still fits
   scene: [day, hearth]
   weight: 1
   choices:
     - id: family
       label: "Quây quần với con cháu"
+      when: 'alive["child"] > 0'
       outcomes:
         - weight: 1
           text: "Nhà đông hơn và ồn hơn, nhưng bạn thấy mình có ích trong từng bữa cơm."

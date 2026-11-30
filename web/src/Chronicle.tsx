@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { playerError, type Api, type GameApi } from "./api";
+import { CohortLine } from "./Cohort";
+import { CycleMap } from "./CycleMap";
 import "./death/death.css";
 import { strings } from "./death/strings";
 import type { ChronicleLife, ChronicleSoul, KeptMoment, Legacy } from "./gen/cestlavie/v1/life_pb";
@@ -138,10 +140,21 @@ function SoulPages({ soul, no, features, onRemove, removing }: {
           {t.removeBody}
         </ConfirmDialog>
       )}
+      {soul.marks.length > 0 && (
+        <section aria-label={vi.chronicle.marks} className="rounded-xl bg-surface-2/60 p-3">
+          <h3 className="text-sm font-semibold text-fg-2">{vi.chronicle.marks}</h3>
+          <ul className="mt-1 space-y-0.5 font-display text-lg leading-snug">
+            {soul.marks.map((m) => <li key={m}>{m}</li>)}
+          </ul>
+        </section>
+      )}
       <ol className="grid gap-4 lg:grid-cols-2" aria-label={`${vi.chronicle.title} ${no}`}>
         {soul.lives.map((l) => (
           <ChronicleLifeCard key={l.no} life={l} kept={soul.keptMoments.filter((m) => m.lifeNo === l.no)} action={features && (
-            <ShareLifeButton api={features} lifeId={soul.lifeId} lifeNo={l.no} displayedYear={l.birthYear + l.age} />
+            <>
+              <CohortLine api={features} territory={l.territory} birthYear={l.birthYear} place={l.territoryName} />
+              <ShareLifeButton api={features} lifeId={soul.lifeId} lifeNo={l.no} displayedYear={l.birthYear + l.age} />
+            </>
           )} />
         ))}
       </ol>
@@ -194,6 +207,7 @@ export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => v
               <div className="shelf-plank" aria-hidden="true" />
             </section>
             {remove.error && <Notice floating onClose={() => remove.reset()}>{playerError(remove.error, landingText.souls.actionFailed)}</Notice>}
+            <CycleMap api={api} lives={list.length} />
             {open && <SoulPages key={open.lifeId} soul={open} no={noOf(open)} features={features}
               onRemove={() => remove.mutate(open.lifeId)} removing={remove.isPending} />}
           </>

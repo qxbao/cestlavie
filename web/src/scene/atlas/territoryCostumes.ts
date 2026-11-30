@@ -15,6 +15,9 @@ const territoryCostumes: Readonly<Record<string, CostumeEras>> = {
   uk: western,
   usa: western,
   france: western,
+  japan: [[1850, "japan_old", "old"], [1945, "western_modern", "old"], [1955, "western_modern", "modern"]],
+  korea_north: [[1850, "hanbok", "old"], [1960, "korean_modern", "modern"]],
+  korea_south: [[1850, "hanbok", "old"], [1970, "korean_modern", "modern"]],
   norway: western,
 };
 

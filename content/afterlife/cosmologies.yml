@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/afterlife.schema.json
-# Underworld – Six Paths (phase 4b): Buddhism, Vietnamese/Chinese folk religion and ancestor worship, Hinduism.
+# Underworld – Six Paths (phase 4b): Buddhism, Vietnamese/Chinese folk religion and ancestor worship (Hinduism has its own Cosmology in hindu.yml).
 # Source note: docs/game-design.md (Realms of the first Cosmologies); the Ten Courts of Yama, the six paths of
 # rebirth, the eighteen hells, the Naihe Bridge and Meng Po's soup follow the common East Asian tradition.
 cosmologies:
@@ -12,6 +12,8 @@ cosmologies:
       - { id: depth, name: Tầng ngục, start: 0 }
     # When Hồn lực falls to 0 the Soul dies a second time.
     vital: essence
+    # The Afterlife Record (ADR 0022): a high grade opens 3 Gate options, a middle 2, a low 1.
+    grades: { high: "soul.merit >= 60 && soul.karma <= 30 || peak >= 4", middle: "soul.merit >= 35 && soul.karma <= 50 || peak >= 2" }
     # The depth stat mirrors the level of the Realm: 1–18 in the Hell, 0 elsewhere.
     depth_stat: depth
     second_death_text: Hồn bạn vỡ tan thành muôn mảnh. Chưa kịp định thần, Cửa luân hồi đã cuốn bạn đi.

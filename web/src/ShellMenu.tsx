@@ -2,12 +2,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccountControls } from "./AccountControls";
 import type { GameApi } from "./api";
 import { vi } from "./i18n";
+import { CohortPrivacyToggle } from "./Cohort";
+import { ReadingSettings } from "./readingPreferences";
 import { GentleToggle } from "./safety";
 import { ThemeToggle } from "./ThemeToggle";
 import { Icon } from "./ui/icons";
 
 /** The "⋯" menu every screen carries (docs/ui-design.md §1b): the screen's own extras (the play HUD adds Share),
- *  then the settings (theme, "Bớt cảnh nặng") and the account, each a group of its own on a solid sheet. */
+ *  then the settings (theme, "Bớt cảnh nặng", the reading settings) and the account, each a group of its own on a solid sheet. */
 export function ShellMenu({ api, label = "Tùy chọn khác", children, onOpenChange }: {
   api?: GameApi; label?: string; children?: ReactNode;
   /** Told when the menu opens or closes (the play screen holds the year clock while it is open). */
@@ -52,6 +54,8 @@ export function ShellMenu({ api, label = "Tùy chọn khác", children, onOpenCh
           <p className="menu-heading" aria-hidden="true">{vi.menu.settings}</p>
           <ThemeToggle />
           <GentleToggle />
+          <ReadingSettings />
+          {api && <CohortPrivacyToggle api={api} />}
         </div>
         {api && <AccountControls api={api} />}
       </div>

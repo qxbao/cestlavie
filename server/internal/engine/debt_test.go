@@ -6,13 +6,39 @@ import (
 	"testing"
 
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 func TestDebtChoicesReplay(t *testing.T) {
 	t.Parallel()
 	c := loadSample(t)
 	birth := engine.Birth{Year: 1900, Territory: "uk"}
-	const seed = 1
+	// The lowest seed whose Life, borrowing at the first offer and taking the first option elsewhere, meets the
+	// repayment card before 30 (ADR 0014: no seed pinned on shipped content).
+	seed, ok := seedsearch.First(1, 400, func(seed uint64) bool {
+		d := newDriver(t, c, seed, birth)
+		offered := false
+		for d.s.Stage() == engine.StageLife && d.s.Life().Age() < 30 {
+			d.s.Advance()
+			p := d.s.Pending()
+			if d.s.Stage() != engine.StageLife || p == nil {
+				return false
+			}
+			switch p.EventID {
+			case "loan_offer":
+				offered = true
+				d.choose("money:borrow:family")
+			case "loan_due":
+				return offered
+			default:
+				d.choose(p.Choices[0].ID)
+			}
+		}
+		return false
+	})
+	if !ok {
+		t.Fatal("no seed meets a loan offer and its repayment before 30")
+	}
 	for _, action := range []string{"repay", "seizure", "flight", "work", "dark_creditors", "prison"} {
 		t.Run(action, func(t *testing.T) {
 			d := newDriver(t, c, seed, birth)

@@ -1,20 +1,28 @@
-import type { Figure, ImprintView, LifeView, WorkView } from "../gen/cestlavie/v1/life_pb";
+import type { Figure, ImprintEffect, ImprintView, LifeView, WorkView, KarmaLine } from "../gen/cestlavie/v1/life_pb";
+import { imprintEffectLines } from "./imprintEffects";
 import { label, vi } from "../i18n";
 import type { Roster } from "../useLifeRun";
 import { play } from "./strings";
 import { Notice } from "../ui/Notice";
 import { Icon } from "../ui/icons";
 
-export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch }: {
+export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, owns = [] }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
   hasOfferCard: boolean; onAccept: (id: string) => void; onSearch: () => void;
+  /** The businesses the Life owns: an owner without a job is not "without work" (2026-11-30 playtest). */
+  owns?: readonly string[];
 }) {
   const v = vi.work;
   const offers = work.offers ?? [];
   return (
     <section aria-label={v.occupation} className="sub-block text-sm">
       <h3 className="mb-1 font-semibold">{v.occupation}</h3>
-      <p>{work.occupationName || (work.retired ? v.retired : v.none)}</p>
+      <p>{work.occupationName ? (work.retired ? v.retiredFrom(work.occupationName) : work.occupationName) : work.retired ? v.retired : owns.length > 0 ? v.owner : v.none}</p>
+      {owns.length > 0 && (
+        <dl className="flex flex-wrap gap-x-2">
+          <dt className="text-fg-2">{v.owns}</dt><dd>{owns.join(", ")}</dd>
+        </dl>
+      )}
       {work.rankName && (
         <dl className="flex flex-wrap gap-x-2">
           <dt className="text-fg-2">{v.rank}</dt><dd>{work.rankName}</dd>
@@ -65,18 +73,58 @@ export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
       <h2 className="panel-title"><Icon name="imprints" className="panel-icon" />{vi.afterlife.imprintsTitle}</h2>
       <ul className="space-y-1 text-sm">
         {imprints.map((im) => (
-          <li key={im.id} title={im.text}>
-            <span className="font-medium">{im.name}</span>{" "}
-            <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
-              {label(vi.afterlife.kinds, im.kind)}
-            </span>
-            <span className="block text-xs text-fg-2">
-              {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
-            </span>
+          <li key={im.id}>
+            <details className="fold">
+              <summary>
+                <span className="font-medium">{im.name}</span>{" "}
+                <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
+                  {label(vi.afterlife.kinds, im.kind)}
+                </span>
+                <span className="block text-xs text-fg-2">
+                  {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
+                </span>
+              </summary>
+              <ImprintDetail text={im.text} effects={im.effects}
+                origin={im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart} />
+            </details>
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+/** The Karma Ledger ("Nợ ân oán", ADR 0028): the open debts the player remembers, each marked when it came from an
+ *  earlier Life, and one line for those Meng Po's soup made the Soul forget (they still come due). Never says when. */
+export function KarmaList({ lines, forgotten }: { lines: readonly KarmaLine[]; forgotten: number }) {
+  if (lines.length === 0 && forgotten === 0) return null;
+  const labels = vi.karma;
+  return (
+    <section aria-label={labels.title} className="panel space-y-2 p-4">
+      <h2 className="panel-title"><Icon name="karma" className="panel-icon" />{labels.title}</h2>
+      <ul className="space-y-1 text-sm">
+        {lines.map((k) => (
+          <li key={`${k.kind}/${k.past}`}>
+            {k.text}{k.past && <span className="text-xs text-fg-2"> · {labels.past}</span>}
+          </li>
+        ))}
+      </ul>
+      {forgotten > 0 && <p className="text-sm italic text-fg-2">{labels.forgotten(forgotten)}</p>}
+    </section>
+  );
+}
+
+/** What an Imprint is and does: its text, one line per effect, and where it came from (ADR 0022). */
+export function ImprintDetail({ text, effects, origin }: { text: string; effects?: readonly ImprintEffect[]; origin?: string }) {
+  const lines = imprintEffectLines(effects ?? []);
+  return (
+    <div className="mt-1 space-y-1 text-xs">
+      <p>{text}</p>
+      {lines.length > 0 ? (
+        <ul className="list-disc pl-4">{lines.map((line) => <li key={line}>{line}</li>)}</ul>
+      ) : <p className="text-fg-2">{vi.afterlife.book.noEffects}</p>}
+      {origin && <p className="text-fg-2">{origin}</p>}
+    </div>
   );
 }
 
@@ -124,12 +172,12 @@ export function QuestLog({ life }: { life: LifeView }) {
 }
 
 /** The descendants and old enemies of the dead Life the Afterlife watches: who still lives, blessed or haunted. */
-export function LivingList({ living, starving }: { living: Figure[]; starving: boolean }) {
+export function LivingList({ living, starving, text }: { living: Figure[]; starving: boolean; text?: string }) {
   if (living.length === 0 && !starving) return null;
   return (
     <section aria-label={vi.living.title} className="panel space-y-3 p-4">
       <h2 className="panel-title"><Icon name="living" className="panel-icon" />{vi.living.title}</h2>
-      {starving && <p className="text-sm tone-hardship">{vi.living.starving}</p>}
+      {starving && <p className="text-sm tone-hardship">{text || vi.living.starving}</p>}
       <ul className="space-y-1 text-sm">
         {living.map((f) => (
           <li key={f.id} className={f.alive ? "" : "text-fg-2 line-through"}>
@@ -154,11 +202,14 @@ export function LivingList({ living, starving }: { living: Figure[]; starving: b
  *  the age the engine gives them (they do not grow older), so `ageless` adds no years. */
 export function FigureList({ roster, year, ageless = false }: { roster: Roster | null; year: number; ageless?: boolean }) {
   const passed = ageless ? 0 : Math.max(0, year - (roster?.year ?? year));
+  // Old friends leave the list (ADR 0023); one line counts the living ones.
+  const shown = (roster?.figures ?? []).filter((f) => f.role !== "old_friend");
+  const oldFriends = (roster?.figures ?? []).filter((f) => f.role === "old_friend" && f.alive).length;
   return (
     <section aria-label={vi.figures.title} className="panel w-full space-y-3 p-4">
       <h2 className="panel-title"><Icon name="figures" className="panel-icon" />{vi.figures.title}</h2>
       <ul className="space-y-3 text-sm">
-        {(roster?.figures ?? []).map((f: Figure) => (
+        {shown.map((f: Figure) => (
           <li key={f.id} className={`flex items-center gap-3 ${f.alive ? "" : "text-fg-2"}`}
             title={f.alive ? play.family.bond(f.attachment, f.loyalty) : undefined}>
             <span aria-hidden="true" className={`grid size-9 shrink-0 place-items-center rounded-full font-display font-bold ${
@@ -168,16 +219,19 @@ export function FigureList({ roster, year, ageless = false }: { roster: Roster |
             <span className="min-w-0">
               <span className={`block font-medium ${f.alive ? "" : "line-through"}`}>{f.name}</span>
               <span className="block text-xs text-fg-2">
-                {label(vi.roles, f.role)} · {f.alive ? f.age + passed : f.age} {vi.figures.age}
+                {f.kinLabel || label(vi.roles, f.role)} · {f.alive ? f.age + passed : f.age} {vi.figures.age}
+                {f.alive && f.work ? ` · ${f.work}` : ""}
                 {f.alive ? "" : ` · ${vi.figures.dead}`}
                 {f.twin ? ` · ${vi.figures.twin}` : ""}
                 {f.bestFriend ? ` · ${vi.figures.bestFriend}` : ""}
                 {f.alive && f.estranged ? ` · ${vi.figures.estranged}` : ""}
+                {f.alive && f.ill ? ` · ${vi.figures.ill}` : ""}
               </span>
             </span>
           </li>
         ))}
       </ul>
+      {oldFriends > 0 && <p className="text-xs text-fg-2">{vi.figures.oldFriends(oldFriends)}</p>}
     </section>
   );
 }

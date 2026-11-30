@@ -6,6 +6,8 @@
 #   - 1920–1979: permits, ration coupons and housing allocations;
 #   - from 1980: licenses, tenders and project approvals.
 # Being caught leads to the `arrest` card (paths_shared.yml): bribe, flee, inform or stand trial.
+# 2026-11-30 playtest: the path felt like "always caught". A patron (won by "Biếu xén cấp trên"), an accomplice and
+# Lừa lọc now lower the risk on the bad outcomes, each with its reason shown, so the player sees how to play it.
 
 - id: corrupt_petty_early
   status: reviewed
@@ -20,7 +22,7 @@
       outcomes:
         - weight: 3
           text: Việc xong gọn lẹ, túi bạn cũng nặng thêm chút đỉnh.
-          effects: { money: 0.5, power: 1, heat: 3 }
+          effects: { money: 0.63, power: 1, heat: 3 }
           skills: { deception: 1 }
           deeds: [bribery]
           odds:
@@ -29,10 +31,12 @@
         - weight: 2.6
           bad: true
           text: Có kẻ trong cuộc trở mặt, mật báo thẳng lên cấp trên.
-          effects: { power: -28, happiness: -30, health: -40, heat: 18, money: -4.3 }
+          effects: { power: -35, happiness: -38, health: -50, heat: 18, money: -5.375 }
           deeds: [bribery]
           odds:
             - { when: "gdp >= 12", mult: 1.8, why: cấp trên đang soi rất kỹ người dưới quyền }
+            - { when: "alive.patron >= 1", mult: 0.6, why: có người trên che chắn cho bạn }
+            - { when: "skills.deception >= 40", mult: 0.7, why: bạn quen việc đến mức không để lại dấu vết }
           then: arrest
     - id: honest
       label: Làm đúng quy định
@@ -48,14 +52,14 @@
           odds:
             - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn biết kẽ hở của thủ tục" }
           text: Cấp trên ưng bụng gật đầu, từ đó bạn có chỗ chống lưng.
-          effects: { money: 0.2, power: 2 }
+          effects: { money: 0.18, power: 2 }
           deeds: [bribery]
           figures:
             - { role: patron, attachment: 35, loyalty: 55 }
         - weight: 1.3
           bad: true
           text: Cấp trên nuốt gọn tiền nhưng vẫn chèn ép bạn dưới trướng.
-          effects: { money: -2.9, power: -21, happiness: -25, relations: -6 }
+          effects: { money: -3.625, power: -26, happiness: -31, relations: -8 }
 
 - id: corrupt_petty_mid
   status: reviewed
@@ -88,7 +92,7 @@
       outcomes:
         - weight: 3
           text: Chẳng ai mảy may nghi ngờ, của nả của bạn cứ thế dày lên.
-          effects: { money: 1.1, heat: 6 }
+          effects: { money: 1.26, heat: 6 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
@@ -97,18 +101,20 @@
         - weight: 2.6
           bad: true
           text: Thanh tra phát hiện ngay chỗ vênh trong sổ sách.
-          effects: { money: -3.5, power: -35, happiness: -25, health: -25, heat: 22 }
+          effects: { money: -4.375, power: -50, happiness: -31, health: -40, heat: 22 }
           deeds: [fraud]
           odds:
             - { when: "heat >= 40", mult: 2.0, why: bạn đã lọt vào tầm ngắm từ lâu }
             - { when: "gdp >= 12", mult: 1.4, why: bộ máy kiểm tra làm việc rất gắt gao }
+            - { when: "alive.patron >= 1", mult: 0.6, why: có người trên che chắn cho bạn }
+            - { when: "alive.accomplice >= 1", mult: 0.8, why: tay trong giúp bạn lấp chỗ hở }
           then: arrest
     - id: grab
       label: Vơ một mẻ lớn rồi thôi
       outcomes:
         - weight: 1.2
           text: Bạn đút túi một khoản tiền kếch xù.
-          effects: { money: 7, heat: 20, renown: -2 }
+          effects: { money: 8.1, heat: 20, renown: -2 }
           deeds: [fraud]
           odds:
             - { when: "facts.field == \"economics\"", mult: 1.5, why: "bạn nắm sổ sách như lòng bàn tay" }
@@ -116,8 +122,10 @@
         - weight: 3.25
           bad: true
           text: Vụ việc bại lộ tức thì, cái giá phải trả không hề nhẹ.
-          effects: { money: -7.2, power: -45, happiness: -30, health: -40, heat: 30 }
+          effects: { money: -9, power: -56, happiness: -38, health: -50, heat: 30 }
           deeds: [fraud]
+          odds:
+            - { when: "alive.patron >= 1", mult: 0.7, why: có người trên che chắn cho bạn }
           then: arrest
     - id: return
       label: Giữ nguyên, không đụng đến
@@ -142,37 +150,38 @@
   when: age >= 25 && heat >= 20
   pursuits: [corrupt]
   weight: 25
+  recurring: true # the inspectors come back while Hiềm nghi stays up (fourth playtest of 2026-11-30: almost never at 93)
   choices:
     - id: cover
       label: Chỉnh sửa sổ sách che mắt
       outcomes:
         - weight: 2
           text: Đoàn thanh tra soi mãi chẳng ra vết gợn nào, đành tay trắng ra về.
-          effects: { heat: -18, money: -0.2 }
+          effects: { heat: -18, money: -0.25 }
           skills: { deception: 2 }
           odds:
             - { when: "facts.field == \"law\"", mult: 1.4, why: "bạn biết rõ cách lách quy định" }
             - { when: "facts.field == \"economics\"", mult: 1.2, why: "bạn sửa sổ sách rất khéo" }
             - { when: "skills.deception >= 35", mult: 1.8, why: bạn sửa sang sổ sách kín như bưng }
-        - weight: 3.25
+        - weight: 2.7
           bad: true
           text: Họ lần ra ngay dấu vết chắp vá trong sổ sách.
-          effects: { power: -8, heat: 18 }
+          effects: { power: -19, happiness: -10, heat: 18 }
           then: arrest
     - id: bribe
       label: Mua chuộc trưởng đoàn
       outcomes:
         - weight: 2
           text: Trưởng đoàn nhận lễ vật, lập tức nhắm mắt cho qua.
-          effects: { money: -0.8, heat: -22 }
+          effects: { money: -1, heat: -22 }
           deeds: [bribery]
           odds:
             - { when: "facts.field == \"law\"", mult: 1.4, why: "bạn biết rõ cách lách quy định" }
             - { when: "wealth >= 30", mult: 1.6, why: bạn đủ rủng rỉnh để chạy chọt }
-        - weight: 1.95
+        - weight: 1.6
           bad: true
           text: Trưởng đoàn gạt phắt đi, lập biên bản luôn cả tội đưa hối lộ.
-          effects: { heat: 25 }
+          effects: { power: -12, happiness: -10, heat: 25 }
           deeds: [bribery]
           then: arrest
     - id: scapegoat
@@ -182,13 +191,13 @@
           odds:
             - { when: "facts.field == \"law\"", mult: 1.4, why: "bạn biết rõ cách lách quy định" }
           text: Người dưới quyền lãnh đủ thay bạn, còn bạn phủi tay vô can.
-          effects: { heat: -15, relations: -4, renown: -2 }
+          effects: { heat: -15, relations: -5, renown: -2 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
-        - weight: 1.95
+        - weight: 1.6
           bad: true
           text: Cấp dưới khai tuột tên bạn ra.
-          effects: { heat: 22 }
+          effects: { power: -12, happiness: -10, relations: -5, heat: 22 }
           then: arrest
 
 - id: corrupt_tender
@@ -204,7 +213,7 @@
       outcomes:
         - weight: 2
           text: Hợp đồng vừa ký xong, khoản tiền lại quả khổng lồ đã chảy về túi bạn.
-          effects: { money: 7.2, power: 30, heat: 14 }
+          effects: { money: 9, power: 36, heat: 14 }
           deeds: [bribery]
           odds:
             - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn nắm quy chế đấu thầu" }
@@ -214,7 +223,7 @@
         - weight: 3.25
           bad: true
           text: Kẻ trượt thầu cay cú gửi đơn tố cáo chuyện mua bán gói thầu.
-          effects: { money: -4.3, power: -28, heat: 28 }
+          effects: { money: -5.375, power: -50, happiness: -19, health: -12, heat: 28 }
           deeds: [bribery]
           then: arrest
     - id: fair
@@ -222,7 +231,7 @@
       outcomes:
         - weight: 2
           text: Công trình trôi chảy, tiếng thơm của bạn vang khắp nơi.
-          effects: { power: 6, renown: 6, money: 0.2 }
+          effects: { power: 5, renown: 6, money: 0.18 }
           deeds: [service]
         - weight: 1.3
           bad: true
@@ -242,18 +251,18 @@
       outcomes:
         - weight: 2
           text: Bạn giữ nguyên được ghế, nhưng đánh mất sạch lòng tin của người cũ.
-          effects: { power: 2, relations: -3, renown: -2 }
+          effects: { power: 2, relations: -4, renown: -2 }
           skills: { persuasion: 1 }
         - weight: 1.95
           bad: true
           text: Phe mới dè chừng kẻ trở cờ, thẳng tay gạt bạn ra rìa.
-          effects: { power: -28, renown: -4 }
+          effects: { power: -35, renown: -5 }
     - id: retire
       label: Xin nghỉ sớm, ôm tài sản rút lui
       outcomes:
         - weight: 2
           text: Bạn rút chân kịp lúc, giữ được cái tên còn nguyên vẹn.
-          effects: { heat: -20, power: -10, happiness: 3 }
+          effects: { heat: -20, power: -12, happiness: 3 }
         - weight: 1.95
           bad: true
           text: Lá đơn xin nghỉ bị xem như lời tự thú.
@@ -274,7 +283,7 @@
       outcomes:
         - weight: 2
           text: Nước cờ thành công mỹ mãn, cả bộ máy quyền lực nằm gọn trong tay bạn.
-          effects: { money: 6, power: 48, heat: 15 }
+          effects: { money: 8.1, power: 56, heat: 15 }
           deeds: [bribery, fraud]
           odds:
             - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn lường trước các kẽ hở pháp lý" }
@@ -282,12 +291,14 @@
         - weight: 3.25
           bad: true
           text: Mưu đồ đổ bể, bạn bị tước sạch mọi chức quyền.
-          effects: { money: -8.6, power: -64, happiness: -25, heat: 25 }
+          effects: { money: -10.75, power: -94, happiness: -31, health: -25, heat: 25 }
           deeds: [bribery, fraud]
+          office: { do: lose } # "every post taken away" (2026-11-30 playtest: the Office was kept to retirement)
+          employment: dismiss
           then: arrest
     - id: safe
       label: Giữ nguyên vị thế đang có
       outcomes:
         - weight: 1
           text: Bạn cứ thế đi tiếp con đường cũ, chậm mà chắc.
-          effects: { money: 0.4, power: 2 }
+          effects: { money: 0.36, power: 2 }

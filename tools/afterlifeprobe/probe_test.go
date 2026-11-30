@@ -351,6 +351,9 @@ func imprints(files []*yfile) []entity {
 
 var durationKey = regexp.MustCompile(`lives|duration|last|span|fade|length`)
 
+// harmKey names the lasting effects whose positive value hurts the Life.
+var harmKey = regexp.MustCompile(`^(mortality|heat)$`)
+
 func territories(t *testing.T) map[string]bool {
 	t.Helper()
 	ids := map[string]bool{}
@@ -365,8 +368,8 @@ func territories(t *testing.T) map[string]bool {
 			ids[string(g[1])] = true
 		}
 	}
-	if len(ids) != 11 {
-		t.Fatalf("expected the 11 real Territories in content/world, found %d", len(ids))
+	if len(ids) != 14 {
+		t.Fatalf("expected the 14 real Territories in content/world, found %d", len(ids))
 	}
 	return ids
 }
@@ -564,8 +567,8 @@ func TestAfterlifeContentProbe(t *testing.T) {
 					}
 				}
 				if strings.Contains(s.key, "year") || strings.Contains(s.key, "era") {
-					if v, ok := isInt(s.node); ok && (v < 1850 || v > 2075) {
-						t.Errorf("option %d (%s) has year %d outside the World range 1850–2075", i, o.file.rel, v)
+					if v, ok := isInt(s.node); ok && (v < 1850 || v > 2150) {
+						t.Errorf("option %d (%s) has year %d outside the World range 1850–2150", i, o.file.rel, v)
 					}
 				}
 			}
@@ -594,6 +597,9 @@ func TestAfterlifeContentProbe(t *testing.T) {
 						t.Errorf("Imprint %q lasts %d Lives; must be 1–3", im.id, v)
 					}
 					continue
+				}
+				if harmKey.MatchString(s.key) { // a higher mortality or Heat gain is a burden (ADR 0022)
+					v = -v
 				}
 				if v > 0 {
 					pos = true

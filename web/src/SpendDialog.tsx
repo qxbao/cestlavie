@@ -11,7 +11,7 @@ type Option = SpendOption | AfterlifeSpendOption;
 type Group = { key: string; title: string; text: string; options: { option: Option; variant: string }[] };
 
 /** Kinds that are not a purchase: they sit in the closed "Lối sống" disclosure. */
-const WAYS_OF_LIVING = new Set(["sell", "quit"]);
+const WAYS_OF_LIVING = new Set(["sell", "sellasset", "quit"]);
 /** How many rows "Nên làm lúc này" shows before the rest go under "Xem thêm". */
 const FEATURED = 6;
 /** Holdings to buy, not a spend or a plan: they never lead the list. */
@@ -54,10 +54,10 @@ function priceOf(option: Option, unit: string) {
   };
 }
 
-/** A sale, a closure, a move to another Territory or a divorce filing cannot be taken back: the first press asks,
+/** A sale (a business or an asset), a closure, a move to another Territory or a divorce filing cannot be taken back: the first press asks,
  *  the second does it (the same pattern as the Cơ nghiệp card). Content marks such spend rows with `confirm`. */
 const needsSecondTap = (option: Option) =>
-  option.kind === "sell" || option.kind === "quit" || ("confirm" in option && option.confirm);
+  option.kind === "sell" || option.kind === "sellasset" || option.kind === "quit" || ("confirm" in option && option.confirm);
 
 /** What the money lacks for an unaffordable option, in the currency of its price (0 when nothing is missing). */
 function shortfallOf(option: Option): number {
@@ -87,9 +87,12 @@ const groupScore = (group: Group) => Math.max(...group.options.map(({ option }) 
  *  always leads the list instead of sinking under "Xem thêm". */
 const groupFree = (group: Group) => group.options.every(({ option }) => priceOf(option, "").free);
 const isPlan = (option: Option) => "plan" in option && option.plan;
+/** A Quan lộ row: a bid for an Office, or what an Office still asks. */
+const isOffice = (group: Group) => group.options.every(({ option }) => "kind" in option && option.kind === "office");
 
 /** Exact deltas of an option, then its own hint (a plan row's promise). */
 function describe(option: Option): string {
+  if (!("effects" in option) && "risk" in option && option.risk) return vi.money.afterlifeLoss;
   return "effects" in option ? effectHint(option.effects) : "";
 }
 
@@ -120,9 +123,11 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
   const first = head.option;
   // A row already used this year (the job search, once a year from here or from "Tìm việc") stays in place, disabled.
   const taken = "taken" in first && first.taken;
-  const affordable = taken || groupAffordable(group);
+  // A row that cannot be used now (the business plan row while every business slot is held) stays, locked, with why.
+  const locked = "locked" in first ? first.locked : "";
+  const affordable = taken || Boolean(locked) || groupAffordable(group);
   const single = group.options.length === 1;
-  const hint = taken ? vi.work.searched : "hint" in first && first.hint ? first.hint : "";
+  const hint = taken ? vi.work.searched : locked || ("hint" in first && first.hint ? first.hint : "");
   const lines = [single ? describe(first) : "", affordable ? "" : `· ${unaffordableLine(group, unit)}`].filter(Boolean).join(" ");
   const description = (
     <>
@@ -130,6 +135,16 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
       {lines && <span className="block text-xs text-fg-2">{lines}</span>}
     </>
   );
+  if (single && isNote(head.option)) {
+    return (
+      <li className="spend-row spend-option" data-dim>
+        <span className="min-w-0 space-y-1">
+          <span className="block font-semibold spend-row-title">{head.option.title}</span>
+          <span className="block text-xs text-fg-2">{noteText(head.option)}</span>
+        </span>
+      </li>
+    );
+  }
   if (single) {
     const { option } = head;
     const price = priceOf(option, unit);
@@ -137,8 +152,8 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
       <li>
         <button
           type="button"
-          disabled={busy || !option.affordable || taken}
-          data-locked={!option.affordable || taken}
+          disabled={busy || !option.affordable || taken || Boolean(locked)}
+          data-locked={!option.affordable || taken || Boolean(locked)}
           data-dark={isDark(option)}
           data-plan={isPlan(option)}
           onClick={() => onSpend(option)}
@@ -168,10 +183,15 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
         {description}
         <div className="flex flex-wrap gap-2 pt-1">
           {group.options.map(({ option, variant }) => {
+            if (isNote(option)) {
+              return <span key={option.choiceId} className="basis-full text-xs text-fg-2">{noteText(option)}</span>;
+            }
             const price = priceOf(option, unit);
             const label = variant || option.title;
             const priceText = price.free ? vi.money.free : price.text;
             const effects = describe(option);
+            // A variant's own line: the odds of an Office bid ("Cơ hội: …") that the one group text cannot carry.
+            const own = "hint" in option ? option.hint : "";
             return (
               <span key={option.choiceId} className="flex flex-col items-start gap-1">
                 <button
@@ -185,6 +205,7 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
                 >
                   {working === option.choiceId ? vi.money.spendWorking : asking === option.choiceId ? vi.money.spendConfirm : <><span>{label}</span>{priceText && <span className="spend-pill-price">{priceText}</span>}</>}
                 </button>
+                {own && <span className="text-xs text-fg-2">{own}</span>}
                 {effects && <span className="text-xs text-fg-2">{effects}</span>}
                 <Marks option={option} />
               </span>
@@ -194,6 +215,15 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
       </div>
     </li>
   );
+}
+
+/** A row that only says what an Office still asks (engine officeRequirements): shown as a line, never pressed. */
+function isNote(option: Option): boolean {
+  return "kind" in option && option.kind === "office" && option.id.startsWith("require.");
+}
+
+function noteText(option: Option): string {
+  return "hint" in option ? option.hint : "";
 }
 
 /** How often an automatic spend fires. */
@@ -273,13 +303,15 @@ function summaryOf(groups: readonly LifestyleGroup[]): string {
 }
 
 export function SpendDialog({
-  children, unit, saved, income, options, lifestyle = [], autos = [], outcome, busy, error, onSpend, onClose,
+  children, unit, saved, debt = 0, income, options, lifestyle = [], autos = [], outcome, busy, error, onSpend, onClose,
 }: {
   /** The embedded financing card; when given it replaces the list. */
   children?: ReactNode;
   unit: string;
   /** The money in hand, in the place's currency. */
   saved: number;
+  /** What the Life owes, in the same currency (0: nothing): shown beside the cash, which reads 0 under a debt. */
+  debt?: number;
   /** This year's income in the same currency; unknown in the Afterlife. */
   income?: number;
   options: readonly Option[];
@@ -294,6 +326,7 @@ export function SpendDialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [asking, setAsking] = useState("");
+  const [placement, setPlacement] = useState<ReadonlyMap<string, { more: boolean; rank: number }>>(new Map());
   // The row just pressed says it is being handled while the purchase is on its way (a few hundred ms on a real network).
   const [sent, setSent] = useState("");
   const working = busy ? sent : "";
@@ -316,6 +349,7 @@ export function SpendDialog({
     const dialog = ref.current;
     if (!dialog) return;
     if (!dialog.showModal) {
+      dialog.dataset.inline = "true"; // no top layer: decision.css pins it to the viewport
       dialog.open = true;
       return;
     }
@@ -327,12 +361,25 @@ export function SpendDialog({
   // overflow past FEATURED go under "Xem thêm".
   const purchases = groupOptions(options.filter((option) => !WAYS_OF_LIVING.has(option.kind)));
   const ways = groupOptions(options.filter((option) => WAYS_OF_LIVING.has(option.kind)));
-  const leading = purchases.filter((group) => groupAffordable(group) && !HOLDING_KINDS.has(group.options[0]?.option.kind ?? ""));
-  const featured = [
-    ...leading.filter(groupFree),
-    ...leading.filter((group) => !groupFree(group)).sort((a, b) => groupScore(b) - groupScore(a)).slice(0, FEATURED),
+  // The Quan lộ rows lead even before they are affordable: they are the road of an official's or a general's Life
+  // and showed only under "Xem thêm (29)" (2026-11-30 playtest); their price line says what is missing.
+  const leading = purchases.filter((group) => isOffice(group) || (groupAffordable(group) && !HOLDING_KINDS.has(group.options[0]?.option.kind ?? "")));
+  const first = (group: Group) => groupFree(group) || isOffice(group);
+  const featuredNow = [
+    ...leading.filter(first),
+    ...leading.filter((group) => !first(group)).sort((a, b) => groupScore(b) - groupScore(a)).slice(0, FEATURED),
   ];
-  const more = purchases.filter((group) => !featured.includes(group));
+  // The order is fixed while the dialog is open: a purchase changes what the player can afford, and a list that
+  // reshuffles under the pointer made players press the wrong row. A row keeps its place and its section (it only
+  // dims when it becomes unaffordable); a row that appears later goes to the end of its section.
+  const placed = new Map(placement);
+  for (const group of [...featuredNow, ...purchases]) {
+    if (!placed.has(group.key)) placed.set(group.key, { more: !featuredNow.includes(group), rank: placed.size });
+  }
+  if (placed.size !== placement.size) setPlacement(placed); // remembered for the next render
+  const byPlace = (a: Group, b: Group) => placed.get(a.key)!.rank - placed.get(b.key)!.rank;
+  const featured = purchases.filter((group) => !placed.get(group.key)!.more).sort(byPlace);
+  const more = purchases.filter((group) => placed.get(group.key)!.more).sort(byPlace);
   const rows = (groups: Group[]) => (
     <ul className="space-y-2">
       {groups.map((group) => <Row key={group.key} group={group} unit={unit} busy={busy} asking={asking} working={working} onSpend={tap} />)}
@@ -360,9 +407,10 @@ export function SpendDialog({
       <div className="spend-body">
         <h2 className="decision-title spend-title" title={nominalMoney(saved, unit)}>
           {vi.money.savedTitle(compactMoney(saved, unit))}
+          {debt > 0 && <span className="text-son"> · {vi.money.savedDebt(compactMoney(debt, unit))}</span>}
         </h2>
         <p className="mt-2 text-sm text-fg-2">
-          {vi.money.spendIntro}
+          {income === undefined ? vi.money.spendIntroAfterlife : vi.money.spendIntro}
           {income !== undefined && ` ${vi.money.spendIncome(compactMoney(income, unit))}`}
         </p>
         {error && <div className="mt-3"><Notice>{vi.money.spendError}</Notice></div>}
@@ -373,7 +421,7 @@ export function SpendDialog({
         )}
         {custom ? children : (
           <>
-            {options.length === 0 && !hasLifestyle && <p className="mt-4 text-sm text-fg-2">{vi.money.noOptions}</p>}
+            {options.length === 0 && !hasLifestyle && <p className="mt-4 text-sm text-fg-2">{income === undefined ? vi.money.noOptionsAfterlife : vi.money.noOptions}</p>}
             {featured.length > 0 && (
               <>
                 <h3 className="mt-4 mb-2 text-xs font-semibold text-fg-2">{vi.money.worthIt}</h3>

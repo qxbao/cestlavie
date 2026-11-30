@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Adult education the player asks for: the evening-class spend rows of investment.yml (enrol_back_*, group "Học thêm")
+# plan this card for the next year. It is kept out of the schooling_* files, which some test sandboxes leave out.
+# The random evening-class cards of schooling_return.yml still come on their own. Every card is a draft.
+
+- id: adult_evening_class
+  status: reviewed
+  title: "Lớp học buổi tối"
+  text: "Lớp học dành cho người đi làm đã khai giảng. Chiều tối, bạn ôm cặp sách tới lớp, ngồi cạnh những người cũng lỡ dở chuyện học như mình."
+  when: '(facts.edu == "" || facts.edu == "primary" || facts.edu == "lower") && !in_school && !in_prison'
+  planned: true
+  scene: [desk]
+  weight: 1
+  choices:
+    - id: study
+      label: "Theo học đến cùng"
+      outcomes:
+        - weight: 3
+          text: "Hai năm đèn sách buổi tối, bạn cầm trên tay tấm bằng tốt nghiệp trung học. Cánh cửa từng khép giờ đã mở lại."
+          effects: { knowledge: 3, happiness: 2 }
+          skills: { scholarship: 2 }
+          facts: { set_values: { edu: upper }, clear: [dropped_out] }
+          credential: school_certificate
+          odds:
+            - { when: "knowledge >= 40", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "occupation != \"\"", mult: 1.2, why: "bạn có việc làm ổn định để theo học" }
+        - weight: 2
+          bad: true
+          text: "Cơm áo và việc nhà dồn dập, bạn nghỉ thưa dần rồi bỏ lớp giữa chừng."
+          effects: { happiness: -1, knowledge: 1 }
+    - id: quit
+      label: "Thôi, để dịp khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin rút tên khỏi lớp. Cơm áo trước mắt vẫn nặng hơn một tấm bằng."
+          effects: { happiness: -1 }

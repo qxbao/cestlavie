@@ -206,6 +206,39 @@
           odds:
             - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ nên dễ bị ép giá" }
 
+- id: abroad_first_year_japan
+  status: reviewed
+  title: "Những tháng đầu ở Nhật Bản"
+  text: "Nhật Bản đón bạn bằng sự lịch sự đến lạnh lùng: ai cũng cúi chào, mọi thứ đều có quy củ, còn bạn là người lạ phải học từng quy củ ấy. Việc đầu tiên là tìm chỗ ở, giấy tờ và đủ tiếng để hỏi đường."
+  when: "false"
+  still: 'facts.migrated == "japan"'
+  scene: [city, day]
+  weight: 1
+  choices:
+    - id: language
+      label: "Học tiếng Nhật thật chăm"
+      outcomes:
+        - weight: 3
+          text: "Mỗi tối bạn tập viết thêm chục chữ Hán, mỗi sáng thử dùng ngoài cửa hàng. Đến mùa xuân, người bán hàng đã thôi chuyển sang nói chậm với bạn."
+          skills: { scholarship: 2 }
+          effects: { relations: 1 }
+          odds:
+            - { when: 'temperament == "curious"', mult: 1.3, why: "bạn vốn ham tìm hiểu, học tiếng mới rất nhanh" }
+        - weight: 1
+          bad: true
+          text: "Làm cả ngày rồi đến lớp, bạn gục xuống bàn giữa giờ học. Mấy tháng sau, bạn vẫn chỉ đọc được các biển báo."
+          effects: { happiness: -2 }
+    - id: community
+      label: "Tìm đến những người đồng hương đã sang trước"
+      outcomes:
+        - weight: 2
+          text: "Người đồng hương chỉ cho bạn chỗ thuê nhà, chỗ mua đồ quê và cách ăn nói với chủ nhà. Bạn bớt thấy lạc lõng."
+          effects: { relations: 2, money: 0.02 }
+        - weight: 1
+          bad: true
+          text: "Nhiều chủ nhà nghe giọng bạn là từ chối khéo. Bạn mất mấy tuần ở nhờ mới tìm được chỗ ở."
+          effects: { money: -0.04, happiness: -2 }
+
 - id: abroad_first_year_vietnam
   status: reviewed
   title: "Những tháng đầu ở miền Nam"
@@ -551,6 +584,41 @@
           text: "Bạn quyết định không xin. Giờ chỉ còn câu hỏi về hay ở."
           then: abroad_return_home
 
+- id: abroad_first_year_investor
+  status: reviewed
+  title: "Năm đầu của một nhà đầu tư nơi đất khách"
+  text: "Bạn không đến tay trắng, nên năm đầu không bắt đầu từ việc tìm chỗ ngủ. Nhưng tiền đã gửi vào đâu đó thì cũng phải có người trông, và bạn vẫn là người lạ ở một xứ mà ai cũng nói nhanh hơn mình."
+  when: "false"
+  still: 'facts.migrated in ["usa", "uk", "japan"]'
+  scene: [western_street, day]
+  weight: 1
+  choices:
+    - id: run_it
+      label: "Tự mình theo dõi khoản đầu tư"
+      outcomes:
+        - weight: 3
+          text: "Bạn tới công trường, ghé văn phòng, hỏi cặn kẽ từng khoản chi. Người ta thôi coi bạn là cái ví tiền xa lạ, bắt đầu nhìn bạn như người trong nghề."
+          effects: { money: 0.15, knowledge: 1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Dự án chậm tiến độ và bên nhận vốn cứ hẹn lần hẹn lữa. Bạn mất cả mùa đi lại, giấy tờ cư trú lại phụ thuộc vào chính khoản vốn ấy."
+          effects: { money: -0.12, happiness: -3 }
+          odds:
+            - { when: 'facts.migrated == "usa"', mult: 1.5, why: "dự án nhận vốn nhà đầu tư nước ngoài thường phải kéo dài để đủ việc làm theo luật" }
+            - { when: 'skills.scholarship >= 40', mult: 0.6, why: "bạn đọc hiểu được hợp đồng và biên bản" }
+    - id: hands_off
+      label: "Giao cho người quản lý chuyên nghiệp, lo ổn định gia đình"
+      outcomes:
+        - weight: 3
+          text: "Bạn thuê nhà, tìm trường cho con, làm quen hàng xóm. Cuối năm bạn nhận bản báo cáo tài chính đầu tiên, gọn gàng và nhạt nhẽo như một tờ báo cũ."
+          effects: { relations: 2, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Người quản lý thu phí cao hơn bạn tưởng, còn sổ sách báo cáo lại cố tình viết rối rắm. Khi phát hiện ra thì tiền đã hụt mất một khoản."
+          effects: { money: -0.1, happiness: -2 }
+          odds:
+            - { when: 'skills.scholarship < 25', mult: 2, why: "bạn chưa đủ tiếng để tự đọc các báo cáo" }
+
 # --- Gates after arrival: residence and naturalisation ---------------------------------------------------------
 - id: abroad_residence
   status: reviewed
@@ -746,7 +814,7 @@
       label: "Bỏ ý định"
       outcomes:
         - weight: 1
-          text: "Bạn trả lại số điện thoại của người dẫn đường. Có những cái giá mà bạn không biết mình có trả nổi hay không."
+          text: "Bạn nhắn lại với người dẫn đường rằng mình không đi nữa. Có những cái giá mà bạn không biết mình có trả nổi hay không."
           facts: { clear: [abroad_route] }
 
 - id: abroad_smuggler_debt
@@ -770,9 +838,10 @@
       label: "Tìm đến cơ quan chức năng hoặc tổ chức cứu trợ"
       outcomes:
         - weight: 2
-          text: "Một tổ chức cứu trợ ghi lời khai và nhận bảo vệ bạn. Bạn mất việc cũ, nhưng không còn ai đòi nợ bằng đe dọa."
+          text: "Một tổ chức cứu trợ ghi lời khai và nhận bảo vệ bạn. Bạn phải bỏ chỗ làm cũ, nhưng không còn ai đòi nợ bằng đe dọa."
           effects: { happiness: 2, heat: 2 }
           facts: { clear: [smuggler_debt] }
+          employment: dismiss
           odds:
             - { when: 'skills.persuasion >= 25', mult: 1.4, why: "bạn kể rành rọt và khiến người nghe tin" }
         - weight: 2
@@ -1034,6 +1103,7 @@
   title: "Năm đầu ở thành phố"
   text: "Thành phố đông hơn và nhanh hơn quê. Mọi thứ đều phải trả bằng tiền, và chỗ ở cũng không còn rộng như trước."
   when: "false"
+  still: "wealth < 60 && len(businesses) == 0"
   scene: [city, day]
   weight: 1
   outcomes:
@@ -1069,3 +1139,46 @@
       bad: true
       text: "Mùa đó thời tiết xấu, vụ thu hoạch thiếu. Cả xóm chia nhau từng bữa cơm."
       effects: { money: -0.03, happiness: -2 }
+- id: abroad_first_year_korea_north
+  status: reviewed
+  title: "Chỗ ở dưới chân đồi"
+  text: "Những ngày đầu ở phía bắc bán đảo Triều Tiên, bạn học đường từ chỗ ở ra phố. Người ở nhà bên hay ngồi ngoài hiên, thấy bạn đi ngang thì gật đầu chào."
+  when: "false"
+  still: 'facts.migrated == "korea_north"'
+  scene: [korean_town]
+  weight: 1
+  choices:
+    - id: neighbors
+      label: "Qua chào người ở nhà bên"
+      outcomes:
+        - weight: 1
+          text: "Họ mời bạn ngồi lại một lát. Lúc ra về, bạn đã biết ở đầu phố có chỗ sửa giày."
+          effects: { relations: 2 }
+    - id: walk
+      label: "Tự đi một vòng cho quen đường"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ đường về nhờ một bức tường có gốc cây mọc sát bên. Hôm sau, nhìn thấy gốc cây ấy, bạn thở phào."
+          effects: { happiness: 1 }
+
+- id: abroad_first_year_korea_south
+  status: reviewed
+  title: "Tờ giấy ghi địa chỉ"
+  text: "Sang phía nam bán đảo Triều Tiên, bạn lúc nào cũng mang theo địa chỉ chỗ ở. Có lần đưa tờ giấy ra hỏi đường, bạn nhận ra bấy lâu mình đã đọc nhầm tên phố."
+  when: "false"
+  still: 'facts.migrated == "korea_south"'
+  scene: [korean_town]
+  weight: 1
+  choices:
+    - id: language
+      label: "Nhờ người quen sửa cách phát âm"
+      outcomes:
+        - weight: 1
+          text: "Hai người tập mãi một âm. Vài hôm sau, bạn hỏi đường mà không cần giở giấy ra."
+          skills: { scholarship: 2 }
+    - id: market
+      label: "Tập mua đồ ở quầy gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Người bán nhận ra bạn và chỉ sang chiếc rổ đựng thứ bạn hỏi. Lần này, bạn tự đếm được tiền thừa."
+          effects: { relations: 2 }

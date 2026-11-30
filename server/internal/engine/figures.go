@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"math/rand/v2"
 	"slices"
 	"strings"
 
@@ -34,11 +35,24 @@ type Figure struct {
 	// Friends and kin (ADR 0013): the year the Life met the Figure and was last in contact, a turning away that
 	// stops closeness from growing until a reconciliation, the stage of life in which the friend became the best
 	// friend, and whether the Figure was born in a pair.
-	Met           int    `json:"met,omitempty"`
-	Contact       int    `json:"contact,omitempty"`
-	Estranged     bool   `json:"estranged,omitempty"`
-	BestOf        string `json:"best_of,omitempty"`
-	Twin          bool   `json:"twin,omitempty"`
+	Met       int    `json:"met,omitempty"`
+	Contact   int    `json:"contact,omitempty"`
+	Estranged bool   `json:"estranged,omitempty"`
+	BestOf    string `json:"best_of,omitempty"`
+	Twin      bool   `json:"twin,omitempty"`
+	// IllUntil is the year a Figure in its last illness dies (figures.kin.illness), 0 when not ill.
+	IllUntil int `json:"ill_until,omitempty"`
+	// Work (ADR 0023, kinwork.go): an Occupation id or a content.Work* state ("" for a small child), the rank held,
+	// the years worked, the pay factor of the current job and the last year the work was drawn.
+	Work      string  `json:"work,omitempty"`
+	WorkRank  int     `json:"work_rank,omitempty"`
+	WorkYears int     `json:"work_years,omitempty"`
+	PayMult   float64 `json:"pay_mult,omitempty"`
+	workYear  int
+	// KinLabel is the birth-order name of a sibling ("Anh cả", "Em gái út"), set by Figures() (ADR 0023).
+	KinLabel string `json:"kin_label,omitempty"`
+	// WorkLabel names the work for the player ("Nhân viên bán hàng", "Nội trợ"), set by Figures() and on prospects.
+	WorkLabel     string `json:"work_label,omitempty"`
 	paternal      *BirthParent
 	lineageParent int // the resident parent's Figure ID for a child born during lineage simulation
 }
@@ -47,7 +61,9 @@ type Figure struct {
 func (l *Life) Figures() []Figure {
 	out := cloneFigures(l.figures)
 	apart, abroad := l.apartRoles(), l.terr.ID != l.origin.Territory
+	order := l.siblingLabels()
 	for i := range out {
+		out[i].KinLabel, out[i].WorkLabel = order[i], l.workLabel(out[i])
 		switch out[i].Role {
 		case content.RoleMother, content.RoleFather, content.RoleSibling, content.RoleChild, content.RoleSpouse, content.RolePartner:
 			// Apart follows the household context (home.go), so the caption never keeps a Life at home it has left.
@@ -85,7 +101,7 @@ func (l *Life) bornInto(family BirthFamily) {
 	f.useBirthParent(family.Father, l.year)
 	father := f.BirthName
 	if westernMarriage(l.terr.ID, l.birthYear, mix(l.seed, 0, 15)) {
-		l.figures[0].takeSurname(father.Surname)
+		l.figures[0].takeSurname(father.Surname, l.terr.ID)
 	}
 	l.identity.BirthName = l.c.DrawName(newRand(mix(l.seed, 0, 11)), l.terr.ID, l.birthYear, l.origin.Sex, l.origin.Faith, l.origin.Standing, father)
 	for try := 1; try <= l.c.Life.Figures.Kin.Names.Retries && l.parentNameTaken(l.identity.BirthName.Given); try++ { // never a parent's name
@@ -93,8 +109,14 @@ func (l *Life) bornInto(family BirthFamily) {
 	}
 	l.identity.Name = l.identity.BirthName.Display
 	l.identity.Sex = l.origin.Sex
+	// An elder sibling was born when the mother was at least 16 and the father at least 18.
+	eldest := min(14, l.figures[0].Age-16, l.figures[1].Age-18)
 	for n := l.rng.IntN(4); n > 0; n-- {
-		l.newFigure(content.RoleSibling, 1+l.rng.IntN(14), 50+l.rng.IntN(20), 60)
+		age := 1 + l.rng.IntN(14)
+		if eldest < 1 {
+			continue
+		}
+		l.newFigure(content.RoleSibling, min(age, eldest), 50+l.rng.IntN(20), 60)
 	}
 	if l.twinBorn(0) { // a twin of the Life, born in the same year
 		l.newFigure(content.RoleSibling, 0, 75, 60).Twin = true
@@ -120,16 +142,25 @@ func (f Figure) parentAt(year int) BirthParent {
 	return BirthParent{Name: f.BirthName, BirthYear: year - f.Age, Faith: f.Faith, Standing: f.Standing}
 }
 
+// westernMarriage says whether a wife takes her husband's surname: the Western custom in the UK, the USA and France
+// (less often after 1970), and the law in Japan from the Meiji Civil Code of 1898 (one surname per household).
 func westernMarriage(territory string, year int, seed uint64) bool {
 	// The 1923 Names Act standardized the spouse's surname. The 1979 reform made the choice symmetric.
 	if territory == "norway" {
 		return year >= 1923 && (year < 1979 || newRand(seed).IntN(4) != 0)
 	}
+	if territory == "japan" {
+		return year >= 1898
+	}
 	return (territory == "uk" || territory == "usa" || territory == "france") && (year < 1970 || newRand(seed).IntN(4) != 0)
 }
 
-func (f *Figure) takeSurname(surname string) {
+// takeSurname gives the Figure a married surname, in the name order of the Territory (family name first in Japan).
+func (f *Figure) takeSurname(surname, territory string) {
 	f.MarriedSurname, f.Name = surname, f.BirthName.Given+" "+surname
+	if territory == "japan" {
+		f.Name = surname + " " + f.BirthName.Given
+	}
 }
 
 func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
@@ -138,8 +169,13 @@ func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
 
 // newFigureAs is newFigure with the sex fixed ("" = the role's own rule or the Territory–year's birth ratio).
 func (l *Life) newFigureAs(role string, age, attachment, loyalty int, fixedSex string) *Figure {
+	return l.addBuilt(l.buildFigure(role, age, attachment, loyalty, fixedSex, l.rng.Uint64()))
+}
+
+// buildFigure draws a Figure from seed without putting it on the roster (a prospect is shown before it is added):
+// sex, background, a name no one in the Life shares and its work (ADR 0023). It changes nothing on the Life.
+func (l *Life) buildFigure(role string, age, attachment, loyalty int, fixedSex string, seed uint64) Figure {
 	year := l.year - age
-	seed := l.rng.Uint64()
 	rng := newRand(seed)
 	ty := l.terr.At(year)
 	sex := drawSex(rng, ty.MaleBirthShare)
@@ -183,21 +219,39 @@ func (l *Life) newFigureAs(role string, age, attachment, loyalty int, fixedSex s
 			name = l.c.DrawName(newRand(mix(seed, try, kinNameStream)), l.terr.ID, year, sex, faith, standing, father.Name)
 		}
 	}
-	l.figures = append(l.figures, Figure{
+	// No two people in a Life share a full name (two friends "Vương Kiến Quốc", a wife named like the sister).
+	for try := 1; try <= l.c.Life.Figures.Kin.Names.Retries && l.displayTaken(name.Display); try++ {
+		name = l.c.DrawName(newRand(mix(seed, 100+try, kinNameStream)), l.terr.ID, year, sex, faith, standing, father.Name)
+	}
+	f := Figure{
 		ID: len(l.figures) + 1, Name: name.Display, BirthName: name, Sex: sex, Faith: faith, Standing: standing,
 		Role: role, Age: age, Alive: true, Met: l.year, Contact: l.year,
 		Attachment: attachment, Loyalty: loyalty,
-	})
+	}
+	if role == content.RoleChild {
+		f.paternal = &father
+	}
+	l.updateWork(&f, l.kinWorkRand(f.ID))
+	return f
+}
+
+// addBuilt puts a built Figure on the roster: an heir's starting Money, a spouse's married name and the wedding,
+// the cap on friends.
+func (l *Life) addBuilt(built Figure) *Figure {
+	l.figures = append(l.figures, built)
 	l.figDirty = true
 	f := &l.figures[len(l.figures)-1]
 	if f.isHeir() {
 		f.Money, f.Wealth = l.market.wealthAtRank(0.5), 50
 	}
-	if role == content.RoleChild {
-		f.paternal = &father
-	}
-	if role == content.RoleSpouse {
+	switch f.Role {
+	case content.RoleSpouse:
 		l.marryNames(f)
+		l.weddingWorth = l.money.NetWorth
+	case content.RoleFriend:
+		id := f.ID
+		l.trimFriends(id)
+		f = &l.figures[id-1]
 	}
 	return f
 }
@@ -252,9 +306,21 @@ func (l *Life) addFigure(role string, attachment, loyalty int) *Figure {
 	return l.meet(role, attachment, loyalty)
 }
 
+// rosterFull reports whether the roster holds figures.max living Figures. The dead stay on the roster (memory,
+// Veneration, IDs that are indexes) but no longer take a place, so a long Life can still meet people and have children.
+func (l *Life) rosterFull() bool {
+	alive := 0
+	for _, f := range l.figures {
+		if f.Alive && f.Role != content.RoleOldFriend {
+			alive++
+		}
+	}
+	return alive >= l.c.Life.Figures.Max
+}
+
 // meet adds a new Figure unless the roster is full or the Life already has a living spouse.
 func (l *Life) meet(role string, attachment, loyalty int) *Figure {
-	if len(l.figures) >= l.c.Life.Figures.Max {
+	if l.rosterFull() {
 		return nil
 	}
 	if role == content.RoleSpouse && l.hasAlive(content.RoleSpouse) {
@@ -271,6 +337,9 @@ func (l *Life) meet(role string, attachment, loyalty int) *Figure {
 	youngest := 16
 	if l.Age() < 16 { // a child's friends are children too
 		youngest = 5
+	}
+	if role == content.RolePatron { // a patron is a grown-up a generation ahead, never a teenager
+		age = max(l.Age()+15, 30) + (age - l.Age())
 	}
 	return l.newFigure(role, max(age, youngest), attachment, loyalty)
 }
@@ -299,7 +368,16 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 			continue
 		}
 		f.Age++
-		if l.rng.Float64() < m.Q(f.Age) {
+		dies := l.rng.Float64() < m.Q(f.Age) // drawn every year, ill or not, so the draws after it stay in step
+		if f.IllUntil > 0 {
+			dies = l.year >= f.IllUntil // a last illness fixes the year of death
+		} else if dies {
+			if e, ok := l.figureFallsIll(f); ok {
+				out = append(out, e)
+				dies = false
+			}
+		}
+		if dies {
 			f.Alive, l.figDirty = false, true
 			line := cfg.Texts.Death
 			if as := cfg.Texts.DeathAs[f.Role]; as != "" {
@@ -315,6 +393,9 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 				}
 				l.scheduleRemembrance(*f)
 			}
+			if id := cfg.Kin.DeathCards[f.Role]; id != "" { // the card that follows this death (widowhood)
+				l.plans = append(l.plans, plan{event: id, year: l.year + 1, until: l.year + 3})
+			}
 			out = append(out, e)
 			if inherited, ok := l.inheritFrom(*f); ok {
 				out = append(out, inherited)
@@ -329,24 +410,80 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 			f.Loyalty, l.figDirty = nl, true // the client roster must see the drift
 		}
 		l.kinDrift(f, focus, apart)
-		if f.Role == content.RoleAccomplice && f.Loyalty < cfg.BetrayBelow && l.rng.Float64() < cfg.BetrayChance {
+		l.fadeFriend(f)
+		work, rank := f.Work, f.WorkRank
+		if line := l.updateWork(f, l.kinWorkRand(f.ID)); line != "" {
+			out = append(out, Entry{EventID: "figure_work", Text: line, Kind: KindSystem, Tone: content.TonePlain})
+		}
+		if f.Work != work || f.WorkRank != rank {
+			l.figDirty = true
+		}
+		if f.Role == content.RoleAccomplice && f.Loyalty < cfg.BetrayBelow && l.rng.Float64() < cfg.BetrayChance &&
+			(l.lastBetrayal == 0 || l.year >= l.lastBetrayal+cfg.BetrayCooldown) {
 			f.Role, f.Loyalty, f.Attachment, l.figDirty = content.RoleEnemy, 0, f.Attachment/3, true
-			l.apply(content.StatHeat, cfg.BetrayHeat)
+			l.lastBetrayal = l.year
+			heat := (cfg.BetrayHeat*(100-l.stats.Heat) + 99) / 100 // what is already known adds less
+			l.apply(content.StatHeat, heat)
 			out = append(out, Entry{
 				EventID: "figure_betrayal", Text: text(cfg.Texts.Betrayal, f.Name), Kind: KindSystem, Tone: content.ToneHard,
-				Effects: []Effect{{Stat: content.StatHeat, Delta: cfg.BetrayHeat}},
+				Effects: []Effect{{Stat: content.StatHeat, Delta: heat}},
 			})
 		}
 	}
 
 	out = append(out, l.bestFriends()...)
 	out = append(out, l.remembrances()...)
+	if s := l.youngerSibling(); s != nil {
+		out = append(out, Entry{EventID: "figure_sibling", Text: text(cfg.Texts.Sibling, s.Name), Kind: KindSystem, Tone: content.ToneGood})
+	}
 	if l.canHaveChild() && l.rng.Float64() < l.unplannedChildChance() {
 		if c := l.newChild(); c != nil {
 			return append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name), Kind: KindSystem, Tone: content.ToneGood}), true
 		}
 	}
 	return out, false
+}
+
+// youngerSibling lets the mother have another child while the Life is 1 to 12: a yearly chance from the Life's own
+// stream (figures.younger_sibling_chance), none past mother_max_age, without the father or with the roster full.
+func (l *Life) youngerSibling() *Figure {
+	cfg := l.c.Life.Figures
+	age := l.Age()
+	if age < 1 || age > 12 || len(l.figures) < 2 || cfg.Texts.Sibling == "" {
+		return nil
+	}
+	mother, father := l.figures[0], l.figures[1]
+	if !mother.Alive || !father.Alive || mother.Age > cfg.MotherMaxAge || len(l.figures) >= cfg.Max {
+		return nil
+	}
+	chance := cfg.YoungerSibling
+	if cfg.ContraceptionFrom > 0 && l.year >= cfg.ContraceptionFrom {
+		chance = cfg.YoungerSiblingModern
+	}
+	if rand.New(rand.NewPCG(mix(l.seed, l.year, youngerSiblingStream), 0)).Float64() >= chance {
+		return nil
+	}
+	return l.newFigure(content.RoleSibling, 0, 60, 60)
+}
+
+// figureFallsIll turns the death the yearly draw gave a Figure into a last illness, for the share of deaths at its
+// age that come after one (figures.kin.illness). The draws come from the Figure's own stream, two a year.
+func (l *Life) figureFallsIll(f *Figure) (Entry, bool) {
+	il := l.c.Life.Figures.Kin.Illness
+	if il == nil {
+		return Entry{}, false
+	}
+	r := rand.New(rand.NewPCG(mix(l.seed, f.ID, figureIllStream), uint64(l.year)))
+	share, years := r.Float64(), il.Years[r.IntN(len(il.Years))]
+	if share >= il.ShareAt(f.Age) {
+		return Entry{}, false
+	}
+	f.IllUntil, l.figDirty = l.year+years, true
+	line := il.Onset
+	if as := il.OnsetAs[f.Role]; as != "" {
+		line = as
+	}
+	return Entry{EventID: "figure_ill", Text: strings.ReplaceAll(line, "{name}", f.Name), Kind: KindSystem, Tone: content.ToneHard}, true
 }
 
 func orDefault(v, d int) int {
@@ -378,7 +515,7 @@ func (l *Life) coParent(f Figure) bool {
 // canHaveChildByChoice: a living spouse or cohabiting partner, an adult Life of child-bearing age and room for
 // another child.
 func (l *Life) canHaveChildByChoice() bool {
-	if l.Age() < 16 || l.Age() > 55 || len(l.figures) >= l.c.Life.Figures.Max || !slices.ContainsFunc(l.figures, l.coParent) {
+	if l.Age() < 16 || l.Age() > 55 || l.rosterFull() || !slices.ContainsFunc(l.figures, l.coParent) {
 		return false
 	}
 	return l.children() < l.c.Life.Figures.MaxChildren
@@ -396,7 +533,7 @@ func (l *Life) children() int {
 
 // canHaveChild: a living spouse or cohabiting partner of child-bearing age, an adult Life and room for another child.
 func (l *Life) canHaveChild() bool {
-	if l.Age() < 18 || l.Age() > 55 || len(l.figures) >= l.c.Life.Figures.Max {
+	if l.Age() < 18 || l.Age() > 55 || l.rosterFull() {
 		return false
 	}
 	children := 0
@@ -418,7 +555,7 @@ func (l *Life) newChild() *Figure { return l.newChildWith(70, 80) }
 
 func (l *Life) newChildWith(attachment, loyalty int) *Figure {
 	first := l.newFigure(content.RoleChild, 0, attachment, loyalty).ID
-	if l.twinBorn(1) && len(l.figures) < l.c.Life.Figures.Max && l.children() < l.c.Life.Figures.MaxChildren {
+	if l.twinBorn(1) && !l.rosterFull() && l.children() < l.c.Life.Figures.MaxChildren {
 		second := l.newFigure(content.RoleChild, 0, attachment, loyalty)
 		second.Twin, l.figures[first-1].Twin = true, true
 	}

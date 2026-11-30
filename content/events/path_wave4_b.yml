@@ -130,7 +130,7 @@
   title: "Vết thương cũ trở trời"
   text: "Vết thương từ những năm còn ra trận nhức buốt mỗi khi đổi mùa. Thầy thuốc khuyên bạn nghỉ hẳn, nhưng đơn vị đang thiếu người."
   pursuits: [military]
-  when: "age >= 38 && age <= 60 && skills.combat >= 30"
+  when: "age >= 38 && age <= 60 && skills.combat >= 30 && facts.war_veteran"
   scene: [rifle, rain]
   weight: 8
   once: true
@@ -159,7 +159,7 @@
 - id: path_military_w4_fallen_family
   status: reviewed
   title: "Nhà của người đã mất"
-  text: "Một đồng đội hy sinh, để lại mẹ già và hai đứa em. Bạn là người cuối cùng nghe anh ấy dặn dò."
+  text: "Một đồng đội mất đi trong lúc làm nhiệm vụ, để lại mẹ già và hai đứa em. Bạn là người cuối cùng nghe anh ấy dặn dò."
   pursuits: [military]
   when: "age >= 22 && age <= 60 && skills.combat >= 20"
   scene: [hearth, day]
@@ -274,7 +274,7 @@
   title: "Hùn vốn đổ vỡ"
   text: "Người hùn vốn lâu năm muốn rút phần mình, còn hai bên chưa thống nhất được sổ sách tính thế nào."
   pursuits: [trade]
-  when: "age >= 28 && age <= 70 && wealth >= 10"
+  when: "age >= 28 && age <= 70 && wealth >= 10 && len(businesses) > 0"
   scene: [ledger, day]
   weight: 8
   once: true
@@ -369,7 +369,8 @@
   title: "Cuộc đua hạ giá"
   text: "Một tiệm mới mở ngay bên cạnh, bán rẻ hơn bạn một phần ba. Khách hàng bắt đầu ghé sang bên ấy."
   pursuits: [trade]
-  when: "age >= 25 && age <= 65 && wealth >= 8"
+  # A shop of the Life's own: never a brick kiln or a ferry (playtest 2026-11-30).
+  when: 'age >= 25 && age <= 65 && wealth >= 8 && (assets["shop"] || businesses["vegetable_stall"] || businesses["grocery"] || businesses["bakery"] || businesses["cafe"] || businesses["pharmacy"] || businesses["tailor_shop"] || businesses["farm_supply"] || businesses["bicycle_repair"])'
   scene: [market_stall, clear]
   weight: 9
   once: true
@@ -402,9 +403,9 @@
 - id: path_trade_w4_branch_clerk
   status: reviewed
   title: "Người trông chi nhánh"
-  text: "Bạn giao chi nhánh thứ hai cho một người làm lâu năm. Sổ sách tháng này lệch một khoản không nhỏ."
+  text: "Bạn giao một chi nhánh cho người làm lâu năm trông coi. Sổ sách tháng này lệch một khoản không nhỏ."
   pursuits: [trade]
-  when: "age >= 30 && age <= 70 && wealth >= 20"
+  when: "age >= 30 && age <= 70 && wealth >= 20 && len(businesses) > 0"
   scene: [ledger, night]
   weight: 8
   once: true
@@ -1071,7 +1072,7 @@
   status: reviewed
   heavy: [violence]
   title: "Muốn rời giang hồ"
-  text: "Bạn đã đủ mệt với những đêm lo canh chừng. Nhưng đi khỏi băng không phải điều ai cũng dễ dàng được phép."
+  text: "Bạn đã thấm mệt với những đêm lo canh chừng. Nhưng bước chân ra khỏi băng đâu phải muốn là được."
   pursuits: [gang]
   when: "age >= 35 && underworld >= 30"
   scene: [hearth, night]
@@ -1082,7 +1083,7 @@
       label: "Trả một khoản lớn để rời băng"
       outcomes:
         - weight: 3
-          text: "Cả băng chấp nhận, bạn được yên thân và làm lại cuộc đời."
+          text: "Cả băng gật đầu. Bạn được yên thân, bắt đầu lại từ đầu."
           effects: { money: -2.0, underworld: -12, heat: -12, happiness: 5 }
         - weight: 1
           bad: true
@@ -1092,13 +1093,19 @@
       label: "Lặng lẽ bỏ đi trong đêm"
       outcomes:
         - weight: 2
-          text: "Bạn thoát được, chuyển tới nơi xa và sống tên khác."
+          text: "Bạn trốn thoát, dạt tới một nơi xa, đổi tên mà sống."
           effects: { underworld: -15, heat: -8, relations: -5, happiness: 2 }
           skills: { stealth: 1 }
         - weight: 2
           bad: true
           text: "Người cũ tìm ra bạn, bạn bị đánh cảnh cáo."
           effects: { health: -16, money: -1.5, happiness: -6, heat: 4 }
+    - id: stay
+      label: "Gạt ý nghĩ ấy đi, ở lại với anh em"
+      outcomes:
+        - weight: 1
+          text: "Bạn nuốt nỗi mệt mỏi vào trong. Anh em thấy bạn ở lại thì càng tin cậy, còn bạn biết đường lui đã hẹp thêm một chút."
+          effects: { underworld: 3, happiness: -2 }
 
 # ===== spy =====
 - id: path_spy_w4_retired_cover

@@ -1,14 +1,15 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 # The revolutionary way into an Office (ADR 0017): when a revolution wins in history (Russia 1917, Vietnam 1945,
 # India 1947, China 1949), a Life on the revolutionary path is called into the new government at a rung set by its
-# Power and Renown. Each card is a defining card for that Life (salience major, once), drawn only in the first two
-# years of the new Polity. Every card is a draft.
+# Power and Renown. Each card is a defining card for that Life (salience major, once), drawn only in the first years
+# of the new Polity (Vietnam 1945: to 1948, because the 1944-46 history cards are major too and take a year each; the
+# South and South Central Coast, still French in 1945, are called after 1975). Every card is a draft.
 
 - id: office_revolution_vietnam_1945
   status: reviewed
   title: "Chính quyền về tay những người cùng chí hướng"
   text: "Tháng Tám năm 1945, chính quyền về tay cách mạng. Bộ máy mới ngổn ngang trăm việc, và tên bạn nằm trong danh sách được gọi ra gánh vác."
-  when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory in ["vietnam_north", "vietnam_north_central"] && year >= 1945 && year <= 1946 && office.rank == 0 && !in_prison && age >= 18'
+  when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory in ["vietnam_north", "vietnam_north_central"] && year >= 1945 && year <= 1948 && office.rank == 0 && !in_prison && age >= 18'
   scene: [day, city]
   salience: major
   once: true
@@ -60,6 +61,55 @@
         - weight: 1
           text: "Bạn bắt tay chúc mừng đồng đội cũ rồi lui về nhà. Tâm nguyện năm xưa đã trọn, phần việc mới để lớp khác gánh."
           effects: { happiness: 4, renown: 2 }
+
+- id: office_revolution_vietnam_1975
+  status: reviewed
+  title: "Chính quyền mới tiếp quản miền Nam"
+  text: "Sau tháng Tư năm 1975, chính quyền mới tiếp quản miền Nam. Những người từng hoạt động bí mật hay ở chiến khu được gọi ra nhận việc; tên bạn có trong danh sách."
+  when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1978 && office.rank == 0 && !in_prison && age >= 18'
+  scene: [day, city]
+  salience: major
+  once: true
+  weight: 1
+  choices:
+    - id: govern
+      label: "Nhận việc ở chính quyền mới"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận việc ở ủy ban một huyện, giữa lúc chợ búa đìu hiu và nhà nhà còn ngóng tin người thân."
+          effects: { power: 4, renown: 3 }
+          office: { do: enter, track: politics, rank: 1 }
+          plan: { event: office_revolution_settle, in_years: 2 }
+        - weight: 1
+          text: "Bạn được giao một chức vụ cấp tỉnh. Đồng đội cũ gật gù, còn bà con trong xóm thì bất ngờ vì xưa nay chẳng ai biết bạn làm gì."
+          effects: { power: 6, renown: 4 }
+          office: { do: enter, track: politics, rank: 2 }
+          plan: { event: office_revolution_settle, in_years: 2 }
+          odds:
+            - { when: "power >= 30", mult: 2.0, why: "bạn có uy tín trong phong trào" }
+            - { when: "renown >= 30", mult: 1.5, why: "nhiều người biết tiếng bạn" }
+    - id: army
+      label: "Ở lại trong quân đội"
+      when: "skills.combat >= 20"
+      outcomes:
+        - weight: 3
+          text: "Bạn ở lại quân ngũ, nhận chỉ huy một đơn vị đóng ở vùng vừa tiếp quản."
+          effects: { power: 4, renown: 2 }
+          office: { do: enter, track: army, rank: 1 }
+          plan: { event: office_revolution_settle, in_years: 2 }
+        - weight: 1
+          text: "Bạn được giao quyền chỉ huy lớn hơn, nhờ những năm cầm súng ở chính vùng đất này."
+          effects: { power: 6, renown: 3 }
+          office: { do: enter, track: army, rank: 2 }
+          plan: { event: office_revolution_settle, in_years: 2 }
+          odds:
+            - { when: "skills.combat >= 40", mult: 2.0, why: "bạn thạo việc binh" }
+    - id: step_back
+      label: "Lui về, để việc nước cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối chức vụ, về lo cho gia đình sau bao năm xa cách. Phần việc mới để người khác gánh."
+          effects: { happiness: 4, renown: 1 }
 
 - id: office_revolution_china_1949
   status: reviewed

@@ -107,6 +107,39 @@ All three families are free on Google Fonts (OFL) with full Vietnamese support. 
 - Feed and narrative lines are at most about 70 characters wide.
 - Labels are sentence case. Do not add uppercase eyebrows above every heading.
 
+### Guided first Life (settled 2026-11-30)
+
+The first ten years of the first Life on a device run 1.5 times slower (`useLifeRun`, `cestlavie.guidedDone` once a
+first Life passes ten), and one-time hints appear in place the first time each part is met (`ContextHint`): the year
+clock (first Life only), "Định hướng" and the Focus chips (from age 6, when the player first chooses), the Spend
+button and the risk chip of a decision. Each has "Đóng" and "Tắt hết gợi ý", which turns every hint off on the
+device.
+
+### Birth page odds and map (settled 2026-11-30)
+
+Under "Nam Tào ghi tên bạn vào sổ sinh", one line says how rare the birthplace was that year ("Năm 1970, cứ khoảng 6
+trẻ chào đời trên thế giới thì có 1 trẻ sinh ra ở Ấn Độ.": `LifeView.birth_one_in`, the world's births of
+`content/world_births.yml` over the Territory's births), beside a 192×88 pixel map of the world's land (Natural Earth
+1:110m, rasterized once into `birth/BirthMap.tsx`) with a red pin on the Territory.
+
+### Daily Fate Lot and epitaph card (settled 2026-11-30)
+
+- The landing has "Quẻ hôm nay · <nơi>, <năm>" beside "Chơi tiếp" and "Tùy chọn": today's lot (UTC day) is the same
+  seed for every player, so the same birth, the same name and the same first draws (`StartLife.daily_lot`,
+  `GetDailyLot`). The lot is the first seed of the day whose Life lives past its first year. A Soul from a lot keeps
+  its day (`lives.lot_day`).
+- The life record has "Lưu văn bia (ảnh)": a 1080×1350 PNG drawn in the browser (`death/epitaph.ts`): sơn mài ground
+  and gold rim, the portrait drained of colour, the name, years, place and age, the Legacy radar, one kept Moment,
+  and the lot day and the share link when there are.
+
+### Reading settings (settled 2026-11-30)
+
+Three rows in the settings group of the "⋯" menu, after "Bớt cảnh nặng" (`web/src/readingPreferences.tsx`). They are device preferences in localStorage like the theme, never sent to the server and never part of a Soul's action log.
+
+- **Cỡ chữ**: three steps, *vừa / lớn / rất lớn*, shown as three growing "A"s. Only the text that is read grows (`--reading-scale` 1, 1.12, 1.25): the life record, the scene caption, decision text and choices, their effects line and the Spend rows. The HUD, buttons, tabs, headings and panels keep their size, so the 375 px layout holds (a first try that scaled the whole root to 130% made every control huge and was dropped).
+- **Chữ dễ đọc**: every face (Alegreya, VT323, Be Vietnam Pro) becomes **Lexend** (OFL, Vietnamese subset, self-hosted with `@fontsource/lexend`), upright (no italics), with a little more letter and word spacing and line-height 1.6. The font files load only once the setting is first turned on.
+- **Giảm chuyển động**: follows the system's `prefers-reduced-motion` until the player flips it; then the choice wins both ways (`data-motion="reduce|full"` on `<html>`). It stills the same things the system setting does (section 8) and never changes the year clock's pace.
+
 ## 5. Layout
 
 ### Hard rules
@@ -212,27 +245,31 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
 - Never use a bare red line of text, a coloured left border on a rounded box, or the browser's `alert`/`confirm`. An ESLint rule rejects a hand-made `role="alert"` and `alert()`/`confirm()` outside `Notice.tsx`.
 - Portals mount inside `.game-shell`, where the skin tokens are defined, so modals and toasts keep their background.
 
+### Scene art: sơn mài pixel diorama (settled 2026-11-30)
+The user picked this look from three live prototypes (a rich modern pixel diorama, an Đông Hồ woodblock print and sơn mài), then asked for more detail. Every scene, Life and Afterlife, is a 640×360 pixel panel finished like a lacquer painting. The atlas still draws on a 320×180 scene grid; the paint buffer rasterises shapes on the device grid at twice that, so curves, diagonals and the dither are finer, and figures reach single device pixels (raised 2026-11-30: the user asked for more detail and more lifelike people, in the same look):
+- **Ground and light.** The sky is a dithered lacquer gradient with polishing streaks and gold flakes: a son (vermilion) ground by day, black by night, cold blue in the shadow Realms, ember red in the torment Realms, gold in the blessed ones. A crossing into the living world is grey-blue.
+- **Inlay.** The top edge of every shape catches gold leaf, in two steps on near shapes; the shadow Realms use silver. White cloth, clouds, the moon and Souls are cracked eggshell. Water, mirrors and paddy water are mother-of-pearl whose sheen shifts.
+- **Depth.** Far layers fade into the horizon colour. People outside the household are small lacquer-black silhouettes behind it. Lamps, fire and Souls glow in stepped, dithered rings. Figures cast shadows.
+- **Subjects.** Each setting × era has its own scenery and details: shop signs spell Vietnamese with tone marks only in a Vietnamese costume. The seasons show in fields, trees and ground; weather has rain with splashes, fog banks and snow. The Afterlife has Thập Điện with the Nại Hà bridge, Mạnh Bà's stall and the karma mirror, Diêm Vương on the throne at Judgment (in the Underworld every Judgment is held at his court, whichever Realm the verdict sends the Soul to), the blade mountain and fire river of the hells (deeper levels raise the fire), and the cloud palaces of the Heavens. The Realms of the other Cosmologies have backdrops of their own (`atlas/otherRealms.ts`), lit by the same Realm family: white city gates and Eden's trees (Christian paradise, Gan Eden), Limbo's meadow, Sheol's slabs, Purgatory's terraced mountain, the Orthodox toll houses on a stair, dark pits for the circles, Gehinnom and Naraka, Jahannam's chasm with its hair-thin bridge, Jannah's garden of domes and canals, Barzakh's veil between two horizons, Valhalla's timber hall under a rainbow, Hel's gate beyond a dark river, the temple spires and lotus pond of Svarga, Brahmaloka and Pitrloka, Yamapuri's walled city on the Vaitarani, Pretaloka's waste and Patala's jewelled halls; the court throne is drawn only in the Underworld.
+- **Motion.** The scene lives at 12 frames a second: water, flames, smoke, lanterns, birds, rain and passing vehicles move on the pixel grid. It stops on a still frame under reduced motion and while the tab is hidden.
+- **Crop.** The play banner shows the bottom of the frame (3:1 on desktop, y ≈ 73–180), so people and props stand low and the horizon sits near y 104.
+- **Code.** `web/src/scene/paint.ts` holds materials and tones, not colours. `lacquer.ts` is the finish. The atlas (`atlas/settings.ts`, `realms.ts`, `figures.ts`, `things.ts`, `ornament.ts`, `lettering.ts`) draws each named thing from shapes. A new tag needs an entry in its atlas table.
+- **Work and trade.** The Picture carries the outfit of each person's work and the household trade. People of working age wear their work and carry its tools: the hoe, the shoulder pole with baskets, the rifle, the hammer, the briefcase, the books, the medicine chest, the prayer beads, the brush. The first child outdoors on a clear day flies a kite. The household's own shop in the middle of the street, or its workshop in the village, is signed by its trade (TẠP HÓA, MAY ĐO, BÁNH MÌ, SỬA XE, XAY XÁT, LÒ GẠCH, NHÀ IN, RAU), in Vietnamese lettering only.
+- **People.** Mortals are drawn in true proportion (a head about a seventh of the height; children larger), turned three quarters towards their side of the line-up: sloping shoulders, a neck, arms bent at the elbow with hands, legs that taper to the ankle, feet (bare under rolled trousers for the old farmer). Clothes show the collar, placket and buttons, folds pulled from the armpit, a belt knotted on the back hip with two hanging ends; a long tunic parts at the front, and the áo tứ thân shows the yếm. Faces have brows, eyes, nose, mouth and the ear on the back of the head; children and women have flushed cheeks; elders stoop, with a line under the eye and a white goatee for men. The nón lá has its rings, brim, strap and the shadow it throws on the brow; the khăn mỏ quạ has its point over the forehead. A market seller sits behind the counter, head and shoulders above it. A Soul has the same proportions, in a robe with long hanging sleeves whose hem trails behind and thins into mist, loose hair, the face two dark hollows. Ngưu Đầu and Mã Diện wear an ox's and a horse's head with eyes lit like coals. Diêm Vương sits broad on the throne in a black court robe edged and embroidered in gold, a jade belt, both hands raising the ivory tablet, a dark stern face with a long black beard under the flat-topped crown hung with beads; the hells' warden is bare-chested in a tiger skin, with a mane, curved horns, burning eyes and tusks. Animals are drawn on the fine grid too: the chicken with its sickle tail, comb and wattle; the water buffalo with crescent horns, jointed legs and a herder child on its back, grazing in the open field; egrets with an S-neck and trailing legs; crows with fingered wings. Every person and prop takes a thin lacquer-black line where it meets the ground behind it, so a pale Soul reads on the heavens' eggshell floor as a dark figure does on the night street.
+- **Grain.** Once a scene is painted, each device pixel of a known material takes a texture fixed to the panel (`atlas/detail.ts`): leaves gather into clumps lit on their upper left, roofs into rows of curved tiles, thatch into straw, wood and bark into grain, plaster, soil and stone into specks. People keep the detail they are drawn with.
+- **Portraits.** The 48×48 portraits (painted at 96×96 device pixels) (identity card, Soul card, the Continue list, Kệ Kiếp) draw the same figures on a transparent board (`composePortrait.ts`, `finishFigure` in `lacquer.ts`). They have a lacquer-black outline and a gold rim, so they read on the paper skin and the lacquer one. A working Life wears its outfit, its belt dyed in the Territory's colour. A Soul wears its Role, its rank shows as a sash, a half halo or a crown of light, and its Realm sets the light and the rim metal.
+
 ## 7. Screens
 
 ### Landing (replaces the Soul list and the separate welcome gate)
-1. **Hero: a full-viewport pixel diorama.** Requirements:
-   - The text block is centred vertically, with generous spacing between title, rule, premise, button and note.
-   - A dark radial scrim sits behind the text so the title never fights the sprites.
-   - All motion is smooth: ease curves and cross-fades, never `steps()`.
-
-   The diorama that plays one Cycle in about 20 seconds and loops. It runs village by day → dusk → night → the Nại Hà bridge in Underworld light → dawn with a newborn. The title "C'est la vie" sits over it in Alegreya, with one line of premise and a big **Đầu thai** Start button.
-2. **Tiếp tục:** a card for each running Soul, showing the portrait, current name, age, place and Kalpa, with a Continue button. It replaces "Linh hồn 3".
-3. **Tùy chọn** (collapsed; the defaults let the player start at once):
-   - era: past, present, future or random;
-   - Territory: drawn by births or chosen;
-   - length of a Life: about 15, 25 or 40 minutes, mapped to the client clock;
-   - first name.
-
-   `StartLifeRequest` already takes `birth_year` and `territory`.
-4. **Luân hồi:** three framed panels (Kiếp → Phán xét → Hậu kiếp) that explain the loop.
-5. **Kệ Kiếp:** the Chronicle shelf, with the portraits of past Lives standing in a row.
+Redesigned 2026-11-30 as a game title screen in sơn mài: the whole page wears the lacquer skin whatever the theme. One orchestrated load (the lacquer curtain lifts, the gold-leaf title inks in, a sheen passes over it every 12 s) and one scroll-driven story; everything else stays quiet.
+1. **Hero: a full-viewport pixel diorama.** The Cycle cross-fades through five slots of 6 s (village by day → dusk → night → the Nại Hà bridge in Underworld light → dawn with a newborn); only the slot on screen runs at 12 fps. The lettering sits left over a lacquer scrim (centred on a phone) and leaves the scene clear on the right: the title "c'est la vie" in Alegreya 800 gold leaf, one line of premise, the big **Bắt đầu** button, then "Tiếp tục <name>" for the latest running Soul and **Tùy chọn**, and the contract link. At its foot, a timeline of the five slots (click to jump; the running one fills) and a live strip of real births and deaths since the page opened (UN WPP 2024 rates, `worldPulse` in `heroCycle.ts`).
+2. **Tùy chọn** opens as a sheet over the hero (a bottom sheet on a phone), inside the landing form so its button starts the Life: first name, era, Territory (always drawn), length of a Life (about 15, 25 or 40 minutes), and a met Imprint to start with.
+3. **Tiếp tục:** a row for each running Soul: portrait, name, Kiếp number, stage, birth year and place, Continue and Delete (or Restart when outdated).
+4. **Luân hồi** told by scrolling: the diorama stays pinned (above the text on a phone) while four stops pass, Kiếp → Phán xét → Hậu kiếp → Đầu thai, each a son seal on a thread. The stop being read sets the picture and the light of the section (warm, Underworld blue, heaven gold, dawn).
+5. **Bộ sưu tập:** the portraits of past Lives standing on a lacquer shelf with a gold edge, each with its birth year, and a link to the Chronicle; then **Sổ dấu ấn**, one ruled row that opens into a ledger of Imprints (a son seal marks a met one).
 6. **The intro and 18+ content warning** as a contract to sign, "Khế ước đầu thai", on the Sổ Nam Tào paper of the birth page: two short clauses, an optional third with the "Bớt cảnh nặng" box and its note, a signature line and a red seal when signed. It opens by itself on the first visit and later from a small link under the Start button. (Settled 2026-11-28: the inline note with a disclosure was too wordy.)
-7. **Account controls** in a small top-right menu. An account error is shown once, with a retry, and never left as a permanent red line.
+7. **Account controls** in a small top-right menu: one "Đăng nhập" row that opens a modal to pick the provider, or, once signed in, the account's email and "Đăng xuất". An account error is shown once, with a retry, and never left as a permanent red line.
 
 ### Birth
 1. **Lot drawing:** the Territory names cycle like a lottery drum in Alegreya, then stop on the result with the year and its odds.
@@ -269,13 +306,14 @@ A shelf of Souls. Each opens to its Lives as ledger pages with portraits, Realms
 
 ## 8. Motion catalogue
 
-All motion is off under `prefers-reduced-motion`, which falls back to instant swaps or fades of 150 ms or less.
+All motion is off under `prefers-reduced-motion` or the "Giảm chuyển động" setting (section 4, "Reading settings"), which fall back to instant swaps or fades of 150 ms or less. Scripts ask `prefersReducedMotion()` (`web/src/readingPreferences.tsx`), never `matchMedia` directly.
 
 Motion must be **smooth**: use ease-out or spring-like cubic-bézier curves, 60 fps transforms and opacity, and cross-fades between scenes. Do not use `steps()` timing to fake a pixel look; the pixel look comes from the sprites, not from choppy motion.
 
 | Moment | Motion |
 |---|---|
-| Landing hero | looping Cycle diorama (pixel steps, not smooth tweening), parallax layers, drifting incense smoke |
+| Landing hero | curtain lifts and the title inks in once; the Cycle cross-fades with a slow push-in, parallax layers, drifting incense smoke, rising embers, the slot timeline fills |
+| Landing story | the pinned diorama cross-fades and the section light shifts as each stop of Luân hồi is read |
 | Start / Đầu thai | page-turn into the lot drawing |
 | Lot drawing | drum spin with deceleration |
 | Seal | stamp with ink spread |
@@ -310,9 +348,9 @@ Everything else in the teardown's gap list waits until after MVP:
   - The step buttons (Tiếp tục, Quay lại, Xác nhận) sit in a fixed footer of the modal; only the list scrolls (2026-11-29).
 - **Decision cards at milestones** ask for a Pursuit at the right moment:
   - in a Life: around 15, 18, after losing a job, and at retirement;
-  - in the Afterlife: on arriving in a Realm, when the Role or rank changes, and when the Rebirth Gate opens.
-- **The Afterlife** uses the same card, modal and milestone cards for its Realm Pursuits. Examples are waiting for review, serving, atoning, appealing, the Vọng Hương Đài, the Rebirth Gate, and the Pursuits of Heaven, Purgatory and the other Realms. The lacquer skin applies.
-- **As built, descriptions:** every Life Pursuit carries `group`, `summary`, `matters` and, with a `when`, a `locked` reason in `content/pursuits.yml` (all required). A Realm Pursuit's line, "what counts" and lock reason are derived from its growth, travel target, Gate or Abide flag and a plain `soul.<stat> >= n` condition ("Cần Công đức ≥ 70, Nghiệp ≤ 35"); an optional `summary` or `locked` in the YAML overrides them. The Afterlife group is the Realm (the Role for a rank's own Pursuits, "Dương gian" for watching the living). The age window of a Life Pursuit gives its own reason ("Từ 16 tuổi"), re-read in the client for the year on screen.
-- **As built, milestone cards:** `events/milestones.yml` (Life) and `events/afterlife_milestones.yml` are all draft. The age cards (15–17 and 18–20) are drawn once, at the first card of the window. The engine plans `milestone_job_lost` and `milestone_retired` for the next year, and queues `milestone_arrive_<realm>` and `milestone_rank_<role>_<rank>` in the Afterlife when such a card exists, raising it ahead of a Role's quest card. The Rebirth Gate cards are ordinary Realm cards. Only the Ten Courts, Vọng Hương Đài, the hungry ghosts, Heaven and the tenth king of the Underworld ladder have cards so far; the other Realms and Cosmologies are still to do.
+  - in the Afterlife: on arriving in a Realm and when the Role or rank changes. The moves between Realms, rebirth and Abiding are not Pursuits (ADR 0022): they come as Offer cards ("Lời mời", accept or "Ở lại") or as a Sentence line in the feed.
+- **The Afterlife** uses the same card, modal and milestone cards for its Realm Pursuits. Examples are waiting for review, serving, atoning, appealing, and the Pursuits of Heaven, Purgatory and the other Realms; a Realm Pursuit only changes the Realm's stats. The lacquer skin applies.
+- **As built, descriptions:** every Life Pursuit carries `group`, `summary`, `matters` and, with a `when`, a `locked` reason in `content/pursuits.yml` (all required). A Realm Pursuit's line, "what counts" and lock reason are derived from its growth and a plain `soul.<stat> >= n` condition ("Cần Công đức ≥ 70, Nghiệp ≤ 35"); an optional `summary` or `locked` in the YAML overrides them. The Afterlife group is the Realm (the Role for a rank's own Pursuits, "Dương gian" for watching the living). The age window of a Life Pursuit gives its own reason ("Từ 16 tuổi"), re-read in the client for the year on screen.
+- **As built, milestone cards:** `events/milestones.yml` (Life) and `events/afterlife_milestones.yml` are all draft. The age cards (15–17 and 18–20) are drawn once, at the first card of the window. The engine plans `milestone_job_lost` and `milestone_retired` for the next year, and queues `milestone_arrive_<realm>` and `milestone_rank_<role>_<rank>` in the Afterlife when such a card exists, raising it ahead of a Role's quest card. Only the Ten Courts, Vọng Hương Đài, the hungry ghosts, Heaven and the tenth king of the Underworld ladder have cards so far; the other Realms and Cosmologies are still to do.
 - **As built, tests:** the seeded scenario tests load the content without the two milestone files (`shippedFS`, `loadSample`), because the cards add decisions and shift every seeded Life; `TestPursuitMilestoneCards` covers them on the shipped content.
 - **Ledger:** every change is a line in the life record, as for Lives ("▸ Đổi hướng đi · Quyết định: …").

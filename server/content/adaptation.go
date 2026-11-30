@@ -5,7 +5,6 @@ import (
 	"math"
 	"slices"
 
-	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
 )
 
@@ -77,7 +76,7 @@ func (b *Bundle) checkAdaptation(a *Adaptation, bad func(string, ...any)) {
 		}
 		for i, sh := range s.Shifts {
 			where := fmt.Sprintf("adaptation.%s.shifts[%d]", id, i)
-			prog, err := expr.Compile(sh.When, expr.Env(Env{}), expr.AsBool())
+			prog, err := compileCond(sh.When)
 			if err != nil {
 				bad("%s: when expression %q is invalid: %v", where, sh.When, err)
 				continue

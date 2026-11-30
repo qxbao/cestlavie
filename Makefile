@@ -13,19 +13,28 @@
 
 BUDGET_WARN ?= 60
 BUDGET_FAIL ?= 120
+# A machine already this busy (CPU %, sampled before the steps start) makes wall time meaningless: an overshoot of
+# the hard limit is then reported, not failed. CI runners start idle, so the gate still holds there.
+BUDGET_BUSY ?= 50
 # The simulation tests allocate a lot against a large loaded bundle; a lazier GC cut the CPU time of the suite by
 # about a third. Tests and the tools they start inherit it.
 export GOGC ?= 400
+# A Life must be the same bits on every platform (the server runs on arm64, tests run on amd64): the compiler may not
+# fuse x*y+z into one FMA instruction, which arm64 would otherwise do. The Dockerfile builds with the same setting;
+# the transcendental functions come from server/internal/fmath for the same reason.
+export GOCOMPILEDEBUG = fmahash=qn
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
 .PHONY: golden balance-gates approve-all polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data assets build dev-db dev-db-down
 
 check:
-	@start=$$(date +%s); status=0; \
+	@busy=$$(sh scripts/cpu-busy.sh); start=$$(date +%s); status=0; \
 	$(MAKE) --no-print-directory check-steps || status=$$?; \
 	elapsed=$$(( $$(date +%s) - start )); \
-	echo "make check: $${elapsed}s (budget $(BUDGET_WARN)s, hard limit $(BUDGET_FAIL)s)"; \
-	if [ $$elapsed -gt $(BUDGET_FAIL) ]; then \
+	echo "make check: $${elapsed}s (budget $(BUDGET_WARN)s, hard limit $(BUDGET_FAIL)s; CPU $${busy}% busy before it started)"; \
+	if [ $$elapsed -gt $(BUDGET_FAIL) ] && [ $$busy -ge $(BUDGET_BUSY) ]; then \
+		echo "WARNING: over the hard limit on a machine already $${busy}% busy: not counted, rerun on an idle machine"; \
+	elif [ $$elapsed -gt $(BUDGET_FAIL) ]; then \
 		echo "ERROR: make check exceeded $(BUDGET_FAIL)s - the test suite is bloated, trim it (ADR 0004)"; exit 1; \
 	elif [ $$elapsed -gt $(BUDGET_WARN) ]; then \
 		echo "WARNING: make check exceeded the $(BUDGET_WARN)s budget"; \
@@ -46,6 +55,10 @@ lint: lint-go lint-web
 # golangci-lint holds a lock, so its two runs stay one after the other.
 lint-go:
 	cd server && golangci-lint run ./...
+	@# math.Exp, Log, Pow… differ in the last bit between amd64 and arm64: the engine and the loader use internal/fmath.
+	@if grep -rnE '(^|[^a-z])math\.(Exp|Exp2|Expm1|Log|Log1p|Log2|Log10|Pow|Erf|Erfc|Erfinv|Erfcinv|Sin|Cos|Tan|Atan|Atan2|Sinh|Cosh|Tanh|Cbrt|Hypot|Gamma|Lgamma)\(' \
+		server/internal/engine server/content --include='*.go' --exclude='*_test.go'; then \
+		echo "use cestlavie/server/internal/fmath instead (the same bits on every platform)"; exit 1; fi
 	cd tools && golangci-lint run ./...
 lint-web:
 	pnpm --dir web lint

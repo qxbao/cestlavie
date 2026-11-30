@@ -138,7 +138,7 @@ const minAfterlifeSampleYears = 12
 func soulToEnd(c *content.Bundle, seed uint64, maxLives int, kin []engine.Kin) (futureSoul, error) {
 	var result futureSoul
 	pick := rand.New(rand.NewPCG(seed, 0x3c6ef372fe94f82b))
-	year := c.World.From + pick.IntN(c.World.To-c.World.From+1)
+	year := c.World.From + pick.IntN(c.World.LastBirth-c.World.From+1)
 	s, err := engine.StartSoul(c, seed, engine.Birth{Year: year})
 	if err != nil {
 		return result, err
@@ -162,23 +162,17 @@ func soulToEnd(c *content.Bundle, seed uint64, maxLives int, kin []engine.Kin) (
 					opts = append(opts, ch.ID)
 				}
 			}
-			if _, err := s.Choose(opts[pick.IntN(len(opts))]); err != nil {
+			ch := opts[pick.IntN(len(opts))]
+			if d.EventID == "offer:rebirth" { // reborn once the Afterlife has been sampled long enough (ADR 0022)
+				ch = engine.OfferDecline
+				if stage == engine.StageAfterlife && s.Afterlife().Year() >= minAfterlifeSampleYears {
+					ch = engine.OfferAccept
+				}
+			}
+			if _, err := s.Choose(ch); err != nil {
 				return result, err
 			}
 			continue
-		}
-		if stage == engine.StageAfterlife {
-			a := s.Afterlife()
-			if a.Year() >= minAfterlifeSampleYears {
-				for _, p := range a.Pursuits() {
-					if def := a.Realm().Pursuit(p.ID); p.Available && def != nil && def.Gate {
-						if err := s.SetPursuit(a.Year(), p.ID, ""); err != nil {
-							return result, err
-						}
-						break
-					}
-				}
-			}
 		}
 		life := s.Lives()
 		years := s.Advance()

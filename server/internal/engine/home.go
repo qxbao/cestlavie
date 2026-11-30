@@ -16,7 +16,7 @@ func (l *Life) setHomeEnv(env *content.Env) {
 	env.Abroad = l.terr.ID != l.origin.Territory
 	env.InService = env.Occupation == armyJob || l.facts[content.FactInService] != ""
 	env.InPrison = l.facts[content.FactInPrison] != ""
-	env.InSchool = l.inSchool(env.Age)
+	env.InSchool = l.inSchool()
 	env.Home = l.homeAt(env.Abroad)
 }
 
@@ -95,22 +95,36 @@ func (l *Life) underRoof(f Figure, apart map[string]bool, abroad bool) bool {
 	return false
 }
 
-// inSchool: a school card is planned (college years, graduation), or the Life took the primary or lower
-// stage and is still of that age. Dropping out ends it.
-func (l *Life) inSchool(age int) bool {
-	if l.facts["dropped_out"] != "" {
-		return false
+// factEnrolled is the flag the schooling cards set where a stage or a course begins (content/facts.yml).
+const factEnrolled = "enrolled"
+
+// schoolLeaveAge is the age past which a Life that holds `enrolled` and has no schooling card planned is no longer at
+// school, by the highest stage completed (`edu`). Primary, lower-secondary, upper-secondary and trade-school years
+// have no graduation card to clear the flag, so the flag lapses with age instead; college, master and doctorate
+// years always carry a planned card (the graduation or the retake), and an unlisted `edu` lapses at once.
+var schoolLeaveAge = map[string]int{"primary": 14, "lower": 17, "upper": 19, "vocational": 19}
+
+// inSchool reports the explicit enrolment fact (ADR 0012, ADR 0013): dropping out ends it. The old guess from `edu`
+// and a pending plan is gone; every Life that goes to school passes a schooling card that sets the fact.
+func (l *Life) inSchool() bool {
+	return l.facts[factEnrolled] != "" && l.facts["dropped_out"] == ""
+}
+
+// lapseSchooling clears `enrolled` when the Life is confined (prison, service) or when its schooling years have run
+// out: no schooling card is planned and it is past the leave age of its stage. It runs at the start of every year.
+func (l *Life) lapseSchooling(age int) {
+	if l.facts[factEnrolled] == "" {
+		return
 	}
-	for _, p := range l.plans {
-		if strings.HasPrefix(p.event, "school_") {
-			return true
+	if l.confinement() == "" {
+		if age <= schoolLeaveAge[l.facts["edu"]] {
+			return
+		}
+		for _, p := range l.plans {
+			if strings.HasPrefix(p.event, "school_") {
+				return
+			}
 		}
 	}
-	switch l.facts["edu"] {
-	case "primary":
-		return age <= 14
-	case "lower":
-		return age <= 17
-	}
-	return false
+	l.setFacts(&content.FactHook{Clear: []string{factEnrolled}})
 }

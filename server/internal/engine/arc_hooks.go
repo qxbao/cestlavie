@@ -25,7 +25,9 @@ func (l *Life) saleRate(b *ownedBusiness) float64 {
 	return l.bizRules().SellRate
 }
 
-func (l *Life) isSmallSale(b *ownedBusiness) bool { return b.Size <= 1 && b.Staff == 0 }
+func (l *Life) isSmallSale(b *ownedBusiness) bool {
+	return b.Staff == 0 && b.Scale < l.bizRules().HireScale
+}
 
 // searchWork opens the job board at the next step, like the "Tìm việc" action.
 func (l *Life) searchWork() {
@@ -69,14 +71,13 @@ func (l *Life) hookBusiness(h *content.BusinessHook, e *Entry) {
 		return
 	}
 	b := &l.investment.businesses[target]
-	rate := r.CloseRecovery
+	proceeds, _ := l.liquidation(b)
 	if h.Sell {
-		rate = l.saleRate(b)
+		proceeds = b.Value * l.saleRate(b)
 		if l.isSmallSale(b) {
 			e.Text += " " + strings.ReplaceAll(r.SmallSaleText, "{title}", strings.ToLower(b.Title))
 		}
 	}
-	proceeds := b.Value * rate
 	e.MoneyChange += proceeds
 	l.closeBusiness(target, proceeds)
 }

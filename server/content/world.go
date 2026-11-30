@@ -16,8 +16,10 @@ import (
 // Faith shares and Birth Standing shares use these fixed category ids (the order is part of
 // the deterministic birth draw).
 var (
-	FaithIDs    = []string{"christian", "muslim", "hindu", "buddhist", "folk", "jewish", "none", "other"}
+	FaithIDs    = []string{"christian", "muslim", "hindu", "buddhist", "folk", "jewish", "none", "other", "shinto"}
 	StandingIDs = []string{"free", "slave", "serf", "caste", "persecuted"}
+	// Temperaments are the inborn dispositions of a Life (drawn at birth, or set by a Rebirth Gate option).
+	Temperaments = []string{"calm", "curious", "outgoing", "steadfast", "cautious", "impetuous"}
 )
 
 const sharesTolerance = 1e-6
@@ -112,6 +114,7 @@ type EraName struct {
 type worldFile struct {
 	From        int       `yaml:"from"`
 	To          int       `yaml:"to"`
+	LastBirth   int       `yaml:"last_birth"`
 	Countries   []Country `yaml:"countries"`
 	Territories []struct {
 		ID       string    `yaml:"id"`
@@ -232,9 +235,12 @@ func (t *Territory) NameAt(year int) string {
 	return name
 }
 
-// World is the Territory–year data of the game.
+// World is the Territory–year data of the game. To is the last timeline year, when the End of the Three
+// Worlds comes; LastBirth is the latest year a new Life may be born in by choice or by a random draw
+// (the present, ADR 0026). A Life born into its lineage keeps its own year up to To.
 type World struct {
 	From, To    int
+	LastBirth   int
 	Countries   []Country    // in world.yml order
 	Territories []*Territory // in world.yml order
 	Sources     map[string]Source
@@ -301,9 +307,12 @@ func loadWorld(files map[string][]byte, add func(file string, err error)) *World
 		add("world/world.yml", err)
 		return w
 	}
-	w.From, w.To = wf.From, wf.To
+	w.From, w.To, w.LastBirth = wf.From, wf.To, wf.LastBirth
 	if wf.From > wf.To {
 		add("world/world.yml", fmt.Errorf("from %d is after to %d", wf.From, wf.To))
+	}
+	if wf.LastBirth < wf.From || wf.LastBirth > wf.To {
+		add("world/world.yml", fmt.Errorf("last_birth %d must lie within %d–%d", wf.LastBirth, wf.From, wf.To))
 		return w
 	}
 

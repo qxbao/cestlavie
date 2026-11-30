@@ -1,16 +1,22 @@
-/* ---------- Hero: the looping pixel Cycle (20 s, five slots of 4 s, cross-faded) ----------
-   The pixel look lives in the sprites only; every movement here is smooth (ease curves, opacity, transforms). */
-.hero {
+/* The landing (docs/ui-design.md §7): a game title screen in sơn mài. Lacquer ground, gold-leaf lettering, son seals.
+   One orchestrated moment on load (curtain lifts, title inks in, the gold sheen passes once a cycle) and one
+   scroll-driven story (Luân hồi); everything else is quiet. The pixel look lives in the sprites only: every movement
+   here is smooth (ease curves, opacity, transforms). */
+
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(174 43 31 / 0.35);
+}
+
+.landing {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
   min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 4.5rem 1rem;
+  overflow-x: clip;
   background: var(--color-lacquer);
   color: var(--color-eggshell);
   color-scheme: dark;
+  font-family: var(--font-sans);
   --skin-surface: var(--color-lacquer);
   --skin-surface-2: var(--color-lacquer-2);
   --skin-line: var(--color-lacquer-rule);
@@ -18,9 +24,11 @@
   --skin-fg-2: var(--color-eggshell-2);
   --skin-accent: var(--color-gold);
   --skin-accent-fg: var(--color-lacquer);
-  --px: 0;
-  --py: 0;
+  --leaf: linear-gradient(180deg, #f8eed2 0%, #e9cf88 38%, #c9a24c 62%, #8f6824 100%);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+.landing :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
 /* The "⋯" menu floats over a dark ground (hero, lacquer pages) and so wears the lacquer skin. */
 .floating-menu {
   position: absolute;
@@ -37,42 +45,43 @@
   --skin-accent-fg: var(--color-lacquer);
   color: var(--color-eggshell);
 }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 5rem clamp(1rem, 5vw, 5rem) 0;
+  --px: 0;
+  --py: 0;
+}
 .hero-stage { position: absolute; inset: 0; z-index: -1; }
 .hero-slides {
   position: absolute;
-  inset: -4%;
-  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -8px), 0);
-  transition: transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
-  will-change: transform;
+  inset: -3%;
+  transform: translate3d(calc(var(--px) * -12px), calc(var(--py) * -7px), 0);
+  transition: transform 1.2s var(--ease-out);
 }
-.hero-drift {
-  position: absolute;
-  inset: 0;
-  animation: hero-breathe 20s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@keyframes hero-breathe { from { transform: scale(1); } to { transform: scale(1.05); } }
 .hero-slide {
   position: absolute;
   inset: 0;
   opacity: 0;
-  animation: hero-slot 20s ease-in-out infinite both;
-  animation-delay: calc(var(--i) * 4s);
-  will-change: opacity;
+  transition: opacity 1.6s ease-in-out;
 }
-.hero-slide canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
+.hero-slide[data-active] { opacity: 1; }
+.hero-slide canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 78%;
+}
+.hero-slide[data-active] canvas { animation: hero-breathe calc(var(--slot-s) + 1.6s) linear both; }
+@keyframes hero-breathe { from { transform: scale(1.06); } to { transform: scale(1); } }
 .hero-tint { position: absolute; inset: 0; pointer-events: none; }
 .hero-slide[data-tint="dusk"] .hero-tint { background: linear-gradient(to top, rgb(224 106 50 / 0.45), rgb(110 40 90 / 0.3) 60%, transparent); }
 .hero-slide[data-tint="night"] .hero-tint { background: linear-gradient(to top, rgb(8 10 40 / 0.35), rgb(8 10 40 / 0.15)); }
 .hero-slide[data-tint="dawn"] .hero-tint { background: linear-gradient(to top, rgb(255 196 120 / 0.42), rgb(255 150 110 / 0.18) 55%, transparent); }
-/* Each slot fades in over 1.2 s while the previous one fades out over the same 1.2 s, so the picture never blinks. */
-@keyframes hero-slot {
-  0% { opacity: 0; }
-  6% { opacity: 1; }
-  20% { opacity: 1; }
-  26% { opacity: 0; }
-  100% { opacity: 0; }
-}
 
 .hero-mist {
   position: absolute;
@@ -81,138 +90,269 @@
   height: 40%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 18% 50% at 15% 60%, rgb(236 227 207 / 0.2), transparent),
-    radial-gradient(ellipse 22% 45% at 48% 40%, rgb(236 227 207 / 0.16), transparent),
-    radial-gradient(ellipse 16% 55% at 82% 55%, rgb(236 227 207 / 0.18), transparent);
-  will-change: transform;
+    radial-gradient(ellipse 18% 50% at 15% 60%, rgb(236 227 207 / 0.18), transparent),
+    radial-gradient(ellipse 22% 45% at 48% 40%, rgb(236 227 207 / 0.14), transparent),
+    radial-gradient(ellipse 16% 55% at 82% 55%, rgb(236 227 207 / 0.16), transparent);
 }
 .hero-mist-far { bottom: 32%; animation: hero-drift 80s ease-in-out infinite alternate; opacity: 0.7; }
-.hero-mist-near { bottom: 6%; animation: hero-drift 52s ease-in-out infinite alternate-reverse; }
+.hero-mist-near { bottom: 4%; animation: hero-drift 52s ease-in-out infinite alternate-reverse; }
 @keyframes hero-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(14%, 0, 0); } }
 
-.hero-smoke { position: absolute; left: 6%; bottom: 4%; width: 90px; height: 45%; color: rgb(236 227 207 / 0.5); pointer-events: none; }
+.hero-smoke { position: absolute; right: 8%; bottom: 10%; width: 90px; height: 45%; color: rgb(236 227 207 / 0.45); pointer-events: none; }
 .hero-smoke svg {
-  position: absolute;
-  bottom: 0;
-  left: calc(var(--k) * 22px);
-  width: 36px;
-  height: 100%;
-  opacity: 0;
-  transform-origin: 50% 100%;
-  filter: blur(2px);
+  position: absolute; bottom: 0; left: calc(var(--k) * 22px); width: 36px; height: 100%;
+  opacity: 0; transform-origin: 50% 100%; filter: blur(2px);
   animation: hero-smoke 9s cubic-bezier(0.3, 0.1, 0.4, 1) infinite;
   animation-delay: calc(var(--k) * 3s);
 }
 @keyframes hero-smoke {
   0% { opacity: 0; transform: translateY(8%) scaleY(0.5) skewX(0deg); }
-  25% { opacity: 0.85; }
+  25% { opacity: 0.8; }
   100% { opacity: 0; transform: translateY(-14%) scaleY(1.15) skewX(12deg); }
 }
-
 .hero-ember {
-  position: absolute;
-  bottom: -2%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--color-gold);
-  box-shadow: 0 0 8px 2px rgb(201 162 76 / 0.6);
+  position: absolute; bottom: -2%; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--color-gold); box-shadow: 0 0 8px 2px rgb(201 162 76 / 0.6);
   opacity: 0;
   animation: hero-rise 9s cubic-bezier(0.3, 0.1, 0.5, 1) infinite;
-  will-change: transform, opacity;
 }
 @keyframes hero-rise {
   0% { opacity: 0; transform: translate3d(0, 0, 0); }
   12% { opacity: 0.9; }
   100% { opacity: 0; transform: translate3d(var(--drift), -75vh, 0); }
 }
-
+/* The scene stays clear on the right; the lacquer deepens behind the lettering on the left and along the foot. */
 .hero-scrim {
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   background:
-    linear-gradient(to top, rgb(19 14 11 / 0.7) 0%, rgb(19 14 11 / 0.15) 40%, rgb(19 14 11 / 0.1) 100%),
-    radial-gradient(ellipse at 50% 50%, transparent 45%, rgb(19 14 11 / 0.45) 100%);
+    linear-gradient(90deg, rgb(19 14 11 / 0.88) 0%, rgb(19 14 11 / 0.62) 30%, rgb(19 14 11 / 0.12) 62%, transparent 80%),
+    linear-gradient(to top, var(--color-lacquer) 0%, rgb(19 14 11 / 0.55) 18%, transparent 42%),
+    linear-gradient(to bottom, rgb(19 14 11 / 0.5) 0%, transparent 18%);
 }
+/* The load: lacquer black lifts off the scene once the title has inked in. */
+.hero-curtain {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--color-lacquer);
+  animation: curtain-lift 1.8s var(--ease-out) 0.9s both;
+}
+@keyframes curtain-lift { from { opacity: 1; } to { opacity: 0; } }
 
 .hero-copy {
-  position: relative;
+  align-self: center;
   width: 100%;
-  max-width: 42rem;
-  text-align: center;
+  max-width: 40rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-/* A soft dark pool behind the text, so the title never fights the sprites. */
-.hero-copy::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -22% -30%;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(19 14 11 / 0.82) 0%, rgb(19 14 11 / 0.6) 45%, transparent 100%);
-  pointer-events: none;
+  align-items: flex-start;
+  text-align: left;
 }
 .hero-title {
+  position: relative;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(3.2rem, 12vw, 7.5rem);
-  line-height: 1.02;
-  letter-spacing: 0.01em;
-  color: var(--color-eggshell);
-  text-shadow: 0 2px 24px rgb(19 14 11 / 0.7);
+  font-weight: 800;
+  font-size: clamp(4rem, 12vw, 9.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  white-space: pre;
+  margin-left: -0.04em;
+  filter: drop-shadow(0 6px 28px rgb(19 14 11 / 0.85));
 }
-.hero-title span { display: inline-block; white-space: pre; animation: hero-ink 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--c) * 60ms + 150ms); }
+.hero-title:focus { outline: none; }
+.hero-title span {
+  display: inline-block;
+  white-space: pre;
+  background: var(--leaf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-ink 1.2s var(--ease-out) both;
+  animation-delay: calc(var(--c) * 70ms + 200ms);
+}
 @keyframes hero-ink {
-  from { opacity: 0; transform: translateY(0.3em); filter: blur(8px); }
+  from { opacity: 0; transform: translateY(0.25em); filter: blur(10px); }
   to { opacity: 1; transform: none; filter: blur(0); }
 }
-.hero-rule {
-  width: min(14rem, 55%);
-  height: 2px;
-  margin: 1.75rem 0 1.5rem;
-  border-radius: 2px;
-  background: linear-gradient(to right, transparent, var(--color-gold), transparent);
-  transform-origin: 50% 50%;
-  animation: hero-grow 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s both;
+/* The gold sheen: the same letters again, a band of light passing over them every 12 s. */
+.hero-title::after {
+  content: attr(aria-label);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 248 225 / 0.95) 50%, transparent 58%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-sheen 12s ease-in-out 2.4s infinite;
 }
-@keyframes hero-grow { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes hero-sheen {
+  0% { background-position: 120% 0; }
+  18%, 100% { background-position: -20% 0; }
+}
 .hero-premise {
-  max-width: 32rem;
+  margin-top: 1.75rem;
+  max-width: 30rem;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
-  line-height: 1.6;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  line-height: 1.5;
   color: var(--color-eggshell);
-  text-shadow: 0 1px 14px rgb(19 14 11 / 0.9);
-  animation: hero-fade 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both;
+  text-wrap: pretty;
+  animation: rise-in 1s var(--ease-out) 1.3s both;
 }
 .hero-actions {
-  margin-top: 2.25rem;
+  margin-top: 2.5rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  animation: hero-fade 1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s both;
+  align-items: flex-start;
+  gap: 1.1rem;
+  animation: rise-in 1s var(--ease-out) 1.6s both;
 }
+@keyframes rise-in { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+
+/* Đầu thai: a slab of gold leaf with a slow breathing glow; the light runs across it on hover. */
 .btn.hero-start {
+  position: relative;
+  overflow: hidden;
+  min-height: 4rem;
+  min-width: 17rem;
+  padding: 1rem 3.25rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e9cf88 0%, var(--color-gold) 55%, #a98232 100%);
+  color: var(--color-lacquer);
   font-family: var(--font-display);
+  font-weight: 800;
   font-size: 1.75rem;
-  letter-spacing: 0.04em;
-  min-height: 3.5rem;
-  padding: 0.9rem 3.5rem;
-  min-width: 16rem;
-  animation: hero-pulse 3.2s ease-in-out 3s infinite;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 1px rgb(255 240 200 / 0.35) inset, 0 -3px 0 rgb(0 0 0 / 0.18) inset,
+    0 14px 40px -12px rgb(201 162 76 / 0.75);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), filter 140ms ease;
+  animation: start-glow 3.6s ease-in-out 3s infinite;
 }
-.hero-start:active { animation: none; }
-@keyframes hero-pulse {
-  50% { box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--skin-accent) 70%, transparent), 0 0 28px 2px rgb(201 162 76 / 0.4); }
+.btn.hero-start::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 250 235 / 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out);
 }
-@keyframes hero-fade { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
+.btn.hero-start:hover:not(:disabled) { transform: translateY(-2px); }
+.btn.hero-start:hover:not(:disabled)::before { transform: translateX(120%); }
+.btn.hero-start:active:not(:disabled) { transform: translateY(1px) scale(0.98); animation: none; }
+.hero-start-label { position: relative; }
+@keyframes start-glow {
+  50% { box-shadow: 0 0 0 1px rgb(255 240 200 / 0.35) inset, 0 -3px 0 rgb(0 0 0 / 0.18) inset,
+    0 14px 48px -8px rgb(201 162 76 / 0.95), 0 0 0 6px rgb(201 162 76 / 0.12); }
+}
+.hero-secondary { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.btn.hero-more {
+  max-width: 100%;
+  border-color: rgb(236 227 207 / 0.32);
+  background: rgb(19 14 11 / 0.35);
+  backdrop-filter: blur(6px);
+}
+.btn.hero-more:hover:not(:disabled) { border-color: var(--color-gold); }
+.hero-more-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 18rem; }
+.hero-note { color: rgb(236 227 207 / 0.72); }
+.hero-note:hover { color: var(--color-eggshell); }
+.hero-full { max-width: 26rem; font-size: 0.875rem; color: var(--color-eggshell); }
+
+/* The foot of the hero: the Cycle's five slots as a timeline, and the live world strip. */
+.hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding: 2.5rem 0 1.75rem;
+  animation: rise-in 1s var(--ease-out) 2s both;
+}
+.cycle { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; width: min(100%, 34rem); }
+.cycle-step {
+  display: flex; flex-direction: column; gap: 0.5rem; width: 100%;
+  padding: 0.35rem 0; text-align: left;
+  color: rgb(236 227 207 / 0.5);
+  font-size: 0.8125rem; font-weight: 500;
+  transition: color 300ms ease;
+}
+.cycle-step:hover, .cycle-step[aria-current] { color: var(--color-eggshell); }
+.cycle-track { position: relative; display: block; height: 2px; border-radius: 2px; background: rgb(236 227 207 / 0.2); overflow: hidden; }
+.cycle-fill {
+  position: absolute; inset: 0; background: var(--color-gold);
+  transform-origin: left; transform: scaleX(0);
+  animation: cycle-fill var(--slot-s) linear both;
+}
+.cycle-fill-still { animation: none; transform: scaleX(0); }
+.cycle-fill-still[data-done] { transform: scaleX(1); opacity: 0.45; }
+.cycle-step[aria-current] .cycle-fill-still { transform: scaleX(1); }
+@keyframes cycle-fill { to { transform: scaleX(1); } }
+
+.pulse { display: grid; gap: 0.1rem; text-align: right; }
+.pulse-label { font-size: 0.75rem; color: rgb(236 227 207 / 0.55); margin-bottom: 0.2rem; }
+.pulse-row { font-size: 0.875rem; color: var(--color-eggshell-2); }
+.pulse-n {
+  display: inline-block;
+  min-width: 3ch;
+  font-family: var(--font-pixel);
+  font-size: 1.6rem;
+  line-height: 1;
+  vertical-align: -0.12em;
+  color: var(--color-eggshell);
+  animation: pulse-tick 600ms var(--ease-out);
+}
+.pulse-born { color: #e9cf88; }
+@keyframes pulse-tick { from { text-shadow: 0 0 14px currentColor; transform: translateY(-2px); } }
+
+/* ---------- Tùy chọn: a sheet over the title screen ---------- */
+.options-sheet {
+  width: min(100% - 2rem, 36rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid rgb(201 162 76 / 0.35);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 120% 60% at 0% 0%, rgb(201 162 76 / 0.1), transparent 60%),
+    var(--color-lacquer-2);
+  color: var(--color-eggshell);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
+}
+.options-sheet[open] { animation: sheet-in 380ms cubic-bezier(0.18, 0.9, 0.25, 1.1) both; }
+.options-sheet::backdrop { background: rgb(10 6 4 / 0.6); backdrop-filter: blur(4px); }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+.options-inner { display: grid; gap: 1.4rem; padding: 1.5rem 1.5rem 0; }
+.options-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.options-title { font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1.1; }
+.btn.options-close { min-height: 2.5rem; width: 2.5rem; padding: 0; }
+.options-hint { margin-top: -0.9rem; color: var(--color-eggshell-2); }
+.options-name { width: min(100%, 20rem); }
+.options-foot {
+  position: sticky; bottom: 0;
+  margin: 0 -1.5rem; padding: 1rem 1.5rem 1.25rem;
+  background: linear-gradient(to top, var(--color-lacquer-2) 70%, transparent);
+}
+.btn.options-start { width: 100%; min-height: 3.25rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; }
+.choice-group { display: grid; gap: 0.55rem; }
+.choice-legend { font-weight: 600; font-size: 0.9375rem; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.choice {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgb(236 227 207 / 0.22);
+  font-size: 0.9375rem;
+  color: var(--color-eggshell);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 160ms ease;
+}
+.choice:hover { border-color: rgb(201 162 76 / 0.7); }
+.choice:active { transform: scale(0.97); }
+.choice[aria-checked="true"] { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-lacquer); font-weight: 600; }
 
 /* ---------- Shared bits of the non-play screens ---------- */
 .field {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.45rem 0.85rem;
   border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--skin-fg) 22%, transparent);
@@ -221,54 +361,245 @@
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 .field:focus { border-color: var(--skin-accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--skin-accent) 30%, transparent); }
-.btn-ghost[role="radio"][aria-checked="true"] { background: var(--skin-fg); color: var(--skin-surface); }
 
-.landing-rise { animation: hero-fade 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--n, 0) * 80ms); }
-
-/* Luân hồi: three panels joined by a hairline with a small arrowhead. */
-.loop-step { position: relative; }
-@media (min-width: 768px) {
-  .loop-step:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: -1.5rem;
-    width: 1.5rem;
-    height: 1px;
-    background: color-mix(in srgb, var(--skin-fg) 35%, transparent);
-  }
-  .loop-step:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: -1.5rem;
-    width: 0.45rem;
-    height: 0.45rem;
-    border-top: 1px solid color-mix(in srgb, var(--skin-fg) 55%, transparent);
-    border-right: 1px solid color-mix(in srgb, var(--skin-fg) 55%, transparent);
-    transform: translate(0, -50%) rotate(45deg);
-    z-index: 1;
-  }
+/* ---------- Sections below the hero ---------- */
+.land-body {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  display: grid;
+  gap: 5rem;
+  padding-block: 4rem;
 }
-.loop-no {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
+.land-body:empty { display: none; }
+.land-head { display: grid; gap: 0.4rem; margin-bottom: 1.75rem; }
+.land-head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.land-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  background: var(--color-son);
-  color: #fff6ec;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--color-eggshell);
 }
-.shelf-rail { height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--skin-fg) 16%, transparent); }
+.land-hint { max-width: 36rem; color: var(--color-eggshell-2); line-height: 1.55; }
+
+/* Tiếp tục: rows hung on a gold thread, each Soul a tablet. */
+.souls-count { font-family: var(--font-pixel); font-size: 1.25rem; color: var(--color-gold); margin-left: 0.35rem; vertical-align: -0.05em; }
+.souls-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: 0.75rem; }
+.soul-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1rem 1.25rem 1rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(100deg, rgb(201 162 76 / 0.08), transparent 55%), var(--color-lacquer-2);
+  border: 1px solid rgb(201 162 76 / 0.16);
+  transition: border-color 250ms ease, background-color 250ms ease;
+}
+.soul-row:hover { border-color: rgb(201 162 76 / 0.45); }
+.soul-row[data-outdated] { border-style: dashed; }
+.soul-portrait {
+  flex: none;
+  width: 4.5rem;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 35%, rgb(201 162 76 / 0.22), transparent 70%), var(--color-lacquer);
+  box-shadow: 0 0 0 1px rgb(201 162 76 / 0.3);
+}
+.soul-row[data-outdated] .soul-portrait { opacity: 0.5; }
+.soul-text { flex: 1; min-width: 10rem; display: grid; gap: 0.15rem; }
+.soul-name { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; line-height: 1.15; }
+.soul-flag { margin-left: 0.5rem; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; color: var(--color-son-dark); }
+.soul-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-size: 0.9375rem; }
+.soul-life { color: var(--color-gold); font-weight: 600; }
+.soul-born { font-size: 0.875rem; color: var(--color-eggshell-2); overflow: hidden; text-overflow: ellipsis; }
+.soul-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.btn.soul-remove { color: var(--color-eggshell-2); }
+
+/* Luân hồi: the pinned diorama and four stops; the section's light follows the stop being read. */
+.story {
+  position: relative;
+  isolation: isolate;
+  padding: 5rem 0 6rem;
+  --glow: rgb(174 43 31 / 0.35);
+  transition: --glow 900ms ease;
+  border-block: 1px solid rgb(201 162 76 / 0.12);
+}
+.story[data-light="judgment"] { --glow: rgb(94 128 168 / 0.38); }
+.story[data-light="afterlife"] { --glow: rgb(227 185 79 / 0.3); }
+.story[data-light="rebirth"] { --glow: rgb(255 170 120 / 0.3); }
+.story-glow {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 45% at 30% 35%, var(--glow), transparent 70%),
+    linear-gradient(to bottom, var(--color-lacquer), #1a120d 50%, var(--color-lacquer));
+}
+.story-head, .story-grid { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.story-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+.story-stage { position: sticky; top: max(6rem, calc(50svh - 15rem)); }
+.story-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgb(201 162 76 / 0.45), 0 0 0 6px var(--color-lacquer), 0 0 0 7px rgb(201 162 76 / 0.2),
+    0 30px 90px -20px var(--glow);
+  transition: box-shadow 900ms ease;
+}
+.story-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 900ms ease-in-out; }
+.story-layer[data-active] { opacity: 1; }
+.story-layer canvas { width: 100%; height: 100%; object-fit: cover; }
+.story-caption {
+  position: absolute; left: 1rem; bottom: 0.75rem;
+  font-family: var(--font-display); font-style: italic; font-size: 1.25rem;
+  color: var(--color-eggshell);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.9);
+}
+.story-steps { position: relative; display: grid; }
+/* The thread the seals hang on. */
+.story-steps::before {
+  content: ""; position: absolute; left: 1.375rem; top: 3rem; bottom: 3rem; width: 1px;
+  background: linear-gradient(to bottom, transparent, rgb(201 162 76 / 0.35) 10%, rgb(201 162 76 / 0.35) 90%, transparent);
+}
+.story-step {
+  min-height: 62svh;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  opacity: 0.32;
+  transition: opacity 600ms ease;
+}
+.story-step[data-active] { opacity: 1; }
+.story-seal {
+  position: relative;
+  flex: none;
+  display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem;
+  border-radius: 8px;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.35rem;
+  color: var(--color-son-dark);
+  background: var(--color-lacquer);
+  box-shadow: 0 0 0 1.5px currentColor inset;
+  transform: rotate(-4deg);
+  transition: background-color 400ms ease, color 400ms ease, transform 500ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.story-step[data-active] .story-seal, .story-step[data-passed] .story-seal {
+  background: var(--color-son); color: #fff3e4; box-shadow: none;
+}
+.story-step[data-active] .story-seal { transform: rotate(-4deg) scale(1.12); }
+.story-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 3.2vw, 2.4rem); line-height: 1.05; }
+.story-text { margin-top: 0.6rem; max-width: 26rem; font-size: 1.0625rem; line-height: 1.6; color: var(--color-eggshell-2); }
+.story-step[data-active] .story-text { color: var(--color-eggshell); }
+
+/* Kệ Kiếp: portraits standing on a lacquer board with a gold edge. */
+.shelf { position: relative; padding: 2rem 1.5rem 0; }
+.shelf-row { display: flex; align-items: flex-end; gap: 1.25rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: thin; }
+.shelf-item { flex: none; display: grid; justify-items: center; gap: 0.4rem; }
+.shelf-portrait { width: 6.5rem; transition: transform 300ms var(--ease-out); }
+.shelf-item:hover .shelf-portrait { transform: translateY(-6px); }
+.shelf-caption { font-family: var(--font-pixel); font-size: 1.15rem; color: var(--color-eggshell-2); }
+.shelf-empty { padding: 1.5rem 0 2rem; font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--color-eggshell-2); }
+.shelf-board {
+  height: 14px;
+  margin: 0 -1.5rem;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #e9cf88 0, var(--color-gold) 1px, #3a2614 2px, #20170f 60%, #120c08 100%);
+  box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.8);
+}
+
+/* Sổ dấu ấn: one long row that opens into the book. */
+.book { border-block: 1px solid rgb(201 162 76 / 0.22); }
+.book-summary {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 1.5rem 0.25rem;
+  cursor: pointer; list-style: none;
+}
+.book-summary::-webkit-details-marker { display: none; }
+.book-icon { width: 1.6rem; height: 1.6rem; color: var(--color-gold); }
+.book-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1; }
+.book-count { font-family: var(--font-pixel); font-size: 1.4rem; color: var(--color-gold); }
+.book-chevron { margin-left: auto; width: 1.5rem; height: 1.5rem; transition: transform 300ms var(--ease-out); }
+.book[open] .book-chevron { transform: rotate(180deg); }
+.book-body { display: grid; gap: 1.25rem; padding: 0 0.25rem 2rem; }
+.book[open] .book-body { animation: rise-in 500ms var(--ease-out) both; }
+/* The book's pages: entries ruled like a ledger, two columns wide; a met Imprint carries a small son seal. */
+.book-body ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); column-gap: 3rem; row-gap: 0; }
+.book-entry {
+  position: relative;
+  display: grid; gap: 0.3rem;
+  padding: 1rem 0 1.1rem 1.75rem;
+  border-top: 1px solid rgb(201 162 76 / 0.16);
+}
+.book-entry::before {
+  content: "";
+  position: absolute; left: 0.1rem; top: 1.35rem;
+  width: 0.7rem; height: 0.7rem;
+  border: 1px solid rgb(236 227 207 / 0.3);
+  transform: rotate(45deg);
+}
+.book-entry[data-met]::before { background: var(--color-son); border-color: var(--color-son); }
+.book-entry:not([data-met]) { color: var(--color-eggshell-2); }
+
+/* Footer */
+.land-foot {
+  display: grid; justify-items: center; gap: 0.6rem;
+  padding: 4rem 1rem 3rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-eggshell-2);
+  border-top: 1px solid rgb(201 162 76 / 0.12);
+}
+.land-foot-mark {
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1;
+  background: var(--leaf); -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: 0.55;
+}
+.land-foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; }
+.land-foot-links a { text-decoration: underline; text-underline-offset: 4px; }
+.land-foot-links a:hover { color: var(--color-eggshell); }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 767px) {
+  .hero { padding: 4.5rem 1rem 0; }
+  .hero-copy { align-self: end; align-items: center; text-align: center; margin-inline: auto; }
+  .hero-title { margin-left: 0; }
+  .hero-actions { align-items: center; width: 100%; }
+  .hero-secondary { justify-content: center; }
+  .btn.hero-start { width: min(100%, 20rem); min-width: 0; }
+  .hero-scrim {
+    background:
+      linear-gradient(to top, var(--color-lacquer) 0%, rgb(19 14 11 / 0.78) 40%, rgb(19 14 11 / 0.25) 70%, rgb(19 14 11 / 0.45) 100%);
+  }
+  .hero-foot { flex-direction: column; align-items: stretch; gap: 1.25rem; padding-top: 2rem; }
+  .cycle { width: 100%; }
+  .cycle-step { font-size: 0.6875rem; }
+  .cycle-step:not([aria-current]) .cycle-name { opacity: 0; }
+  .pulse { text-align: center; grid-template-columns: 1fr 1fr; }
+  .pulse-label { grid-column: 1 / -1; }
+  .pulse-row { font-size: 0.8125rem; }
+  .land-body { padding-block: 3rem; gap: 3.5rem; }
+  .story { padding: 3.5rem 0 3rem; }
+  .story-grid { grid-template-columns: 1fr; gap: 0; }
+  .story-stage { top: 0; z-index: 2; padding: 0.75rem 0 1rem; background: linear-gradient(to bottom, var(--color-lacquer) 85%, transparent); margin-inline: -1rem; padding-inline: 1rem; }
+  .story-step { min-height: 55svh; align-items: flex-start; padding-top: 2rem; }
+  .story-steps::before { top: 2rem; }
+  .shelf { padding-inline: 0.5rem; }
+  .shelf-board { margin-inline: -0.5rem; }
+  .shelf-portrait { width: 5rem; }
+  .options-sheet { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+  .options-sheet[open] { animation-name: sheet-up; }
+  @keyframes sheet-up { from { transform: translateY(100%); } }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide { animation: none !important; opacity: 0; }
-  .hero-slide:first-child { opacity: 1; }
   .hero-slides { transform: none !important; transition: none; }
-  .hero-drift { animation: none; }
-  .hero-mist, .hero-smoke, .hero-ember { display: none; }
-  .hero-title span, .hero-rule, .hero-premise, .hero-actions, .landing-rise { animation: none !important; }
-  .hero-start { animation: none !important; }
+  .hero-slide { transition: none; }
+  .hero-slide[data-active] canvas { animation: none; }
+  .hero-mist, .hero-smoke, .hero-ember, .hero-curtain { display: none; }
+  .hero-title span, .hero-title::after, .hero-premise, .hero-actions, .hero-foot,
+  .btn.hero-start, .pulse-n, .options-sheet[open], .book[open] .book-body { animation: none !important; }
+  .hero-title::after { display: none; }
+  .story-layer, .story-step, .story-seal, .story-frame, .story { transition: none; }
 }

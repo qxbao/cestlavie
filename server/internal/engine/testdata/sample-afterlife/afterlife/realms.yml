@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../schema/afterlife.schema.json
-# SAMPLE Realms of the sample Cosmology. `growth` changes Cosmology stats every year; `to` moves the Soul to
-# another Realm of the same Cosmology; `gate` opens the Rebirth Gate. A Gate always offers the options
-# without `when`, plus the ones whose `when` holds (the "better" ones), at most three.
+# SAMPLE Realms of the sample Cosmology. `growth` changes Cosmology stats every year; `moves` are the Sentences
+# and Offers that take the Soul elsewhere (ADR 0022): straying from bliss sinks it into the shadow and on to
+# torment, merit lifts it back by Offers. A Gate always offers the options without `when`, plus the ones whose
+# `when` holds (the "better" ones), at most three.
 realms:
   - id: blessed
     cosmology: underworld
@@ -11,10 +12,12 @@ realms:
     pursuits:
       - { id: blessed_rest, name: Nghỉ dưới bóng cây, default: true, growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: blessed_teach, name: Giảng đạo cho người mới đến, growth: { merit: 3, essence: -1, memory: 1 }, meets: [{ role: patron, chance: 0.1 }] }
-      - { id: blessed_descend, name: Xuống cõi âm, to: shadow }
-      - { id: blessed_gate, name: Đến Cửa luân hồi, gate: true }
+      - { id: blessed_stray, name: Lơ là việc thiện, growth: { merit: -4 } }
+    moves:
+      - { to: shadow, kind: sentence, when: soul.merit <= 10, text: "Phúc đã cạn, bạn bị đưa xuống cõi âm." }
     gate_options:
       - id: scholar_house
+        grade: high
         label: Một gia đình khoa bảng ở Bắc Kỳ cuối thế kỷ XIX
         cost_text: Cái giá là một lời thề phải giữ, nặng như xiềng xích.
         when: soul.merit >= 60
@@ -28,9 +31,9 @@ realms:
         territories: [vietnam_south]
         start: { money: -0.8 }
       - id: american_city
-        label: Một thành phố lớn ở Mỹ vào khoảng năm 2040
+        label: Một thành phố lớn ở Mỹ ngày nay
         cost_text: Cái giá là rời xa mọi người thân quen của kiếp trước.
-        years: [2030, 2050]
+        years: [2005, 2026]
         territories: [usa]
         start: { relations: -10 }
   - id: shadow
@@ -39,9 +42,10 @@ realms:
     text: Sương mù phủ kín mọi lối đi. Bạn đứng giữa cõi âm, nơi những hồn người đi lại như những cái bóng.
     pursuits:
       - { id: shadow_wander, name: Lang thang trong sương, default: true, growth: { merit: 1 }, meets: [{ role: friend, chance: 0.1 }, { role: enemy, chance: 0.05 }] }
-      - { id: shadow_ascend, name: Tìm đường lên cõi phúc, when: soul.merit >= 50, to: blessed }
-      - { id: shadow_descend, name: Dấn thân xuống cõi khổ, to: torment }
-      - { id: shadow_gate, name: Đến Cửa luân hồi, gate: true }
+      - { id: shadow_sink, name: Buông mình theo bóng tối, growth: { merit: -3 } }
+    moves:
+      - { to: blessed, kind: offer, when: soul.merit >= 50, label: Lên cõi phúc, text: "Ánh sáng từ cõi phúc gọi bạn." }
+      - { to: torment, kind: sentence, when: soul.merit <= 2, text: "Bóng tối nuốt lấy bạn và kéo xuống cõi khổ." }
     gate_options:
       - id: industrial_town
         label: Một thị trấn công nghiệp ở Anh đầu thế kỷ XX
@@ -63,8 +67,8 @@ realms:
     depth: 1
     pursuits:
       - { id: torment_endure, name: Cắn răng chịu đựng, default: true, growth: { essence: -3, merit: 2 } }
-      - { id: torment_flee, name: Trốn về cõi âm, when: soul.essence >= 20, to: shadow }
-      - { id: torment_gate, name: Đến Cửa luân hồi, gate: true }
+    moves:
+      - { to: shadow, kind: offer, when: soul.merit >= 50, label: Trở về cõi âm, text: "Hạn khổ đã vơi, có người mở lối cho bạn về cõi âm." }
     gate_options:
       - id: harsh_countryside
         label: Một vùng quê nghèo khó ở Trung Hoa cuối thế kỷ XIX

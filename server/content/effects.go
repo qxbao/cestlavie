@@ -41,3 +41,22 @@ func (e *Effects) UnmarshalYAML(n *yaml.Node) error {
 	}
 	return nil
 }
+
+// ConversionDevotion is the Devotion a Life without a Faith gains when it takes one up. Authored Conversions lower
+// Devotion (the new Faith is held less deeply than the old one was), which reads backwards for a Life that held none.
+const ConversionDevotion = 5
+
+// EffectsFor is the outcome's effects for a Life of the given Faith: a Conversion of a Life without a Faith raises
+// Devotion by ConversionDevotion instead of lowering it.
+func (o Outcome) EffectsFor(faith string) Effects {
+	d, ok := o.Effects.Stats["devotion"]
+	if o.Faith == "" || faith != "none" || !ok || d >= ConversionDevotion {
+		return o.Effects
+	}
+	stats := make(map[string]int, len(o.Effects.Stats))
+	for k, v := range o.Effects.Stats {
+		stats[k] = v
+	}
+	stats["devotion"] = ConversionDevotion
+	return Effects{Stats: stats, Money: o.Effects.Money}
+}

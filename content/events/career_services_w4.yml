@@ -85,6 +85,7 @@
   status: reviewed
   title: Đoàn thanh tra đến công sở
   text: Một đoàn thanh tra về xem sổ sách và hồ sơ của phòng. Bạn phát hiện cấp dưới đã ghi sai một khoản trong đợt trước.
+  when: office.rank <= 1 # a department head and above is not answerable for one office's ledger
   scene: [day, desk]
   weight: 1
   once: true
@@ -2210,6 +2211,7 @@
         - weight: 1
           text: Bạn tránh được rủi ro trước mắt, nhưng cả nhóm coi bạn là kẻ phản bội.
           effects: { underworld: -2, relations: -2, heat: 3 }
+          karma: { add: betrayed_friend }
 
 - id: work_smuggling_broker_w4_big_consignment
   status: reviewed

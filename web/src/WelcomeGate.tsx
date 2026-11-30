@@ -4,6 +4,7 @@ import { vi } from "./i18n";
 import { useGentle } from "./safety";
 import "./birth/birth.css";
 import "./welcome.css";
+import { prefersReducedMotion } from "./readingPreferences";
 
 const SEEN_KEY = "cestlavie.welcomeSeen";
 const SEAL_MS = 900;
@@ -24,9 +25,7 @@ function markSeen() {
   }
 }
 
-function reducedMotion(): boolean {
-  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+const reducedMotion = () => prefersReducedMotion();
 
 /** The intro and 18+ warning as a contract the player signs (docs/ui-design.md §7): it opens by itself on the first
  *  visit and later from the small link under the Start button. */

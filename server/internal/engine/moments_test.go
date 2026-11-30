@@ -2,6 +2,7 @@ package engine_test
 
 import (
 	"os"
+	"strings"
 	"testing"
 
 	"cestlavie/server/content"
@@ -72,7 +73,11 @@ func TestAfterlifeLedgerLines(t *testing.T) {
 				break
 			}
 			if d := s.Pending(); d != nil {
-				if _, err := s.Choose(d.Choices[0].ID); err != nil {
+				id := d.Choices[0].ID
+				if strings.HasPrefix(d.EventID, "offer:") {
+					id = engine.OfferDecline // stay: the ledger is what is measured
+				}
+				if _, err := s.Choose(id); err != nil {
 					t.Fatal(err)
 				}
 				continue

@@ -18,13 +18,15 @@ Read `AGENTS.md` (section "Player-facing Vietnamese text") and `GLOSSARY.md` onc
 Only the **string value** of player-facing keys in these files:
 
 - `content/events/*.yml`, `content/afterlife/*.yml`, `content/pursuits.yml`, `content/life.yml`
-  - keys: `title`, `name`, `text`, `label`, `why`, and any key ending in `_text`, `_title`,
-    `_continue`, `_stay` (e.g. `cost_text`, `figure_text`, `gate_title`), plus `prefix`, `luck`,
+  - keys: `title`, `name`, `names`, `text`, `label`, `why`, and any key ending in `_text`, `_title`,
+    `_continue`, `_stay`, `_label` (e.g. `cost_text`, `figure_text`, `gate_title`), plus `prefix`, `luck`,
     `death`, `betrayal`, `child`, `meet`, `dissolution`
 - `content/briefs/<territory>/<period>.yml`: only `facts[].note.text`, the Vietnamese History Note a
   player can turn on. The English `fact`, `sources` and every other key stay as they are.
 - `web/src/i18n.ts`: string values only, **except** the sections `stats`, `skills`, `risk`, `legacy`,
   `roles` — those are fixed display names that must match `docs/game-design.md`.
+
+The guardrail accepts no other file: `content/moments/`, `content/rites.yml`, `content/offices.yml`, `content/karma.yml`, `content/disasters.yml`, `content/occupations.yml`, `content/routes.yml` and the rest of `content/` fail `polishcheck` even for wording (ask the user before widening `polishable` in `tools/polishcheck/main.go`).
 
 Everything else is off limits, because code and tests read it: ids, `when`/odds expressions, `effects`,
 `weight`, `bad`, `deeds`, `then`, `status`, `sensitive`, `brief`, `scene`, YAML anchors (`&name`) and
@@ -118,7 +120,7 @@ Keep each line about the same length as before (cards have little room).
    (a card, the loose texts of a file, or `web/src/i18n.ts`) already polished, with a hash of its
    wording. Start by listing what is still due:
    ```sh
-   cd tools && go run ./polishcheck -todo                 # everything due
+   make polish-todo                                       # everything due (cd tools && go run ./polishcheck -todo)
    cd tools && go run ./polishcheck -todo ../content/events/path_civil.yml   # one file
    ```
    Polish only the units it lists: they are new, or someone changed their wording after the last
@@ -137,9 +139,9 @@ Keep each line about the same length as before (cards have little room).
    it is and list it under "Needs a decision" in your report.
 5. **Run the guardrail and checks** from the repository root:
    ```sh
-   cd tools && go run ./polishcheck && go run ./contentlint ../content
-   cd ../server && go test ./internal/engine -run Golden -update -count=1   # texts are in the golden replay
-   cd .. && make check
+   make polish-check && cd tools && go run ./contentlint ../content   # polish-check = cd tools && go run ./polishcheck
+   cd .. && make golden                                               # texts are in the golden replay
+   make check
    ```
    Any `ERROR` from polishcheck means you changed something that is not wording: undo that change, do
    not work around the check. Read every `WARN` and either justify it in the report or revert.

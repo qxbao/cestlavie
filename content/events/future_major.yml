@@ -148,6 +148,7 @@
             - { when: "unrest >= 0.3", mult: 1.5, why: "tiền làm đê bị thất thoát giữa lúc lòng người rối ren" }
     - id: switch
       label: "Nuôi tôm, trồng cây chịu mặn"
+      when: "age < 70"
       outcomes:
         - weight: 2
           text: "Năm đầu thất bát, sang năm sau mới có thu. Bạn thành thạo nghề mới từ chính lúc ngặt nghèo."
@@ -227,7 +228,7 @@
       label: "Học dùng máy vào việc"
       outcomes:
         - weight: 2
-          text: "Bạn mày mò học từng tối. Vài tháng sau, một mình bạn gánh được việc của ba người, giữ vững chỗ làm."
+          text: "Bạn mày mò học từng tối. Vài tháng sau, một mình bạn làm được việc của ba người, và ai cần việc cũng tìm đến bạn."
           effects: { knowledge: 2, money: 0.1 }
         - weight: 1
           bad: true
@@ -297,7 +298,7 @@
   once: true
   scene: [city, night]
   title: "Đại dịch tới"
-  text: "Trường học đóng cửa, chuyến bay hủy sạch, loa phường ra rả nhắc người dân ở yên trong nhà. Một chủng vi-rút mới đang lan nhanh chưa từng thấy."
+  text: "Trường học đóng cửa, chuyến bay hủy sạch, loa phường ra rả nhắc người dân ở yên trong nhà. Một chủng vi-rút mới đang lan nhanh khắp nơi."
   when: "year >= 2025 && age >= 6"
   weight: 1
   choices:
@@ -326,7 +327,7 @@
           deeds: [service]
     - id: ignore
       label: "Vẫn đi làm ăn như thường"
-      when: "age >= 16"
+      when: "age >= 16 && !retired"
       outcomes:
         - weight: 1
           text: "Bạn kiếm được tiền lúc thiên hạ đóng cửa, lại may mắn không lây bệnh."

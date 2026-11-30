@@ -93,14 +93,24 @@ type Lender struct {
 	Rate  float64 `yaml:"rate"`
 	// CapFactor scales the credit cap for this lender (0 = 1): the lender of last resort asks fewer questions.
 	CapFactor float64 `yaml:"cap_factor"`
+	// Secured marks a lender that finances against a pledge (an asset bought on credit, a business expanded on a
+	// loan): of those open in the year the cheapest lends; the first open lender only when none is.
+	Secured bool `yaml:"secured"`
 }
 
 type Default struct {
 	DebtAnswer `yaml:",inline"`
-	ID         string          `yaml:"id"`
-	PayShare   float64         `yaml:"pay_share"` // fraction of the debt collected immediately, from available funds
+	ID         string  `yaml:"id"`
+	PayShare   float64 `yaml:"pay_share"` // fraction of the debt collected immediately, from available funds
+	// Seize takes every asset and business for the creditors before the cash (a seizure), as a bankruptcy does.
+	Seize      bool            `yaml:"seize"`
 	Collection *DebtCollection `yaml:"collection"`
 	Effects    map[string]int  `yaml:"effects"`
+	// Facts, Plan and Employment are the outcome hooks of a card (ADR 0012): the prison answer sets in_prison,
+	// plans the release card and dismisses the Life from its job, like a sentence passed in court.
+	Facts      *FactHook `yaml:"facts"`
+	Plan       *PlanHook `yaml:"plan"`
+	Employment string    `yaml:"employment"`
 }
 
 // DebtCollection sets the terms of the debt that changes hands.

@@ -71,6 +71,26 @@ const (
 	// LifeServiceGetHelpLinesProcedure is the fully-qualified name of the LifeService's GetHelpLines
 	// RPC.
 	LifeServiceGetHelpLinesProcedure = "/cestlavie.v1.LifeService/GetHelpLines"
+	// LifeServiceGetImprintBookProcedure is the fully-qualified name of the LifeService's
+	// GetImprintBook RPC.
+	LifeServiceGetImprintBookProcedure = "/cestlavie.v1.LifeService/GetImprintBook"
+	// LifeServiceGetCycleMapProcedure is the fully-qualified name of the LifeService's GetCycleMap RPC.
+	LifeServiceGetCycleMapProcedure = "/cestlavie.v1.LifeService/GetCycleMap"
+	// LifeServiceGetDailyLotProcedure is the fully-qualified name of the LifeService's GetDailyLot RPC.
+	LifeServiceGetDailyLotProcedure = "/cestlavie.v1.LifeService/GetDailyLot"
+	// LifeServiceGetTurningPointsProcedure is the fully-qualified name of the LifeService's
+	// GetTurningPoints RPC.
+	LifeServiceGetTurningPointsProcedure = "/cestlavie.v1.LifeService/GetTurningPoints"
+	// LifeServiceBranchSoulProcedure is the fully-qualified name of the LifeService's BranchSoul RPC.
+	LifeServiceBranchSoulProcedure = "/cestlavie.v1.LifeService/BranchSoul"
+	// LifeServiceGetCohortProcedure is the fully-qualified name of the LifeService's GetCohort RPC.
+	LifeServiceGetCohortProcedure = "/cestlavie.v1.LifeService/GetCohort"
+	// LifeServiceGetCohortPrivacyProcedure is the fully-qualified name of the LifeService's
+	// GetCohortPrivacy RPC.
+	LifeServiceGetCohortPrivacyProcedure = "/cestlavie.v1.LifeService/GetCohortPrivacy"
+	// LifeServiceSetCohortPrivacyProcedure is the fully-qualified name of the LifeService's
+	// SetCohortPrivacy RPC.
+	LifeServiceSetCohortPrivacyProcedure = "/cestlavie.v1.LifeService/SetCohortPrivacy"
 )
 
 // LifeServiceClient is a client for the cestlavie.v1.LifeService service.
@@ -107,6 +127,22 @@ type LifeServiceClient interface {
 	// GetHelpLines returns the help lines for a Territory (and the general ones) and which heavy tags show the box.
 	// Public: static content, no account needed.
 	GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error)
+	// The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
+	GetImprintBook(context.Context, *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error)
+	// The Cycle map: where one Soul (life_id) or every Soul of the account (empty life_id) has been born, which Faiths
+	// it lived and which Realms it reached, and the rarest birthplace not yet met. Read from saved rows, no replay.
+	GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error)
+	// GetDailyLot previews today's Fate Lot (UTC day): the birth every player who draws it gets. Public: no account.
+	GetDailyLot(context.Context, *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error)
+	// "What if": the three answers of the Life in progress (or just ended) that moved it most, each with the card's
+	// other choices; BranchSoul replays the Soul up to one of them, answers it otherwise and saves that as a new Soul.
+	GetTurningPoints(context.Context, *connect.Request[v1.GetTurningPointsRequest]) (*connect.Response[v1.GetTurningPointsResponse], error)
+	BranchSoul(context.Context, *connect.Request[v1.BranchSoulRequest]) (*connect.Response[v1.StartLifeResponse], error)
+	// The Cohort Chronicle: anonymous figures of other players' finished Lives born in the same Territory and decade.
+	GetCohort(context.Context, *connect.Request[v1.GetCohortRequest]) (*connect.Response[v1.GetCohortResponse], error)
+	// Whether this account's closed Souls count in other players' cohorts (counted by default).
+	GetCohortPrivacy(context.Context, *connect.Request[v1.GetCohortPrivacyRequest]) (*connect.Response[v1.CohortPrivacy], error)
+	SetCohortPrivacy(context.Context, *connect.Request[v1.CohortPrivacy]) (*connect.Response[v1.CohortPrivacy], error)
 }
 
 // NewLifeServiceClient constructs a client for the cestlavie.v1.LifeService service. By default, it
@@ -216,6 +252,54 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("GetHelpLines")),
 			connect.WithClientOptions(opts...),
 		),
+		getImprintBook: connect.NewClient[v1.GetImprintBookRequest, v1.GetImprintBookResponse](
+			httpClient,
+			baseURL+LifeServiceGetImprintBookProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetImprintBook")),
+			connect.WithClientOptions(opts...),
+		),
+		getCycleMap: connect.NewClient[v1.GetCycleMapRequest, v1.GetCycleMapResponse](
+			httpClient,
+			baseURL+LifeServiceGetCycleMapProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetCycleMap")),
+			connect.WithClientOptions(opts...),
+		),
+		getDailyLot: connect.NewClient[v1.GetDailyLotRequest, v1.GetDailyLotResponse](
+			httpClient,
+			baseURL+LifeServiceGetDailyLotProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetDailyLot")),
+			connect.WithClientOptions(opts...),
+		),
+		getTurningPoints: connect.NewClient[v1.GetTurningPointsRequest, v1.GetTurningPointsResponse](
+			httpClient,
+			baseURL+LifeServiceGetTurningPointsProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetTurningPoints")),
+			connect.WithClientOptions(opts...),
+		),
+		branchSoul: connect.NewClient[v1.BranchSoulRequest, v1.StartLifeResponse](
+			httpClient,
+			baseURL+LifeServiceBranchSoulProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("BranchSoul")),
+			connect.WithClientOptions(opts...),
+		),
+		getCohort: connect.NewClient[v1.GetCohortRequest, v1.GetCohortResponse](
+			httpClient,
+			baseURL+LifeServiceGetCohortProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetCohort")),
+			connect.WithClientOptions(opts...),
+		),
+		getCohortPrivacy: connect.NewClient[v1.GetCohortPrivacyRequest, v1.CohortPrivacy](
+			httpClient,
+			baseURL+LifeServiceGetCohortPrivacyProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetCohortPrivacy")),
+			connect.WithClientOptions(opts...),
+		),
+		setCohortPrivacy: connect.NewClient[v1.CohortPrivacy, v1.CohortPrivacy](
+			httpClient,
+			baseURL+LifeServiceSetCohortPrivacyProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("SetCohortPrivacy")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -237,6 +321,14 @@ type lifeServiceClient struct {
 	getSharedLife    *connect.Client[v1.GetSharedLifeRequest, v1.GetSharedLifeResponse]
 	replaySharedLife *connect.Client[v1.ReplaySharedLifeRequest, v1.StartLifeResponse]
 	getHelpLines     *connect.Client[v1.GetHelpLinesRequest, v1.GetHelpLinesResponse]
+	getImprintBook   *connect.Client[v1.GetImprintBookRequest, v1.GetImprintBookResponse]
+	getCycleMap      *connect.Client[v1.GetCycleMapRequest, v1.GetCycleMapResponse]
+	getDailyLot      *connect.Client[v1.GetDailyLotRequest, v1.GetDailyLotResponse]
+	getTurningPoints *connect.Client[v1.GetTurningPointsRequest, v1.GetTurningPointsResponse]
+	branchSoul       *connect.Client[v1.BranchSoulRequest, v1.StartLifeResponse]
+	getCohort        *connect.Client[v1.GetCohortRequest, v1.GetCohortResponse]
+	getCohortPrivacy *connect.Client[v1.GetCohortPrivacyRequest, v1.CohortPrivacy]
+	setCohortPrivacy *connect.Client[v1.CohortPrivacy, v1.CohortPrivacy]
 }
 
 // CreateGuestSoul calls cestlavie.v1.LifeService.CreateGuestSoul.
@@ -319,6 +411,46 @@ func (c *lifeServiceClient) GetHelpLines(ctx context.Context, req *connect.Reque
 	return c.getHelpLines.CallUnary(ctx, req)
 }
 
+// GetImprintBook calls cestlavie.v1.LifeService.GetImprintBook.
+func (c *lifeServiceClient) GetImprintBook(ctx context.Context, req *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error) {
+	return c.getImprintBook.CallUnary(ctx, req)
+}
+
+// GetCycleMap calls cestlavie.v1.LifeService.GetCycleMap.
+func (c *lifeServiceClient) GetCycleMap(ctx context.Context, req *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error) {
+	return c.getCycleMap.CallUnary(ctx, req)
+}
+
+// GetDailyLot calls cestlavie.v1.LifeService.GetDailyLot.
+func (c *lifeServiceClient) GetDailyLot(ctx context.Context, req *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error) {
+	return c.getDailyLot.CallUnary(ctx, req)
+}
+
+// GetTurningPoints calls cestlavie.v1.LifeService.GetTurningPoints.
+func (c *lifeServiceClient) GetTurningPoints(ctx context.Context, req *connect.Request[v1.GetTurningPointsRequest]) (*connect.Response[v1.GetTurningPointsResponse], error) {
+	return c.getTurningPoints.CallUnary(ctx, req)
+}
+
+// BranchSoul calls cestlavie.v1.LifeService.BranchSoul.
+func (c *lifeServiceClient) BranchSoul(ctx context.Context, req *connect.Request[v1.BranchSoulRequest]) (*connect.Response[v1.StartLifeResponse], error) {
+	return c.branchSoul.CallUnary(ctx, req)
+}
+
+// GetCohort calls cestlavie.v1.LifeService.GetCohort.
+func (c *lifeServiceClient) GetCohort(ctx context.Context, req *connect.Request[v1.GetCohortRequest]) (*connect.Response[v1.GetCohortResponse], error) {
+	return c.getCohort.CallUnary(ctx, req)
+}
+
+// GetCohortPrivacy calls cestlavie.v1.LifeService.GetCohortPrivacy.
+func (c *lifeServiceClient) GetCohortPrivacy(ctx context.Context, req *connect.Request[v1.GetCohortPrivacyRequest]) (*connect.Response[v1.CohortPrivacy], error) {
+	return c.getCohortPrivacy.CallUnary(ctx, req)
+}
+
+// SetCohortPrivacy calls cestlavie.v1.LifeService.SetCohortPrivacy.
+func (c *lifeServiceClient) SetCohortPrivacy(ctx context.Context, req *connect.Request[v1.CohortPrivacy]) (*connect.Response[v1.CohortPrivacy], error) {
+	return c.setCohortPrivacy.CallUnary(ctx, req)
+}
+
 // LifeServiceHandler is an implementation of the cestlavie.v1.LifeService service.
 type LifeServiceHandler interface {
 	CreateGuestSoul(context.Context, *connect.Request[v1.CreateGuestSoulRequest]) (*connect.Response[v1.CreateGuestSoulResponse], error)
@@ -353,6 +485,22 @@ type LifeServiceHandler interface {
 	// GetHelpLines returns the help lines for a Territory (and the general ones) and which heavy tags show the box.
 	// Public: static content, no account needed.
 	GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error)
+	// The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
+	GetImprintBook(context.Context, *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error)
+	// The Cycle map: where one Soul (life_id) or every Soul of the account (empty life_id) has been born, which Faiths
+	// it lived and which Realms it reached, and the rarest birthplace not yet met. Read from saved rows, no replay.
+	GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error)
+	// GetDailyLot previews today's Fate Lot (UTC day): the birth every player who draws it gets. Public: no account.
+	GetDailyLot(context.Context, *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error)
+	// "What if": the three answers of the Life in progress (or just ended) that moved it most, each with the card's
+	// other choices; BranchSoul replays the Soul up to one of them, answers it otherwise and saves that as a new Soul.
+	GetTurningPoints(context.Context, *connect.Request[v1.GetTurningPointsRequest]) (*connect.Response[v1.GetTurningPointsResponse], error)
+	BranchSoul(context.Context, *connect.Request[v1.BranchSoulRequest]) (*connect.Response[v1.StartLifeResponse], error)
+	// The Cohort Chronicle: anonymous figures of other players' finished Lives born in the same Territory and decade.
+	GetCohort(context.Context, *connect.Request[v1.GetCohortRequest]) (*connect.Response[v1.GetCohortResponse], error)
+	// Whether this account's closed Souls count in other players' cohorts (counted by default).
+	GetCohortPrivacy(context.Context, *connect.Request[v1.GetCohortPrivacyRequest]) (*connect.Response[v1.CohortPrivacy], error)
+	SetCohortPrivacy(context.Context, *connect.Request[v1.CohortPrivacy]) (*connect.Response[v1.CohortPrivacy], error)
 }
 
 // NewLifeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -458,6 +606,54 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("GetHelpLines")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceGetImprintBookHandler := connect.NewUnaryHandler(
+		LifeServiceGetImprintBookProcedure,
+		svc.GetImprintBook,
+		connect.WithSchema(lifeServiceMethods.ByName("GetImprintBook")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceGetCycleMapHandler := connect.NewUnaryHandler(
+		LifeServiceGetCycleMapProcedure,
+		svc.GetCycleMap,
+		connect.WithSchema(lifeServiceMethods.ByName("GetCycleMap")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceGetDailyLotHandler := connect.NewUnaryHandler(
+		LifeServiceGetDailyLotProcedure,
+		svc.GetDailyLot,
+		connect.WithSchema(lifeServiceMethods.ByName("GetDailyLot")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceGetTurningPointsHandler := connect.NewUnaryHandler(
+		LifeServiceGetTurningPointsProcedure,
+		svc.GetTurningPoints,
+		connect.WithSchema(lifeServiceMethods.ByName("GetTurningPoints")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceBranchSoulHandler := connect.NewUnaryHandler(
+		LifeServiceBranchSoulProcedure,
+		svc.BranchSoul,
+		connect.WithSchema(lifeServiceMethods.ByName("BranchSoul")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceGetCohortHandler := connect.NewUnaryHandler(
+		LifeServiceGetCohortProcedure,
+		svc.GetCohort,
+		connect.WithSchema(lifeServiceMethods.ByName("GetCohort")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceGetCohortPrivacyHandler := connect.NewUnaryHandler(
+		LifeServiceGetCohortPrivacyProcedure,
+		svc.GetCohortPrivacy,
+		connect.WithSchema(lifeServiceMethods.ByName("GetCohortPrivacy")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceSetCohortPrivacyHandler := connect.NewUnaryHandler(
+		LifeServiceSetCohortPrivacyProcedure,
+		svc.SetCohortPrivacy,
+		connect.WithSchema(lifeServiceMethods.ByName("SetCohortPrivacy")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cestlavie.v1.LifeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case LifeServiceCreateGuestSoulProcedure:
@@ -492,6 +688,22 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceReplaySharedLifeHandler.ServeHTTP(w, r)
 		case LifeServiceGetHelpLinesProcedure:
 			lifeServiceGetHelpLinesHandler.ServeHTTP(w, r)
+		case LifeServiceGetImprintBookProcedure:
+			lifeServiceGetImprintBookHandler.ServeHTTP(w, r)
+		case LifeServiceGetCycleMapProcedure:
+			lifeServiceGetCycleMapHandler.ServeHTTP(w, r)
+		case LifeServiceGetDailyLotProcedure:
+			lifeServiceGetDailyLotHandler.ServeHTTP(w, r)
+		case LifeServiceGetTurningPointsProcedure:
+			lifeServiceGetTurningPointsHandler.ServeHTTP(w, r)
+		case LifeServiceBranchSoulProcedure:
+			lifeServiceBranchSoulHandler.ServeHTTP(w, r)
+		case LifeServiceGetCohortProcedure:
+			lifeServiceGetCohortHandler.ServeHTTP(w, r)
+		case LifeServiceGetCohortPrivacyProcedure:
+			lifeServiceGetCohortPrivacyHandler.ServeHTTP(w, r)
+		case LifeServiceSetCohortPrivacyProcedure:
+			lifeServiceSetCohortPrivacyHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -563,4 +775,36 @@ func (UnimplementedLifeServiceHandler) ReplaySharedLife(context.Context, *connec
 
 func (UnimplementedLifeServiceHandler) GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetHelpLines is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetImprintBook(context.Context, *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetImprintBook is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetCycleMap is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetDailyLot(context.Context, *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetDailyLot is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetTurningPoints(context.Context, *connect.Request[v1.GetTurningPointsRequest]) (*connect.Response[v1.GetTurningPointsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetTurningPoints is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) BranchSoul(context.Context, *connect.Request[v1.BranchSoulRequest]) (*connect.Response[v1.StartLifeResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.BranchSoul is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetCohort(context.Context, *connect.Request[v1.GetCohortRequest]) (*connect.Response[v1.GetCohortResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetCohort is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetCohortPrivacy(context.Context, *connect.Request[v1.GetCohortPrivacyRequest]) (*connect.Response[v1.CohortPrivacy], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetCohortPrivacy is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) SetCohortPrivacy(context.Context, *connect.Request[v1.CohortPrivacy]) (*connect.Response[v1.CohortPrivacy], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.SetCohortPrivacy is not implemented"))
 }

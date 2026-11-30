@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -35,14 +36,22 @@ type InvestmentView struct {
 type BusinessHolding struct {
 	ID, Title  string
 	Dark       bool
-	Size       int
-	Staff      int
+	Scale      float64 // 1 is a one-person shop; it grows and shrinks by factors (ADR 0021)
+	Staff      int     // derived from Scale
 	Years      int
 	Value      float64
 	LastProfit float64
 	Pledged    float64 // a loan pledged on the business
-	Stage      string  // the name of its size: a small shop, a company, a leading firm
+	Stage      string  // the name of its Scale band: a small shop, a company, a group
 	Tone       string  // "good" or "hard" after a year of either, else ""
+	Trouble    bool    // a failed closure roll last year: a second one in a row closes the business
+	// OwnerShare is the part the Life owns (1 until a Funding round); Value is that part of the Valuation, the whole
+	// business's worth (ADR 0021). Fund is the investors' money still in the business.
+	OwnerShare float64
+	Valuation  float64
+	Fund       float64
+	Venture    bool // a Venture: it can leap in Scale and take Funding rounds
+	Managed    bool // a hired manager runs it
 	Actions    []BusinessAction
 }
 
@@ -95,16 +104,19 @@ type SpendOption struct {
 	// the player for a second press (content `confirm`).
 	Shortfall float64
 	Confirm   bool
+	Locked    string // why a row that cannot be used now is shown locked (the plan row at the business cap)
 }
 
 type investment struct {
 	lifestyle       map[string]string // group id -> chosen option id
+	idleNudged      int               // the year the idle-savings line was last given
 	auto            map[string]bool   // spend id -> switched on
 	autoLast        map[string]int    // spend id -> the year it last fired
 	tradeYears      map[string]int    // Occupation id -> years held
 	offerLoan       bool              // the business being offered is paid with a loan
 	ownedAssets     map[string]bool
 	ownedBusinesses map[string]bool
+	pastBusinesses  map[string]int // business type id -> years the Life owned one that is gone (closed, sold, seized)
 	assets          []ownedAsset
 	businesses      []ownedBusiness
 	hobbies         []HobbyHolding
@@ -119,12 +131,30 @@ type investment struct {
 type ownedAsset struct {
 	def   content.Asset
 	value float64
+	terr  *content.Territory // where it stands: land and buildings keep that place's prices after an emigration
+}
+
+// assetMedian is the median income of the place an asset stands in this year (the Life's own when it lives there).
+func (l *Life) assetMedian(a *ownedAsset) float64 {
+	if a.terr == nil || a.terr == l.terr {
+		return l.market.medianIncome
+	}
+	return economyAt(a.terr, l.year, l.worldLine).market().medianIncome
 }
 
 type ownedBusiness struct {
-	def       content.Business
-	stake     float64
-	lossYears int
+	def        content.Business
+	book       float64 // the money put into it and not taken out: the floor of its valuation
+	avgProfit  float64 // the smoothed yearly profit (real money) its valuation reads
+	lossYears  int
+	scaledYear int     // the year of its last Mở rộng or Thu hẹp (0: never)
+	expandCost float64 // what the last Mở rộng cost, given back in part by a closure the year after
+	braced     bool    // shrunk since the last closure roll: that roll is milder
+	roundMark  float64 // the post-money value of its last Funding round, losing venture.round_decay a year
+	famed      bool    // its founder has had the Renown of business_rules.founder
+	// terr is where a business left behind under a manager stands after its owner moved away (nil: the Life's own
+	// Territory): it keeps that market's incomes and prices.
+	terr *content.Territory
 	BusinessHolding
 }
 
@@ -187,6 +217,7 @@ func (l *Life) investmentOptions() []SpendOption {
 		if def.Available(env) && !l.ownsAsset(def.ID) {
 			price := def.PriceAt(l.market.medianIncome)
 			o := add("asset", def.ID, def.Title, price, false, "", l.money.Savings >= price, def.Effects)
+			o.Hint = assetHint(def)
 			if def.Credit && lender != nil {
 				// "Buy outright" and "on credit" are variants of one row.
 				o.Group, o.GroupTitle, o.GroupText, o.Variant = "asset_"+def.ID, def.Title, "Mua đứt hoặc trả dần theo khoản vay.", "mua đứt"
@@ -195,11 +226,30 @@ func (l *Life) investmentOptions() []SpendOption {
 			}
 		}
 	}
+	// Each asset held can be sold back at the content's rate (the row asks twice, like a business sale).
+	for _, holding := range l.investment.assets {
+		title := strings.ReplaceAll(c.AssetSale.Title, "{asset}", strings.ToLower(holding.def.Title))
+		add("sellasset", holding.def.ID, title, holding.value*c.AssetSale.Rate, false, "", true, content.Effects{})
+	}
 	for _, def := range c.Spends {
 		taken := def.JobSearch && l.searchedIn(env.Year)
-		if def.Available(env) && (taken || l.canSpend(def)) {
+		// The plan row of a new business stays, locked with its reason, while the Life holds all it can.
+		full := def.Plan != nil && def.Plan.Event == content.BusinessOfferID && len(l.investment.businesses) >= c.BusinessRules.MaxStakes
+		why := ""
+		if def.Available(env) {
+			why = def.LockedBy(env)
+		}
+		if def.Available(env) && (taken || full || why != "" || l.canSpend(def)) {
 			price := def.Price * l.market.medianIncome
-			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, l.money.Savings >= price && !taken, def.Effects)
+			cash := l.spendCash(def)
+			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, cash >= price && !taken && !full && why == "", def.Effects)
+			if why != "" {
+				o.Locked = why
+			} else if full {
+				o.Locked = c.BusinessRules.Locked.StakesFull
+			} else if !o.Affordable && !taken {
+				o.Shortfall = max(0, price-max(0, cash)) // short of the household's money for a spend asked of the parents
+			}
 			o.Hint, o.Plan, o.JobSearch, o.Taken, o.Confirm = def.Hint, def.Plan != nil, def.JobSearch, taken, def.Confirm
 			if def.Group != "" {
 				for _, g := range c.SpendGroups {
@@ -250,7 +300,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 			if price > l.money.Savings {
 				break
 			}
-			l.investment.assets = append(l.investment.assets, ownedAsset{def, price})
+			l.investment.assets = append(l.investment.assets, ownedAsset{def, price, l.terr})
 			if l.investment.ownedAssets == nil {
 				l.investment.ownedAssets = make(map[string]bool)
 			}
@@ -258,7 +308,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 			l.investment.value += price
 			l.changeMoney(0)
 			l.refreshInvestmentYear()
-			return []Entry{{EventID: action, Title: def.Title, Text: "Việc mua bán đã xong.", MoneyChange: -price}}, nil
+			return []Entry{{EventID: action, Title: def.Title, Text: "Bạn mua " + strings.ToLower(def.Title) + ".", MoneyChange: -price}}, nil
 		}
 	case "business":
 		for _, def := range l.c.Investment.Businesses {
@@ -272,6 +322,10 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 		if l.businessIndex(id) >= 0 {
 			return l.chooseBusiness(action, "sell."+id)
 		}
+	case "sellasset":
+		if i := slices.IndexFunc(l.investment.assets, func(a ownedAsset) bool { return a.def.ID == id }); i >= 0 {
+			return []Entry{l.sellAsset(action, i)}, nil
+		}
 	case "assetcredit":
 		for _, def := range l.c.Investment.Assets {
 			lender := l.businessLender()
@@ -281,7 +335,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 			price := def.PriceAt(l.market.medianIncome)
 			l.money.Debt = price
 			l.loan = l.newLoan(lender, l.money.Year+l.c.Life.Debt.Term)
-			l.investment.assets = append(l.investment.assets, ownedAsset{def, price})
+			l.investment.assets = append(l.investment.assets, ownedAsset{def, price, l.terr})
 			if l.investment.ownedAssets == nil {
 				l.investment.ownedAssets = make(map[string]bool)
 			}
@@ -299,7 +353,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 		return l.toggleAuto(action, id)
 	case "spend":
 		for _, def := range l.c.Investment.Spends {
-			if def.ID == id && def.Available(l.investmentEnv()) && l.canSpend(def) && def.Price*l.market.medianIncome <= l.money.Savings {
+			if env := l.investmentEnv(); def.ID == id && def.Available(env) && def.LockedBy(env) == "" && l.canSpend(def) && def.Price*l.market.medianIncome <= l.spendCash(def) {
 				return []Entry{l.takeSpend(action, def)}, nil
 			}
 		}
@@ -341,6 +395,17 @@ func (l *Life) businessLender() *content.Lender {
 	debt := l.c.Life.Debt
 	if debt == nil || l.money.Debt != 0 || l.pendingDebt != "" || l.locked(l.money.Year) {
 		return nil
+	}
+	// A pledge goes to the cheapest secured lender of the year (a bank from 1880): a mortgage on an office tower is
+	// not a loan from the family (2026-11-30 playtest).
+	var pick *content.Lender
+	for i := range debt.Lenders {
+		if lender := &debt.Lenders[i]; lender.Secured && lenderInYear(*lender, l.money.Year) && (pick == nil || lender.Rate < pick.Rate) {
+			pick = lender
+		}
+	}
+	if pick != nil {
+		return pick
 	}
 	for i := range debt.Lenders {
 		if lenderInYear(debt.Lenders[i], l.money.Year) {
@@ -423,7 +488,25 @@ func (l *Life) answerInvestment(action, kind, answer string) ([]Entry, error) {
 	return nil, fmt.Errorf("unknown Business %q", target)
 }
 
+// excludedNow reports whether a spend taken this year excludes def, or def excludes one taken this year.
+func (l *Life) excludedNow(def content.Spend) bool {
+	for _, id := range def.Excludes {
+		if l.investment.spent[id] > 0 {
+			return true
+		}
+	}
+	for _, other := range l.c.Investment.Spends {
+		if l.investment.spent[other.ID] > 0 && slices.Contains(other.Excludes, def.ID) {
+			return true
+		}
+	}
+	return false
+}
+
 func (l *Life) canSpend(def content.Spend) bool {
+	if !def.OpenIn(l.confinement()) {
+		return false
+	}
 	if def.JobSearch && !l.canSearchWork(l.money.Year) {
 		return false
 	}
@@ -435,6 +518,9 @@ func (l *Life) canSpend(def content.Spend) bool {
 		return false
 	}
 	if def.MaxPerYear > 0 && l.investment.spentYear == l.money.Year && l.investment.spent[def.ID] >= def.MaxPerYear {
+		return false
+	}
+	if l.investment.spentYear == l.money.Year && l.excludedNow(def) {
 		return false
 	}
 	if def.Hobby != "" {
@@ -464,6 +550,11 @@ func (l *Life) applySpend(action string, def content.Spend) Entry {
 	}
 	l.investment.spent[def.ID]++
 	entry := Entry{EventID: action, Title: def.Title, Text: def.Text, MoneyChange: (def.Effects.Money - def.Price) * l.market.medianIncome}
+	if def.Household && l.atHome() {
+		// The parents pay: the price leaves the household, not the Life's own money.
+		l.payFromHousehold(def.Price * l.market.medianIncome)
+		entry.MoneyChange = def.Effects.Money * l.market.medianIncome
+	}
 	l.changeMoney(entry.MoneyChange)
 	for _, stat := range sortedKeys(def.Effects.Stats) {
 		delta := def.Effects.Stats[stat]
@@ -481,9 +572,9 @@ func (l *Life) applySpend(action string, def content.Spend) Entry {
 	}
 	l.moveTo(def.MoveTo, l.money.Year, &entry)
 	l.moveWithin(def.Residence, &entry)
-	l.schedule(def.Plan, l.money.Year)
+	l.schedule(def.Plan, l.money.Year, "")
 	if def.JobSearch {
-		l.jobSearchYear = l.money.Year
+		l.jobSearchYear, l.jobSearchFrom = l.money.Year, l.jobID()
 	}
 	return entry
 }
@@ -515,6 +606,10 @@ func (l *Life) takeHabit(id string) {
 
 func (l *Life) removeBusiness(i int) {
 	value := l.investment.businesses[i].Value
+	if l.investment.pastBusinesses == nil {
+		l.investment.pastBusinesses = map[string]int{}
+	}
+	l.investment.pastBusinesses[l.investment.businesses[i].ID] += max(1, l.investment.businesses[i].Years)
 	delete(l.investment.ownedBusinesses, l.investment.businesses[i].ID)
 	l.investment.value -= value
 	l.investment.businesses = slices.Delete(l.investment.businesses, i, i+1)
@@ -573,9 +668,22 @@ func (l *Life) advanceInvestments() []Entry {
 	entries := l.advanceAutos()
 	entries = append(entries, l.advanceLifestyle()...)
 	l.applyFactUpkeep()
-	for _, asset := range inv.assets {
-		// RealUpkeep is in real money already; relative upkeep scales with the median income.
-		l.money.YearlyIncome += (asset.def.Yield-asset.def.Upkeep+asset.def.Effects.Money)*median - asset.def.RealUpkeep
+	for i := range inv.assets {
+		if a := &inv.assets[i]; a.def.Appreciates && a.def.RealPrice == 0 && median > 0 {
+			if delta := a.def.Price*l.assetMedian(a) - a.value; delta != 0 { // the asset's worth follows incomes; the cash stays
+				a.value += delta
+				inv.value += delta
+				l.changeMoney(delta)
+			}
+		}
+	}
+	if e, ok := l.idleSavingsNudge(); ok {
+		entries = append(entries, e)
+	}
+	for i := range inv.assets {
+		// RealUpkeep is in real money already; relative upkeep and rent scale with the median income of the place.
+		asset := &inv.assets[i]
+		l.money.YearlyIncome += (asset.def.Yield-asset.def.Upkeep+asset.def.Effects.Money)*l.assetMedian(asset) - asset.def.RealUpkeep
 		for stat, delta := range asset.def.Effects.Stats {
 			l.apply(stat, delta)
 		}
@@ -609,4 +717,46 @@ func (l *Life) advanceInvestments() []Entry {
 		l.updateIncomeRank()
 	}
 	return entries
+}
+
+// sellAsset sells the held asset at index i at the content's rate: it leaves the books at its value and comes back as
+// cash at the sale price, so the Money change is the loss on the sale.
+func (l *Life) sellAsset(action string, i int) Entry {
+	asset := l.investment.assets[i]
+	sale := l.c.Investment.AssetSale
+	l.investment.assets = slices.Delete(l.investment.assets, i, i+1)
+	delete(l.investment.ownedAssets, asset.def.ID)
+	l.investment.value -= asset.value
+	price := asset.value * sale.Rate
+	l.changeMoney(price - asset.value)
+	l.refreshInvestmentYear()
+	name := strings.ToLower(asset.def.Title)
+	return Entry{EventID: action, Title: strings.ReplaceAll(sale.Title, "{asset}", name),
+		Text: strings.ReplaceAll(sale.Text, "{asset}", name), MoneyChange: price - asset.value}
+}
+
+// assetHint is the line under an asset row: what it brings or costs a year against its price, and what it is for.
+func assetHint(def content.Asset) string {
+	price, net := def.Price, def.Yield-def.Upkeep
+	if def.RealPrice > 0 {
+		price, net = def.RealPrice, -def.RealUpkeep
+	}
+	var parts []string
+	if pct := int(math.Round(math.Abs(net) / price * 100)); price > 0 {
+		switch {
+		case net > 0 && pct > 0:
+			parts = append(parts, fmt.Sprintf("Mỗi năm thu về khoảng %d%% giá mua, đã trừ chi phí giữ.", pct))
+		case net < 0 && pct > 0:
+			parts = append(parts, fmt.Sprintf("Không sinh lời, mỗi năm tốn khoảng %d%% giá mua để giữ.", pct))
+		case def.Yield == 0:
+			parts = append(parts, "Không sinh lời.")
+		}
+	}
+	if def.Transport != "" {
+		parts = append(parts, "Dùng để đi lại.")
+	}
+	if def.Hint != "" {
+		parts = append(parts, def.Hint)
+	}
+	return strings.Join(parts, " ")
 }

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schema/moments.schema.json
 # Generic adult Moments (ages 25-59). Draft: only a human approves.
 - {id: m_adult_work_day, status: reviewed, ages: [25, 59], tone: plain, weight: 3, when: 'occupation != ""', text: "Một ngày làm việc như mọi ngày. Đến chiều bạn mệt, nhưng thứ mệt đó quen thuộc, gần như dễ chịu."}
-- {id: m_adult_good_harvest, status: reviewed, ages: [25, 59], tone: good, weight: 2, effects: {money: 0.04}, text: "Năm nay làm ăn thuận lợi, mùa nào cũng đầy hơn năm trước. Bạn ngủ ngon giấc, cả nhà cũng no ấm hơn."}
+- {id: m_adult_good_harvest, status: reviewed, ages: [25, 59], tone: good, weight: 2, when: 'residence == "rural" && (occupation != "" || len(businesses) > 0)', effects: {money: 0.04}, text: "Năm nay làm ăn thuận lợi, mùa nào cũng đầy hơn năm trước. Bạn ngủ ngon giấc, cả nhà cũng no ấm hơn."}
 - {id: m_adult_good_sale, status: reviewed, ages: [25, 59], tone: good, when: 'occupation != ""', effects: {money: 0.03}, text: "Bạn bán được mối hàng ngoài dự tính. Tối đó mâm cơm có thêm thịt, cả nhà chuyện trò rôm rả hơn hẳn."}
 - {id: m_adult_bad_season, status: reviewed, ages: [25, 59], tone: hard, weight: 3, effects: {money: -0.04}, text: "Mùa này kém. Bạn tính đi tính lại những khoản phải chi mà con số không chịu khác đi."}
 - {id: m_adult_month_end, status: reviewed, ages: [25, 59], tone: hard, weight: 3, when: 'wealth < 50', effects: {happiness: -1}, text: "Cuối tháng, tiền trong nhà chỉ còn đủ cho vài bữa. Bạn mở chiếc hộp đựng tiền, rồi lại đóng."}

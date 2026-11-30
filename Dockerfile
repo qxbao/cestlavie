@@ -16,7 +16,8 @@ COPY server/ ./
 COPY content/ ./assets/content/
 COPY --from=web /src/dist ./assets/web/
 ARG TARGETOS TARGETARCH
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -o /out/server ./cmd/server
+# fmahash=qn: no fused multiply-add, so the arm64 server replays a Soul to the same bits as the amd64 tests (Makefile).
+RUN CGO_ENABLED=0 GOCOMPILEDEBUG=fmahash=qn GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -o /out/server ./cmd/server
 
 FROM alpine:3.23
 WORKDIR /app

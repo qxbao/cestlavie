@@ -9,12 +9,45 @@ cycle:
     # great-grandchildren); the generations after are forgotten.
     yield: [3, 2, 1]
     # Worship, prayers and masses: how much each Faith's rites feed its dead (percent, absent = 100).
-    faith_percent: { buddhist: 120, folk: 130, hindu: 115, christian: 110, muslim: 110, jewish: 110 }
+    faith_percent: { buddhist: 120, folk: 130, hindu: 115, christian: 110, muslim: 110, jewish: 110, shinto: 125 }
     starve_drain: 1
     starve_every: 4
-    extinct: Dòng dõi bạn đã đứt đoạn, không còn ai thắp một nén hương cho bạn.
+    extinct: Không còn con cháu nào nhớ đến bạn trong ngày giỗ hay trong lời cầu nguyện.
     forgotten: Con cháu bạn vẫn còn đó, nhưng chẳng ai nhớ đến tên bạn nữa. Bàn thờ nguội lạnh.
-    starving: Bụng đói cồn cào, chẳng còn lễ vật nào dâng lên. Linh hồn bạn bắt đầu héo mòn.
+    starving: Không còn ai tưởng nhớ hay dâng lễ cho bạn. Tiền bạc nơi này không thay được tấm lòng người thân, linh hồn bạn bắt đầu héo mòn.
+    panel: Không còn con cháu nào cúng giỗ, tưởng nhớ bạn. Linh hồn đang đói khát.
+    # The defaults above speak of ancestor worship (the Underworld). Each other Cosmology names its own rites.
+    cosmologies:
+      christianity:
+        extinct: Không còn con cháu nào thắp nến hay xin lễ cầu hồn cho bạn nữa.
+        forgotten: Con cháu bạn vẫn còn đó, nhưng chẳng ai nhắc tên bạn trong lời kinh nữa.
+        starving: Không còn lời cầu nguyện nào dâng lên cho bạn. Ánh sáng quanh bạn nhạt dần.
+        panel: Không còn ai cầu nguyện cho bạn. Linh hồn bạn đang nhạt dần.
+      islam:
+        extinct: Không còn con cháu nào đọc kinh hay làm việc thiện để hồi hướng cho bạn nữa.
+        forgotten: Con cháu bạn vẫn còn đó, nhưng chẳng ai nhắc tên bạn trong lời cầu xin nữa.
+        starving: Không còn lời cầu xin nào gửi lên cho bạn. Sức lực nơi này vơi dần.
+        panel: Không còn ai cầu xin cho bạn. Linh hồn bạn đang vơi dần.
+      norse:
+        extinct: Không còn con cháu nào nâng cốc nhắc tên bạn nữa.
+        forgotten: Con cháu bạn vẫn còn đó, nhưng chẳng ai kể chuyện về bạn bên bếp lửa nữa.
+        starving: Tên bạn không còn được nhắc đến ở trần gian. Sức lực bạn mòn dần.
+        panel: Không còn ai nâng cốc nhắc tên bạn. Sức lực bạn đang mòn dần.
+      hindu:
+        extinct: Không còn con cháu nào làm lễ dâng cơm cho bạn nữa.
+        forgotten: Con cháu bạn vẫn còn đó, nhưng chẳng ai làm lễ tưởng nhớ bạn nữa.
+        starving: Không còn lễ vật nào dâng lên cho bạn. Linh hồn bạn đói lả.
+        panel: Không còn ai làm lễ dâng cơm cho bạn. Linh hồn đang đói khát.
+      judaism:
+        extinct: Không còn ai trong dòng họ đọc kinh Kaddish cho bạn nữa.
+        forgotten: Con cháu bạn vẫn còn đó, nhưng chẳng ai thắp nến ngày giỗ cho bạn nữa.
+        starving: Không còn lời kinh nào đọc lên cho bạn. Linh hồn bạn nhạt dần.
+        panel: Không còn ai đọc kinh tưởng nhớ bạn. Linh hồn bạn đang nhạt dần.
+      shinto:
+        extinct: Không còn con cháu nào dâng lễ và vỗ tay khấn gọi bạn trước bàn thờ nữa.
+        forgotten: Con cháu bạn vẫn còn đó, nhưng chẳng ai mời bạn về trong mùa lễ đón tổ tiên nữa.
+        starving: Không còn lễ vật nào dâng lên cho bạn. Linh hồn bạn mờ dần.
+        panel: Không còn ai dâng lễ cho bạn. Linh hồn bạn đang mờ dần.
   lineage:
     marry_age: [18, 32]
     marry_chance: 0.22
@@ -28,7 +61,7 @@ cycle:
     name: Dõi theo người sống
     group: Dương gian
     summary: Dùng phụng tự để phù hộ hoặc quấy nhiễu người còn sống.
-    locked: Cần đủ phụng tự và còn người thân ở dương gian
+    locked: Cần Phụng tự từ {n} trở lên (con cháu có cúng giỗ thì mới tích được) và còn người thân ở dương gian
     interval: 5
     title: Khói hương từ trần gian
     text: Khói hương từ trần gian bay lên nghi ngút. Qua làn khói mỏng, bạn dõi thấy người sống, mỗi người một phận.
@@ -49,7 +82,7 @@ cycle:
       id: lineage
       label: Trở về trong chính dòng họ mình
       cost_text: Cái giá là gánh nặng kỳ vọng của người thân đè lên vai từ tấm bé.
-      years: [1850, 2075]
+      years: [1850, 2150]
       start: { relations: 6, happiness: -3 }
   # The Afterlife ledger (phase 9c): passive lines of every Realm year, as in a Life. per_year weighs drawing 0, 1, 2, 3
   # Afterlife Moments (content/moments/afterlife_*.yml); the rest are system lines the engine builds from data it holds.

@@ -6,7 +6,9 @@ import { ShellMenu } from "../ShellMenu";
 import { WelcomeNote } from "../WelcomeGate";
 import { Hero } from "./Hero";
 import { Options } from "./Options";
-import { ContinueCards, LifeShelf, LoopPanels } from "./Sections";
+import { ContinueCards, LifeShelf } from "./Sections";
+import { CycleStory } from "./CycleStory";
+import { ImprintBook, useImprintBook } from "./ImprintBook";
 import { resolveStartOptions, saveLifeMinutes, type Era, type LifeMinutes, type StartOptions } from "./startOptions";
 import { landingText } from "./strings";
 import "./landing.css";
@@ -42,8 +44,9 @@ const heroTitle = [...landingText.title].map((letter, i) => (
   <span key={i} aria-hidden="true" style={{ "--c": i } as CSSProperties}>{letter}</span>
 ));
 
-/** The first screen, shown while no Life is open: a title screen over the looping pixel Cycle, then the running
- *  Souls, the options, the loop of Luân hồi and the shelf of past Lives (docs/ui-design.md §7). */
+/** The first screen, shown while no Life is open: a title screen over the looping pixel Cycle (Tùy chọn opens as a
+ *  sheet over it), then the running Souls, Luân hồi told by scrolling, the shelf of past Lives and the Imprint Book
+ *  (docs/ui-design.md §7). */
 export function Landing({ api, features, busy, error, onResume, onStart, onChronicle, lifeMinutes = 15, onLifeMinutes }: {
   api: Api; features?: GameApi; busy: boolean; error: Error | null;
   onResume: (id: string) => void; onStart: (name: string, options?: StartOptions) => void; onChronicle: () => void;
@@ -53,6 +56,11 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
   const [name, setName] = useState("");
   const [era, setEra] = useState<Era>("random");
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [imprint, setImprint] = useState("");
+  const book = useImprintBook(api);
+  // Today's Fate Lot: the same birth for every player (UTC day); the button names it before it is drawn.
+  const lot = useQuery({ queryKey: ["dailyLot"], queryFn: () => api.getDailyLot({}), retry: false, staleTime: 10 * 60_000 });
+  const pickable = (book.data?.imprints ?? []).filter((im) => im.met && im.pickable);
 
   const all = souls.data?.souls ?? [];
   // A Soul keeps the number it has in creation order, the same one the Chronicle shows.
@@ -69,56 +77,85 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
   });
   const soulBusy = busy || remove.isPending || restart.isPending;
 
-  const openOptions = () => {
-    setOptionsOpen(true);
-    requestAnimationFrame(() => document.getElementById("landing-options")?.scrollIntoView?.({ behavior: "smooth", block: "center" }));
-  };
   const chooseLength = (minutes: LifeMinutes) => {
     saveLifeMinutes(minutes);
     onLifeMinutes?.(minutes);
   };
+  // "Chơi tiếp" resumes the Soul played last that can still be played, not the one made last (a playtest of
+  // 2026-11-30 pressed where the button usually is and started a new Life when the newest Soul was outdated).
+  const latest = running.map(({ soul }) => soul).filter((soul) => !soul.outdated)
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+  const latestName = latest && (latest.name || landingText.soulOrigin(latest.territoryName, latest.birthYear));
 
   return (
-    <main className="relative w-full">
+    <main className="landing">
       <div className="floating-menu"><ShellMenu api={features} /></div>
       <form onSubmit={(event) => {
         event.preventDefault();
-        if (!busy && !full) onStart(name.trim(), resolveStartOptions(era));
+        if (!busy && !full) onStart(name.trim(), resolveStartOptions(era, "", Math.random, imprint));
       }}>
         <Hero>
           <h1 tabIndex={-1} aria-label={landingText.title} className="hero-title">{heroTitle}</h1>
-          <div className="hero-rule" aria-hidden="true" />
           <p className="hero-premise">{landingText.premise}</p>
           <div className="hero-actions">
             <button type="submit" className="btn btn-primary hero-start" disabled={busy || full}
-              aria-describedby={full ? "landing-full" : undefined}>{busy ? landingText.starting : landingText.start}</button>
-            <button type="button" className="btn btn-ghost" aria-expanded={optionsOpen} aria-controls="landing-options" onClick={openOptions}>
-              <Icon name="options" />{landingText.options.title}
+              aria-describedby={full ? "landing-full" : undefined}>
+              <span className="hero-start-label">{busy ? landingText.starting : landingText.start}</span>
             </button>
+            <div className="hero-secondary">
+              {latest && (
+                <button type="button" className="btn btn-outline hero-more" disabled={busy} onClick={() => onResume(latest.lifeId)}>
+                  <Icon name="resume" /><span className="hero-more-label">{landingText.continueLatest(latestName!)}</span>
+                </button>
+              )}
+              {lot.data && (
+                <button type="button" className="btn btn-outline hero-more" disabled={busy || full}
+                  title={landingText.lot.hint} onClick={() => onStart(name.trim(), { dailyLot: true })}>
+                  <Icon name="lot" /><span className="hero-more-label">{landingText.lot.button(lot.data.birthYear, lot.data.territoryName)}</span>
+                </button>
+              )}
+              <button type="button" className="btn btn-outline hero-more" aria-haspopup="dialog" aria-expanded={optionsOpen}
+                aria-controls="landing-options" onClick={() => setOptionsOpen(true)}>
+                <Icon name="options" />{landingText.options.title}
+              </button>
+            </div>
             <WelcomeNote />
-            {full && <p id="landing-full" className="hero-note w-full text-sm text-eggshell">{landingText.souls.full(max)}</p>}
+            {full && (
+              <p id="landing-full" className="hero-full">
+                {landingText.souls.full(max)}{" "}
+                <a href="#landing-continue" className="underline" onClick={(event) => {
+                  event.preventDefault();
+                  document.getElementById("landing-continue")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}>{landingText.souls.toList}</a>
+              </p>
+            )}
           </div>
         </Hero>
         {error && <Notice floating>{playerError(error, vi.lifeActionFailed)}</Notice>}
-        <div className="mx-auto max-w-[96rem] space-y-12 px-4 py-10 sm:px-8">
-          <ContinueCards souls={running} busy={soulBusy} max={max} onResume={onResume}
-            onRemove={(id) => remove.mutate(id)} onRestart={(id) => restart.mutate(id)} />
-          {(remove.error ?? restart.error) && (
-            <Notice floating onClose={() => { remove.reset(); restart.reset(); }}>
-              {playerError((remove.error ?? restart.error)!, landingText.souls.actionFailed)}
-            </Notice>
-          )}
-          {souls.isError && <Notice onRetry={() => void souls.refetch()}>{landingText.soulsError}</Notice>}
-          <Options open={optionsOpen} onToggle={setOptionsOpen} name={name} onName={setName} era={era} onEra={setEra}
-            minutes={lifeMinutes} onMinutes={chooseLength}
-            start={{ label: busy ? landingText.starting : landingText.start, disabled: busy || full }} />
-        </div>
+        <Options open={optionsOpen} onToggle={setOptionsOpen} name={name} onName={setName} era={era} onEra={setEra}
+          minutes={lifeMinutes} onMinutes={chooseLength} imprints={pickable} imprint={imprint} onImprint={setImprint}
+          start={{ label: busy ? landingText.starting : landingText.start, disabled: busy || full }} />
       </form>
-      <div className="mx-auto max-w-[96rem] space-y-12 px-4 pb-16 sm:px-8">
-        <LoopPanels />
-        <LifeShelf api={api} onChronicle={onChronicle} />
-        <p className="text-center text-sm text-fg-2"><a className="underline" href="/privacy.html">{landingText.privacy}</a></p>
+      <div className="land-body">
+        <ContinueCards souls={running} busy={soulBusy} max={max} onResume={onResume}
+          onRemove={(id) => remove.mutate(id)} onRestart={(id) => restart.mutate(id)} />
+        {(remove.error ?? restart.error) && (
+          <Notice floating onClose={() => { remove.reset(); restart.reset(); }}>
+            {playerError((remove.error ?? restart.error)!, landingText.souls.actionFailed)}
+          </Notice>
+        )}
+        {souls.isError && <Notice onRetry={() => void souls.refetch()}>{landingText.soulsError}</Notice>}
       </div>
+      <CycleStory />
+      <div className="land-body">
+        <LifeShelf api={api} onChronicle={onChronicle} />
+        <ImprintBook api={api} />
+      </div>
+      <footer className="land-foot">
+        <p className="land-foot-mark" aria-hidden="true">{landingText.title}</p>
+        <p>{landingText.footer}</p>
+        <p className="land-foot-links"><a href="/privacy.html">{landingText.privacy}</a><a href="/credits.html">{landingText.credits}</a></p>
+      </footer>
     </main>
   );
 }

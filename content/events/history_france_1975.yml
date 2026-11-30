@@ -447,7 +447,7 @@
   scene: [city, ledger]
   title: "Tuần làm ba mươi lăm giờ"
   text: "Luật mới rút tuần làm việc xuống 35 giờ, áp dụng trước ở các hãng lớn. Chủ xưởng hỏi bạn có chịu giãn giờ làm trong năm để đổi thêm ngày nghỉ không."
-  when: 'year >= 1998 && year <= 2000 && age >= 22 && age <= 62 && polity == "french_fifth_republic"'
+  when: 'year >= 1998 && year <= 2000 && age >= 22 && age <= 62 && polity == "french_fifth_republic" && occupation != ""'
   weight: 11
   once: true
   choices:
@@ -881,7 +881,7 @@
   scene: [western_street, night]
   title: "Người bạn gầy đi"
   text: "Một đồng nghiệp bỗng sút cân nhanh rồi xin nghỉ dài ngày. Trong xưởng râm ran tin đồn họ mắc căn bệnh AIDS đang đầy trên mặt báo; nhiều người bắt đầu né tránh."
-  when: 'year >= 1985 && year <= 1995 && age >= 20 && age <= 55 && polity == "french_fifth_republic"'
+  when: 'year >= 1985 && year <= 1995 && age >= 20 && age <= 55 && polity == "french_fifth_republic" && occupation != ""'
   weight: 11
   once: true
   choices:
@@ -906,6 +906,7 @@
           bad: true
           text: "Bạn đổi giờ ăn để khỏi gặp họ. Ít lâu sau bạn nghe tin họ đã nghỉ hẳn. Chỗ ngồi của họ trong nhà ăn bỏ trống."
           effects: { happiness: -2, relations: -2 }
+          karma: { add: betrayed_friend }
 
 - id: hist_fr_1975_condom_ad
   status: reviewed
@@ -1124,7 +1125,7 @@
   scene: [city, winter]
   title: "Những ngày không có tàu"
   text: "Cuối tháng Mười Một năm 1995, đình công ở ngành đường sắt và tàu điện ngầm phản đối cải cách bảo hiểm xã hội làm giao thông khắp nước Pháp tê liệt gần ba tuần. Nhà ga vắng tanh, đường phố kẹt cứng, người dân phải cuốc bộ hàng giờ hoặc xin đi nhờ xe; người thì ủng hộ thợ đình công, kẻ lại bực dọc vì chuyến đi bị hủy."
-  when: "year >= 1995 && year <= 1995 && age >= 8"
+  when: "year >= 1995 && year <= 1995 && age >= 8 && occupation != \"\""
   weight: 1
   choices:
     - id: share_ride

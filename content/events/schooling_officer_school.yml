@@ -1,16 +1,19 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 # Pursuit `military`: the officer school after secondary school. It plans `school_graduation_military`, which gives
 # the Credential `bachelor_military` that the Occupation `military_officer` asks for. Neutral in era and Territory.
+# A passage card (ADR 0020) for a Life on the military path: a failed medical or a "later" brings it back next year
+# while its window (to 23) holds.
 
 - id: military_officer_school_call
   status: reviewed
   title: "Trường sĩ quan mở cửa"
-  text: "Bạn vừa xong bậc trung học thì trường sĩ quan thông báo tuyển học viên. Người đi trước bảo rằng vào trường ấy là con đường thẳng nhất lên quân hàm."
+  text: "Bạn vừa xong trung học thì trường sĩ quan mở đợt tuyển học viên. Người đi trước bảo vào trường ấy là đường thẳng nhất lên quân hàm."
   when: 'age >= 17 && age <= 23 && facts.edu == "upper" && !facts.dropped_out && facts.field == "" && (sex == "male" || year >= 1940) && !in_prison && !in_service'
   pursuits: [military]
   scene: [desk, rifle]
   weight: 30
   once: true
+  salience: passage
   choices:
     - id: enrol
       label: "Nộp hồ sơ vào trường sĩ quan"
@@ -23,11 +26,12 @@
             - { when: "health >= 60", mult: 1.4, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
             - { when: "knowledge >= 45", mult: 1.3, why: "bạn có nền kiến thức vững" }
             - { when: "skills.combat >= 20", mult: 1.3, why: "bạn đã quen với kỷ luật và thể lực" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt ở vòng khám sức khỏe, đành trở về chờ dịp khác."
+          plan: { event: military_officer_school_call, in_years: 1 }
           effects: { happiness: -2 }
           odds:
             - { when: "health <= 40", mult: 2.0, why: "sức khỏe của bạn chưa đạt yêu cầu" }
@@ -36,4 +40,5 @@
       outcomes:
         - weight: 1
           text: "Bạn gác chuyện trường sĩ quan lại, tính đường khác."
+          plan: { event: military_officer_school_call, in_years: 1 }
           effects: { relations: 1 }

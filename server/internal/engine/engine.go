@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	"cestlavie/server/content"
+	"cestlavie/server/internal/fmath"
 )
 
 // Status is the state of a Life.
@@ -115,6 +116,8 @@ type ChoiceOption struct {
 	Price  float64 `json:"price,omitempty"`
 	// EndsSoul marks an option that closes the Soul (Abiding): auto mode never takes it.
 	EndsSoul bool `json:"ends_soul,omitempty"`
+	// Prospect is the person a dating, matchmaking or wedding option brings together with the Life (ADR 0023).
+	Prospect *Figure `json:"prospect,omitempty"`
 	// Offer is the job behind an option of the job board: rank, pay and the reason it is offered.
 	Offer *JobOffer `json:"offer,omitempty"`
 }
@@ -176,7 +179,8 @@ type Year struct {
 
 // Life is a running Life.
 type Life struct {
-	rec             *[]Year // the Soul's trace of played years, when it keeps one
+	imprintFx       imprintFx // what the Imprints the Soul carries do through the Life (imprints.go)
+	rec             *[]Year   // the Soul's trace of played years, when it keeps one
 	c               *content.Bundle
 	deathCause      string
 	deathLine       string
@@ -187,8 +191,14 @@ type Life struct {
 	identity        Identity
 	terr            *content.Territory
 	residenceKind   string
-	focusYears      map[string]int // adult years by the Focus that shaped them (looking back at death)
-	kindChosen      bool           // the player moved between town and country: job offers then lean to the new setting
+	disaster        *content.Disaster // the hard year where the Life lives (disaster.go), nil in a normal year
+	disasterYear    int               // the year disaster was found for
+	disasterHit     bool              // the hard year cut this Life's income
+	karma           []KarmaDebt       // the open debts of the Soul's Karma Ledger (karma.go)
+	lifeNo          int               // the number of this Life in its Soul (1 = the first)
+	riteYears       map[string]int    // the years each rite has been kept (rites.go)
+	focusYears      map[string]int    // adult years by the Focus that shaped them (looking back at death)
+	kindChosen      bool              // the player moved between town and country: job offers then lean to the new setting
 	departures      []residenceDeparture
 	faith           string  // the Faith the Life holds now (the birth Faith until a Conversion)
 	branch          string  // the denomination within it (the birth one until a Conversion)
@@ -208,12 +218,18 @@ type Life struct {
 	loan            loan
 	pendingDebt     string
 	pendingOffer    *bizOffer       // the business_offer card is on screen
+	roundDue        string          // the Venture a Funding round waits for ("" for none): shown on the next year without another card
+	roundDueYear    int             // the year it became due; it lapses after two years
+	pendingRound    *roundOffer     // the business_round card is on screen
 	boardOffered    map[string]bool // the routes the route board on screen shows (ADR 0016)
 	skills          map[string]int
 	main            string // main Pursuit id
 	second          string // secondary Pursuit id, "" if none
 	figures         []Figure
 	figDirty        bool          // the roster changed since the last Year snapshot
+	lastBetrayal    int           // the year an accomplice last turned (figures.betray_cooldown)
+	weddingWorth    float64       // the net worth at the last wedding; a divorce shares what it grew by (ADR 0023)
+	choosing        string        // the id of the choice being resolved, the key of its prospect (ADR 0023)
 	remembered      []remembrance // lines about close Figures who died, due in a later year (kin.go)
 	deeds           []Deed
 	happySum        int // sum of yearly Happiness, for the Legacy
@@ -223,6 +239,7 @@ type Life struct {
 	used            map[string]bool
 	drawTerr        string            // the Territory drawEvents was built for
 	drawEvents      []*content.Event  // the Life cards the random draw may take in drawTerr (see drawPool)
+	drawPassages    []*content.Event  // the passage cards among drawEvents, in content order
 	momentLast      map[string]int    // the Life year each Moment was last drawn (see moments.go)
 	momentSig       map[string]string // the state signature when each Moment was last drawn (repetition control)
 	seenBefore      map[string]bool   // card ids the Soul met in earlier Lives (drawn less often, see repetition.go)
@@ -240,22 +257,26 @@ type Life struct {
 	office          officeState // the Office held (ADR 0017, office.go)
 	resume          resumeRank  // the step a Life fell back to after losing a job above the lowest step (arc_hooks.go)
 	applicationYear int
-	jobSearchYear   int // the year of the last job search; its result comes the year after (jobsearch.go)
+	jobSearchYear   int    // the year of the last job search; its result comes the year after (jobsearch.go)
+	jobSearchFrom   string // the Occupation held when that search began ("" without one)
 	credentials     map[string]bool
 	credentialYear  int
 	focus           string
-	facts           map[string]string // Life facts: a flag holds "true", a fact with values its value (ADR 0012)
-	factEnvCache    map[string]any
-	careCost        careCostCache  // the care_cost env map of one Territory and year (see latelife.go)
-	factYear        map[string]int // the year each set fact last changed, for `fact_age` in the stat adaptation
-	factsDirty      bool           // the facts changed since the last Year snapshot
-	plans           []plan
-	gentle          bool            // "Bớt cảnh nặng": heavy-tagged cards and Moments are never drawn (safety.go)
-	finalYear       *Year           // the year of a death by choice, kept until the client asks for it (Soul.advance)
-	illnessSince    int             // the year the active illness arc began
-	chronicHidden   map[string]bool // chronic conditions the Life has but does not know yet
-	homeEpoch       int             // the number of homes the Life has had before this one (see home.go)
-	home            homeCache       // the home of the last year asked for
+	// resolvingFocus is set while a conditional Focus reads its environment, which then leaves `focus` empty:
+	// the env's Focus is the active one, and finding it is what that condition decides.
+	resolvingFocus bool
+	facts          map[string]string // Life facts: a flag holds "true", a fact with values its value (ADR 0012)
+	factEnvCache   map[string]any
+	careCost       careCostCache  // the care_cost env map of one Territory and year (see latelife.go)
+	factYear       map[string]int // the year each set fact last changed, for `fact_age` in the stat adaptation
+	factsDirty     bool           // the facts changed since the last Year snapshot
+	plans          []plan
+	gentle         bool            // "Bớt cảnh nặng": heavy-tagged cards and Moments are never drawn (safety.go)
+	finalYear      *Year           // the year of a death by choice, kept until the client asks for it (Soul.advance)
+	illnessSince   int             // the year the active illness arc began
+	chronicHidden  map[string]bool // chronic conditions the Life has but does not know yet
+	homeEpoch      int             // the number of homes the Life has had before this one (see home.go)
+	home           homeCache       // the home of the last year asked for
 }
 
 // Start begins a new Life. The zero Birth draws the year (uniformly over the World range) and
@@ -283,8 +304,20 @@ type Mods struct {
 	// Kalpa and WorldSeed fix the World Line: the Soul's Kalpa and seed. Zero Kalpa = a Life on its own (Kalpa 1, its own seed).
 	Kalpa     int
 	WorldSeed uint64
-	family    BirthFamily
-	seen      map[string]bool // card ids the Soul met in earlier Lives
+	// Standing, Temperament and Gifts are the start a Rebirth Gate option sets (ADR 0022): the Birth Standing where the
+	// Territory-year has it, the Temperament instead of the drawn one, Gifts added to the drawn ones.
+	Standing    string
+	Temperament string
+	Gifts       []string
+	// Imprints are the ids of the Imprints the Soul carries into the Life: their lasting effects act through it
+	// (ADR 0022) and cards read them as `imprint.<id>`.
+	Imprints []string
+	// Karma is the Soul's open Karma Ledger carried into the Life, and LifeNo the Life's number in its Soul
+	// (0 = a Life on its own, the first).
+	Karma  []KarmaDebt
+	LifeNo int
+	family BirthFamily
+	seen   map[string]bool // card ids the Soul met in earlier Lives
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
@@ -302,7 +335,11 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 	if income := m.family.IncomeFifth; income >= 1 && income <= fifths {
 		o.IncomeFifth = income
 	}
-	if f := m.family.Father; f.Faith != "" || f.Standing != "" || m.family.IncomeFifth != 0 {
+	setStanding := false
+	if i := slices.Index(content.StandingIDs, m.Standing); i >= 0 && t.At(o.Year).Standing[i] > 0 && m.Standing != o.Standing {
+		o.Standing, setStanding = m.Standing, true
+	}
+	if f := m.family.Father; f.Faith != "" || f.Standing != "" || m.family.IncomeFifth != 0 || setStanding {
 		hazard = hazardModifier(c.Life.Modifiers, t.At(o.Year), o)
 	}
 	o.Sex = drawSex(newRand(mix(seed, 0, 10)), t.At(o.Year).MaleBirthShare)
@@ -327,6 +364,8 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		familiar:      max(0, m.Familiar),
 		familiarAge:   m.FamiliarAge,
 		gentle:        m.Gentle,
+		karma:         slices.Clone(m.Karma),
+		lifeNo:        max(1, m.LifeNo),
 	}
 	kalpa, wseed := m.Kalpa, m.WorldSeed
 	if kalpa == 0 {
@@ -344,6 +383,8 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		l.skills[s] = c.Life.StartSkill
 	}
 	l.applyBirthTraits()
+	l.carryImprints(m.Imprints)
+	l.applyGateTraits(m.Temperament, m.Gifts)
 	for _, s := range sortedKeys(m.Stats) {
 		l.apply(s, m.Stats[s])
 	}
@@ -456,6 +497,9 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 	if l.pendingOffer != nil {
 		return l.chooseBusinessOffer(choiceID)
 	}
+	if l.pendingRound != nil {
+		return l.chooseRound(choiceID)
+	}
 	if l.pendingDebt != "" {
 		e, err := l.chooseDebt(choiceID)
 		if err != nil {
@@ -484,7 +528,9 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 		}
 		l.answers[l.pending.ID] = ch.ID
 	}
+	l.choosing = ch.ID
 	e := l.resolve(l.pending.ID, "", ch.Outcomes, true)
+	l.choosing = ""
 	if e.death != "" {
 		return l.dieByChoice(e), nil
 	}
@@ -582,7 +628,7 @@ func (l *Life) stepYearRaw() Year {
 		q = 1
 	} else {
 		healthMod := 1 + float64(l.c.Life.StartStats[content.StatHealth]-l.stats.Health)/100
-		q = 1 - math.Pow(1-q, l.hazard*l.riskMult(age)*math.Max(healthMod, 0.2))
+		q = 1 - fmath.Pow(1-q, l.hazard*l.riskMult(age)*math.Max(healthMod, 0.2))
 	}
 	q = l.withArc(q)
 	if l.rng.Float64() < q {
@@ -596,11 +642,15 @@ func (l *Life) stepYearRaw() Year {
 		}
 		y.Entries = append(y.Entries, arc...) // a long illness plays this death out instead of a sudden one
 	}
+	if e, ok := l.disasterEntry(); ok && age > 0 {
+		y.Entries = append(y.Entries, e)
+	}
 	if age == 0 { // a newborn has no events
 		l.seal(&y)
 		l.year++
 		return y
 	}
+	l.lapseSchooling(age)
 	y.Entries = append(y.Entries, l.advanceIllness(age)...)
 
 	if e, gifted := l.leaveHome(); gifted {
@@ -612,6 +662,7 @@ func (l *Life) stepYearRaw() Year {
 	if e, short := l.settleBudget(); short {
 		y.Entries = append(y.Entries, e)
 	}
+	y.Entries = append(y.Entries, l.keepRites()...)
 	y.Entries = append(y.Entries, l.advanceDistress()...)
 	entries, childBorn := l.yearly()
 	y.Entries = append(y.Entries, entries...)
@@ -628,11 +679,16 @@ func (l *Life) stepYearRaw() Year {
 	// The year's card is decided before its Moments are drawn, so a year that ends on a decision counts as busy
 	// (repetition control, life.yml `repetition.busy`).
 	var debtStop, jobStop *Decision
-	if l.money.Debt > 0 {
+	// A defining event of the year takes it before a debt or a job offer, which come back the year after: a major
+	// card often holds for one year only (the June 1987 marches), and a debt card would lose it for good.
+	majorDue := l.majorDue()
+	if l.money.Debt > 0 && !majorDue {
 		debtStop = l.debtCard()
 	}
 	var ev *content.Event
-	if debtStop == nil {
+	if majorDue {
+		ev = l.pickEvent()
+	} else if debtStop == nil {
 		var missed []Entry
 		if jobStop, missed = l.jobOfferCard(); jobStop == nil {
 			y.Entries = append(y.Entries, missed...)
@@ -670,6 +726,9 @@ func (l *Life) stepYearRaw() Year {
 		if card := l.debtCard(); card != nil {
 			return l.stopForDebt(y, card)
 		}
+	}
+	if card := l.roundCard(); card != nil { // a year without another card may end on a Funding round
+		return l.stopForCard(y, card)
 	}
 	l.seal(&y)
 	l.year++
@@ -737,7 +796,8 @@ func (l *Life) envAt(year int) content.Env {
 		}
 	}
 	env := content.Env{
-		Assets: l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses,
+		Imprint: l.imprintFx.held,
+		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses, BizScale: l.bizScale(),
 		Age: year - l.birthYear, Year: year,
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
@@ -769,7 +829,10 @@ func (l *Life) pickEvent() *content.Event {
 	if len(l.queue) > 0 {
 		id := l.queue[0]
 		l.queue = l.queue[1:]
-		if e := l.c.Event(id); e != nil && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) {
+		// A follow-up keeps the confinement rule of the draw (ADR 0015): a card not written for the cell or the
+		// barracks does not reach a Life held there.
+		if e := l.c.Event(id); e != nil && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.ForOrigin(l.origin.Territory) && e.InOccupation(jobID, l.work.rank) &&
+			e.DrawableIn(l.confinement()) && e.StillHolds(l.env()) && l.plannedHolds(e) {
 			return e
 		}
 	}
@@ -782,6 +845,10 @@ func (l *Life) pickEvent() *content.Event {
 	// reaches a confined Life too (ADR 0013 decision 12 over ADR 0015): a war or a lockdown touches the cell and the
 	// barracks as well; a major card that cannot happen there guards itself with !in_prison or !in_service.
 	if e := l.pickMajor(env, jobID, ""); e != nil {
+		return e
+	}
+	// A rite of passage (a school entrance, an exam) comes in the first year its window opens, without the roll either.
+	if e := l.pickPassage(env, jobID, place); e != nil {
 		return e
 	}
 	if l.rng.Float64() >= l.c.Life.EventChance {
@@ -823,10 +890,13 @@ func (l *Life) pickEvent() *content.Event {
 // them all; the pool only spares each year a scan over thousands of cards that can never qualify.
 func (l *Life) drawPool() []*content.Event {
 	if l.drawEvents == nil || l.drawTerr != l.terr.ID {
-		l.drawTerr, l.drawEvents = l.terr.ID, make([]*content.Event, 0, len(l.c.Events))
+		l.drawTerr, l.drawEvents, l.drawPassages = l.terr.ID, make([]*content.Event, 0, len(l.c.Events)), nil
 		for _, e := range l.c.Events {
 			if !e.DebtDecision && !e.Planned && len(e.Realms) == 0 && e.ID != content.JobOfferID && e.InTerritory(l.terr.ID) {
 				l.drawEvents = append(l.drawEvents, e)
+				if e.Salience == content.SaliencePassage {
+					l.drawPassages = append(l.drawPassages, e)
+				}
 			}
 		}
 	}
@@ -837,7 +907,7 @@ func (l *Life) drawPool() []*content.Event {
 // Pursuit that is not used up and whose `when` holds.
 func (l *Life) drawable(e *content.Event, env any, jobID, place string) bool {
 	// The cheap field checks come first (most cards belong to another bucket), the map lookups after them.
-	if e.DebtDecision || e.Planned || len(e.Realms) > 0 || !e.InBucket(l.terr.ID, l.year) || !e.DrawableIn(place) || l.skipHeavy(e.Heavy) {
+	if e.DebtDecision || e.Planned || len(e.Realms) > 0 || !e.InBucket(l.terr.ID, l.year) || !e.ForOrigin(l.origin.Territory) || !e.DrawableIn(place) || l.skipHeavy(e.Heavy) {
 		return false
 	}
 	if e.ID == content.JobOfferID || (e.Once && l.used[e.ID]) || !e.InOccupation(jobID, l.work.rank) || !l.eligibleScenario(e) {
@@ -848,6 +918,21 @@ func (l *Life) drawable(e *content.Event, env any, jobID, place string) bool {
 	}
 	ok, err := e.Eligible(env)
 	return err == nil && ok
+}
+
+// majorDue reports whether a defining event can be drawn this year, without drawing from the RNG.
+func (l *Life) majorDue() bool {
+	jobID := ""
+	if l.work.job != nil {
+		jobID = l.work.job.ID
+	}
+	var env any = l.env()
+	for _, e := range l.c.Majors() {
+		if l.drawable(e, env, jobID, "") {
+			return true
+		}
+	}
+	return false
 }
 
 // pickMajor draws among the eligible major cards (Salience "major") by weight, nil when none is eligible this year.
@@ -873,6 +958,20 @@ func (l *Life) pickMajor(env any, jobID, place string) *content.Event {
 	return cands[len(cands)-1]
 }
 
+// pickPassage takes the eligible passage card (Salience "passage") of the highest weight, the first in content order
+// on a tie, nil when none is. It draws nothing from the RNG: passages are certain, so their windows, conditions and
+// weights alone decide when they come (a school exam of weight 10000 comes before an age milestone of weight 1000).
+func (l *Life) pickPassage(env any, jobID, place string) *content.Event {
+	l.drawPool()
+	var pick *content.Event
+	for _, e := range l.drawPassages {
+		if (pick == nil || e.Weight > pick.Weight) && l.drawable(e, env, jobID, place) {
+			pick = e
+		}
+	}
+	return pick
+}
+
 // resolve draws an outcome by its odds-adjusted weight and applies its consequences. Choice
 // outcomes carry an explanation when luck or an odds modifier decided them; automatic ones only for a modifier.
 func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice bool) Entry {
@@ -896,16 +995,19 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	pick := outs[pickIdx]
 	e := Entry{EventID: eventID, Title: title, Text: pick.Text, Heavy: l.c.HeavyOf(eventID), death: pick.Death}
 	l.changeEmployment(pick.Employment, &e)
+	// The Credential first: a `join` into the Occupation that asks for it (a commission on graduating) needs it held.
 	if credential := l.c.Credential(pick.Credential); credential != nil && credential.Recognised(env) {
 		l.grantCredential(pick.Credential, false)
 	}
+	l.hookJoin(pick.Join, &e)
 	if len(hits[pickIdx]) > 0 || fromChoice && rolled(weights) {
 		e.Explanation = l.explain(hits[pickIdx])
 	}
 
-	for _, s := range sortedKeys(pick.Effects.Stats) {
-		l.apply(s, pick.Effects.Stats[s])
-		e.Effects = append(e.Effects, Effect{Stat: s, Delta: pick.Effects.Stats[s]})
+	effects := pick.EffectsFor(l.faith)
+	for _, s := range sortedKeys(effects.Stats) {
+		l.apply(s, effects.Stats[s])
+		e.Effects = append(e.Effects, Effect{Stat: s, Delta: effects.Stats[s]})
 	}
 	if pick.Effects.Money != 0 {
 		e.MoneyChange = pick.Effects.Money * l.market.medianIncome
@@ -925,6 +1027,9 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 		l.addFigure(f.Role, f.Attachment, f.Loyalty)
 	}
 	if pick.Faith != "" {
+		if pick.Faith != l.faith {
+			e.Text += l.faithLine(pick.Faith)
+		}
 		l.faith = pick.Faith
 		l.branch = pick.Branch
 		if l.branch == "" {
@@ -938,11 +1043,15 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	if pick.Then != "" {
 		l.queue = append(l.queue, pick.Then)
 	}
+	enrolled := l.facts[factEnrolled] != ""
 	l.setFacts(pick.Facts)
-	if pick.Plan != nil {
-		l.schedule(pick.Plan, l.year)
+	if !enrolled && l.facts[factEnrolled] != "" {
+		l.leaveJobForSchool(eventID, &e)
 	}
-	l.hookPartner(pick.Partner)
+	if pick.Plan != nil {
+		l.schedule(pick.Plan, l.year, eventID)
+	}
+	l.hookPartner(pick.Partner, eventID, &e)
 	l.hookKin(pick.Kin)
 	l.hookRetire(pick.Retire, &e)
 	l.hookOffice(pick.Office, &e)
@@ -950,6 +1059,8 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	e.Text = l.fillFamilyNames(e.Text)
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
+	l.moveWithin(pick.Residence, &e)
+	l.hookKarma(pick.Karma)
 	return e
 }
 
@@ -976,7 +1087,7 @@ func explainHits(c *content.Bundle, hits []*content.Odds) string {
 	}
 	sorted := slices.Clone(hits)
 	sort.SliceStable(sorted, func(i, j int) bool {
-		return math.Abs(math.Log(sorted[i].Mult)) > math.Abs(math.Log(sorted[j].Mult))
+		return math.Abs(fmath.Log(sorted[i].Mult)) > math.Abs(fmath.Log(sorted[j].Mult))
 	})
 	var whys []string
 	for _, h := range sorted[:min(2, len(sorted))] {
@@ -997,7 +1108,12 @@ func riskIn(env content.Env, outs []content.Outcome) string {
 			bad += w
 		}
 	}
-	switch p := bad / total; {
+	return failRisk(bad / total)
+}
+
+// failRisk is the qualitative label of a share p of failing outcomes.
+func failRisk(p float64) string {
+	switch {
 	case p < 0.2:
 		return RiskLow
 	case p < 0.4:
@@ -1019,7 +1135,8 @@ func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 	for i := range e.Choices {
 		c := &e.Choices[i]
 		if c.Available(env) && l.offered(e, c, offers) {
-			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes)})
+			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes),
+				Detail: c.Detail, Prospect: l.prospectOf(e.ID, c)})
 			if e.Remember && l.answers[e.ID] == c.ID {
 				d.Previous = c.ID
 			}
@@ -1032,6 +1149,9 @@ func (l *Life) apply(stat string, d int) {
 	if stat == content.StatWealth {
 		l.changeMoney(float64(d) * l.market.medianIncome / 10)
 		return
+	}
+	if stat == content.StatHeat && d > 0 {
+		d = l.boosted(&l.imprintFx.heatCarry, d, l.imprintFx.heat)
 	}
 	if p := l.stats.ptr(stat); p != nil {
 		*p = clampStat(stat, *p+d)

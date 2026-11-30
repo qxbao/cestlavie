@@ -53,7 +53,7 @@ func TestBusinessFromPlanRowReplays(t *testing.T) {
 			continue // this Life died or found nothing it could pay for: another seed
 		}
 		for _, a := range life.Investments().Businesses[0].Actions {
-			if a.Verb == "hire" && a.Enabled {
+			if a.Verb == "expand" && a.Enabled {
 				if _, err := life.Choose(a.ChoiceID); err != nil {
 					t.Fatal(err)
 				}
@@ -117,7 +117,7 @@ func TestSmallShopSellsOnlyFittingsAndStock(t *testing.T) {
 			continue
 		}
 		b := life.Investments().Businesses[0]
-		if b.Size != 1 || b.Staff != 0 {
+		if b.Scale != 1 || b.Staff != 0 {
 			continue
 		}
 		for _, a := range b.Actions {
@@ -130,6 +130,188 @@ func TestSmallShopSellsOnlyFittingsAndStock(t *testing.T) {
 		}
 	}
 	t.Fatal("no seed opened a one-person shop")
+}
+
+// Mở rộng multiplies Scale by business_rules.expand_factor (half the step when it falls short) and locks both scale
+// actions for the rest of the year with a reason; the next year Thu hẹp divides Scale back and pays money out
+// (ADR 0021).
+func TestBusinessScalesUpAndDown(t *testing.T) {
+	t.Parallel()
+	c := shippedBundle(t)
+	rules := c.Investment.BusinessRules
+	birth := engine.Birth{Year: 1985, Territory: "usa"}
+	action := func(b engine.BusinessHolding, verb string) engine.BusinessAction {
+		for _, a := range b.Actions {
+			if a.Verb == verb {
+				return a
+			}
+		}
+		t.Fatalf("no %s action", verb)
+		return engine.BusinessAction{}
+	}
+	for seed := uint64(1); seed <= 60; seed++ {
+		life, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var p played
+		p.live(t, life, 22)
+		i := slices.IndexFunc(life.Investments().Options, func(o engine.SpendOption) bool { return o.ID == "explore_business" })
+		if life.Status() == engine.Dead || i < 0 {
+			continue
+		}
+		if _, err := life.Choose(life.Investments().Options[i].ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		p = played{}
+		p.live(t, life, 24)
+		if life.Status() == engine.Dead || len(life.Investments().Businesses) == 0 {
+			continue
+		}
+		b := life.Investments().Businesses[0]
+		if b.Scale <= 1 {
+			if a := action(b, "shrink"); a.Enabled || a.Reason != rules.Locked.Smallest {
+				t.Fatalf("Thu hẹp of a one-person shop = %v %q, want locked with %q", a.Enabled, a.Reason, rules.Locked.Smallest)
+			}
+		}
+		grow := action(b, "expand")
+		if !grow.Enabled {
+			continue
+		}
+		before := b.Scale
+		if _, err := life.Choose(grow.ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		b = life.Investments().Businesses[0]
+		full, half := before*rules.ExpandFactor, before*(1+(rules.ExpandFactor-1)/2)
+		if math.Abs(b.Scale-full) > 1e-9 && math.Abs(b.Scale-half) > 1e-9 {
+			t.Fatalf("Mở rộng took Scale %.3f to %.3f, want %.3f or %.3f", before, b.Scale, full, half)
+		}
+		for _, verb := range []string{"expand", "shrink"} {
+			if a := action(b, verb); a.Enabled || a.Reason != rules.Locked.ScaledThisYear {
+				t.Fatalf("%s after Mở rộng = %v %q, want locked with %q", verb, a.Enabled, a.Reason, rules.Locked.ScaledThisYear)
+			}
+		}
+		life.Advance()
+		for life.Status() != engine.Dead && life.Pending() != nil {
+			if _, err := life.Choose(life.Pending().Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if life.Status() == engine.Dead || len(life.Investments().Businesses) == 0 {
+			continue
+		}
+		b = life.Investments().Businesses[0]
+		shrink, scale, savings := action(b, "shrink"), b.Scale, life.Money().Savings
+		if !shrink.Enabled {
+			continue
+		}
+		if _, err := life.Choose(shrink.ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		b = life.Investments().Businesses[0]
+		if want := max(1, scale/rules.ExpandFactor); math.Abs(b.Scale-want) > 1e-9 || life.Money().Savings <= savings {
+			t.Fatalf("Thu hẹp: Scale %.3f -> %.3f (want %.3f), savings %.0f -> %.0f (want more)", scale, b.Scale, want, savings, life.Money().Savings)
+		}
+		// Closed, the business is offered first when the Life looks for a business again (if it still fits).
+		owned := b.ID
+		if _, err := life.Choose(action(b, "close").ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		i = slices.IndexFunc(life.Investments().Options, func(o engine.SpendOption) bool { return o.ID == "explore_business" })
+		if i < 0 {
+			continue
+		}
+		if _, err := life.Choose(life.Investments().Options[i].ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		for range 5 {
+			life.Advance()
+			d := life.Pending()
+			if life.Status() == engine.Dead || d == nil {
+				break
+			}
+			if d.EventID == "business_offer" {
+				listed := slices.ContainsFunc(d.Choices, func(c engine.ChoiceOption) bool { return c.ID == "biz_type_"+owned })
+				if listed && (d.Choices[0].ID != "biz_type_"+owned || !strings.Contains(d.Choices[0].Detail, "từng làm chủ")) {
+					t.Fatalf("the closed %s is not offered first as a business once owned: %+v", owned, d.Choices[0])
+				}
+				if listed {
+					return
+				}
+				break
+			}
+			if _, err := life.Choose(d.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	t.Fatal("no seed opened, grew, shrank, closed and was offered a business again")
+}
+
+// A Venture with a sure leap and sure Funding rounds (the odds set to 1 on the loaded rules) grows each year, and the
+// business_round card it brings, once accepted, cuts the Owner share by round_share, values the business at the
+// round's post-money mark, and puts the money into its fund, not into the Life's savings (ADR 0021).
+func TestVentureTakesAFundingRound(t *testing.T) {
+	t.Parallel()
+	c := shippedBundle(t)
+	v := &c.Investment.BusinessRules.Venture
+	v.Leaps = []content.VentureLeap{{Odds: 1, Factor: 2}}
+	v.RoundOdds, v.RecessionRound = 1, 1
+	birth := engine.Birth{Year: 1985, Territory: "usa"}
+	for seed := uint64(1); seed <= 40; seed++ {
+		life, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var p played
+		p.live(t, life, 24)
+		if life.Status() == engine.Dead {
+			continue
+		}
+		if _, err := life.Choose(engine.BusinessActionID(life.Money().Year, "software")); err != nil {
+			continue // not affordable for this Life
+		}
+		if d := life.Pending(); d != nil { // how to pay: the first way offered
+			if _, err := life.Choose(d.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if len(life.Investments().Businesses) == 0 || !life.Investments().Businesses[0].Venture {
+			continue
+		}
+		for life.Status() != engine.Dead && life.Age() < 40 && len(life.Investments().Businesses) > 0 {
+			life.Advance()
+			d := life.Pending()
+			if d == nil {
+				break
+			}
+			if d.EventID != "business_round" {
+				if _, err := life.Choose(d.Choices[0].ID); err != nil {
+					t.Fatal(err)
+				}
+				continue
+			}
+			before, savings := life.Investments().Businesses[0], life.Money().Savings
+			if before.Scale < 2 {
+				t.Fatalf("a sure leap left Scale at %.2f", before.Scale)
+			}
+			if _, err := life.Choose("business_round_accept"); err != nil {
+				t.Fatal(err)
+			}
+			after := life.Investments().Businesses[0]
+			pre := before.Valuation * v.RoundPremium
+			post := pre / (1 - v.RoundShare)
+			if math.Abs(after.OwnerShare-before.OwnerShare*(1-v.RoundShare)) > 1e-9 || after.Valuation < post-1e-6 ||
+				math.Abs(after.Fund-before.Fund-(post-pre)) > 1e-6 || math.Abs(after.Value-after.Valuation*after.OwnerShare) > 1e-6 ||
+				life.Money().Savings != savings {
+				t.Fatalf("round: share %.3f -> %.3f, valuation %.0f (post %.0f), fund %.0f -> %.0f, savings %.0f -> %.0f",
+					before.OwnerShare, after.OwnerShare, after.Valuation, post, before.Fund, after.Fund, savings, life.Money().Savings)
+			}
+			return
+		}
+	}
+	t.Fatal("no seed brought a Venture to a Funding round")
 }
 
 // Spend & invest carries exact deltas, a group key per variant and the "Lối sống" settings, all replayable.

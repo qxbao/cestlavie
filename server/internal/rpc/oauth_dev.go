@@ -16,12 +16,12 @@ func addFakeProvider(providers map[string]oauthProvider) {
 		authorize: func(origin, _, state, _ string) string {
 			return origin + "/auth/fake/authorize?state=" + url.QueryEscape(state)
 		},
-		subject: func(_ context.Context, _ *http.Client, _, _, code, _ string) (string, error) {
+		identity: func(_ context.Context, _ *http.Client, _, _, code, _ string) (oauthIdentity, error) {
 			name := strings.TrimSpace(code)
 			if name == "" || len(name) > 100 {
-				return "", errors.New("invalid test identity")
+				return oauthIdentity{}, errors.New("invalid test identity")
 			}
-			return name, nil
+			return oauthIdentity{subject: name, email: name + "@test.local"}, nil
 		},
 	}
 }

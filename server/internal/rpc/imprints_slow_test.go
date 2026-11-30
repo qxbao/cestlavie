@@ -1,0 +1,64 @@
+//go:build slow
+
+package rpc_test
+
+import (
+	"context"
+	"slices"
+	"testing"
+
+	"connectrpc.com/connect"
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	pb "cestlavie/server/gen/cestlavie/v1"
+)
+
+// The Imprint Book (ADR 0022) lists every Imprint by its hint until the account has met it; a new Soul may start
+// only with a pickable Imprint the account has met, and then holds it from birth.
+func TestImprintBookAndStartingImprint(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	guest, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(guest.Msg.Token)
+	entry := func(id string) *pb.ImprintBookEntry {
+		t.Helper()
+		book, err := client.GetImprintBook(ctx, connect.NewRequest(&pb.GetImprintBookRequest{}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		i := slices.IndexFunc(book.Msg.Imprints, func(e *pb.ImprintBookEntry) bool { return e.Id == id })
+		if i < 0 {
+			t.Fatalf("the book lists every Imprint, %q is missing", id)
+		}
+		return book.Msg.Imprints[i]
+	}
+	if e := entry("oath"); e.Met || e.Text != "" || e.Hint == "" || !e.Pickable {
+		t.Fatalf("an unmet Imprint shows only its hint: %+v", e)
+	}
+	if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{Imprint: "oath"})); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Fatalf("a new Soul cannot start with an Imprint the account has not met, got %v", err)
+	}
+
+	pool, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer pool.Close()
+	if _, err := pool.Exec(ctx, "INSERT INTO account_imprints (account_id, imprint_id) VALUES ($1::uuid, 'oath')", guest.Msg.SoulId); err != nil {
+		t.Fatal(err)
+	}
+	if e := entry("oath"); !e.Met || e.Text == "" || len(e.Effects) == 0 {
+		t.Fatalf("a met Imprint shows its text and effects: %+v", e)
+	}
+	started, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{Imprint: "oath"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if im := started.Msg.Life.Imprints; len(im) != 1 || im[0].Id != "oath" || im[0].LifeNo != 0 {
+		t.Fatalf("the new Soul holds the starting Imprint from birth: %v", im)
+	}
+}

@@ -1,4 +1,4 @@
-// Loại đầu vào: Life year in each of the 11 Territories, Life across eras (1860 vs 2020), years across one Life (clock/season/weather), roster Figures with their age, Life with a changed Pursuit (props), Life year with a war event (overlay), Life decision card, untagged content card, content card with a scene tag, Afterlife year in a Realm, Afterlife year by Role rank, Afterlife year in a second Realm, stage scene decision (Judgment), Afterlife decision card, mortal crossing card, same seed played twice
+// Loại đầu vào: Life year in each of the 14 Territories, Life across eras (1860 vs 2020), years across one Life (clock/season/weather), roster Figures with their age, Life with a changed Pursuit (props), Life year with a war event (overlay), Life decision card, untagged content card, content card with a scene tag, Afterlife year in a Realm, Afterlife year by Role rank, Afterlife year in a second Realm, stage scene decision (Judgment), Afterlife decision card, mortal crossing card, same seed played twice
 
 package engine_test
 
@@ -29,7 +29,7 @@ const spContent = "../../../content"
 
 var spTerritories = []string{
 	"vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south",
-	"china", "india", "russia", "uk", "usa", "france", "norway",
+	"china", "india", "russia", "uk", "usa", "france", "japan", "korea_north", "korea_south", "norway",
 }
 
 // spScene returns the scene descriptor of a Year or a Decision as decoded JSON (nil if there is none).
@@ -337,6 +337,9 @@ func spPick(p *engine.Decision) string {
 	case "atheism_confirm":
 		return "retreat"
 	}
+	if strings.HasPrefix(p.EventID, "offer:") { // stay: the Soul is led on by Sentences only
+		return engine.OfferDecline
+	}
 	return p.Choices[0].ID
 }
 
@@ -420,12 +423,10 @@ func spPlaySoul(t *testing.T) spSoulRun {
 	for p := s.Pending(); p != nil; p = s.Pending() {
 		answer(p)
 	}
-	realm := s.Afterlife().Realm()
-	i := slices.IndexFunc(realm.Pursuits, func(p content.RealmPursuit) bool { return p.To == "torment" })
-	if i < 0 {
-		t.Fatalf("no Pursuit leads from %s to torment", realm.ID)
+	if realm := s.Afterlife().Realm(); realm.ID != "shadow" {
+		t.Fatalf("the Soul should still be in the shadow after its crossing, got %s", realm.ID)
 	}
-	setPursuit(realm.Pursuits[i].ID)
+	setPursuit("shadow_sink") // merit drains until the Sentence takes the Soul down to torment
 	for range 20 {
 		if s.Stage() != engine.StageAfterlife || len(r.torment) >= 6 {
 			break
@@ -457,9 +458,9 @@ func TestSceneDescriptorProbe(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
 
-	t.Run("Life year in each of the 11 Territories", func(t *testing.T) {
+	t.Run("Life year in each of the 14 Territories", func(t *testing.T) {
 		if got := len(c.World.Territories); got != len(spTerritories) {
-			t.Fatalf("the probe expects the 11 Territories, content has %d", got)
+			t.Fatalf("the probe expects the 14 Territories, content has %d", got)
 		}
 		for i, terr := range spTerritories {
 			r := spPlayLife(t, c, uint64(11+i), engine.Birth{Year: 1930, Territory: terr}, "")

@@ -1,0 +1,408 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# History cards for the United States, 2000-2025 (wave 6). Facts: content/briefs/usa/2000-2025.yml.
+
+- id: hist_us_w6_tower_morning
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: usa/2000-2025
+  scene: [western_street, day]
+  title: "Buổi sáng im tiếng"
+  text: "Một buổi sáng tháng Chín, người ta bật màn hình trong phòng chung và quên cả việc đang làm. Có người đứng yên, có người gọi hỏi nhau tin mới. Không ai nói nhiều."
+  when: 'year == 2001 && age >= 9 && age <= 75 && polity == "usa"'
+  weight: 18
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi lại cạnh người bên cạnh cho tới khi tin tức ngừng lặp. Chiều hôm đó, cả khu phố treo cờ rất lặng."
+      effects: { happiness: -2, relations: 2 }
+
+- id: hist_us_w6_bus_bench
+  status: reviewed
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, day]
+  title: "Băng ghế trạm xe buýt"
+  text: "Trong những tháng sau ngày 11 tháng 9, một người hàng xóm quấn khăn đội đầu đứng chờ xe buýt một mình. Hai thanh niên đứng gần đó nói vọng sang những câu khó nghe."
+  when: 'year >= 2001 && year <= 2003 && age >= 14 && age <= 70 && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Đến đứng cạnh người hàng xóm và hỏi họ đi đâu"
+      outcomes:
+        - weight: 3
+          text: "Hai thanh niên liếc nhìn rồi bỏ đi. Người hàng xóm nói khẽ lời cảm ơn khi xe tới."
+          effects: { relations: 3, happiness: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một tên quay lại buông lời nặng nề với cả hai. Xe vừa trớn tới, bạn lên xe mà tai vẫn nóng bừng."
+          effects: { relations: 1, happiness: -2 }
+          deeds: [service]
+    - id: second
+      label: "Giả vờ nhìn đường và đứng xa ra"
+      outcomes:
+        - weight: 1
+          text: "Xe tới, ai lên xe nấy. Cả buổi chiều bạn cứ nhớ dáng người ấy đứng một mình."
+          effects: { happiness: -1 }
+    - id: third
+      label: "Cười theo mấy câu nói đó cho đỡ lạc lõng"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Hai thanh niên cười lớn. Người hàng xóm nhìn bạn một lúc rồi quay đi, từ đó gặp nhau họ chỉ gật đầu."
+          effects: { relations: -3, happiness: -1 }
+
+- id: hist_us_w6_drill_corner
+  status: reviewed
+  sensitive: true
+  heavy: [violence]
+  brief: usa/2000-2025
+  scene: [western_street, desk]
+  title: "Góc lớp tắt đèn"
+  text: "Chuông báo vang giữa buổi. Cô giáo khóa cửa, tắt đèn và bảo cả lớp ngồi sát một góc, không ai được nói."
+  when: 'year >= 2013 && year <= 2025 && age >= 5 && age <= 14 && in_school && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi co gối, đếm nhịp thở của đứa bên cạnh. Đèn bật lại, có đứa cười gượng quá to, có đứa lặng thinh tới tận giờ về."
+      effects: { happiness: -2, knowledge: 1 }
+
+- id: hist_us_w6_student_loan_offer
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [western_street, desk]
+  title: "Tờ thông báo học phí"
+  text: "Bạn đã đỗ vào một trường đại học danh tiếng. Tờ thông báo cho thấy phải vay nhiều năm mới đủ trả học phí. Gần nhà có một trường cao đẳng cộng đồng rẻ hơn nhiều."
+  when: 'year >= 2008 && year <= 2023 && age >= 17 && age <= 20 && (in_school || facts.edu == "upper") && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Vay đủ để vào trường danh tiếng"
+      outcomes:
+        - weight: 3
+          text: "Bạn học bốn năm, ra trường với tấm bằng tốt và một khoản nợ dài dằng dặc. Tháng nào bạn cũng phải trích lương trả góp."
+          effects: { knowledge: 3, money: -0.3 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+        - weight: 1
+          bad: true
+          text: "Ra trường gặp lúc ít việc, bạn nhận một chỗ làm không cần bằng. Khoản nợ vẫn đều đặn gửi thư nhắc."
+          effects: { knowledge: 2, money: -0.5, happiness: -2 }
+    - id: second
+      label: "Học hai năm ở trường cao đẳng cộng đồng rồi chuyển tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn vừa học vừa làm ở quán gần nhà. Hai năm sau bạn chuyển tiếp với khoản nợ nhẹ hơn nhiều."
+          effects: { knowledge: 2, money: 0.1 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+    - id: third
+      label: "Đi làm trước, tính chuyện học sau"
+      outcomes:
+        - weight: 1
+          text: "Cầm tháng lương đầu tiên, bạn thấy mình đã lớn. Quyển sách ôn thi nằm dưới đáy ngăn kéo, hẹn năm sau mở."
+          effects: { money: 0.3, knowledge: -1 }
+
+- id: hist_us_w6_graduate_cafe
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [western_street, market_stall]
+  title: "Tấm bằng sau quầy cà phê"
+  text: "Bạn ra trường đúng lúc thị trường ế ẩm. Chủ quán cà phê nhận bạn vào ca sáng, tiện miệng hỏi tấm bằng của bạn học ngành gì."
+  when: 'year >= 2009 && year <= 2013 && age >= 21 && age <= 26 && facts.edu in ["bachelor", "master"] && polity == "usa"'
+  weight: 10.5
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn pha cà phê từ năm giờ sáng và gửi đơn xin việc vào giờ nghỉ. Một khách quen đọc tên ngành trên đơn rồi giới thiệu bạn tới công ty của họ."
+      effects: { money: 0.1, relations: 2, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Đơn nào gửi đi cũng không có hồi âm. Cuối năm bạn vẫn đứng sau quầy, tính tiền cho những người mặc áo sơ mi đi làm."
+      effects: { money: 0.05, happiness: -3 }
+
+- id: hist_us_w6_underwater_house
+  status: reviewed
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, ledger]
+  title: "Nợ vượt giá nhà"
+  text: "Giá nhà trong khu giảm đến mức bán đi cũng không đủ trả ngân hàng. Bạn vừa mất một phần việc làm, ngân hàng thì gửi thư nhắc đều."
+  when: 'year >= 2009 && year <= 2012 && age >= 26 && age <= 65 && assets.house && occupation != "" && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Cắt mọi khoản chi để trả đủ mỗi tháng"
+      outcomes:
+        - weight: 3
+          text: "Bạn bỏ cả kỳ nghỉ, tự sửa mái nhà cuối tuần. Ba năm sau giá nhà nhích lên, bạn vẫn còn mái nhà ấy."
+          effects: { money: -0.2, happiness: -2, health: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Giờ làm bị cắt thêm, bạn trễ hai kỳ trả. Thư của ngân hàng chuyển sang giọng khác."
+          effects: { money: -0.5, happiness: -4 }
+    - id: second
+      label: "Xin ngân hàng cho bán thấp hơn khoản vay rồi đi thuê nhà"
+      outcomes:
+        - weight: 1
+          text: "Hồ sơ chạy mất vài tháng. Bạn dọn tới một căn thuê nhỏ, không còn nợ quá giá nhà đè lên."
+          effects: { money: -0.2, happiness: -1, knowledge: 1 }
+    - id: third
+      label: "Nhờ bạn bè đứng tên nhà để giữ ngân hàng ngoài cửa"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Giấy tờ bị kiểm tra và đối chiếu. Bạn phải nộp phạt, người bạn đứng tên không còn trả lời bạn nữa."
+          effects: { money: -0.4, heat: 4, relations: -3 }
+          deeds: [fraud]
+
+- id: hist_us_w6_ride_app_shift
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [city, night]
+  title: "Ca chạy xe thêm giờ"
+  text: "Bạn chạy xe nhận chuyến qua ứng dụng, giờ này đáng lẽ đã về. Ứng dụng báo giờ cao điểm, mỗi chuyến trả gấp rưỡi."
+  when: 'year >= 2013 && year <= 2025 && age >= 21 && age <= 62 && occupation in ["courier", "delivery_dispatch"] && polity == "usa" && home_has.mobile'
+  weight: 10.5
+  once: true
+  choices:
+    - id: first
+      label: "Chạy thêm bốn tiếng"
+      outcomes:
+        - weight: 3
+          text: "Trừ tiền xăng xong, bạn vẫn dư một khoản kha khá. Về tới nhà thì trời đã sáng bảnh."
+          effects: { money: 0.3, health: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Gần sáng, bạn gật gà trước đèn đỏ và suýt đâm vào xe phía trước. Bạn dừng xe nghỉ hết buổi sáng, mất nửa số tiền kiếm được."
+          effects: { money: -0.1, health: -2, happiness: -2 }
+    - id: second
+      label: "Về nghỉ như đã định"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngủ đủ giấc. Sáng sau, bạn nhìn bảng giờ cao điểm đã hết mà không thấy tiếc."
+          effects: { health: 1, happiness: 1 }
+    - id: third
+      label: "Cho người chưa qua kiểm tra mượn tài khoản để họ chạy thay"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Ứng dụng phát hiện người lái không khớp ảnh. Tài khoản của bạn bị khóa mấy tuần."
+          effects: { money: -0.2, heat: 3 }
+          deeds: [fraud]
+
+- id: hist_us_w6_pill_bottle
+  status: reviewed
+  sensitive: true
+  heavy: [drugs]
+  brief: usa/2000-2025
+  scene: [western_street, hearth]
+  title: "Lọ thuốc giảm đau trên bàn bếp"
+  text: "Người nhà quen dùng thuốc giảm đau sau một lần bị thương, giờ vẫn chưa ngừng. Lọ thuốc mới nằm trên bàn bếp, họ càng ngày càng xanh xao."
+  when: 'year >= 2010 && year <= 2022 && age >= 16 && age <= 65 && len(home.with) > 0 && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi nói chuyện và đưa họ địa chỉ trạm điều trị"
+      outcomes:
+        - weight: 2
+          text: "Họ im lặng khá lâu rồi hẹn đi cùng bạn một buổi. Đường còn dài nhưng họ đã bước vào cánh cửa đầu tiên."
+          effects: { relations: 3, happiness: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Họ nổi giận và bảo bạn đừng xen vào. Mấy tuần sau, bạn vẫn đứng ngoài mà lo."
+          effects: { relations: -2, happiness: -2 }
+    - id: second
+      label: "Mua thêm thuốc giúp họ đỡ đau"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Họ nhận thuốc và cười lần đầu trong nhiều tuần. Về sau lọ thuốc cạn nhanh hơn trước và nụ cười không trở lại."
+          effects: { relations: -1, happiness: -3, health: -1 }
+    - id: third
+      label: "Lấy bớt thuốc rồi bán lại cho người khác"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Tiền vào tay nhanh, rồi mấy hôm sau bạn nghe tin người mua phải vào viện cấp cứu."
+          effects: { money: 0.3, heat: 4, happiness: -3 }
+          deeds: [theft]
+
+- id: hist_us_w6_rural_clinic_far
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [western_street, rain]
+  title: "Bệnh viện cách năm mươi dặm"
+  text: "Bệnh viện nhỏ trong vùng đóng cửa vì thiếu kinh phí. Người quen trở bệnh, phải lái xe hàng giờ mới tới nơi khám."
+  when: 'year >= 2012 && year <= 2025 && age >= 25 && age <= 75 && polity == "usa" && residence == "rural"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chở họ đi, ngồi chờ cả buổi trên dãy ghế nhựa. Lúc về trời đã tối, họ bảo từ nay mỗi lần khám đều phải xin nghỉ cả ngày."
+      effects: { relations: 3, money: -0.05 }
+      deeds: [service]
+
+- id: hist_us_w6_virus_aisle
+  status: reviewed
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, market_stall]
+  title: "Kệ khẩu trang trống không"
+  text: "Mấy tuần đầu dịch, các tiệm thuốc hết khẩu trang. Hàng xóm lớn tuổi nhờ bạn kiếm giúp mấy chiếc, còn có người trên đường đang bán lại với giá gấp ba."
+  when: 'year == 2020 && age >= 14 && age <= 70 && polity == "usa"'
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Tự may khẩu trang bằng vải cũ và phát cho hàng xóm"
+      outcomes:
+        - weight: 3
+          text: "Bạn cắt áo cũ thành những mảnh vừa mặt, khâu suốt cuối tuần. Cả dãy nhà đều có người đeo thứ bạn may."
+          effects: { relations: 4, happiness: 1 }
+          skills: { craft: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Vải mỏng quá, người đeo kêu khó thở. Bạn ngồi may lại từ đầu bằng hai lớp vải."
+          effects: { relations: 2, happiness: -1 }
+          deeds: [service]
+    - id: second
+      label: "Mua lại của người bán rồi bán tiếp với giá cao"
+      outcomes:
+        - weight: 3
+          text: "Bạn bán hết trong một buổi. Vài người hàng xóm nhìn bạn bằng ánh mắt khác hẳn khi gặp lại."
+          effects: { money: 0.4, relations: -2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Có người báo bạn với cơ quan quản lý vì tăng giá lúc khan hiếm. Bạn phải nộp phạt và trả lại tiền."
+          effects: { money: -0.3, heat: 4, relations: -2 }
+          deeds: [fraud]
+
+- id: hist_us_w6_check_in_mail
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [western_street, envelope]
+  title: "Phong bì của chính phủ"
+  text: "Phong bì có tên bạn tới đúng lúc hóa đơn tiền nhà đến hạn. Bên trong là khoản hỗ trợ dành cho người dân mùa dịch."
+  when: 'year >= 2020 && year <= 2021 && age >= 18 && age <= 70 && polity == "usa"'
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Dùng để trả tiền nhà và tiền điện còn nợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp hết các khoản trễ hạn. Tối đó bạn ngủ ngon hơn một chút."
+          effects: { money: 0.1, happiness: 2 }
+    - id: second
+      label: "Chia một nửa cho người hàng xóm đang mất việc"
+      outcomes:
+        - weight: 1
+          text: "Họ cầm tiền rất lâu rồi mới nói được lời cảm ơn. Sau này mỗi lần gặp, họ mang cho bạn một đĩa bánh tự làm."
+          effects: { money: 0.05, relations: 4, happiness: 1 }
+          deeds: [charity]
+    - id: third
+      label: "Gửi tiết kiệm phòng khi việc làm không trở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi con số vào sổ và không đụng tới. Mấy tháng sau, khoản dành dụm ấy cứu bạn qua một kỳ khó khăn."
+          effects: { money: 0.2, knowledge: 1 }
+
+- id: hist_us_w6_kitchen_office
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [western_street, desk]
+  title: "Văn phòng ở bàn bếp"
+  text: "Công ty cho nhân viên làm việc tại nhà. Giữa buổi họp trực tuyến, đứa nhỏ trong nhà chạy vào khung hình trong tay còn cầm cái bánh."
+  when: 'year >= 2020 && year <= 2022 && age >= 25 && age <= 60 && occupation != "" && home.children_here > 0 && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cả cuộc họp cười ồ. Sau buổi ấy bạn bớt ngại hẳn; đồng nghiệp cũng bắt đầu kể chuyện nhà họ."
+      effects: { happiness: 2, relations: 2 }
+
+- id: hist_us_w6_grocery_total
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [western_street, market_stall]
+  title: "Tổng tiền ở quầy tính"
+  text: "Vẫn giỏ hàng quen mọi tuần mà hóa đơn nay đội lên thấy rõ. Bạn nhìn từng món trên băng chuyền, đành đặt lại hai món lên kệ."
+  when: 'year >= 2021 && year <= 2023 && age >= 20 && age <= 80 && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chuyển sang mua thịt đông lạnh và gạo bao lớn. Cuối tuần bạn nấu một nồi canh to để cả nhà ăn qua hai bữa."
+      effects: { money: -0.05, happiness: -1, knowledge: 1 }
+
+- id: hist_us_w6_pickup_warehouse
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [city, night]
+  title: "Ca tối ở kho hàng"
+  text: "Kho hàng nơi bạn làm đặt chỉ tiêu đóng gói mỗi giờ. Người làm cạnh bạn bị đau lưng, đã hai ngày không theo kịp mức quy định."
+  when: 'year >= 2015 && year <= 2025 && age >= 19 && age <= 55 && occupation in ["line_worker", "delivery_dispatch"] && polity == "usa"'
+  weight: 10.5
+  once: true
+  choices:
+    - id: first
+      label: "Làm thêm phần của họ để họ không bị ghi tên"
+      outcomes:
+        - weight: 1
+          text: "Cuối ca tay bạn run lên vì mỏi. Người kia gật đầu, hôm sau mang cho bạn chai nước ép."
+          effects: { relations: 3, health: -1 }
+          deeds: [service]
+    - id: second
+      label: "Khuyên họ xin nghỉ có giấy bác sĩ"
+      outcomes:
+        - weight: 1
+          text: "Họ nghe lời và xin được ba ngày nghỉ. Quản lý ghi thêm một dòng vào hồ sơ của họ."
+          effects: { relations: 1, knowledge: 1 }
+    - id: third
+      label: "Báo quản lý để thế chỗ và nhận chỉ tiêu cao"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Quản lý ghi nhận phần bạn làm thêm và tăng tiền thưởng. Người kia chuyển ca, không còn nói chuyện với bạn."
+          effects: { money: 0.2, relations: -3 }
+
+- id: hist_us_w6_friday_stands
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [western_street, night]
+  title: "Tối thứ Sáu trên khán đài"
+  text: "Cả khu phố kéo ra sân trường xem trận bóng bầu dục tối thứ Sáu. Đèn pha sáng trắng, mùi bắp rang lẫn trong tiếng trống của ban nhạc."
+  when: 'year >= 2000 && year <= 2025 && age >= 12 && age <= 19 && polity == "usa"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đội nhà thua cách biệt một bàn. Bạn đi bộ về cùng đám bạn, vừa cãi nhau vừa cười trên cả quãng đường."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_us_w6_thanksgiving_table
+  status: reviewed
+  brief: usa/2000-2025
+  scene: [western_street, hearth]
+  title: "Cái bàn thêm một cái ghế"
+  text: "Ngày Lễ Tạ ơn, bàn ăn nhà bạn chật hơn mọi năm. Người ngồi cuối bàn là một người quen vừa dọn tới thành phố, không có nhà để về."
+  when: 'year >= 2000 && year <= 2025 && age >= 10 && age <= 80 && polity == "usa"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhích ghế cho họ ngồi gần món bánh. Cuối bữa, họ kể cho cả bàn nghe chuyện quê mình."
+      effects: { happiness: 2, relations: 3 }
+      deeds: [charity]

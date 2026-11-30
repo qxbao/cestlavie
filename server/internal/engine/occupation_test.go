@@ -88,6 +88,13 @@ func TestFocusReplay(t *testing.T) {
 	if len(focusIDs(child)) < 4 {
 		t.Fatalf("an 8-year-old is offered too few Focus: %v", focusIDs(child))
 	}
+	// "study" is conditional: its condition reads an env whose Focus is the one it is deciding (a stack overflow once).
+	if err := child.SetFocus(child.Year()-1, "study"); err != nil {
+		t.Fatal(err)
+	}
+	if got := child.Advance(); len(got) == 0 || got[0].Work.Focus != "study" {
+		t.Fatal("the study Focus must shape the following year")
+	}
 }
 
 func sortedCopy(s []string) []string { s = slices.Clone(s); slices.Sort(s); return s }
@@ -302,9 +309,9 @@ func checkRetirement(t *testing.T, c *content.Bundle, birth engine.Birth, at int
 		if !reach(retired, at+1) || !reach(working, at+1) {
 			continue
 		}
-		if !retired.Work().Retired || working.Money().YearlyIncome <= 0 ||
-			math.Abs(retired.Money().YearlyIncome/working.Money().YearlyIncome-share) > 1e-9 {
-			t.Fatalf("%s %d: pension and ordinary income: %.2f and %.2f", birth.Territory, at+1, retired.Money().YearlyIncome, working.Money().YearlyIncome)
+		own := func(l *engine.Life) float64 { return l.Money().YearlyIncome - l.Money().PartnerIncome } // without a spouse's pay
+		if !retired.Work().Retired || own(working) <= 0 || math.Abs(own(retired)/own(working)-share) > 1e-9 {
+			t.Fatalf("%s %d: pension and ordinary income: %.2f and %.2f", birth.Territory, at+1, own(retired), own(working))
 		}
 		return
 	}

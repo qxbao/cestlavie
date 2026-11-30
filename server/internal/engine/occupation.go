@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"cestlavie/server/content"
 )
@@ -155,6 +156,9 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 	if at-l.birthYear < adultAge || l.work.retired {
 		return nil, fmt.Errorf("work actions require a working-age Life")
 	}
+	if l.confinement() != "" {
+		return nil, fmt.Errorf("a confined Life holds no job board (ADR 0015)")
+	}
 	switch kind {
 	case "accept":
 		if len(l.work.offers) == 0 {
@@ -229,7 +233,10 @@ const (
 // search or referral that finds no offer the Life would take writes the line saying so instead.
 func (l *Life) jobOfferCard() (*Decision, []Entry) {
 	if l.Age() < adultAge || l.work.retired || l.confinement() != "" ||
-		!l.work.searching && (l.work.job != nil || l.year < l.work.nextOfferYear) {
+		!l.work.searching && (l.work.job != nil || l.year < l.work.nextOfferYear || l.Age() >= l.retirement(l.year).Age ||
+			len(l.investment.businesses) > 0) {
+		// Nobody comes offering work past the retirement age, nor to the owner of a business (2026-11-30 playtest: the
+		// owner of two companies was offered net mending): only a search of the Life's own does.
 		return nil, nil
 	}
 	ev := l.c.Event(content.JobOfferID)
@@ -318,6 +325,9 @@ func (l *Life) retirement(year int) content.RetirementRule {
 	polity := l.terr.PolityAt(year).ID
 	for _, r := range l.c.Retirement {
 		if r.Polity == polity && year >= r.From && year <= r.To {
+			if r.FemaleAge > 0 && l.origin.Sex == "female" {
+				r.Age = r.FemaleAge
+			}
 			return r
 		}
 	}
@@ -334,7 +344,7 @@ func (l *Life) advanceWork() []Entry {
 		l.apply(stat, delta)
 	}
 	for skill, delta := range rank.Growth.Skills {
-		l.skills[skill] = min(100, max(0, l.skills[skill]+delta))
+		l.growSkill(skill, delta)
 	}
 	if l.work.rank+1 == len(job.Ranks) {
 		return nil
@@ -381,9 +391,50 @@ func (l *Life) changeEmployment(effect string, entry *Entry) {
 			l.resume = resumeRank{job: l.work.job.ID, rank: l.work.rank - 1}
 		}
 		l.work = employment{}
-		l.plans = append(l.plans, plan{event: content.MilestoneJobLost, year: l.year + 1})
+		l.plans = append(l.plans, plan{event: content.MilestoneJobLost, year: l.year + 1, until: l.year + 2})
 		entry.Text += " Bạn mất việc."
 	}
+}
+
+// leaveJobForSchool: an adult who starts full-time study (a card set the enrolment fact) leaves the job held, and
+// may come back to it later at the same rank. Evening classes and open universities are taken beside a job.
+func (l *Life) leaveJobForSchool(eventID string, entry *Entry) {
+	if l.work.job == nil || l.Age() < adultAge-1 ||
+		strings.HasPrefix(eventID, "school_open") || strings.HasPrefix(eventID, "school_back") || strings.HasPrefix(eventID, "adult_") {
+		return
+	}
+	l.resume = resumeRank{job: l.work.job.ID, rank: l.work.rank}
+	l.work = employment{}
+	entry.Text += " Bạn nghỉ việc để đi học."
+}
+
+// hookJoin applies a `join` hook: the Life takes the Occupation at the named rank, or the highest rank below it
+// that is open to it now, as an accepted offer would. Nothing happens when the Occupation is closed to the Life.
+func (l *Life) hookJoin(h *content.JoinHook, entry *Entry) {
+	if h == nil {
+		return
+	}
+	job := l.c.Occupation(h.Occupation)
+	env := l.env()
+	if job == nil || !job.CanApply(env) {
+		return
+	}
+	rank := 0
+	for i, r := range job.Ranks {
+		if r.ID == h.Rank {
+			rank = i
+		}
+	}
+	for rank > 0 && !job.Ranks[rank].Available(env) {
+		rank--
+	}
+	if !job.Ranks[rank].Available(env) {
+		return
+	}
+	l.takeJob(job, rank, l.year)
+	name := []rune(job.Ranks[rank].Name)
+	name[0] = unicode.ToLower(name[0])
+	entry.Text += " Bạn trở thành " + string(name) + "."
 }
 
 func (l *Life) transferEmployment(year int, entry *Entry) {
@@ -392,9 +443,9 @@ func (l *Life) transferEmployment(year int, entry *Entry) {
 		return
 	}
 	env := l.workEnv(year)
-	if job != nil && (!job.CanApply(env) || !job.Ranks[l.work.rank].Available(env)) {
+	if job != nil { // the employer stays behind: the Life looks for work again where it lands
 		l.work = employment{offers: l.work.offers}
-		entry.Text += " Ở nơi mới, bạn không thể tiếp tục công việc cũ."
+		entry.Text += " Ở nơi mới, bạn phải tìm việc lại từ đầu."
 	}
 	if len(l.work.offers) != 0 {
 		l.work.offers = slices.DeleteFunc(l.work.offers, func(offer JobOffer) bool {

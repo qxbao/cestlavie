@@ -237,8 +237,14 @@ func TestFiguresPersistAndAccompliceBetrays(t *testing.T) {
 		}
 		p.live(t, l, 55)
 
-		if len(l.Figures()) > c.Life.Figures.Max {
-			t.Fatalf("the roster exceeds %d Figures", c.Life.Figures.Max)
+		living := 0
+		for _, f := range l.Figures() {
+			if f.Alive && f.Role != content.RoleOldFriend { // old friends take no place (ADR 0023)
+				living++
+			}
+		}
+		if living > c.Life.Figures.Max {
+			t.Fatalf("the roster holds more than %d living Figures", c.Life.Figures.Max)
 		}
 		if l.Status() != engine.Dead {
 			for _, f := range l.Figures() {

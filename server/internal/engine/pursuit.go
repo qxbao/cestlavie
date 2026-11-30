@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -103,8 +104,12 @@ func (l *Life) yearly() (entries []Entry, childBorn bool) {
 	var out []Entry
 	// A Pursuit the Life has aged or moved out of is dropped back to the default.
 	env := l.env()
-	if p := l.c.Pursuit(l.main); p == nil || !p.Available(env) {
+	if p := l.c.Pursuit(l.main); p == nil || !p.Available(env) && !l.officeKeeps(p, env) {
 		l.main = l.c.DefaultPursuit().ID
+		if p != nil { // say so: the player chose that way and should know it has closed
+			out = append(out, Entry{EventID: "pursuit_lapsed", Kind: KindSystem, Tone: content.TonePlain,
+				Text: "Hướng đi " + p.Name + " đã khép lại với bạn. Từ nay bạn sống " + strings.ToLower(l.c.DefaultPursuit().Name) + "."})
+		}
 	}
 	if p := l.c.Pursuit(l.second); l.second != "" && (p == nil || !p.Available(env) || l.second == l.main) {
 		l.second = ""
@@ -119,13 +124,24 @@ func (l *Life) yearly() (entries []Entry, childBorn bool) {
 	return append(out, figures...), childBorn
 }
 
+// officeKeeps reports whether an Office the Life holds keeps its aspirant Pursuit open past the Pursuit's age: a
+// Politburo member of 66 or a colonel of 56 is still on that road (2026-11-30 playtest: "Đường công danh đã khép
+// lại" under a sitting Politburo member).
+func (l *Life) officeKeeps(p *content.Pursuit, env content.Env) bool {
+	if !l.office.held() || l.c.Offices == nil || !slices.Contains(l.c.Offices.Rules.Aspirants, p.ID) || env.Age <= p.MaxAge {
+		return false
+	}
+	env.Age = p.MaxAge
+	return p.Available(env)
+}
+
 // pursue applies one year of a Pursuit: stats, Skills and chance meetings.
 func (l *Life) pursue(p *content.Pursuit) []Entry {
 	for _, s := range sortedKeys(p.Growth.Stats) {
 		l.apply(s, p.Growth.Stats[s])
 	}
 	for _, s := range sortedKeys(p.Growth.Skills) {
-		l.skills[s] = max(0, min(100, l.skills[s]+p.Growth.Skills[s]))
+		l.growSkill(s, p.Growth.Skills[s])
 	}
 	var out []Entry
 	for _, m := range p.Meets {
@@ -133,7 +149,7 @@ func (l *Life) pursue(p *content.Pursuit) []Entry {
 			continue
 		}
 		if f := l.meet(m.Role, 0, 0); f != nil {
-			out = append(out, Entry{EventID: "figure_meet", Text: strings.ReplaceAll(l.c.Life.Figures.Texts.Meet, "{name}", f.Name)})
+			out = append(out, Entry{EventID: "figure_meet", Text: l.c.Life.Figures.Texts.MeetLine(f.Role, f.Name)})
 		}
 	}
 	return out

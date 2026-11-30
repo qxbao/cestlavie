@@ -922,7 +922,7 @@
   scene: [village, night]
   title: "Hai người dưới một bóng đèn"
   text: "Một bóng đèn mới mắc ngoài hiên. Nhà bên hỏi có thể sang ngồi đọc cùng bạn tối nay không."
-  when: 'year >= 1990 && year <= 2000 && age >= 7 && age <= 17 && polity == "srv"'
+  when: 'year >= 1990 && year <= 2000 && age >= 7 && age <= 17 && polity == "srv" && home_has.electricity'
   weight: 8
   once: true
   choices:
@@ -1641,7 +1641,7 @@
   scene: [village, hearth]
   title: "Xấp rổ mượn từ nhà bên"
   text: "Nhà làm cá cần mượn thêm rổ trước phiên chợ. Người cho mượn đã hỏi bạn có thể đem rổ về cùng buổi không."
-  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 66 && polity == "srv"'
+  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 66 && polity == "srv" && office.rank == 0 && residence == "rural"'
   weight: 8
   once: true
   choices:
@@ -1831,7 +1831,7 @@
   scene: [market, hearth]
   title: "Lọ mắm bị hở nút"
   text: "Một nhà gửi lọ mắm qua xe. Bạn nhấc lên thấy nút lỏng và vệt nước đã dính trong túi."
-  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 68 && polity == "srv"'
+  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 68 && polity == "srv" && occupation in ["courier", "bus_driver", "delivery_dispatch", "postal_clerk"]'
   weight: 8
   once: true
   choices:
@@ -1891,7 +1891,7 @@
   scene: [city, desk]
   title: "Chiếc quạt cho lớp học"
   text: "Một người đem quạt từ lớp học sang sửa. Công tắc cũ còn dùng được nhưng người nhờ hỏi giá một chiếc mới."
-  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 68 && polity == "srv"'
+  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 68 && polity == "srv" && occupation in ["electrician", "mechanic", "line_worker"]'
   weight: 8
   once: true
   choices:

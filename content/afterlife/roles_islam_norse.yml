@@ -15,24 +15,23 @@ roles:
       - id: resident
         name: Cư dân khu vườn
         text: Bạn bước đi trên cỏ mát và uống nước từ suối chảy. Những gương mặt quen thuộc ngồi dưới bóng cây, cất tiếng gọi tên bạn.
-        travel: [own, cosmology]
         growth: { iman: 1 }
         promote: year >= 8 && soul.iman >= 55 && soul.spirit >= 35
       - id: host
         name: Người tiếp đón
         text: Bạn đứng bên cổng khu vườn đón những người mới đến. Bạn không hỏi họ đã làm gì, chỉ mời họ vào và chỉ chỗ nghỉ.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { iman: 1 }
         promote: year >= 25 && soul.iman >= 75 && soul.spirit >= 35
         demote: soul.spirit < 25
       - id: guide
         name: Người dẫn đường
         text: Bạn dẫn những linh hồn mới đến dạo dọc lối vườn, kể cho họ nghe chuyện kiếp trước lẫn chuyện chốn này.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_welcome", name: "Đón các linh hồn mới", growth: { iman: 1, spirit: 1 } }
           - { id: "reign_recite", name: "Ngồi tụng niệm cùng nhau", growth: { iman: 2, spirit: -1 } }
-          - { id: "reign_abide", name: "Ở lại dưới bóng cây", abide: true }
+        abide: { label: "Ở lại dưới bóng cây" }
     reign:
       text: Bạn dẫn đường trong khu vườn, nơi lối nào cũng có người bạn từng gặp. Đôi lúc bạn tự hỏi liệu mình có xứng với sự bình yên này không.
       abide_text: Bạn ngồi xuống dưới bóng cây bên dòng suối nhỏ, chẳng đi đâu nữa. Gió luồn qua tán lá như lời kinh cầu. Bạn đã dứt khỏi vòng tái sinh.
@@ -362,24 +361,23 @@ roles:
       - id: sinner
         name: Kẻ chịu phạt
         text: Bạn đứng giữa bãi đá nóng dưới bầu trời không gợn mây. Biết mình đáng phải ở đây, nhưng trong lòng vẫn còn tiếng nói nhỏ chẳng chịu nín.
-        travel: [own, cosmology]
         growth: { burden: -1 }
         promote: year >= 5 && soul.burden <= 25 && soul.spirit >= 25
       - id: penitent
         name: Kẻ hối cải
         text: Sức nóng chẳng giảm bớt, nhưng bạn đã học được cách đứng vững. Bạn bắt đầu coi những người cùng chịu phạt như bạn đồng hành.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { burden: -1 }
         promote: year >= 18 && soul.burden <= 10 && soul.iman >= 55
         demote: soul.spirit < 20
       - id: pathfinder
         name: Người dẫn lối
         text: Bạn đi giữa những người mới đến, chỉ cho họ chỗ có bóng râm, chỗ có nước và lời nào đáng thốt ra. Bạn không phải cai ngục, mà là người đi cùng.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_lead", name: "Dẫn các linh hồn mới tới chỗ mát", growth: { iman: 1, spirit: -1 } }
           - { id: "reign_pray", name: "Cầu nguyện cho những ai chưa tỉnh", growth: { iman: 2, spirit: -1 } }
-          - { id: "reign_abide", name: "Ở lại giữa đá nóng cùng họ", abide: true }
+        abide: { label: "Ở lại giữa đá nóng cùng họ" }
     reign:
       text: Bạn đi giữa những người mới đến chỉ đường dẫn lối. Có kẻ kính trọng bạn, cũng có kẻ chẳng tin một tên từng chịu phạt lại nói được những lời ấy.
       abide_text: Bạn ngồi xuống giữa bãi đá nóng, bên những linh hồn đang tập chịu đựng, chẳng đi đâu nữa. Bạn đã dứt khỏi vòng tái sinh.
@@ -752,17 +750,16 @@ roles:
       - id: einherjar
         name: Einherjar
         text: Bạn bước vào đại sảnh với vết thương cũ còn nguyên, tay nhận một chiếc sừng đầy mật ong. Từ hôm nay, ngày nào bạn cũng chết và đêm nào cũng sống lại.
-        travel: [own, cosmology]
         growth: { glory: 1 }
         promote: year >= 12 && soul.glory >= 55 && soul.spirit >= 35
       - id: valkyrie
         name: Valkyrie
         text: Bạn nhận một cây giáo bạc và một con ngựa có cánh. Từ đây bạn đi giữa các trận đánh để chọn những người xứng đáng ngồi bên Odin.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_ride", name: "Cưỡi ngựa trên các chiến trường", growth: { glory: 1, spirit: -1 } }
           - { id: "reign_pour", name: "Rót mật ong cho các Einherjar", growth: { glory: 1, spirit: 1 } }
-          - { id: "reign_abide", name: "Ở lại bên ngai Odin", abide: true }
+        abide: { label: "Ở lại bên ngai Odin" }
     reign:
       text: Bạn cưỡi ngựa trên các chiến trường, chọn người được lên Valhalla. Có kẻ ghen tị với quyền chọn ấy, có kẻ lại khiếp sợ nó.
       abide_text: Bạn xuống ngựa bên ngai Odin, chẳng bao giờ lên yên nữa. Tiếng cười trong đại sảnh vẫn rộn ràng như mọi ngày. Bạn đã dứt khỏi vòng tái sinh.
@@ -1130,24 +1127,23 @@ roles:
       - id: shade
         name: Bóng ở Hel
         text: Bạn đi giữa sương mù Hel, chưa tên tuổi, chưa chỗ ngồi. Bên bếp lửa lạnh, có người lặng lẽ nhìn bạn.
-        travel: [own, cosmology]
         growth: { rancor: 1 }
         promote: year >= 6 && soul.rancor >= 40 && soul.spirit >= 30
       - id: draugr
         name: Draugr
         text: Bạn bám vào một gò mộ cũ và nhận nó là nhà của mình. Từ đây bạn có thể đi lại giữa gò mộ và dương gian; đêm xuống, người sống tránh rẽ qua lối bạn đi.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { rancor: 1 }
         promote: year >= 20 && soul.rancor >= 60 && soul.spirit >= 30
         demote: soul.spirit < 20
       - id: barrow_lord
         name: Chúa gò mộ
         text: Bạn là kẻ giữ một gò mộ lớn, nơi các draugr nhỏ hơn đến xin chỗ ngồi. Sương quanh gò dày đến mức người sống không tìm thấy lối vào.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_guard", name: "Canh giữ gò mộ", growth: { rancor: 1, glory: 1 } }
           - { id: "reign_brood", name: "Ngồi nghĩ về những điều chưa nguôi", growth: { rancor: 2, spirit: -1 } }
-          - { id: "reign_abide", name: "Ngồi lại trong gò mộ", abide: true }
+        abide: { label: "Ngồi lại trong gò mộ" }
     reign:
       text: Bạn giữ gò mộ lớn nhất ở Hel. Các draugr trẻ hơn tìm tới xin chỉ dạy, trong khi vài kẻ đang âm thầm tính chuyện hất cẳng bạn.
       abide_text: Bạn ngồi xuống trong gò mộ, mặc cho sương phủ kín. Chẳng còn gì khiến bạn nổi giận, cũng chẳng còn gì khiến bạn muốn đứng lên. Bạn đã dứt khỏi vòng tái sinh.

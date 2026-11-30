@@ -135,7 +135,7 @@ func TestAfterlifeMoneyProbe(t *testing.T) {
 		main, _ := idle.s.Afterlife().Pursuit()
 		idleGain := firstAfterlifeMoneyGain(t, idle)
 		for _, p := range idle.s.Afterlife().Realm().Pursuits {
-			if p.ID == main || p.To != "" || p.Gate || p.Abide {
+			if p.ID == main {
 				continue
 			}
 			work := open(t, "rich", "underworld")
@@ -249,7 +249,7 @@ var gateUpgrade = afterlifePayment{name: "Rebirth Gate upgrade", choice: "rich",
 var afterlifePayments = []afterlifePayment{
 	guardBribe,
 	{name: "Judge bribe", choice: "rich", cosmology: "underworld", act: `brib|hối lộ|đút lót|lót tay`, subject: `judge|phán quan|diêm vương`, bribery: true},
-	{name: "Naihe Bridge passage", choice: "rich", cosmology: "underworld", act: `pay|toll|fee|trả|nộp|phí`, subject: `naihe|nại hà|cầu`, gate: true},
+	{name: "Naihe Bridge passage", choice: "rich", cosmology: "underworld", act: `pay|buy|toll|fee|trả|mua|nộp|phí`, subject: `naihe|nại hà|cầu`, gate: true},
 	gateUpgrade,
 	{name: "Meng Po payment", choice: "rich", cosmology: "underworld", act: `pay|buy|brib|trả|mua|hối lộ|đút lót`, subject: `meng[ _-]?po|mạnh bà`, gate: true, potion: true},
 	{name: "Realm guide", choice: "rich", cosmology: "underworld", act: `pay|hire|buy|trả|thuê|mua`, subject: `guide|dẫn đường|dẫn lối`, gate: false},
@@ -295,9 +295,7 @@ func payAfterlifeOption(t *testing.T, d *driver, payment afterlifePayment) {
 		if s.Stage() != engine.StageAfterlife {
 			break
 		}
-		if payment.gate && i >= 2 {
-			d.pursuit(s.Afterlife().Year(), d.gatePursuit(), "")
-		}
+		d.reborn = payment.gate && i >= 2 // accept the rebirth Offer when it comes
 		s.Advance()
 		d.log = append(d.log, engine.AdvanceAction)
 	}

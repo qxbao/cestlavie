@@ -77,7 +77,7 @@ func (s *Soul) refreshGate() {
 	}
 	g.Options = nil
 	for _, o := range g.opts {
-		g.Options = append(g.Options, GateOption{ID: o.ID, Label: o.Label, CostText: o.CostText})
+		g.Options = append(g.Options, gateOptionView(s.c, o))
 	}
 }
 
@@ -130,7 +130,11 @@ func (s *Soul) Chronicle() []LifeRecord {
 		records[i].AfterlifeDeeds = slices.Clone(records[i].AfterlifeDeeds)
 	}
 	if s.after != nil && len(records) > 0 {
-		records[len(records)-1].AfterlifeDeeds = s.after.Deeds()
+		last := &records[len(records)-1]
+		last.AfterlifeDeeds = s.after.Deeds()
+		if last.Ending == "" { // the Afterlife in progress: the Realms reached so far
+			last.Realms = slices.Clone(s.after.visited)
+		}
 	}
 	return records
 }

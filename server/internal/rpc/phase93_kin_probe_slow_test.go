@@ -7,6 +7,7 @@ package rpc_test
 import (
 	"io/fs"
 	"slices"
+	"strings"
 	"testing"
 
 	"connectrpc.com/connect"
@@ -86,11 +87,11 @@ func TestPhase93ClosedSouls(t *testing.T) {
 		Rules: []content.JudgmentRule{{Realm: realm, Text: "Phiên xử đã xong."}},
 	}}
 	court := bundle.Afterlife.Realm(realm)
-	court.Pursuits = []content.RealmPursuit{
-		{ID: "wait", Name: "Chờ đợi", Default: true},
-		{ID: "rest", Name: "An trú", Abide: true},
-		{ID: "rebirth", Name: "Đến Cửa Tái sinh", Gate: true},
-	}
+	// Rebirth is offered from the second year and Abiding from the sixth (ADR 0022), so the familiar encounter of the
+	// first year is the first card.
+	court.Pursuits = []content.RealmPursuit{{ID: "wait", Name: "Chờ đợi", Default: true}}
+	court.Moves, court.Rebirth = nil, content.RebirthOffer{After: 2}
+	court.Abide, court.AbideText = &content.AbideOffer{Label: "An trú", After: 5}, "Bạn ở lại mãi mãi."
 	court.Gate = []content.GateOption{{
 		ID: "nearby", Label: "Về vùng đất cũ", Years: [2]int{reborn, reborn}, Territories: []string{territory},
 	}}
@@ -133,15 +134,30 @@ func TestPhase93ClosedSouls(t *testing.T) {
 				}
 				return c.Msg.GetLife()
 			}
-			pursue := func(v *pb.LifeView, main string) *pb.SetPursuitResponse {
+			// take plays the Afterlife on until the Offer of that key comes and accepts it, declining the others.
+			take := func(v *pb.LifeView, key string) *pb.LifeView {
 				t.Helper()
-				p, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{
-					LifeId: v.GetLifeId(), DecisionNo: v.GetDecisionNo(), AtYear: v.GetYear(), Main: main,
-				}))
-				if err != nil {
-					t.Fatalf("SetPursuit %s: %v", main, err)
+				for range 40 {
+					if v.GetStage() != "afterlife" {
+						return v
+					}
+					a := advance(v) // the card of the year comes with the years (a pending one is returned again)
+					v = a.GetLife()
+					d := lastDecision(a)
+					if d == nil || v.GetStage() != "afterlife" {
+						continue
+					}
+					switch {
+					case d.GetEventId() == "offer:"+key:
+						return choose(v, "accept")
+					case strings.HasPrefix(d.GetEventId(), "offer:"):
+						v = choose(v, "decline")
+					default:
+						v = choose(v, d.GetChoices()[0].GetId())
+					}
 				}
-				return p.Msg
+				t.Fatalf("the Offer %q never came", key)
+				return v
 			}
 			start := func() *pb.LifeView {
 				t.Helper()
@@ -183,9 +199,9 @@ func TestPhase93ClosedSouls(t *testing.T) {
 				}
 				switch tc.otherStage {
 				case "abiding":
-					other = pursue(other, "rest").GetLife()
+					other = take(other, "abide")
 				case "dissolved":
-					other = pursue(other, "rebirth").GetLife()
+					other = take(other, "rebirth")
 					for steps := 0; steps < 4 && other.GetStage() != "life"; steps++ {
 						options := other.GetPending().GetChoices()
 						if len(options) == 0 {
@@ -217,7 +233,7 @@ func TestPhase93ClosedSouls(t *testing.T) {
 			if card != nil && observer.GetStage() == "afterlife" {
 				observer = choose(observer, card.Choices[0].GetId())
 			}
-			gate := pursue(observer, "rebirth").GetLife().GetGate()
+			gate := take(observer, "rebirth").GetGate()
 			if gate == nil || gate.GetForced() {
 				t.Fatalf("expected a chosen Rebirth Gate, got %v", gate)
 			}

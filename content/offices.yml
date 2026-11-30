@@ -9,17 +9,28 @@ rules:
     id: quan_lo
     title: Quan lộ
     text: Bỏ tiền và công sức để leo lên một chức vụ cao hơn. Mỗi năm chỉ thử được một lần, và có thể mất tiền mà không được gì.
-  odds: { base: 0.32, power: 0.001, renown: 0.001, relations: 0.0005, patron: 0.03, years: 0.015, heat: -0.004, rank: -0.01, army: -0.5, min: 0.003, max: 0.6 }
+  odds: { base: 0.32, power: 0.001, renown: 0.001, relations: 0.0005, patron: 0.03, years: 0.015, heat: -0.004, rank: -0.01, army: -0.35, min: 0.003, max: 0.6 }
   reelect: { base: 0.45, power: 0.002, renown: 0.004, relations: 0.001, heat: -0.004, min: 0.1, max: 0.85 }
   labels:
     - { below: 0.12, text: rất khó }
     - { below: 0.25, text: khó }
     - { below: 0.45, text: có cửa }
     - { text: nhiều cửa }
+  # Each year in Office, times the rung (a mayor 1, a President 7); enter: once on taking a higher Office, times its
+  # rung (playtest 2026-11-30: a new mayor had Power 1).
   growth: { stats: { power: 1, renown: 1 } }
+  enter: { stats: { power: 4, renown: 2 } }
   dark: { heat: 6, deed: vote_buying, title: Chạy chức }
   honest: { years: 4, heat_below: 25, deed: honest_service }
   retire: 70
+  # The Pursuits whose Lives see, in the Quan lộ group, what an Office still asks before a bid opens.
+  aspirants: [civil, military, corrupt, revolutionary]
+  # One-party Polities: a bid for any Office needs Party membership (content/events/office_party.yml sets the fact;
+  # the spend row "Viết đơn xin vào Đảng" asks for it). Decided 2026-11-30 (playtest follow-up).
+  party:
+    fact: party_member
+    polities: [drv, srv, prc, ussr]
+    text: "Ở đây, muốn chạy chức thì trước hết phải là đảng viên."
   price_step: 0.3
   # Who may attempt a Coup where a row sets coup: true (content/events/office_coup.yml): a general (army rung 2 or
   # above) or a holder of politics rung 4 or above with Power 50 or more.
@@ -50,29 +61,48 @@ gates:
   - { track: politics, occupations: [lawyer, reporter, administrator], ways: [election] }
   - { track: politics, business: true, ways: [election] }
   - { track: politics, occupations: [corrupt_office, bribe_broker], dark: true }
+  # A gang head may buy a seat where seats are won at the polls (a playtest's kingpin had no way into politics); it
+  # comes in carrying its Hiềm nghi like the other dark gates.
+  - { track: politics, occupations: [gang_network], ways: [election], dark: true }
   - { track: army, occupations: [military_officer, army_service] }
 
 polities:
+  # Vietnam (srv, drv): the fourth playtest of 2026-11-30 found a colonel's bids for general at 3–12% a year and a
+  # Thiếu tướng retired at 65, before the Trung tướng above it (68): a general's first star now serves to 68 and the
+  # army step costs 0.35 (was 0.5). Playtest 2026-11-30 found the tops out of reach (23 years held without a failed bid from
+  # Chủ tịch huyện, retiring at 65). The ladders are shorter now and the top rungs carry their own `retire`: the
+  # Politburo and the high command serve past the age at which the cadres below them go (Đỗ Mười became General
+  # Secretary at 74, Nguyễn Phú Trọng served to 80), so a cadre who reaches the province by about 50 can still climb.
   - polity: srv
+    follows: [drv] # 1976: the cadres and officers of the North kept their posts in the reunified state
     way: appointment
     retire: 65
     politics:
       - { id: district_chair, title: Chủ tịch huyện, pay: 1.5, min_years: 0, price: 1.0 }
-      - { id: department_director, title: Giám đốc sở, pay: 1.8, min_years: 3 }
-      - { id: province_chair, title: Chủ tịch tỉnh, pay: 2.2, min_years: 3 }
-      - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.5, min_years: 3 }
-      - { id: minister, title: Bộ trưởng, pay: 3.0, min_years: 4 }
-      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 4 }
-      - { id: state_president, title: Chủ tịch nước, pay: 3.6, min_years: 3 }
-      - { id: general_secretary, title: Tổng Bí thư, pay: 4.0, min_years: 3 }
+      - { id: department_director, title: Giám đốc sở, pay: 1.8, min_years: 2 }
+      - { id: province_chair, title: Chủ tịch tỉnh, pay: 2.2, min_years: 2 }
+      - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.5, min_years: 2, retire: 70, was: [deputy_minister] }
+      - { id: minister, title: Bộ trưởng, pay: 3.0, min_years: 2, retire: 75 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 3.3, min_years: 2, retire: 75 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 2, retire: 75 }
+      - { id: state_president, title: Chủ tịch nước, pay: 3.6, min_years: 2, retire: 80 }
+      - { id: general_secretary, title: Tổng Bí thư, pay: 4.0, min_years: 2, retire: 80, was: [party_head] }
     army:
       - { id: colonel, title: Đại tá, pay: 1.6, min_years: 0, price: 1.0 }
-      - { id: major_general, title: Thiếu tướng, pay: 2.0, min_years: 4 }
-      - { id: lieutenant_general, title: Trung tướng, pay: 2.4, min_years: 4 }
-      - { id: chief_of_staff, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.8, min_years: 4 }
-      - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.2, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 2.0, min_years: 3, retire: 68 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.4, min_years: 3, retire: 68 }
+      - { id: chief_of_staff, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.8, min_years: 3, retire: 70, was: [senior_general] }
+      - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.2, min_years: 2, retire: 75 }
     crossings:
       - { from: defence_minister, to: state_president }
+      # The Politburo is where the top posts are chosen: the party secretaries of Hà Nội and Thành phố Hồ Chí Minh
+      # and the Defence Minister sit in it, and its members, not only a Prime Minister, become General Secretary
+      # (Lê Khả Phiêu 1997, Nông Đức Mạnh 2001, Nguyễn Phú Trọng 2011 came from the Politburo by other posts).
+      - { from: province_secretary, to: politburo }
+      - { from: defence_minister, to: politburo }
+      - { from: politburo, to: general_secretary }
+      # Đỗ Mười went from Prime Minister to General Secretary in 1991: a Prime Minister need not pass the presidency.
+      - { from: prime_minister, to: general_secretary }
 
   - polity: usa
     to: 1919
@@ -151,31 +181,39 @@ polities:
     retire: 65
     politics:
       - { id: district_chair, title: Chủ tịch Ủy ban hành chính huyện, pay: 1.4, min_years: 0, price: 0.8 }
-      - { id: province_chair, title: Chủ tịch Ủy ban hành chính tỉnh, pay: 1.8, min_years: 3 }
-      - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 3 }
-      - { id: deputy_minister, title: Thứ trưởng, pay: 2.4, min_years: 3 }
-      - { id: minister, title: Bộ trưởng, pay: 2.8, min_years: 3 }
-      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 4 }
-      - { id: party_head, title: Tổng Bí thư, pay: 3.8, min_years: 3 }
+      - { id: province_chair, title: Chủ tịch Ủy ban hành chính tỉnh, pay: 1.8, min_years: 2 }
+      - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 2, retire: 70 }
+      - { id: deputy_minister, title: Thứ trưởng, pay: 2.4, min_years: 2, retire: 70 }
+      - { id: minister, title: Bộ trưởng, pay: 2.8, min_years: 2, retire: 75 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 3.1, min_years: 2, retire: 80 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 2, retire: 80 }
+      - { id: party_head, title: Tổng Bí thư, pay: 3.8, min_years: 2, retire: 80 }
     army: &drv_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
-      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
-      - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
-      - { id: senior_general, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.7, min_years: 4 }
-      - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.1, min_years: 4 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3, retire: 68 }
+      - { id: senior_general, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.7, min_years: 3, retire: 70 }
+      - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.1, min_years: 2, retire: 75 }
+    crossings:
+      - { from: province_secretary, to: politburo }
+      - { from: politburo, to: party_head }
   - polity: drv
     from: 1960
     way: appointment
     retire: 65
     politics:
       - { id: district_chair, title: Chủ tịch Ủy ban hành chính huyện, pay: 1.4, min_years: 0, price: 0.8 }
-      - { id: province_chair, title: Chủ tịch Ủy ban hành chính tỉnh, pay: 1.8, min_years: 3 }
-      - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 3 }
-      - { id: deputy_minister, title: Thứ trưởng, pay: 2.4, min_years: 3 }
-      - { id: minister, title: Bộ trưởng, pay: 2.8, min_years: 3 }
-      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 4 }
-      - { id: party_head, title: Bí thư thứ nhất Ban Chấp hành Trung ương Đảng, pay: 3.8, min_years: 3 }
+      - { id: province_chair, title: Chủ tịch Ủy ban hành chính tỉnh, pay: 1.8, min_years: 2 }
+      - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 2, retire: 70 }
+      - { id: deputy_minister, title: Thứ trưởng, pay: 2.4, min_years: 2, retire: 70 }
+      - { id: minister, title: Bộ trưởng, pay: 2.8, min_years: 2, retire: 75 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 3.1, min_years: 2, retire: 80 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 2, retire: 80 }
+      - { id: party_head, title: Bí thư thứ nhất Ban Chấp hành Trung ương Đảng, pay: 3.8, min_years: 2, retire: 80 }
     army: *drv_army
+    crossings:
+      - { from: province_secretary, to: politburo }
+      - { from: politburo, to: party_head }
 
   # People's Republic of China. The party head was Chairman until 1982, General Secretary after. The PLA had no
   # personal ranks from 1965 to 1988, so the army track is by command post.
@@ -188,7 +226,8 @@ polities:
       - { id: province_governor, title: Tỉnh trưởng, pay: 1.8, min_years: 3 }
       - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 3 }
       - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 3 }
-      - { id: vice_premier, title: Phó Thủ tướng Quốc vụ viện, pay: 3.0, min_years: 3 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 2.8, min_years: 2 }
+      - { id: vice_premier, title: Phó Thủ tướng Quốc vụ viện, pay: 3.0, min_years: 2 }
       - { id: premier, title: Thủ tướng Quốc vụ viện, pay: 3.4, min_years: 4 }
       - { id: party_head, title: Chủ tịch Đảng Cộng sản Trung Quốc, pay: 3.8, min_years: 3 }
     army: &prc_army
@@ -198,6 +237,9 @@ polities:
       - { id: chief_of_staff, title: Tổng Tham mưu trưởng, pay: 2.7, min_years: 4 }
       - { id: defence_minister, title: Bộ trưởng Bộ Quốc phòng, pay: 3.0, min_years: 3 }
       - { id: cmc_vice_chair, title: Phó Chủ tịch Quân ủy Trung ương, pay: 3.3, min_years: 3 }
+    crossings:
+      - { from: province_secretary, to: politburo }
+      - { from: politburo, to: party_head }
   - polity: prc
     from: 1982
     way: appointment
@@ -207,11 +249,15 @@ polities:
       - { id: province_governor, title: Tỉnh trưởng, pay: 1.8, min_years: 3 }
       - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 3 }
       - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 3 }
-      - { id: vice_premier, title: Phó Thủ tướng Quốc vụ viện, pay: 3.0, min_years: 3 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 2.8, min_years: 2 }
+      - { id: vice_premier, title: Phó Thủ tướng Quốc vụ viện, pay: 3.0, min_years: 2 }
       - { id: premier, title: Thủ tướng Quốc vụ viện, pay: 3.4, min_years: 4 }
       - { id: state_president, title: Chủ tịch nước, pay: 3.6, min_years: 3 }
       - { id: party_head, title: Tổng Bí thư, pay: 3.8, min_years: 3 }
     army: *prc_army
+    crossings:
+      - { from: province_secretary, to: politburo }
+      - { from: politburo, to: party_head }
 
   # Provisional Government and Soviet Russia (1917–1921): the civil war years, coups possible.
   - polity: revolution
@@ -244,7 +290,7 @@ polities:
       - { id: party_head, title: Tổng Bí thư, pay: 3.8, min_years: 3 }
     army: &ussr_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
-      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
       - { id: colonel_general, title: Thượng tướng, pay: 2.6, min_years: 3 }
       - { id: army_general, title: Đại tướng, pay: 2.9, min_years: 3 }
@@ -485,7 +531,7 @@ polities:
       - { id: chair, title: Chủ tịch Ủy ban Bộ trưởng, pay: 3.4, min_years: 4 }
     army: &tsar_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
-      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
       - { id: full_general, title: Đại tướng, pay: 2.7, min_years: 3 }
       - { id: war_minister, title: Bộ trưởng Bộ Chiến tranh, pay: 3.1, min_years: 3 }
@@ -514,7 +560,7 @@ polities:
       - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 4, terms: 2 }
     army: &rf_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 1.0 }
-      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
       - { id: colonel_general, title: Thượng tướng, pay: 2.7, min_years: 3 }
       - { id: chief_of_staff, title: Đại tướng · Tổng Tham mưu trưởng, pay: 3.1, min_years: 3 }
@@ -667,6 +713,166 @@ polities:
     army: *france_army
     crossings: *france_crossings
 
+  # Japan. The shogun and the emperor are hereditary and never an Office; the shogunate's senior councils were
+  # filled by appointment from the vassal houses. The Imperial Diet sat from 1890 (an elected lower house, the
+  # prime minister still named on the advice of the elder statesmen); generals and admirals often led cabinets, and
+  # young officers tried coups in 1932 and 1936. Women stood for the Diet from 1946. The Self-Defense Forces date
+  # from 1954 and stay under civilian control: no general has led a postwar cabinet.
+  - polity: tokugawa_shogunate
+    way: court
+    men_only: true
+    politics:
+      - { id: daikan, title: Đại quan, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: bugyo, title: Phụng hành, pay: 1.8, min_years: 3 }
+      - { id: wakadoshiyori, title: Nhược niên ký, pay: 2.3, min_years: 3 }
+      - { id: roju, title: Lão trung, pay: 2.9, min_years: 3 }
+      - { id: tairo, title: Đại lão, pay: 3.5, min_years: 3 }
+  - polity: empire_of_japan
+    to: 1884
+    way: appointment
+    men_only: true
+    politics:
+      - { id: governor, title: Tỉnh trưởng, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: vice_minister, title: Thứ trưởng, pay: 1.9, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: councillor, title: Tham nghị, pay: 3.0, min_years: 2 }
+      - { id: chancellor, title: Thái chính đại thần, pay: 3.6, min_years: 2 }
+    army: &japan_imperial_army
+      - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
+      - { id: general, title: Đại tướng, pay: 2.7, min_years: 3 }
+      - { id: chief_of_staff, title: Tổng Tham mưu trưởng, pay: 3.0, min_years: 3 }
+  - polity: empire_of_japan
+    from: 1885
+    to: 1889
+    way: appointment
+    men_only: true
+    politics:
+      - { id: governor, title: Tỉnh trưởng, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: vice_minister, title: Thứ trưởng, pay: 1.9, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 2 }
+    army: *japan_imperial_army
+    crossings: &japan_imperial_crossings
+      - { from: general, to: prime_minister }
+  - polity: empire_of_japan
+    from: 1890
+    way: election
+    men_only: true
+    coup: true
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: diet_member, title: Dân biểu Hạ viện, pay: 1.9, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 2 }
+    army: *japan_imperial_army
+    crossings: *japan_imperial_crossings
+  - polity: allied_occupation_of_japan
+    way: election
+    follows: [empire_of_japan]
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 0.8, term: 4 }
+      - { id: diet_member, title: Dân biểu Hạ viện, pay: 1.9, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 2 }
+  - polity: state_of_japan
+    to: 1953
+    way: election
+    follows: [allied_occupation_of_japan]
+    politics: &japan_civil
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 1.0, term: 4 }
+      - { id: governor, title: Thống đốc tỉnh, pay: 1.8, min_years: 2, term: 4 }
+      - { id: diet_member, title: Dân biểu Hạ viện, pay: 2.1, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.7, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.8, min_years: 2 }
+  - polity: state_of_japan
+    from: 1954
+    way: election
+    politics: *japan_civil
+    army:
+      - { id: colonel, title: Đại tá Lực lượng Phòng vệ, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: major_general, title: Thiếu tướng Lực lượng Phòng vệ, pay: 1.9, min_years: 3 }
+      - { id: lieutenant_general, title: Trung tướng Lực lượng Phòng vệ, pay: 2.3, min_years: 3 }
+      - { id: chief_of_joint_staff, title: Tham mưu trưởng Liên quân, pay: 2.8, min_years: 3 }
+  - polity: joseon
+    way: court
+    men_only: true
+    politics:
+      - { id: magistrate, title: Quan huyện, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: governor, title: Quan đứng đầu tỉnh, pay: 2.0, min_years: 3 }
+      - { id: minister, title: Thượng thư, pay: 2.6, min_years: 3 }
+      - { id: chief_councillor, title: Lãnh nghị chính, pay: 3.4, min_years: 3 }
+    army: &korean_old_army
+      - { id: garrison_commander, title: Chỉ huy đồn binh, pay: 1.6, min_years: 0, price: 0.8 }
+      - { id: provincial_commander, title: Chỉ huy quân tỉnh, pay: 2.2, min_years: 3 }
+      - { id: army_general, title: Tướng quân, pay: 2.8, min_years: 3 }
+  - polity: korean_empire
+    way: appointment
+    men_only: true
+    follows: [joseon]
+    politics:
+      - { id: magistrate, title: Quan huyện, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: governor, title: Quan đứng đầu tỉnh, pay: 2.0, min_years: 2 }
+      - { id: minister, title: Đại thần, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Đại thần đứng đầu nội các, pay: 3.3, min_years: 2 }
+    army: *korean_old_army
+  - polity: japanese_korea
+    way: appointment
+    men_only: true
+    politics:
+      - { id: local_clerk, title: Viên chức huyện, pay: 1.3, min_years: 0, price: 0.8 }
+      - { id: local_adviser, title: Cố vấn địa phương, pay: 1.7, min_years: 2 }
+      - { id: county_head, title: Trưởng huyện, pay: 2.0, min_years: 3 }
+  - polity: soviet_northern_korea
+    way: appointment
+    politics:
+      - { id: local_committee, title: Ủy viên ủy ban nhân dân, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: provincial_committee, title: Ủy viên ủy ban nhân dân tỉnh, pay: 1.8, min_years: 1 }
+      - { id: committee_chair, title: Chủ tịch ủy ban nhân dân tỉnh, pay: 2.4, min_years: 1 }
+  - polity: us_southern_korea
+    way: appointment
+    politics:
+      - { id: local_administrator, title: Viên chức hành chính địa phương, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: county_head, title: Trưởng huyện, pay: 1.8, min_years: 1 }
+      - { id: provincial_administrator, title: Giám đốc nha hành chính tỉnh, pay: 2.4, min_years: 1 }
+  - polity: dprk
+    way: appointment
+    follows: [soviet_northern_korea]
+    politics:
+      - { id: local_committee, title: Ủy viên ủy ban nhân dân, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: provincial_committee, title: Ủy viên ủy ban nhân dân tỉnh, pay: 1.8, min_years: 2 }
+      - { id: committee_chair, title: Chủ tịch ủy ban nhân dân tỉnh, pay: 2.3, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.8, min_years: 3 }
+      - { id: premier, title: Thủ tướng, pay: 3.5, min_years: 3 }
+    army: &korean_modern_army
+      - { id: battalion_commander, title: Tiểu đoàn trưởng, pay: 1.6, min_years: 0, price: 0.8 }
+      - { id: colonel, title: Đại tá, pay: 2.0, min_years: 2 }
+      - { id: army_general, title: Tướng lục quân, pay: 2.9, min_years: 3 }
+  - polity: rok
+    to: 1987
+    way: election
+    coup: true
+    follows: [us_southern_korea]
+    politics:
+      - { id: local_administrator, title: Viên chức hành chính địa phương, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: deputy, title: Đại biểu Quốc hội, pay: 1.9, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.2, min_years: 2 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2 }
+    army: *korean_modern_army
+    crossings:
+      - { from: army_general, to: president }
+  - polity: rok
+    from: 1988
+    way: election
+    politics:
+      - { id: local_administrator, title: Viên chức hành chính địa phương, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: deputy, title: Đại biểu Quốc hội, pay: 1.9, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.2, min_years: 2 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 5, terms: 1 }
+    army: *korean_modern_army
   # Norway retained its own legislature and government in the union. The head of government in
   # Christiania took the title of prime minister in 1873. Parliamentary government followed in 1884.
   - polity: norway_union

@@ -7,15 +7,16 @@ import { AfterlifeMoneyPanel, BusinessCard, MoneyPanel, nominalFactor } from "..
 import { portraitCostume } from "../portrait";
 import type { ScenePicture } from "../scene/SceneView";
 import { ShareLifeButton } from "../ShareLifeButton";
+import { CycleMap } from "../CycleMap";
 import { FactsPanel, HistoryNotesSwitch, LifeMap, SidePanelLayout, SurvivalCurve } from "../SidePanels";
 import { SpendDialog } from "../SpendDialog";
 import type { LifeRun } from "../useLifeRun";
-import { RealmStatBars, LegacyPanel, SkillBars, StatBars } from "./bars";
+import { DeedsPanel, RealmStatBars, LegacyPanel, SkillBars, StatBars } from "./bars";
 import { DecisionCard, Scene } from "./DecisionCard";
 import { Feed } from "./Feed";
 import { Hud } from "./Hud";
 import { FocusChips } from "./FocusChips";
-import { FigureList, ImprintList, LivingList, QuestLog, RolePanel, WorkPanel } from "./panels";
+import { FigureList, ImprintList, KarmaList, LivingList, QuestLog, RolePanel, WorkPanel } from "./panels";
 import { PathCard } from "./PathCard";
 import { realmLight } from "./realmLight";
 import { HelpProvider } from "../safety";
@@ -65,6 +66,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const wallet = inAfterlife
     ? afterlifeScene ? life.afterlifeMoney : now?.realmId ? life.afterlifeMoney ?? snapshot?.afterlifeMoney : snapshot?.afterlifeMoney
     : undefined;
+  // One balance for the panel and the Spend dialog, so they never disagree.
+  const walletBalance = wallet ? (afterlifeScene ? wallet.balance : now?.afterlifeMoney ?? wallet.balance) : 0n;
   const afterlifeOptions = afterlifeScene ? life.afterlifeSpending : now ? now.afterlifeSpending : snapshot?.afterlifeSpending;
   const investmentCard = run.decision && investments?.pending && run.decision.eventId === investments.pending.eventId;
   const speaking = run.scene ?? run.decision;
@@ -132,16 +135,21 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const canSpend = !run.auto && (money || (wallet && (!run.scene || afterlifeScene)));
   usePlayShortcuts(run, !!canSpend);
   const spendButton = canSpend ? (
+    <>
+    <ContextHint topic="spend" />
     <button type="button" className="btn btn-outline w-full" disabled={run.skipping} aria-keyshortcuts="S" title={play.shortcuts.hint(vi.money.spend, "S")} onClick={run.openSpending}>
       <Icon name="spend" />{vi.money.spend}
     </button>
+    </>
   ) : undefined;
   // "Định hướng" leads the column, above "Quan hệ"; Occupation and Skills fold inside it.
   const pathCard = (
-    <PathCard life={life} open={now?.openPursuits ?? []} age={age} busy={run.pursuitBusy} onChange={run.setPursuit}>
+    <PathCard life={life} open={now?.openPursuits ?? []} age={age} busy={run.pursuitBusy} onChange={run.setPursuit} onChoosing={run.holdForPursuit}>
+      {!inAfterlife && age >= 6 && <ContextHint topic="pursuit" />}
       {work && (
         <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
-          hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork} />
+          hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork}
+          owns={(investments?.businesses ?? []).map((business) => business.title)} />
       )}
       {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
     </PathCard>
@@ -176,6 +184,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           <Stage picture={scenePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
             worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
           {inAfterlife && <ContextHint topic="afterlife" />}
+          {!inAfterlife && life.livesLived === 1 && <ContextHint topic="firstLife" />}
           {run.scene && (
             <Scene scene={run.scene} life={life} autoPick={run.autoPick} busy={run.busy || !online} auto={run.auto} autoChoosing={run.autoChoosing}
               onChoose={run.choose} />
@@ -185,9 +194,17 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               age={age} year={year} realmYear={inAfterlife ? age : undefined} unit={moneyUnit} onChoose={investmentCard ? run.spend : run.choose} />
           )}
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
+          {run.scene && run.stage === "judgment" && <DeedsPanel deeds={life.deeds ?? []} />}
           {work && (
             <div className={`panel px-4 py-3 max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
+              {!inAfterlife && age >= 6 && <ContextHint topic="focus" />}
               <FocusChips work={work} age={age} place={place} auto={run.auto} locked={!!investmentCard} pending={run.pendingFocus} onFocus={run.setFocus} />
+              {/* 1in8b keeps "Spend & invest" under the Focus pills: the year's two choices sit together. */}
+              {canSpend && (
+                <button type="button" className="btn btn-outline mt-3" disabled={run.skipping} onClick={run.openSpending}>
+                  <Icon name="spend" />{vi.money.spend}
+                </button>
+              )}
             </div>
           )}
           <div className={`max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
@@ -217,7 +234,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             {wallet && (
               <AfterlifeMoneyPanel
                 wallet={wallet}
-                balance={afterlifeScene ? wallet.balance : now?.afterlifeMoney ?? wallet.balance}
+                balance={walletBalance}
                 income={afterlifeScene ? undefined : now?.afterlifeIncome}
                 action={spendButton}
               />
@@ -239,7 +256,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               {pathPane}
               <div className={pane("quests")}><QuestLog life={life} /></div>
               <div className={pane("living")}>
-                <LivingList living={run.living} starving={life.starving} />
+                <LivingList living={run.living} starving={life.starving} text={life.starvingText} />
                 <FigureList roster={run.roster} year={year} ageless />
               </div>
             </>
@@ -249,6 +266,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               <div className={`${pane("family")} lg:col-span-2 xl:col-span-1`}>
                 <FigureList roster={run.roster} year={year} />
                 <ImprintList imprints={life.imprints ?? []} />
+                <KarmaList lines={life.karma ?? []} forgotten={life.karmaForgotten ?? 0} />
+                {features && <CycleMap api={features} lifeId={life.lifeId} lives={life.livesLived} />}
               </div>
               <div className={`${pane("world")} lg:col-span-2 xl:col-span-1`}>
                 {inLife && life.birthLifeExpectancy > 0 && (
@@ -273,7 +292,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
         <SpendDialog
           unit={wallet?.name || money?.currencyUnit || money?.currencySymbol || ""}
           income={inAfterlife ? undefined : money?.yearlyIncome?.nominal}
-          saved={inAfterlife ? Number(wallet?.balance ?? 0n) : money?.savings?.nominal ?? 0}
+          saved={inAfterlife ? Number(walletBalance) : money?.savings?.nominal ?? 0}
+          debt={inAfterlife ? 0 : money?.debt?.nominal ?? 0}
           options={(inAfterlife ? afterlifeOptions : investments?.options) ?? []}
           lifestyle={inAfterlife ? undefined : investments?.lifestyle}
           autos={inAfterlife ? undefined : investments?.autos}

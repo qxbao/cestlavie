@@ -19,26 +19,20 @@ import (
 // The statuses a Soul row can end in (besides running).
 const statusAbided = "abided"
 
-// snapshotLineage is the part of a Soul's snapshot other Souls of the account read to meet its lineage.
-type snapshotLineage struct {
-	Lineage engine.Kin `json:"lineage"`
-}
-
 // kinOf is what the Soul being played knows of the player's other Souls: where each lineage lives. Only
 // Souls of the same account count (no multiplayer); the engine gets it as a recorded action, never by itself.
 func (s *Service) kinOf(ctx context.Context, self store.Life) ([]engine.Kin, error) {
-	rows, err := s.q.ListSouls(ctx, soulID(ctx))
+	rows, err := s.q.ListRunningKin(ctx, soulID(ctx))
 	if err != nil {
 		return nil, err
 	}
 	var kin []engine.Kin
 	for _, r := range rows {
-		if r.ID == self.ID || r.Status != statusRunning {
+		if r.ID == self.ID {
 			continue
 		}
-		var snap snapshotLineage
-		_ = json.Unmarshal(r.Snapshot, &snap)
-		k := snap.Lineage
+		var k engine.Kin
+		_ = json.Unmarshal(r.Lineage, &k)
 		if k.Territory == "" { // no lineage yet: the Soul is still a familiar one, from where it was born
 			k = engine.Kin{Territory: r.Territory, Year: int(r.BirthYear)}
 		}
@@ -104,15 +98,17 @@ func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSouls
 			r = moved
 		}
 		var snap struct {
-			Stage string `json:"stage"`
-			Lives int32  `json:"lives"`
-			Name  string `json:"name"`
+			Stage         string `json:"stage"`
+			Lives         int32  `json:"lives"`
+			Name          string `json:"name"`
+			BirthYear     int32  `json:"birth_year"`
+			TerritoryName string `json:"territory_name"`
 		}
 		_ = json.Unmarshal(r.Snapshot, &snap)
 		sum := &pb.SoulSummary{
 			LifeId: r.ID.String(), Status: r.Status, Stage: snap.Stage, LivesLived: max(snap.Lives, 1),
 			BirthYear: r.BirthYear, UpdatedAt: r.UpdatedAt.Time.Format(time.RFC3339),
-			Outdated: r.Status == statusRunning && r.ContentVersion != s.c.Version,
+			Outdated: r.Status == statusRunning && r.ContentVersion != s.version, Branch: r.BranchOf.Valid,
 			// The character the Soul is living now (or lived last); older rows saved before the name fall back to the
 			// first Life's chosen name.
 			Name: cmp.Or(snap.Name, r.FirstLifeName),
@@ -122,6 +118,9 @@ func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSouls
 		}
 		if t := s.c.World.Territory(r.Territory); t != nil {
 			sum.TerritoryName = t.NameAt(int(r.BirthYear))
+		}
+		if snap.BirthYear > 0 && snap.TerritoryName != "" { // the Life the Soul lives now (or lived last)
+			sum.BirthYear, sum.TerritoryName = snap.BirthYear, snap.TerritoryName
 		}
 		out.Souls = append(out.Souls, sum)
 	}
@@ -161,6 +160,7 @@ func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChr
 			cs.Lives = append(cs.Lives, s.chronicleLife(rec))
 			cs.Kalpa = int32(max(int(cs.Kalpa), rec.Kalpa))
 		}
+		cs.Marks = soulMarks(recs)
 		out.Souls = append(out.Souls, cs)
 	}
 	return connect.NewResponse(out), nil
@@ -169,7 +169,7 @@ func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChr
 // chronicleLife puts the display names (Territory, Realms, Role) on the ids a record keeps.
 func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 	l := &pb.ChronicleLife{
-		No: int32(rec.No), BirthYear: int32(rec.BirthYear), Faith: rec.Faith, Age: int32(rec.Age), Ending: rec.Ending,
+		No: int32(rec.No), BirthYear: int32(rec.BirthYear), Territory: rec.Territory, Faith: rec.Faith, Age: int32(rec.Age), Ending: rec.Ending,
 		Kalpa:    int32(max(rec.Kalpa, 1)),
 		Identity: identityPB(rec.Identity),
 		Legacy: &pb.Legacy{
