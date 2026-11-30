@@ -151,7 +151,7 @@ Vietnamese players (V), each 1–3. Cost is the same for all (one L wave each, b
 | 7 | Cambodia, Laos, Thailand | 3 | 2 | 1 | 2 | 8 | Close to Vietnam in 1945–89, Theravada Buddhism. Weak data; Khmer Rouge content is very heavy. |
 | 8 | Brazil, Mexico, Nigeria | 1 | 3 | 2 | 1 | 7 | Rich, but little links to existing content. |
 
-Korea on main uses the agreed 1945 occupation-zone split and 1948 state formation. It has six brief files and six authored defining events per Territory, 16 other history cards per Territory, and 21 place Moments per Territory. T4 on main (Bint 01M8NZ1KE0CGRMPWQBZQMY316Y) added 292 draft cards, including 52 Decisions, and eight sourced brief notes. The two Territories share cards about late Joseon and colonial life where the history applies to both. Later cards follow the two distinct Polity timelines. The coverage report attributes 292 cards to the North and 323 to the South across all card types. The first five periods have 18–58 cards per cell and need 175 more in the North and 170 in the South to meet their matrix targets. The 2025–2075 cells exceed their targets with shared World Line cards counted. Names, recent North Korean material data and some currency rates use documented project estimates.
+Korea on main uses the agreed 1945 occupation-zone split and 1948 state formation. Each Territory has six brief files, six defining events and 21 place Moments. T4 (Bint 01M8NZ1KE0CGRMPWQBZQMY316Y) meets the matrix targets in draft. The first wave added 292 cards. The completion wave added 345 cards, including 62 Decisions, and 11 sourced brief notes. Each Territory now has at least 100, 90, 60, 50, 50 and 100 cards in the six periods respectively. The 2025–2075 figures include shared World Line cards. The two Territories share scenes of late Joseon and colonial life where the historical context applies to both. Later cards follow their distinct Polity timelines. Names, recent North Korean material data and some currency rates use documented project estimates.
 
 ### Standard units for one Territory (template)
 
@@ -220,4 +220,4 @@ Skill: `add-scenario` (W1); `add-engine-feature` for W2.
 Done (2026-11-29): Tier 0; Tier 1 units F1, F4, F5, F7; gate G1, C1, C2, C3, F2, F3; gate G2 (M1a and M1b; M1c not needed, M1d dropped); France (T1–T11). Next:
 
 1. R1 the Hindu Cosmology (Lives born in India are still judged into the Underworld under Chinese names), and P1 (drop `russia` from `conversion_asatru` at least).
-2. Korea T4, then Norway. Japan and R5 are on main as draft. Then R2 and R3, then the rest.
+2. Norway, then R2 and R3. Japan, R5 and Korea T4 are on main in draft.
