@@ -188,7 +188,7 @@ func (b *Bundle) loadNames(files map[string][]byte, add func(string, error)) {
 func (book *nameBook) compile(from, to int) error {
 	chinese := book.Culture == "chinese"
 	switch book.Culture {
-	case "chinese", "vietnamese", "russian", "indian", "english", "french":
+	case "chinese", "vietnamese", "russian", "indian", "english", "french", "korean":
 	default:
 		return fmt.Errorf("unknown culture %q", book.Culture)
 	}
@@ -346,6 +346,11 @@ func (b *Bundle) DrawName(rng *rand.Rand, territory string, year int, sex, faith
 		out.Display = last.Text + " " + first.Text
 		out.Native = last.Native + first.Native
 		out.Pinyin = last.Pinyin + " " + first.Pinyin
+	case "korean":
+		out.Display = last.Text + " " + first.Text
+		if last.Native != "" && first.Native != "" {
+			out.Native = last.Native + first.Native
+		}
 	case "vietnamese":
 		middle := "Văn"
 		if female {
@@ -379,7 +384,7 @@ func (b *Bundle) DrawName(rng *rand.Rand, territory string, year int, sex, faith
 
 func (book *nameBook) usesHoaNames(rng *rand.Rand, standing string, father PersonName) bool {
 	if father.Surname != "" {
-		return father.Native != ""
+		return father.SurnamePinyin != ""
 	}
 	return standing == "persecuted" || book.HoaShare > 0 && rng.Float64() < book.HoaShare
 }
