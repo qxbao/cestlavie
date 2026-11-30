@@ -113,6 +113,12 @@ type Env struct {
 	Recession bool `expr:"recession"`
 	StateJobs bool `expr:"state_jobs"`
 	WorkYears int  `expr:"work_years"`
+	// Disaster is the kind of hard year where the Life lives ("" in a normal year: flood, typhoon, drought, famine,
+	// earthquake…), DisasterEvent the id of a sourced disaster ("" for a bad season) and DisasterHit whether it cut
+	// this Life's income (disasters.yml, ADR 0027). Every condition reads them.
+	Disaster      string `expr:"disaster"`
+	DisasterEvent string `expr:"disaster_event"`
+	DisasterHit   bool   `expr:"disaster_hit"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
 	Bond int `expr:"bond"`
 	// Kin is who the Life is close to or estranged from, by Figure role (friends and kin, ADR 0013).
@@ -329,6 +335,8 @@ type Outcome struct {
 	Join       *JoinHook `yaml:"join"`
 	Credential string    `yaml:"credential"`
 	MoveTo     string    `yaml:"move_to"` // destination Territory of a successful move
+	// Residence moves the Life within its Territory: "urban" (to town, leaving a farm job) or "rural" (ADR 0027).
+	Residence string `yaml:"residence"`
 	// Facts sets and clears Life facts; Plan schedules a card for a later year; Pursuit sets the Pursuit;
 	// Partner adds, promotes or ends a partnership (ADR 0012).
 	Facts   *FactHook    `yaml:"facts"`
@@ -480,9 +488,10 @@ type Bundle struct {
 	Moments   []*Moment   // ordered by id (content/moments/*.yml)
 	// AfterlifeMoments are the passive lines of a Realm year, ordered by id (content/moments/afterlife_*.yml).
 	AfterlifeMoments []*AfterlifeMoment
-	Scenarios        []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
-	Routes           *RouteBook  // the emigration route table (routes.yml, ADR 0016), nil without one
-	Offices          *OfficeBook // the Office ladders by Polity (offices.yml, ADR 0017), nil without one
+	Scenarios        []*Scenario   // the authored futures of 2025–2075, in file order (the World Line draw reads it)
+	Routes           *RouteBook    // the emigration route table (routes.yml, ADR 0016), nil without one
+	Offices          *OfficeBook   // the Office ladders by Polity (offices.yml, ADR 0017), nil without one
+	Disasters        *DisasterBook // hard years by Territory: sourced disasters and bad seasons (disasters.yml, ADR 0027)
 	byID             map[string]*Event
 	majors           []*Event // the Life events with Salience "major", ordered by id
 	briefs           map[string]*Brief
@@ -558,6 +567,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadSafety(files["safety.yml"], files["helplines.yml"], add)
 	b.loadFacts(files["facts.yml"], func(err error) { add("facts.yml", err) })
 	b.loadRoutes(files["routes.yml"], func(err error) { add("routes.yml", err) })
+	b.loadDisasters(files["disasters.yml"], func(err error) { add("disasters.yml", err) })
 	b.loadNames(files, add)
 	b.loadFuture(files, add)
 	b.loadBriefs(files, add)
@@ -792,6 +802,9 @@ func (b *Bundle) checkEvent(e *Event) []error {
 func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	eventID := e.ID
 	var errs []error
+	if o.Residence != "" && (len(e.Realms) != 0 || o.Residence != "urban" && o.Residence != "rural" || o.MoveTo != "") {
+		errs = append(errs, fmt.Errorf("event %q %s: residence must be urban or rural, on a Life card without move_to", eventID, where))
+	}
 	if o.MoveTo != "" && (len(e.Realms) != 0 || o.MoveTo != MoveToOrigin && b.World.Territory(o.MoveTo) == nil) {
 		errs = append(errs, fmt.Errorf("event %q %s: move_to %q needs a known Territory and a Life card", eventID, where, o.MoveTo))
 	}

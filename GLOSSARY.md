@@ -152,6 +152,10 @@ A pastime a Life takes up and levels (at most three), raising Happiness and some
 A recurring indulgence (tobacco, alcohol, opium, gambling) that may turn into addiction, costing Health and Money; it can be quit.
 _Avoid_: vice, addiction (as the general term)
 
+**Hard year** (Năm thiên tai):
+A year in which a Territory has a sourced disaster or a bad season (flood, typhoon, drought, famine, earthquake): a farming household loses part of the year's income and the year's own cards open (ADR 0027).
+_Avoid_: event, catastrophe mode
+
 **Residence** (Nơi ở):
 Where a Life lives now: rural or urban, within a Territory that may differ from its birth Territory after migrating.
 _Avoid_: location, home

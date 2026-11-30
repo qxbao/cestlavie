@@ -191,8 +191,11 @@ type Life struct {
 	identity        Identity
 	terr            *content.Territory
 	residenceKind   string
-	focusYears      map[string]int // adult years by the Focus that shaped them (looking back at death)
-	kindChosen      bool           // the player moved between town and country: job offers then lean to the new setting
+	disaster        *content.Disaster // the hard year where the Life lives (disaster.go), nil in a normal year
+	disasterYear    int               // the year disaster was found for
+	disasterHit     bool              // the hard year cut this Life's income
+	focusYears      map[string]int    // adult years by the Focus that shaped them (looking back at death)
+	kindChosen      bool              // the player moved between town and country: job offers then lean to the new setting
 	departures      []residenceDeparture
 	faith           string  // the Faith the Life holds now (the birth Faith until a Conversion)
 	branch          string  // the denomination within it (the birth one until a Conversion)
@@ -629,6 +632,9 @@ func (l *Life) stepYearRaw() Year {
 		}
 		y.Entries = append(y.Entries, arc...) // a long illness plays this death out instead of a sudden one
 	}
+	if e, ok := l.disasterEntry(); ok && age > 0 {
+		y.Entries = append(y.Entries, e)
+	}
 	if age == 0 { // a newborn has no events
 		l.seal(&y)
 		l.year++
@@ -1022,6 +1028,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	e.Text = l.fillFamilyNames(e.Text)
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
+	l.moveWithin(pick.Residence, &e)
 	return e
 }
 
