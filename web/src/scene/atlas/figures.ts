@@ -38,7 +38,7 @@ export interface Body {
 
 export function person(p: Paint, x: number, feet: number, o: Person): Body {
   if (!o.ghost) return realPerson(p, x, feet, o, hat);
-  if (o.h >= 14) return realGhost(p, x, feet, o, hat);
+  if (o.h >= 9) return realGhost(p, x, feet, o, hat);
   const { h } = o;
   const f = o.face ?? 1;
   const skin = o.skin ?? "skin";
@@ -350,54 +350,110 @@ export function soul(p: Paint, x: number, feet: number, look: SoulLook, transluc
   if (!translucent) p.light(x, feet - h / 2, h * 1.4, "soul", 0.6);
 }
 
+/** A chicken: a rounded body of layered feathers, the dark sickle tail, a serrated red comb and wattle, a gold
+ *  beak and eye, thin legs with toes. `peck` drops the head to the ground. */
 export function chicken(p: Paint, x: number, y: number, f: 1 | -1, peck: boolean) {
   p.shadow(x, y, 5, 1);
-  p.ell(x, y - 3, 4, 3, "thatch", "sph");
-  p.rect(x - f * 5 - (f > 0 ? 0 : 1), y - 8, 2, 4, "hair", 1);
-  p.dot(x - f * 6, y - 9, "leaf2", 2);
-  const hx = x + f * 4;
-  const hy = peck ? y - 2 : y - 6;
-  p.line(x + f * 2, y - 4, hx, hy, "thatch", 1);
-  p.ell(hx + 0.5, hy + 0.5, 1.6, 1.6, "thatch", 2);
-  p.dot(hx, hy - 2, "red", 1);
-  p.dot(hx - f, hy - 2, "red", 1);
-  p.dot(hx + f * 2, hy, "gold", 1);
-  p.dot(x - 1, y, "gold", 0);
-  p.dot(x + 1, y, "gold", 0);
-}
-
-/** A water buffalo grazing, with a child herder on its back when `rider`. */
-export function buffalo(p: Paint, x: number, y: number, t: number, rider: boolean) {
-  p.ell(x, y - 6, 10, 5, "stone", "sph");
-  for (const [dx, tone] of [[-8, 0], [-4, 1], [4, 1], [7, 0]] as const) p.rect(x + dx, y - 3, 2, 4, "stone", tone);
-  p.ell(x + 11, y - 4, 3.5, 3, "stone", "sph");
-  p.line(x + 9, y - 8, x + 6, y - 11, "cloth3", 2);
-  p.line(x + 12, y - 8, x + 15, y - 11, "cloth3", 2);
-  p.line(x - 10, y - 7, x - 12 + Math.sin(t * 3) * 1.5, y - 1, "stone", 0);
-  if (rider) person(p, x - 1, y - 10, { h: 13, top: "cloth1", bottom: "cloth1", hair: "short", hat: "non" });
-}
-
-export function stork(p: Paint, x: number, y: number, phase: number) {
-  p.ell(x, y, 3, 1.4, "cloud", 1);
-  p.line(x + 3, y, x + 6, y - 1, "cloud", 1);
-  p.dot(x + 7, y - 1, "gold", 2);
-  p.dot(x + 8, y - 1, "gold", 2);
-  p.line(x - 3, y, x - 6, y + 1, "hair", 1);
-  if (phase < 0.5) {
-    p.line(x, y - 1, x - 3, y - 5, "cloud", 2);
-    p.line(x + 1, y - 1, x - 1, y - 6, "cloud", 1);
-  } else {
-    p.line(x, y, x - 3, y + 3, "cloud", 1);
-    p.line(x + 1, y, x, y + 4, "cloud", 0);
+  // tail feathers arch up and back
+  for (let k = 0; k < 4; k++) {
+    const tx = x - f * (4 + k * 0.6);
+    p.line(x - f * 2.5, y - 5, tx, y - 8.5 + k * 0.8, k % 2 ? "leaf2" : "hair", k === 0 ? 2 : 1);
+    p.hair(tx, y - 8.5 + k * 0.8, tx + f * 0.5, y - 5.5 + k, "hair", 1);
+  }
+  p.ell(x, y - 3.4, 4, 2.9, "thatch", "sph");
+  // the wing and its rows of feathers
+  p.ell(x - f * 0.6, y - 3.4, 2.4, 1.6, "thatch", 0);
+  for (let k = 0; k < 3; k++) p.hair(x - f * (2.4 - k * 1.1), y - 4.4 + k * 0.5, x - f * (1.4 - k * 1.1), y - 2.4, "thatch", 3);
+  p.hair(x - 3, y - 1.2, x + 3, y - 1.2, "thatch", 0);
+  // neck and head
+  const hx = x + f * 3.8;
+  const hy = peck ? y - 1.6 : y - 6.4;
+  p.line(x + f * 2.2, y - 4.6, hx - f * 0.4, hy + 0.8, "gold", 1);
+  p.ell(hx, hy, 1.4, 1.3, "thatch", "sph");
+  for (let k = 0; k < 3; k++) p.fine(hx - f * 0.6 + f * k * 0.5, hy - 1.6 - (k % 2) * 0.5, "red", k === 1 ? 2 : 1);
+  p.fine(hx + f * 0.6, hy + 1.2, "red", 1);
+  p.fine(hx + f * 0.6, hy + 1.7, "red", 0);
+  p.fine(hx + f * 1.5, hy + 0.1, "gold", 2);
+  p.fine(hx + f * 2, hy + 0.4, "gold", 1);
+  p.fine(hx + f * 0.4, hy - 0.3, "hair", 3);
+  // legs with toes
+  for (const lx of [x - 0.8, x + 0.9]) {
+    p.hair(lx, y - 0.6, lx + f * 0.2, y + 0.2, "gold", 1);
+    p.hair(lx - 0.6, y + 0.3, lx + f * 0.9, y + 0.3, "gold", 0);
   }
 }
 
+/** A water buffalo grazing: a heavy grey-black body with the ridge of the back and a paler belly, jointed legs and
+ *  hooves, the sweeping crescent horns, ears, a pale muzzle, a swishing tail with its tuft; a child herder on its
+ *  back when `rider`. */
+export function buffalo(p: Paint, x: number, y: number, t: number, rider: boolean) {
+  p.shadow(x, y + 1, 12, 1.6);
+  // far legs, then the body
+  for (const dx of [-6.5, 5.5]) {
+    p.poly([[x + dx - 1, y - 4], [x + dx + 1.2, y - 4], [x + dx + 0.9, y - 0.6], [x + dx - 0.8, y - 0.6]], "stone", 0);
+    p.rect(x + dx - 1, y - 1, 2, 1, "ink", 1);
+  }
+  p.poly([[x - 11, y - 8], [x - 8, y - 11.2], [x - 2, y - 11.8], [x + 4, y - 11.4], [x + 9, y - 10], [x + 10.5, y - 6],
+    [x + 8, y - 3.4], [x - 1, y - 2.8], [x - 9, y - 3.6], [x - 11.4, y - 5.6]], "stone", "cyl");
+  p.hair(x - 8, y - 3.8, x + 7, y - 3.6, "stone", 2);
+  p.hair(x - 7, y - 11, x + 6, y - 11.2, "stone", 2);
+  for (let k = 0; k < 4; k++) p.hair(x - 2 + k * 1.4, y - 9.5, x - 1 + k * 1.4, y - 5.5, "stone", 3);
+  // near legs: thigh, knee, cannon, hoof
+  for (const dx of [-8.5, 7.5]) {
+    p.poly([[x + dx - 1.8, y - 6], [x + dx + 1.8, y - 6], [x + dx + 1.1, y - 2.6], [x + dx + 0.9, y - 0.6], [x + dx - 0.9, y - 0.6],
+      [x + dx - 1.2, y - 2.6]], "stone", "cyl");
+    p.rect(x + dx - 1, y - 1, 2, 1, "ink", 2);
+  }
+  // the tail
+  const sw = Math.sin(t * 3) * 1.5;
+  p.hair(x - 11, y - 7, x - 12.4 + sw * 0.5, y - 3.5, "stone", 0);
+  p.ell(x - 12.4 + sw, y - 2.6, 0.7, 1.2, "hair", 1);
+  // the head, lowered to graze, the horns sweeping back in a crescent
+  const hx = x + 12;
+  const hy = y - 4.6;
+  p.poly([[x + 8.5, y - 9], [x + 11, y - 8.6], [hx + 2.5, hy - 1], [hx + 3, hy + 2.4], [hx + 1, hy + 3], [x + 9.5, y - 4]], "stone", "cyl");
+  p.ell(hx + 2.4, hy + 2, 1.6, 1.2, "silver", 0);
+  p.fine(hx + 3.2, hy + 2, "ink", 1);
+  p.fine(hx + 1, hy - 0.4, "ink", 2);
+  p.ell(x + 9.5, y - 9, 1.4, 0.7, "stone", 2);
+  for (const s of [0, 1]) {
+    const bx = x + 10 + s * 1.5;
+    const by = y - 9.6;
+    p.line(bx, by, bx - 3, by - 2.6, "cloth3", s ? 1 : 2);
+    p.line(bx - 3, by - 2.6, bx - 6.5, by - 1.8, "cloth3", s ? 0 : 1);
+    p.hair(bx - 6.5, by - 1.8, bx - 7.5, by - 0.8, "cloth3", 0);
+  }
+  if (rider) person(p, x - 1, y - 10, { h: 13, top: "cloth1", bottom: "cloth1", hair: "short", hat: "non" });
+}
+
+/** An egret in flight: a white body, the neck drawn back in an S, a long yellow bill, legs trailing, broad wings
+ *  with their long feathers parted at the tips. */
+export function stork(p: Paint, x: number, y: number, phase: number) {
+  p.ell(x, y, 3.2, 1.3, "cloud", "sph");
+  p.hair(x + 2.6, y - 0.3, x + 4, y - 1.2, "cloud", 1);
+  p.ell(x + 4.4, y - 1.2, 0.9, 0.8, "cloud", 2);
+  p.hair(x + 5, y - 1.2, x + 7.6, y - 0.8, "gold", 2);
+  p.fine(x + 4.6, y - 1.5, "hair", 3);
+  p.hair(x - 3, y + 0.2, x - 7, y + 0.8, "gold", 0);
+  p.hair(x - 3, y + 0.6, x - 7, y + 1.2, "gold", 0);
+  const up = phase < 0.5;
+  const tipY = up ? y - 6 : y + 4;
+  p.poly([[x - 1.6, y - 0.4], [x + 1.6, y - 0.4], [x + 0.4, tipY], [x - 3, tipY + (up ? 0.6 : -0.6)]], "cloud", up ? 2 : 1);
+  for (let k = 0; k < 3; k++) p.hair(x - 2.6 + k * 1.1, tipY + (up ? 0.6 : -0.6), x - 3 + k * 1.1, tipY + (up ? -0.6 : 0.8), "cloud", 0);
+}
+
+/** A crow: a glossy black body, a heavy bill, wings with fingered tips. */
 export function crow(p: Paint, x: number, y: number, phase: number) {
-  p.ell(x, y, 2, 1, "ink", 1);
-  p.dot(x + 2, y - 1, "ink", 1);
-  const up = phase < 0.5 ? -2 : 1;
-  p.line(x, y, x - 3, y + up, "ink", 1);
-  p.line(x, y, x + 2, y + up, "ink", 1);
+  p.ell(x, y, 2.2, 1.1, "ink", "sph");
+  p.ell(x + 2.2, y - 0.6, 0.9, 0.8, "ink", 1);
+  p.hair(x + 2.8, y - 0.5, x + 3.8, y - 0.2, "ink", 2);
+  p.hair(x - 2, y, x - 3.6, y + 0.4, "ink", 1);
+  const up = phase < 0.5 ? -2.6 : 1.6;
+  for (const s of [-1, 1]) {
+    p.hair(x, y - 0.2, x + s * 2.4, y + up, "ink", 1);
+    p.fine(x + s * 2.6, y + up + 0.3, "ink", 0);
+    p.fine(x + s * 2.2, y + up + 0.5, "ink", 0);
+  }
 }
 
 /** Flock birds for any sky: storks over a mortal day, cranes in the Heavens. */

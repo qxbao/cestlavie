@@ -1,5 +1,5 @@
 import { bayer, hash, Layer, type Paint } from "../paint";
-import { flock, person, stork } from "./figures";
+import { flock, person, stork, type Body } from "./figures";
 import { letter } from "./lettering";
 import { lantern, orb, roof, scrollCloud, smoke, sword, tree } from "./ornament";
 
@@ -245,6 +245,34 @@ export function shadowRealm(p: Paint, t: number) {
 
 /** The judge's seat of a court, for the Judgment: the throne with Diêm Vương in his crowned hat, holding the
  *  tablet, behind a desk with the ledger, the seal and the brush. */
+/** The demon warden of the hells over a man's body: bare-chested and muscled, a tiger-skin loincloth, a wild mane,
+ *  two horns curving up, eyes burning and tusks; gold bands on the arms. */
+function hellDemon(p: Paint, x: number, r: Body) {
+  const { hcy, hr, top, hip } = r;
+  // chest and belly
+  p.hair(x - 4, top + 5, x - 0.5, top + 6.5, "red", 0);
+  p.hair(x + 0.5, top + 6.5, x + 4, top + 5, "red", 0);
+  for (let k = 0; k < 3; k++) p.hair(x - 2, top + 9 + k * 2.4, x + 2, top + 9 + k * 2.4, "red", 0);
+  p.hair(x, top + 7.5, x, hip - 1, "red", 0);
+  // the tiger skin
+  for (let k = 0; k < 4; k++) p.hair(x - 5 + k * 3, hip, x - 4 + k * 3, hip + 5, "hair", 1);
+  p.poly([[x - 5, hip + 5], [x + 5, hip + 5], [x + 2, hip + 9], [x - 3, hip + 8]], "gold", "cyl");
+  for (const s of [-1, 1]) p.rect(x + s * 6.5 - 1, top + 4, 2, 1, "gold", 2);
+  // mane, horns, burning eyes and tusks
+  p.poly([[x - hr * 1.6, hcy - hr * 1.2], [x + hr * 1.6, hcy - hr * 1.2], [x + hr * 2.2, hcy + hr * 2.2], [x - hr * 2.2, hcy + hr * 2.4]], "hair", 1);
+  p.ell(x, hcy, hr * 1.05, hr * 1.3, "red", "sph");
+  for (const s of [-1, 1]) {
+    p.line(x + s * hr * 0.8, hcy - hr, x + s * hr * 1.8, hcy - hr * 2.4, "cloth3", 2);
+    p.line(x + s * hr * 1.8, hcy - hr * 2.4, x + s * hr * 1.5, hcy - hr * 3.4, "cloth3", 1);
+    p.fine(x + s * hr * 0.45, hcy - hr * 0.1, "fire", 2);
+    p.light(x + s * hr * 0.45, hcy - hr * 0.1, 3, "fire", 0.6);
+    p.hair(x + s * hr * 0.15, hcy - hr * 0.55, x + s * hr * 0.85, hcy - hr * 0.35, "hair", 3);
+    p.fine(x + s * hr * 0.4, hcy + hr * 0.75, "cloth3", 2);
+    p.fine(x + s * hr * 0.4, hcy + hr * 0.95, "cloth3", 2);
+  }
+  p.hair(x - hr * 0.5, hcy + hr * 0.6, x + hr * 0.5, hcy + hr * 0.6, "hair", 3);
+}
+
 export function courtThrone(p: Paint) {
   p.layer = Layer.back;
   p.rect(144, 106, 32, 36, "red", "box");
@@ -252,18 +280,7 @@ export function courtThrone(p: Paint) {
   for (let y = 110; y < 130; y += 4) for (let x = 148; x < 174; x += 4) p.dot(x + ((y >> 2) & 1) * 2, y, "gold", 1);
   p.rect(139, 122, 5, 20, "red", 2);
   p.rect(176, 122, 5, 20, "red", 0);
-  p.poly([[152, 118], [168, 118], [174, 138], [146, 138]], "cloth2", "cyl");
-  p.ell(148, 126, 4, 7, "cloth2", "sph");
-  p.ell(172, 126, 4, 7, "cloth2", "sph");
-  p.rect(156, 118, 8, 1, "gold", 2);
-  p.rect(158, 119, 3, 9, "cloth3", 2);
-  p.ell(160, 113, 4, 4, "skin", "sph");
-  p.dot(158, 112, "hair", 3);
-  p.dot(162, 112, "hair", 3);
-  p.poly([[158, 115], [163, 115], [161, 121], [160, 121]], "hair", 1);
-  p.rect(155, 106, 11, 3, "hair", "box");
-  p.rect(152, 104, 17, 2, "hair", 1);
-  for (const bx of [152, 154, 166, 168]) for (let k = 0; k < 3; k++) p.dot(bx, 106 + k * 2, "gold", 2);
+  yamaKing(p);
   p.rect(130, 136, 60, 3, "wood", "box");
   p.rect(132, 139, 2, 5, "wood", 0);
   p.rect(186, 139, 2, 5, "wood", 0);
@@ -271,6 +288,65 @@ export function courtThrone(p: Paint) {
   p.rect(164, 132, 6, 4, "red", "box");
   p.rect(176, 130, 3, 6, "stone", 1);
   p.line(177, 130, 176, 125, "hair", 1);
+}
+
+/** Diêm Vương on his throne: a broad, seated king in a black court robe edged and embroidered in gold, a jade
+ *  belt, wide sleeves, both hands raising the ivory tablet; a dark, stern face with heavy brows, staring eyes and
+ *  a long black beard; the flat-topped crown (mũ bình thiên) with strings of beads before and behind. */
+function yamaKing(p: Paint) {
+  const x = 160;
+  // the robe: shoulders, a broad lap, the hem over the dais
+  p.poly([[149, 119], [153, 116.5], [157, 116], [163, 116], [167, 116.5], [171, 119], [174, 131], [176, 138], [144, 138], [146, 131]], "cloth2", "cyl");
+  for (const s of [-1, 1]) {
+    // the wide sleeves, falling to the lap
+    p.poly([[x + s * 9, 118], [x + s * 12.5, 121], [x + s * 14.5, 133], [x + s * 9.5, 134], [x + s * 6, 126]], "cloth2", s < 0 ? 2 : 0);
+    p.hair(x + s * 12.5, 121, x + s * 14.5, 133, "gold", s < 0 ? 2 : 1);
+    p.hair(x + s * 14.5, 133, x + s * 9.5, 134, "gold", 1);
+    for (let k = 0; k < 4; k++) p.hair(x + s * (10 + k), 124 + k * 2, x + s * (11 + k), 126 + k * 2, "cloth2", 3);
+  }
+  // the gold collar, the lapels crossing to the right, the dragon roundel and the jade belt
+  p.hair(156.5, 116.5, 161.5, 123, "gold", 2);
+  p.hair(163.5, 116.5, 160, 121, "gold", 1);
+  p.ring(x, 129.5, 2.6, "gold", 1);
+  for (let a = 0; a < 7; a++) p.fine(x + Math.cos(a * 0.9) * 1.4, 129.5 + Math.sin(a * 0.9) * 1.4, "gold", 2);
+  p.rect(150, 126, 20, 1, "gold", "cyl");
+  for (let k = 151; k < 170; k += 2.5) p.fine(k, 126.5, "pearl", 1);
+  p.hair(x, 132, x, 138, "gold", 1);
+  // both hands raise the ivory tablet before the chest
+  p.ell(158.4, 124.5, 1.1, 1.3, "skin", 0);
+  p.ell(161.6, 124.5, 1.1, 1.3, "skin", 0);
+  p.poly([[159, 117.5], [161, 117.5], [161.3, 125], [158.7, 125]], "cloth3", "cyl");
+  // neck, face and ears
+  p.rect(158, 114, 4, 3, "skin", 0);
+  const head: [number, number][] = [];
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    const s = Math.sin(a);
+    head.push([x + Math.cos(a) * 3.3 * (s > 0 ? 1 - 0.2 * s * s : 1), 111 + s * 4.2]);
+  }
+  p.poly(head, "trunk", "sph");
+  for (const s of [-1, 1]) p.ell(x + s * 3.4, 111.2, 0.8, 1.3, "trunk", 1);
+  // heavy brows drawn down, staring eyes, a broad nose
+  for (const s of [-1, 1]) {
+    p.hair(x + s * 0.6, 109.6, x + s * 2.6, 108.6, "hair", 3);
+    p.fine(x + s * 1.6, 110.3, "cloth3", 2);
+    p.fine(x + s * 1.6 + 0.5, 110.3, "fire", 2);
+  }
+  p.fine(x - 0.5, 112, "trunk", 3);
+  p.fine(x + 0.5, 112, "trunk", 3);
+  // moustache and the long beard down the chest, in strands
+  p.hair(x - 2.4, 113.6, x - 0.3, 113, "hair", 1);
+  p.hair(x + 0.3, 113, x + 2.4, 113.6, "hair", 1);
+  p.poly([[x - 2.6, 113.6], [x + 2.6, 113.6], [x + 1.6, 120], [x, 123], [x - 1.6, 120]], "hair", 1);
+  for (const k of [-1.2, 0, 1.2]) p.hair(x + k, 114.5, x + k * 0.6, 121.5, "hair", 2);
+  for (const s of [-1, 1]) p.hair(x + s * 3.2, 109, x + s * 3.1, 113, "hair", 1);
+  // the crown: a cap, and over it the flat board with its strings of beads
+  p.poly([[x - 3.6, 108.4], [x + 3.6, 108.4], [x + 3, 104.5], [x - 3, 104.5]], "hair", "cyl");
+  p.hair(x - 3.6, 107.6, x + 3.6, 107.6, "gold", 2);
+  p.ell(x, 106.2, 1, 1, "pearl", 1);
+  p.poly([[x - 9, 104.5], [x + 9, 104.5], [x + 8.5, 102.8], [x - 8.5, 102.8]], "hair", "box");
+  p.hair(x - 9, 102.8, x + 9, 102.8, "gold", 2);
+  for (const bx of [-8, -6.5, -5, 5, 6.5, 8]) for (let k = 0; k < 5; k++) p.fine(x + bx, 105.2 + k * 0.9, k % 2 ? "red" : "gold", 2);
 }
 
 /** The torment Realms: a blade mountain with Souls climbing it, the river of fire, the stele, the hanging chains and
@@ -372,12 +448,8 @@ export function tormentRealm(p: Paint, t: number, depth: number, lettering: bool
   for (let k = 0; k < Math.min(deep, 18); k++) p.rect(64 - k * 3, 133 + k, 2 * (96 + k * 3), 1, "fire", 0);
   p.layer = Layer.actors;
   p.shadow(186, 172, 10, 2);
-  const demon = person(p, 186, 172, { h: 52, face: -1, top: "red", bottom: "gold", skin: "red", hair: "short", hat: "horns" });
-  for (let y = demon.hip; y < demon.hip + 6; y += 2) p.rect(181, y, 11, 1, "hair", 1);
-  p.dot(186 - demon.hr + 1, demon.hcy + 2, "cloth3", 2);
-  p.dot(186 - demon.hr + 3, demon.hcy + 2, "cloth3", 2);
-  p.rect(demon.leftHand, demon.top + 15, 2, 2, "gold", 2);
-  p.rect(demon.rightHand, demon.top + 15, 2, 2, "gold", 2);
+  const demon = person(p, 186, 172, { h: 52, face: -1, top: "red", bottom: "red", skin: "red", feet: "red" });
+  hellDemon(p, 186, demon);
   p.line(172, 176, 172, 114, "silver", 2);
   p.line(173, 176, 173, 114, "silver", 0);
   p.rect(166, 114, 13, 1, "silver", 2);

@@ -236,7 +236,7 @@ function village(p: Paint, s: Place) {
   bamboo(p, t);
   fields(p, season, 106, 130);
   if (!night && season !== "winter") {
-    buffalo(p, 226 + Math.sin(t * 0.25) * 5, 124, t, true);
+    buffalo(p, 158 + Math.sin(t * 0.25) * 5, 126, t, true);
     person(p, 64, 121, { h: 14, top: "cloth2", bottom: "cloth1", hat: s.lettering ? "non" : "turban", hair: "short" });
   }
   p.layer = Layer.back;
