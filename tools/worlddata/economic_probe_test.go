@@ -105,6 +105,10 @@ func TestEconomicWorldData(t *testing.T) {
 			{[]string{"usa"}, 2000, 2010, "dollar|đô[ -]?la|usd"},
 			{[]string{"india"}, 1900, 1939, "rupee|ru[ -]?pi|inr|रुप"},
 			{[]string{"india"}, 2000, 2010, "rupee|ru[ -]?pi|inr|रुप"},
+			{[]string{"korea_north", "korea_south"}, 1850, 1891, "văn|mun"},
+			{[]string{"korea_north", "korea_south"}, 1910, 1944, "yên|yen"},
+			{[]string{"korea_south"}, 1953, 1961, "hwan"},
+			{[]string{"korea_north", "korea_south"}, 2009, 2020, "won"},
 		} {
 			for _, id := range era.territories {
 				t.Run(id+"/"+strconv.Itoa(era.start), func(t *testing.T) {
