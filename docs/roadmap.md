@@ -56,7 +56,11 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 6. ✅ A foreigner living in India or Vietnam draws only the defining (major) history cards there: the India and Vietnam briefs list their `natives` (ADR 0007 addendum; 1593 cards closed to foreigners, 41 majors open).
 7. ✅ `make check` samples the CPU before it starts (`scripts/cpu-busy.sh`); over the hard limit on a machine already ≥ 50% busy is a warning, not a failure (CI starts idle, so the gate holds there). The balance run only logs its time.
 8. ✅ (ADR 0025) The Soul a request ended with is kept in memory (32 Souls) for the next request it can serve; a replay cost 0.44 s at 12 Lives and 2.6 s at 51 per click. The slow RPC tests check every hit against a replay (242 hits, all equal).
-9. The browser checks in "Next, in order" below.
+9. ✅ Browser checks (2026-11-30, desktop, Souls driven to the spot through the API, then opened in Chrome): a US Life that becomes Thị trưởng (Chức vụ in the Sổ Nam Tào and the work panel), a UK Life that moves to India by the colonial-service route (Residence, rupee money, Indian scene, route lines), a Christian Limbo, a Muslim Jannah, a Norse Valhalla (Role, quest log, the Vòng vàng money panel), the Underworld money panel and Spend dialog, and a crossing scene ("Mâm cúng cô hồn", 1944 Nam Trung Kỳ). The 375 px pass is still to do (the Chrome window would not resize). Findings, new items below.
+10. Afterlife art: every Cosmology draws the Underworld's East Asian scenes (Limbo shows Thập Điện with Nại Hà and Ngưu Đầu Mã Diện; Jannah and Valhalla the cloud palaces with a peach tree): `web/src/scene/atlas/realms.ts` maps every Realm to the three Underworld families. Needs scenes per Cosmology (art wave; `docs/ui-design.md` "Scene art").
+11. Veneration text assumes ancestor worship for every Faith: a Christian child in Limbo, a Muslim in Jannah and a Norse Soul read "Không còn con cháu nào cúng giỗ… Linh hồn đang đói khát" and "chẳng còn lễ vật nào dâng lên" (`content/afterlife/cycle.yml` lines 15–17, `web/src/i18n.ts` `starving`). Needs per-Cosmology lines, or no hunger where the Faith has no offerings (design question).
+12. Offices: a US Life won Thị trưởng on its first campaign at 29 and kept its office job (Trưởng phòng hành chính) with Quyền lực 1 after a year; check that an Office raises Power and whether an Office leaves the Occupation.
+13. Small: an Englishman's miller job carried over to India and was promoted the year he landed (only Occupations tied to the old Territory end on a move, ADR 0007); the display font's zero reads as an "o" in "Tiền để dành 0 Đồng obol".
 - Needs a decision from the user: colonial army ladders, women in the US army Offices before 1970, record checks on Office bids (Party membership decided 2026-11-30: required in one-party Polities).
 - Still the user's (wave 4, Known limits "Safety" and "Vietnam history"): verify every help line and fill the missing mental-health and sexual-violence lines, the US assisted-dying shares, and the four Vietnam brief figures.
 - The review backlog: every draft card waits for a human (`make content-release`).
@@ -140,7 +144,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 - Settled on 2026-11-29: the marriage citations in the 16 briefs are checked; every card is reviewed (`make content-release`; the 17 cards of the schooling and careers waves were reviewed in 71035a26, and the nine last-illness cards of 2026-11-30 are draft); the era names of the Vietnamese Territories (`era_names`, RVN-era Nam/Trung Việt and Nam/Trung Phần) are confirmed; the Google and Discord OAuth apps are registered. The help-line, assisted-dying and Vietnam-figure checks (wave 4) are skipped for now by user decision: they stay listed under Known limits.
 
 **Next, in order**
-1. The browser checks still open (a Life that enters an Office, a migration, Afterlife and crossing scenes, the Afterlife Money panel, a Christian, Islamic or Norse Afterlife).
+1. The browser checks at 375 px (the desktop pass was done on 2026-11-30, tech-debt item 9).
 2. After MVP, in the order of the list at the end of this file.
 
 **Plan for the known limits** (agreed 2026-11-29). Each wave is one commit; small items are done in-session, not through Bint.
