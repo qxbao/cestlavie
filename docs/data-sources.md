@@ -146,7 +146,7 @@ project-authored estimates, with no copies of the references' text or tables.
 | `in_currency` | [Reserve Bank of India Currency Museum](https://www.rbi.org.in/Scripts/mc_note.aspx), history of the rupee and the 1957 decimalisation. The rupee stayed at par when 16 annas became 100 paise. | Historical monetary facts. |
 | `bls_cpi_u` | US Bureau of Labor Statistics, [CPI-U, US city average, all items (CUUR0000SA0)](https://data.bls.gov/timeseries/CUUR0000SA0). Selected published annual averages, rebased from 1982–84 to 2010. | US federal government data, public domain. |
 | `economic_estimate` | Project-authored estimates. Price references include the [Bank of England, A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets), [World Development Indicators CPI](https://data.worldbank.org/indicator/FP.CPI.TOTL), and Steve H. Hanke and Nicholas Krus, *World Hyperinflations*, for episode timing and magnitude. Employment anchors follow broad changes in historical economic structure and the modern [ILO modelled estimates](https://ilostat.ilo.org/data/). | Project estimates. The reference series are not redistributed. |
-| `korean_currency` | Bank of Korea Money Museum and published accounts of North Korean monetary reforms. | Historical facts and project estimates | Korean currencies, switch years and rates. |
+| `korean_currency` | Bank of Korea Money Museum and published accounts of North Korean monetary reforms. Covers Korean currencies, switch years and rates. | Historical monetary facts and project estimates. |
 
 Vietnam's northern Territories use the DRV schedule, and the southern Territories use the RVN
 and subsequent liberation đồng schedule. At unification in 1978, one new đồng represents one

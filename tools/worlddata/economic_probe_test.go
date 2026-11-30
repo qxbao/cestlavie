@@ -178,6 +178,23 @@ func TestEconomicWorldData(t *testing.T) {
 				t.Errorf("%d–%d: missing a listed switch or reform with a positive conversion rate", reform.first, reform.end)
 			})
 		}
+		for _, reform := range []struct {
+			territory string
+			year      int
+			oldPerNew float64
+		}{
+			{"korea_south", 1892, 100},
+			{"korea_south", 1902, 5},
+			{"korea_south", 1953, 100},
+			{"korea_south", 1962, 10},
+			{"korea_north", 1959, 100},
+			{"korea_north", 2009, 100},
+		} {
+			rates := reformRates(tables[reform.territory], reform.year)
+			if len(rates) != 1 || !near(rates[0], reform.oldPerNew) {
+				t.Errorf("%s %d: expected %g old units per new unit, got %v", reform.territory, reform.year, reform.oldPerNew, rates)
+			}
+		}
 	})
 	t.Run("PriceLevel", func(t *testing.T) {
 		checkYears(t, func(data any) bool { return priceLevel(data) > 0 }, priceKeys...)
