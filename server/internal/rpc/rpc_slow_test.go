@@ -52,6 +52,8 @@ var dsn string
 
 func TestMain(m *testing.M) {
 	ctx := context.Background()
+	// Every Soul the cache hands out is checked against a fresh replay (ADR 0025).
+	_ = os.Setenv("CLV_SOULCACHE_VERIFY", "1")
 	pg, err := tcpostgres.Run(ctx, "postgres:17-alpine",
 		tcpostgres.WithDatabase("cestlavie"), tcpostgres.WithUsername("test"), tcpostgres.WithPassword("test"),
 		tcpostgres.BasicWaitStrategies(), testcontainers.WithWaitStrategy(wait.ForListeningPort("5432/tcp")),

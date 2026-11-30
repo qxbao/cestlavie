@@ -39,6 +39,7 @@ func (s *Service) DeleteSoul(ctx context.Context, msg *connect.Request[pb.Delete
 	if err := s.inTx(ctx, func(q *store.Queries) error { return deleteSoul(ctx, q, row) }); err != nil {
 		return nil, err
 	}
+	s.souls.drop(row.ID)
 	return connect.NewResponse(&pb.DeleteSoulResponse{}), nil
 }
 

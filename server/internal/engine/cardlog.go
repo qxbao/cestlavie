@@ -72,3 +72,9 @@ func AnnotateLog(c *content.Bundle, seed uint64, b Birth, log []string) ([]strin
 	}
 	return out, nil
 }
+
+// IsAnswer reports whether a choice answers a pending decision (not a setting, a dated action or a purchase).
+func IsAnswer(choice string) bool { return choice != "" && isAnswer(choice) }
+
+// IsAfterlifeSpend reports whether a choice is an Afterlife spend, which a replay places inside the last Advance.
+func IsAfterlifeSpend(choice string) bool { return strings.HasPrefix(choice, afterlifeSpendPrefix) }

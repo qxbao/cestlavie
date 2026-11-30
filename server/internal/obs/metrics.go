@@ -121,6 +121,8 @@ var (
 	SoulsCreated = NewCounter("cestlavie_souls_created_total", "Souls started.")
 	// LivesFinished counts Souls closed into the Chronicle, by final status (dissolved, abided).
 	LivesFinished = NewCounter("cestlavie_lives_finished_total", "Souls closed into the Chronicle, by final status.", "status")
+	// SoulCache counts the requests that took their Soul from the cache (hit) or replayed it (miss), ADR 0025.
+	SoulCache = NewCounter("cestlavie_soul_cache_total", "Requests whose Soul came from the cache or a replay.", "result")
 
 	gmu    sync.Mutex
 	gauges []gaugeFunc

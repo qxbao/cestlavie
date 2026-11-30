@@ -47,6 +47,7 @@ To scrape it with a Prometheus or Grafana Agent on the same host, publish it to 
 | `cestlavie_http_request_duration_seconds{route}` | histogram | latency by route |
 | `cestlavie_souls_created_total` | counter | Souls started (`StartLife`) |
 | `cestlavie_lives_finished_total{status}` | counter | Souls closed into the Chronicle (`dissolved`, `abided`) |
+| `cestlavie_soul_cache_total{result}` | counter | Requests whose Soul came from the cache (`hit`) or a replay (`miss`), ADR 0025 |
 | `cestlavie_db_pool_connections_{acquired,idle,max}` | gauge | Postgres pool |
 | `cestlavie_db_pool_acquire_wait_seconds_total` | gauge | time spent waiting for a pooled connection |
 

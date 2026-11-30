@@ -66,6 +66,7 @@ type Service struct {
 	shared   sharedPages   // share pages already built (GetSharedLife)
 	limiter  windowLimiter // per-address limits on the public and row-creating procedures
 	version  string        // what a Soul is saved on: SoulVersion of the bundle
+	souls    soulCache     // the live Souls of the last requests (ADR 0025)
 }
 
 // SoulVersion is the version a Soul is saved on: the content version plus the engine's rules fingerprint. A Soul
@@ -358,7 +359,7 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 			}
 		}
 	}
-	sl, err := s.replay(replayRow, "")
+	sl, err := s.replayLive(replayRow, "")
 	if err != nil {
 		return nil, err
 	}
@@ -387,6 +388,9 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 	}
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	if !recoverBatch {
+		s.souls.put(row, s.version, sl, false)
 	}
 	out := &pb.AdvanceResponse{Life: view(row, sl)}
 	for _, y := range years {
@@ -419,7 +423,7 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 	if row.Status != statusRunning {
 		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("the Soul is closed"))
 	}
-	sl, err := s.replay(row, req.ChoiceId)
+	sl, err := s.replayLive(row, req.ChoiceId)
 	if err != nil {
 		return nil, err
 	}
@@ -465,6 +469,7 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil { // Dissolution ends the Soul into the Chronicle
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
+	s.souls.put(row, s.version, sl, true)
 	out := &pb.ChooseResponse{Life: view(row, sl)}
 	if r := out.Life.Residence; r != nil && r.Territory != residenceBefore {
 		l := sl.Life()
@@ -481,7 +486,7 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 // play instead.
 func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPursuitRequest]) (*connect.Response[pb.SetPursuitResponse], error) {
 	req := msg.Msg
-	row, sl, err := s.load(ctx, req.LifeId)
+	row, sl, err := s.loadLive(ctx, req.LifeId)
 	if err != nil {
 		return nil, err
 	}
@@ -506,6 +511,7 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
+	s.souls.put(row, s.version, sl, false)
 	out := &pb.SetPursuitResponse{Life: view(row, sl)}
 	for _, y := range years {
 		out.Years = append(out.Years, yearPB(sl, y))
@@ -516,7 +522,7 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 // ActOnWork logs a dated Life action and returns the replacement stretch for the client clock.
 func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWorkRequest]) (*connect.Response[pb.ActOnWorkResponse], error) {
 	req := msg.Msg
-	row, sl, err := s.load(ctx, req.LifeId)
+	row, sl, err := s.loadLive(ctx, req.LifeId)
 	if err != nil {
 		return nil, err
 	}
@@ -544,6 +550,7 @@ func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWo
 	if err := s.appendChoices(ctx, &row, sl, append([]string{action}, kinActions...)); err != nil {
 		return nil, err
 	}
+	s.souls.put(row, s.version, sl, false)
 	out := &pb.ActOnWorkResponse{Life: view(row, sl)}
 	for _, y := range years {
 		out.Years = append(out.Years, yearPB(sl, y))
@@ -590,6 +597,34 @@ func (s *Service) ownedRow(ctx context.Context, id string) (store.Life, error) {
 		return store.Life{}, connect.NewError(connect.CodeInternal, err)
 	}
 	return row, nil
+}
+
+// loadLive is load for a request that plays the Soul on and saves it: the Soul may come from the cache (ADR 0025).
+func (s *Service) loadLive(ctx context.Context, id string) (store.Life, *engine.Soul, error) {
+	row, err := s.loadRow(ctx, id)
+	if err != nil {
+		return store.Life{}, nil, err
+	}
+	sl, err := s.replayLive(row, "")
+	return row, sl, err
+}
+
+// replayLive is replay through the Soul cache: the Soul the last request on this row ended with, when it is the state
+// the replay would build (soulCache.take), else a replay. The caller puts the Soul back once its request succeeded.
+func (s *Service) replayLive(row store.Life, choice string) (*engine.Soul, error) {
+	if sl := s.souls.take(row, s.version, choice); sl != nil {
+		obs.SoulCache.Inc("hit")
+		if verifySoulCache() {
+			fresh, err := s.replay(row, choice)
+			if err != nil {
+				return nil, err
+			}
+			checkCached(row, sl, fresh)
+		}
+		return sl, nil
+	}
+	obs.SoulCache.Inc("miss")
+	return s.replay(row, choice)
 }
 
 func (s *Service) replay(row store.Life, choice string) (*engine.Soul, error) {
