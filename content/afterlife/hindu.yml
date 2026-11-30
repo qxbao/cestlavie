@@ -44,6 +44,14 @@ realms:
       - { to: pitrloka, kind: offer, when: "soul.punya >= 40", label: "Về Pitrloka", text: "Khói lễ shraddha của con cháu bay tới, mở lối cho bạn về Pitrloka cùng các bậc tổ tiên." }
       - { to: naraka, kind: sentence, when: "soul.papa >= 50", text: "Bản án đã định: bạn bị giải xuống Naraka – Cõi trả nghiệp." }
     gate_options:
+      - &indonesia_hindu_home
+        id: indonesia_hindu_home
+        label: Một nhà thợ thủ công ở Indonesia
+        cost_text: Người trong nhà mong bạn học lấy một nghề. Khi ít người đặt hàng, cả nhà cùng phải dè sẻn.
+        when: origin == "indonesia"
+        years: [1850, 2026]
+        territories: [indonesia]
+        start: { money: -0.2 }
       - &h_ganga_village
         id: ganga_farmers
         label: Một làng nông dân bên bờ sông Hằng
@@ -108,6 +116,7 @@ realms:
       - { to: yamapuri, kind: sentence, when: "soul.prana >= 60", text: "Sứ giả của Yama tìm đến, đưa bạn qua sông về Yamapuri – Kinh thành của Yama." }
       - { to: pitrloka, kind: offer, when: "soul.punya >= 45 && soul.papa <= 35", label: "Về với tổ tiên", text: "Lễ cúng của người nhà đã đủ, các bậc tổ tiên ở Pitrloka gọi bạn về đoàn tụ." }
     gate_options:
+      - *indonesia_hindu_home
       - &h_assam_tea
         id: assam_tea_labourers
         label: Một gia đình làm thuê ở đồn điền chè Assam
@@ -139,6 +148,7 @@ realms:
     moves:
       - { to: yamapuri, kind: sentence, when: "soul.papa <= 15", text: "Hạn phạt đã mãn, bạn được đưa về Yamapuri – Kinh thành của Yama." }
     gate_options:
+      - *indonesia_hindu_home
       - *h_calcutta_lane
       - *h_assam_tea
       - *h_bombay_mill
@@ -157,6 +167,7 @@ realms:
     moves:
       - { to: yamapuri, kind: offer, after: 3, label: "Lên Yamapuri xin xét lại", text: "Một sứ giả của Yama đi ngang các sảnh ngọc, hỏi bạn có muốn lên Yamapuri để được xét lại không." }
     gate_options:
+      - *indonesia_hindu_home
       - &h_punjab_soldiers
         id: punjab_soldiers
         label: Một gia đình nhà binh ở Punjab
@@ -179,6 +190,7 @@ realms:
     moves:
       - { to: svarga, kind: offer, when: "soul.punya >= 65 && soul.papa <= 20", label: "Lên Svarga", text: "Một vệt sáng từ Svarga rọi xuống Pitrloka, gọi những linh hồn đủ phước báu đi lên." }
     gate_options:
+      - *indonesia_hindu_home
       - *h_ganga_village
       - *h_leicester
       - *h_cham
@@ -205,6 +217,7 @@ realms:
       - { to: brahmaloka, kind: offer, when: "soul.punya >= 85 && soul.papa <= 15", label: "Đi tiếp lên Brahmaloka", text: "Phía trên cả cõi trời của Indra, Brahmaloka mở ra cho những linh hồn đã gần buông bỏ hết." }
       - { to: yamapuri, kind: sentence, when: "soul.punya <= 20", text: "Phước báu đã cạn, bạn rơi khỏi Svarga, xuống Yamapuri – Kinh thành của Yama." }
     gate_options:
+      - *indonesia_hindu_home
       - *h_ganga_village
       - *h_new_jersey
       - *h_leicester
@@ -235,6 +248,7 @@ realms:
       - { id: "bra_teach", name: "Dẫn dắt những linh hồn mới tới", growth: { punya: 1, papa: -1 }, meets: [{ role: friend, chance: 0.12 }] }
     abide: { when: "soul.punya >= 90 && soul.papa <= 10", label: "Đạt moksha, thoát vòng luân hồi" }
     gate_options:
+      - *indonesia_hindu_home
       - *h_varanasi
       - id: rishikesh_ashram
         label: Một gia đình sống cạnh một đạo tràng ở Rishikesh

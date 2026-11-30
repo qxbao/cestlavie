@@ -21,6 +21,14 @@ realms:
       - { to: purgatory, kind: sentence, when: "soul.sin <= 35 && soul.grace >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Luyện Ngục." }
       - { to: circle_2, kind: sentence, when: "soul.sin >= 64", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ hai – Cơn lốc." }
     gate_options: &hell_gate
+      - &indonesia_christian_restraint
+        id: indonesia_christian_restraint
+        label: Một nhà ít vốn ở Indonesia
+        cost_text: Người lớn xoay xở trả tiền nhà, trẻ con chia nhau từng cuốn vở.
+        when: origin == "indonesia"
+        years: [1850, 2026]
+        territories: [indonesia]
+        start: { money: -0.35 }
       - id: jp_circle_doya
         label: Một gia đình làm thuê công nhật ở khu nhà trọ rẻ tiền của Osaka
         cost_text: Cái giá là những buổi sáng xếp hàng chờ người đến gọi đi làm.

@@ -25,6 +25,14 @@ realms:
       - { to: asura, kind: sentence, when: "soul.karma >= 50 && soul.essence >= 50", text: "Bản án đã định: bạn bị giải xuống Cõi A-tu-la." }
       - { to: animal, kind: sentence, when: "soul.karma >= 55 && soul.merit < 40", text: "Bản án đã định: bạn bị giải xuống Cõi súc sinh." }
     gate_options:
+      - &indonesia_underworld_home
+        id: indonesia_underworld_home
+        label: Một nhà gần chợ ở Indonesia
+        cost_text: Cả nhà san sẻ công việc và phải chắt chiu trong những tháng bán chậm.
+        when: origin == "indonesia"
+        years: [1850, 2026]
+        territories: [indonesia]
+        start: { money: -0.15 }
       - &g_korean_north_home
         id: korean_north_home
         label: Một mái nhà dưới chân núi phía bắc bán đảo Triều Tiên
@@ -148,6 +156,7 @@ realms:
       - { id: "terrace_pray", name: "Cầu nguyện cho người ở lại", growth: { merit: 2 } }
       - { id: "terrace_rest", name: "Ngồi lặng lẽ cạnh những linh hồn khác", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
     gate_options:
+      - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
       - id: homeland
@@ -181,6 +190,7 @@ realms:
     # A Soul from outside Vietnam is first offered a home like the one it lost (`origin`: the Territory its last
     # Life was born in), so the Gate never shows it only Vietnamese villages.
     gate_options:
+      - *indonesia_underworld_home
       - id: jp_wrongly_dead_war
         label: Một gia đình ở một thành phố công nghiệp của Nhật Bản
         cost_text: Cái giá là những năm chiến tranh, còi báo động và tem phiếu.
@@ -234,6 +244,7 @@ realms:
       - { to: ten_courts, kind: sentence, when: "soul.merit >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
       - { to: hell_1, kind: sentence, when: "soul.karma >= 70", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
     gate_options:
+      - *indonesia_underworld_home
       - id: jp_ghosts_tenant
         label: Một gia đình tá điền nghèo ở vùng Tohoku
         cost_text: Cái giá là những mùa đói và món nợ với chủ ruộng.
@@ -279,6 +290,7 @@ realms:
       - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường về Thập Điện", text: "Tiếng trống tạm lắng. Một sứ giả Thập Điện đứng bên rìa chiến trường, chờ ai muốn buông giáo theo về." }
       - { to: heaven, kind: offer, when: "soul.merit >= 65", label: "Nhận lời chiêu hàng", text: "Thiên Đình gửi lời chiêu hàng tới các chiến binh A-tu-la, hứa cho một chỗ đứng nơi điện ngọc." }
     gate_options:
+      - *indonesia_underworld_home
       - id: jp_asura_garrison
         label: Một gia đình nhà binh ở thành phố có đồn lính của Nhật Bản
         cost_text: Cái giá là kỷ luật sắt và những lần chuyển nhà.
@@ -327,6 +339,7 @@ realms:
     moves:
       - { to: ten_courts, kind: sentence, when: "soul.karma <= 20", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
     gate_options:
+      - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
       - *g_farm
@@ -347,6 +360,7 @@ realms:
     moves:
       - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Tiếng chuông từ phương Tây vọng đến: Tịnh Độ mở cửa đón những linh hồn đã sạch nghiệp." }
     gate_options:
+      - *indonesia_underworld_home
       - id: jp_heaven_kyoto
         label: Một gia đình buôn bán khấm khá ở Kyoto
         cost_text: Cái giá là những kỳ vọng nặng nề của cả dòng họ.
@@ -390,6 +404,7 @@ realms:
     moves:
       - { to: heaven, kind: offer, when: "soul.merit >= 60 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Ngọc Hoàng ban chiếu mời những linh hồn nhiều công đức ở cõi tổ tiên lên Thiên Đình." }
     gate_options:
+      - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
       - *g_home_china
@@ -427,6 +442,7 @@ realms:
       - { id: "pure_serve", name: "Giúp những linh hồn mới tới", growth: { merit: 1, karma: -1 }, meets: [{ role: friend, chance: 0.15 }] }
     abide: { when: "soul.merit >= 90 && soul.karma <= 10", label: "Nhập Niết bàn" }
     gate_options:
+      - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
       - *g_home_china

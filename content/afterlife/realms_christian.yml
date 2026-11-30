@@ -17,6 +17,14 @@ realms:
       - { id: "par_intercede", name: "Cầu bầu cho người còn sống", growth: { grace: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "par_forgive", name: "Tha thứ cho người đã làm khổ bạn", growth: { sin: -2, grace: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
     gate_options:
+      - &indonesia_christian_home
+        id: indonesia_christian_home
+        label: Một nhà ở thị trấn ven đồi Indonesia
+        cost_text: Đường tới trường dốc và xa. Đến mùa mưa, đi về đã mất cả buổi.
+        when: origin == "indonesia"
+        years: [1850, 2026]
+        territories: [indonesia]
+        start: { knowledge: 1 }
       - id: jp_paradise_nagasaki
         label: Một gia đình Công giáo ở Nagasaki
         cost_text: Cái giá là giữ đạo giữa xóm giềng phần đông không cùng niềm tin.
@@ -94,6 +102,7 @@ realms:
     moves:
       - { to: paradise, kind: offer, when: "soul.sin <= 15", label: "Vào Thiên Đàng", text: "Một thiên thần xuống tới bậc thềm cuối của Luyện Ngục: phần thanh luyện của bạn đã xong." }
     gate_options:
+      - *indonesia_christian_home
       - id: jp_purgatory_goto
         label: Một gia đình ngư dân theo đạo ở quần đảo Goto
         cost_text: Cái giá là biển động và những mùa cá thất bát.
@@ -145,6 +154,7 @@ realms:
     moves:
       - { to: paradise, kind: offer, when: "soul.grace >= 40", label: "Bước vào ánh sáng", text: "Một luồng sáng ấm áp rọi tới Limbo, gọi tên bạn như gọi một đứa trẻ về nhà." }
     gate_options:
+      - *indonesia_christian_home
       - id: jp_limbo_village
         label: Một gia đình nông dân hiền lành ở vùng quê Kyushu
         cost_text: Cái giá là ruộng ít và bão về mỗi mùa thu.
@@ -178,6 +188,7 @@ realms:
       - { to: circle_3, kind: sentence, when: "soul.sin >= 62 && soul.sin < 75", text: "Bản án đã định: bạn bị giải xuống Vòng thứ ba – Mưa lạnh." }
       - { to: circle_7, kind: sentence, when: "soul.sin >= 75", text: "Bản án đã định: bạn bị giải xuống Vòng thứ bảy – Sông đỏ." }
     gate_options:
+      - *indonesia_christian_home
       - *g_korean_north_home
       - *g_korean_south_home
       - *g_volga_village

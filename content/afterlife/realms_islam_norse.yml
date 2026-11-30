@@ -18,6 +18,14 @@ realms:
       - { to: jannah, kind: offer, when: "soul.iman >= 60 && soul.burden <= 35", label: "Vào khu vườn", text: "Cổng khu vườn hé mở; đức tin của bạn đủ để bước vào Jannah." }
       - { to: jahannam, kind: sentence, when: "soul.burden >= 60 && soul.iman < 45", text: "Bản án đã định: bạn bị giải xuống Jahannam – Ngọn lửa." }
     gate_options:
+      - &indonesia_islam_home
+        id: indonesia_islam_home
+        label: Một nhà sống gần bến chợ ở Indonesia
+        cost_text: Nhà có một quầy nhỏ. Ở tuổi đi học, bạn đã có việc phải làm trước khi chợ mở.
+        when: origin == "indonesia"
+        years: [1850, 2026]
+        territories: [indonesia]
+        start: { relations: 2, money: -0.15 }
       - id: fr_barzakh_marseille
         label: Một gia đình Hồi giáo ở Marseille
         cost_text: Cái giá là những lần phải chứng tỏ mình thuộc về nơi này.
@@ -67,6 +75,7 @@ realms:
       - { id: "jan_gather", name: "Quây quần bên người thân", growth: { iman: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "jan_praise", name: "Tụng niệm và ngợi ca", growth: { iman: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
     gate_options:
+      - *indonesia_islam_home
       - id: fr_jannah_family
         label: Một đại gia đình Hồi giáo đầm ấm ở Lyon
         cost_text: Cái giá là trách nhiệm với cả họ hàng đông đúc.
@@ -90,6 +99,7 @@ realms:
     moves:
       - { to: barzakh, kind: sentence, when: "soul.burden <= 12", text: "Hạn phạt đã mãn, bạn được đưa về Barzakh." }
     gate_options:
+      - *indonesia_islam_home
       - id: fr_jahannam_estate
         label: Một gia đình nghèo ở một khu nhà tập thể ven Paris
         cost_text: Cái giá là tuổi thơ giữa thất nghiệp và những con phố dễ sa ngã.
