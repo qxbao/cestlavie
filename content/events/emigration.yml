@@ -60,7 +60,10 @@
             - { when: 'facts.abroad_route == "ussr_labour" && power >= 25', mult: 1.4, why: "có người trong bộ máy đỡ lời cho bạn" }
             - { when: 'facts.abroad_route == "ussr_labour" && age > 35', mult: 0.4, why: "bạn đã quá tuổi theo yêu cầu của đợt tuyển" }
             - { when: 'facts.abroad_route == "usa_orderly"', mult: 1.8, why: "chương trình ra đi có trật tự được hai bên thỏa thuận" }
-            - { when: 'knowledge >= 50 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china"]', mult: 1.6, why: "điểm thi và học bạ của bạn tốt" }
+            - { when: 'facts.abroad_route == "japan_usa_labour" && year >= 1900', mult: 0.5, why: "chính phủ Nhật đã hạn chế hộ chiếu của lao động đi thẳng sang đất liền nước Mỹ vì phong trào bài Nhật" }
+            - { when: 'facts.abroad_route == "japan_usa_labour" && year >= 1907', mult: 0.3, why: "thỏa ước giữa hai chính phủ năm 1907 chấm dứt việc cấp hộ chiếu cho lao động" }
+            - { when: 'facts.abroad_route == "japan_trainee" || facts.abroad_route == "japan_skill_dev"', mult: 1.5, why: "công ty phái cử đã lo trọn bộ hồ sơ xuất cảnh cho bạn" }
+            - { when: 'knowledge >= 50 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china", "study_japan"]', mult: 1.6, why: "điểm thi và học bạ của bạn tốt" }
             - { when: 'territory == "india" && year >= 1983 && knowledge < 30', mult: 0.7, why: "người ít học muốn đi làm xa phải qua bước kiểm tra riêng của nhà nước" }
             - { when: 'heat >= 40', mult: 0.3, why: "hồ sơ của bạn từng bị chú ý" }
             - { when: 'facts.deported', mult: 0.5, why: "lần bị trục xuất trước còn ghi trong hồ sơ" }
@@ -126,11 +129,18 @@
             - { when: 'facts.abroad_route == "usa_work" && year >= 2000 && (territory == "india" || territory == "china")', mult: 0.7, why: "hàng chờ của người nộp đơn từ nước đông dân rất dài" }
             - { when: 'facts.abroad_route == "usa_orderly" && facts.kin_abroad == "usa"', mult: 2.5, why: "đã có người thân ở Mỹ đứng ra bảo lãnh" }
             - { when: 'facts.abroad_route == "usa_orderly" && year >= 1995', mult: 0.6, why: "chương trình đã thu hẹp dần và sắp khép lại" }
+            - { when: 'facts.abroad_route == "picture_bride_usa"', mult: 2.5, why: "thỏa ước năm 1907 vẫn cho vợ của người đã định cư sang đoàn tụ" }
+            - { when: 'facts.abroad_route == "war_bride_japan"', mult: 2.5, why: "luật năm 1947 và luật nhập cư năm 1952 miễn hạn ngạch cho vợ của quân nhân và công dân Mỹ" }
+            - { when: 'facts.abroad_route == "japan_usa_labour" && year >= 1907', mult: 0.3, why: "phong trào bài Nhật và thỏa ước năm 1907 khiến Mỹ ngày càng từ chối lao động Nhật" }
+            - { when: 'facts.abroad_route == "japan_trainee" || facts.abroad_route == "japan_skill_dev"', mult: 2, why: "tổ chức phái cử và xí nghiệp tiếp nhận đã bảo lãnh cho bạn" }
+            - { when: 'facts.abroad_route == "japan_ssw"', mult: 1.5, why: "bạn đã qua kỳ thi tay nghề và kỳ thi tiếng Nhật" }
+            - { when: 'facts.abroad_route == "japan_refugee" && year <= 2005', mult: 1.5, why: "Nhật có hạn ngạch nhận người tị nạn Đông Dương" }
+            - { when: 'facts.abroad_route in ["japan_work", "japan_it_india"] && year >= 2012 && knowledge >= 55', mult: 1.6, why: "từ năm 2012 Nhật cho điểm ưu tiên nhân lực trình độ cao" }
             - { when: 'facts.abroad_route == "china_work" && year <= 1991', mult: 0.5, why: "Trung Quốc mới mở cửa, còn rất ít chỗ cho người nước ngoài" }
             - { when: 'facts.abroad_route == "china_work" && year >= 1992', mult: 1.6, why: "sau năm 1992 Trung Quốc cần người nước ngoài dạy ngoại ngữ và làm ăn" }
             - { when: 'facts.abroad_route == "china_work" && occupation == "school_teacher"', mult: 2, why: "một trường sẵn sàng bảo lãnh cho bạn" }
-            - { when: 'knowledge >= 60 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china"]', mult: 2, why: "hồ sơ học tập của bạn nổi bật" }
-            - { when: 'knowledge < 35 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china"]', mult: 0.4, why: "hồ sơ học tập của bạn chưa đủ mạnh" }
+            - { when: 'knowledge >= 60 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china", "study_japan"]', mult: 2, why: "hồ sơ học tập của bạn nổi bật" }
+            - { when: 'knowledge < 35 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china", "study_japan"]', mult: 0.4, why: "hồ sơ học tập của bạn chưa đủ mạnh" }
             - { when: 'wealth < 30 && facts.abroad_route in ["study_usa", "study_uk"]', mult: 0.5, why: "bạn chưa chứng minh được học phí và sinh hoạt phí" }
             - { when: 'facts.abroad_route == "study_russia" && territory startsWith "vietnam" && year <= 1991', mult: 2.5, why: "học bổng theo hiệp định giữa hai nhà nước" }
             - { when: 'facts.abroad_route in ["marriage_usa", "marriage_uk"] && relations >= 50', mult: 1.4, why: "hồ sơ quan hệ của bạn và người bảo lãnh thuyết phục" }
@@ -149,6 +159,7 @@
           odds:
             - { when: 'wealth < 30', mult: 4, why: "tài sản của bạn chưa đủ để chứng minh khả năng tự lo" }
             - { when: 'facts.abroad_route == "ussr_labour"', mult: 0.05, why: "người lao động theo hiệp định không phải chứng minh tài chính" }
+            - { when: 'facts.abroad_route == "japan_trainee" || facts.abroad_route == "japan_skill_dev"', mult: 0.1, why: "xí nghiệp tiếp nhận lo chỗ ở và lương nên không đòi bạn chứng minh tài chính" }
         - weight: 0.5
           bad: true
           text: "Hồ sơ của bạn bị giữ lại để kiểm tra thêm, rồi trả về với dòng chữ khô khốc: không đủ điều kiện."
@@ -178,6 +189,8 @@
             - { when: 'facts.abroad_route == "usa_work" && year <= 1989', mult: 2.2, why: "hạn ngạch của Mỹ rất chặt" }
             - { when: 'facts.abroad_route == "china_work" && year <= 1991', mult: 3, why: "chính sách của Trung Quốc đối với người nước ngoài còn rất chặt" }
             - { when: 'facts.abroad_route == "russia_trade" && year >= 2007', mult: 3, why: "nước Nga đã siết chặt giấy phép của người nước ngoài" }
+            - { when: 'facts.abroad_route == "japan_usa_labour" && year >= 1907', mult: 3, why: "thỏa ước giữa hai chính phủ năm 1907 đóng cửa đợt tuyển lao động" }
+            - { when: 'facts.abroad_route == "picture_bride_usa" && year >= 1919', mult: 3, why: "Nhật sắp ngừng cấp hộ chiếu cho cô dâu qua ảnh" }
             - { when: 'year >= 2020 && year <= 2021', mult: 4, why: "biên giới đóng cửa vì đại dịch" }
         - weight: 1.5
           text: "Hồ sơ nằm trong hàng chờ. Người ta hẹn bạn quay lại sau một thời gian."
@@ -573,3 +586,205 @@
       then: abroad_first_year_uk
       odds:
         - { when: 'facts.abroad_route == "irregular" && !(territory == "china" || (territory startsWith "vietnam" && year <= 1995))', mult: 1000000, why: "đường dây bạn đi dẫn về phía Anh" }
+    # Japan (Japan wave, T7): one outcome per route into Japan, then the routes out of it.
+    - weight: 1
+      text: "Bạn xuống tàu ở Yokohama sau chuyến đi lén lút, rồi theo người đồng chí lên Tokyo. Trong ngôi nhà thuê chung, nhóm du học sinh học tiếng Nhật ban ngày và bàn chuyện nước ban đêm."
+      effects: { money: -0.1, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_japan
+      odds:
+        - { when: 'facts.abroad_route == "dong_du"', mult: 1000000, why: "bạn xuất dương theo phong trào Đông Du" }
+    - weight: 1
+      text: "Chính phủ Nhật ký hợp đồng thuê bạn dạy và cố vấn. Bạn được một căn nhà kiểu Tây ở Tokyo, một người phiên dịch và mức lương cao hơn cả quan chức Nhật cùng bậc."
+      effects: { money: -0.05, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      odds:
+        - { when: 'facts.abroad_route == "oyatoi_japan"', mult: 1000000, why: "chính phủ Nhật đã thuê bạn làm việc theo hợp đồng" }
+    - weight: 1
+      text: "Con tàu cập bến Yokohama, nơi khu cư trú của người nước ngoài nằm sát biển với những dãy nhà gạch và hãng buôn san sát. Người của hãng đưa bạn tới chiếc bàn đã sắp sẵn trong phòng sổ sách."
+      effects: { money: -0.05, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      odds:
+        - { when: 'facts.abroad_route == "japan_treaty_port"', mult: 1000000, why: "hãng buôn ở cảng mở cửa đã thuê bạn từ trước khi lên tàu" }
+    - weight: 1
+      text: "Hội thuê cho bạn một căn nhà gỗ gần ngôi nhà thờ nhỏ, kèm một người thầy dạy tiếng. Ngoài cổng, lũ trẻ tụ lại nhìn người nước ngoài đi qua."
+      effects: { money: -0.05, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      odds:
+        - { when: 'facts.abroad_route == "japan_mission"', mult: 1000000, why: "hội truyền giáo đã lo mọi thủ tục cho bạn" }
+    - weight: 1
+      text: "Bạn đến Tokyo giữa đám du học sinh đồng hương đông đến mức có cả một khu phố bán đồ quê nhà. Bạn học tiếng Nhật vài tháng rồi vào lớp dự bị."
+      effects: { money: -0.1, relations: -1 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_japan
+      odds:
+        - { when: 'facts.abroad_route == "china_students_japan"', mult: 1000000, why: "bạn đi theo làn sóng du học sinh sang Nhật" }
+    - weight: 1
+      text: "Bạn nhận giấy tờ của bộ chỉ huy chiếm đóng rồi đến một Tokyo còn nhiều dãy phố cháy trụi. Cơ quan xếp cho bạn chỗ ở trong một tòa nhà được trưng dụng, nơi có điện đều hơn ngoài phố."
+      effects: { money: 0.03, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      odds:
+        - { when: 'facts.abroad_route == "scap_service"', mult: 1000000, why: "bạn đi theo bộ máy chiếm đóng của quân Đồng Minh" }
+    - weight: 1
+      text: "Bạn nhập học một trường tiếng ở Nhật rồi thi vào trường nghề hoặc đại học. Căn phòng trọ nhỏ như chiếc hộp, nhưng chuyến tàu điện nào cũng chạy đúng từng phút."
+      effects: { money: -0.25 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_japan
+      plan: { event: abroad_study_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "study_japan"', mult: 1000000, why: "bạn đi du học ở Nhật" }
+    - weight: 1
+      text: "Bạn đến một thị trấn nhỏ ở Nhật, nơi cả khu phố biết tên bạn trước khi bạn kịp tự giới thiệu. Trường nhận bạn phụ giảng cạnh một giáo viên người Nhật, còn căn hộ công vụ thì đã có sẵn nệm và bếp ga."
+      effects: { money: -0.1, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      odds:
+        - { when: 'facts.abroad_route == "japan_jet"', mult: 1000000, why: "bạn đi dạy tiếng Anh theo chương trình trao đổi của chính phủ Nhật" }
+    - weight: 1
+      text: "Công ty Nhật đón bạn bằng một buổi lễ chào người mới và một tập nội quy dày. Bạn thuê căn hộ gần ga, nơi mỗi sáng hàng trăm người cúi chào nhau mà chẳng nói câu nào."
+      effects: { money: -0.15, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "japan_work"', mult: 1000000, why: "bạn đi theo diện làm việc sang Nhật" }
+    - weight: 1
+      text: "Công ty phần mềm ở Tokyo xếp bạn vào một nhóm toàn người Nhật, nơi cuộc họp nào cũng kéo dài bằng thứ tiếng bạn chưa quen. Căn hộ công ty thuê chật nhưng sạch, và ga tàu chỉ cách vài phút đi bộ."
+      effects: { money: -0.12, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "japan_it_india"', mult: 1000000, why: "bạn là kỹ sư được công ty Nhật tuyển theo chương trình hợp tác công nghệ thông tin" }
+    - weight: 1
+      text: "Tổ chức tiếp nhận đón bạn ở sân bay rồi đưa thẳng về ký túc xá của xí nghiệp. Tháng đầu bạn học tiếng Nhật và nội quy xưởng, còn khoản phí môi giới vẫn nằm nguyên trong sổ nợ."
+      effects: { money: -0.05, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      odds:
+        - { when: 'facts.abroad_route == "japan_trainee"', mult: 1000000, why: "bạn đi theo chương trình thực tập kỹ năng" }
+        - { when: 'facts.abroad_route == "japan_skill_dev"', mult: 1000000, why: "bạn đi theo chương trình phát triển kỹ năng thay chế độ thực tập cũ" }
+    - weight: 1
+      text: "Sau kỳ thi tay nghề và kỳ thi tiếng Nhật, bạn nhận hợp đồng lao động kỹ năng đặc định. Xí nghiệp đón bạn bằng một căn hộ chung, nơi lần đầu bạn được tự nấu ăn theo ý mình."
+      effects: { money: -0.08, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "japan_ssw"', mult: 1000000, why: "bạn đi theo diện lao động kỹ năng đặc định" }
+    - weight: 1
+      text: "Sau những tháng chờ ở trại, bạn đáp chuyến bay đến Nhật. Một trung tâm định cư xếp cho bạn chỗ ở tạm, lớp tiếng Nhật và người dẫn đường đi xin việc."
+      effects: { money: -0.05, happiness: 2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      plan: { event: abroad_naturalisation, in_years: 6 }
+      odds:
+        - { when: 'facts.abroad_route == "japan_refugee"', mult: 1000000, why: "nước Nhật nhận bạn định cư theo diện người tị nạn Đông Dương" }
+    - weight: 1
+      text: "Bạn sang Nhật theo diện vợ chồng. Nhà bên ấy đón bạn bằng một bữa cơm trang trọng, nơi cách ngồi, cách rót trà và cách xưng hô đều có quy củ riêng."
+      effects: { money: -0.15, relations: 2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: spouse }, clear: [abroad_route] }
+      then: abroad_spouse_interview
+      plan: { event: abroad_residence, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "marriage_japan"', mult: 1000000, why: "bạn đi theo diện kết hôn sang Nhật" }
+    - weight: 1
+      text: "Người thân đón bạn ở ga rồi dẫn về căn hộ nhỏ họ thuê, nơi món gì cũng xếp gọn như hộp cơm. Họ chỉ cho bạn cách phân loại rác trước cả khi chỉ chỗ ngủ."
+      effects: { money: -0.1, relations: 3 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_japan
+      plan: { event: abroad_naturalisation, in_years: 6 }
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "japan"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở Nhật" }
+    - weight: 1
+      text: "Sau gần hai tuần trên biển và buổi khám sức khỏe ở trạm kiểm tra, bạn nhận việc ở một đồn điền mía hoặc trang trại. Người cùng quê đã sang trước dựng cả một dãy lán, nơi bữa cơm nào cũng có tương và cá khô."
+      effects: { money: -0.2, relations: -3, health: -1 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_usa
+      odds:
+        - { when: 'facts.abroad_route == "japan_usa_labour"', mult: 1000000, why: "bạn đi theo hợp đồng lao động sang Hawaii và miền Tây nước Mỹ" }
+    - weight: 1
+      text: "Tàu cập bến sau hơn hai tuần. Trên bến, bạn cầm tấm ảnh người chồng mới biết qua thư, đối chiếu từng khuôn mặt trong đám đông. Người đứng chờ trông già và gầy hơn trong ảnh."
+      effects: { money: -0.1, relations: 1, happiness: -1 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: spouse }, clear: [abroad_route] }
+      then: abroad_first_year_usa
+      odds:
+        - { when: 'facts.abroad_route == "picture_bride_usa"', mult: 1000000, why: "bạn sang Mỹ theo hôn nhân qua ảnh với người đã định cư" }
+    - weight: 1
+      text: "Chuyến tàu của quân đội đưa bạn qua Thái Bình Dương cùng hàng trăm người cùng cảnh, ai cũng học vội vài câu tiếng Anh. Bên kia, gia đình người bạn đời đón bạn bằng sự tò mò lẫn dè dặt."
+      effects: { money: -0.1, relations: 2 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: spouse }, clear: [abroad_route] }
+      then: abroad_spouse_interview
+      plan: { event: abroad_residence, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "war_bride_japan"', mult: 1000000, why: "bạn sang Mỹ theo diện kết hôn với quân nhân Mỹ" }
+    - weight: 1
+      text: "Bạn đến London giữa một ngày sương mù, mang theo thư giới thiệu và địa chỉ một khu trọ rẻ gần trường. Người đồng hương đi trước dẫn bạn đi mua chiếc áo khoác dày."
+      effects: { money: -0.3 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_uk
+      odds:
+        - { when: 'facts.abroad_route == "meiji_study_uk"', mult: 1000000, why: "bạn đi du học ở Anh bằng học bổng hoặc tiền của gia đình" }
+    - weight: 1
+      text: "Tàu cập San Francisco sau gần ba tuần trên biển. Bạn đi tiếp bằng tàu hỏa về phía đông, đến một trường nhỏ nơi giáo sư mời bạn ăn tối vào Chủ nhật đầu tiên."
+      effects: { money: -0.3 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_usa
+      odds:
+        - { when: 'facts.abroad_route == "meiji_study_usa"', mult: 1000000, why: "bạn đi du học ở Mỹ bằng học bổng hoặc tiền của gia đình" }
+    - weight: 1
+      text: "Bạn đến Paris vào mùa thu, thuê một căn gác xép ở Khu Latinh, nơi họa sĩ, nhà văn và sinh viên khắp nơi tụ họp trong các quán cà phê. Chiếc áo khoác của bạn mỏng hơn người ta khuyên."
+      effects: { money: -0.25 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_france
+      odds:
+        - { when: 'facts.abroad_route == "meiji_study_france"', mult: 1000000, why: "bạn sang Pháp học luật, học vẽ" }
+    - weight: 1
+      text: "Đoàn di dân tập trung ở cảng rồi đi tàu hỏa lên phía bắc. Ở vùng đất mới, những dãy nhà gỗ dựng sẵn nằm giữa cánh đồng bạt ngàn, còn người dân bản địa đã bị dời sang nơi khác."
+      effects: { money: -0.05, relations: -3, health: -1 }
+      move_to: china
+      facts: { set_values: { migrated: china, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_china
+      odds:
+        - { when: 'facts.abroad_route == "manchuria_settlers"', mult: 1000000, why: "bạn đi theo đoàn di dân của chính quyền sang Mãn Châu" }
+    - weight: 1
+      text: "Bạn bước ra khỏi sân bay giữa hơi nóng ẩm và tiếng còi xe máy không dứt. Công ty đã thuê cho bạn một căn hộ trong khu có đông người Nhật, kèm một người phiên dịch."
+      effects: { money: 0.02, relations: -2 }
+      move_to: vietnam_south
+      facts: { set_values: { migrated: vietnam_south, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_vietnam
+      odds:
+        - { when: 'facts.abroad_route == "japan_vietnam_expat"', mult: 1000000, why: "công ty Nhật đã cử bạn sang làm việc" }
+    - weight: 1
+      text: "Tàu cập Vladivostok trong sương sớm. Trên một con phố gần cảng, bảng hiệu tiếng Nhật treo san sát, và hãng buôn đã kê sẵn chỗ ngả lưng cho bạn sau quầy."
+      effects: { money: -0.05, relations: -2 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_russia
+      odds:
+        - { when: 'facts.abroad_route == "japan_vladivostok_trade"', mult: 1000000, why: "hãng buôn người Nhật ở Vladivostok đã nhận bạn" }

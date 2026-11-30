@@ -206,6 +206,39 @@
           odds:
             - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ nên dễ bị ép giá" }
 
+- id: abroad_first_year_japan
+  status: draft
+  title: "Những tháng đầu ở Nhật Bản"
+  text: "Nhật Bản đón bạn bằng sự lịch sự đến lạnh lùng: ai cũng cúi chào, mọi thứ đều có quy củ, còn bạn là người lạ phải học từng quy củ ấy. Việc đầu tiên là tìm chỗ ở, giấy tờ và đủ tiếng để hỏi đường."
+  when: "false"
+  still: 'facts.migrated == "japan"'
+  scene: [city, day]
+  weight: 1
+  choices:
+    - id: language
+      label: "Học tiếng Nhật thật chăm"
+      outcomes:
+        - weight: 3
+          text: "Mỗi tối bạn tập viết thêm chục chữ Hán, mỗi sáng thử dùng ngoài cửa hàng. Đến mùa xuân, người bán hàng đã thôi chuyển sang nói chậm với bạn."
+          skills: { scholarship: 2 }
+          effects: { relations: 1 }
+          odds:
+            - { when: 'temperament == "curious"', mult: 1.3, why: "bạn vốn ham tìm hiểu, học tiếng mới rất nhanh" }
+        - weight: 1
+          bad: true
+          text: "Làm cả ngày rồi đến lớp, bạn gục xuống bàn giữa giờ học. Mấy tháng sau, bạn vẫn chỉ đọc được các biển báo."
+          effects: { happiness: -2 }
+    - id: community
+      label: "Tìm đến những người đồng hương đã sang trước"
+      outcomes:
+        - weight: 2
+          text: "Người đồng hương chỉ cho bạn chỗ thuê nhà, chỗ mua đồ quê và cách ăn nói với chủ nhà. Bạn đỡ thấy mình lạc lõng."
+          effects: { relations: 2, money: 0.02 }
+        - weight: 1
+          bad: true
+          text: "Nhiều chủ nhà nghe giọng bạn là từ chối khéo. Bạn mất mấy tuần ở nhờ mới tìm được chỗ ở."
+          effects: { money: -0.04, happiness: -2 }
+
 - id: abroad_first_year_vietnam
   status: reviewed
   title: "Những tháng đầu ở miền Nam"

@@ -38,6 +38,7 @@ routes:
     label: "Xin sang Anh làm việc"
     text: "Bạn gom giấy tờ, thư giới thiệu và tiền tàu xe để xin sang Anh làm việc."
     from:
+      japan: [1964]
       france: [1973]
       india: [1948]
       usa: [1948]
@@ -52,6 +53,7 @@ routes:
     label: "Xin visa việc làm sang Mỹ"
     text: "Bạn chuẩn bị hồ sơ xin sang Mỹ làm việc, kèm bằng cấp và thư giới thiệu."
     from:
+      japan: [1953]
       france: [1968]
       india: [1968]
       uk: [1968]
@@ -76,6 +78,7 @@ routes:
     label: "Sang Trung Quốc làm ăn hoặc dạy ngoại ngữ"
     text: "Bạn nghe tin ở Trung Quốc các thành phố ven biển đang cần người làm ăn và người dạy ngoại ngữ. Bạn bắt đầu tìm nơi nhận mình."
     from:
+      japan: [1979]
       france: [1979]
       india: [1979]
       uk: [1979]
@@ -91,6 +94,7 @@ routes:
     label: "Du học ở Mỹ"
     text: "Bạn nộp hồ sơ vào các trường ở Mỹ, kèm học bạ, thư giới thiệu và kết quả thi."
     from:
+      japan: [1949]
       france: [1950]
       india: [1950]
       uk: [1950]
@@ -106,6 +110,7 @@ routes:
     label: "Du học ở Anh"
     text: "Bạn nộp hồ sơ vào các trường ở Anh, kèm học bạ, thư giới thiệu và kết quả thi."
     from:
+      japan: [1952]
       france: [1973]
       india: [1948]
       usa: [1948]
@@ -133,6 +138,7 @@ routes:
     label: "Du học ở Trung Quốc"
     text: "Bạn nộp hồ sơ xin học ở một trường đại học Trung Quốc, học bổng hoặc tự túc."
     from:
+      japan: [1979]
       france: [1979]
       india: [1979]
       uk: [1979]
@@ -148,6 +154,7 @@ routes:
     label: "Kết hôn với người ở Mỹ"
     text: "Một người đang sống ở Mỹ ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
     from:
+      japan: [1966]
       france: [1946]
       uk: [1946]
       india: [1970]
@@ -163,6 +170,7 @@ routes:
     label: "Kết hôn với người ở Anh"
     text: "Một người đang sống ở Anh ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
     from:
+      japan: [1964]
       france: [1946]
       india: [1950]
       usa: [1946]
@@ -221,6 +229,7 @@ routes:
     label: "Sang các thương cảng Trung Quốc buôn bán"
     text: "Một hãng buôn ở Thượng Hải cần người giữ sổ sách và đi giao hàng. Lương cao gấp mấy lần ở nhà, nếu bạn chịu được cảnh xa xứ."
     from:
+      japan: [1895, 1941]
       france: [1850, 1941]
       uk: [1850, 1941]
       usa: [1850, 1941]
@@ -358,6 +367,7 @@ routes:
     label: "Sang Pháp du học"
     text: "Bạn gom học bạ, giấy khai sinh và tiền ăn học để xin vào một trường ở Pháp. Ai cũng dặn mang theo áo ấm."
     from:
+      japan: [1952]
       vietnam: { years: [1900], when: "year <= 1954 || polity == \"rvn\" || polity == \"state_of_vietnam\" || year >= 1990" }
       china: [1979]
       india: [1990]
@@ -407,6 +417,7 @@ routes:
     label: "Xin sang Pháp làm việc"
     text: "Bạn chuẩn bị hồ sơ xin sang Pháp làm việc: bằng cấp đã dịch, hợp đồng của nơi nhận và vốn tiếng Pháp học vội."
     from:
+      japan: [1964]
       uk: [1973]
       usa: [1946]
       china: [1980]
@@ -422,12 +433,344 @@ routes:
     label: "Kết hôn với người ở Pháp"
     text: "Một người đang sống ở Pháp ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ để bạn sang đó theo diện vợ chồng."
     from:
+      japan: [1964]
       uk: [1946]
       usa: [1946]
       russia: [1990]
       china: [1980]
       india: [1980]
       vietnam: [1990]
+
+  # Routes into and out of Japan (Japan wave, T7). Sources: Vĩnh Sính, Phan Bội Châu and the Đông-Du Movement (1988);
+  # Hazel Jones, Live Machines: Hired Foreigners and Meiji Japan (1980); Douglas Reynolds, China, 1898-1912: The
+  # Xinzheng Revolution and Japan (1993); Eiji Takemae, Inside GHQ (2002); JASSO, Result of Annual International
+  # Student Survey in Japan; Immigration Services Agency of Japan, Statistics on foreign residents (2023); Yuji Ichioka,
+  # The Issei (1988); Roger Daniels, Asian America (1988); Louise Young, Japan's Total Empire (1998); Ministry of Foreign
+  # Affairs of Japan, Annual Report of Statistics on Japanese Nationals Overseas; UN DESA International Migrant Stock
+  # 2020. See docs/data-sources.md.
+  # The Đông Du ("Go East") movement: Vietnamese students smuggled to Japan from 1905; the Franco-Japanese agreement of
+  # June 1907 and the expulsions of 1908-1909 ended it. Before 1909 no state exit paper existed for them, so the route
+  # goes straight to the arrival.
+  - id: dong_du
+    to: japan
+    kind: education
+    ages: [16, 40]
+    weight: 1.5
+    then: abroad_arrive
+    label: "Theo phong trào Đông Du sang Nhật học"
+    text: "Một người trong hội kín rủ bạn xuất dương sang Nhật học để về lo việc nước. Bạn gom tiền tàu và cẩn thận giấu chuyện này khỏi mắt quan trên."
+    from:
+      vietnam: [1905, 1909]
+
+  # Hired foreign experts (oyatoi gaikokujin) of the Meiji government, a few thousand from 1868 to the treaty revision of
+  # 1899, which ended extraterritoriality and the foreign settlements.
+  - id: oyatoi_japan
+    to: japan
+    kind: work
+    ages: [22, 55]
+    weight: 0.8
+    then: abroad_arrive
+    label: "Nhận hợp đồng làm việc cho chính phủ Nhật"
+    text: "Một sứ quán báo rằng chính phủ Nhật đang thuê người nước ngoài dạy kỹ thuật và làm cố vấn. Lương cao gấp mấy lần ở nhà, hợp đồng kéo dài vài năm."
+    from:
+      uk: [1868, 1899]
+      usa: [1868, 1899]
+      france: [1868, 1899]
+
+  # The open ports and foreign settlements (Yokohama, Nagasaki, Hakodate from 1859, after the Ansei Treaties of 1858)
+  # until their abolition in 1899; Chinese merchants and compradors came with the Western firms.
+  - id: japan_treaty_port
+    to: japan
+    kind: work
+    ages: [18, 50]
+    weight: 0.7
+    then: abroad_arrive
+    label: "Sang các cảng mở cửa của Nhật buôn bán"
+    text: "Một hãng buôn ở Yokohama cần người giữ sổ sách, thông dịch và đi giao hàng. Người nước ngoài chỉ được ở trong khu cư trú sát cảng, nhưng tiền lãi thì hấp dẫn."
+    from:
+      uk: [1859, 1899]
+      usa: [1859, 1899]
+      france: [1859, 1899]
+      china: [1859, 1899]
+
+  # Protestant and Catholic missions from 1859, the Russian Orthodox mission of Nikolai from 1861; the 1939 Religious
+  # Organizations Law and the war drove most missionaries out by 1941 (Russian support ended with 1917).
+  - id: japan_mission
+    to: japan
+    kind: work
+    ages: [20, 50]
+    weight: 0.5
+    then: abroad_arrive
+    label: "Theo một hội truyền giáo sang Nhật"
+    text: "Một hội truyền giáo cần người dạy học, chữa bệnh và lập trường ở Nhật. Họ lo tiền tàu và chỗ ở, còn bạn hứa sẽ ở lại học tiếng cho thành thạo."
+    from:
+      usa: [1859, 1941]
+      uk: [1859, 1941]
+      france: [1859, 1941]
+      russia: [1861, 1917]
+
+  # Chinese students in Japan: the first thirteen in 1896, some 8,000 or more at the peak of 1905-1906 (after the end of
+  # the civil service examinations); numbers fell with the war of 1937.
+  - id: china_students_japan
+    to: japan
+    kind: education
+    ages: [16, 35]
+    weight: 1.5
+    then: abroad_arrive
+    when: "wealth >= 30 || knowledge >= 45"
+    label: "Sang Nhật du học như bao người đồng hương"
+    text: "Bạn nghe tin đồng hương sang Nhật học theo lối mới, gần nhà và rẻ hơn đi phương Tây. Bạn gom tiền tàu, tìm người dẫn đường và mua sách học tiếng."
+    from:
+      china: [1896, 1937]
+
+  # The Allied occupation (1945-1952): American civilians and soldiers in GHQ, the British Commonwealth force from 1946.
+  - id: scap_service
+    to: japan
+    kind: work
+    ages: [18, 50]
+    weight: 1.5
+    then: abroad_arrive
+    label: "Nhận một chân làm việc cho bộ máy chiếm đóng ở Tokyo"
+    text: "Bộ chỉ huy chiếm đóng cần người làm thông dịch, kỹ thuật và thư ký. Họ trả lương bằng ngoại tệ, lo chỗ ở và hứa bạn sẽ tận mắt thấy một đất nước đang dựng lại từ đổ nát."
+    from:
+      usa: [1945, 1952]
+      uk: [1946, 1952]
+
+  # Foreign students in Japan: the Plan to Host 100,000 International Students (1983), the Japan-China Peace and
+  # Friendship Treaty (1978; the first state-sent students from China in December 1978), the plan for 300,000 (2008)
+  # and the boom of Vietnamese students after 2012 (over 70,000 by 2019).
+  - id: study_japan
+    to: japan
+    kind: education
+    ages: [16, 40]
+    weight: 0.6
+    label: "Du học ở Nhật"
+    text: "Bạn nộp hồ sơ vào một trường tiếng hoặc một trường đại học ở Nhật, kèm học bạ, giấy chứng minh tài chính và kết quả thi tiếng Nhật."
+    from:
+      usa: [1952]
+      uk: [1952]
+      france: [1952]
+      china: [1978]
+      russia: [1992]
+      vietnam: [1995]
+
+  # The Japan Exchange and Teaching Programme began in 1987 (about 850 assistant language teachers, from Britain, the
+  # United States, Australia and New Zealand).
+  - id: japan_jet
+    to: japan
+    kind: work
+    ages: [21, 40]
+    label: "Xin đi dạy tiếng Anh ở Nhật theo chương trình trao đổi"
+    text: "Chương trình trao đổi của chính phủ Nhật tuyển người trẻ có bằng đại học sang phụ giảng tiếng Anh ở các trường. Bạn nộp hồ sơ, bài luận và chờ thư mời phỏng vấn."
+    from:
+      uk: [1987]
+      usa: [1987]
+
+  # Work visas for engineers and specialists: the Immigration Control Act revision of 1990 created the categories,
+  # the points system for highly skilled professionals followed in 2012.
+  - id: japan_work
+    to: japan
+    kind: work
+    ages: [20, 55]
+    label: "Xin sang Nhật làm việc"
+    text: "Bạn chuẩn bị hồ sơ xin sang Nhật làm việc: bằng cấp, thư mời của một công ty và thư giới thiệu."
+    from:
+      usa: [1952]
+      uk: [1952]
+      france: [1952]
+      china: [1990]
+      russia: [1992]
+      vietnam: [2010]
+
+  # The Japan-India IT Initiative (Mori and Vajpayee, August 2000) opened the way for Indian software engineers.
+  - id: japan_it_india
+    to: japan
+    kind: work
+    ages: [22, 45]
+    label: "Nhận việc kỹ sư phần mềm ở Nhật"
+    text: "Một công ty Nhật tìm kỹ sư phần mềm từ Ấn Độ cho các dự án ở Tokyo. Họ lo thư mời và hứa mở lớp tiếng Nhật sau khi bạn tới nơi."
+    from:
+      india: [2000]
+
+  # The Technical Intern Training Program (1993-2026), with trainees mostly from China until 2019 and from Vietnam since;
+  # the Employment for Skill Development system replaces it from 2027 (law of June 2024) and lets workers change employer.
+  - id: japan_trainee
+    to: japan
+    kind: work
+    ages: [18, 40]
+    weight: 2
+    label: "Đăng ký đi thực tập kỹ năng ở Nhật"
+    text: "Một công ty phái cử nhận hồ sơ và hứa tìm cho bạn một xí nghiệp ở Nhật, đổi lại là một khoản phí không nhỏ. Bạn vay mượn rồi học tiếng Nhật theo giáo trình của họ."
+    from:
+      vietnam: [1993, 2026]
+      china: [1993, 2026]
+
+  - id: japan_skill_dev
+    to: japan
+    kind: work
+    ages: [18, 40]
+    weight: 2
+    label: "Đăng ký đi làm theo chương trình phát triển kỹ năng ở Nhật"
+    text: "Chương trình mới thay chế độ thực tập cũ và cho phép đổi nơi làm sau một thời gian. Bạn nộp hồ sơ qua tổ chức phái cử, thi tiếng Nhật rồi chờ xí nghiệp nhận."
+    from:
+      vietnam: [2027]
+      china: [2027]
+
+  # The Specified Skilled Worker status, created in April 2019, with a memorandum of cooperation signed with Vietnam.
+  - id: japan_ssw
+    to: japan
+    kind: work
+    ages: [18, 45]
+    weight: 1.5
+    label: "Thi lấy tư cách kỹ năng đặc định để sang Nhật"
+    text: "Bạn ôn thi tay nghề và tiếng Nhật để lấy tư cách lao động kỹ năng đặc định. Đậu rồi, bạn mới được tìm xí nghiệp nhận mình."
+    from:
+      vietnam: [2019]
+
+  # Indochinese refugees: Japan took some 11,000 between 1978 and 2005, in resettlement centres such as Himeji and Yamato.
+  - id: japan_refugee
+    to: japan
+    kind: resettlement
+    ages: [16, 120]
+    weight: 0.5
+    label: "Xin định cư ở Nhật theo diện người tị nạn Đông Dương"
+    text: "Bạn nộp hồ sơ xin được Nhật nhận định cư, qua các trại và cơ quan của Liên Hợp Quốc. Hồ sơ đi qua nhiều khâu, khâu nào cũng phải chờ."
+    from:
+      vietnam: [1978, 2005]
+
+  # Marriage migrants: Chinese spouses of Japanese from the 1980s, Vietnamese from the 1990s (Ministry of Health, Labour
+  # and Welfare, vital statistics of international marriages).
+  - id: marriage_japan
+    to: japan
+    kind: marriage
+    ages: [18, 50]
+    weight: 0.4
+    label: "Kết hôn với người ở Nhật"
+    text: "Một người đang sống ở Nhật ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ để bạn sang đó theo diện vợ chồng."
+    from:
+      usa: [1952]
+      uk: [1952]
+      france: [1952]
+      china: [1985]
+      russia: [1992]
+      vietnam: [1995]
+
+  # Out of Japan. Labourers to Hawaii and the United States mainland: the Hawaii-Japan convention of 1886 and government
+  # contracts from 1885, private contracts from 1894, Japan's own ban on labourers' passports for the mainland in 1900,
+  # and the Gentlemen's Agreement of 1907-1908 (Hawaii is counted with the United States). The Immigration Act of 1924
+  # then barred Japanese immigrants altogether until the Immigration and Nationality Act of 1952.
+  - id: japan_usa_labour
+    to: usa
+    kind: work
+    ages: [16, 45]
+    weight: 2
+    label: "Ký hợp đồng sang làm đồn điền và trang trại ở Mỹ"
+    text: "Một hãng đưa người nhận hồ sơ lao động sang Hawaii và miền Tây nước Mỹ, lo tiền tàu và ứng trước tiền công. Người làng đã sang trước gửi thư về kể chuyện lương trả bằng đô la."
+    from:
+      japan: [1885, 1907]
+
+  # Picture brides: 1908 to February 1920, when Japan stopped issuing their passports (the wives of settled men stayed
+  # admissible under the Gentlemen's Agreement). Only women took this route.
+  - id: picture_bride_usa
+    to: usa
+    kind: marriage
+    ages: [16, 30]
+    weight: 1.5
+    when: 'sex == "female"'
+    label: "Nhận lời lấy chồng ở Mỹ qua ảnh và thư mai mối"
+    text: "Người làng làm mai cho bạn một người đã sang Mỹ làm ăn nhiều năm. Hai bên chỉ biết nhau qua tấm ảnh và những lá thư; hôn thú đã được ghi vào sổ hộ tịch trước khi bạn lên tàu."
+    from:
+      japan: [1908, 1920]
+
+  # War brides: after Public Law 213 of 1947 and the occupation's lifting of its ban on marriages, some 45,000 Japanese
+  # women (Miki Ward Crawford and others, Japanese War Brides in America, 2010) came as wives of American servicemen.
+  - id: war_bride_japan
+    to: usa
+    kind: marriage
+    ages: [18, 40]
+    weight: 1.5
+    when: 'sex == "female"'
+    label: "Kết hôn với quân nhân Mỹ và xin sang Mỹ"
+    text: "Bạn kết hôn với một quân nhân Mỹ đóng ở Nhật. Quân đội và sở nhập cư bắt hai bên khai thật nhiều giấy tờ trước khi cho bạn đi cùng."
+    from:
+      japan: [1947, 1965]
+
+  # Meiji students abroad: the shogunate lifted its ban on foreign travel in 1866 (the Choshu Five and the Satsuma
+  # students had left secretly in 1863 and 1865), the Iwakura Mission of 1871-1873 took students along; the Pacific War
+  # ended the flow in 1941. Funded by the state or by the family, so the route asks for no visa.
+  - id: meiji_study_uk
+    to: uk
+    kind: education
+    ages: [16, 35]
+    weight: 0.7
+    then: abroad_arrive
+    when: "wealth >= 35 || knowledge >= 55"
+    label: "Sang Anh du học"
+    text: "Bạn xin vào một trường ở Anh để học kỹ thuật, hải quân hoặc luật theo lối phương Tây. Học bổng của nhà nước hoặc tiền gia đình dồn lại sẽ lo tiền tàu."
+    from:
+      japan: [1866, 1941]
+
+  - id: meiji_study_usa
+    to: usa
+    kind: education
+    ages: [16, 35]
+    weight: 0.7
+    then: abroad_arrive
+    when: "wealth >= 35 || knowledge >= 55"
+    label: "Sang Mỹ du học"
+    text: "Bạn xin vào một trường ở Mỹ để học nông nghiệp, kỹ thuật hoặc thần học. Học bổng của nhà nước hoặc tiền gia đình dồn lại sẽ lo tiền tàu."
+    from:
+      japan: [1866, 1941]
+
+  # Japanese students and artists in Paris, from the Japanese mission to the Exposition of 1867 to the war of 1939.
+  - id: meiji_study_france
+    to: france
+    kind: education
+    ages: [16, 40]
+    weight: 0.7
+    then: abroad_arrive
+    when: "wealth >= 35 || knowledge >= 55"
+    label: "Sang Pháp học luật, học vẽ"
+    text: "Bạn xin sang Paris học luật, mỹ thuật hoặc quân sự theo lối Pháp. Người đi trước gửi thư mách chỗ trọ rẻ ở Khu Latinh."
+    from:
+      japan: [1867, 1939]
+
+  # The Manchurian settlement programme: trial groups from 1932, the Million Households Plan of 1936, youth corps from
+  # 1938, until the Soviet invasion of August 1945 (some 270,000 farm settlers in all).
+  - id: manchuria_settlers
+    to: china
+    kind: resettlement
+    ages: [18, 45]
+    weight: 2
+    then: abroad_arrive
+    label: "Ghi tên vào đoàn di dân lập nghiệp ở Mãn Châu"
+    text: "Chính quyền địa phương mời gọi người ghi tên đi Mãn Châu, hứa cấp đất, nhà và vốn vay. Họ nói đó là nơi những người thiếu đất như bạn làm lại được cuộc đời."
+    from:
+      japan: [1932, 1945]
+
+  # Japanese business expatriates in Vietnam from the 1990s (Japan resumed its aid in 1992).
+  - id: japan_vietnam_expat
+    to: vietnam_south
+    kind: work
+    ages: [25, 55]
+    weight: 0.8
+    label: "Nhận chân đại diện công ty Nhật ở Việt Nam"
+    text: "Công ty bạn đang mở nhà máy và văn phòng ở Việt Nam, cần người sang quản lý và làm cầu nối. Họ lo nhà ở, trường cho con và hứa lương cộng phụ cấp."
+    from:
+      japan: [1992]
+
+  # Japanese traders in Vladivostok: the treaty of 1875, a consulate from 1876, a district of their own until the
+  # withdrawal from Siberia in 1922.
+  - id: japan_vladivostok_trade
+    to: russia
+    kind: work
+    ages: [18, 55]
+    weight: 0.5
+    then: abroad_arrive
+    label: "Sang Vladivostok buôn bán"
+    text: "Hãng buôn người Nhật ở cảng Vladivostok cần người trông tiệm và buôn hải sản, vải vóc. Đồng hương ở đó đã đông thành một khu phố riêng."
+    from:
+      japan: [1876, 1922]
 
 # Flow index (0-1, rough) of migrants from an origin to a destination, by the first year of each span; the latest
 # span that has begun holds. A relative weight between pairs, not a count. Sources: UN DESA International Migrant
@@ -437,18 +780,21 @@ routes:
 # Chinese Exclusion Act of 1882). See docs/data-sources.md.
 flows:
   vietnam:
+    japan: { 1905: 0.3, 1910: 0.05, 1978: 0.06, 1993: 0.1, 2005: 0.25, 2012: 0.6, 2019: 0.8 }
     france: { 1900: 0.15, 1915: 0.9, 1920: 0.2, 1946: 0.3, 1955: 0.15, 1975: 0.9, 1991: 0.3, 2010: 0.25 }
     russia: { 1955: 0.4, 1981: 0.9, 1992: 0.5, 2010: 0.2 }
     usa: { 1975: 1.0, 2000: 0.9 }
     uk: { 1990: 0.15, 2010: 0.2 }
     china: { 1991: 0.15 }
   china:
+    japan: { 1859: 0.3, 1896: 0.5, 1906: 0.9, 1912: 0.4, 1937: 0.05, 1978: 0.1, 1990: 0.3, 2000: 0.4 }
     france: { 1919: 0.5, 1922: 0.05, 1950: 0.01, 1979: 0.1, 2000: 0.25 }
     usa: { 1850: 0.4, 1883: 0.02, 1909: 0.1, 1950: 0.02, 1979: 0.6, 2000: 1.0 }
     uk: { 1979: 0.3, 2000: 0.5 }
     russia: { 1950: 0.5, 1961: 0.05, 1990: 0.3 }
     vietnam_south: { 1850: 0.8, 1950: 0.05 }
   india:
+    japan: { 2000: 0.06, 2015: 0.08 }
     france: { 1990: 0.03, 2000: 0.05 }
     uk: { 1870: 0.2, 1948: 1.0, 1971: 0.6, 2000: 0.7 }
     vietnam_south: { 1870: 0.2, 1955: 0.01 }
@@ -456,25 +802,36 @@ flows:
     russia: { 1960: 0.05 }
     china: { 1979: 0.03 }
   russia:
+    japan: { 1861: 0.08, 1918: 0.05, 1992: 0.05 }
     france: { 1850: 0.05, 1919: 0.8, 1931: 0.1, 1945: 0.01, 1992: 0.15 }
     usa: { 1881: 0.8, 1925: 0.02, 1989: 0.6, 2000: 0.4 }
     uk: { 1992: 0.2 }
     china: { 1988: 0.05 }
   uk:
+    japan: { 1859: 0.15, 1868: 0.3, 1900: 0.1, 1942: 0.05, 1946: 0.1, 1953: 0.06, 1987: 0.12 }
     france: { 1850: 0.1, 1973: 0.3, 2000: 0.4, 2021: 0.2 }
     usa: { 1850: 1.0, 1950: 0.6 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
     india: { 1850: 0.6, 1948: 0.05 }
     vietnam_south: { 2000: 0.05 }
   usa:
+    japan: { 1859: 0.1, 1868: 0.15, 1900: 0.1, 1942: 0.05, 1945: 0.5, 1953: 0.15 }
     france: { 1850: 0.05, 1919: 0.15, 1946: 0.1 }
     uk: { 1946: 0.3 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
     vietnam_south: { 2000: 0.08 }
   france:
+    japan: { 1859: 0.1, 1868: 0.12, 1900: 0.08, 1942: 0.05, 1953: 0.06, 1987: 0.08 }
     vietnam_south: { 1862: 0.4, 1955: 0.01 }
     usa: { 1850: 0.15, 1925: 0.05, 1946: 0.2, 1990: 0.3 }
     uk: { 1946: 0.05, 1973: 0.3, 2000: 0.6, 2021: 0.3 }
     russia: { 1850: 0.08, 1915: 0.005, 1992: 0.02 }
     india: { 1850: 0.04, 1955: 0.002 }
     china: { 1850: 0.06, 1950: 0.005, 1979: 0.03 }
+  japan:
+    usa: { 1850: 0.05, 1885: 0.4, 1908: 0.1, 1921: 0.02, 1925: 0.01, 1947: 0.2, 1966: 0.1, 1990: 0.25 }
+    uk: { 1866: 0.1, 1902: 0.15, 1942: 0.05, 1952: 0.05, 1985: 0.15, 2000: 0.2 }
+    france: { 1867: 0.1, 1900: 0.25, 1940: 0.05, 1952: 0.05, 1980: 0.1, 2000: 0.15 }
+    china: { 1850: 0.02, 1895: 0.5, 1932: 0.9, 1946: 0.05, 1979: 0.1, 1992: 0.4 }
+    russia: { 1876: 0.15, 1923: 0.05 }
+    vietnam_south: { 1992: 0.05, 2010: 0.1 }
