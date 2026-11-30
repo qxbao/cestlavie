@@ -57,6 +57,8 @@ Imprints to matter more and settled, in the session:
 - A Life line is only as hidden as its cards: its cards are drawn by their `when`, the line declaration only names
   them for the Book and the notice.
 - Known limit: Afterlife cards other than quest steps cannot give an Imprint.
+- Notices come once, with the action that first recorded them: a retried Advance (after a lost response) reproduces
+  the batch but not its notices. The Imprint Book still holds what was met.
 
 ## Considered options
 

@@ -9,6 +9,7 @@ import (
 
 	"connectrpc.com/connect"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"google.golang.org/protobuf/proto"
 
 	pb "cestlavie/server/gen/cestlavie/v1"
 )
@@ -79,4 +80,14 @@ func TestImprintBookAndStartingImprint(t *testing.T) {
 	if n := notices(); len(n) != 0 {
 		t.Fatalf("a notice comes once: %v", n)
 	}
+}
+
+// withoutNotices is the batch with its Imprint notices cleared: notices come once, with the action that recorded them
+// (ADR 0030), so a retried batch reproduces everything but them.
+func withoutNotices(m *pb.AdvanceResponse) *pb.AdvanceResponse {
+	c := proto.Clone(m).(*pb.AdvanceResponse)
+	if c.Life != nil {
+		c.Life.Notices = nil
+	}
+	return c
 }

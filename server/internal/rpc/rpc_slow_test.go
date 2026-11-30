@@ -144,7 +144,7 @@ func TestAdvanceHistoryNotes(t *testing.T) {
 			life = batch.Msg.Life
 			if batchNo == 0 {
 				retry, err := client.Advance(ctx, connect.NewRequest(req))
-				if err != nil || !proto.Equal(batch.Msg, retry.Msg) {
+				if err != nil || !proto.Equal(withoutNotices(batch.Msg), withoutNotices(retry.Msg)) {
 					t.Fatalf("retry did not reproduce the first batch: %v", err)
 				}
 			}
