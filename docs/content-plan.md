@@ -143,7 +143,7 @@ Vietnamese players (V), each 1–3. Cost is the same for all (one L wave each, b
 | Rank | Territory | L | H | D | V | Total | Why |
 |---|---|---|---|---|---|---|---|
 | 1 | France (**done as draft, 2026-11-29**, branch `content/france`: T1–T10; T11 balance gates pending) | 3 | 3 | 3 | 3 | 12 | French Indochina Polities already exist; "Pháp" appears ~116 times in cards; the Christian Cosmology is full (400/400); Vietnamese diaspora; Algeria links to Islam. HMD from 1816. |
-| 2 | Japan | 3 | 3 | 3 | 3 | 12 | Đông Du (1905–09), the 1940–45 occupation of Indochina and the 1945 famine (already in Vietnam cards), war with China, US occupation, today's trainee route. The Underworld fits (Enma, the Sanzu river, Datsue-ba). Ranked below France only because Shinto needs a Faith decision (R5). |
+| 2 | Japan (**done as draft, 2026-11-30**, branch `content/japan`: T1–T10 plus the school ladder; balance gates in T11) | 3 | 3 | 3 | 3 | 12 | Đông Du (1905–09), the 1940–45 occupation of Indochina and the 1945 famine (already in Vietnam cards), war with China, US occupation, today's trainee route. The Underworld fits (Enma, the Sanzu river, Datsue-ba). Ranked below France only because Shinto needs a Faith decision (R5). |
 | 3 | Norway | 3 | 2 | 3 | 1 | 9 | Opens the 300 Norse cards to births, not only to Conversions. Emigration to the USA 1850–1920 links to the USA; Lutheran rules exist; 1905 independence, 1940–45 occupation, oil. HMD from 1846. Picked over Sweden, which was neutral in both wars. |
 | 4 | Korea (two Territories, split 1945/48 like Vietnam) | 3 | 3 | 1 | 3 | 10 | Japanese rule, the Korean War (USA, China), Korean troops in South Vietnam, EPS labour and marriage migration today. Large Protestant share plus Buddhism and shamanism. Weak data before the 1950s: HMD only from 2003, so the series need reconstructions. Ranked 4th despite its score because of D. |
 | 5 | Indonesia | 2 | 3 | 2 | 1 | 8 | The largest Muslim country fills the Islam gap; Bali is Hindu; the wayang roots of the shadow stage; Dutch rule, 1945 revolution, 1965, 1998. |
@@ -179,7 +179,7 @@ Skill: `add-faith-cosmology`.
 | 2 | R2 Islam full | 2 | 3 | 2 | 7 | M | Item 2 of "After MVP" in the roadmap: Islam as rich as the others (C4 first), cross-Cosmology Anomalies. Gate G1. |
 | 3 | R3 Judaism, second step | 2 | 2 | 1 | 5 | M | After A3: a Role ladder (the sages' academy in Gan Eden), crossings to the mortal world, Life cards for Jewish Lives (the Pale of Settlement, emigration 1881–1924, 1941 in Soviet territory, with safety review). |
 | 4 | R4 Norse in birth Territories | 3 | 1 | 1 | 5 | — | Done by the Norway Territory (rank 3 above); no Cosmology work. |
-| 5 | R5 Shinto and Japanese Buddhism | 2 | 2 | 2 | 6 | M | With Japan. Decision: Shinto as a Faith of its own, or folded into folk (judged by the Underworld, as today for folk). Only Yomi would need new Realms. |
+| 5 | R5 Shinto and Japanese Buddhism | 2 | 2 | 2 | 6 | M | With Japan. Decision: Shinto as a Faith of its own, or folded into folk (judged by the Underworld, as today for folk). Only Yomi would need new Realms. **Decided and done as draft 2026-11-30**: Shinto is a Faith of its own (`shinto`), with a thin Cosmology of four Realms (Yomi, the Lost Spirits, Tokoyo, the Ancestral Mountain), 108 Afterlife cards and 31 Life cards; Japanese Buddhists stay with the Underworld (Enma is Yama). No Role ladder or Afterlife Money yet. |
 | 6 | R6 Sikhism | 1 | 2 | 1 | 4 | S | Punjab and the 1947 partition; a thin Judgment that reuses the Hindu Realms (after R1). |
 | 7 | R7 Theravada Buddhism | 1 | 2 | 1 | 4 | S | With Cambodia or Thailand; reuses the Underworld, local Realm names only. |
 | 8 | R8 Zoroastrianism | 1 | 2 | 1 | 4 | S | Parsis of India; the Chinvat bridge as a cross-Cosmology Anomaly, not a Cosmology. |
@@ -218,4 +218,4 @@ Skill: `add-scenario` (W1); `add-engine-feature` for W2.
 Done (2026-11-29): Tier 0; Tier 1 units F1, F4, F5, F7; gate G1, C1, C2, C3, F2, F3; gate G2 (M1a and M1b; M1c not needed, M1d dropped); France (T1–T11). Next:
 
 1. R1 the Hindu Cosmology (Lives born in India are still judged into the Underworld under Chinese names), and P1 (drop `russia` from `conversion_asatru` at least).
-2. Japan (after the Shinto decision R5), Norway, Korea, in that order. Then R2 and R3, then the rest.
+2. Norway, then Korea (Japan and R5 done as draft on 2026-11-30). Then R2 and R3, then the rest.
