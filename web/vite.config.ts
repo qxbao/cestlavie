@@ -6,6 +6,8 @@ import { VitePWA } from "vite-plugin-pwa";
 
 // The Go server the dev proxy talks to (DEV_API=http://localhost:18080 to run a second copy).
 const api = process.env.DEV_API ?? "http://localhost:8080";
+// Test timeouts stretch on the CD runner (see test below).
+const timeoutScale = process.env.CI ? 3 : 1;
 
 export default defineConfig({
   plugins: [
@@ -63,6 +65,11 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     pool: "threads",
     setupFiles: ["src/testSetup.ts"],
-    testTimeout: 30_000,
+    // The CD runner (4 vCPU) runs the web tests beside the Go tests and both linters (make -j), and a 640×360 scene
+    // costs several times what it does on the developer machine: there the timeouts stretch by CLV_TIMEOUT_SCALE and
+    // fewer workers share the CPU, as the make check budget is stretched for it (cd.yml BUDGET_*).
+    testTimeout: 30_000 * timeoutScale,
+    maxWorkers: process.env.CI ? 2 : undefined,
+    env: { CLV_TIMEOUT_SCALE: String(timeoutScale) },
   },
 });
