@@ -192,6 +192,7 @@ realms:
       - { id: "ghost_beg", name: "Đứng xin nơi cổng chùa", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "ghost_raid", name: "Giành giật đồ cúng của kẻ khác", growth: { essence: 2, karma: 2 }, meets: [{ role: enemy, chance: 0.15 }] }
     moves:
+      - { to: animal, kind: sentence, when: "soul.essence <= 20", text: "Đói khát quá lâu, hồn bạn mòn lại chỉ còn bản năng, rồi bị đày đi chịu kiếp súc sinh." }
       - { to: ten_courts, kind: sentence, when: "soul.merit >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
       - { to: hell_1, kind: sentence, when: "soul.karma >= 70", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
     gate_options:
@@ -283,6 +284,8 @@ realms:
       - { id: "heaven_serve", name: "Giúp việc cho Thiên Đình", default: true, growth: { merit: 1, essence: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "heaven_feast", name: "Dự yến tiệc trên mây", growth: { essence: 2, merit: -2 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "heaven_study", name: "Nghe giảng đạo", growth: { merit: 2, karma: -1, essence: -1 } }
+    # A Soul serving the Heavenly Court may decline rebirth longer: the Jade Emperor's throne takes nearly 60 years.
+    rebirth: { refusals: 8 }
     moves:
       - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Tiếng chuông từ phương Tây vọng đến: Tịnh Độ mở cửa đón những linh hồn đã sạch nghiệp." }
     gate_options:
