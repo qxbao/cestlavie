@@ -48,6 +48,19 @@ facts:
       - { value: rice_mill, share: 0.03, when: 'residence == "rural"' }
       - { value: vegetable_stall, share: 0.04, when: 'residence == "rural"' }
 
+  # Japan's peoples outside the Yamato majority, drawn at birth for a Life born in Japan (rough shares of births):
+  # Okinawans from the 1879 annexation of the Ryukyu Kingdom (about 1.1-1.2% of Japan's population; Okinawa was
+  # under US administration 1945-1972 and stays in the Territory throughout, docs/data-sources.md), and the Ainu of
+  # Hokkaido (some tens of thousands, well under 0.1%; kept at 0.1% so the cards can be met). Cards for these Lives
+  # read facts.jp_people.
+  - id: jp_people
+    values:
+      - { id: okinawan, label: "Người Okinawa" }
+      - { id: ainu, label: "Người Ainu" }
+    at_birth:
+      - { value: okinawan, share: 0.012, when: 'territory == "japan" && year >= 1879' }
+      - { value: ainu, share: 0.001, when: 'territory == "japan"' }
+
   # Emigration arc (ADR 0012, second arc). migrated holds the Territory the Life lives in abroad; abroad_route is
   # the file being processed (cleared on arrival or when the Life gives up); status_abroad is the legal footing
   # abroad, which later gates read; kin_abroad is the Territory where a relative has settled.
