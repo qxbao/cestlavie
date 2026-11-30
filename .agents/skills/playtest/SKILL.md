@@ -13,7 +13,7 @@ The Go server must be running (`make dev-db`, then `make dev-server`; it listens
 
 ```bash
 P="python -X utf8 .agents/skills/playtest/scripts/play.py"
-$P boss new vietnam 1970      # session "boss": a fresh guest account and a new Soul
+$P boss new vietnam 1970      # session "boss": a fresh guest account and a new Soul (a country id draws a Territory; `vietnam_south`, `korea_north`… pick one; `-` leaves country or year to the draw; `--gentle` starts with "Bớt cảnh nặng")
 $P boss status                # stats, money, work, Office, facts, open Pursuits, Figures, any pending scene
 ```
 
@@ -30,6 +30,7 @@ Pick a goal before the first year (become General Secretary, build a business em
 - **Work**: `work search`, then the job board card; `work apply <occupation>`; credentials and night school.
 - **Spend & invest**: `spend` lists every row with its choice id; `choose <choiceId>` takes it. Rows include assets, businesses (`Tìm hiểu việc khởi nghiệp` plans an offer card), the Office bids of "Quan lộ" with what an Office still asks, the gang and Heat rows, and "Lối sống" settings.
 - **A business you own**: its actions (expand, hire, borrow, sell, close) are in `raw GetLife --path life.investments.businesses` under `actions[].choiceId`.
+- **Karma, what-if, maps** (through `raw`): `raw GetLife --path life.karma` (the "Nợ ân oán" debts); `raw GetTurningPoints` lists the three answers that moved the Life most, and `raw BranchSoul '{"action":N,"choiceId":".."}'` saves a branch as a new Soul (the session keeps the old one: read the new `lifeId` from the reply and use `raw ... '{"lifeId":".."}'` or the browser to play it); `raw GetCycleMap` and `raw GetDailyLot` (today's Fate Lot) are read-only. Try a debt, a Rite (kin duties come as cards and yearly ledger lines) and a hard year when the goal allows.
 - **Afterlife**: the Realm's Pursuits include the way to the Rebirth Gate (`pursuit <gate pursuit id>`); Judgment, the Gate, Mạnh Bà's potion and the End of the Three Worlds come as pending scenes you answer with `choose`.
 
 `run` fast-forwards with a simple policy (it stops at a stage change and before Judgment, an Offer, the Gate, the potion or the Kalpa; `--through-scenes` goes on) (`--prefer word1,word2` picks the first choice whose id or label holds a word). Use it only to cross stretches that do not matter to your goal, then go back to `adv 1` and real choices; a run on autopilot finds the engine's defaults, not a player's experience.
@@ -52,7 +53,7 @@ A finding is anything a player would notice as wrong. Keep these classes in mind
 
 Tell **unreachable** from **unlucky** before you call a goal broken: grep the cards that serve it (`pursuits: [monk]`, an Occupation's rank `cards`, a spend's `plan`) and read their `when` and weight against what the Life has. A goal whose cards all need something no lever gives (a Faith, a fact, a Credential) is a finding about the missing lever; a goal whose cards are open but light is about pacing (`event_chance` in `content/life.yml`).
 
-Record each finding with its **evidence**: session, year and age, the card or line id (`[event/<id>]`), the exact Vietnamese text, and the numbers. Then confirm the cause before you report it: grep `content/` for the card and read its `when`, or `server/internal/engine/` for a system line, and cite `file:line`. Check `docs/game-design.md` and `docs/adr/` before calling something a bug: a surprising rule may be a settled decision (the Afterlife runs on mortal years until 2075, for instance), and then the finding is about how the player is told, not the rule.
+Record each finding with its **evidence**: session, year and age, the card or line id (`[event/<id>]`), the exact Vietnamese text, and the numbers. Then confirm the cause before you report it: grep `content/` for the card and read its `when`, or `server/internal/engine/` for a system line, and cite `file:line`. Check `docs/game-design.md` and `docs/adr/` before calling something a bug: a surprising rule may be a settled decision (the Afterlife runs on mortal years up to the End of the Three Worlds in 2150, and no Life is born after `last_birth`, ADR 0026, for instance), and then the finding is about how the player is told, not the rule.
 
 ## 4. Look at it in the browser
 

@@ -11,19 +11,19 @@ Read ADR 0016, `content/routes.yml` (its header and a route of the same kind) an
 
 ## 1. The route row (`content/routes.yml`, required)
 
-- `id` (unique; becomes the `abroad_route` value), `to` (a Territory id, not a Country), `kind` (`work | education | marriage | resettlement`), `ages: [min, max]`, Vietnamese `label` (the choice) and `text` (the outcome).
-- `from`: origins (a Country or a Territory id; a Country expands to all its Territories), each `[from]`, `[from, to]` or `{ years: [..], when: "…" }` — the years the route was really open to that origin, with the law or programme that opened and closed it. An origin may not be the destination.
+- `id` (unique; becomes the `abroad_route` value), `to` (a Territory id, not a Country), `kind` (`work | education | marriage | resettlement`), `ages: [min, max]`, Vietnamese `label` (the choice) and `text` (the outcome); `needs` is the optional line under the choice (default: `needs[<kind>]` at the top of the file; the loader errors when neither exists).
+- `from`: origins (a Country or a Territory id; a Country expands to all its Territories), each `[from]`, `[from, to]` or `{ years: [..], when: "…" }` — the years the route was really open to that origin, with the law or programme that opened and closed it. An origin may not be the destination. To open an existing route to a new origin, add one `<origin>: [year]` line under its `from:` (Japan and Korea did this for `uk_work`, `usa_work`, `study_*`).
 - Optional: `weight` (relative to other routes of the pair, default 1), `when` (an extra condition, e.g. `wealth >= 35`), `then` (default `abroad_exit_check`; use `then: abroad_arrive` for an era that asked for no passport or visa, as `usa_early`).
 - Put a short English source note in a comment above the row.
 
 ## 2. The flow (`flows:` in `content/routes.yml`, recommended)
 
-`origin: { destination: { <first year>: <index 0–1> } }` for each pair with real migration; the latest span that has begun holds. The lookup takes the origin Territory row first, then its Country row, and the first row found wins for that destination. Without a row the pair weighs `floor` (rare). Add the source to `docs/data-sources.md` "Emigration routes".
+`origin: { destination: { <first year>: <index 0–1> } }` (origin is a Country or a Territory id) for each pair with real migration; the latest span that has begun holds. The lookup takes the origin Territory row first, then its Country row, and the first row found wins for that destination. Without a row the pair weighs `floor` (rare). Add the source to `docs/data-sources.md` "Emigration routes".
 
 ## 3. Facts (`content/facts.yml`, required)
 
 - `abroad_route` values: `{ id: <route id>, label: "Đang làm hồ sơ …" }` (the loader refuses a route that is not a value).
-- A new destination: a `migrated` value `{ id: <territory>, label: "Đang sống ở …" }`.
+- A new destination: a `migrated` value `{ id: <territory>, label: "Đang sống ở …" }` and a `kin_abroad` value `{ id: <territory>, label: "Có người thân … " }`.
 
 ## 4. The arrival (`abroad_arrive` in `content/events/emigration.yml`, required)
 
@@ -36,9 +36,9 @@ One outcome per route: `weight: 1`, `text`, `effects`, `move_to: <territory>`, `
 ## 6. Gates, reunion, irregular (recommended)
 
 - `abroad_exit_check` and `abroad_visa` odds lines name routes one by one; a new route gets only the generic odds until you add lines for its law (quotas, closures, a programme).
-- Reunion: a destination needs a `kin_abroad` value, a reunion outcome in `abroad_arrive` (`facts.abroad_route == "reunion" && facts.kin_abroad == "<t>"`) and kin Moments in `content/moments/migrants.yml`; without the outcome a reunion picks a random arrival.
+- Reunion: a destination needs its `kin_abroad` value, a reunion outcome in `abroad_arrive` (`facts.abroad_route == "reunion" && facts.kin_abroad == "<t>"`) and kin Moments in `content/moments/migrants.yml`; without the outcome a reunion picks a random arrival. The `reunion` choice of `abroad_scout` has its own `when` (closed years, such as `korea_north` after 1949).
 - Irregular routes: the `irregular` choice of `abroad_scout` and the two irregular outcomes of `abroad_arrive` use Territory conditions; `abroad_third_country` in `emigration_arc_b.yml` lists destinations.
-- The only way to the board is the spend row `explore_abroad` in `content/investment.yml`: check its `when` lets the route's years and ages through.
+- The only way to the board is the spend row `explore_abroad` in `content/investment.yml`; its `when` gates only on age 16+, no `migrated`, no `abroad_route`, no `entry_bar`, so the route's own origins, years and ages decide.
 
 ## 7. Tests that pin the board
 
@@ -48,7 +48,7 @@ Adjust them only when the change is intended, and say why.
 
 ## 8. Check and hand over
 
-1. `cd tools && go run ./contentlint ../content` — OK (it refuses a route without its fact value or arrival).
+1. `make content-lint` (or `cd tools && go run ./contentlint ../content`) — OK (it refuses a route without its fact value, arrival or `needs` line).
 2. Proofread the Vietnamese (`label`, `text`, the arrival and first-year lines).
 3. `make golden` (the board feeds the replay; read the diff), `make check`.
 4. Count with `grep -n "to: <territory>" content/routes.yml` (the coverage report does not count the table).
