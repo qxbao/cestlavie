@@ -11,6 +11,7 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-30, the tech-debt list below gathers every open item; stale "open" lines closed (the Hindu Cosmology is on main, and the full `make balance-gates` passed in 578a3ed7 on top of every wave below).
 
 **In flight**
+- Korea on the qxbao/korea-territories worktree. The two Territories share their Polity through 1944, have separate occupation zones in 1945–1947 and separate states from 1948. The worktree implements their year tables, name books, scene, selected migration corridors and Rebirth Gate options. Twelve briefs, 44 history cards including 12 defining events, and 42 place Moments are draft. The history card volume (T4) remains below the plan's target. World data reproduced byte for byte. The golden replay changed only its content version, and the 200 web tests and fast suite passed in 113 seconds. Browser checks used 1360 px and 375 px. Balance will run with the merged content.
 - The tech-debt list below, one commit per item, in its order.
 
 **Done on 2026-11-30 (second playtest: five ambitions + 1in8b comparison)**
