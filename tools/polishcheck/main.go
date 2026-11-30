@@ -320,7 +320,7 @@ var (
 		"Rokeya Sakhawat Hossain", "Altaf Hussain Hali", "Sultan Jahan Begum", "Shah Jahan Begum", "Taj-ul-Masajid",
 		"Christina Rossetti", "George Müller", "Bristol", "Florence Nightingale", "Krym", "Dương Văn Hội", "Ấn Quang",
 		"Thái Hư", "Vũ Xương", "Ramakrishna", "Kali", "Dakshineswar",
-		"Yamapuri", "Pretaloka", "Pitrloka", "Svarga", "Brahmaloka", "Patala", "Naraka", "Yamaloka", "Chitragupta", "Vaitarani", "Indra", "Ninh Thuận", "Rishikesh", "Varanasi", "Leicester", "New Jersey", "Kerala", "Bangalore", "Assam", "Gujarat",
+		"Yamapuri", "Phạm Thiên", "Pretaloka", "Pitrloka", "Svarga", "Brahmaloka", "Patala", "Naraka", "Yamaloka", "Chitragupta", "Vaitarani", "Indra", "Ninh Thuận", "Rishikesh", "Varanasi", "Leicester", "New Jersey", "Kerala", "Bangalore", "Assam", "Gujarat",
 		"Altai", "Ấn Độ", "Bắc Ireland", "Belfast", "Bộ Ấn Độ", "Bryansk", "Caribe", "Chernobyl", "Hoàng gia Anh", "Ireland", "Leningrad", "Liên minh châu Âu",
 		"Liverpool", "London", "Moskva", "Petrograd", "Sabantuy", "Siberia", "Soho", "Suez", "Sydenham", "Tatarstan", "Thames", "Trái Đất", "Volga",
 		"Chicago", "Ellis", "Hawaii", "Hoa Kỳ", "Katrina", "Mặt Trăng", "New York", "Trung Quốc",

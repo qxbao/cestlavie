@@ -100,6 +100,7 @@ func (l *Life) EarnedImprints() []string { return slices.Clone(l.earned) }
 func (l *Life) earnedAtEnd() []string {
 	out := slices.Clone(l.earned)
 	env := l.env()
+	env.DeathAge, env.DeathCause = l.Age(), l.deathCause // as the Afterlife reads them: how the Life ended
 	for _, im := range l.c.Afterlife.Imprints {
 		if !slices.Contains(out, im.ID) && im.Earned(env) {
 			out = append(out, im.ID)

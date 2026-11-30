@@ -14,6 +14,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
+	"cestlavie/server/balance"
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
 	"cestlavie/server/internal/seedsearch"
@@ -25,9 +26,11 @@ const familyCard = "afterlife_money_probe_family"
 func TestAfterlifeMoneyProbe(t *testing.T) {
 	t.Parallel()
 	c := loadAfterlifeMoneyProbe(t, true)
+	balance.MuteImprints(c) // a rich Life earns an Imprint that pays the next one (ADR 0030): not the Afterlife Money measured here
 	birth := engine.Birth{Territory: "vietnam_north", Year: 1910}
 	// The lowest seed whose Life lives to the estate card at 42, married and single, with a Role and without.
 	single := loadAfterlifeMoneyProbe(t, false)
+	balance.MuteImprints(single)
 	seed, ok := seedsearch.First(1, 200, func(seed uint64) bool {
 		return reachesEstate(t, c, seed, birth, "marry") && reachesEstate(t, c, seed, birth, "alone") &&
 			reachesEstate(t, single, seed, birth, "alone")

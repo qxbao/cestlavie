@@ -344,7 +344,8 @@ type Imprint struct {
 	// Income adds percent to the Life's own yearly income; Yearly adds stat points every year of the Life (ADR 0030).
 	Income int            `yaml:"income"`
 	Yearly map[string]int `yaml:"yearly"`
-	// Earn (optional) is a condition read on the Life's env when it ends: a Life it holds for earns the Imprint, which
+	// Earn (optional) is a condition read on the Life's env when it ends (with death_age and death_cause filled, as in
+	// the Afterlife): a Life it holds for earns the Imprint, which
 	// acts from the next Life on (ADR 0030). A Life card may also earn it with the outcome hook `imprint: <id>`.
 	Earn string `yaml:"earn"`
 	// Lines are the Hidden lines the Imprint opens in a Life (chains of Life cards); Quests its Afterlife quest lines,

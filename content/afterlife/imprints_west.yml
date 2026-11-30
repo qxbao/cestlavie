@@ -6,7 +6,7 @@ imprints:
     text: Những năm tháng chuộc lỗi vẫn in hằn trong tâm trí. Bạn hay ngẫm lại việc mình làm và biết ơn từng điều tử tế nhỏ.
     kind: mixed
     hint: Đầu thai từ Luyện Ngục, Naraka hoặc Gehinnom.
-    card_weights: { "pursuit:monk": 40, "pursuit:faith": 40 }
+    card_weights: { "pursuit:monk": 60, "pursuit:faith": 60 }
     gate_options:
       - id: penance_cloister
         label: Một gia đình ngoan đạo sống cạnh một tu viện cổ
@@ -14,27 +14,58 @@ imprints:
         years: [1880, 1960]
         territories: [france, uk]
         skills: { spirituality: 5 }
-    skill_growth: { spirituality: 20 }
+    skill_growth: { spirituality: 60 }
+    heat: -30
+    quests:
+      - id: iq_penance_road
+        name: Con đường chuộc lỗi
+        hint: Mang Dấu sám hối vào chốn thanh luyện, rồi gặp một linh hồn không đi nổi nữa.
+        when: "realm in ['purgatory', 'naraka', 'gehinnom']"
+        steps:
+          - id: burden_asked
+            status: draft
+            scene: [night, fire]
+            title: Gánh nặng của người lạ
+            text: Giữa lửa thanh tẩy, một linh hồn gầy guộc khuỵu xuống bên bạn. Người ấy xin bạn đỡ giúp một phần gánh tội, vì mình không đi nổi nữa.
+            choices:
+              - { id: "take", label: "Nhận lấy một nửa gánh", text: "Bạn đỡ lấy gánh nặng. Vai bạn trĩu xuống, nhưng bước chân người kia đã đứng vững trở lại.", effects: { grace: 1, punya: 1, mitzvah: 1, memory: 1 }, next: "long_walk" }
+              - { id: "refuse", label: "Từ chối, nỗi khổ của mình đã đủ nặng", text: "Bạn quay đi. Sau lưng, tiếng thở dốc ấy nhỏ dần giữa tiếng lửa reo.", effects: { sin: 1, papa: 1, stain: 1 } }
+          - id: long_walk
+            status: draft
+            scene: [night, fire]
+            title: Chặng đường dài
+            text: Gánh nặng cứ dày thêm theo mỗi bước. Đến một khúc quanh, bạn thấy một lối tắt dẫn ra khỏi nơi thanh tẩy, nơi chẳng ai canh giữ.
+            choices:
+              - { id: "onward", label: "Đi tiếp, không rẽ lối tắt", text: "Bạn nghiến răng bước tiếp, mồ hôi hóa thành tro. Cuối con đường, một vầng sáng nhạt đã hé ra.", effects: { grace: 2, punya: 2, mitzvah: 2, memory: 1 }, next: "threshold" }
+              - { id: "shortcut", label: "Bỏ gánh, rẽ lối tắt", text: "Bạn đặt gánh xuống bên đường rồi đi. Lối tắt dẫn đi đâu, bạn cũng chẳng dám nghĩ tiếp.", effects: { sin: 2, papa: 2, stain: 2 } }
+          - id: threshold
+            status: draft
+            scene: [day, altar]
+            title: Ngưỡng cửa sáng
+            text: Người bạn đỡ giúp đã tới đích. Người ấy quay lại, bàn tay run run đặt lên trán bạn, chẳng nói lời nào.
+            choices:
+              - { id: "bless", label: "Nhận lời chúc phúc", text: "Hơi ấm lan khắp người bạn. Bạn biết lời chúc ấy sẽ theo mình sang kiếp sau.", effects: { grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: blessing }
+              - { id: "quiet", label: "Lặng lẽ rời đi, không nhận gì", text: "Bạn gật đầu rồi quay về chỗ cũ. Việc đã làm xong, thế là đủ.", effects: { grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
     lives: 2
-    start: { knowledge: 6, happiness: -5 }
-    skills: { spirituality: 6 }
+    start: { knowledge: 8, happiness: -6 }
+    skills: { spirituality: 10 }
   - id: infernal_pride
     name: Kiêu hãnh nơi ngục sâu
     text: Bạn từng cai trị giữa lửa và bóng tối. Thói quen ra lệnh cùng sự đa nghi chẳng chịu buông tha bạn.
     kind: mixed
     hint: Bị lật đổ khỏi ngai nơi đáy địa ngục.
-    card_weights: { "pursuit:corrupt": 40, "pursuit:con": 30 }
-    skill_growth: { deception: 20 }
-    heat: 10
+    card_weights: { "pursuit:corrupt": 60, "pursuit:con": 50 }
+    skill_growth: { deception: 60 }
+    heat: 30
     lives: 2
-    start: { power: 6, happiness: -8 }
-    skills: { deception: 6 }
+    start: { power: 12, happiness: -10 }
+    skills: { deception: 10 }
   - id: valor_mark
     name: Dấu dũng khí
     text: Tiếng cười vang trong đại sảnh và tiếng giáo khua vẫn vọng theo bạn. Bạn điềm tĩnh trước hiểm nguy, nhưng lại bồn chồn khi yên bình.
     kind: mixed
     hint: Đầu thai từ Valhalla, hoặc chọn nhà thủy thủ ở Cửa luân hồi.
-    card_weights: { "pursuit:military": 30 }
+    card_weights: { "pursuit:military": 50 }
     gate_options:
       - id: valor_garrison
         label: Một gia đình nhà binh ở một thị trấn đồn trú
@@ -42,16 +73,18 @@ imprints:
         years: [1950, 2000]
         territories: [usa, uk, russia, france]
         gifts: [combat]
-    skill_growth: { combat: 15 }
+    skill_growth: { combat: 50 }
+    mortality: -10
     lives: 2
-    start: { health: 5, happiness: -4 }
-    skills: { combat: 8 }
+    start: { health: 10, happiness: -5 }
+    skills: { combat: 12 }
   - id: innocent_light
     name: Ánh sáng thơ ngây
     text: Thứ ánh sáng dịu từ cõi trẻ thơ vẫn còn vương lại trên bạn. Người lạ dễ đem lòng quý mến, còn bạn cũng dễ tin người.
     kind: positive
     hint: Đầu thai từ Limbo, nơi trẻ em chết sớm chờ đợi.
     temperament: curious
-    mortality: -5
+    mortality: -15
+    yearly: { happiness: 1 }
     lives: 1
-    start: { relations: 6, happiness: 4 }
+    start: { relations: 10, happiness: 8 }
