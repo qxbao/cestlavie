@@ -3,6 +3,9 @@ name: CD
 on:
   push:
     branches: [main]
+  # Pull requests into main run only the gates (verify); publish and deploy stay main-only.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       skip_checks:
@@ -10,9 +13,10 @@ on:
         type: boolean
         default: false
 
+# Pushes to main queue one after another for the deploy; a pull request's run replaces its older one.
 concurrency:
-  group: deploy-production
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'deploy-production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -22,8 +26,10 @@ env:
 
 jobs:
   verify:
-    # A manual run on main may skip the gates (input skip_checks); a push always runs them.
-    if: github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.skip_checks)
+    # A manual run on main may skip the gates (input skip_checks); a push or a pull request always runs them.
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.skip_checks))
     runs-on: ubuntu-latest
     timeout-minutes: 40
     # The gates' numbers are set on a 32-core developer machine; a hosted runner has 4 slower vCPUs and 16 GB.
