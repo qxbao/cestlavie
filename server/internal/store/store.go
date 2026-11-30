@@ -24,15 +24,16 @@ type (
 	Life = sqlcgen.Life
 	Soul = sqlcgen.Soul
 
-	CreateLifeParams   = sqlcgen.CreateLifeParams
-	GetLifeParams      = sqlcgen.GetLifeParams
-	SaveProgressParams = sqlcgen.SaveProgressParams
-	AppendChoiceParams = sqlcgen.AppendChoiceParams
-	CloseSoulParams    = sqlcgen.CloseSoulParams
-	SetMomentsParams   = sqlcgen.SetMomentsParams
-	DeleteLifeParams   = sqlcgen.DeleteLifeParams
-	SetLotDayParams    = sqlcgen.SetLotDayParams
-	SetBranchOfParams  = sqlcgen.SetBranchOfParams
+	CreateLifeParams       = sqlcgen.CreateLifeParams
+	GetLifeParams          = sqlcgen.GetLifeParams
+	SaveProgressParams     = sqlcgen.SaveProgressParams
+	AppendChoiceParams     = sqlcgen.AppendChoiceParams
+	CloseSoulParams        = sqlcgen.CloseSoulParams
+	SetMomentsParams       = sqlcgen.SetMomentsParams
+	DeleteLifeParams       = sqlcgen.DeleteLifeParams
+	SetLotDayParams        = sqlcgen.SetLotDayParams
+	SetBranchOfParams      = sqlcgen.SetBranchOfParams
+	SetCohortPrivateParams = sqlcgen.SetCohortPrivateParams
 )
 
 // New creates Queries on a pgx connection or pool.

@@ -196,6 +196,7 @@ type Life struct {
 	disasterHit     bool              // the hard year cut this Life's income
 	karma           []KarmaDebt       // the open debts of the Soul's Karma Ledger (karma.go)
 	lifeNo          int               // the number of this Life in its Soul (1 = the first)
+	riteYears       map[string]int    // the years each rite has been kept (rites.go)
 	focusYears      map[string]int    // adult years by the Focus that shaped them (looking back at death)
 	kindChosen      bool              // the player moved between town and country: job offers then lean to the new setting
 	departures      []residenceDeparture
@@ -660,6 +661,7 @@ func (l *Life) stepYearRaw() Year {
 	if e, short := l.settleBudget(); short {
 		y.Entries = append(y.Entries, e)
 	}
+	y.Entries = append(y.Entries, l.keepRites()...)
 	y.Entries = append(y.Entries, l.advanceDistress()...)
 	entries, childBorn := l.yearly()
 	y.Entries = append(y.Entries, entries...)

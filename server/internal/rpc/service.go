@@ -171,7 +171,8 @@ func (s *Service) auth() connect.Interceptor {
 func readOnlyRPC(procedure string) bool {
 	switch procedure {
 	case cestlaviev1connect.LifeServiceGetLifeProcedure, cestlaviev1connect.LifeServiceListSoulsProcedure,
-		cestlaviev1connect.LifeServiceGetChronicleProcedure, cestlaviev1connect.LifeServiceGetCycleMapProcedure:
+		cestlaviev1connect.LifeServiceGetChronicleProcedure, cestlaviev1connect.LifeServiceGetCycleMapProcedure,
+		cestlaviev1connect.LifeServiceGetCohortProcedure, cestlaviev1connect.LifeServiceGetCohortPrivacyProcedure:
 		return true
 	default:
 		return false

@@ -75,9 +75,10 @@ type OauthIdentity struct {
 }
 
 type Soul struct {
-	ID           uuid.UUID
-	TokenHash    string
-	CreatedAt    pgtype.Timestamptz
-	GuestRetired bool
-	MergedInto   pgtype.UUID
+	ID            uuid.UUID
+	TokenHash     string
+	CreatedAt     pgtype.Timestamptz
+	GuestRetired  bool
+	MergedInto    pgtype.UUID
+	CohortPrivate bool
 }

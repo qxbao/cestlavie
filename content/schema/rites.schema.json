@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yearly rites of kin and village (ADR 0029)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rites"],
+  "properties": {
+    "rites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "territories", "when", "cost", "text"],
+        "properties": {
+          "id": { "type": "string" },
+          "territories": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "when": { "type": "string" },
+          "cost": { "type": "number", "minimum": 0, "maximum": 1 },
+          "every": { "type": "integer", "minimum": 0 },
+          "text": { "type": "string" },
+          "neglect": { "type": "string" },
+          "neglect_text": { "type": "string" },
+          "neglect_effects": { "type": "object", "additionalProperties": { "type": "number" } }
+        }
+      }
+    }
+  }
+}

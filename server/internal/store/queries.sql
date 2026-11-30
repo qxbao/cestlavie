@@ -153,6 +153,19 @@ INSERT INTO account_imprints (account_id, imprint_id, first_seen)
 SELECT sqlc.arg(owner_id)::uuid, imprint_id, first_seen FROM account_imprints WHERE account_id = sqlc.arg(guest_id)::uuid
 ON CONFLICT DO NOTHING;
 
+-- The Cohort Chronicle: the Chronicles of other accounts' closed Souls that count, newest first (bounded).
+-- name: CohortChronicles :many
+SELECT lives.chronicle FROM lives JOIN souls ON souls.id = lives.soul_id
+WHERE lives.status <> 'running' AND NOT souls.cohort_private AND lives.soul_id <> sqlc.arg(account_id)::uuid
+ORDER BY lives.closed_at DESC NULLS LAST
+LIMIT 5000;
+
+-- name: SetCohortPrivate :exec
+UPDATE souls SET cohort_private = sqlc.arg(private)::boolean WHERE id = sqlc.arg(id);
+
+-- name: GetCohortPrivate :one
+SELECT cohort_private FROM souls WHERE id = $1;
+
 -- A "what if" branch: the Soul it branched from (set once, right after CreateLife).
 -- name: SetBranchOf :exec
 UPDATE lives SET branch_of = sqlc.arg(branch_of)::uuid WHERE id = sqlc.arg(id) AND branch_of IS NULL;

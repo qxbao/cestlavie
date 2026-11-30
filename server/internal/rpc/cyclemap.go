@@ -179,3 +179,77 @@ func (s *Service) cycleMap(visits []cycleVisit, oneSoul bool) *pb.GetCycleMapRes
 	}
 	return out
 }
+
+// soulMarks are the Marks of a closed Soul ("Dấu ấn", settled 2026-11-30): plain lines about its whole Cycle, read
+// from its Chronicle. Only marks that hold are listed; none of them unlocks or counts towards anything.
+func soulMarks(recs []engine.LifeRecord) []string {
+	var marks []string
+	places, faiths, scenarios := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	heaven, hell, role, kalpa, young, old := false, false, false, false, 0, 0
+	firstYear, lastYear := 0, 0
+	for i, r := range recs {
+		places[r.Territory] = true
+		if r.Faith != "" && r.Faith != "none" {
+			faiths[r.Faith] = true
+		}
+		for _, s := range r.Scenarios {
+			scenarios[s] = true
+		}
+		for _, id := range r.Realms {
+			switch {
+			case markHeavens[id]:
+				heaven = true
+			case strings.HasPrefix(id, "hell_") || strings.HasPrefix(id, "circle_") || markHells[id]:
+				hell = true
+			}
+		}
+		role = role || r.Role != ""
+		kalpa = kalpa || r.Kalpa > 1
+		if r.Age < 5 {
+			young++
+		}
+		if r.Age >= 90 {
+			old++
+		}
+		if i == 0 || r.BirthYear < firstYear {
+			firstYear = r.BirthYear
+		}
+		lastYear = max(lastYear, r.BirthYear)
+	}
+	if n := len(places); n >= 3 {
+		marks = append(marks, fmt.Sprintf("Đã chào đời ở %d vùng đất khác nhau.", n))
+	}
+	if n := len(faiths); n >= 2 {
+		marks = append(marks, fmt.Sprintf("Đã sống trong %d tôn giáo.", n))
+	}
+	if heaven && hell {
+		marks = append(marks, "Từng lên cõi trời, cũng từng xuống chốn ngục tù.")
+	}
+	if role {
+		marks = append(marks, "Từng giữ một chức phận ở cõi bên kia.")
+	}
+	if kalpa {
+		marks = append(marks, "Từng vượt qua một Đại kiếp.")
+	}
+	if young >= 2 {
+		marks = append(marks, fmt.Sprintf("Đã %d lần lìa đời khi còn thơ bé.", young))
+	}
+	if old >= 1 {
+		marks = append(marks, "Từng sống qua tuổi chín mươi.")
+	}
+	if n := len(scenarios); n >= 1 {
+		marks = append(marks, fmt.Sprintf("Đã sống qua %d biến cố của thế giới tương lai.", n))
+	}
+	if lastYear/100 > firstYear/100 {
+		marks = append(marks, "Đã chào đời ở nhiều thế kỷ khác nhau.")
+	}
+	return marks
+}
+
+// markHeavens and markHells are the Realms a Mark reads as a heaven or a hell (the layered hells are matched by
+// prefix: hell_*, circle_*).
+var (
+	markHeavens = map[string]bool{"heaven": true, "pure_land": true, "paradise": true, "jannah": true, "valhalla": true,
+		"svarga": true, "brahmaloka": true, "gan_eden": true, "tokoyo": true}
+	markHells = map[string]bool{"naraka": true, "jahannam": true, "gehinnom": true, "yomi": true, "hel": true}
+)

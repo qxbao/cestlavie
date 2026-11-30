@@ -498,6 +498,7 @@ type Bundle struct {
 	Disasters        *DisasterBook         // hard years by Territory: sourced disasters and bad seasons (disasters.yml, ADR 0027)
 	Karma            map[string]*KarmaKind // the Karma Ledger's kinds of debt (karma.yml, ADR 0028)
 	WorldBirths      *WorldBirths          // the world's births per year, for the birth page's odds line (world_births.yml)
+	Rites            []*Rite               // the yearly duties of kin where ancestors are honoured (rites.yml, ADR 0029)
 	byID             map[string]*Event
 	majors           []*Event // the Life events with Salience "major", ordered by id
 	briefs           map[string]*Brief
@@ -576,6 +577,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadDisasters(files["disasters.yml"], func(err error) { add("disasters.yml", err) })
 	b.loadKarma(files["karma.yml"], func(err error) { add("karma.yml", err) })
 	b.loadWorldBirths(files["world_births.yml"], func(err error) { add("world_births.yml", err) })
+	b.loadRites(files["rites.yml"], func(err error) { add("rites.yml", err) })
 	b.loadNames(files, add)
 	b.loadFuture(files, add)
 	b.loadBriefs(files, add)

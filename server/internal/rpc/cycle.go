@@ -160,6 +160,7 @@ func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChr
 			cs.Lives = append(cs.Lives, s.chronicleLife(rec))
 			cs.Kalpa = int32(max(int(cs.Kalpa), rec.Kalpa))
 		}
+		cs.Marks = soulMarks(recs)
 		out.Souls = append(out.Souls, cs)
 	}
 	return connect.NewResponse(out), nil
@@ -168,7 +169,7 @@ func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChr
 // chronicleLife puts the display names (Territory, Realms, Role) on the ids a record keeps.
 func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 	l := &pb.ChronicleLife{
-		No: int32(rec.No), BirthYear: int32(rec.BirthYear), Faith: rec.Faith, Age: int32(rec.Age), Ending: rec.Ending,
+		No: int32(rec.No), BirthYear: int32(rec.BirthYear), Territory: rec.Territory, Faith: rec.Faith, Age: int32(rec.Age), Ending: rec.Ending,
 		Kalpa:    int32(max(rec.Kalpa, 1)),
 		Identity: identityPB(rec.Identity),
 		Legacy: &pb.Legacy{

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccountControls } from "./AccountControls";
 import type { GameApi } from "./api";
 import { vi } from "./i18n";
+import { CohortPrivacyToggle } from "./Cohort";
 import { ReadingSettings } from "./readingPreferences";
 import { GentleToggle } from "./safety";
 import { ThemeToggle } from "./ThemeToggle";
@@ -54,6 +55,7 @@ export function ShellMenu({ api, label = "Tùy chọn khác", children, onOpenCh
           <ThemeToggle />
           <GentleToggle />
           <ReadingSettings />
+          {api && <CohortPrivacyToggle api={api} />}
         </div>
         {api && <AccountControls api={api} />}
       </div>

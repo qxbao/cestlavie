@@ -74,6 +74,18 @@ _Avoid_: world, pantheon
 Worship and prayers by living descendants for the deceased, which become a resource for the Soul in the Afterlife.
 _Avoid_: descendant buff
 
+**Mark** (Dấu ấn):
+A plain line about a closed Soul's whole Cycle in the Chronicle ("Đã chào đời ở 4 vùng đất khác nhau"); a record, never a score or an unlock.
+_Avoid_: achievement, badge, trophy
+
+**Cohort** (Đồng lứa):
+Other players' finished Lives born in the same Territory and decade, shown only as anonymous figures (five Lives at least; an account may opt out).
+_Avoid_: leaderboard, ranking
+
+**Rite** (Lễ giỗ, bổn phận họ hàng):
+A yearly duty of kin where ancestors are honoured (a death anniversary, the clan fund): a small cost and a line each year, or Relations lost while neglected (ADR 0029).
+_Avoid_: tax, subscription
+
 **Branch** (Nhánh rẽ):
 A Soul made from another Soul's log, cut at one answered card and answered otherwise ("what if"); the original is untouched.
 _Avoid_: undo, rewind save, fork

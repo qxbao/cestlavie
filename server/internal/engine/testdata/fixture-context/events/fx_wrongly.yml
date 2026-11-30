@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014, ADR 0029 addendum), not game content: an adult of north-central Vietnam is wrongly
+# convicted; the Judgment of the Underworld reads the Life fact and sends the dead to the City of the Wrongly Dead.
+- id: fx_ctx_wrongly
+  status: draft
+  title: "Án oan"
+  text: "Tòa xử bạn có tội dù bạn vô can."
+  when: 'territory == "vietnam_north_central" && age >= 20 && !facts.wrongly_convicted'
+  weight: 100000
+  once: true
+  choices:
+    - id: fx_wrongly_bear
+      label: "Chịu án"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang án oan."
+          facts: { set: [wrongly_convicted] }

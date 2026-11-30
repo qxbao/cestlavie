@@ -52,6 +52,11 @@ service LifeService {
   // other choices; BranchSoul replays the Soul up to one of them, answers it otherwise and saves that as a new Soul.
   rpc GetTurningPoints(GetTurningPointsRequest) returns (GetTurningPointsResponse);
   rpc BranchSoul(BranchSoulRequest) returns (StartLifeResponse);
+  // The Cohort Chronicle: anonymous figures of other players' finished Lives born in the same Territory and decade.
+  rpc GetCohort(GetCohortRequest) returns (GetCohortResponse);
+  // Whether this account's closed Souls count in other players' cohorts (counted by default).
+  rpc GetCohortPrivacy(GetCohortPrivacyRequest) returns (CohortPrivacy);
+  rpc SetCohortPrivacy(CohortPrivacy) returns (CohortPrivacy);
 }
 
 enum LifeStatus {
@@ -688,6 +693,21 @@ message ImprintEffect {
   int32 value = 3;
 }
 
+message GetCohortRequest {
+  string territory = 1;
+  int32 birth_year = 2; // its decade is the cohort
+}
+message GetCohortResponse {
+  int32 lives = 1;        // finished Lives of other players in the cohort (0: too few to show, see min_lives)
+  int32 median_age = 2;   // their median age at death
+  repeated CycleCount realms = 3; // the Realms their Judgments chose most, at most three
+  int32 decade = 4;       // the cohort's first year (1930 for 1930–1939)
+}
+message GetCohortPrivacyRequest {}
+message CohortPrivacy {
+  bool private = 1;
+}
+
 message GetTurningPointsRequest {
   string life_id = 1;
 }
@@ -1033,6 +1053,7 @@ message ChronicleLife {
   repeated string scenarios = 13; // names of the World Line scenarios the Life lived through
   Identity identity = 14;
   repeated Deed afterlife_deeds = 15;
+  string territory = 16; // the Territory id of birth (the cohort reads it)
 }
 message ChronicleSoul {
   string life_id = 1;
@@ -1041,6 +1062,9 @@ message ChronicleSoul {
   repeated ChronicleLife lives = 4;
   int32 kalpa = 5; // the Kalpa the Soul was in when it closed
   repeated KeptMoment kept_moments = 6; // starred Moments of every Life, leading each Life's record
+  // The Soul's Marks ("Dấu ấn"): lines about the whole Cycle (born in many lands, crossed a Kalpa, reached both a
+  // heaven and a hell…), in Vietnamese. A record, never a score: nothing counts towards anything.
+  repeated string marks = 7;
 }
 message GetChronicleRequest {}
 message GetChronicleResponse {

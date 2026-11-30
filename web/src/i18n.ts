@@ -469,6 +469,13 @@ export const vi = {
     lot: (day: string) => `Quẻ ngày ${day.split("-").reverse().join("/")}`,
     fileName: (name: string, year: number) => `van-bia-${name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^A-Za-z0-9]+/g, "-").toLowerCase()}-${year}.png`,
   },
+  // The Cohort Chronicle (Cohort.tsx): anonymous figures of other players' Lives; never names anyone.
+  cohort: {
+    line: (n: number, place: string, decade: number, median: number, realms: string[]) =>
+      `Người chơi khác có ${n} Kiếp sinh ở ${place} những năm ${decade}: tuổi thọ giữa ${median}` +
+      (realms.length ? `, phần đông về ${realms.join(", ")}.` : "."),
+    counted: "Tính Linh hồn của tôi vào thống kê đồng lứa",
+  },
   // The Karma Ledger (play/panels.tsx KarmaList, ADR 0028). Never says when a debt comes due.
   karma: {
     title: "Nợ ân oán",
@@ -492,6 +499,7 @@ export const vi = {
     loadFailed: "Chưa tải được dấu chân luân hồi. Bạn thử lại sau.",
   },
   chronicle: {
+    marks: "Dấu ấn của Linh hồn",
     title: "Biên niên sử",
     loadFailed: "Chưa tải được Biên niên sử. Bạn thử lại nhé.",
     empty: "Chưa có Linh hồn nào khép lại hành trình.",

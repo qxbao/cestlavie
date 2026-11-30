@@ -233,6 +233,8 @@ facts:
     label: "Đã ly hôn"
   - id: widowed
     label: "Góa bạn đời"
+  - id: neglects_rites
+    label: "Đã bỏ việc cúng giỗ"
   - id: children_live_with
     values:
       - { id: me, label: "Các con sống cùng bạn" }
@@ -410,3 +412,55 @@ facts:
     label: "Từng cầm đầu một cuộc đảo chính"
   - id: coup_failed
     label: "Từng dự mưu đảo chính bất thành"
+
+  # Courts and trials (content/events/courts_trials.yml). case is where a Life's case stands: charged (a charge was
+  # laid and the defence card is planned), on_trial (the verdict card is planned), convicted (a sentence or fine; the
+  # prison arc takes it from there), appealing (an appeal is heard) and acquitted (a short aftermath). Every state
+  # leaves through a card that clears it: the verdict, the appeal result, the closing card after release, an amnesty,
+  # or the lapse card after four years. The flags are the Life's side of the story: falsely_accused picks the
+  # false-charge cards, has_lawyer and pleaded move the verdict odds, on_the_run is a Life that fled, and
+  # wrongly_convicted and amnestied stay as the aftermath (the Judgment can read wrongly_convicted).
+  - id: case
+    values:
+      - { id: charged, label: "Đang bị truy tố" }
+      - { id: on_trial, label: "Đang chờ xét xử" }
+      - { id: convicted, label: "Đã bị kết án" }
+      - { id: appealing, label: "Đang kháng cáo" }
+      - { id: acquitted, label: "Được tuyên vô tội" }
+  - id: falsely_accused
+    label: "Bị buộc tội oan"
+  - id: has_lawyer
+    label: "Có người bào chữa"
+  - id: pleaded
+    label: "Đã nhận tội"
+  - id: on_the_run
+    label: "Đang trốn tránh truy nã"
+  - id: wrongly_convicted
+    label: "Từng bị kết án oan"
+  - id: amnestied
+    label: "Từng được ân xá"
+
+  # Women's lives (content/events/women_arc.yml). The arc of the bans: passing_as_man is the active state (a woman who
+  # studies, trades or holds a post against the era's ban under a man's name), ban_door says which door it is; both are
+  # cleared by wa_ban_exposed, wa_ban_resolve, wa_ban_aged_out or wa_ban_times_changed. ban_exposed (found out) and
+  # ban_broken (a door opened) are what stays afterwards, read by wa_ban_afterglow and the entry cards. dowry_debt is a
+  # debt taken to pay a dowry (set by wa_dowry_india_talk, cleared by wa_dowry_debt_due). widow_vow (thủ tiết) is set by
+  # the virtue and restriction cards and cleared by wa_wid_vow_release; widow_estate is the late spouse's land or shop
+  # in the widow's hands, cleared by wa_wid_estate_season.
+  - id: passing_as_man
+    label: "Đang giấu thân phận để học và làm"
+  - id: ban_door
+    values:
+      - { id: study, label: "Đang học trái lệnh cấm" }
+      - { id: trade, label: "Đang làm nghề trái lệnh cấm" }
+      - { id: post, label: "Đang giữ chức việc trái lệnh cấm" }
+  - id: ban_exposed
+    label: "Từng bị lộ thân phận"
+  - id: ban_broken
+    label: "Đã mở được một cánh cửa bị cấm"
+  - id: dowry_debt
+    label: "Còn nợ vì của hồi môn"
+  - id: widow_vow
+    label: "Đang thủ tiết"
+  - id: widow_estate
+    label: "Đang giữ cơ nghiệp của người đã khuất"

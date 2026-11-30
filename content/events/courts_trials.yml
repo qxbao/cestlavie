@@ -1,0 +1,1067 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Courts and trials (draft; Life facts, ADR 0012; hands into the prison arc of ADR 0015). The Life fact `case` says where
+# a case stands: a charge card sets `charged` and plans the defence card; the defence sets `on_trial` and plans the
+# verdict card; a verdict is an acquittal (`acquitted`, then a short aftermath), a fine or suspended term, or a prison
+# term, which hands into prison.yml exactly like prison_trial does (`in_prison`, `sentence`, `employment: dismiss`, a
+# planned `prison_release`). Inside the sentence an appeal card (`appealing`, then its result) and the amnesty cards
+# of the real amnesty years per Territory can end it early. Exits of every state: the verdict, the appeal result,
+# `trial_case_closed` after release, an amnesty, `trial_fugitive*` for a Life that fled, and `trial_case_lapsed`
+# after four years.
+# Two tracks: the charge cards of a Life that did something (Heat, Underworld, a deceit skill, an Office) plan
+# `trial_defence` and `trial_verdict`; the cards of a false charge (authoritarian polities, colonial rule, campaigns of
+# a few years) set `falsely_accused` and plan `trial_defence_false` and `trial_verdict_false`, whose convictions set
+# `wrongly_convicted`.
+# Historical notes (general, well-known facts; no numbers):
+#   Vietnam: the amnesty tied to the declaration of independence of 2 September 1945; the prisoner releases after the
+#     1954 armistice; the release of prisoners held by the old regime at the end of the war in 1975; special pardons
+#     (đặc xá) of the Socialist Republic on the New Year and the National Day. The land reform of 1953-1956 mislabelled
+#     many households and was followed by a campaign of rectification in 1956.
+#   USSR: the amnesty of March 1953 after the death of the country's leader; denunciations were a common way into
+#     the courts and the camps in the 1930s and 1940s. Russian Federation: Duma amnesties on the anniversaries of
+#     the Victory.
+#   China: the special pardons of war criminals from 1959 (the tenth anniversary of the People's Republic) and the last
+#     of them in 1975; political campaigns of the 1950s-1970s judged people by origin and past.
+#   Japan: occupation orders of 1945 freed political prisoners; amnesties came with the new constitution (1946) and the
+#     peace treaty (1952). Korea (South): presidential special pardons on national holidays. India: remissions of
+#     sentences on national days by the states. USA and UK: clemency of the executive.
+# Every card carries `in_prison` where it can be drawn inside the sentence (a confined Life draws only those).
+
+# --- The charge: with a deed behind it ----------------------------------------------------------------------------------
+
+- id: trial_charge_fraud
+  status: draft
+  title: "Giấy triệu tập về tội lừa đảo"
+  text: "Một người bị thiệt hại đã trình báo. Sổ sách của bạn bị đem ra đối chiếu từng trang, rồi một giấy triệu tập gửi đến tận nhà."
+  when: '!in_prison && !in_service && facts.case == "" && age >= 20 && heat >= 30 && skills.deception >= 10'
+  scene: [desk]
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 6
+      bad: true
+      text: "Bạn nhận giấy triệu tập và biết mình sắp phải ra trước tòa. Mấy đêm liền bạn không ngủ được."
+      effects: { heat: 8, happiness: -4, relations: -1, money: -0.05 }
+      facts: { set_values: { case: charged } }
+      plan: { event: trial_defence, in_years: 1 }
+    - weight: 1.5
+      text: "Người trình báo rút đơn sau khi hai bên thỏa thuận. Hồ sơ được xếp lại, nhưng bạn thấy rõ mình vừa thoát trong gang tấc."
+      effects: { heat: -4, happiness: 2, money: -0.1 }
+      odds:
+        - { when: "relations >= 50", mult: 1.6, why: "bạn nhờ được người quen đứng ra dàn xếp" }
+        - { when: "wealth >= 50", mult: 1.5, why: "bạn đủ tiền để bồi thường ngay" }
+
+- id: trial_charge_smuggling
+  status: draft
+  title: "Lô hàng bị chặn giữa đường"
+  text: "Một chuyến hàng bị chặn lại trên đường. Người ta lần theo dấu về phía bạn, và bản buộc tội đóng dấu đỏ được gửi tới."
+  when: '!in_prison && !in_service && facts.case == "" && age >= 18 && underworld >= 25 && heat >= 20'
+  scene: [night]
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 6
+      bad: true
+      text: "Bạn bị gọi lên lấy lời khai, rồi nhận giấy báo ngày xét xử. Những người từng làm ăn chung với bạn đều lặng lẽ tránh mặt."
+      effects: { heat: 10, happiness: -4, relations: -2 }
+      facts: { set_values: { case: charged } }
+      plan: { event: trial_defence, in_years: 1 }
+    - weight: 1.5
+      text: "Hàng bị tịch thu, nhưng thiếu chứng cứ buộc về tay bạn. Hồ sơ bị trả lại, còn bạn nhẹ người như vừa tỉnh cơn ác mộng."
+      effects: { heat: -4, happiness: 2, money: -0.15 }
+      odds:
+        - { when: "underworld >= 45", mult: 1.5, why: "người của bạn đã lo trước đường đi nước bước" }
+        - { when: "skills.stealth >= 30", mult: 1.4, why: "bạn không để lại dấu vết nào rõ ràng" }
+
+- id: trial_charge_corruption
+  status: draft
+  title: "Cuộc kiểm tra bất ngờ"
+  text: "Một đoàn kiểm tra đột xuất lật lại sổ sách của cơ quan bạn. Những khoản tiền lệch lạc dẫn thẳng tới chữ ký của bạn."
+  when: '!in_prison && !in_service && facts.case == "" && age >= 25 && office.rank >= 2 && heat >= 15'
+  scene: [desk, ledger]
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 6
+      bad: true
+      text: "Bạn bị đình chỉ công việc chờ xử lý, rồi nhận giấy truy tố. Người vẫn chào bạn ngoài phố, nhưng chẳng ai còn nói chuyện lâu."
+      effects: { heat: 10, happiness: -5, power: -5, renown: -3 }
+      facts: { set_values: { case: charged } }
+      plan: { event: trial_defence, in_years: 1 }
+    - weight: 1.5
+      text: "Đoàn kiểm tra kết luận đó chỉ là sai sót về thủ tục. Bạn bị nhắc nhở nặng lời rồi được giữ lại chức vụ."
+      effects: { heat: -3, happiness: 1, renown: -1 }
+      odds:
+        - { when: "power >= 55", mult: 1.8, why: "bạn có người nói giúp ở cấp trên" }
+
+- id: trial_charge_brawl
+  status: draft
+  title: "Sau cuộc ẩu đả"
+  text: "Cuộc ẩu đả sau bữa rượu để lại một người bị thương nặng. Người ta chỉ vào bạn trước mặt người lấy lời khai."
+  when: '!in_prison && !in_service && facts.case == "" && age >= 16 && age <= 45 && heat >= 15 && skills.combat >= 10'
+  scene: [night]
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 5
+      bad: true
+      text: "Bạn bị lập biên bản và thông báo sẽ có phiên xét xử. Bạn nhớ lại khoảnh khắc nóng giận ấy mà hối hận không để đâu cho hết."
+      effects: { heat: 8, happiness: -5, relations: -2 }
+      facts: { set_values: { case: charged } }
+      plan: { event: trial_defence, in_years: 1 }
+    - weight: 2
+      text: "Người bị thương chịu hòa giải sau khi nhận tiền thuốc men. Biên bản được hủy, và bạn nhận lấy bài học nhớ đời."
+      effects: { heat: -3, happiness: 1, money: -0.1 }
+      odds:
+        - { when: "relations >= 45", mult: 1.5, why: "người làng xóm đứng ra hòa giải giúp bạn" }
+
+- id: trial_charge_tax
+  status: draft
+  title: "Hai con số không khớp"
+  text: "Cơ quan thuế đối chiếu nguồn thu của bạn với những gì bạn đã khai. Hai con số không khớp nhau, và hồ sơ được chuyển sang bên truy tố."
+  when: '!in_prison && !in_service && facts.case == "" && year >= 1950 && age >= 25 && wealth >= 55 && heat >= 20'
+  scene: [desk, ledger]
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 5
+      bad: true
+      text: "Bạn nhận giấy báo bị truy tố về tội trốn thuế. Người kế toán lúng túng không dám nhìn bạn."
+      effects: { heat: 8, happiness: -4, renown: -2, money: -0.1 }
+      facts: { set_values: { case: charged } }
+      plan: { event: trial_defence, in_years: 1 }
+    - weight: 2
+      text: "Bạn nộp đủ khoản thiếu và tiền phạt, hồ sơ được đóng lại. Món tiền đau thật, nhưng tên bạn không phải ra trước tòa."
+      effects: { heat: -3, happiness: 1, money: -0.3 }
+      odds:
+        - { when: "knowledge >= 55", mult: 1.4, why: "bạn hiểu luật thuế đủ để thương lượng" }
+
+# --- The charge: a false accusation ---------------------------------------------------------------------------------
+
+- id: trial_charge_denounced
+  status: draft
+  title: "Lời tố giác không bằng chứng"
+  text: "Có người tố giác bạn với chính quyền vì một mối thù cũ. Lời tố giác chẳng có chứng cứ gì chắc chắn, nhưng giấy gọi vẫn được gửi đi."
+  when: '!in_prison && !in_service && facts.case == "" && age >= 18 && (wealth < 45 || power < 30) && polity in ["ussr", "prc", "drv", "srv", "dprk", "qing", "dai_nam", "empire_of_japan", "japanese_korea"]'
+  scene: [day]
+  weight: 3
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 5
+      bad: true
+      text: "Bạn nhận giấy gọi và bị hỏi hết buổi này đến buổi khác. Càng giải thích, người ta càng ghi chép nhiều."
+      effects: { heat: 6, happiness: -6, relations: -3, renown: -2 }
+      facts: { set: [falsely_accused], set_values: { case: charged } }
+      plan: { event: trial_defence_false, in_years: 1 }
+    - weight: 2
+      text: "Người tố giác bị gọi ra đối chất và nói không nên lời. Hồ sơ của bạn bị gác lại, rồi chìm xuống đáy tủ."
+      effects: { happiness: 3, relations: 1 }
+      odds:
+        - { when: "relations >= 50", mult: 1.6, why: "nhiều người sẵn sàng làm chứng cho bạn" }
+        - { when: "power >= 40", mult: 1.4, why: "bạn có người quen có tiếng nói" }
+
+- id: trial_charge_land_reform
+  status: draft
+  title: "Bị quy nhầm thành phần"
+  text: "Trong đợt cải cách ruộng đất ở quê, tổ chức bình xét quy thành phần từng nhà. Nhà bạn bị quy nặng hơn thực tế, và bạn bị gọi ra trước phiên xử."
+  when: '!in_prison && !in_service && facts.case == "" && age >= 16 && residence == "rural" && year >= 1953 && year <= 1956 && polity == "drv" && territory in ["vietnam_north", "vietnam_north_central"]'
+  scene: [village]
+  weight: 5
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 5
+      bad: true
+      text: "Bạn đứng giữa sân đình nghe người ta kể tội mình, những người trong số đó từng là hàng xóm. Phiên xử được hẹn thêm ít lâu nữa."
+      effects: { heat: 5, happiness: -8, relations: -4, renown: -3 }
+      facts: { set: [falsely_accused], set_values: { case: charged } }
+      plan: { event: trial_defence_false, in_years: 1 }
+    - weight: 1.5
+      text: "Đoàn cán bộ xem xét lại hồ sơ và sửa thành phần của nhà bạn. Bạn được nghe một lời xin lỗi rất ngắn, nhưng đủ để thở ra."
+      effects: { happiness: 4, relations: 1 }
+      odds:
+        - { when: "year >= 1956", mult: 4.0, why: "công cuộc sửa sai đã bắt đầu" }
+        - { when: "relations >= 50", mult: 1.4, why: "bà con trong thôn lên tiếng bênh vực nhà bạn" }
+
+- id: trial_charge_campaign
+  status: draft
+  title: "Đợt phê bình biến thành bản buộc tội"
+  text: "Trong một đợt vận động chính trị, đơn vị phê bình bạn về xuất thân và những lời nói năm xưa. Lời phê bình dần dần biến thành bản buộc tội."
+  when: '!in_prison && !in_service && facts.case == "" && age >= 16 && year >= 1950 && year <= 1976 && polity == "prc" && (knowledge >= 45 || wealth >= 55)'
+  scene: [day]
+  weight: 4
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 5
+      bad: true
+      text: "Bạn bị đưa ra họp kiểm điểm, rồi bị chuyển sang xét xử. Những người cùng bàn làm việc năm nào giờ đều nhìn đi chỗ khác."
+      effects: { heat: 6, happiness: -8, relations: -4, renown: -4 }
+      facts: { set: [falsely_accused], set_values: { case: charged } }
+      plan: { event: trial_defence_false, in_years: 1 }
+    - weight: 2
+      text: "Bạn tự kiểm điểm thật dài, thật kỹ, và đợt vận động chuyển sang người khác. Bạn thoát ra với cái cổ ướt mồ hôi lạnh."
+      effects: { happiness: -1, renown: -1 }
+      odds:
+        - { when: "skills.persuasion >= 30", mult: 1.5, why: "bản kiểm điểm của bạn được viết rất khéo" }
+
+- id: trial_charge_soviet_denunciation
+  status: draft
+  title: "Lá thư nặc danh"
+  text: "Một lá thư tố giác không tên đến tay cơ quan có thẩm quyền. Một đêm có người gõ cửa và đưa bạn đi hỏi cung."
+  when: '!in_prison && !in_service && facts.case == "" && age >= 18 && year >= 1929 && year <= 1953 && polity == "ussr"'
+  scene: [night]
+  weight: 4
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 5
+      bad: true
+      text: "Bạn bị hỏi cung nhiều đêm liền, rồi được thả về trong lúc chờ phiên xử. Cả xóm đều biết chuyện, và chẳng ai nhắc đến."
+      effects: { heat: 6, happiness: -8, relations: -4, health: -2 }
+      facts: { set: [falsely_accused], set_values: { case: charged } }
+      plan: { event: trial_defence_false, in_years: 1 }
+    - weight: 1.5
+      text: "Sau mấy ngày bị giữ, người ta thả bạn mà không giải thích gì. Bạn về nhà, ngồi lặng cả đêm bên bàn."
+      effects: { happiness: -2, relations: -1, health: -1 }
+      odds:
+        - { when: "power >= 40", mult: 1.6, why: "có người có chức quyền đứng ra bảo đảm cho bạn" }
+
+- id: trial_charge_colonial
+  status: draft
+  title: "Vụ rối loạn bạn không dự phần"
+  text: "Chính quyền cai trị nghi bạn có dính vào một vụ rối loạn trong vùng. Giấy gọi ra tòa đến tay bạn, dù bạn chẳng hề liên can."
+  when: '!in_prison && !in_service && facts.case == "" && age >= 18 && polity in ["french_tonkin", "french_annam", "french_cochinchina", "british_raj", "japanese_korea"]'
+  scene: [day]
+  weight: 3
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 5
+      bad: true
+      text: "Bạn nhận giấy gọi và bị giữ lại hỏi mấy ngày. Người phiên dịch nói nhanh hơn bạn kịp nghe, còn người hỏi thì chỉ lật giấy."
+      effects: { heat: 6, happiness: -6, relations: -3, renown: -2 }
+      facts: { set: [falsely_accused], set_values: { case: charged } }
+      plan: { event: trial_defence_false, in_years: 1 }
+    - weight: 2
+      text: "Một người làm chứng khai bạn ở nơi khác vào hôm xảy ra chuyện. Hồ sơ của bạn bị gạch tên khỏi danh sách."
+      effects: { happiness: 3, relations: 1 }
+      odds:
+        - { when: "relations >= 45", mult: 1.5, why: "có người chịu đứng ra làm chứng cho bạn" }
+        - { when: "knowledge >= 50", mult: 1.3, why: "bạn nói được với người hỏi bằng tiếng của họ" }
+
+# --- The defence ---------------------------------------------------------------------------------------------------------
+
+- id: trial_defence
+  status: draft
+  title: "Chuẩn bị ra tòa"
+  text: "Ngày xét xử đã được định. Bạn còn ít thời gian để chọn cách đối diện với hội đồng xét xử."
+  when: '!in_prison && facts.case == "charged" && !facts.falsely_accused'
+  still: 'facts.case == "charged"'
+  scene: [day, throne]
+  weight: 1
+  planned: true
+  choices:
+    - id: lawyer
+      label: "Thuê người bào chữa"
+      when: "wealth >= 25"
+      outcomes:
+        - weight: 4
+          text: "Người bào chữa đọc kỹ hồ sơ, chỉ cho bạn những điều nên nói và nên im. Bạn tốn một khoản tiền, nhưng bớt hoang mang hẳn."
+          effects: { money: -0.3, happiness: 1 }
+          facts: { set: [has_lawyer], set_values: { case: on_trial } }
+          plan: { event: trial_verdict, in_years: 1 }
+          odds:
+            - { when: "wealth >= 60", mult: 1.5, why: "bạn thuê được người có tiếng" }
+        - weight: 1
+          bad: true
+          text: "Người bạn thuê nhận tiền rất nhanh nhưng chuẩn bị hồ sơ qua loa. Đến sát ngày xử bạn mới nhận ra mình đã đặt nhầm người."
+          effects: { money: -0.3, happiness: -2 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict, in_years: 1 }
+    - id: self
+      label: "Tự bào chữa, tự soạn lời"
+      outcomes:
+        - weight: 2
+          text: "Bạn thức đêm chép từng điều khoản, tập đi tập lại lời mình sẽ nói. Đến ngày xử, giọng bạn run nhưng đủ rõ."
+          effects: { happiness: 1 }
+          skills: { persuasion: 1 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict, in_years: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 2.0, why: "bạn quen thuyết phục người khác" }
+            - { when: "knowledge >= 50", mult: 1.5, why: "bạn đọc hiểu được luật lệ" }
+        - weight: 2
+          bad: true
+          text: "Bạn không biết bắt đầu từ đâu, nên đến ngày xử vẫn chưa sắp xếp xong ý nào. Lời lẽ cứ rối vào nhau."
+          effects: { happiness: -3 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict, in_years: 1 }
+    - id: plead
+      label: "Nhận tội, xin được khoan hồng"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn viết đơn nhận tội, nói rõ mình hối hận. Từ giờ chỉ còn chờ xem người xét xử có khoan hồng hay không."
+          effects: { happiness: -3, heat: -4, renown: -1 }
+          facts: { set: [pleaded], set_values: { case: on_trial } }
+          plan: { event: trial_verdict, in_years: 1 }
+    - id: bribe
+      label: "Lo lót để vụ việc chìm đi"
+      when: "wealth >= 30 && (skills.deception >= 15 || underworld >= 15)"
+      outcomes:
+        - weight: 2
+          text: "Phong bì đến đúng tay người cần nhận. Cuối tuần, hồ sơ của bạn bị trả về với lý do thiếu chứng cứ."
+          effects: { heat: 5, money: -0.4, renown: -1 }
+          deeds: [bribery]
+          facts: { clear: [case] }
+          odds:
+            - { when: "underworld >= 30", mult: 1.5, why: "bạn biết đúng người cần gặp" }
+            - { when: "gini >= 0.5", mult: 1.3, why: "xã hội này vốn quen với chuyện lót tay" }
+        - weight: 2
+          bad: true
+          text: "Món tiền bị phát hiện ngay từ cửa. Bạn ra tòa với thêm tội đưa hối lộ, và người xét xử không còn nể nang gì."
+          effects: { heat: 15, money: -0.4, happiness: -4, renown: -3 }
+          deeds: [bribery]
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict, in_years: 1 }
+    - id: flee
+      label: "Bỏ trốn trước ngày xử"
+      when: "age >= 18"
+      outcomes:
+        - weight: 2
+          text: "Bạn thu xếp vài thứ cần thiết và đi trong đêm, không ngoái lại. Ở nơi mới, bạn sống cẩn thận từng ngày."
+          effects: { heat: 10, happiness: -4, relations: -3 }
+          facts: { set: [on_the_run] }
+          plan: { event: trial_fugitive, in_years: 3 }
+          odds:
+            - { when: "skills.stealth >= 30", mult: 1.6, why: "bạn biết cách không để lại dấu vết" }
+            - { when: "relations >= 50", mult: 1.3, why: "có người sẵn sàng cho bạn chỗ trú" }
+        - weight: 2
+          bad: true
+          text: "Bạn bị chặn lại giữa đường và bị đưa về. Việc bỏ trốn bị tính thêm vào hồ sơ, người xét xử nhìn bạn đầy dè chừng."
+          effects: { heat: 10, happiness: -5, relations: -2 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict, in_years: 1 }
+
+- id: trial_defence_false
+  status: draft
+  title: "Đối diện lời buộc tội oan"
+  text: "Ngày xét xử đã định, mà bạn biết rõ mình không làm điều bị buộc. Chỉ có điều bạn chưa biết ai sẽ tin điều ấy."
+  when: '!in_prison && facts.case == "charged" && facts.falsely_accused'
+  still: 'facts.case == "charged"'
+  scene: [day, throne]
+  weight: 1
+  planned: true
+  sensitive: true
+  choices:
+    - id: lawyer
+      label: "Thuê người bào chữa"
+      when: "wealth >= 25"
+      outcomes:
+        - weight: 4
+          text: "Người bào chữa tìm ra những chỗ hở trong lời buộc tội và bạn có lại chút hy vọng. Bạn tốn một khoản tiền, nhưng thấy đáng."
+          effects: { money: -0.3, happiness: 2 }
+          facts: { set: [has_lawyer], set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+          odds:
+            - { when: "wealth >= 60", mult: 1.5, why: "bạn thuê được người có tiếng" }
+        - weight: 1
+          bad: true
+          text: "Người bạn thuê tỏ ra e ngại vụ việc và chỉ làm cho có. Bạn thấy mình gần như đơn độc."
+          effects: { money: -0.3, happiness: -3 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+    - id: self
+      label: "Tự trình bày sự thật"
+      outcomes:
+        - weight: 2
+          text: "Bạn xếp lại thời gian, nơi chốn và người làm chứng thành từng mục rõ ràng. Lần đầu bạn thấy lời nói thẳng của mình có sức nặng."
+          effects: { happiness: 1 }
+          skills: { persuasion: 1 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 2.0, why: "bạn quen thuyết phục người khác" }
+            - { when: "knowledge >= 50", mult: 1.5, why: "bạn đọc hiểu được luật lệ" }
+        - weight: 2
+          bad: true
+          text: "Bạn nói thật, nhưng người nghe chỉ chờ bạn nhận lỗi. Mỗi lần bạn mở miệng, nỗi bất lực càng lớn."
+          effects: { happiness: -3 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+    - id: vouch
+      label: "Nhờ người quen có tiếng nói bảo lãnh"
+      when: "relations >= 30"
+      outcomes:
+        - weight: 3
+          text: "Mấy người quen chịu ký giấy xác nhận cho bạn. Tờ giấy ấy mỏng, nhưng nó nói lên rằng bạn không đơn độc."
+          effects: { happiness: 2, relations: 1 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+          odds:
+            - { when: "relations >= 60", mult: 1.5, why: "bạn có nhiều người sẵn lòng đứng ra" }
+        - weight: 2
+          bad: true
+          text: "Người quen nghe chuyện thì ngại, không ai dám ký. Bạn về nhà, thấy trống trải hơn cả lúc nhận giấy gọi."
+          effects: { happiness: -4, relations: -2 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+    - id: bribe
+      label: "Lo lót để vụ việc chìm đi"
+      when: "wealth >= 30 && (skills.deception >= 15 || underworld >= 15)"
+      outcomes:
+        - weight: 2
+          text: "Bạn trả một khoản tiền mà bạn không hề muốn trả. Hồ sơ bị rút êm, và bạn cay đắng nhận ra việc oan cũng có giá."
+          effects: { heat: 5, money: -0.4, happiness: -2 }
+          deeds: [bribery]
+          facts: { clear: [case, falsely_accused] }
+          odds:
+            - { when: "underworld >= 30", mult: 1.5, why: "bạn biết đúng người cần gặp" }
+        - weight: 2
+          bad: true
+          text: "Món tiền bị phát hiện, và từ người bị buộc oan bạn thành người đưa hối lộ. Phiên xử vẫn mở, nhưng chẳng còn ai tin bạn."
+          effects: { heat: 15, money: -0.4, happiness: -5, renown: -3 }
+          deeds: [bribery]
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+    - id: flee
+      label: "Bỏ trốn trước ngày xử"
+      when: "age >= 18"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi trong đêm với vài bộ quần áo và ít tiền. Ở nơi lạ, bạn học cách sống mà không dám nhắc tên mình."
+          effects: { heat: 10, happiness: -5, relations: -3 }
+          facts: { set: [on_the_run] }
+          plan: { event: trial_fugitive_false, in_years: 3 }
+          odds:
+            - { when: "skills.stealth >= 30", mult: 1.6, why: "bạn biết cách không để lại dấu vết" }
+            - { when: "relations >= 50", mult: 1.3, why: "có người sẵn sàng cho bạn chỗ trú" }
+        - weight: 2
+          bad: true
+          text: "Bạn bị chặn lại giữa đường và bị đưa về. Việc bỏ trốn bị xem như bằng chứng thêm, dù bạn chỉ muốn thoát khỏi nỗi oan."
+          effects: { heat: 10, happiness: -6, relations: -2 }
+          facts: { set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+
+- id: trial_fugitive
+  status: draft
+  title: "Những năm lẩn trốn"
+  text: "Đã mấy năm bạn sống dưới một cái tên mượn. Mỗi lần có tiếng chân lạ ngoài cửa, tim bạn lại thắt lại."
+  when: '!in_prison && facts.on_the_run && facts.case == "charged" && !facts.falsely_accused'
+  still: "facts.on_the_run"
+  scene: [night]
+  weight: 1
+  planned: true
+  choices:
+    - id: hide
+      label: "Tiếp tục lẩn trốn"
+      outcomes:
+        - weight: 2
+          text: "Thời gian trôi qua và hồ sơ của bạn nằm lại dưới đáy tủ, rồi bị xếp xó. Bạn không còn bị truy nã, nhưng thói quen nhìn quanh vẫn ở lại."
+          effects: { happiness: -2, relations: -2 }
+          facts: { clear: [on_the_run, case] }
+        - weight: 2
+          bad: true
+          text: "Một người quen cũ nhận ra bạn rồi báo cho người có trách nhiệm. Bạn bị bắt lại và đưa ra xét xử."
+          effects: { heat: 8, happiness: -5 }
+          facts: { clear: [on_the_run], set_values: { case: on_trial } }
+          plan: { event: trial_verdict, in_years: 1 }
+    - id: surrender
+      label: "Ra đầu thú"
+      outcomes:
+        - weight: 1
+          text: "Bạn tự mình bước vào cơ quan có trách nhiệm và đặt giấy tờ lên bàn. Việc ra đầu thú được ghi vào hồ sơ, và nhẹ nhõm lẫn sợ hãi đến cùng một lúc."
+          effects: { heat: -4, happiness: -1 }
+          facts: { clear: [on_the_run], set: [pleaded], set_values: { case: on_trial } }
+          plan: { event: trial_verdict, in_years: 1 }
+
+- id: trial_fugitive_false
+  status: draft
+  title: "Những năm lánh nạn"
+  text: "Đã mấy năm bạn sống xa nhà, tránh một lời buộc tội mà bạn chẳng gây ra. Ban đêm bạn vẫn tập nói lại sự thật trước một người xét xử không có thật."
+  when: '!in_prison && facts.on_the_run && facts.case == "charged" && facts.falsely_accused'
+  still: "facts.on_the_run"
+  scene: [night]
+  weight: 1
+  planned: true
+  sensitive: true
+  choices:
+    - id: hide
+      label: "Tiếp tục lánh đi"
+      outcomes:
+        - weight: 2
+          text: "Chuyện cũ chìm dần, và người từng buộc tội bạn không còn ở vị trí cũ. Bạn không còn bị truy nã, nhưng nỗi oan vẫn ở lại."
+          effects: { happiness: -2, relations: -2 }
+          facts: { clear: [on_the_run, case, falsely_accused] }
+        - weight: 2
+          bad: true
+          text: "Bạn bị tìm ra sau một lần báo cáo hộ khẩu. Bạn bị đưa về để xét xử, như chưa từng bỏ đi."
+          effects: { heat: 6, happiness: -6 }
+          facts: { clear: [on_the_run], set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+    - id: return
+      label: "Quay về trình diện"
+      outcomes:
+        - weight: 1
+          text: "Bạn tự trở về, mang theo mọi giấy tờ và lời chứng mình có thể gom được. Lần này bạn đối diện, chứ không còn chạy."
+          effects: { happiness: -1, relations: 1 }
+          facts: { clear: [on_the_run], set_values: { case: on_trial } }
+          plan: { event: trial_verdict_false, in_years: 1 }
+
+# --- The verdict ----------------------------------------------------------------------------------------------------------
+
+- id: trial_verdict
+  status: draft
+  title: "Bản án"
+  text: "Phòng xử im phăng phắc. Người chủ tọa đọc bản án, từng chữ rơi xuống sàn như viên đá."
+  when: '!in_prison && facts.case == "on_trial" && !facts.falsely_accused'
+  still: 'facts.case == "on_trial"'
+  scene: [day, throne]
+  weight: 1
+  planned: true
+  outcomes:
+    - weight: 3
+      text: "Hội đồng xét xử tuyên bạn vô tội. Bạn bước ra khỏi phòng xử, ánh nắng ngoài sân làm mắt bạn cay xè."
+      effects: { heat: -15, happiness: 8, renown: -1 }
+      facts: { set_values: { case: acquitted } }
+      plan: { event: trial_acquitted_after, in_years: 1 }
+      odds:
+        - { when: "facts.has_lawyer", mult: 2.0, why: "người bào chữa của bạn bẻ được lời buộc tội" }
+        - { when: "skills.persuasion >= 30", mult: 1.4, why: "bạn trả lời rõ ràng trước hội đồng" }
+        - { when: "wealth >= 60", mult: 1.3, why: "bạn có điều kiện chuẩn bị kỹ càng" }
+        - { when: "facts.pleaded", mult: 0.1, why: "bạn đã nhận tội từ trước" }
+        - { when: 'polity in ["ussr", "prc", "drv", "srv", "dprk"]', mult: 0.6, why: "tòa án ở đây hiếm khi tha bổng người bị truy tố" }
+    - weight: 2
+      bad: true
+      text: "Bạn bị phạt tiền và án treo. Bạn không phải vào tù, nhưng tờ án treo ấy sẽ đi theo bạn một thời gian dài."
+      effects: { heat: -10, happiness: -4, relations: -2, renown: -3, money: -0.3 }
+      facts: { set_values: { case: convicted } }
+    - weight: 3
+      bad: true
+      text: "Án tuyên dưới hai năm tù. Bạn bị dẫn đi ngay, chưa kịp nói với người thân câu nào."
+      effects: { heat: -20, happiness: -8, relations: -3, power: -8, renown: -3, money: -0.2 }
+      facts: { set: [in_prison], set_values: { sentence: short, case: convicted } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 1 }
+      odds:
+        - { when: "facts.pleaded", mult: 1.6, why: "bạn đã nhận tội nên được tính nhẹ" }
+        - { when: "facts.has_lawyer", mult: 0.8, why: "người bào chữa gỡ được vài điểm" }
+    - weight: 2
+      bad: true
+      text: "Án tuyên vài năm tù. Nghe xong, người bạn như rút hết sức lực, và ngoài kia chẳng ai kịp nói gì với bạn."
+      effects: { heat: -20, happiness: -12, relations: -4, power: -12, renown: -4, money: -0.4 }
+      facts: { set: [in_prison], set_values: { sentence: medium, case: convicted } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 3 }
+    - weight: 1
+      bad: true
+      text: "Án tuyên nhiều năm tù. Bạn nghe số năm mà tưởng mình nghe nhầm."
+      effects: { heat: -20, happiness: -16, relations: -6, power: -16, renown: -6, money: -0.6 }
+      facts: { set: [in_prison], set_values: { sentence: long, case: convicted } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 5 }
+      odds:
+        - { when: "heat >= 60", mult: 1.8, why: "hồ sơ của bạn đã có tiếng từ trước" }
+        - { when: "facts.pleaded", mult: 0.4, why: "bạn đã nhận tội nên được tính nhẹ" }
+        - { when: "facts.has_lawyer", mult: 0.7, why: "người bào chữa của bạn gỡ được vài điểm" }
+
+- id: trial_verdict_false
+  status: draft
+  title: "Bản án cho người bị buộc oan"
+  text: "Phòng xử im phăng phắc. Bạn nhìn từng gương mặt, hy vọng có ai đó nhìn lại, rồi người chủ tọa mở hồ sơ."
+  when: '!in_prison && facts.case == "on_trial" && facts.falsely_accused'
+  still: 'facts.case == "on_trial"'
+  scene: [day, throne]
+  weight: 1
+  planned: true
+  sensitive: true
+  outcomes:
+    - weight: 2
+      text: "Hội đồng xét xử thấy lời buộc tội không đứng vững và tuyên bạn vô tội. Bạn đứng yên một lúc lâu, như không dám tin điều mình vừa nghe."
+      effects: { heat: -10, happiness: 10, relations: 1 }
+      facts: { set_values: { case: acquitted } }
+      plan: { event: trial_acquitted_after, in_years: 1 }
+      odds:
+        - { when: "facts.has_lawyer", mult: 2.0, why: "người bào chữa của bạn chỉ ra những chỗ hở trong hồ sơ" }
+        - { when: "relations >= 50", mult: 1.4, why: "nhiều người lên tiếng bênh vực bạn" }
+        - { when: "skills.persuasion >= 30", mult: 1.3, why: "bạn nói rõ và mạch lạc trước hội đồng" }
+        - { when: 'polity in ["ussr", "prc", "drv", "srv", "dprk", "qing", "dai_nam", "empire_of_japan", "japanese_korea"]', mult: 0.4, why: "ở đây tòa án ít khi trái ý người buộc tội" }
+    - weight: 3
+      bad: true
+      text: "Dù lời buộc tội thiếu chứng cứ, án vẫn tuyên bạn có tội, mức nhẹ. Bạn biết mình bị kết án oan, và chẳng còn nơi nào để nói điều đó."
+      effects: { heat: -15, happiness: -12, relations: -3, power: -8, renown: -3, money: -0.2 }
+      facts: { set: [in_prison, wrongly_convicted], set_values: { sentence: short, case: convicted } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 1 }
+    - weight: 3
+      bad: true
+      text: "Bạn bị tuyên vài năm tù cho một việc mình không làm. Khi bị dẫn đi, bạn chỉ còn biết nhìn lại căn phòng xử đã hết người."
+      effects: { heat: -15, happiness: -16, relations: -4, power: -12, renown: -4, money: -0.4 }
+      facts: { set: [in_prison, wrongly_convicted], set_values: { sentence: medium, case: convicted } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 3 }
+    - weight: 1.5
+      bad: true
+      text: "Án tuyên nhiều năm tù, nặng hơn bạn tưởng tượng trong những đêm nghĩ tới điều tồi tệ nhất. Bạn cố nhớ từng gương mặt trong phòng, để một ngày nào đó còn kể lại."
+      effects: { heat: -15, happiness: -20, relations: -6, power: -16, renown: -6, money: -0.6 }
+      facts: { set: [in_prison, wrongly_convicted], set_values: { sentence: long, case: convicted } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 5 }
+      odds:
+        - { when: 'polity in ["ussr", "prc", "drv", "srv", "dprk", "qing", "dai_nam", "empire_of_japan", "japanese_korea"]', mult: 1.8, why: "ở đây tội danh chính trị thường bị xử rất nặng" }
+        - { when: "facts.has_lawyer", mult: 0.7, why: "người bào chữa của bạn gỡ được vài điểm" }
+
+# --- After the verdict -------------------------------------------------------------------------------------------------------
+
+- id: trial_acquitted_after
+  status: draft
+  title: "Sau ngày được tha"
+  text: "Tin bạn vô tội lan nhanh hơn bạn nghĩ. Có người sang chúc mừng, có người vẫn nhìn bạn bằng đôi mắt còn nghi ngại."
+  when: '!in_prison && facts.case == "acquitted"'
+  still: 'facts.case == "acquitted"'
+  scene: [day]
+  weight: 1
+  planned: true
+  choices:
+    - id: claim
+      label: "Đòi lại danh dự và những gì đã mất"
+      outcomes:
+        - weight: 2
+          text: "Bạn gửi đơn xin được xác nhận là vô tội bằng văn bản và đòi lại phần thiệt hại. Cuối cùng một tờ giấy xác nhận được gửi về."
+          effects: { happiness: 3, renown: 2, money: 0.1 }
+          facts: { clear: [case, has_lawyer, pleaded, falsely_accused] }
+          odds:
+            - { when: "power >= 40", mult: 1.4, why: "bạn có người chịu theo đuổi hồ sơ cùng bạn" }
+        - weight: 2
+          bad: true
+          text: "Đơn của bạn đi hết bàn này sang bàn khác, rồi bị gác lại. Bạn rút ra rằng được tha chưa chắc đã được trả lại gì."
+          effects: { happiness: -2 }
+          facts: { clear: [case, has_lawyer, pleaded, falsely_accused] }
+    - id: move_on
+      label: "Cố quên chuyện đó và sống tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn không theo đuổi chuyện đòi lại danh dự, mà chỉ muốn quay về đời thường. Lâu dần, chuyện cũ nhạt đi trong mắt người quen."
+          effects: { happiness: 3, health: 1 }
+          facts: { clear: [case, has_lawyer, pleaded, falsely_accused] }
+
+- id: trial_case_closed
+  status: draft
+  title: "Hồ sơ vụ án được đóng lại"
+  text: "Một người đưa bạn tờ giấy xác nhận đã chấp hành xong bản án. Tờ giấy mỏng, nhưng nó khép một chương dài trong cuộc đời bạn."
+  when: '!in_prison && facts.case == "convicted"'
+  scene: [day]
+  weight: 8
+  outcomes:
+    - weight: 1
+      text: "Bạn gấp tờ giấy vào chỗ kín nhất trong túi. Vụ án đến đây là hết, dù người ta sẽ còn nhớ nó rất lâu."
+      effects: { happiness: 2 }
+      facts: { clear: [case, has_lawyer, pleaded, falsely_accused] }
+
+- id: trial_case_lapsed
+  status: draft
+  title: "Vụ việc bị bỏ quên"
+  text: "Bạn chờ thêm tin mãi mà không thấy ai nhắc tới vụ việc. Dường như hồ sơ của bạn đã bị lãng quên giữa những chồng giấy khác."
+  when: '!in_prison && !facts.on_the_run && facts.case in ["charged", "on_trial", "appealing", "acquitted"] && fact_age.case >= 4'
+  scene: [day]
+  weight: 8
+  outcomes:
+    - weight: 1
+      text: "Thời hạn truy cứu đã qua và không ai còn nhắc đến vụ việc. Bạn thở ra một hơi dài, rồi tự dặn mình đừng quên bài học ấy."
+      effects: { happiness: 3, heat: -3 }
+      facts: { clear: [case, has_lawyer, pleaded, falsely_accused] }
+
+- id: trial_prison_petition
+  status: draft
+  title: "Lá đơn kêu oan"
+  text: "Trong buồng, bạn nghĩ mãi về bản án. Một người cùng buồng mách bạn rằng có thể viết đơn gửi lên cấp trên, nếu bạn còn đủ kiên nhẫn."
+  when: "in_prison && facts.wrongly_convicted"
+  scene: [day]
+  weight: 4
+  once: true
+  sensitive: true
+  choices:
+    - id: write
+      label: "Viết đơn kêu oan"
+      outcomes:
+        - weight: 2
+          text: "Bạn viết lại từng chi tiết của vụ việc bằng nét chữ nắn nót. Việc viết ra khiến lòng bạn nhẹ đi, dù chưa biết có ai đọc hay không."
+          effects: { happiness: 3 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Lá đơn bị giữ lại mà không có hồi âm. Bạn thấy mình nhỏ bé trước những bức tường dày."
+          effects: { happiness: -2 }
+    - id: wait
+      label: "Chịu đựng, chờ ngày ra"
+      outcomes:
+        - weight: 1
+          text: "Bạn quyết định tập trung giữ sức khỏe và chờ ngày ra. Nỗi oan vẫn ở đó, nhưng bạn học cách sống cùng nó."
+          effects: { health: 1, happiness: -1 }
+
+- id: trial_appeal
+  status: draft
+  title: "Cơ hội kháng cáo"
+  text: "Một người trong trại nhắc bạn rằng bản án vẫn còn thời hạn kháng cáo. Kháng cáo thì tốn thời gian và công sức, nhưng có thể đổi được số phận."
+  when: 'in_prison && facts.case == "convicted" && facts.sentence in ["medium", "long"] && fact_age.case >= 1 && fact_age.case <= 3'
+  scene: [day]
+  weight: 8
+  once: true
+  choices:
+    - id: appeal
+      label: "Làm đơn kháng cáo"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết đơn, nhờ người nhà gửi đi cùng chút giấy tờ. Từ đây đến lúc có hồi âm, bạn sống trong chờ đợi."
+          effects: { money: -0.1, happiness: 1 }
+          facts: { set_values: { case: appealing } }
+          plan: { event: trial_appeal_result, in_years: 1 }
+    - id: accept
+      label: "Chấp nhận bản án"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp tờ giấy lại, quyết định không kéo dài thêm. Có những cuộc chiến mà người ta chọn không đánh nữa."
+          effects: { happiness: -1 }
+
+- id: trial_appeal_result
+  status: draft
+  title: "Kết quả kháng cáo"
+  text: "Người phụ trách gọi bạn lên và đưa một tờ giấy. Bạn chưa dám đọc, tay đã run lên."
+  when: 'in_prison && facts.case == "appealing"'
+  still: 'facts.case == "appealing"'
+  scene: [day, throne]
+  weight: 1
+  planned: true
+  outcomes:
+    - weight: 1
+      text: "Hội đồng phúc thẩm hủy bản án. Cánh cổng mở ra sớm hơn bạn từng mơ, và trong lòng bạn chỉ còn một khoảng lặng thật lớn."
+      effects: { happiness: 14, health: 2, relations: 2, heat: -5 }
+      facts: { clear: [in_prison, sentence], set: [served_time], set_values: { case: acquitted } }
+      plan: { event: trial_acquitted_after, in_years: 1 }
+      odds:
+        - { when: "facts.has_lawyer", mult: 2.0, why: "người bào chữa của bạn tiếp tục theo vụ này" }
+        - { when: "facts.wrongly_convicted", mult: 2.0, why: "bản án vốn thiếu chứng cứ" }
+        - { when: "relations >= 50", mult: 1.3, why: "người nhà chạy giấy tờ cho bạn" }
+        - { when: 'polity in ["ussr", "prc", "drv", "srv", "dprk"]', mult: 0.5, why: "ở đây các bản án hiếm khi bị đổi" }
+    - weight: 2
+      text: "Hội đồng phúc thẩm giữ tội danh nhưng giảm mức án. Bạn đếm lại số ngày còn lại và thấy chúng bớt nặng nề hơn."
+      effects: { happiness: 5, health: 1 }
+      facts: { set_values: { sentence: short, case: convicted } }
+      plan: { event: prison_release, in_years: 1 }
+      odds:
+        - { when: "facts.has_lawyer", mult: 1.5, why: "người bào chữa của bạn tiếp tục theo vụ này" }
+    - weight: 3
+      bad: true
+      text: "Đơn kháng cáo bị bác và bản án được giữ nguyên. Bạn gấp tờ giấy lại, nhìn bức tường trước mặt rất lâu."
+      effects: { happiness: -6 }
+      facts: { set_values: { case: convicted } }
+
+- id: trial_rehabilitation
+  status: draft
+  title: "Đòi trả lại tiếng tốt"
+  text: "Từ ngày ra tù, bạn vẫn mang bản án đã tuyên oan. Có người nhắc rằng nếu muốn, bạn có thể gửi đơn xin xem xét lại hồ sơ."
+  when: "!in_prison && facts.wrongly_convicted && facts.served_time && age >= 18"
+  scene: [day]
+  weight: 4
+  once: true
+  sensitive: true
+  choices:
+    - id: petition
+      label: "Gửi đơn xin xem xét lại"
+      outcomes:
+        - weight: 2
+          text: "Sau nhiều lần nộp lại giấy tờ, bạn nhận được một văn bản xác nhận bản án trước đây đã bị xem xét lại. Bạn đọc đi đọc lại tên mình trên đó."
+          effects: { happiness: 6, renown: 2, relations: 1 }
+          odds:
+            - { when: "facts.has_lawyer", mult: 1.4, why: "bạn còn giữ được hồ sơ của người bào chữa" }
+            - { when: "power >= 40", mult: 1.3, why: "có người có tiếng nói đứng về phía bạn" }
+        - weight: 2
+          bad: true
+          text: "Đơn của bạn bị trả về với lý do hồ sơ cũ đã thất lạc. Bạn không còn chứng cứ nào trong tay, ngoài ký ức của mình."
+          effects: { happiness: -3 }
+    - id: let_go
+      label: "Để chuyện cũ lại phía sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn không gửi đơn, mà chỉ kể lại sự thật cho những người thân tin bạn. Với bạn, thế đã là đủ."
+          effects: { happiness: 2, relations: 1 }
+
+# --- Amnesties: defining years ----------------------------------------------------------------------------------------------
+
+- id: trial_amnesty_vietnam_1945
+  status: draft
+  title: "Lệnh ân xá mùa thu"
+  text: "Chính quyền mới vừa ra đời và tuyên bố nền độc lập. Giữa những lời hô vang ngoài kia, trong trại lan tin một đợt ân xá cho tù nhân."
+  when: 'in_prison && year == 1945 && territory startsWith "vietnam"'
+  scene: [day]
+  weight: 8
+  once: true
+  salience: major
+  outcomes:
+    - weight: 3
+      text: "Tên bạn nằm trong danh sách được thả. Bạn bước ra khỏi cổng giữa tiếng người nói cười, như đi vào một thế giới khác."
+      effects: { happiness: 10, health: 2, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: 'facts.sentence == "short"', mult: 1.5, why: "án của bạn vốn nhẹ" }
+        - { when: 'facts.sentence == "long"', mult: 0.6, why: "án của bạn nặng nên chưa thuộc diện đợt này" }
+    - weight: 2
+      bad: true
+      text: "Danh sách đọc xong mà không có tên bạn. Cánh cổng mở cho người khác, còn bạn đứng nhìn theo, tay nắm chặt song sắt."
+      effects: { happiness: -4 }
+
+- id: trial_amnesty_vietnam_1975
+  status: draft
+  title: "Cổng trại mở ngày chiến tranh kết thúc"
+  text: "Chiến sự chấm dứt, quyền cai quản đổi chủ chỉ sau một buổi sáng. Tiếng ồn ngoài kia nghe như đang chuyển vận một con thuyền khổng lồ."
+  when: 'in_prison && year == 1975 && territory startsWith "vietnam"'
+  scene: [day]
+  weight: 8
+  once: true
+  salience: major
+  outcomes:
+    - weight: 3
+      text: "Trong cảnh hỗn loạn, cổng trại mở ra cho nhiều tù nhân, trong đó có bạn. Bạn ra ngoài với ít đồ đạc và nhiều tâm trạng lẫn lộn."
+      effects: { happiness: 8, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: 'facts.sentence == "short"', mult: 1.4, why: "án của bạn vốn nhẹ" }
+    - weight: 2
+      bad: true
+      text: "Có người được thả, có người vẫn bị giữ, và bạn nằm trong số còn lại. Bạn phải chờ thêm một thời gian chưa rõ ngày ra."
+      effects: { happiness: -4 }
+
+- id: trial_amnesty_ussr_1953
+  status: draft
+  title: "Lệnh ân xá sau tang lễ"
+  text: "Người đứng đầu đất nước qua đời, và giữa những ngày để tang, người ta bàn tán về một đạo lệnh ân xá cho tù nhân."
+  when: 'in_prison && year == 1953 && polity == "ussr"'
+  scene: [day]
+  weight: 8
+  once: true
+  salience: major
+  outcomes:
+    - weight: 3
+      text: "Đạo lệnh ân xá bao gồm án của bạn. Bạn nhận giấy ra trại, rời cổng giữa trời lạnh buốt và gió xơ xác."
+      effects: { happiness: 10, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: 'facts.sentence == "short"', mult: 1.8, why: "đạo lệnh ưu tiên những án nhẹ" }
+        - { when: 'facts.sentence == "long"', mult: 0.3, why: "án nặng không thuộc diện của đạo lệnh" }
+    - weight: 2
+      bad: true
+      text: "Đạo lệnh không bao gồm án của bạn. Bạn nghe tin người này người kia ra về, còn mình vẫn ở lại."
+      effects: { happiness: -5 }
+
+- id: trial_amnesty_prc_1959
+  status: draft
+  title: "Đợt đặc xá mừng ngày lập nước"
+  text: "Nhân kỷ niệm mười năm lập nước, chính quyền công bố một đợt đặc xá cho những người được cho là đã cải tạo tốt."
+  when: 'in_prison && year == 1959 && polity == "prc"'
+  scene: [day]
+  weight: 8
+  once: true
+  salience: major
+  outcomes:
+    - weight: 2
+      text: "Tên bạn được nêu trong danh sách đặc xá, vì những năm cải tạo của bạn được ghi nhận. Bạn bước ra trong im lặng, ôm bọc đồ nhỏ."
+      effects: { happiness: 8, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: "skills.persuasion >= 30", mult: 1.3, why: "bạn trình bày thành khẩn trước người xét hồ sơ" }
+        - { when: 'facts.sentence == "short"', mult: 1.3, why: "án của bạn vốn nhẹ" }
+    - weight: 3
+      bad: true
+      text: "Danh sách đặc xá chỉ gồm một số ít người, và bạn không nằm trong đó. Bạn tiếp tục chờ ở trại."
+      effects: { happiness: -3 }
+
+- id: trial_amnesty_prc_1975
+  status: draft
+  title: "Đợt đặc xá cuối cùng"
+  text: "Người trong trại truyền tay nhau tin về một đợt đặc xá lớn, mà nhiều người cho là đợt cuối cùng cho một lớp tù nhân cũ."
+  when: 'in_prison && year == 1975 && polity == "prc"'
+  scene: [day]
+  weight: 8
+  once: true
+  salience: major
+  outcomes:
+    - weight: 2
+      text: "Bạn được gọi tên trong đợt đặc xá. Sau bao năm, bạn đi qua cổng trại mà không dám ngoái nhìn lại."
+      effects: { happiness: 8, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: 'facts.sentence == "short"', mult: 1.3, why: "án của bạn vốn nhẹ" }
+    - weight: 3
+      bad: true
+      text: "Đợt đặc xá không đến với bạn. Bạn nhìn theo những người ra về và tự nhủ phải giữ sức chờ thêm."
+      effects: { happiness: -3 }
+
+# --- Amnesties: other years and Territories --------------------------------------------------------------------------------
+
+- id: trial_amnesty_vietnam_1954
+  status: draft
+  title: "Tù nhân sau hiệp định đình chiến"
+  text: "Hiệp định đình chiến vừa được ký. Trong trại người ta bàn nhau chuyện trao trả và thả những người bị giam vì chiến sự."
+  when: 'in_prison && year >= 1954 && year <= 1955 && territory startsWith "vietnam"'
+  scene: [day]
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nằm trong số người được thả theo đợt trao trả. Bạn đi qua cổng, ngồi xuống bên đường, rồi phì cười không rõ vì sao."
+      effects: { happiness: 9, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: 'facts.sentence == "short"', mult: 1.4, why: "án của bạn vốn nhẹ" }
+        - { when: "heat >= 60", mult: 0.6, why: "hồ sơ của bạn đã có tiếng từ trước" }
+    - weight: 2
+      bad: true
+      text: "Vụ của bạn không thuộc những việc được nêu trong hiệp định. Bạn ở lại trại, nghe tin người khác ra về."
+      effects: { happiness: -4 }
+
+- id: trial_amnesty_vietnam_special_pardon
+  status: draft
+  title: "Đợt đặc xá nhân dịp lễ lớn"
+  text: "Nhân dịp Tết hoặc Quốc khánh, có quyết định đặc xá cho những người chấp hành án nghiêm túc. Trại xôn xao cả ngày."
+  when: 'in_prison && year >= 1976 && polity == "srv"'
+  scene: [day]
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Tên bạn nằm trong quyết định đặc xá. Bạn bước ra cổng đúng vào dịp cả nhà quây quần, và chợt thấy mình đã đi vắng quá lâu."
+      effects: { happiness: 9, health: 1, relations: 2, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: 'facts.sentence == "short"', mult: 1.4, why: "án của bạn vốn nhẹ" }
+        - { when: 'facts.sentence == "long"', mult: 0.6, why: "án của bạn nặng nên điều kiện khắt khe hơn" }
+    - weight: 2
+      bad: true
+      text: "Bạn chưa đủ điều kiện về thời gian chấp hành án để vào danh sách. Bạn ở lại trại và đếm tiếp những ngày còn lại."
+      effects: { happiness: -3 }
+
+- id: trial_amnesty_russia_anniversary
+  status: draft
+  title: "Đạo luật ân xá kỷ niệm"
+  text: "Nhân một kỷ niệm lớn của đất nước, cơ quan lập pháp thông qua một đạo luật ân xá. Trong trại, người ta nói về nó từ sáng đến tối."
+  when: 'in_prison && polity == "russian_federation" && year in [1995, 2000, 2015]'
+  scene: [day]
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Đạo luật gồm cả loại án của bạn. Giấy ra trại được làm trong vài ngày, nhanh đến mức bạn chưa kịp thu xếp tâm trạng."
+      effects: { happiness: 9, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: 'facts.sentence == "short"', mult: 1.6, why: "đạo luật ưu tiên những án nhẹ" }
+        - { when: 'facts.sentence == "long"', mult: 0.4, why: "án nặng thường không thuộc diện ân xá" }
+    - weight: 2
+      bad: true
+      text: "Đạo luật không bao gồm tội danh của bạn. Bạn đọc đi đọc lại điều khoản trong một tờ báo cũ, rồi tự gấp nó lại."
+      effects: { happiness: -3 }
+
+- id: trial_amnesty_japan_occupation
+  status: draft
+  title: "Lệnh của quân đội chiếm đóng"
+  text: "Quân đội Đồng Minh ra lệnh cho phía Nhật phải thả những người bị giam vì chính kiến. Trong nhà tù, người ta xì xào về những điều không ai dám nghĩ tới."
+  when: 'in_prison && territory == "japan" && year >= 1945 && year <= 1946'
+  scene: [day]
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn được xếp vào diện bị giam vì chính kiến và được thả. Ngoài cổng, một thế giới đổi khác đang chờ bạn."
+      effects: { happiness: 9, health: 1, relations: 1, heat: -8 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: "knowledge >= 55", mult: 1.4, why: "người ta ghi nhận bạn bị giam vì lời viết, lời nói" }
+    - weight: 3
+      bad: true
+      text: "Vụ của bạn không bị xem là chuyện chính kiến, nên bạn không nằm trong lệnh thả. Bạn vẫn ở lại trại."
+      effects: { happiness: -3 }
+
+- id: trial_amnesty_japan_new_state
+  status: draft
+  title: "Ân xá nhân ngày đất nước đổi thay"
+  text: "Nhân dịp ban hành hiến pháp mới và nhân dịp hiệp ước hòa bình, chính phủ công bố các đợt ân xá và giảm án. Tin ấy vào đến cả trại giam."
+  when: 'in_prison && territory == "japan" && year in [1946, 1952]'
+  scene: [day]
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn được giảm án, và vì chỉ còn ít thời gian nên được thả luôn. Bạn đi về phía nhà ga, chân vẫn cứ như muốn đếm bước."
+      effects: { happiness: 8, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: 'facts.sentence == "short"', mult: 1.5, why: "án của bạn vốn nhẹ" }
+        - { when: 'facts.sentence == "long"', mult: 0.5, why: "án nặng thì chỉ được giảm một phần" }
+    - weight: 2
+      bad: true
+      text: "Án của bạn được giảm một ít, nhưng chưa đủ để ra khỏi trại. Bạn đếm lại số ngày còn phải chờ."
+      effects: { happiness: -1 }
+
+- id: trial_amnesty_korea_pardon
+  status: draft
+  title: "Đặc xá của tổng thống"
+  text: "Nhân một ngày lễ lớn của đất nước, tổng thống ký lệnh đặc xá cho một số người. Danh sách được đọc trong trại sau bữa cơm chiều."
+  when: 'in_prison && polity == "rok"'
+  scene: [day]
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Tên bạn nằm trong danh sách đặc xá. Bạn về nhà vào đúng buổi sáng của ngày lễ, giữa tiếng pháo và tiếng người."
+      effects: { happiness: 8, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: "wealth >= 60", mult: 1.4, why: "bạn có điều kiện nhờ người bảo lãnh" }
+        - { when: 'facts.sentence == "short"', mult: 1.3, why: "án của bạn vốn nhẹ" }
+    - weight: 3
+      bad: true
+      text: "Danh sách năm nay gồm ít người, và bạn không nằm trong số đó. Bạn tự nhủ sẽ đợi đợt sau."
+      effects: { happiness: -3 }
+
+- id: trial_amnesty_india_remission
+  status: draft
+  title: "Giảm án nhân ngày lễ lớn"
+  text: "Nhân ngày lễ lớn của quốc gia, người ta xét giảm hạn tù cho những người chấp hành án đàng hoàng. Một viên chức đến gọi tên người này người kia."
+  when: 'in_prison && polity == "republic_of_india"'
+  scene: [day]
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn được giảm hạn tù vì những năm tháng cư xử đúng mực. Bạn nhận giấy ra cổng, đứng một lúc lâu để làm quen với tiếng xe cộ ngoài kia."
+      effects: { happiness: 8, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: 'facts.sentence == "short"', mult: 1.4, why: "án của bạn vốn nhẹ" }
+        - { when: "relations >= 50", mult: 1.2, why: "có người nhà đứng ra nộp đơn thay bạn" }
+    - weight: 3
+      bad: true
+      text: "Hồ sơ của bạn không được đưa vào đợt xét năm nay. Bạn chờ đợt sau, vì ở đây người ta quen chờ."
+      effects: { happiness: -3 }
+
+- id: trial_amnesty_clemency
+  status: draft
+  title: "Đơn xin ân giảm"
+  text: "Người đứng đầu cơ quan hành pháp xét một số hồ sơ xin ân giảm. Bạn từng viết đơn xin từ lâu, và đã gần quên nó."
+  when: 'in_prison && territory in ["usa", "uk"]'
+  scene: [day]
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1.5
+      text: "Đơn của bạn được chấp thuận. Một tờ giấy mỏng rút ngắn những ngày còn lại của bạn thành vài ngày, và bạn khó mà tin nổi."
+      effects: { happiness: 8, health: 1, relations: 1, heat: -5 }
+      facts: { clear: [in_prison, sentence, case, has_lawyer, pleaded], set: [served_time, amnestied] }
+      odds:
+        - { when: "facts.wrongly_convicted", mult: 2.0, why: "hồ sơ của bạn có nhiều chỗ còn nghi vấn" }
+        - { when: "relations >= 50", mult: 1.3, why: "nhiều người ký đơn ủng hộ bạn" }
+    - weight: 3
+      bad: true
+      text: "Đơn của bạn bị bác mà không có lời giải thích. Bạn đọc đi đọc lại hai dòng ngắn ngủi ấy và không thấy điều gì mới."
+      effects: { happiness: -3 }

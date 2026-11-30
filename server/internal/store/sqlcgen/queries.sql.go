@@ -117,6 +117,34 @@ func (q *Queries) CloseSoul(ctx context.Context, arg CloseSoulParams) error {
 	return err
 }
 
+const cohortChronicles = `-- name: CohortChronicles :many
+SELECT lives.chronicle FROM lives JOIN souls ON souls.id = lives.soul_id
+WHERE lives.status <> 'running' AND NOT souls.cohort_private AND lives.soul_id <> $1::uuid
+ORDER BY lives.closed_at DESC NULLS LAST
+LIMIT 5000
+`
+
+// The Cohort Chronicle: the Chronicles of other accounts' closed Souls that count, newest first (bounded).
+func (q *Queries) CohortChronicles(ctx context.Context, accountID uuid.UUID) ([]json.RawMessage, error) {
+	rows, err := q.db.Query(ctx, cohortChronicles, accountID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []json.RawMessage
+	for rows.Next() {
+		var chronicle json.RawMessage
+		if err := rows.Scan(&chronicle); err != nil {
+			return nil, err
+		}
+		items = append(items, chronicle)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const consumeOAuthAttempt = `-- name: ConsumeOAuthAttempt :one
 DELETE FROM oauth_attempts
 WHERE state_hash = $1 AND browser_hash = $2 AND provider = $3 AND expires_at > now()
@@ -376,6 +404,17 @@ func (q *Queries) GetAccountSession(ctx context.Context, tokenHash string) (GetA
 	return i, err
 }
 
+const getCohortPrivate = `-- name: GetCohortPrivate :one
+SELECT cohort_private FROM souls WHERE id = $1
+`
+
+func (q *Queries) GetCohortPrivate(ctx context.Context, id uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, getCohortPrivate, id)
+	var cohort_private bool
+	err := row.Scan(&cohort_private)
+	return cohort_private, err
+}
+
 const getLife = `-- name: GetLife :one
 SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments, lot_day, branch_of FROM lives WHERE id = $1 AND soul_id = $2
 `
@@ -453,7 +492,7 @@ const getOrCreateSoul = `-- name: GetOrCreateSoul :one
 INSERT INTO souls (token_hash) VALUES ($1)
 ON CONFLICT (token_hash) DO UPDATE SET token_hash = EXCLUDED.token_hash
 WHERE NOT souls.guest_retired
-RETURNING id, token_hash, created_at, guest_retired, merged_into
+RETURNING id, token_hash, created_at, guest_retired, merged_into, cohort_private
 `
 
 // A guest account is its device token: the same token reaches the same account.
@@ -466,6 +505,7 @@ func (q *Queries) GetOrCreateSoul(ctx context.Context, tokenHash string) (Soul, 
 		&i.CreatedAt,
 		&i.GuestRetired,
 		&i.MergedInto,
+		&i.CohortPrivate,
 	)
 	return i, err
 }
@@ -500,7 +540,7 @@ func (q *Queries) GetSharedSoul(ctx context.Context, keyHash string) (Life, erro
 }
 
 const getSoulByTokenHash = `-- name: GetSoulByTokenHash :one
-SELECT id, token_hash, created_at, guest_retired, merged_into FROM souls WHERE token_hash = $1 AND NOT guest_retired
+SELECT id, token_hash, created_at, guest_retired, merged_into, cohort_private FROM souls WHERE token_hash = $1 AND NOT guest_retired
 `
 
 func (q *Queries) GetSoulByTokenHash(ctx context.Context, tokenHash string) (Soul, error) {
@@ -512,6 +552,7 @@ func (q *Queries) GetSoulByTokenHash(ctx context.Context, tokenHash string) (Sou
 		&i.CreatedAt,
 		&i.GuestRetired,
 		&i.MergedInto,
+		&i.CohortPrivate,
 	)
 	return i, err
 }
@@ -751,6 +792,20 @@ type SetBranchOfParams struct {
 // A "what if" branch: the Soul it branched from (set once, right after CreateLife).
 func (q *Queries) SetBranchOf(ctx context.Context, arg SetBranchOfParams) error {
 	_, err := q.db.Exec(ctx, setBranchOf, arg.BranchOf, arg.ID)
+	return err
+}
+
+const setCohortPrivate = `-- name: SetCohortPrivate :exec
+UPDATE souls SET cohort_private = $1::boolean WHERE id = $2
+`
+
+type SetCohortPrivateParams struct {
+	Private bool
+	ID      uuid.UUID
+}
+
+func (q *Queries) SetCohortPrivate(ctx context.Context, arg SetCohortPrivateParams) error {
+	_, err := q.db.Exec(ctx, setCohortPrivate, arg.Private, arg.ID)
 	return err
 }
 

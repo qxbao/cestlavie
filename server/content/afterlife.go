@@ -109,6 +109,9 @@ type JudgmentEnv struct {
 	Deeds      map[string]int `expr:"deeds"` // count by Deed kind
 	Age        int            `expr:"age"`
 	DeathCause string         `expr:"death_cause"` // empty when there was no mortal death
+	// Facts are the ended Life's facts as cards read them (`facts.wrongly_convicted`): a court's wrong verdict can
+	// send the dead to the City of the Wrongly Dead. Empty for a Judgment outside a Life (Judge).
+	Facts map[string]any `expr:"facts"`
 	// Realm is the Realm Judgment chose; only Role entry conditions see it.
 	Realm string `expr:"realm"`
 }

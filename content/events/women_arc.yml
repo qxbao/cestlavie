@@ -1,0 +1,2194 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Women's lives (user decision 2026-11-30: a content wave plus one fact arc, no engine change). Every card needs
+# `sex == "female"` and an era guard where the custom held. Five groups: dowry and bride price (wa_dowry_*,
+# wa_bride_*), arranged marriage (wa_arr_*), widowhood (wa_wid_*), the arc of bans made playable (wa_ban_*: the facts
+# passing_as_man, ban_door, ban_exposed, ban_broken), and change over time (wa_chg_*: the vote, the marriage laws,
+# factories and offices, women's unions). Facts are declared at the end of content/facts.yml. Texts never imply the
+# sex of the partner; "chồng" and "vợ" appear only where `facts.married`, `alive.spouse` or `facts.widowed` guard
+# them. No sexual content, no graphic violence, suicide is never a choice. Every card is a draft: only a human approves.
+
+# --- 1. Dowry and bride price ----------------------------------------------------------------------------------------
+
+- id: wa_dowry_india_talk
+  status: draft
+  title: "Chuyện của hồi môn"
+  text: "Người mối đến nhà, lời lẽ nhã nhặn nhưng ý rất rõ: nhà trai muốn biết gia đình bạn sẽ chuẩn bị những gì. Vàng, đồ dùng trong nhà và một khoản tiền mặt cứ được nhắc đi nhắc lại. Cả nhà ngồi tính suốt nhiều đêm."
+  when: 'sex == "female" && territory == "india" && year <= 2005 && age >= 16 && age <= 30 && alive.spouse == 0 && alive.partner == 0 && !facts.married && !facts.refused_match && !facts.matchmade'
+  scene: [hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: pay
+      label: "Gia đình gom đủ theo lời đòi"
+      outcomes:
+        - weight: 4
+          text: "Gia đình bán bớt vàng, góp thêm từ họ hàng và lo đủ mọi thứ. Đám cưới được định ngày. Bạn gặp {partner} trong buổi ra mắt; người ấy lặng lẽ nhưng lễ độ."
+          effects: { money: -0.35, relations: 1 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 6 }
+          then: love_wedding
+        - weight: 2
+          bad: true
+          text: "Sát ngày cưới, nhà trai đòi thêm. Gia đình bạn đi vay để khỏi mất mặt. Đám cưới vẫn diễn ra với {partner}, nhưng món nợ theo bạn về nhà mới."
+          effects: { money: -0.5, happiness: -2 }
+          facts: { set: [married, dowry_debt] }
+          partner: { add: spouse, bond: -8 }
+          plan: { event: wa_dowry_debt_due, in_years: 3 }
+          then: love_wedding
+    - id: bargain
+      label: "Nhờ người lớn trong họ mặc cả cho bớt"
+      outcomes:
+        - weight: 3
+          text: "Một người cậu có tiếng nói đứng ra, bàn từng khoản một. Hai bên chịu lùi mỗi bên một bước. Bạn gặp {partner} khi mọi thứ đã yên."
+          effects: { money: -0.2, relations: 1 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 8 }
+          then: love_wedding
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.6, why: "bạn biết cách nói cho người ta nghe" }
+            - { when: "relations >= 50", mult: 1.4, why: "họ hàng nể trọng gia đình bạn" }
+        - weight: 2
+          bad: true
+          text: "Nhà trai không chịu bớt một đồng. Chuyện cưới hỏi dừng lại, người ta xì xào rằng nhà bạn không đủ sức lo."
+          effects: { relations: -3, happiness: -2 }
+    - id: refuse
+      label: "Nói thẳng bạn không muốn bị đem ra mặc cả"
+      outcomes:
+        - weight: 3
+          text: "Bạn nói bạn không muốn bước vào một nhà chỉ vì số vàng mang theo. Gia đình giận mấy ngày rồi chịu nghe. Mối này không thành."
+          effects: { relations: -3, happiness: 2 }
+          facts: { set: [refused_match] }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Lời từ chối khiến người lớn mất mặt với nhà mối. Có người trách bạn không biết thương gia đình."
+          effects: { relations: -6, happiness: -2 }
+          facts: { set: [refused_match] }
+
+- id: wa_dowry_india_later
+  status: draft
+  sensitive: true
+  title: "Khoản còn thiếu"
+  text: "Đám cưới đã qua một thời gian mà nhà chồng vẫn nhắc đến món hồi môn họ cho là còn thiếu. Lúc ăn cơm, lúc đi chợ, lời nhắc nào cũng nhẹ nhàng nhưng không dứt."
+  when: 'sex == "female" && territory == "india" && year <= 2010 && facts.married && alive.spouse > 0 && fact_age.married <= 6 && age <= 40'
+  scene: [hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: pay
+      label: "Xoay thêm một khoản cho yên chuyện"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhờ gia đình xoay thêm một khoản. Những lời nhắc thưa dần, nhưng bạn biết chúng chỉ ngủ yên chứ chưa mất hẳn."
+          effects: { money: -0.25, happiness: -1 }
+        - weight: 2
+          bad: true
+          text: "Khoản tiền được nhận như một điều hiển nhiên, và chẳng bao lâu họ lại nhắc đến khoản khác."
+          effects: { money: -0.3, happiness: -3 }
+          odds:
+            - { when: "facts.dowry_debt", mult: 1.6, why: "gia đình bạn còn đang mang nợ vì đám cưới" }
+    - id: spouse
+      label: "Nói chuyện thẳng với người bạn đời"
+      outcomes:
+        - weight: 3
+          text: "Người bạn đời im lặng một lúc rồi nói sẽ tự đứng ra với gia đình mình. Những lời nhắc dịu hẳn đi."
+          effects: { happiness: 2 }
+          partner: { bond: 6 }
+          odds:
+            - { when: "bond >= 60", mult: 2, why: "hai người vốn đã gắn bó với nhau" }
+            - { when: "bond < 30", mult: 0.4, why: "giữa hai người còn nhiều khoảng cách" }
+        - weight: 2
+          bad: true
+          text: "Người bạn đời né tránh, bảo đó là chuyện của người lớn. Bạn nhận ra mình phải tự lo."
+          effects: { happiness: -2 }
+          partner: { bond: -6 }
+    - id: group
+      label: "Tìm đến một nhóm phụ nữ biết luật"
+      when: "year >= 1975"
+      outcomes:
+        - weight: 3
+          text: "Các chị trong nhóm chỉ cho bạn biết luật đã cấm đòi của hồi môn và cách ghi lại từng lời đòi. Biết mình có chỗ dựa, bạn đứng thẳng hơn khi nói chuyện với nhà chồng."
+          effects: { relations: 2, happiness: 2, knowledge: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Nhà chồng nghe tin bạn đi gặp người ngoài thì lạnh nhạt hẳn. Bạn vẫn có thêm hiểu biết, nhưng nhà cửa bớt ấm."
+          effects: { relations: -3, knowledge: 1 }
+    - id: home
+      label: "Về nhà mẹ đẻ ít hôm cho nguôi"
+      outcomes:
+        - weight: 1
+          text: "Về nhà cũ vài hôm, bạn được ăn bữa cơm không ai nhắc đến tiền. Khi trở lại, câu chuyện đã bớt nặng hơn."
+          effects: { happiness: 1, relations: -1 }
+
+- id: wa_dowry_debt_due
+  status: draft
+  title: "Món nợ đám cưới"
+  text: "Hạn trả món nợ vay để lo của hồi môn đã đến. Người cho vay không làm khó, nhưng sổ sách thì không chịu im."
+  when: 'sex == "female" && facts.dowry_debt'
+  still: 'facts.dowry_debt'
+  scene: [ledger]
+  weight: 1
+  planned: true
+  choices:
+    - id: work
+      label: "Làm thêm việc để trả dần"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận thêm việc may vá, giặt giũ, bán hàng nhỏ. Mỗi mùa trôi qua, sổ nợ mỏng đi một ít, và lưng bạn mỏi đi nhiều hơn."
+          effects: { money: 0.1, health: -1 }
+          facts: { clear: [dowry_debt] }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Làm mãi mà tiền công không đủ trả lãi. Bạn kiệt sức nhưng nợ vẫn còn một khúc."
+          effects: { health: -2, happiness: -2 }
+          plan: { event: wa_dowry_debt_due, in_years: 2 }
+    - id: sell
+      label: "Bán món trang sức giữ riêng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đem bán món trang sức nhỏ mình giữ riêng từ ngày cưới. Nợ được trả hết, người cho vay gật đầu một cái. Bạn thấy nhẹ và hơi tiếc."
+          effects: { money: -0.1, happiness: 1 }
+          facts: { clear: [dowry_debt] }
+    - id: family
+      label: "Nhờ gia đình hai bên chung tay"
+      outcomes:
+        - weight: 2
+          text: "Hai nhà ngồi lại, mỗi bên chịu một phần. Chuyện nợ nần hóa thành chuyện chung, và không ai còn đem nó ra làm lời trách."
+          effects: { relations: 2 }
+          facts: { clear: [dowry_debt] }
+        - weight: 1
+          bad: true
+          text: "Hai nhà đẩy trách nhiệm cho nhau. Cuối cùng bạn tự gánh phần lớn, và nhớ rất lâu ai đã quay mặt đi."
+          effects: { relations: -3, money: -0.15 }
+          facts: { clear: [dowry_debt] }
+
+- id: wa_bride_price_china
+  status: draft
+  title: "Sính lễ nhà trai gửi sang"
+  text: "Người mai mối khiêng lễ vật nhà trai đến: bạc, vải, thịt và bánh. Trong nhà, người lớn lặng lẽ tính xem số bạc ấy có thể giúp một người em lo việc cưới hay trả nợ ruộng. Chưa ai hỏi ý bạn."
+  when: 'sex == "female" && territory == "china" && (year < 1950 || (residence == "rural" && year < 1955)) && age >= 16 && age <= 28 && alive.spouse == 0 && alive.partner == 0 && !facts.married && !facts.refused_match && !facts.matchmade'
+  scene: [hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận lời, để gia đình định ngày"
+      outcomes:
+        - weight: 3
+          text: "Sính lễ được nhận, hai bên chọn ngày lành. Bạn gặp {partner} trong buổi ra mắt; người ấy chăm chỉ và ít lời."
+          effects: { relations: 1 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 4 }
+          then: love_wedding
+        - weight: 2
+          bad: true
+          text: "Số bạc đã được chia theo ý người lớn trước khi bạn kịp nói gì. Bạn về nhà mới với cảm giác mình là một món đã được trả giá."
+          effects: { happiness: -2 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -10 }
+          then: love_wedding
+    - id: share
+      label: "Xin giữ lại một phần làm của riêng"
+      outcomes:
+        - weight: 3
+          text: "Bạn thưa rằng một phần sính lễ nên đi theo bạn về nhà mới, để sau này còn có chỗ dựa. Người lớn lưỡng lự rồi gật đầu. Bạn gặp {partner} với một chiếc hộp nhỏ của riêng mình."
+          effects: { money: 0.1, relations: 1 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 6 }
+          then: love_wedding
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.7, why: "bạn nói có lý và có lễ" }
+        - weight: 2
+          bad: true
+          text: "Lời xin của bạn bị gạt đi như chuyện con gái không nên bàn. Gia đình trách bạn tham lễ."
+          effects: { relations: -3, happiness: -2 }
+    - id: refuse
+      label: "Từ chối, không để mình bị mua bán"
+      outcomes:
+        - weight: 2
+          text: "Bạn nói mình không muốn được trao đi như vật đổi vật. Cả nhà sững sờ, rồi sính lễ được trả lại. Chuyện này mang tiếng cho bạn một thời gian."
+          effects: { relations: -5, happiness: 1 }
+          facts: { set: [refused_match] }
+        - weight: 1
+          bad: true
+          text: "Nhà trai cho là bị xúc phạm, tin lan khắp vùng. Người ta bảo bạn kén chọn và bất hiếu."
+          effects: { relations: -9, happiness: -3 }
+          facts: { set: [refused_match] }
+
+- id: wa_bride_price_vn
+  status: draft
+  title: "Nhà gái thách cưới"
+  text: "Nhà trai đã sang chơi, trầu cau để trên khay. Tới lượt nhà bạn nói điều kiện: bao nhiêu tiền cheo, bao nhiêu mâm, con lợn, chum rượu. Họ hàng xúm vào bàn tán, ai cũng có ý riêng."
+  when: 'sex == "female" && territory startsWith "vietnam" && (year < 1960 || (residence == "rural" && year < 1975)) && age >= 16 && age <= 28 && alive.spouse == 0 && alive.partner == 0 && !facts.married && !facts.refused_match && !facts.matchmade'
+  scene: [hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: keep
+      label: "Giữ đúng lệ thách cưới của làng"
+      outcomes:
+        - weight: 3
+          text: "Nhà trai chịu đủ lễ, hai nhà ăn trầu ăn cau trước họ hàng. Làng khen nhà bạn biết giữ nếp. Bạn gặp {partner} khi việc đã định."
+          effects: { relations: 2, money: 0.05 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 6 }
+          then: love_wedding
+        - weight: 2
+          bad: true
+          text: "Nhà trai tha hồ kêu nghèo, còn nhà bạn kiên quyết giữ lệ. Hai bên vẫn cưới, nhưng mãi sau người ta còn nhắc chuyện đó với nhau."
+          effects: { relations: -1, happiness: -1 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -6 }
+          then: love_wedding
+    - id: lower
+      label: "Xin bớt cho nhà trai vì họ còn khó khăn"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhờ người lớn nói bớt thách cưới, nhà trai cảm kích thấy rõ. Việc cưới nhẹ gánh cho cả hai nhà. Bạn gặp {partner} với tấm lòng thanh thản."
+          effects: { relations: 2, happiness: 2 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 10 }
+          then: love_wedding
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: "bạn khéo nói nên người lớn nghe theo" }
+        - weight: 1
+          bad: true
+          text: "Họ hàng cho rằng hạ lệ là hạ giá bạn. Có người nói ra nói vào, bạn đành chịu tiếng."
+          effects: { relations: -3, happiness: -1 }
+    - id: refuse
+      label: "Không muốn việc cưới thành chuyện mặc cả"
+      outcomes:
+        - weight: 2
+          text: "Bạn nói bạn không muốn đời mình thành cuộc mặc cả. Người lớn trách bạn không hiểu lề lối, nhưng cuộc mối dừng lại."
+          effects: { relations: -4, happiness: 1 }
+          facts: { set: [refused_match] }
+
+- id: wa_dowry_korea
+  status: draft
+  title: "Hòm lễ vật và đồ hồi môn"
+  text: "Nhà trai gửi sang một hòm lễ vật, nhà bạn phải đáp lại bằng chăn, áo, vải vóc và vài món đồ dùng. Bà con quanh xóm xem của hồi môn như xem gia phong của nhà bạn."
+  when: 'sex == "female" && territory in ["korea_north", "korea_south"] && year < 1960 && age >= 16 && age <= 28 && alive.spouse == 0 && alive.partner == 0 && !facts.married && !facts.refused_match && !facts.matchmade'
+  scene: [hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: sew
+      label: "Tự tay may chăn áo mang theo"
+      outcomes:
+        - weight: 3
+          text: "Nhiều đêm bạn ngồi may bên đèn. Mọi người khen đường kim mũi chỉ, và bạn mang theo cả một khoảng lặng rất riêng về nhà mới. Bạn gặp {partner} khi lễ đã xong."
+          effects: { relations: 2 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 7 }
+          then: love_wedding
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn may xong thì nhà trai chê thiếu một vài món. Bạn mang lời chê đó theo vào nhà mới."
+          effects: { happiness: -2 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -5 }
+          then: love_wedding
+    - id: aunt
+      label: "Nhờ người cô giúp một phần"
+      outcomes:
+        - weight: 2
+          text: "Người cô góp thêm vải và đồ đồng, nhắc bạn rằng của hồi môn rồi sẽ là chỗ dựa trong nhà người ta. Việc cưới êm xuôi. Bạn gặp {partner} trong buổi chào hỏi."
+          effects: { relations: 1, money: -0.1 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 5 }
+          then: love_wedding
+    - id: delay
+      label: "Xin hoãn để học thêm nghề"
+      outcomes:
+        - weight: 2
+          text: "Bạn xin hoãn đến mùa sau để học thêm nghề may. Người lớn miễn cưỡng đồng ý, và bạn có thêm một tấm vốn trong tay."
+          effects: { knowledge: 1, relations: -1 }
+          skills: { craft: 2 }
+        - weight: 1
+          bad: true
+          text: "Lời xin hoãn bị coi như chống lại gia đình. Nhà trai đổi ý, mối bị bỏ ngang."
+          effects: { relations: -4, happiness: -2 }
+          facts: { set: [refused_match] }
+
+- id: wa_dowry_europe
+  status: draft
+  title: "Hòm của hồi môn"
+  text: "Nhiều năm nay bạn để dành từng đồng tiền công, từng tấm khăn trải bàn, từng cuộn vải vào chiếc hòm cho ngày cưới. Nhà người ta cần biết bạn mang theo bao nhiêu thì mới chịu hỏi đến."
+  when: 'sex == "female" && age >= 17 && age <= 30 && ((territory in ["uk", "usa"] && year < 1900) || (territory == "france" && year < 1930) || (territory == "russia" && year < 1917)) && alive.spouse == 0 && alive.partner == 0 && !facts.married && !facts.refused_match && !facts.matchmade'
+  scene: [hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: marry
+      label: "Mang hòm đồ về nhà người ta"
+      outcomes:
+        - weight: 3
+          text: "Chiếc hòm đủ đầy khiến hai gia đình hài lòng. Hôn lễ được định, và bạn gặp {partner} với cảm giác mình có chỗ đứng."
+          effects: { money: -0.15, relations: 1 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 6 }
+          then: love_wedding
+        - weight: 2
+          bad: true
+          text: "Của hồi môn của bạn bị chê là mỏng, và bạn bước vào hôn lễ với {partner} mà thấy mình luôn như đang mắc nợ."
+          effects: { happiness: -2 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -7 }
+          then: love_wedding
+    - id: school
+      label: "Dùng số tiền ấy học một nghề"
+      outcomes:
+        - weight: 3
+          text: "Bạn quyết đem tiền để dành đóng học phí một nghề có thể nuôi sống mình. Người quen bảo bạn dại, nhưng bạn có một tấm bằng và một đôi bàn tay làm ra tiền."
+          effects: { money: -0.12, knowledge: 3, relations: -1 }
+          skills: { scholarship: 1, craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Nghề học dở dang vì tiền hết sớm. Bạn có thêm hiểu biết nhưng ít thêm chỗ dựa."
+          effects: { money: -0.12, knowledge: 1, happiness: -1 }
+    - id: patron
+      label: "Nhờ một người bảo trợ đứng ra giúp"
+      outcomes:
+        - weight: 2
+          text: "Một bà chủ cũ nhận đỡ đầu và góp thêm vào hòm đồ. Bạn mang theo cả lời giới thiệu tốt."
+          effects: { relations: 3 }
+          odds:
+            - { when: "relations >= 40", mult: 1.5, why: "bạn được nhiều người quý mến" }
+        - weight: 1
+          text: "Người bảo trợ nhận giúp nhưng kèm điều kiện làm việc thêm ba năm. Bạn đồng ý, vì cũng chưa vội."
+          effects: { money: 0.06, happiness: -1 }
+
+- id: wa_match_broken_dowry
+  status: draft
+  title: "Mối đã gần xong lại đổ"
+  text: "Mọi việc đã gần xong thì nhà trai đổi ý: của hồi môn không như họ mong. Tin lan nhanh hơn người đưa lời. Có người thương hại, có người thì thầm nhà bạn không đủ sức lo."
+  when: 'sex == "female" && age >= 18 && age <= 32 && alive.spouse == 0 && alive.partner == 0 && !facts.married && ((territory == "india" && year <= 2005) || (territory == "china" && year < 1950) || (territory startsWith "vietnam" && year < 1960) || (territory in ["korea_north", "korea_south"] && year < 1960) || (territory in ["uk", "usa"] && year < 1900) || (territory == "france" && year < 1930) || (territory == "russia" && year < 1917))'
+  scene: [hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: head
+      label: "Giữ đầu ngẩng cao, không giải thích"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi chợ, đi lễ như mọi khi. Những ánh nhìn cứ nhìn, rồi cũng chán. Sau chuyện này bạn thấy mình bớt sợ lời người ta."
+          effects: { happiness: 1, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Mỗi lần ra khỏi nhà bạn đều nghe một câu thì thầm. Lòng tự trọng giữ được, nhưng giấc ngủ thì không."
+          effects: { happiness: -3 }
+    - id: another
+      label: "Nhờ người mối tìm cho một nhà khác"
+      outcomes:
+        - weight: 2
+          text: "Người mối biết một nhà không quá câu nệ của cải. Mọi việc chưa định nhưng bạn thấy mình được trông thấy lại."
+          effects: { relations: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Mối thứ hai nghe tiếng chuyện cũ nên cũng chần chừ. Bạn đành chờ thêm."
+          effects: { happiness: -2 }
+    - id: work
+      label: "Dồn sức vào việc làm và học hỏi"
+      outcomes:
+        - weight: 2
+          text: "Bạn ôm lấy việc làm, đi sớm về muộn và tập đọc sách mua lại. Một năm sau, người ta bàn đến bạn bằng một giọng khác."
+          effects: { money: 0.08, knowledge: 2, relations: 1 }
+          skills: { commerce: 1 }
+
+# --- 2. Arranged marriage -------------------------------------------------------------------------------------------
+
+- id: wa_arr_inlaws_household
+  status: draft
+  title: "Về sống với nhà chồng"
+  text: "Bạn về sống chung với gia đình nhà chồng. Người lớn trong nhà quen sắp việc từ tờ mờ sáng, còn bạn là người mới, phải học theo nếp của họ: ai ngồi đâu, ai ăn trước, ai được nói."
+  when: 'sex == "female" && facts.married && alive.spouse > 0 && fact_age.married <= 2 && age <= 35 && ((territory == "china" && year < 1955) || (territory startsWith "vietnam" && (year < 1960 || (residence == "rural" && year < 1975))) || (territory == "india" && year < 1990) || (territory in ["korea_north", "korea_south"] && year < 1965) || (territory == "japan" && year < 1950))'
+  scene: [hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: patient
+      label: "Nhẫn nại học nếp nhà"
+      outcomes:
+        - weight: 3
+          text: "Bạn làm việc lặng lẽ, học cách nấu món họ thích và cách gọi từng người cho đúng. Qua một mùa, người lớn bắt đầu để bạn tự lo bếp nước."
+          effects: { relations: 2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Làm bao nhiêu cũng bị cho là chưa đủ. Bạn học được cách im lặng, và mất đi chút gì đó của mình."
+          effects: { happiness: -3 }
+    - id: speak
+      label: "Khéo léo xin đổi một vài việc"
+      outcomes:
+        - weight: 3
+          text: "Bạn chọn lúc họ vui để đề nghị chia việc khác đi. Người lớn ngạc nhiên rồi chịu thử. Nhà bớt một điều bực dọc."
+          effects: { happiness: 2, relations: 1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.6, why: "bạn nói có lý và biết lựa lời" }
+        - weight: 2
+          bad: true
+          text: "Lời đề nghị bị cho là con dâu mới đã đòi quyền. Bạn nhận lấy cái nhìn lạnh lùng suốt mấy tuần."
+          effects: { relations: -3, happiness: -2 }
+    - id: spouse
+      label: "Nhờ người bạn đời đứng ra nói giúp"
+      outcomes:
+        - weight: 3
+          text: "Người bạn đời nói với gia đình rằng bạn cần được chia sức. Chuyện được xếp lại, và hai người cảm thấy mình đứng cùng một phía."
+          effects: { happiness: 2 }
+          partner: { bond: 6 }
+          odds:
+            - { when: "bond >= 50", mult: 1.8, why: "người bạn đời quý trọng bạn" }
+        - weight: 2
+          bad: true
+          text: "Người bạn đời ngại làm phật lòng người lớn trong nhà nên không dám nói. Bạn hiểu mình phải tự lo."
+          effects: { happiness: -2 }
+          partner: { bond: -5 }
+    - id: apart
+      label: "Xin ra ở riêng"
+      outcomes:
+        - weight: 2
+          text: "Hai người dựng được một căn nhà nhỏ, gần nhà lớn đủ để về ăn giỗ. Không còn ai sắp chỗ ngồi cho bạn nữa."
+          effects: { money: -0.2, happiness: 3, relations: -1 }
+          partner: { bond: 4 }
+        - weight: 2
+          bad: true
+          text: "Lời xin ở riêng bị xem là bất hiếu. Cả nhà giận, và bạn là người bị trách nhiều nhất."
+          effects: { relations: -6, happiness: -2 }
+
+- id: wa_arr_first_meeting
+  status: draft
+  title: "Buổi gặp mặt người đã được chọn"
+  text: "Gia đình đã nhắm cho bạn một người, nhưng bạn xin thêm thời gian. Nay hai nhà hẹn buổi gặp mặt, có người mối ngồi giữa và ai cũng chờ bạn mở lời."
+  when: 'sex == "female" && facts.matchmade && !facts.refused_match && alive.spouse == 0 && alive.partner == 0 && age >= 16 && age <= 34 && ((territory == "china" && year < 1955) || (territory startsWith "vietnam" && (year < 1960 || (residence == "rural" && year < 1975))) || (territory == "india" && year < 1990) || (territory in ["korea_north", "korea_south"] && year < 1965) || (territory == "japan" && year < 1950))'
+  scene: [hearth]
+  weight: 6
+  once: true
+  choices:
+    - id: talk
+      label: "Xin được nói chuyện riêng một lúc"
+      outcomes:
+        - weight: 3
+          text: "Hai người ra ngồi bên hiên, ngập ngừng hỏi nhau mấy điều nhỏ. {partner} hóa ra khá biết lắng nghe. Bạn gật đầu, lần này bằng ý mình."
+          effects: { happiness: 2 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 10 }
+          then: love_wedding
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: "bạn biết gợi chuyện cho người ta cởi mở" }
+        - weight: 2
+          bad: true
+          text: "Cuộc nói chuyện gượng gạo và ngắn ngủi. Hai người chẳng tìm được điều gì chung, nhưng gia đình đã trót hẹn nên mọi việc vẫn tiến."
+          effects: { happiness: -2 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -6 }
+          then: love_wedding
+    - id: wait
+      label: "Xin gia đình cho thêm một năm"
+      outcomes:
+        - weight: 2
+          text: "Người lớn thở dài nhưng đồng ý chờ thêm, nhắc rằng lần này chớ xin nữa."
+          effects: { relations: -2 }
+          plan: { event: love_arranged_again, in_years: 1 }
+    - id: accept
+      label: "Lặng lẽ nhận lời"
+      outcomes:
+        - weight: 3
+          text: "Bạn gật đầu cho xong. Mọi người nhẹ nhõm, và {partner} cũng chỉ cúi đầu đáp lại. Cả hai bước vào chuyện cưới như hai người cùng nhận một việc được giao."
+          effects: { relations: 2 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 3 }
+          then: love_wedding
+
+- id: wa_arr_resist
+  status: draft
+  title: "Bạn chưa muốn lấy chồng"
+  text: "Gia đình đã nhận lễ vật của một nhà tử tế, chuyện coi như xong. Bạn lại nghĩ mình còn nhiều điều muốn làm trước khi vào một nhà nào đó. Ngày định đang đến gần."
+  when: 'sex == "female" && age >= 16 && age <= 27 && alive.spouse == 0 && alive.partner == 0 && !facts.married && !facts.refused_match && ((territory == "china" && year < 1950) || (territory startsWith "vietnam" && (year < 1960 || (residence == "rural" && year < 1975))) || (territory == "india" && year < 1990) || (territory in ["korea_north", "korea_south"] && year < 1960) || (territory == "japan" && year < 1945))'
+  scene: [hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: aunt
+      label: "Trốn sang nhà người dì ở thị trấn"
+      outcomes:
+        - weight: 2
+          text: "Bạn lặng lẽ đi trong đêm, tới nhà người dì. Dì cho bạn ở và tìm việc nhẹ. Gia đình giận nhưng nhà trai chịu chờ."
+          effects: { relations: -4, happiness: 1, money: 0.04 }
+          facts: { set: [refused_match] }
+          skills: { stealth: 1 }
+        - weight: 2
+          bad: true
+          text: "Người nhà tìm ra bạn chỉ sau ba ngày. Bạn bị đưa về trong lặng im, và sau đó ai cũng nhìn bạn chặt hơn."
+          effects: { relations: -6, happiness: -3 }
+    - id: bargain
+      label: "Xin làm thêm vài năm rồi mới tính"
+      outcomes:
+        - weight: 3
+          text: "Bạn bày tỏ rằng mình muốn gom thêm vốn cho gia đình trước khi đi lấy chồng. Người lớn nghĩ đến số tiền ấy, rồi gật đầu. Bạn có thêm vài năm của riêng mình."
+          effects: { money: 0.06, happiness: 2 }
+          facts: { set: [refused_match] }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.6, why: "bạn biết đưa ra điều người lớn muốn nghe" }
+        - weight: 2
+          bad: true
+          text: "Người lớn không nghe: lời bạn bị cho là cớ để chối. Chuyện cưới vẫn tiến hành, nhưng ai cũng biết bạn không vui."
+          effects: { happiness: -3 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -12 }
+          then: love_wedding
+    - id: comply
+      label: "Nghe theo, không chống lại"
+      outcomes:
+        - weight: 3
+          text: "Bạn quyết định không làm gia đình thêm mất mặt. Ngày cưới đến, bạn bước vào đó với nỗi buồn lặng và hy vọng nhỏ về {partner}."
+          effects: { relations: 2, happiness: -1 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: 2 }
+          then: love_wedding
+
+- id: wa_arr_elope
+  status: draft
+  title: "Hai nhà không thuận"
+  text: "Bạn đã có người trong lòng, nhưng gia đình hai bên không ai gật đầu: chê nghèo, chê khác họ, hoặc đã hứa với nhà khác. Người ấy hỏi nhỏ bạn có dám đi cùng không."
+  when: 'sex == "female" && facts.dating && alive.partner > 0 && alive.spouse == 0 && age >= 16 && age <= 30 && ((territory == "china" && year < 1955) || (territory startsWith "vietnam" && (year < 1960 || (residence == "rural" && year < 1975))) || (territory == "india" && year < 1990) || (territory in ["korea_north", "korea_south"] && year < 1965) || (territory == "japan" && year < 1950))'
+  still: 'alive.partner > 0 && alive.spouse == 0'
+  scene: [hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: elope
+      label: "Bỏ đi cùng nhau"
+      outcomes:
+        - weight: 3
+          text: "Hai người rời làng trong một đêm. Bên kia sông, người quen giúp một chỗ ở nhỏ. Hai nhà giận nhiều tháng, nhưng bạn tự chọn đời mình."
+          effects: { happiness: 3, relations: -8, money: -0.1 }
+          facts: { set: [married], clear: [dating] }
+          partner: { promote: true }
+          then: love_wedding
+        - weight: 2
+          bad: true
+          text: "Gia đình cắt đứt với bạn. Hai người đủ ăn, nhưng ngày giỗ, ngày tết nhà nào cũng vắng một bóng người."
+          effects: { happiness: -1, relations: -14 }
+          facts: { set: [married], clear: [dating] }
+          partner: { promote: true }
+          then: love_wedding
+    - id: persuade
+      label: "Kiên nhẫn thuyết phục hai nhà"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhờ người có vai vế trong họ nói giúp, kể từng điều tốt của người ấy. Sau nhiều tháng, hai nhà chịu gặp nhau. Cưới xin không linh đình nhưng đàng hoàng."
+          effects: { happiness: 3, relations: 1 }
+          facts: { set: [married], clear: [dating] }
+          partner: { promote: true }
+          then: love_wedding
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.7, why: "bạn nói khéo và bền bỉ" }
+            - { when: "relations >= 50", mult: 1.4, why: "nhiều người trong họ chịu nghe bạn" }
+        - weight: 3
+          bad: true
+          text: "Hai nhà không chịu nhượng. Người ấy dần xa bạn, như sợi chỉ đứt ở cuối đường kim."
+          effects: { happiness: -4, relations: -2 }
+          facts: { clear: [dating] }
+          partner: { end: true }
+    - id: part
+      label: "Chia tay, nghe theo gia đình"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói lời chia tay. Người ấy hiểu, không trách. Bạn đóng cửa lòng lại và giữ chuyện này cho riêng mình."
+          effects: { happiness: -3, relations: 1 }
+          facts: { clear: [dating] }
+          partner: { end: true }
+
+- id: wa_arr_second_wife
+  status: draft
+  sensitive: true
+  title: "Thêm một người trong nhà"
+  text: "Người bạn đời nói gia đình muốn có thêm người nối dõi, nên sẽ đón thêm một người nữa về nhà. Việc thường thấy quanh vùng, và luật chưa cấm, nhưng nó vẫn khiến bạn lặng người."
+  when: 'sex == "female" && facts.married && alive.spouse > 0 && age >= 22 && age <= 50 && ((territory == "china" && year < 1950) || (territory startsWith "vietnam" && year < 1959))'
+  scene: [hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: stay
+      label: "Giữ vị trí chính thất, lo việc trong nhà"
+      outcomes:
+        - weight: 3
+          text: "Bạn giữ nếp nhà, quán xuyến việc cúng giỗ và dạy dỗ trẻ nhỏ. Người mới về bước vào đúng chỗ của mình, bạn bước đúng chỗ của bạn. Không ai nói ra, nhưng căn nhà thành hai nửa."
+          effects: { relations: 2, happiness: -3 }
+          partner: { bond: -6 }
+        - weight: 1
+          bad: true
+          text: "Bạn càng nhẫn, người ta càng quen xem bạn là thứ tất nhiên. Đêm đêm bạn ngồi bên bếp lửa với tất cả những điều không nói ra."
+          effects: { happiness: -4 }
+          partner: { bond: -10 }
+    - id: house
+      label: "Xin một căn nhà và phần ruộng riêng"
+      outcomes:
+        - weight: 3
+          text: "Bạn thưa rằng nếu nhà đông người thì nên chia gian cho yên. Gia đình cân nhắc rồi nhượng cho bạn một gian nhà riêng và phần đất nhỏ."
+          effects: { money: -0.15, happiness: 1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.6, why: "bạn nói có lý có tình" }
+            - { when: "relations >= 50", mult: 1.3, why: "họ hàng bên bạn có tiếng nói" }
+        - weight: 2
+          bad: true
+          text: "Lời xin bị gạt đi như chuyện đàn bà không nên bàn. Bạn đành ở yên chỗ cũ."
+          effects: { happiness: -2, relations: -1 }
+    - id: leave
+      label: "Về nhà mẹ đẻ, không ở lại nữa"
+      outcomes:
+        - weight: 2
+          text: "Bạn thu xếp đồ đạc về nhà cũ. Gia đình bên đó lặng lẽ đón nhận. Cuộc hôn nhân khép lại không tiếng động."
+          effects: { happiness: -2, relations: -4 }
+          facts: { set: [divorced], clear: [married, dating] }
+          partner: { end: true }
+        - weight: 1
+          bad: true
+          text: "Gia đình bên bạn không muốn nhận người bỏ về. Bạn phải đi nương nhờ họ hàng xa, với tiếng là người bỏ nhà."
+          effects: { happiness: -4, relations: -8 }
+          facts: { set: [divorced], clear: [married, dating] }
+          partner: { end: true }
+
+- id: wa_arr_concubine
+  status: draft
+  sensitive: true
+  title: "Lời hỏi làm thiếp"
+  text: "Nhà khá giả nhất vùng ngỏ lời xin gia đình cho bạn về làm thiếp, kèm một khoản tiền đủ trả hết nợ ruộng. Cả nhà ngồi im. Không ai nói thẳng, nhưng ai cũng nhìn về phía bạn."
+  when: 'sex == "female" && age >= 17 && age <= 30 && alive.spouse == 0 && alive.partner == 0 && !facts.married && !facts.refused_match && ((territory == "china" && year < 1950) || (territory startsWith "vietnam" && year < 1959)) && wealth <= 30'
+  scene: [hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận lời để cứu gia đình khỏi nợ"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận lời. Món nợ được trả, gia đình thở phào, còn bạn bước vào một căn nhà lớn ở vị trí thấp nhất của nó. {partner} giữ phép lịch sự nhưng cách xa."
+          effects: { money: 0.25, relations: 1, happiness: -3 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -8 }
+        - weight: 1
+          bad: true
+          text: "Món tiền đến tay người lớn rồi tan vào trả nợ và tiệc tùng. Bạn về nhà mới mà không còn gì làm của riêng."
+          effects: { relations: -2, happiness: -4 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -15 }
+    - id: another
+      label: "Xin gia đình tìm cách khác để trả nợ"
+      outcomes:
+        - weight: 3
+          text: "Bạn đề nghị bán dần đồ đạc và đi làm thuê để trả nợ từng mùa. Người lớn miễn cưỡng chịu. Cuộc sống chật vật nhưng bạn giữ được quyền quyết cho mình."
+          effects: { money: -0.15, happiness: 1, relations: 1 }
+          facts: { set: [refused_match] }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: "bạn nói khiến người lớn phải nghĩ lại" }
+        - weight: 2
+          bad: true
+          text: "Lời xin không được nghe. Gia đình trách bạn chỉ lo cho thân mình trong lúc cả nhà đang cạn kiệt."
+          effects: { relations: -5, happiness: -3 }
+          facts: { set: [refused_match] }
+    - id: leave
+      label: "Rời làng đi làm thuê nơi khác"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi trong đêm, mang theo ít đồ và địa chỉ của một người quen. Công việc nơi mới vất vả nhưng không ai định đoạt thay bạn."
+          effects: { relations: -6, happiness: 1, money: 0.05 }
+          facts: { set: [refused_match] }
+          skills: { stealth: 1 }
+        - weight: 1
+          bad: true
+          text: "Nơi lạ làm thuê khó hơn bạn nghĩ. Bạn kiếm đủ ăn nhưng cô đơn và nhớ nhà."
+          effects: { relations: -6, happiness: -3, health: -1 }
+          facts: { set: [refused_match] }
+
+- id: wa_arr_matchmaker_trade
+  status: draft
+  title: "Nghề mai mối"
+  text: "Từ lâu người trong vùng quen đến nhờ bạn xem tuổi, hỏi dò nhà này nhà kia. Nay có người nói thẳng: bạn làm mối đi, có công thì có thưởng."
+  when: 'sex == "female" && age >= 38 && age <= 65 && relations >= 30 && ((territory == "china" && year < 1955) || (territory startsWith "vietnam" && (year < 1960 || (residence == "rural" && year < 1975))) || (territory == "india" && year < 1990) || (territory in ["korea_north", "korea_south"] && year < 1965) || (territory == "japan" && year < 1950))'
+  scene: [market]
+  weight: 4
+  once: true
+  choices:
+    - id: take
+      label: "Nhận làm bà mối"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi hết nhà này nhà nọ, nhớ từng gia cảnh. Có đám nên đôi, người ta mang cho bạn gói trà, tấm vải. Tiếng bạn vang đi xa hơn tiếng người làm ruộng."
+          effects: { money: 0.08, relations: 2, renown: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Một mối bạn làm sau đó trục trặc, hai nhà đổ lỗi cho bạn. Bạn mất tiếng một thời gian."
+          effects: { relations: -3, happiness: -1 }
+    - id: young
+      label: "Làm mối nhưng cho đôi trẻ gặp nhau trước"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhất định cho hai người trẻ ngồi nói chuyện một lúc trước khi hai nhà bàn. Người lớn bĩu môi, nhưng mấy đôi nên duyên đều nhớ ơn bạn."
+          effects: { happiness: 3, relations: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Nhiều nhà bảo bạn bày vẽ, làm hỏng lệ cũ. Bạn mất vài mối làm ăn."
+          effects: { relations: -2 }
+    - id: decline
+      label: "Từ chối, chuyện đó không phải việc của bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ nhận giúp khi người ta thật lòng nhờ, không nhận làm nghề. Đời sống vẫn êm như trước."
+          effects: { happiness: 1 }
+
+# --- 3. Widowhood ---------------------------------------------------------------------------------------------------
+# widow_vow (thủ tiết) is set by the virtue and restriction cards and cleared by wa_wid_vow_release (planned, 8 years);
+# widow_estate is set when the widow takes over the late spouse's land or shop and cleared by wa_wid_estate_season.
+
+- id: wa_wid_virtue_confucian
+  status: draft
+  sensitive: true
+  title: "Tiếng thơm người giữ tiết"
+  text: "Trong làng, người góa trọn lòng với người đã khuất được trọng hơn mọi lời khen. Có nơi dựng cổng, treo biển ca ngợi người giữ tiết. Họ hàng nhắc khéo rằng bạn còn trẻ, nhưng tiếng tăm của hai nhà đang nằm trong tay bạn."
+  when: 'sex == "female" && facts.widowed && alive.spouse == 0 && !facts.widow_vow && age <= 60 && ((territory == "china" && year < 1950) || (territory startsWith "vietnam" && year < 1960) || (territory in ["korea_north", "korea_south"] && year < 1960))'
+  scene: [altar]
+  weight: 5
+  once: true
+  choices:
+    - id: vow
+      label: "Thủ tiết thờ chồng, nuôi dạy con cái"
+      outcomes:
+        - weight: 3
+          text: "Bạn nói với họ hàng rằng sẽ giữ trọn nếp nhà. Người ta kính nể, người lớn tuổi đến thăm. Bạn có tiếng thơm, và thêm một nỗi cô quạnh khó gọi tên."
+          effects: { relations: 3, happiness: -2, devotion: 1 }
+          facts: { set: [widow_vow] }
+          plan: { event: wa_wid_vow_release, in_years: 8 }
+        - weight: 1
+          bad: true
+          text: "Tiếng thơm đến, nhưng người ta bắt đầu dòm ngó từng bước chân bạn. Đi chợ về trễ cũng thành chuyện bàn tán."
+          effects: { relations: 1, happiness: -3 }
+          facts: { set: [widow_vow] }
+          plan: { event: wa_wid_vow_release, in_years: 8 }
+    - id: temple
+      label: "Đi lễ chùa, giữ lòng thanh tịnh nhưng không thề thốt"
+      outcomes:
+        - weight: 2
+          text: "Bạn tìm đến cửa chùa những ngày sóc vọng, nghe kinh và thấy lòng yên hơn. Bạn không hứa điều gì với ai, chỉ với chính mình."
+          effects: { devotion: 2, happiness: 1, relations: 1 }
+    - id: remarry
+      label: "Nói thật với họ hàng rằng bạn sẽ đi bước nữa khi gặp người đàng hoàng"
+      outcomes:
+        - weight: 2
+          text: "Người lớn tái mặt rồi dịu lại khi nghe bạn lo cho cả con cái. Không ai nhiệt tình, nhưng cũng không ai ngăn."
+          effects: { relations: -3, happiness: 1 }
+        - weight: 2
+          bad: true
+          text: "Họ hàng nhà chồng quay lưng, nói bạn không biết giữ nết. Cánh cửa nhà ấy khép lại với bạn."
+          effects: { relations: -8, happiness: -2 }
+
+- id: wa_wid_india_restrictions
+  status: draft
+  sensitive: true
+  title: "Lệ của người góa"
+  text: "Ngày xưa có tục người góa theo chồng lên giàn hỏa; luật đã cấm từ năm 1829, chỉ còn là chuyện các cụ kể lại. Nhưng nếp cũ vẫn nặng: người góa mặc áo trắng, bỏ trang sức, ăn riêng, không dự lễ vui. Gia đình chờ bạn tự giữ những điều ấy."
+  when: 'sex == "female" && facts.widowed && alive.spouse == 0 && !facts.widow_vow && territory == "india" && year >= 1850 && year <= 1975 && age <= 65'
+  scene: [altar]
+  weight: 5
+  once: true
+  choices:
+    - id: follow
+      label: "Giữ đúng lệ của gia đình"
+      outcomes:
+        - weight: 3
+          text: "Bạn mặc áo trắng, cất hết đồ trang sức vào hộp và ngồi riêng ở bữa lễ. Nhà không ai chê trách bạn, nhưng ai cũng nhìn bạn như người đã đứng ngoài cuộc vui."
+          effects: { relations: 2, happiness: -3 }
+          facts: { set: [widow_vow] }
+          plan: { event: wa_wid_vow_release, in_years: 8 }
+    - id: reformers
+      label: "Tìm đến những người cải cách xã hội"
+      outcomes:
+        - weight: 3
+          text: "Một nhóm cải cách ở thành phố mở lớp dạy chữ và nghề cho người góa. Bạn đi học, biết thêm những điều chưa từng nghĩ tới. Họ hàng khó chịu nhưng không cản được."
+          effects: { knowledge: 2, relations: -2, happiness: 2 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: 'residence == "urban"', mult: 1.8, why: "bạn sống gần những người làm việc này" }
+            - { when: 'residence == "rural"', mult: 0.5, why: "ở nơi bạn sống ít người dám lên tiếng" }
+        - weight: 1
+          bad: true
+          text: "Họ hàng biết chuyện thì cấm bạn ra khỏi cổng. Bạn học được điều gì đó, nhưng phải trả bằng mấy tháng lạnh nhạt."
+          effects: { relations: -5, happiness: -1, knowledge: 1 }
+    - id: law
+      label: "Nhờ luật cho người góa được tái giá"
+      when: "year >= 1856"
+      outcomes:
+        - weight: 2
+          text: "Bạn nghe nói từ năm 1856 luật đã cho người góa được tái giá. Có một người quen thật lòng ngỏ ý, và bạn đáp lại. Họ hàng giận nhưng đủ nể luật để không ngăn."
+          effects: { relations: -4, happiness: 2 }
+          facts: { set: [dating] }
+          partner: { add: partner }
+          plan: { event: love_propose, in_years: 1 }
+        - weight: 2
+          bad: true
+          text: "Luật có đó nhưng làng không theo. Chẳng ai dám đứng ra làm mối, và bạn bị gắn thêm tiếng là đòi điều trái lệ."
+          effects: { relations: -6, happiness: -2 }
+
+- id: wa_wid_estate_land
+  status: draft
+  title: "Mảnh ruộng còn lại"
+  text: "Mảnh ruộng của người đã khuất giờ chỉ còn mình bạn trông. Làng chờ xem bạn xoay xở thế nào: có người sẵn lòng giúp, có người lăm le mảnh đất ấy."
+  when: 'sex == "female" && facts.widowed && alive.spouse == 0 && !facts.widow_estate && residence == "rural" && age >= 22 && age <= 65 && year <= 2000'
+  scene: [village]
+  weight: 5
+  once: true
+  choices:
+    - id: farm
+      label: "Tự cày cấy, thuê người làm những lúc nặng"
+      outcomes:
+        - weight: 3
+          text: "Bạn dậy sớm ra đồng, trả công cho người giúp vào mùa gặt. Lúa không dư nhưng không thiếu. Làng bắt đầu gọi bạn bằng giọng nể."
+          effects: { money: 0.05, health: -1, relations: 1 }
+          facts: { set: [widow_estate] }
+          plan: { event: wa_wid_estate_season, in_years: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Mưa thất thường, lúa chín chậm, người làm thuê bỏ đi giữa vụ. Bạn gặt được nửa phần mình tính."
+          effects: { money: -0.05, health: -2, happiness: -2 }
+          facts: { set: [widow_estate] }
+          plan: { event: wa_wid_estate_season, in_years: 1 }
+    - id: kin
+      label: "Giao ruộng cho họ hàng trông giúp"
+      outcomes:
+        - weight: 2
+          text: "Người em họ nhận trông ruộng, hứa chia hoa lợi đều. Mùa đầu mọi thứ tốt đẹp, nhưng bạn nhớ phải để mắt đến sổ sách."
+          effects: { money: 0.03, relations: 1 }
+          facts: { set: [widow_estate] }
+          plan: { event: wa_wid_estate_season, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Hoa lợi chia cứ ít dần qua từng mùa. Khi bạn hỏi, người trông ruộng đáp bằng vài lời nghe rất êm tai."
+          effects: { money: -0.08, relations: -2 }
+          facts: { set: [widow_estate] }
+          plan: { event: wa_wid_estate_season, in_years: 2 }
+    - id: rent
+      label: "Cho thuê ruộng lấy tô"
+      outcomes:
+        - weight: 2
+          text: "Bạn cho một gia đình láng giềng thuê ruộng theo tô cố định. Thu nhập ít nhưng chắc, và bạn có thời gian lo con cái cùng việc nhà."
+          effects: { money: 0.03, happiness: 1 }
+    - id: sell
+      label: "Bán một phần để có vốn buôn nhỏ"
+      outcomes:
+        - weight: 2
+          text: "Bạn bán bớt đất lấy vốn, mở một sạp hàng nhỏ ở chợ. Người ta bàn tán, nhưng bạn có thêm một nguồn thu mới."
+          effects: { money: 0.1, relations: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Người mua ép giá thấp khi biết bạn đang cần tiền. Bạn bán đi với nhiều điều tiếc."
+          effects: { money: 0.02, happiness: -2 }
+
+- id: wa_wid_estate_shop
+  status: draft
+  title: "Cửa hàng không người trông"
+  text: "Cửa tiệm của người đã khuất vẫn còn khách quen, nhưng sổ sách, người cung cấp hàng và thợ phụ đều đang chờ xem ai sẽ đứng quầy. Người ta nghĩ bạn sẽ sang lại hoặc để họ hàng nhận."
+  when: 'sex == "female" && facts.widowed && alive.spouse == 0 && !facts.widow_estate && residence == "urban" && age >= 22 && age <= 65 && year <= 2000'
+  scene: [market]
+  weight: 5
+  once: true
+  choices:
+    - id: run
+      label: "Tự đứng quầy, giữ nguyên thợ cũ"
+      outcomes:
+        - weight: 3
+          text: "Bạn học cách xem sổ và trả giá với người bán buôn. Vài tháng đầu khó, nhưng khách quen ở lại. Có người ngạc nhiên thấy một phụ nữ cầm sổ như người cầm sổ lâu năm."
+          effects: { money: 0.08, relations: 1 }
+          facts: { set: [widow_estate] }
+          plan: { event: wa_wid_estate_season, in_years: 1 }
+          skills: { commerce: 1 }
+          odds:
+            - { when: "skills.commerce >= 30", mult: 1.6, why: "bạn vốn đã biết buôn bán" }
+        - weight: 1
+          bad: true
+          text: "Người bán buôn tăng giá khi thấy bạn mới vào nghề, thợ phụ thì chia phe. Bạn gồng lên giữ quầy, nhưng sổ sách lõm dần."
+          effects: { money: -0.08, happiness: -2 }
+          facts: { set: [widow_estate] }
+          plan: { event: wa_wid_estate_season, in_years: 1 }
+    - id: manager
+      label: "Thuê một người quản lý đáng tin"
+      outcomes:
+        - weight: 2
+          text: "Một người từng làm lâu năm trong tiệm nhận giữ quầy. Bạn chỉ xem sổ cuối tháng, đủ để biết mình không bị qua mặt."
+          effects: { money: 0.05 }
+          facts: { set: [widow_estate] }
+          plan: { event: wa_wid_estate_season, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Người quản lý khéo ăn nói nhưng sổ sách không khớp. Bạn nhận ra mình đã quá tin."
+          effects: { money: -0.12, relations: -1 }
+          facts: { set: [widow_estate] }
+          plan: { event: wa_wid_estate_season, in_years: 2 }
+    - id: sell
+      label: "Sang lại tiệm lấy vốn"
+      outcomes:
+        - weight: 2
+          text: "Một người quen trả giá công bằng. Bạn nhận tiền, giữ lại ít đồ vật làm kỷ niệm và dùng số vốn lo cho gia đình."
+          effects: { money: 0.15, happiness: -1 }
+
+- id: wa_wid_estate_season
+  status: draft
+  title: "Mùa tính sổ của người giữ cơ nghiệp"
+  text: "Một vụ nữa qua đi, tới lúc bạn ngồi xem sổ và tự hỏi mình có đủ sức tiếp tục giữ cơ nghiệp của người đã khuất không. Ai cũng đang chờ xem bạn quyết điều gì."
+  when: 'sex == "female" && facts.widow_estate'
+  still: 'facts.widow_estate'
+  scene: [ledger]
+  weight: 1
+  planned: true
+  choices:
+    - id: keep
+      label: "Giữ lại, coi đó là cơ nghiệp của mình"
+      outcomes:
+        - weight: 3
+          text: "Bạn chọn ở lại với cơ nghiệp ấy. Mỗi vụ qua đi, bạn thấy mình bớt là người trông giùm, thêm là người làm chủ."
+          effects: { money: 0.1, renown: 1, happiness: 2 }
+          facts: { clear: [widow_estate] }
+          skills: { commerce: 1 }
+          odds:
+            - { when: "skills.commerce >= 30", mult: 1.4, why: "bạn đã quen với việc tính toán" }
+        - weight: 1
+          bad: true
+          text: "Vụ này lỗ nặng vì giá xuống bất thình lình. Bạn chưa thể bỏ, nên đành chờ thêm một năm."
+          effects: { money: -0.12, happiness: -2 }
+          plan: { event: wa_wid_estate_season, in_years: 1 }
+    - id: heir
+      label: "Trao dần cho người con lớn"
+      when: "alive.child > 0"
+      outcomes:
+        - weight: 2
+          text: "Bạn dạy con từng việc, rồi trao dần sổ sách. Cơ nghiệp đi tiếp, và bạn được nghỉ ngơi khi biết có người kế tục."
+          effects: { relations: 2, happiness: 2 }
+          facts: { clear: [widow_estate] }
+    - id: sell
+      label: "Bán đi lấy vốn, bắt đầu lại"
+      outcomes:
+        - weight: 2
+          text: "Bạn bán lại ruộng hoặc tiệm với giá chấp nhận được và chia vốn cho gia đình. Một chương cũ khép lại, và bạn nhẹ lòng hơn mình tưởng."
+          effects: { money: 0.2, happiness: 1 }
+          facts: { clear: [widow_estate] }
+
+- id: wa_wid_inlaws_claim
+  status: draft
+  sensitive: true
+  title: "Họ hàng nhà chồng đòi tài sản"
+  text: "Mới đó mà họ hàng bên nhà chồng đã tìm đến, nói tài sản phải về người nối dõi trong họ, đàn bà góa không nên giữ. Giọng họ nhã nhặn, nhưng tay đã đặt lên cánh cửa."
+  when: 'sex == "female" && facts.widowed && alive.spouse == 0 && (facts.widow_estate || fact_age.widowed <= 5) && age <= 65 && ((territory == "china" && year < 1950) || (territory startsWith "vietnam" && year < 1960) || (territory == "india" && year < 1980) || (territory in ["korea_north", "korea_south"] && year < 1960) || (territory == "japan" && year < 1948))'
+  scene: [desk]
+  weight: 5
+  once: true
+  choices:
+    - id: elders
+      label: "Nhờ người có vai vế trong làng phân xử"
+      outcomes:
+        - weight: 3
+          text: "Các cụ hương chức nghe cả hai bên, rồi phán rằng phần của bạn và các con vẫn là của bạn. Họ hàng nhà chồng đành lui, nhưng nét mặt không dịu đi."
+          effects: { relations: 1, money: 0.02 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "relations >= 50", mult: 1.6, why: "nhiều người trong làng nể trọng bạn" }
+            - { when: "skills.persuasion >= 30", mult: 1.4, why: "bạn trình bày rành mạch" }
+        - weight: 2
+          bad: true
+          text: "Các cụ ngả theo họ nhà trai, bảo bạn nên nhường phần lớn để yên chuyện. Bạn ra về với nửa phần và cả cái cảm giác bị bỏ rơi."
+          effects: { money: -0.2, relations: -2, happiness: -2 }
+    - id: share
+      label: "Chia ra một phần để yên chuyện"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhường một mảnh đất và vài món đồ đồng. Họ hàng hài lòng, và quan hệ bớt căng. Bạn giữ được phần cốt lõi cho mình và các con."
+          effects: { money: -0.12, relations: 2 }
+    - id: court
+      label: "Đưa việc ra quan hoặc tòa"
+      outcomes:
+        - weight: 2
+          text: "Chuyện ra tới nơi xử, bạn trình sổ sách và giấy tờ. Quan đọc kỹ và công nhận phần của bạn. Họ hàng nhà chồng mất mặt, bạn mất mấy tháng yên ổn."
+          effects: { money: -0.1, renown: 1, relations: -3, knowledge: 1 }
+          odds:
+            - { when: "year >= 1930", mult: 1.8, why: "luật mới bảo vệ quyền thừa kế của người góa hơn trước" }
+            - { when: "year < 1900", mult: 0.5, why: "luật thời bạn sống thiên về người nối dõi trong họ" }
+        - weight: 3
+          bad: true
+          text: "Án xử nghiêng về họ nhà chồng. Bạn nộp án phí, mất thêm một phần tài sản và mang thêm tiếng là người kiện họ hàng."
+          effects: { money: -0.3, relations: -6, happiness: -3 }
+    - id: refuse
+      label: "Giữ nguyên, không nhượng bộ"
+      outcomes:
+        - weight: 2
+          text: "Bạn nói thẳng rằng đây là phần của bạn và các con. Họ hàng bỏ đi giận dữ nhưng chưa dám làm gì. Mối liên hệ với nhà chồng đã nguội hẳn."
+          effects: { relations: -6, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Họ quay lại lần nữa, đông người hơn, và bạn phải chịu những ngày dè chừng ở chính nhà mình."
+          effects: { relations: -8, happiness: -3, heat: 2 }
+
+- id: wa_wid_remarriage_offer
+  status: draft
+  title: "Người ngỏ lời với người góa"
+  text: "Có người đàng hoàng đến ngỏ ý với bạn, kín đáo, không hối thúc. Hàng xóm có kẻ mừng, kẻ chép miệng. Bạn tự hỏi liệu mình có còn muốn thêm một lần nữa mở lòng."
+  when: 'sex == "female" && facts.widowed && alive.spouse == 0 && alive.partner == 0 && !facts.widow_vow && age >= 22 && age <= 55 && pursuit != "monk"'
+  scene: [hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: try
+      label: "Nhận lời tìm hiểu"
+      outcomes:
+        - weight: 3
+          text: "Hai người gặp nhau vài buổi, nói những chuyện rất thường. Bạn bắt đầu hẹn hò với {partner}. Cả hai đều biết mình đã đi qua những gì."
+          effects: { happiness: 2 }
+          facts: { set: [dating] }
+          partner: { add: partner }
+          plan: { event: love_propose, in_years: 1 }
+        - weight: 1
+          bad: true
+          text: "Người ấy ngần ngại khi nghe bạn có con và cơ nghiệp riêng. Câu chuyện dừng lại, nhẹ nhàng nhưng hơi đau."
+          effects: { happiness: -2 }
+    - id: terms
+      label: "Đặt điều kiện về con cái và nhà cửa"
+      outcomes:
+        - weight: 3
+          text: "Bạn nói rõ con cái cùng đồ đạc của mình vẫn là của mình. Người ấy thoáng ngạc nhiên rồi đồng ý. Bạn bắt đầu hẹn hò với {partner}, trên một nền rõ ràng."
+          effects: { happiness: 2, relations: 1 }
+          facts: { set: [dating] }
+          partner: { add: partner, bond: 6 }
+          plan: { event: love_propose, in_years: 1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: "bạn nói rành mạch và chắc chắn" }
+        - weight: 2
+          bad: true
+          text: "Người ấy cho bạn đòi hỏi quá nhiều và rút lui. Bạn tự nhủ thà một mình còn hơn thỏa hiệp những điều ấy."
+          effects: { happiness: -1 }
+    - id: decline
+      label: "Từ chối, ở vậy thêm một thời gian"
+      outcomes:
+        - weight: 2
+          text: "Bạn cảm ơn và nói chưa phải lúc. Người ấy gật đầu và không nhắc lại. Bạn thấy lòng yên, dù cũng có phút tiếc."
+          effects: { happiness: 1 }
+
+- id: wa_wid_levirate
+  status: draft
+  sensitive: true
+  title: "Nối dây trong nhà"
+  text: "Họ hàng nhà chồng bàn nhau: người em của người đã khuất còn độc thân, nên để bạn ở lại trong nhà bằng cách nối dây với người ấy, tài sản khỏi chia ra ngoài. Việc được nói như thể nó đã thành lệ."
+  when: 'sex == "female" && facts.widowed && alive.spouse == 0 && alive.partner == 0 && age >= 20 && age <= 45 && ((territory == "china" && year < 1950) || (territory startsWith "vietnam" && year < 1960) || (territory == "india" && year < 1956))'
+  scene: [hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: refuse
+      label: "Từ chối, xin ở lại nuôi con"
+      when: "home.children_here > 0"
+      outcomes:
+        - weight: 3
+          text: "Bạn nói bạn chỉ xin được nuôi con trong căn nhà này, không xin gì thêm. Họ hàng bàn tán, rồi lặng đi vì không thể ép một người mẹ rời nhà."
+          effects: { relations: -3, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Họ hàng không chịu, thôi cấp lương thực và cho bạn biết nhà chẳng còn chỗ cho người không nghe lời."
+          effects: { relations: -6, money: -0.1, happiness: -2 }
+    - id: refuse_alone
+      label: "Từ chối thẳng thừng"
+      when: "home.children_here == 0"
+      outcomes:
+        - weight: 2
+          text: "Bạn nói bạn không nhận. Họ hàng thở dài, nói bạn còn trẻ rồi sẽ hối. Bạn thu xếp đồ và dọn đi trong ít hôm."
+          effects: { relations: -5, happiness: 1 }
+    - id: accept
+      label: "Nhận lời để giữ nhà và danh phận"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận lời cho gia đình yên. {partner} lặng lẽ, biết mình bước vào chỗ người khác để lại. Hai người sống với nhau như hai người cùng giữ một căn nhà."
+          effects: { relations: 2, happiness: -2 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -4 }
+        - weight: 1
+          bad: true
+          text: "Nhà vẫn giữ được, nhưng bạn nhận ra mình đã bị coi là một phần của gia sản."
+          effects: { happiness: -4 }
+          facts: { set: [married] }
+          partner: { add: spouse, bond: -12 }
+    - id: home
+      label: "Về nhà mẹ đẻ, xin được đi bước nữa tùy ý"
+      outcomes:
+        - weight: 2
+          text: "Bạn về nhà cũ, mang theo phần của hồi môn còn lại. Gia đình đón bạn không vui không buồn. Bạn có lại quyền tự quyết, đổi bằng việc mất chỗ đứng cũ."
+          effects: { relations: -4, happiness: 1, money: -0.05 }
+
+- id: wa_wid_vow_release
+  status: draft
+  title: "Lời giữ tiết đã tròn"
+  text: "Đã nhiều năm bạn giữ nếp của người góa. Con cái lớn dần, người xưa đi hết, và lời thề năm nào dần chỉ còn nằm trong trí nhớ của bạn."
+  when: 'sex == "female" && facts.widow_vow'
+  still: 'facts.widow_vow'
+  scene: [altar]
+  weight: 1
+  planned: true
+  choices:
+    - id: release
+      label: "Cho phép mình sống nhẹ nhàng hơn"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi chợ không còn cúi mặt, cười khi nghe chuyện vui và mặc lại tấm áo màu bạn thích. Người xung quanh có đôi chút xì xào, rồi quen."
+          effects: { happiness: 3, relations: -1 }
+          facts: { clear: [widow_vow] }
+        - weight: 1
+          bad: true
+          text: "Vài người già trách bạn không giữ đến cùng. Bạn nghe, rồi vẫn bước tiếp."
+          effects: { happiness: 1, relations: -3 }
+          facts: { clear: [widow_vow] }
+    - id: keep
+      label: "Giữ nếp ấy như một thói quen"
+      outcomes:
+        - weight: 2
+          text: "Bạn vẫn sống lặng lẽ như trước, nhưng giờ là do bạn muốn như vậy, chứ không còn là điều ai đó đặt vào tay. Con cháu kính bạn."
+          effects: { relations: 2, devotion: 1 }
+          facts: { clear: [widow_vow] }
+
+# --- 4. Bans made playable: the arc of a woman who defies a ban ------------------------------------------------------
+# One of four entry cards (the door: an imperial or university exam, a guild trade, a post) sets passing_as_man and
+# ban_door and plans a chapter. The chapters, the suspicion and the exam day plan each other; every path ends in
+# wa_ban_exposed or wa_ban_resolve, which clear passing_as_man and ban_door and leave ban_exposed (a mark of the
+# past) or ban_broken (a door opened). wa_ban_aged_out and wa_ban_times_changed end it for good if the chain stalls.
+# Era guards: imperial exams China before 1905, Vietnam North until 1915 and the Centre until 1918; universities
+# refusing women in the UK before the 1878 degrees, France before 1870, the USA before 1875; trades and posts before
+# 1915 and 1920.
+
+- id: wa_ban_exam
+  status: draft
+  sensitive: true
+  title: "Cửa khoa cử đóng với bạn"
+  text: "Cả vùng chỉ bàn tới kỳ thi sắp tới, nhưng luật cấm người nữ vào trường thi. Một ông đồ già biết bạn thông minh hơn nhiều học trò nam, chỉ thở dài mà không bảo bạn bỏ cuộc."
+  when: 'sex == "female" && !facts.passing_as_man && !facts.ban_broken && age >= 16 && age <= 26 && ((territory == "china" && year < 1905) || (territory == "vietnam_north" && year <= 1915) || (territory in ["vietnam_north_central", "vietnam_south_central"] && year <= 1918))'
+  scene: [desk]
+  weight: 4
+  once: true
+  choices:
+    - id: disguise
+      label: "Cắt tóc, mặc áo nam, xin theo ông đồ học"
+      outcomes:
+        - weight: 3
+          text: "Bạn mang tên mượn, hạ giọng, ngồi cuối chiếu. Ông đồ nhìn bạn rất lâu, rồi chỉ đẩy cho bạn một quyển sách. Từ hôm ấy ông không hỏi gì nữa."
+          effects: { knowledge: 2, happiness: 2 }
+          facts: { set: [passing_as_man], set_values: { ban_door: study }, clear: [ban_exposed] }
+          plan: { event: wa_ban_chapter_study, in_years: 2 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.stealth >= 25", mult: 1.4, why: "bạn biết giữ kín mình" }
+            - { when: "skills.deception >= 25", mult: 1.3, why: "bạn nói dối khéo" }
+        - weight: 2
+          bad: true
+          text: "Chỉ buổi đầu, một học trò đã nghi bạn vì dáng đi và cách ngồi. Ông đồ phải nói lảng đi và bảo bạn đừng quay lại."
+          effects: { relations: -2, happiness: -2 }
+    - id: private
+      label: "Nhờ ông đồ dạy riêng trong nhà, không cải trang"
+      outcomes:
+        - weight: 3
+          text: "Ông đồ chịu dạy bạn buổi tối, với một cánh cửa luôn mở để người ngoài không nghi ngờ. Bạn học đủ để đọc văn xuôi và làm thơ, dù không có tên trong sổ thi."
+          effects: { knowledge: 2, money: -0.05, happiness: 1 }
+          skills: { scholarship: 1 }
+    - id: books
+      label: "Học lén qua sách của anh em trong nhà"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhờ anh em mang sách về rồi chép lại, đọc dưới ánh đèn nhỏ. Bạn không có thầy, nhưng có thời gian."
+          effects: { knowledge: 1, relations: 1 }
+          skills: { scholarship: 1 }
+    - id: drop
+      label: "Bỏ ý định, lo việc nữ công trong nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp lại những trang sách mình chép và cất đi. Bạn không phàn nàn, nhưng có những đêm bạn nghĩ về câu thơ bỏ dở."
+          effects: { happiness: -1 }
+
+- id: wa_ban_uni
+  status: draft
+  sensitive: true
+  title: "Giảng đường không nhận phụ nữ"
+  text: "Bạn đọc sách nhanh hơn hầu hết người đàn ông bạn quen, nhưng trường đại học không ghi tên phụ nữ, và các thầy thuốc, thầy luật đều cười khi nghe bạn xin vào nghe giảng. Có người bạn thì thầm rằng một người từng vào bằng cách mượn tên nam."
+  when: 'sex == "female" && !facts.passing_as_man && !facts.ban_broken && age >= 17 && age <= 32 && ((territory == "uk" && year < 1878) || (territory == "france" && year < 1870) || (territory == "usa" && year < 1875))'
+  scene: [desk]
+  weight: 4
+  once: true
+  choices:
+    - id: disguise
+      label: "Mượn tên nam, mặc đồ nam để vào nghe giảng"
+      outcomes:
+        - weight: 3
+          text: "Bạn đăng ký dưới một cái tên nam, nhờ người quen làm giấy. Người ta quen mặt bạn như một sinh viên ít nói. Bạn ngồi giảng đường lần đầu, tay run vì sung sướng."
+          effects: { knowledge: 3, happiness: 2, money: -0.1 }
+          facts: { set: [passing_as_man], set_values: { ban_door: study }, clear: [ban_exposed] }
+          plan: { event: wa_ban_chapter_study, in_years: 2 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.stealth >= 25", mult: 1.4, why: "bạn biết giữ kín mình" }
+            - { when: "skills.deception >= 25", mult: 1.3, why: "bạn nói dối khéo" }
+        - weight: 2
+          bad: true
+          text: "Giấy tờ làm vội bị người thư ký nhìn kỹ hơn thường lệ. Bạn rút lui trước khi có ai đặt câu hỏi, mang theo tiếng tăm không đáng có."
+          effects: { relations: -2, happiness: -2, money: -0.05 }
+    - id: professor
+      label: "Tìm một giáo sư thông cảm nhận dạy riêng"
+      outcomes:
+        - weight: 3
+          text: "Một giáo sư từng thấy nhiều học trò kém hơn bạn đồng ý dạy bạn tại nhà, ban đêm. Bạn không có bằng, nhưng có người thầy thật sự."
+          effects: { knowledge: 3, money: -0.08, happiness: 1 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: "bạn thuyết phục được người có chức tước" }
+        - weight: 2
+          bad: true
+          text: "Bạn gõ cửa nhiều người, ai cũng lịch sự từ chối. Chỉ có một người hứa giới thiệu sách, và đó cũng là tất cả."
+          effects: { knowledge: 1, happiness: -2 }
+    - id: women
+      label: "Theo những buổi giảng dành riêng cho phụ nữ"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi nghe những buổi giảng mở cho phụ nữ, nghèo nàn hơn nhưng không ai đuổi bạn. Cùng nghe có nhiều người sau này làm nên chuyện."
+          effects: { knowledge: 2, relations: 2 }
+    - id: other
+      label: "Chuyển sang nghề được phép: dạy học hoặc điều dưỡng"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn đường được mở sẵn cho phụ nữ. Công việc vất vả nhưng chắc chắn, và bạn không phải sống trong bóng tối."
+          effects: { money: 0.05, happiness: 0 }
+
+- id: wa_ban_trade
+  status: draft
+  sensitive: true
+  title: "Phường hội chỉ nhận đàn ông"
+  text: "Bạn có tay nghề: in, khắc, rèn, hay giữ sổ sách. Nhưng phường hội và các xưởng lớn chỉ nhận nam. Bạn đã thấy nhiều người kém tay hơn mình được nhận vì họ mặc áo nam."
+  when: 'sex == "female" && !facts.passing_as_man && !facts.ban_broken && age >= 16 && age <= 40 && year <= 1915'
+  scene: [market]
+  weight: 4
+  once: true
+  choices:
+    - id: disguise
+      label: "Giả nam để vào xưởng, lấy một cái tên khác"
+      outcomes:
+        - weight: 3
+          text: "Bạn cắt tóc, mặc áo nam và xin vào làm việc dưới tên mượn. Chủ xưởng chỉ cần thấy tay nghề. Lương cao hơn hẳn công việc bạn từng nhận."
+          effects: { money: 0.1, happiness: 1, renown: 1 }
+          facts: { set: [passing_as_man], set_values: { ban_door: trade }, clear: [ban_exposed] }
+          plan: { event: wa_ban_chapter_work, in_years: 2 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.stealth >= 25", mult: 1.4, why: "bạn biết giữ kín mình" }
+            - { when: "skills.craft >= 30", mult: 1.3, why: "tay nghề của bạn khiến người ta bỏ qua mọi nghi ngờ" }
+        - weight: 2
+          bad: true
+          text: "Người quản xưởng hỏi giấy giới thiệu và người bảo lãnh. Bạn không có, và cánh cửa khép lại."
+          effects: { relations: -1, happiness: -2 }
+    - id: sponsor
+      label: "Làm thuê cho một chủ xưởng thông cảm"
+      outcomes:
+        - weight: 3
+          text: "Một chủ xưởng nhỏ chấp nhận bạn làm phụ việc, lương thấp nhưng đúng giờ. Bạn học thêm được nhiều điều dưới tay ông, dù tên bạn không được ghi vào sổ."
+          effects: { money: 0.04, knowledge: 1 }
+          skills: { craft: 1 }
+    - id: home
+      label: "Làm hàng riêng ở nhà, bán qua người quen"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận đơn từ hàng xóm, làm ở góc bếp. Thu nhập nhỏ, nhưng bạn tự làm chủ thời giờ của mình."
+          effects: { money: 0.03, happiness: 1 }
+          skills: { commerce: 1 }
+
+- id: wa_ban_post
+  status: draft
+  sensitive: true
+  title: "Chức việc chỉ dành cho nam"
+  text: "Có một chỗ làm đang cần người: thư lại ở công đường, thủy thủ trên tàu buôn, người giữ sổ cho một hãng lớn. Công việc đó chỉ nhận đàn ông, nhưng bạn biết mình làm được."
+  when: 'sex == "female" && !facts.passing_as_man && !facts.ban_broken && age >= 17 && age <= 40 && year <= 1920'
+  scene: [desk]
+  weight: 4
+  once: true
+  choices:
+    - id: disguise
+      label: "Giả nam xin nhận việc"
+      outcomes:
+        - weight: 3
+          text: "Bạn nộp đơn dưới tên một người đàn ông, mặc áo cho vừa và nói ít. Người tuyển dụng chỉ hỏi vài câu về việc rồi bảo mai đến làm. Lương, chỗ ăn, lòng tin: bạn có hết."
+          effects: { money: 0.12, renown: 1, happiness: 1 }
+          facts: { set: [passing_as_man], set_values: { ban_door: post }, clear: [ban_exposed] }
+          plan: { event: wa_ban_chapter_work, in_years: 2 }
+          skills: { stealth: 1 }
+          odds:
+            - { when: "skills.deception >= 25", mult: 1.4, why: "bạn nói dối khéo" }
+            - { when: "skills.stealth >= 25", mult: 1.3, why: "bạn biết giữ kín mình" }
+        - weight: 2
+          bad: true
+          text: "Họ đòi khám sức khỏe và giấy tờ gốc trước khi nhận. Bạn lui ra, may mà chưa có ai biết lý do thật."
+          effects: { happiness: -2, relations: -1 }
+    - id: quiet
+      label: "Xin việc ở nơi không hỏi giới"
+      outcomes:
+        - weight: 3
+          text: "Bạn tìm một nơi nhỏ hơn, ít để ý đến lý lịch. Công việc nhẹ hơn và lương thấp, nhưng bạn không phải giấu mình."
+          effects: { money: 0.04, happiness: 1 }
+          skills: { commerce: 1 }
+    - id: aide
+      label: "Nhận làm việc phụ, hy vọng được đề bạt sau"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận làm người giúp việc cho chức ấy, lo giấy tờ, dọn dẹp, ghi chép vặt. Người trong nhà quen mặt bạn dần, và có vài người chịu nói tốt cho bạn."
+          effects: { money: 0.03, relations: 2 }
+
+- id: wa_ban_chapter_study
+  status: draft
+  sensitive: true
+  title: "Hai năm dưới tên mượn"
+  text: "Hai năm đã trôi qua. Bạn ngồi cuối phòng, tóc ngắn, giọng hạ thấp, tránh mọi dịp tụ họp chung. Người ta quen bạn như một người ít nói và chăm chỉ. Bạn bắt đầu hiểu cái giá của việc phải giấu mình mỗi ngày."
+  when: 'sex == "female" && facts.passing_as_man && facts.ban_door == "study"'
+  still: 'facts.passing_as_man && facts.ban_door == "study"'
+  scene: [desk]
+  weight: 1
+  planned: true
+  choices:
+    - id: confide
+      label: "Thổ lộ với người thầy, xin ông giữ kín"
+      outcomes:
+        - weight: 3
+          text: "Người thầy im lặng một lúc lâu, rồi nói ông đã đoán từ lâu. Từ đó ông giảng cho bạn kỹ hơn, và đặt bạn ngồi gần cuốn sách quý nhất."
+          effects: { knowledge: 3, relations: 1 }
+          plan: { event: wa_ban_exam_day, in_years: 2 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.6, why: "bạn biết cách nói cho người ta nghe" }
+            - { when: "relations >= 40", mult: 1.3, why: "người thầy vốn quý trọng bạn" }
+        - weight: 2
+          bad: true
+          text: "Người thầy hoảng sợ, cho rằng giữ bạn lại thì ông cũng mang tội. Ông đuổi bạn đi trong lặng lẽ, nhưng chuyện vẫn lọt ra ngoài."
+          effects: { relations: -3, happiness: -3 }
+          facts: { set: [ban_exposed] }
+          plan: { event: wa_ban_exposed, in_years: 1 }
+    - id: silent
+      label: "Giữ kín, học gấp đôi để khỏi ai để ý"
+      outcomes:
+        - weight: 3
+          text: "Bạn học thâu đêm, tự tập đọc những bài khó và trả lời trôi chảy khi thầy gọi. Không ai nghi ngờ người học giỏi nhất."
+          effects: { knowledge: 3, health: -1 }
+          plan: { event: wa_ban_exam_day, in_years: 2 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.stealth >= 30", mult: 1.6, why: "bạn biết giấu mình rất kỹ" }
+        - weight: 2
+          bad: true
+          text: "Một bạn học thấy bạn lẩn tránh những buổi chung và bắt đầu bàn tán sau lưng. Lời đồn đã chạm tới tai người khác."
+          effects: { relations: -2, happiness: -2 }
+          plan: { event: wa_ban_suspicion, in_years: 1 }
+    - id: leave
+      label: "Rút lui khi mọi việc còn yên"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin phép nghỉ vì gia đình có việc, rồi không trở lại. Những gì bạn học được vẫn theo bạn, và cả những gì bạn chưa kịp hỏi."
+          effects: { knowledge: 1, happiness: -2 }
+          facts: { clear: [passing_as_man, ban_door] }
+
+- id: wa_ban_exam_day
+  status: draft
+  sensitive: true
+  title: "Ngày thi"
+  text: "Ngày thi đến. Người ta soát giấy tờ và đồ mang theo ở cửa trường thi, xướng danh từng người. Bạn đứng trong hàng, tay nắm chặt, cái tên mượn đang chờ được gọi."
+  when: 'sex == "female" && facts.passing_as_man && facts.ban_door == "study"'
+  still: 'facts.passing_as_man && facts.ban_door == "study"'
+  scene: [desk]
+  weight: 1
+  planned: true
+  choices:
+    - id: sit
+      label: "Bước vào phòng thi"
+      outcomes:
+        - weight: 3
+          text: "Bạn viết kín các tờ giấy, không nhìn quanh. Mấy tuần sau, cái tên mượn của bạn nằm trong danh sách đỗ. Bạn đọc đi đọc lại nó mà không dám cười."
+          effects: { knowledge: 4, renown: 3, happiness: 3 }
+          plan: { event: wa_ban_resolve, in_years: 1 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.scholarship >= 40", mult: 1.8, why: "bạn học vững từ lâu" }
+            - { when: "knowledge >= 50", mult: 1.3, why: "kiến thức của bạn rất chắc" }
+        - weight: 2
+          text: "Bạn làm bài khá nhưng không đủ để được ghi tên. Bạn đi ra với nhiều điều học được và một ý muốn thử lại."
+          effects: { knowledge: 1, happiness: -1 }
+          plan: { event: wa_ban_resolve, in_years: 1 }
+        - weight: 1
+          bad: true
+          text: "Ở cửa trường thi, một người soát thấy bạn có điều gì đó không khớp với tên mượn. Bạn bị giữ lại hỏi, và dù được thả sớm, tin đã đi nhanh hơn bước chân bạn."
+          effects: { relations: -3, heat: 3, happiness: -3 }
+          facts: { set: [ban_exposed] }
+          plan: { event: wa_ban_exposed, in_years: 1 }
+          odds:
+            - { when: "skills.stealth < 20", mult: 2.2, why: "bạn chưa quen giấu mình" }
+            - { when: "skills.stealth >= 40", mult: 0.4, why: "bạn rất khéo giữ kín" }
+    - id: skip
+      label: "Bỏ thi để khỏi lộ"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay đi trước khi tên được gọi. Bao năm công sức nằm lại sau lưng, nhưng bí mật vẫn nằm yên."
+          effects: { happiness: -3, knowledge: 1 }
+          plan: { event: wa_ban_resolve, in_years: 1 }
+
+- id: wa_ban_chapter_work
+  status: draft
+  sensitive: true
+  title: "Người ta gọi bạn bằng tên khác"
+  text: "Hai năm qua, đồng nghiệp gọi bạn bằng tên nam, trả lương đều tay, hỏi ý bạn khi có việc khó. Bạn ngủ riêng, ăn riêng, nhanh nhẹn tránh mọi dịp chung đụng. Nỗi mệt vì phải canh mình không hề nhẹ hơn những ngày làm việc."
+  when: 'sex == "female" && facts.passing_as_man && (facts.ban_door == "trade" || facts.ban_door == "post")'
+  still: 'facts.passing_as_man && (facts.ban_door == "trade" || facts.ban_door == "post")'
+  scene: [market]
+  weight: 1
+  planned: true
+  choices:
+    - id: excel
+      label: "Làm giỏi hơn để không ai dám nghi"
+      outcomes:
+        - weight: 3
+          text: "Bạn làm nhiều hơn phần mình, học nhanh hơn người khác, xin việc khó. Người ta kính nể, và chẳng ai nghĩ đến việc hỏi chuyện riêng của bạn."
+          effects: { money: 0.1, renown: 1, health: -1 }
+          plan: { event: wa_ban_suspicion, in_years: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn nổi lên quá nhanh khiến vài người ganh ghét. Họ bắt đầu để ý đến những chỗ không khớp của bạn."
+          effects: { money: 0.05, relations: -2 }
+          plan: { event: wa_ban_suspicion, in_years: 1 }
+    - id: ally
+      label: "Tìm một đồng nghiệp đáng tin và nói thật"
+      outcomes:
+        - weight: 3
+          text: "Bạn chọn một người ít nói, đã từng giúp bạn. Người ấy nghe, gật đầu, rồi chỉ nói: tôi không thấy gì cả. Bạn lần đầu sau nhiều tháng được ngủ ngon."
+          effects: { relations: 2, happiness: 3 }
+          plan: { event: wa_ban_resolve, in_years: 2 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: "bạn nhìn người rất chuẩn" }
+            - { when: "relations >= 40", mult: 1.3, why: "bạn được nhiều người tin" }
+        - weight: 2
+          bad: true
+          text: "Người bạn chọn lại không giữ nổi lời. Tin bắt đầu truyền từ miệng này sang miệng khác."
+          effects: { relations: -3, happiness: -2 }
+          plan: { event: wa_ban_suspicion, in_years: 1 }
+    - id: save
+      label: "Dành dụm rồi rời đi khi còn êm"
+      outcomes:
+        - weight: 2
+          text: "Bạn để dành từng đồng, không tiêu pha, chờ ngày có đủ để làm lại từ đầu bằng tên thật của mình."
+          effects: { money: 0.15, happiness: -1 }
+          plan: { event: wa_ban_resolve, in_years: 1 }
+
+- id: wa_ban_suspicion
+  status: draft
+  sensitive: true
+  title: "Có người bắt đầu nghi"
+  text: "Một người đã quan sát bạn đủ lâu để thấy điều gì đó không khớp: cách bạn né vài việc, cách bạn đi, những lần bạn lảng đi khi có người đến gần. Người ấy chưa nói ra, nhưng ánh nhìn đã nói thay."
+  when: 'sex == "female" && facts.passing_as_man && age <= 55'
+  still: 'facts.passing_as_man'
+  scene: [market]
+  weight: 1
+  planned: true
+  choices:
+    - id: reassure
+      label: "Nói chuyện để người ấy yên lòng"
+      outcomes:
+        - weight: 3
+          text: "Bạn kể một câu chuyện nghe rất thật, hơi pha đùa. Người ấy cười, bảo mình đã nghĩ lung tung, rồi thôi nhìn bạn như thế."
+          effects: { happiness: 1 }
+          plan: { event: wa_ban_resolve, in_years: 2 }
+          skills: { deception: 1 }
+          odds:
+            - { when: "skills.deception >= 30", mult: 1.7, why: "bạn nói dối rất khéo" }
+        - weight: 2
+          bad: true
+          text: "Lời bạn nói nghe hơi khớp một cách đáng ngờ. Người ấy gật đầu, nhưng ánh nhìn lạnh đi, và hôm sau câu chuyện đã tới tai những người khác."
+          effects: { relations: -3, happiness: -3 }
+          facts: { set: [ban_exposed] }
+          plan: { event: wa_ban_exposed, in_years: 1 }
+    - id: avoid
+      label: "Tránh mặt, giữ khoảng cách hơn nữa"
+      outcomes:
+        - weight: 3
+          text: "Bạn đổi giờ, đổi đường đi, bớt hẳn những chuyện trò vu vơ. Sau vài tháng người ấy quên bạn, nhưng bạn thì không quên được cảm giác bị theo dõi."
+          effects: { happiness: -1 }
+          plan: { event: wa_ban_resolve, in_years: 2 }
+          skills: { stealth: 1 }
+          odds:
+            - { when: "skills.stealth >= 30", mult: 1.6, why: "bạn biết lẩn tránh rất khéo" }
+        - weight: 2
+          bad: true
+          text: "Càng tránh, người ấy càng chắc. Một buổi sáng bạn thấy mọi người ngừng nói khi bạn bước vào."
+          effects: { relations: -3, happiness: -3 }
+          facts: { set: [ban_exposed] }
+          plan: { event: wa_ban_exposed, in_years: 1 }
+    - id: sponsor
+      label: "Nhờ người có thế bảo lãnh cho bạn"
+      outcomes:
+        - weight: 3
+          text: "Một người bạn có tiếng nói lên tiếng bảo đảm cho bạn. Lời đồn tắt dần, và bạn hiểu mình nợ người ấy một món rất lớn."
+          effects: { relations: 1, happiness: 1 }
+          plan: { event: wa_ban_resolve, in_years: 2 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "relations >= 50", mult: 1.6, why: "bạn có nhiều người bảo lãnh" }
+            - { when: "power >= 25", mult: 1.3, why: "bạn có thế đứng vững" }
+        - weight: 2
+          bad: true
+          text: "Người bảo lãnh nghe lờ mờ rồi từ chối, ngại liên lụy. Lời đồn có chỗ để lan."
+          effects: { relations: -3, happiness: -2 }
+          facts: { set: [ban_exposed] }
+          plan: { event: wa_ban_exposed, in_years: 1 }
+    - id: confess
+      label: "Tự nói ra trước khi bị vạch trần"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến gặp người ấy và nói thật, trước khi ai khác kịp làm điều đó. Người ấy sững sờ, rồi chỉ hỏi: sao lại đến nước này? Bạn kể, và không còn giấu nữa."
+          effects: { relations: 1, happiness: 1 }
+          facts: { set: [ban_exposed] }
+          plan: { event: wa_ban_exposed, in_years: 1 }
+
+- id: wa_ban_exposed
+  status: draft
+  sensitive: true
+  title: "Bí mật đã lộ"
+  text: "Chuyện đến tai những người có quyền. Cửa trường, cửa xưởng, cửa công đường khép lại với bạn: có nơi quát tháo, có nơi chỉ im lặng. Bạn biết lúc này việc chọn cách nói chuyện quan trọng hơn bất cứ điều gì."
+  when: 'sex == "female" && facts.passing_as_man && facts.ban_exposed'
+  still: 'facts.passing_as_man && facts.ban_exposed'
+  scene: [desk]
+  weight: 1
+  planned: true
+  choices:
+    - id: patron
+      label: "Nhờ người có thế lực đứng ra che chở"
+      outcomes:
+        - weight: 2
+          text: "Một người từng quý bạn đứng ra nói với những người có quyền: kẻ làm giỏi không đáng bị đuổi chỉ vì giới. Họ miễn cưỡng nhượng bộ, và bạn bước ra khỏi phòng với thân phận thật của mình, lần đầu."
+          effects: { renown: 2, relations: 2, happiness: 3 }
+          facts: { set: [ban_broken], clear: [passing_as_man, ban_door] }
+          odds:
+            - { when: "relations >= 50", mult: 1.5, why: "bạn có nhiều người sẵn lòng đứng ra" }
+            - { when: "power >= 20", mult: 1.4, why: "tiếng nói của bạn có sức nặng" }
+        - weight: 2
+          bad: true
+          text: "Người bạn nhờ không dám đứng ra. Bạn bị buộc thôi việc và mang tiếng là kẻ lừa dối, dù chưa ai chứng minh bạn gây hại cho ai."
+          effects: { relations: -4, heat: 3, happiness: -3 }
+          facts: { clear: [passing_as_man, ban_door] }
+    - id: accept
+      label: "Nhận lỗi, nộp phạt và lặng lẽ ra đi"
+      outcomes:
+        - weight: 2
+          text: "Bạn nộp khoản phạt, ký giấy nhận lỗi và dọn đồ. Không ai đánh đập hay quát mắng, nhưng ai cũng nhìn bạn khác đi. Điều bạn học được vẫn thuộc về bạn."
+          effects: { money: -0.12, relations: -3, knowledge: 1 }
+          facts: { clear: [passing_as_man, ban_door] }
+    - id: elsewhere
+      label: "Đi nơi khác, bắt đầu lại bằng tên thật"
+      outcomes:
+        - weight: 2
+          text: "Bạn thu xếp trong đêm, tới một thị trấn xa nơi chẳng ai biết bạn. Bạn lập nghiệp nhỏ bằng chính cái tên của mình, và ngạc nhiên thấy mình không còn sợ nữa."
+          effects: { money: -0.05, relations: -4, happiness: 2 }
+          facts: { clear: [passing_as_man, ban_door] }
+          skills: { stealth: 1 }
+        - weight: 1
+          bad: true
+          text: "Tin đồn bám theo bạn tới nơi mới. Bạn phải đổi chỗ ở thêm lần nữa trước khi tìm được một mái nhà không ai hỏi đến."
+          effects: { money: -0.08, heat: 3, happiness: -2 }
+          facts: { clear: [passing_as_man, ban_door] }
+
+- id: wa_ban_resolve
+  status: draft
+  title: "Đã đến lúc chọn"
+  text: "Nhiều năm đã qua. Bạn không còn là người mới bước vào cánh cửa ấy. Người ta tin bạn, nhưng cái tên mượn mãi là sợi dây thít chặt, và bạn phải chọn cách kết thúc điều này theo ý mình."
+  when: 'sex == "female" && facts.passing_as_man && !facts.ban_exposed'
+  still: 'facts.passing_as_man && !facts.ban_exposed'
+  scene: [desk]
+  weight: 1
+  planned: true
+  choices:
+    - id: reveal
+      label: "Công khai thân phận khi đã đủ uy tín"
+      outcomes:
+        - weight: 3
+          text: "Bạn nói thật với những người đã quen bạn. Có người ngạc nhiên, có người im lặng, và có người gật đầu vì họ đã đoán từ lâu. Điều họ không thể phủ nhận là những việc bạn đã làm."
+          effects: { renown: 4, relations: 2, happiness: 4 }
+          facts: { set: [ban_broken], clear: [passing_as_man, ban_door] }
+          odds:
+            - { when: "renown >= 20", mult: 1.7, why: "tiếng tăm của bạn đủ nặng" }
+            - { when: "knowledge >= 50", mult: 1.3, why: "bạn có tài thật, khó ai chê" }
+        - weight: 2
+          bad: true
+          text: "Người ta không tha thứ cho cái tên mượn. Bạn bị buộc thôi và mang tiếng nhiều tháng, dù những việc bạn làm không ai dám chối."
+          effects: { relations: -4, heat: 3, money: -0.1, happiness: -2 }
+          facts: { set: [ban_exposed], clear: [passing_as_man, ban_door] }
+    - id: teach
+      label: "Đem điều đã học về mở lối cho các cô gái khác"
+      when: 'facts.ban_door == "study"'
+      outcomes:
+        - weight: 3
+          text: "Bạn mở một lớp nhỏ ở nhà, dạy chữ và sách cho vài cô gái trong xóm. Học trò đến từ những nhà không dám cho con ra trường. Việc nhỏ, nhưng là một cánh cửa mở."
+          effects: { knowledge: 1, relations: 3, renown: 1, happiness: 3 }
+          facts: { set: [ban_broken], clear: [passing_as_man, ban_door] }
+          skills: { persuasion: 1 }
+    - id: leave
+      label: "Lặng lẽ rời đi với những gì đã học"
+      outcomes:
+        - weight: 2
+          text: "Bạn xin nghỉ rồi trở về làm người bình thường. Có những chuyện chỉ bạn biết, và bạn quyết giữ chúng như một món đồ riêng quý giá."
+          effects: { knowledge: 1, money: 0.05 }
+          facts: { clear: [passing_as_man, ban_door] }
+    - id: more
+      label: "Tiếp tục thêm vài năm nữa"
+      outcomes:
+        - weight: 2
+          text: "Bạn quyết ở lại. Công việc đều tay, tiền công chắc chắn, và nỗi cảnh giác vẫn là người bạn đồng hành thường trực."
+          effects: { money: 0.05, happiness: -1 }
+          plan: { event: wa_ban_suspicion, in_years: 2 }
+
+- id: wa_ban_aged_out
+  status: draft
+  title: "Bao nhiêu năm đã đủ"
+  text: "Bạn đã sống dưới cái tên mượn bao nhiêu năm, đến nỗi ít ai còn nhớ ngày bạn mới đến. Giờ tuổi bạn không còn khiến ai hỏi han chuyện cũ, và gánh giấu giếm nặng nề hơn bạn muốn."
+  when: 'sex == "female" && facts.passing_as_man && age >= 55'
+  scene: [hearth]
+  weight: 40
+  once: true
+  choices:
+    - id: reveal
+      label: "Nói thật với những người thân quen"
+      outcomes:
+        - weight: 3
+          text: "Bạn kể hết cho những người bạn gần gũi nhất. Họ nghe, rồi có người nói: dù bạn là ai, chúng tôi vẫn biết bạn là người thế nào. Bạn khóc, lần đầu sau nhiều thập niên."
+          effects: { happiness: 4, relations: 2 }
+          facts: { set: [ban_broken], clear: [passing_as_man, ban_door] }
+        - weight: 1
+          bad: true
+          text: "Một số người cũ lánh mặt khi nghe chuyện. Nhưng nhiều người ở lại, và bạn thấy lòng nhẹ hơn dù vài cánh cửa đã khép."
+          effects: { happiness: 1, relations: -3 }
+          facts: { set: [ban_broken], clear: [passing_as_man, ban_door] }
+    - id: keep
+      label: "Giữ bí mật đến cuối đời, nhưng nghỉ việc"
+      outcomes:
+        - weight: 2
+          text: "Bạn lui về sống yên, không còn phải đóng vai ai ở nơi làm việc. Bí mật vẫn nằm trong bạn, chỉ khác là bây giờ nó nhẹ."
+          effects: { happiness: 1 }
+          facts: { clear: [passing_as_man, ban_door] }
+
+- id: wa_ban_times_changed
+  status: draft
+  title: "Lệnh cấm cũ không còn"
+  text: "Thời thế đã đổi: nơi bạn từng phải giấu mình để vào cửa, nay luật không còn cấm phụ nữ. Bạn đọc tin ấy hai lần, rồi cười, lần đầu cười thật sau nhiều năm."
+  when: 'sex == "female" && facts.passing_as_man && year >= 1925'
+  scene: [city]
+  weight: 40
+  once: true
+  choices:
+    - id: reveal
+      label: "Dùng lại tên thật, nhận lấy chỗ đứng của mình"
+      outcomes:
+        - weight: 3
+          text: "Bạn nộp giấy tờ bằng tên thật. Có người trố mắt, nhưng sổ sách thì không chối: nhiều năm công việc đứng tên bạn. Bạn bắt đầu lại, lần này không phải giấu."
+          effects: { renown: 2, happiness: 4, relations: 1 }
+          facts: { set: [ban_broken], clear: [passing_as_man, ban_door] }
+        - weight: 1
+          bad: true
+          text: "Luật đã đổi nhưng thói quen chưa. Vài người cũ không chịu chấp nhận người mà họ từng coi là đồng nghiệp. Bạn vẫn đi tiếp."
+          effects: { happiness: 1, relations: -3 }
+          facts: { set: [ban_broken], clear: [passing_as_man, ban_door] }
+    - id: quiet
+      label: "Lặng lẽ rời cái tên mượn, không nói gì"
+      outcomes:
+        - weight: 2
+          text: "Bạn đổi tên giấy tờ êm thấm, rồi sống như một người mới. Người ta đã quen mặt bạn, và không ai hỏi vì sao."
+          effects: { happiness: 2 }
+          facts: { clear: [passing_as_man, ban_door] }
+
+- id: wa_ban_afterglow
+  status: draft
+  title: "Cô gái trẻ tìm đến"
+  text: "Một cô gái trẻ gõ cửa nhà bạn. Nghe nói bạn từng mở được một cánh cửa mà người khác không dám chạm tới, cô muốn biết làm thế nào. Cô cầm sách trong tay, ánh mắt có điều bạn nhớ rất rõ."
+  when: 'sex == "female" && facts.ban_broken && age >= 30 && age <= 70'
+  scene: [hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: mentor
+      label: "Nhận dạy và đỡ đầu cô"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận cô làm học trò, dạy cô cách giữ mình, cách đọc người, cách chọn lúc nói. Nhiều năm sau, cô đi xa hơn bạn từng nghĩ, và vẫn gửi thư thăm bạn."
+          effects: { knowledge: 1, relations: 3, renown: 2, happiness: 3 }
+          skills: { persuasion: 1 }
+    - id: truth
+      label: "Kể thật cả những điều đã phải trả giá"
+      when: "facts.ban_exposed"
+      outcomes:
+        - weight: 3
+          text: "Bạn kể không giấu: cái đêm bị vạch trần, những tháng bị xa lánh, và tại sao bạn vẫn thấy xứng đáng. Cô nghe xong, nắm tay bạn, rồi nói cô vẫn muốn thử."
+          effects: { relations: 2, renown: 1, happiness: 2 }
+    - id: introduce
+      label: "Dẫn cô tới những người có thể giúp"
+      outcomes:
+        - weight: 2
+          text: "Bạn viết thư giới thiệu và dẫn cô gặp vài người đáng tin. Việc không nhiều, nhưng nó đủ để cô khỏi bước vào đường tối một mình."
+          effects: { relations: 2, happiness: 1 }
+    - id: wait
+      label: "Khuyên cô chờ thời thế khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói mọi thứ rồi sẽ đổi, chỉ chưa phải bây giờ. Cô cúi đầu cảm ơn, và bạn không chắc mình vừa giúp hay làm cô nản lòng."
+          effects: { happiness: -1 }
+
+# --- 5. Change over time: the vote, the marriage laws, factories and offices, unions --------------------------------
+
+- id: wa_chg_vote_uk
+  status: draft
+  title: "Giấy gọi đi bỏ phiếu"
+  text: "Lần đầu trong đời, một tờ giấy gọi đi bỏ phiếu mang tên bạn. Trước đây người ta bảo chuyện chính trị là chuyện của đàn ông. Hôm nay phòng bỏ phiếu có cả hàng người mặc áo choàng và mũ nữ."
+  when: 'sex == "female" && territory == "uk" && year >= 1918 && year <= 1935 && ((year < 1928 && age >= 30) || (year >= 1928 && age >= 21))'
+  scene: [city]
+  weight: 5
+  once: true
+  choices:
+    - id: vote
+      label: "Đến bỏ phiếu ngay buổi sáng"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng xếp hàng, nhận phiếu, đánh dấu và bỏ vào thùng. Chuyện chỉ mất vài phút, nhưng bạn đi ra với bước chân nhẹ hơn lúc đến."
+          effects: { happiness: 3, knowledge: 1, renown: 1 }
+        - weight: 1
+          text: "Phòng bỏ phiếu đông, hàng dài, nhưng bạn đứng đến cùng. Người xếp sau bạn cũng là phụ nữ và cười với bạn như người quen."
+          effects: { happiness: 2, relations: 1 }
+    - id: campaign
+      label: "Đi vận động cùng nhóm phụ nữ trong khu phố"
+      outcomes:
+        - weight: 3
+          text: "Bạn gõ cửa từng nhà, phát giấy, nói chuyện với những người chưa từng nghĩ mình có quyền. Một số người mời bạn vào uống trà, vài người sập cửa."
+          effects: { relations: 3, renown: 1, happiness: 2 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.4, why: "bạn nói chuyện dễ nghe" }
+        - weight: 1
+          bad: true
+          text: "Vài người trong khu phố cười nhạo bạn là đàn bà ham làm chính trị. Bạn vẫn đi tiếp, nhưng chuyện ấy ở lại trong lòng."
+          effects: { relations: -2, happiness: -1 }
+    - id: skip
+      label: "Bỏ qua, việc nhà còn bận"
+      outcomes:
+        - weight: 1
+          text: "Cuối ngày bạn nghe người ta kể về phòng bỏ phiếu và thấy mình hơi tiếc. Bạn tự hứa lần sau sẽ đi."
+          effects: { happiness: -1 }
+
+- id: wa_chg_vote_usa
+  status: draft
+  title: "Lá phiếu đầu tiên của phụ nữ"
+  text: "Tu chính án mới đã cho phụ nữ quyền bỏ phiếu. Trong nhà, trong tiệm giặt, ngoài chợ, người ta nói về chuyện ấy như nói về một mùa mới. Lần này đến lượt bạn có tên trong danh sách cử tri."
+  when: 'sex == "female" && territory == "usa" && year >= 1920 && year <= 1930 && age >= 21'
+  scene: [city]
+  weight: 5
+  once: true
+  choices:
+    - id: vote
+      label: "Đi đăng ký và bỏ phiếu"
+      outcomes:
+        - weight: 3
+          text: "Bạn ghi tên, bước vào phòng bỏ phiếu, đánh dấu từng cái tên. Nhiều phụ nữ lớn tuổi đứng bên ngoài rơm rớm nước mắt: họ đã chờ ngày này cả đời."
+          effects: { happiness: 3, knowledge: 1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Ở quầy đăng ký người ta đòi thêm giấy tờ và đặt câu hỏi vặn vẹo mà bạn không ngờ tới. Bạn phải quay lại hai lần mới được ghi tên."
+          effects: { happiness: -2, relations: -1 }
+    - id: league
+      label: "Vào hội cử tri phụ nữ ở địa phương"
+      outcomes:
+        - weight: 3
+          text: "Hội mở lớp dạy cách đọc lá phiếu và cách hỏi người ứng cử. Bạn đi nghe, dần quen với cách nói trước đám đông, và có thêm nhiều bạn mới."
+          effects: { relations: 3, knowledge: 2, renown: 1 }
+          skills: { persuasion: 1 }
+    - id: skip
+      label: "Chưa quan tâm, đợi xem sao"
+      outcomes:
+        - weight: 1
+          text: "Bạn để mặc ngày bỏ phiếu trôi qua. Tin kết quả đến, và bạn thấy lòng hơi khó chịu vì mình đã đứng ngoài."
+          effects: { happiness: -1 }
+
+- id: wa_chg_vote_postwar
+  status: draft
+  title: "Phòng bỏ phiếu lần đầu mở cho phụ nữ"
+  text: "Năm nay, lần đầu phụ nữ cả nước được bước vào phòng bỏ phiếu. Sau chiến tranh, người ta muốn một nước khác, và lá phiếu của bạn được xem như phần của nước ấy."
+  when: 'sex == "female" && ((territory == "france" && year >= 1945 && year <= 1950 && age >= 21) || (territory == "japan" && year >= 1946 && year <= 1950 && age >= 20))'
+  scene: [city]
+  weight: 5
+  once: true
+  choices:
+    - id: vote
+      label: "Mặc áo đẹp nhất và đi bỏ phiếu"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi cùng hàng xóm, mặc áo đẹp, tay cầm tấm thẻ cử tri. Có người run vì xúc động, có người cười nói rộn ràng. Bạn thả lá phiếu vào thùng và thấy mình thành một phần của câu chuyện chung."
+          effects: { happiness: 3, renown: 1, knowledge: 1 }
+        - weight: 1
+          text: "Hàng người dài tới hết con phố. Bạn đứng chờ hai tiếng, nhưng không ai phàn nàn. Mỗi người ở đó đều biết mình đang làm điều trước đây chưa từng có."
+          effects: { happiness: 2, relations: 1 }
+    - id: talk
+      label: "Nói với những người xung quanh về nên bầu ai"
+      outcomes:
+        - weight: 2
+          text: "Bạn kể cho người quen nghe vì sao mình chọn như thế. Có người nghe, có người bảo chuyện ấy không phải của đàn bà, nhưng chẳng ai còn cười nhạo."
+          effects: { relations: 2, knowledge: 1 }
+          skills: { persuasion: 1 }
+    - id: skip
+      label: "Không đi, nhà còn nhiều việc hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở nhà lo cơm nước. Buổi tối nghe người nhà kể về buổi bỏ phiếu, bạn mỉm cười nhưng không chắc về nụ cười ấy."
+          effects: { happiness: -1 }
+
+- id: wa_chg_marriage_law_cn
+  status: draft
+  title: "Luật Hôn nhân mới"
+  text: "Cán bộ về thôn và phố đọc Luật Hôn nhân mới: cấm gả bán, cấm đòi sính lễ, cấm lấy thêm người nữa, và cho phép hai bên tự chọn nhau cũng như ly hôn. Người già cau mày, người trẻ nhìn nhau, còn bạn nghĩ đến điều mình đã chịu đựng hay lo sợ."
+  when: 'sex == "female" && territory == "china" && year >= 1950 && year <= 1956 && age >= 16 && age <= 45'
+  scene: [village]
+  weight: 6
+  once: true
+  choices:
+    - id: refuse_match
+      label: "Dùng luật mới để từ chối mối đã định"
+      when: "alive.spouse == 0 && alive.partner == 0 && !facts.married"
+      outcomes:
+        - weight: 3
+          text: "Bạn đến gặp cán bộ khu, nói rằng mình không muốn nhận mối của gia đình. Cán bộ ghi lại, rồi đến nhà bạn giải thích luật. Người lớn tức nhưng cũng đành chịu."
+          effects: { happiness: 3, relations: -3, knowledge: 1 }
+          facts: { set: [refused_match] }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Người lớn trong nhà cho rằng bạn đem chuyện nhà ra cho người ngoài xử. Bạn thắng về luật nhưng mất nhiều thứ về tình."
+          effects: { happiness: 1, relations: -7 }
+          facts: { set: [refused_match] }
+    - id: divorce
+      label: "Xin ly hôn theo luật mới"
+      when: "alive.spouse > 0 && facts.married && bond < 40"
+      outcomes:
+        - weight: 3
+          text: "Bạn nộp đơn lên tòa khu. Cán bộ hòa giải mấy lần, rồi ghi nhận ý bạn. Bạn ra khỏi tòa với cảm giác nhẹ như vừa buông một gánh nặng."
+          effects: { happiness: 3, relations: -4 }
+          facts: { set: [divorced], clear: [married, dating] }
+          partner: { end: true }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.4, why: "bạn trình bày rành mạch với cán bộ" }
+        - weight: 2
+          bad: true
+          text: "Nhà chồng làm khó, người hòa giải khuyên bạn cố thêm một năm. Đơn bị gác lại, và bạn trở về nhà trong im lặng."
+          effects: { happiness: -3, relations: -2 }
+    - id: study
+      label: "Đến buổi học xóa mù chữ dành cho phụ nữ"
+      outcomes:
+        - weight: 3
+          text: "Mỗi tối bạn ngồi cùng các chị em tập viết tên mình. Lần đầu tiên bạn ký được tên của bạn, và nhìn nó rất lâu."
+          effects: { knowledge: 3, relations: 2, happiness: 2 }
+          skills: { scholarship: 1 }
+    - id: quiet
+      label: "Nghe cán bộ nói, nhưng chưa làm gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn gật đầu cho phải phép và về nhà làm việc như thường. Nhưng có những điều bạn đã nghe, và chúng không chịu im đi."
+          effects: { knowledge: 1 }
+
+- id: wa_chg_marriage_law_vn_north
+  status: draft
+  title: "Luật Hôn nhân và Gia đình"
+  text: "Luật Hôn nhân và Gia đình mới được đọc ở đình và nhà văn hóa: hôn nhân phải tự nguyện, hai bên bình đẳng, cấm ép cưới và cấm lấy thêm người. Hội phụ nữ đi từng nhà giải thích, còn người già lắc đầu."
+  when: 'sex == "female" && territory in ["vietnam_north", "vietnam_north_central"] && year >= 1960 && year <= 1966 && age >= 16 && age <= 50'
+  scene: [village]
+  weight: 6
+  once: true
+  choices:
+    - id: refuse_match
+      label: "Dựa vào luật để tự chọn người mình thương"
+      when: "alive.spouse == 0 && alive.partner == 0 && !facts.married"
+      outcomes:
+        - weight: 3
+          text: "Bạn nói với gia đình rằng luật đã cho phép tự do kết hôn. Có tiếng thở dài, có tiếng cãi, rồi người lớn chịu lùi một bước. Bạn tự chọn đường đi của mình."
+          effects: { happiness: 3, relations: -3 }
+          facts: { set: [refused_match] }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Người lớn bảo luật là luật, làng là làng. Bạn thắng một câu, nhưng thua nhiều ánh nhìn."
+          effects: { relations: -6, happiness: -1 }
+          facts: { set: [refused_match] }
+    - id: share
+      label: "Tìm hiểu luật về tài sản chung của hai người"
+      when: "alive.spouse > 0 && facts.married"
+      outcomes:
+        - weight: 3
+          text: "Cán bộ hội phụ nữ chỉ cho bạn rằng tài sản làm ra trong hôn nhân là của chung, và người vợ có quyền ngang người chồng. Bạn đem chuyện ấy ra nói với người bạn đời, nhẹ nhàng mà dứt khoát."
+          effects: { happiness: 2, knowledge: 1 }
+          partner: { bond: 4 }
+          odds:
+            - { when: "bond >= 50", mult: 1.5, why: "người bạn đời sẵn lòng lắng nghe" }
+        - weight: 1
+          bad: true
+          text: "Người bạn đời cho rằng bạn đem luật ra áp trong nhà. Hai người im lặng với nhau vài ngày."
+          effects: { happiness: -2 }
+          partner: { bond: -5 }
+    - id: women_union
+      label: "Vào hội phụ nữ ở xã hoặc khu phố"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận làm một việc nhỏ trong hội: ghi tên, báo tin, đi thăm nhà có chuyện. Có người nể bạn, và bạn dần được mời vào những buổi bàn việc chung."
+          effects: { relations: 3, renown: 1, happiness: 2 }
+    - id: wait
+      label: "Chờ xem luật đi vào đời sống thế nào"
+      outcomes:
+        - weight: 1
+          text: "Bạn không vội. Nhiều điều trong luật mới nghe còn xa, nhưng bạn biết nó đã nằm đó, như hạt giống trong đất."
+          effects: { knowledge: 1 }
+
+- id: wa_chg_marriage_law_vn_south
+  status: draft
+  title: "Luật Gia đình mới"
+  text: "Luật Gia đình mới được công bố, cấm cưới thêm người thứ hai trong lúc chưa dứt người trước và đặt ra thủ tục cho việc ly hôn. Người ta bàn tán khắp chợ: có người mừng, có người chê luật chen vào chuyện trong nhà."
+  when: 'sex == "female" && territory in ["vietnam_south", "vietnam_south_central"] && year >= 1959 && year <= 1965 && age >= 16 && age <= 55'
+  scene: [city]
+  weight: 6
+  once: true
+  choices:
+    - id: record
+      label: "Ra tòa xin ghi tên mình là người duy nhất trong hôn thú"
+      when: "alive.spouse > 0 && facts.married"
+      outcomes:
+        - weight: 3
+          text: "Bạn đem giấy tờ ra tòa, làm thủ tục ghi lại cuộc hôn nhân theo luật mới. Từ nay trên giấy tờ chẳng ai có thể bước vào chỗ của bạn mà không có phép."
+          effects: { happiness: 2, relations: 1 }
+          partner: { bond: 2 }
+        - weight: 1
+          bad: true
+          text: "Thủ tục kéo dài và người bạn đời không muốn bàn đến chuyện này. Bạn có thêm giấy tờ nhưng ít thêm thân thiết."
+          effects: { happiness: -1, money: -0.03 }
+          partner: { bond: -4 }
+    - id: free_choice
+      label: "Nhìn luật mới như cơ hội tự chọn người mình thương"
+      when: "alive.spouse == 0 && alive.partner == 0 && !facts.married"
+      outcomes:
+        - weight: 2
+          text: "Bạn thưa với gia đình rằng luật đã nói rõ hai người phải đồng ý với nhau. Người lớn nhíu mày nhưng không thể bác. Bạn thấy mình có thêm một chỗ đứng."
+          effects: { happiness: 2, relations: -1 }
+          facts: { set: [refused_match] }
+          skills: { persuasion: 1 }
+    - id: shop
+      label: "Nói chuyện với các chị em ở chợ về quyền của mình"
+      outcomes:
+        - weight: 3
+          text: "Giữa hai ca hàng, bạn và mấy chị em trao đổi từng điều khoản của luật mới. Có người lần đầu biết rằng mình có quyền đứng tên tài sản, và nhìn bạn bằng ánh mắt khác."
+          effects: { relations: 3, knowledge: 2 }
+          skills: { persuasion: 1 }
+    - id: ignore
+      label: "Nghe qua rồi để đó"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy luật hơi xa với cuộc sống thường ngày. Nhưng một vài điều bạn đã nghe không dễ quên."
+          effects: { knowledge: 1 }
+
+- id: wa_chg_factory
+  status: draft
+  title: "Xưởng dệt tuyển người"
+  text: "Xưởng mới dựng ở rìa phố đang tuyển thợ. Tiếng còi sáng nào cũng vang đến tận khu nhà bạn. Người ta bảo xưởng trả công bằng tiền mặt và nhận cả phụ nữ, dù lương thấp hơn nam. Có người nhìn đó như cửa mở, có người nhìn như bẫy."
+  when: 'sex == "female" && residence == "urban" && occupation == "" && age >= 16 && age <= 45 && year >= 1860 && year <= 1935 && !in_school'
+  scene: [city]
+  weight: 5
+  once: true
+  choices:
+    - id: join
+      label: "Xin vào làm thợ ở xưởng"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng máy từ sáng đến chiều, tai ù vì tiếng máy chạy. Cuối tháng bạn cầm tiền công riêng, lần đầu đếm bằng tay mình."
+          effects: { money: 0.12, health: -1, relations: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Ca làm kéo dài, bụi bông vào phổi, người đốc công quát tháo. Tiền công có, nhưng sức khỏe hao nhanh hơn bạn tính."
+          effects: { money: 0.1, health: -3, happiness: -2 }
+    - id: home
+      label: "Nhận hàng về làm ở nhà"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận vải về may, tính công theo cái. Thu nhập ít hơn nhưng bạn tự sắp thời giờ, và chăm được việc trong nhà."
+          effects: { money: 0.05, happiness: 1 }
+          skills: { craft: 1 }
+    - id: decline
+      label: "Từ chối, giữ việc đang làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tiếng còi mỗi sáng mà chưa thấy cần bước vào. Có những người bạn không ngăn được chọn đi, và bạn mong họ bình yên."
+          effects: { happiness: 0 }
+
+- id: wa_chg_typist
+  status: draft
+  title: "Phòng đánh máy cần người"
+  text: "Văn phòng mới mở một phòng đánh máy toàn nữ nhân viên. Người ta nói đàn bà tỉ mỉ, đánh máy giỏi và chịu ngồi lâu, và trả công thấp hơn nam. Với bạn, đó là một cánh cửa vào công việc bàn giấy."
+  when: 'sex == "female" && residence == "urban" && age >= 17 && age <= 35 && year >= 1890 && year <= 1965 && territory in ["uk", "usa", "france", "japan", "russia", "china", "india"] && !in_school'
+  scene: [desk]
+  weight: 5
+  once: true
+  choices:
+    - id: learn
+      label: "Học đánh máy và xin vào làm"
+      outcomes:
+        - weight: 3
+          text: "Bạn học đánh máy ở một trường nhỏ vào buổi tối, rồi nộp đơn. Tháng đầu ngón tay đau, nhưng bạn đã có một chỗ ngồi sạch sẽ và tiền công đều đặn."
+          effects: { money: 0.08, knowledge: 1, happiness: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Nhiều người học theo, nên tiền công trong phòng cứ hạ dần. Bạn vẫn có việc nhưng khó lòng gom đủ để đi xa hơn."
+          effects: { money: 0.03, happiness: -1 }
+    - id: shorthand
+      label: "Học thêm tốc ký để nhắm làm thư ký"
+      outcomes:
+        - weight: 2
+          text: "Bạn học thêm tốc ký, dậy sớm tập trước giờ làm. Một ông chủ để ý và nhận bạn làm thư ký riêng, việc nhiều hơn nhưng có tiếng nói hơn."
+          effects: { money: 0.12, knowledge: 2, renown: 1 }
+          skills: { commerce: 1, scholarship: 1 }
+          odds:
+            - { when: "knowledge >= 40", mult: 1.4, why: "bạn học nhanh và chữ nghĩa vững" }
+        - weight: 1
+          bad: true
+          text: "Chỗ thư ký đi tới một người có họ với chủ. Bạn học thêm được nghề nhưng chưa có dịp dùng."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: stay
+      label: "Ở lại công việc cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy máy chữ lạ lẫm và công việc cũ quen tay hơn. Bạn nhìn các cô gái trẻ ra vào văn phòng, hơi tiếc rồi lại đi tiếp."
+          effects: { happiness: 0 }
+
+- id: wa_chg_strike_west
+  status: draft
+  title: "Đình công của các cô gái"
+  text: "Lương bị trừ vì những khoản vô lý, ca làm kéo dài, tiền phạt vì chậm vài phút. Một nhóm nữ công nhân ngừng tay, bước ra khỏi xưởng, và chuyện lan nhanh khắp các phố quanh đó. Người ta chờ xem bạn ở bên nào."
+  when: 'sex == "female" && age >= 16 && age <= 50 && ((territory == "uk" && year >= 1888 && year <= 1900) || (territory == "usa" && year >= 1909 && year <= 1916))'
+  scene: [city]
+  weight: 5
+  once: true
+  choices:
+    - id: march
+      label: "Ra đường cùng các chị em"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng giữa đoàn người, giữ biểu ngữ chung. Có người quyên tiền, có người tặng bánh. Sau nhiều tuần, chủ xưởng chịu thương lượng, và một vài khoản trừ lương được bỏ."
+          effects: { relations: 3, renown: 1, happiness: 2, money: -0.05 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "relations >= 40", mult: 1.4, why: "nhiều người tin và theo bạn" }
+        - weight: 2
+          bad: true
+          text: "Chủ xưởng thuê người thay, và vài chị em bị cảnh sát đuổi khỏi cổng. Bạn tay trắng nhưng không hối tiếc đã đứng chung hàng."
+          effects: { money: -0.1, heat: 3, happiness: -2, relations: 2 }
+    - id: fund
+      label: "Góp tiền vào quỹ đình công, nhưng ở lại làm"
+      outcomes:
+        - weight: 3
+          text: "Bạn gửi một phần tiền công cho quỹ và nhờ bạn bè chuyển lời ủng hộ. Không ai chê bạn, và quỹ có thêm hàng chục tay như bạn."
+          effects: { money: -0.04, relations: 2, happiness: 1 }
+    - id: work
+      label: "Ở lại làm việc, giữ chỗ"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi qua cổng giữa hai hàng người đứng. Có ánh nhìn trách móc, có ánh nhìn hiểu. Lương không bị trừ, nhưng một vài người thôi chào bạn."
+          effects: { money: 0.02, relations: -4, happiness: -2 }
+
+- id: wa_chg_women_union
+  status: draft
+  title: "Hội phụ nữ mời họp"
+  text: "Hội phụ nữ ở xã hoặc khu phố mời bạn dự buổi họp. Người ta bàn chuyện vay vốn nhỏ, chuyện con cái đi học, chuyện cãi vã trong nhà, chuyện những người đàn bà muốn có tiếng nói trong việc chung."
+  when: 'sex == "female" && age >= 18 && age <= 65 && ((territory in ["vietnam_north", "vietnam_north_central"] && year >= 1946 && year <= 2000) || (territory == "china" && year >= 1949 && year <= 2000))'
+  scene: [village]
+  weight: 5
+  once: true
+  choices:
+    - id: join
+      label: "Vào hội và nhận một việc nhỏ"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận ghi sổ và đi thăm các nhà có việc. Những người đàn bà lạ dần trở thành người quen, rồi thành người thân. Có việc, ai cũng biết cửa nhà ai."
+          effects: { relations: 3, renown: 1, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Các buổi họp tốn thời gian hơn bạn tưởng, và nhà bạn phải nhường nhiều việc cho bạn. Bạn mệt, nhưng vẫn nghĩ đáng."
+          effects: { relations: 2, health: -1, happiness: 0 }
+    - id: loan
+      label: "Xin hội giúp vốn buôn nhỏ"
+      outcomes:
+        - weight: 2
+          text: "Hội chọn bạn trong nhóm được vay và hẹn trả dần từng quý. Bạn dùng số vốn mua hàng bán lại ở chợ, và trả đúng hạn, đủ để người trong hội tin bạn thêm."
+          effects: { money: 0.08, relations: 2 }
+          skills: { commerce: 1 }
+          odds:
+            - { when: "skills.commerce >= 25", mult: 1.4, why: "bạn vốn đã biết buôn bán" }
+        - weight: 1
+          bad: true
+          text: "Hàng bạn mua không bán chạy, và việc trả nợ làm bạn căng thẳng vài tháng. Bạn vượt qua, nhưng thấy ngần ngại khi nghĩ đến vay lần nữa."
+          effects: { money: -0.05, happiness: -2 }
+    - id: help
+      label: "Chỉ giúp khi hội cần, không nhận chức"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến khi có việc và về khi xong việc. Hội không ép, và bạn cũng không đòi gì. Mối quan hệ nhẹ và êm."
+          effects: { relations: 1 }
+
+- id: wa_chg_property_act_uk
+  status: draft
+  title: "Tiền công đứng tên mình"
+  text: "Đạo luật mới về tài sản của người đã có gia đình nói rõ: tiền công và của riêng của người vợ thuộc về chính người ấy, không còn tự nhiên thuộc về chồng. Báo chí bàn tán, nhà luật sư mở thêm bàn tư vấn."
+  when: 'sex == "female" && territory == "uk" && year >= 1882 && year <= 1900 && facts.married && alive.spouse > 0 && age >= 20'
+  scene: [ledger]
+  weight: 5
+  once: true
+  choices:
+    - id: own
+      label: "Lập sổ tiết kiệm riêng đứng tên mình"
+      outcomes:
+        - weight: 3
+          text: "Bạn đến ngân hàng nhỏ ở góc phố, đặt tên mình lên cuốn sổ đầu tiên. Số tiền không nhiều, nhưng nó là của bạn theo luật, và bạn thấy cái nhìn của chính mình trong gương hơi khác."
+          effects: { money: 0.06, happiness: 2, knowledge: 1 }
+          partner: { bond: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Người bạn đời không thích việc có hai cuốn sổ trong nhà và nói bạn không tin người ấy. Hai người cãi nhau vài hôm, rồi cũng lặng đi."
+          effects: { money: 0.06, happiness: -2 }
+          partner: { bond: -6 }
+    - id: talk
+      label: "Bàn bạc chuyện tiền bạc cùng người bạn đời"
+      outcomes:
+        - weight: 3
+          text: "Hai người ngồi lại viết ra khoản nào chung, khoản nào riêng. Người bạn đời hơi ngạc nhiên rồi gật đầu. Sổ sách trong nhà rõ ràng hơn."
+          effects: { happiness: 2 }
+          partner: { bond: 5 }
+          odds:
+            - { when: "bond >= 50", mult: 1.5, why: "hai người vốn tin nhau" }
+    - id: same
+      label: "Giữ cách cũ, không đổi gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy luật đã cho quyền nhưng lòng mình chưa vội dùng. Bạn đọc kỹ điều khoản và cất vào ngăn kéo, phòng một ngày cần."
+          effects: { knowledge: 1 }
