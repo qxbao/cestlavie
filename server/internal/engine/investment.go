@@ -578,8 +578,10 @@ func (l *Life) applySpend(action string, def content.Spend) Entry {
 	if def.Habit != "" {
 		l.takeHabit(def.Habit)
 	}
+	l.setFacts(def.Facts)
 	l.moveTo(def.MoveTo, l.money.Year, &entry)
 	l.moveWithin(def.Residence, &entry)
+	l.visitHome(def.VisitHome, l.money.Year)
 	l.schedule(def.Plan, l.money.Year, "")
 	if def.JobSearch {
 		l.jobSearchYear, l.jobSearchFrom = l.money.Year, l.jobID()

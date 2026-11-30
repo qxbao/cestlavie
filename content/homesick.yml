@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=schema/homesick.schema.json
+# Homesickness (ADR 0032): how much a Life living outside its Territory of birth misses home. Nothing is stored: the
+# score is the sum of the `terms` below (numeric expressions over the Life's env), clamped to 0–100, and `when` reads
+# it as `homesick`. It also reads `home_visit` (years since the last trip home, or since arriving if there was none),
+# `home_near` (home is another Territory of the same Country) and `home_closed` (the first closure below that holds).
+# The highest band reached takes its effects and writes one of its lines the year it is reached and every `every`
+# years after; its label shows beside the Life facts. Every spend row that goes home (`visit_home`, `move_to: origin`)
+# is locked with a closure's `why` while that closure holds, and a card choice that goes home must read home_closed.
+# The weights are project estimates, tuned so that a migrant who never goes home stays in the first band for most of
+# the first decade, and a trip home brings it down for a few years.
+
+terms:
+  - value: 'max(0, 30 - 2 * years_here)'
+    note: the first years away weigh most, and fade as the Life settles
+  - value: 'min(30, 3 * home_visit)'
+    note: the years since the last trip home
+  - value: 'alive.mother + alive.father > home.parents ? 12 : 0'
+    note: parents still living back home
+  - value: 'home.partner == "apart" ? 15 : 0'
+    note: a partner or spouse left behind
+  - value: 'facts.family_left || facts.child_with_grandparents ? 10 : 0'
+    note: the household or a child left behind
+  - value: 'age >= 55 ? min(20, age - 55) : 0'
+    note: old age turns back to the place of birth
+  - value: 'age - years_here < 12 ? -25 : 0'
+    note: left as a child, the Life grew up here
+  - value: 'home.children_here > 0 ? -6 : 0'
+    note: children growing up here
+  - value: 'years_here >= 20 ? -10 : 0'
+    note: settled for good
+  - value: 'facts.status_abroad == "citizen" ? -5 : 0'
+    note: a citizen of the new country
+  - value: 'home_closed != "" ? 15 : 0'
+    note: the way home is shut
+  - value: 'home_near && home_closed == "" ? -20 : 0'
+    note: home is in the same Country and the road is open
+
+bands:
+  - id: missing
+    from: 40
+    label: "Nhớ quê"
+    effects: { happiness: -2 }
+    every: 3
+    texts:
+      - "Đêm nằm trằn trọc, bạn nhớ con đường cũ, góc chợ cũ và những gương mặt quen ở quê."
+      - "Một món ăn ở đây nấu không đúng vị quê nhà, vậy mà bạn ngồi nhìn bữa ăn rất lâu."
+      - "Nghe ai đó nói giọng quê mình ngoài phố, bạn quay lại nhìn, rồi mới biết là người lạ."
+  - id: aching
+    from: 70
+    label: "Nhớ quê da diết"
+    effects: { happiness: -4 }
+    every: 2
+    texts:
+      - "Nỗi nhớ quê nặng đến mức có hôm bạn chẳng buồn ăn, chỉ ngồi đọc lại mấy lá thư cũ."
+      - "Đêm nào bạn cũng mơ thấy mình về đến đầu ngõ nhà, tỉnh dậy lại thấy trần nhà lạ."
+      - "Bạn đếm từng năm xa nhà. Ở đây có gì đi nữa, lòng bạn vẫn hướng về quê cũ."
+
+# The way home shut. A closure's when reads the env before homesick and home_closed are set; `facts.exile` marks a
+# Life that left as a refugee (set by the arrival of the refugee routes, events/emigration.yml). Dates: the Geneva
+# partition of Vietnam (1954–1975, no civilian crossing of the 17th parallel); the Korean demarcation line from the
+# war of 1950 (a few hundred families met in the reunions of 1985 and 2000–2018, too few to open a road); the Soviet
+# Union, which did not let émigrés back until perestroika; the People's Republic of China until reform, and for every
+# overseas Chinese through the Cultural Revolution; Vietnam, which let those who left after 1975 visit from the late
+# 1980s; the Zainichi Koreans who went north from 1959 and could not leave; the two World Wars, which stopped shipping.
+closures:
+  - id: vn_partition
+    when: 'year >= 1955 && year <= 1975 && (origin in ["vietnam_north", "vietnam_north_central"] && territory in ["vietnam_south_central", "vietnam_south"] || origin in ["vietnam_south_central", "vietnam_south"] && territory in ["vietnam_north", "vietnam_north_central"])'
+    why: "Vĩ tuyến 17 chia đôi đất nước, không ai được qua lại."
+  - id: korea_partition
+    when: 'year >= 1950 && (origin == "korea_north" && territory == "korea_south" || origin == "korea_south" && territory == "korea_north")'
+    why: "Đường giới tuyến chia cắt hai miền bán đảo, không ai được qua lại."
+  - id: dprk_fled
+    when: 'facts.exile && origin == "korea_north" && territory != "korea_north" && year >= 1953'
+    why: "Người đã trốn khỏi phía bắc không thể quay về."
+  - id: dprk_no_exit
+    when: 'territory == "korea_north" && origin == "japan" && year >= 1959'
+    why: "Người đã sang phía bắc không được phép ra đi nữa."
+  - id: soviet_exile
+    when: 'facts.exile && origin == "russia" && territory != "russia" && year >= 1918 && year < 1988'
+    why: "Chính quyền Xô viết không cho người đã bỏ đi quay về."
+  - id: china_exile
+    when: 'facts.exile && origin == "china" && territory != "china" && year >= 1949 && year < 1979'
+    why: "Từ năm 1949, người đã bỏ đi không có đường về Trung Quốc."
+  - id: china_cultural_revolution
+    when: 'origin == "china" && territory != "china" && year >= 1966 && year <= 1976'
+    why: "Những năm Cách mạng Văn hóa, người từ nước ngoài về dễ bị quy là gián điệp, gần như không ai về được."
+  - id: vn_exile
+    when: 'facts.exile && origin startsWith "vietnam" && !(territory startsWith "vietnam") && year >= 1975 && year < 1988'
+    why: "Người đã ra đi sau năm 1975 chưa được cho về thăm quê."
+  - id: world_war_one
+    when: 'year >= 1914 && year <= 1918 && !home_near && (origin in ["france", "uk", "russia"] || territory in ["france", "uk", "russia"])'
+    why: "Chiến tranh thế giới, tàu bè bị chặn hoặc bị trưng dụng, không có chuyến nào về."
+  - id: world_war_two
+    when: 'year >= 1940 && year <= 1945 && !home_near'
+    why: "Chiến tranh thế giới thứ hai cắt đứt mọi đường biển, đường bay về quê."

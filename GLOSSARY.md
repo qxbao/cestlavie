@@ -94,6 +94,14 @@ _Avoid_: leaderboard, ranking
 A yearly duty of kin where ancestors are honoured (a death anniversary, the clan fund): a small cost and a line each year, or Relations lost while neglected (ADR 0029).
 _Avoid_: tax, subscription
 
+**Homesickness** (Nhớ quê):
+How much a Life living outside its Territory of birth misses home, a score of 0–100 derived each year from its situation; a band of it shows beside the Life facts and costs Happiness now and then (ADR 0032).
+_Avoid_: nostalgia meter, homesick stat
+
+**Closure of the way home** (Đường về đã khép):
+A period when a Life living away cannot go home (a partition, a war, a regime it fled): trips home and returns are locked with its reason (ADR 0032).
+_Avoid_: travel ban, border lock
+
 **Branch** (Nhánh rẽ):
 A Soul made from another Soul's log, cut at one answered card and answered otherwise ("what if"); the original is untouched.
 _Avoid_: undo, rewind save, fork

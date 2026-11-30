@@ -300,7 +300,7 @@
       text: "Sau mấy tháng chờ ở trại và những buổi học định hướng, bạn lên chuyến bay sang Mỹ. Bên kia đã xếp sẵn chỗ ở và người dẫn đường cho người mới đến."
       effects: { money: -0.05, happiness: 2 }
       move_to: usa
-      facts: { set_values: { migrated: usa, status_abroad: resident }, clear: [abroad_route] }
+      facts: { set: [exile], set_values: { migrated: usa, status_abroad: resident }, clear: [abroad_route] }
       then: abroad_first_year_usa
       plan: { event: abroad_naturalisation, in_years: 5 }
       odds:
@@ -564,7 +564,7 @@
       text: "Bạn đến Paris với một chiếc va li và tấm giấy thông hành của người không quốc tịch. Trong khu phố của những người Nga lưu vong, ai cũng từng là ai đó ở quê nhà."
       effects: { money: -0.2, happiness: -2, relations: -2 }
       move_to: france
-      facts: { set_values: { migrated: france, status_abroad: resident }, clear: [abroad_route] }
+      facts: { set: [exile], set_values: { migrated: france, status_abroad: resident }, clear: [abroad_route] }
       then: abroad_first_year_france
       plan: { event: abroad_naturalisation, in_years: 8 }
       odds:
@@ -573,7 +573,7 @@
       text: "Sau những tháng chờ ở trại, bạn đáp chuyến bay xuống Paris. Một trung tâm đón tiếp xếp cho bạn chỗ ở tạm, lớp học tiếng Pháp và người dẫn đường đi làm giấy tờ."
       effects: { money: -0.05, happiness: 2 }
       move_to: france
-      facts: { set_values: { migrated: france, status_abroad: resident }, clear: [abroad_route] }
+      facts: { set: [exile], set_values: { migrated: france, status_abroad: resident }, clear: [abroad_route] }
       then: abroad_first_year_france
       plan: { event: abroad_naturalisation, in_years: 5 }
       odds:
@@ -609,7 +609,7 @@
       text: "Qua bao nhiêu đoạn đường và bao nhiêu lần đổi tay người dẫn, bạn cũng đặt chân lên đất Mỹ. Bạn không có giấy tờ, chỉ có tên và địa chỉ của một người quen."
       effects: { money: -0.05, health: -3 }
       move_to: usa
-      facts: { set_values: { migrated: usa, status_abroad: irregular }, clear: [abroad_route] }
+      facts: { set: [exile], set_values: { migrated: usa, status_abroad: irregular }, clear: [abroad_route] }
       then: abroad_first_year_usa
       odds:
         - { when: 'facts.abroad_route == "irregular" && (territory == "china" || (territory startsWith "vietnam" && year <= 1995))', mult: 1000000, why: "đường dây bạn đi dẫn về phía Mỹ" }
@@ -727,7 +727,7 @@
       text: "Sau những tháng chờ ở trại, bạn đáp chuyến bay đến Nhật. Một trung tâm định cư xếp cho bạn chỗ ở tạm, lớp tiếng Nhật và người dẫn đường đi xin việc."
       effects: { money: -0.05, happiness: 2 }
       move_to: japan
-      facts: { set_values: { migrated: japan, status_abroad: resident }, clear: [abroad_route] }
+      facts: { set: [exile], set_values: { migrated: japan, status_abroad: resident }, clear: [abroad_route] }
       then: abroad_first_year_japan
       plan: { event: abroad_naturalisation, in_years: 6 }
       odds:
@@ -854,7 +854,7 @@
       text: "Bạn tới một nơi tạm trú ở phía nam. Khi mọi người chia cơm, bạn đọc lại địa chỉ đã giữ suốt dọc đường."
       effects: { relations: -1 }
       move_to: korea_south
-      facts: { set_values: { migrated: korea_south, status_abroad: resident }, clear: [abroad_route] }
+      facts: { set: [exile], set_values: { migrated: korea_south, status_abroad: resident }, clear: [abroad_route] }
       then: abroad_first_year_korea_south
       odds:
         - { when: 'facts.abroad_route == "rok_refugees"', mult: 1000000, why: "đây là nơi hồ sơ ghi bạn sẽ đến" }
@@ -926,7 +926,7 @@
       text: "Bạn tìm được nơi tạm trú ở vùng đông bắc Trung Quốc. Người đón bạn đưa một bát cơm rồi hỏi xem có cần gửi tin cho ai không."
       effects: { money: -0.15, relations: -2 }
       move_to: china
-      facts: { set_values: { migrated: china, status_abroad: irregular }, clear: [abroad_route] }
+      facts: { set: [exile], set_values: { migrated: china, status_abroad: irregular }, clear: [abroad_route] }
       then: abroad_first_year_china
       odds:
         - { when: 'facts.abroad_route == "dprk_china_displacement"', mult: 1000000, why: "bạn sang Trung Quốc tìm nơi tạm trú" }

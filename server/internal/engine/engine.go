@@ -198,6 +198,10 @@ type Life struct {
 	karma           []KarmaDebt       // the open debts of the Soul's Karma Ledger (karma.go)
 	lifeNo          int               // the number of this Life in its Soul (1 = the first)
 	riteYears       map[string]int    // the years each rite has been kept (rites.go)
+	homeVisit       int               // the last year the Life went home from away, 0 if never (homesick.go)
+	homesickBand    int               // the homesickness band held now, index + 1 (0: none), shown with the facts
+	homesickLine    int               // the year the band last wrote its line
+	away            awayCache         // the year's homesickness values, reused by every env of the year (homesick.go)
 	focusYears      map[string]int    // adult years by the Focus that shaped them (looking back at death)
 	kindChosen      bool              // the player moved between town and country: job offers then lean to the new setting
 	departures      []residenceDeparture
@@ -605,6 +609,7 @@ func (l *Life) stepYearRaw() Year {
 	age := l.Age()
 	y := Year{Year: l.year, Age: age, CardTerritory: l.terr.ID}
 	l.openMoneyYear()
+	l.refreshAway()
 	if e, converted := l.conversionEntry(); converted {
 		y.Entries = append(y.Entries, e)
 	}
@@ -667,6 +672,7 @@ func (l *Life) stepYearRaw() Year {
 		y.Entries = append(y.Entries, e)
 	}
 	y.Entries = append(y.Entries, l.keepRites()...)
+	y.Entries = append(y.Entries, l.missHome()...)
 	y.Entries = append(y.Entries, l.advanceDistress()...)
 	entries, childBorn := l.yearly()
 	y.Entries = append(y.Entries, entries...)
@@ -821,6 +827,7 @@ func (l *Life) envAt(year int) content.Env {
 	l.setHomeEnv(&env)
 	l.setLateEnv(&env)
 	l.setContextEnv(&env, year)
+	l.setAwayEnv(&env) // last: its terms and closures read the whole env
 	return env
 }
 
@@ -1064,6 +1071,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
 	l.moveWithin(pick.Residence, &e)
+	l.visitHome(pick.VisitHome, l.year)
 	l.hookKarma(pick.Karma)
 	l.earnImprint(pick.Imprint)
 	l.hookWorld(pick.World, eventID, &e)

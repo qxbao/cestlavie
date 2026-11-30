@@ -5,6 +5,7 @@ import (
 	"math"
 	"regexp"
 	"slices"
+	"strings"
 
 	"github.com/expr-lang/expr/vm"
 )
@@ -427,6 +428,11 @@ type Spend struct {
 	Residence string `yaml:"residence"`
 	// Plan schedules a card for a later year (a row that promises "next year there will be a card").
 	Plan *PlanHook `yaml:"plan"`
+	// VisitHome makes the row a trip home of a Life living away (ADR 0032); Facts sets and clears Life facts (a
+	// return home for good leaves the emigrant's facts behind). A row that goes home (VisitHome, or move_to: origin)
+	// is locked with the closure's why while the way home is shut.
+	VisitHome bool      `yaml:"visit_home"`
+	Facts     *FactHook `yaml:"facts"`
 	// JobSearch makes the row start the job search, the same as the "Tìm việc" button (job_search in occupations.yml).
 	JobSearch bool `yaml:"job_search"`
 	// Household marks a spend asked of the parents (ADR 0011): while the Life lives at home the household pays it, and
@@ -629,7 +635,13 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 		if spend.Deed != "" && !slices.Contains(b.Life.Deeds, spend.Deed) {
 			bad(fmt.Errorf("spend %q: unknown deed %q", spend.ID, spend.Deed))
 		}
-		if spend.MoveTo != "" && b.World.Territory(spend.MoveTo) == nil {
+		if (spend.VisitHome || spend.MoveTo == MoveToOrigin) && !strings.Contains(spend.When, "abroad") {
+			bad(fmt.Errorf("spend %q goes home: its when must read abroad (ADR 0032)", spend.ID))
+		}
+		for _, err := range b.checkFactHook(fmt.Sprintf("spend %q", spend.ID), spend.Facts) {
+			bad(err)
+		}
+		if spend.MoveTo != "" && spend.MoveTo != MoveToOrigin && b.World.Territory(spend.MoveTo) == nil {
 			bad(fmt.Errorf("spend %q: unknown destination Territory %q", spend.ID, spend.MoveTo))
 		}
 		if spend.Residence != "" && spend.Residence != "urban" && spend.Residence != "rural" {
@@ -642,6 +654,16 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 				bad(fmt.Errorf("spend %q: a locked entry needs when and why", spend.ID))
 			}
 			lock.when = investmentCondition("spend", spend.ID+" locked", lock.When, bad)
+		}
+		if (spend.VisitHome || spend.MoveTo == MoveToOrigin) && b.Homesick != nil {
+			// A row that goes home is locked with the closure's reason while the way home is shut (ADR 0032).
+			var shut []SpendLock
+			for _, c := range b.Homesick.Closures {
+				lock := SpendLock{When: fmt.Sprintf("home_closed == %q", c.ID), Why: c.Why}
+				lock.when = investmentCondition("spend", spend.ID+" closure", lock.When, bad)
+				shut = append(shut, lock)
+			}
+			spend.Locked = append(shut, spend.Locked...)
 		}
 		spend.confine = confinementOf(spend.When)
 		if (spend.Group == "") != (spend.Variant == "") || spend.Group != "" && !ids["group:"+spend.Group] {

@@ -101,6 +101,7 @@ var arcs = []arcDef{
 	{"karma", []string{"karma_due"}},                  // ADR 0028
 	{"world_shift", []string{"world_shift*"}},         // ADR 0031
 	{"kin_duties", []string{"kin_duties"}},            // ADR 0029
+	{"homeward", []string{"homeward"}},                // ADR 0032
 	{"courts", []string{"courts_trials"}},
 	{"women", []string{"women_arc"}},
 }

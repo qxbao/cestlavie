@@ -695,6 +695,7 @@ businesses:
 
 spend_groups:
   - {id: trip, title: "Đi chơi xa", text: "Một chuyến đi cho nhẹ người; đi với ai thì vui theo người ấy."}
+  - {id: homeward, title: "Quê nhà", text: "Về thăm quê cho vơi nỗi nhớ, hoặc thu xếp về sống hẳn ở quê."}
   - {id: courses, title: "Học thêm", text: "Học thêm giúp bạn hiểu biết rộng hơn và mở thêm đường làm ăn."}
   - {id: love, title: "Tìm người thương", text: "Chọn cách tìm: năm sau dễ gặp được một người hợp ý hơn."}
   - {id: gifts, title: "Mời cơm và quà biếu", text: "Giữ tình nghĩa bằng một bữa cơm hay một phần quà đúng lúc."}
@@ -1241,6 +1242,170 @@ spends:
     price: 0
     max_per_year: 1
     plan: {event: abroad_scout, in_years: 1}
+  # Going home (ADR 0032, homesick.yml): a trip home eases homesickness for a few years; a return for good moves the
+  # Life back to its Territory of birth. Prices are years of the median income where the Life lives, by era (weeks at
+  # sea before 1950, dear flights until the 1980s, cheap ones after 2000); the loader locks every row while the way
+  # home is shut (a closure of homesick.yml), with the closure's reason.
+  - id: visit_home_ship
+    title: "Về thăm quê"
+    text: "Bạn xin nghỉ dài ngày, đi mấy tuần đường xa về quê, ở lại ít lâu rồi lại lên đường quay về."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: draft
+    scene: [village]
+    when: 'abroad && !home_near && age >= 18 && year < 1950 && !in_prison && !in_service'
+    price: 0.4
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: visit_home_flight_early
+    title: "Về thăm quê"
+    text: "Bạn lo đủ giấy tờ xuất nhập cảnh, mua tấm vé máy bay đắt đỏ rồi về quê ít ngày."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: draft
+    scene: [village]
+    when: 'abroad && !home_near && age >= 18 && year >= 1950 && year < 1980 && !in_prison && !in_service'
+    price: 0.3
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: visit_home_flight
+    title: "Về thăm quê"
+    text: "Bạn gom tiền mua vé, xếp đầy một va li quà rồi bay về quê vài tuần."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: draft
+    scene: [village]
+    when: 'abroad && !home_near && age >= 18 && year >= 1980 && year < 2000 && !in_prison && !in_service'
+    price: 0.15
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: visit_home_flight_cheap
+    title: "Về thăm quê"
+    text: "Bạn đặt vé từ sớm cho rẻ, về quê vài tuần rồi quay lại với công việc."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: draft
+    scene: [village]
+    when: 'abroad && !home_near && age >= 18 && year >= 2000 && !in_prison && !in_service'
+    price: 0.07
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: visit_home_near
+    title: "Về thăm quê"
+    text: "Bạn đón chuyến xe về quê, ở lại vài hôm với người nhà rồi mới đi."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: draft
+    scene: [village]
+    when: 'abroad && home_near && age >= 16 && !in_prison && !in_service'
+    price: 0.02
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: return_home_ship
+    title: "Về hẳn quê nhà"
+    text: "Bạn bán bớt đồ đạc, gói ghém những gì mang theo được rồi lên đường về quê, lần này không định quay lại."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: draft
+    scene: [village]
+    when: 'abroad && !home_near && year < 1950 && age >= 18 && !in_prison && !in_service'
+    price: 0.5
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
+  - id: return_home_flight_early
+    title: "Về hẳn quê nhà"
+    text: "Bạn thanh lý nhà cửa, gửi đồ đạc theo đường tàu biển rồi bay về quê, lần này không định quay lại."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: draft
+    scene: [village]
+    when: 'abroad && !home_near && year >= 1950 && year < 1980 && age >= 18 && !in_prison && !in_service'
+    price: 0.4
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
+  - id: return_home_flight
+    title: "Về hẳn quê nhà"
+    text: "Bạn bán những gì không mang theo được, đóng mấy thùng hàng rồi bay về quê, lần này không định quay lại."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: draft
+    scene: [village]
+    when: 'abroad && !home_near && year >= 1980 && year < 2000 && age >= 18 && !in_prison && !in_service'
+    price: 0.25
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
+  - id: return_home_flight_cheap
+    title: "Về hẳn quê nhà"
+    text: "Bạn trả nhà, gửi mấy thùng đồ về trước rồi lên máy bay về quê, lần này không định quay lại."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: draft
+    scene: [village]
+    when: 'abroad && !home_near && year >= 2000 && age >= 18 && !in_prison && !in_service'
+    price: 0.15
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
+  - id: return_home_near
+    title: "Về hẳn quê nhà"
+    text: "Bạn thu xếp đồ đạc, trả chỗ ở rồi đón chuyến xe về quê sống hẳn."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: draft
+    scene: [village]
+    when: 'abroad && home_near && age >= 18 && !in_prison && !in_service'
+    price: 0.05
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
   - id: help_neighbor
     title: "Đỡ đần hàng xóm"
     text: "Bạn góp một ít tiền để nhà bên kịp lo bữa tối."

@@ -27,7 +27,13 @@ type plan struct {
 }
 
 // Facts returns the facts the Life holds now, in the order facts.yml declares them.
-func (l *Life) Facts() []FactView { return factViews(l.c, l.facts) }
+func (l *Life) Facts() []FactView {
+	out := factViews(l.c, l.facts)
+	if v, ok := l.homesickView(); ok { // homesickness is derived, not a fact, but the player reads it beside them
+		out = append(out, v)
+	}
+	return out
+}
 
 func factViews(c *content.Bundle, state map[string]string) []FactView {
 	var out []FactView
@@ -101,6 +107,7 @@ func (l *Life) setFacts(h *content.FactHook) {
 	if changed {
 		l.factEnvCache = nil
 		l.factsDirty, l.figDirty = true, true
+		l.refreshAway() // closures and terms read facts
 	}
 }
 

@@ -53,7 +53,7 @@ func labels(code string) lang {
 				"business": "Business (Cơ nghiệp)", "work": "Work and career", "illness": "Illness",
 				"late_life": "Late life and debt", "kin": "Friends and kin", "assisted_dying": "Assisted dying",
 				"milestones": "Milestones", "prison": "Prison", "service": "Military service",
-				"hard_years": "Hard years", "karma": "Karma Ledger", "world_shift": "World Line Shifts", "kin_duties": "Kin and village duties", "courts": "Courts and trials", "women": "Women's lives",
+				"hard_years": "Hard years", "karma": "Karma Ledger", "world_shift": "World Line Shifts", "kin_duties": "Kin and village duties", "homeward": "Homesickness and the way home", "courts": "Courts and trials", "women": "Women's lives",
 			},
 			heavy: map[string]string{
 				"suicide": "Suicide", "sexual_violence": "Sexual violence", "violence": "Violence",
@@ -110,7 +110,7 @@ func labels(code string) lang {
 			"business": "Cơ nghiệp", "work": "Công việc và sự nghiệp", "illness": "Bệnh tật",
 			"late_life": "Tuổi già và nợ nần", "kin": "Bạn bè và họ hàng", "assisted_dying": "Lựa chọn cuối đời",
 			"milestones": "Cột mốc đời người", "prison": "Ở tù", "service": "Đi nghĩa vụ quân sự",
-			"hard_years": "Năm thiên tai", "karma": "Nợ ân oán", "world_shift": "Xoay thế tuyến", "kin_duties": "Bổn phận họ hàng, làng xóm", "courts": "Tòa án và xét xử", "women": "Đời người phụ nữ",
+			"hard_years": "Năm thiên tai", "karma": "Nợ ân oán", "world_shift": "Xoay thế tuyến", "kin_duties": "Bổn phận họ hàng, làng xóm", "homeward": "Nhớ quê và đường về", "courts": "Tòa án và xét xử", "women": "Đời người phụ nữ",
 		},
 		heavy: map[string]string{
 			"suicide": "Tự tử", "sexual_violence": "Bạo lực tình dục", "violence": "Bạo lực",
