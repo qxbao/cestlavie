@@ -3,6 +3,7 @@ package engine_test
 import (
 	"os"
 	"slices"
+	"strings"
 	"testing"
 
 	"cestlavie/server/content"
@@ -38,14 +39,17 @@ func TestWorldLineShiftHoldsInLaterLives(t *testing.T) {
 		return false, l.Year() >= 2035
 	}
 
+	var line string
 	endWar := func(seed uint64) (l *engine.Life, warAfter, ok bool) {
 		l = startKarmaLife(t, c, seed, birth, mods(nil, 1))
 		if !untilCard(t, l, "fx_ctx_world_end") {
 			return nil, false, false
 		}
-		if _, err := l.Choose("fx_world_end"); err != nil {
+		entries, err := l.Choose("fx_world_end")
+		if err != nil {
 			t.Fatal(err)
 		}
+		line = entries[len(entries)-1].Text
 		warAfter, ok = rest(l)
 		return l, warAfter, ok
 	}
@@ -54,6 +58,9 @@ func TestWorldLineShiftHoldsInLaterLives(t *testing.T) {
 		t.Fatal("no Chinese Life reached 2035 after the treaty card")
 	}
 	first, warAfter, _ := endWar(seed)
+	if !strings.Contains(line, "Thế tuyến đã xoay") || !strings.Contains(line, c.Scenario("regional_war").Name) {
+		t.Errorf("the year line does not tell the Shift: %q", line)
+	}
 	if warAfter {
 		t.Fatal("the war went on in the Life that ended it")
 	}

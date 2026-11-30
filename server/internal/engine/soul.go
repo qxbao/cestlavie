@@ -743,6 +743,11 @@ func (s *Soul) endLife() {
 	faith, _, _ := strings.Cut(s.verdict.Faith, ":")
 	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Origin().Territory, Faith: faith, Age: l.Age(),
 		Realm: s.verdict.Realm, Realms: []string{}, Kalpa: s.kalpa, Scenarios: l.Scenarios()}
+	for _, sh := range l.Shifts() {
+		if sh.Life == l.lifeNo {
+			rec.Shifts = append(rec.Shifts, sh)
+		}
+	}
 	if lg := l.Legacy(); lg != nil {
 		rec.Legacy = *lg
 	}

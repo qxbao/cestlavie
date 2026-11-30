@@ -66,7 +66,18 @@ func (s *Scenario) Mod(name string, def float64) float64 {
 }
 
 type futureFile struct {
-	Scenarios []*Scenario `yaml:"scenarios"`
+	Scenarios  []*Scenario `yaml:"scenarios"`
+	ShiftLines ShiftLines  `yaml:"shift_lines"`
+}
+
+// ShiftLines are the year lines of a World Line Shift (ADR 0031), Vietnamese, each with %[1]s for the scenario name
+// and %[2]s for the Territory: averting one not begun, ending one under way, provoking one not begun yet, and
+// provoking one whose window is open.
+type ShiftLines struct {
+	Avert   string `yaml:"avert"`
+	End     string `yaml:"end"`
+	Provoke string `yaml:"provoke"`
+	Begin   string `yaml:"begin"`
 }
 
 // Scenario looks a scenario up by id (nil if unknown).
@@ -91,6 +102,14 @@ func (b *Bundle) loadFuture(files map[string][]byte, add func(file string, err e
 	if err := decode(raw, &f); err != nil {
 		add(name, err)
 		return
+	}
+	b.ShiftLines = f.ShiftLines
+	if l := f.ShiftLines; l != (ShiftLines{}) {
+		for _, line := range []string{l.Avert, l.End, l.Provoke, l.Begin} {
+			if !strings.Contains(line, "%[1]s") || !strings.Contains(line, "%[2]s") {
+				add(name, fmt.Errorf("shift_lines: every line needs %%[1]s (the scenario) and %%[2]s (the Territory): %q", line))
+			}
+		}
 	}
 	seen := map[string]bool{}
 	for _, s := range f.Scenarios {

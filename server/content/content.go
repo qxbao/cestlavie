@@ -506,6 +506,7 @@ type Bundle struct {
 	// AfterlifeMoments are the passive lines of a Realm year, ordered by id (content/moments/afterlife_*.yml).
 	AfterlifeMoments []*AfterlifeMoment
 	Scenarios        []*Scenario           // the authored futures of 2025–2075, in file order (the World Line draw reads it)
+	ShiftLines       ShiftLines            // the year lines of a World Line Shift (future/scenarios.yml, ADR 0031)
 	Routes           *RouteBook            // the emigration route table (routes.yml, ADR 0016), nil without one
 	Offices          *OfficeBook           // the Office ladders by Polity (offices.yml, ADR 0017), nil without one
 	Disasters        *DisasterBook         // hard years by Territory: sourced disasters and bad seasons (disasters.yml, ADR 0027)

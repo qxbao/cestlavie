@@ -566,6 +566,8 @@ export const vi = {
     kalpa: "Đại kiếp",
     worldLine: "Thế tuyến đã sống qua",
     noScenarios: "không có biến cố lớn nào",
+    worldShifts: "Thế tuyến đã xoay",
+    shiftKinds: { avert: "đã ngăn ở", end: "đã chấm dứt ở", provoke: "đã kéo đến", begin: "đã kéo đến" },
     closed: "Khép lại",
     endings: { reborn: "Tái sinh", dissolved: "Tan biến", abiding: "An trú", kalpa: "Vượt đại kiếp" },
     back: "Quay lại",

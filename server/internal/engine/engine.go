@@ -1066,7 +1066,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.moveWithin(pick.Residence, &e)
 	l.hookKarma(pick.Karma)
 	l.earnImprint(pick.Imprint)
-	l.hookWorld(pick.World, eventID)
+	l.hookWorld(pick.World, eventID, &e)
 	return e
 }
 

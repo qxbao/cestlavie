@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"fmt"
 	"slices"
 
 	"cestlavie/server/content"
@@ -104,7 +105,7 @@ func mortalityMult(active []*content.Scenario) float64 {
 
 // hookWorld applies an outcome's world hook: a Shift in the Territory the Life lives in, from this year, and the
 // Deed it records for Judgment.
-func (l *Life) hookWorld(h *content.WorldHook, eventID string) {
+func (l *Life) hookWorld(h *content.WorldHook, eventID string, e *Entry) {
 	if h == nil {
 		return
 	}
@@ -119,6 +120,24 @@ func (l *Life) hookWorld(h *content.WorldHook, eventID string) {
 	sh := WorldShift{Scenario: id, Territory: l.terr.ID, Year: l.year, On: on, Life: l.lifeNo}
 	l.worldLine.shifts = append(l.worldLine.shifts, worldShift{sh, s})
 	l.deeds = append(l.deeds, Deed{Year: l.year, Age: l.Age(), Kind: deed, EventID: eventID})
+	lines := map[string]string{"avert": l.c.ShiftLines.Avert, "end": l.c.ShiftLines.End, "provoke": l.c.ShiftLines.Provoke, "begin": l.c.ShiftLines.Begin}
+	if line := lines[ShiftKind(s, sh)]; line != "" {
+		e.Text = joinLines(e.Text, fmt.Sprintf(line, s.Name, l.terr.NameAt(l.year)))
+	}
+}
+
+// ShiftKind names what a Shift did to its scenario: "avert" (off before its window), "end" (off inside it),
+// "provoke" (on before it) or "begin" (on inside it).
+func ShiftKind(s *content.Scenario, sh WorldShift) string {
+	switch {
+	case !sh.On && sh.Year < s.Years[0]:
+		return "avert"
+	case !sh.On:
+		return "end"
+	case sh.Year < s.Years[0]:
+		return "provoke"
+	}
+	return "begin"
 }
 
 // Shifts returns the World Line Shifts the Life lives under, those carried in and those it made, oldest first.

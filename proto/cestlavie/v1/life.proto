@@ -1082,6 +1082,14 @@ message ChronicleLife {
   Identity identity = 14;
   repeated Deed afterlife_deeds = 15;
   string territory = 16; // the Territory id of birth (the cohort reads it)
+  repeated WorldShiftView shifts = 17; // the World Line Shifts the Life made (ADR 0031), in order
+}
+// A World Line Shift as the Chronicle shows it.
+message WorldShiftView {
+  string scenario_name = 1;
+  string territory_name = 2;
+  int32 year = 3;
+  string kind = 4; // avert (before its window) | end (inside it) | provoke (before it) | begin (inside it)
 }
 message ChronicleSoul {
   string life_id = 1;
