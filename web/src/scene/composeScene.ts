@@ -1,4 +1,5 @@
 import { carry, chicken, figureSex, kite, mortal, silhouette, soul, workGarb } from "./atlas/figures";
+import { otherRealm, otherStyle } from "./atlas/otherRealms";
 import { lookup } from "./atlas/pixels";
 import { blessedRealm, courtThrone, realmFamily, shadowRealm, tormentRealm } from "./atlas/realms";
 import { drawSetting, frontLine, mortalSky, type Place } from "./atlas/settings";
@@ -68,11 +69,14 @@ export function composeScene(picture: ScenePicture, t = 0): IndexedFrame {
   const afterlife = picture.kind === "afterlife";
   const family = afterlife ? realmFamily(picture.realm) ?? "shadow" : undefined;
   const ghostly = picture.kind === "crossing" || !!picture.ghostly;
-  const focal = lookup(focals, picture.focal);
-  const throneCourt = afterlife && family === "shadow" && picture.focal === "throne";
+  // A Realm outside the Underworld has its own backdrop (otherRealms.ts) and never the court's throne.
+  const style = afterlife ? otherStyle(picture.realm) : undefined;
+  const focal = style && picture.focal === "throne" ? undefined : lookup(focals, picture.focal);
+  const throneCourt = afterlife && !style && family === "shadow" && picture.focal === "throne";
 
   if (afterlife) {
-    if (family === "torment") tormentRealm(p, t, picture.depth ?? 0, /^hell_\d+$/.test(picture.realm ?? ""));
+    if (style) otherRealm(p, t, style, picture.depth ?? Number(/^circle_(\d+)$/.exec(picture.realm ?? "")?.[1] ?? 0));
+    else if (family === "torment") tormentRealm(p, t, picture.depth ?? 0, /^hell_\d+$/.test(picture.realm ?? ""));
     else if (family === "blessed") blessedRealm(p, t);
     else shadowRealm(p, t);
     if (throneCourt) courtThrone(p);
@@ -103,7 +107,7 @@ export function composeScene(picture: ScenePicture, t = 0): IndexedFrame {
   for (const name of picture.props ?? []) {
     if (slot === slots.length) break;
     const draw = lookup(props, name);
-    if (!draw || name === picture.focal) continue;
+    if (!draw || name === picture.focal || (style && name === "throne")) continue;
     draw(p, slots[slot++]!, feet + 4, t);
   }
   if (focal && !throneCourt) focal(p, 236, feet + 4, t);

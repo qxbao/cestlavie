@@ -60,6 +60,10 @@ test("depth uses neutral silhouettes, Realm light and a translucent crossing", (
   expect(hellRed).toBeGreaterThan(hellBlue);
   expect(heavenRed).toBeGreaterThan(heavenGreen);
   expect(heavenGreen).toBeGreaterThan(heavenBlue);
+  // A Realm of another Cosmology has its own backdrop, and the court's throne never stands over it.
+  const courts = composeScene({ kind: "afterlife", realm: "ten_courts" });
+  for (const realm of ["limbo", "jannah"]) expect(differs(composeScene({ kind: "afterlife", realm }), courts), realm).toBeGreaterThan(1000);
+  expect(composeScene({ kind: "afterlife", realm: "limbo", focal: "throne" })).toEqual(composeScene({ kind: "afterlife", realm: "limbo" }));
   const shallow = composeScene({ kind: "afterlife", realm: "hell_12", depth: 1 });
   const deep = composeScene({ kind: "afterlife", realm: "hell_12", depth: 12 });
   expect(differs(deep, shallow)).toBeGreaterThan(0);
