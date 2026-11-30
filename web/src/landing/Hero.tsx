@@ -26,7 +26,10 @@ function WorldPulse() {
   const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
     const start = performance.now();
-    const id = window.setInterval(() => setElapsed((performance.now() - start) / 1000), 250);
+    // A test that mounts the whole app never unmounts it: a tick after its DOM is torn down must do nothing.
+    const id = window.setInterval(() => {
+      if (typeof window !== "undefined") setElapsed((performance.now() - start) / 1000);
+    }, 250);
     return () => window.clearInterval(id);
   }, []);
   const born = Math.floor(elapsed * worldPulse.birthsPerSecond);

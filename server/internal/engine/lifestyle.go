@@ -80,7 +80,7 @@ func (l *Life) setLifestyle(action, id string) ([]Entry, error) {
 			l.investment.lifestyle = make(map[string]string)
 		}
 		l.investment.lifestyle[g.ID] = o.ID
-		return []Entry{{EventID: action, Title: g.Title, Text: g.Title + ": " + o.Title + ".", Kind: KindSystem, Tone: content.TonePlain}}, nil
+		return []Entry{{EventID: action, Title: g.Title, Text: o.Title + ".", Kind: KindSystem, Tone: content.TonePlain}}, nil
 	}
 	return nil, fmt.Errorf("lifestyle setting %q is unavailable", id)
 }

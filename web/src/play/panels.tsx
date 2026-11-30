@@ -6,16 +6,23 @@ import { play } from "./strings";
 import { Notice } from "../ui/Notice";
 import { Icon } from "../ui/icons";
 
-export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch }: {
+export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, owns = [] }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
   hasOfferCard: boolean; onAccept: (id: string) => void; onSearch: () => void;
+  /** The businesses the Life owns: an owner without a job is not "without work" (2026-11-30 playtest). */
+  owns?: readonly string[];
 }) {
   const v = vi.work;
   const offers = work.offers ?? [];
   return (
     <section aria-label={v.occupation} className="sub-block text-sm">
       <h3 className="mb-1 font-semibold">{v.occupation}</h3>
-      <p>{work.occupationName ? (work.retired ? v.retiredFrom(work.occupationName) : work.occupationName) : work.retired ? v.retired : v.none}</p>
+      <p>{work.occupationName ? (work.retired ? v.retiredFrom(work.occupationName) : work.occupationName) : work.retired ? v.retired : owns.length > 0 ? v.owner : v.none}</p>
+      {owns.length > 0 && (
+        <dl className="flex flex-wrap gap-x-2">
+          <dt className="text-fg-2">{v.owns}</dt><dd>{owns.join(", ")}</dd>
+        </dl>
+      )}
       {work.rankName && (
         <dl className="flex flex-wrap gap-x-2">
           <dt className="text-fg-2">{v.rank}</dt><dd>{work.rankName}</dd>
