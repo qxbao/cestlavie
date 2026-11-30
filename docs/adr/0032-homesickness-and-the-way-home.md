@@ -49,6 +49,22 @@ spend rows for the trips, locked with a reason when the way is shut, plus cards 
   back home" means living parents who do not share the roof; the closure table covers the Territories in the game
   and the large closures only (no Cold War travel bans between other pairs).
 
+## Addendum — sponsoring family (2026-12-01)
+
+The user asked the same day for a way to bring family over after settling, and chose: spouse, children and parents
+(not siblings), with each country's law and era. It needs no engine change:
+
+- **Parents**: the spend row "Bảo lãnh cha mẹ sang ở cùng" (group "Quê nhà") plans `homeward_sponsor_wait`, which
+  approves (setting the existing fact `parent_care: together`, so the parents share the roof and the homesickness
+  term for parents left behind falls away), waits two more years, refuses, or the parents choose to stay home. The
+  row is locked, with the reason, without a resident or citizen status, while the way is shut, and by country law: the
+  US only for citizens and not under the 1924–1965 national-origins quotas, the UK from its 2012 adult dependent
+  relative rules, never in Japan, the Soviet Union, the People's Republic or the DPRK.
+- **Spouse and children** keep the existing arc (`abroad_family_decision`, `abroad_family_join`); the join card's
+  delay now weighs each country's law (Japanese labour visas before 2019, the UK income floor from 2012, the US quotas,
+  the DPRK) and is halved for a citizen.
+- `homeward_parents_here` follows the parents' life abroad (the compatriots, minding the grandchildren, going home).
+
 ## Considered options
 
 - **Facts and cards only** (a homesick fact with levels raised by cards). Rejected by the user: no steady pull year

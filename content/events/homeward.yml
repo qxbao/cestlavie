@@ -274,3 +274,76 @@
         - weight: 1
           text: "Bạn thôi đếm ngày. Quê vẫn ở đó, trong lòng bạn, chờ một ngày đường mở."
           effects: { happiness: 1 }
+
+# Sponsoring parents (the "Bảo lãnh cha mẹ sang ở cùng" spend row): the file waits by country and era, then the
+# parents come (parent_care: together, so they share the roof), the file is refused, or they choose to stay home.
+- id: homeward_sponsor_wait
+  status: draft
+  title: "Hồ sơ bảo lãnh"
+  text: "Hồ sơ bảo lãnh cha mẹ đã nộp từ lâu. Thư từ cơ quan di trú lúc nào cũng mở bằng cùng một câu: hồ sơ của bạn đang được xem xét."
+  when: "false"
+  still: 'abroad && alive.mother + alive.father > 0 && facts.parent_care != "together"'
+  scene: [desk, envelope]
+  weight: 1
+  outcomes:
+    - weight: 2
+      text: "Hồ sơ được duyệt. Ngày ra đón, giữa dòng người bạn nhận ra từ xa dáng đi chậm rãi quen thuộc. Từ nay nhà bạn có thêm người già."
+      effects: { money: -0.05, happiness: 4, relations: 3 }
+      facts: { set_values: { parent_care: together } }
+      kin: [{ role: mother, bond: 6 }, { role: father, bond: 6 }]
+      odds:
+        - { when: 'territory == "usa" && facts.status_abroad == "citizen"', mult: 1.5, why: "cha mẹ của công dân Mỹ không phải xếp hàng chờ hạn ngạch" }
+        - { when: 'territory in ["france", "korea_south"] && facts.status_abroad == "citizen"', mult: 1.3, why: "bạn đã là công dân, hồ sơ được xét ưu tiên" }
+        - { when: 'wealth >= 60', mult: 1.3, why: "thu nhập của bạn đủ chứng minh nuôi được cha mẹ" }
+    - weight: 2
+      text: "Hồ sơ vẫn nằm trong hàng chờ. Người ta hẹn bạn thêm một thời gian nữa."
+      effects: { happiness: -1 }
+      plan: { event: homeward_sponsor_wait, in_years: 2 }
+      odds:
+        - { when: 'territory in ["uk", "france"]', mult: 1.5, why: "nơi bạn sống xét diện cha mẹ rất chặt và chậm" }
+        - { when: 'territory == "russia"', mult: 1.5, why: "giấy tờ cư trú ở Nga phải qua nhiều cửa" }
+    - weight: 0.6
+      bad: true
+      text: "Hồ sơ bị từ chối: cơ quan di trú cho rằng bạn chưa đủ sức lo cho cha mẹ."
+      effects: { money: -0.02, happiness: -3 }
+      odds:
+        - { when: 'wealth < 30', mult: 3, why: "thu nhập của bạn chưa đủ chứng minh nuôi được cha mẹ" }
+        - { when: 'heat >= 35', mult: 2, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+    - weight: 0.6
+      text: "Giấy tờ đã xong, nhưng thư nhà báo sang: già rồi, không muốn bỏ mồ mả, nhà cửa mà đi. Bạn đọc thư, thương mà không biết nói sao."
+      effects: { happiness: -1, relations: 1 }
+      odds:
+        - { when: 'home_near', mult: 0.5, why: "quê nhà cũng không xa nơi bạn sống" }
+
+- id: homeward_parents_here
+  status: draft
+  title: "Người già nơi đất khách"
+  text: "Từ ngày sang ở cùng bạn, người già trong nhà buồn hơn hẳn. Ban ngày mọi người đi làm, đi học, căn nhà chỉ còn người già ngồi nhìn ra con đường lạ."
+  when: 'abroad && !home_near && facts.parent_care == "together" && home.parents > 0 && alive.mother + alive.father > 0 && !in_prison && !in_service'
+  scene: [hearth, day]
+  weight: 3
+  once: true
+  choices:
+    - id: community
+      label: "Dẫn người già đến chỗ người đồng hương"
+      outcomes:
+        - weight: 1
+          text: "Ở hội đồng hương, người già gặp mấy người cùng cảnh. Từ đó tuần nào cũng có một buổi hẹn nhau uống trà, kể chuyện quê."
+          effects: { happiness: 2, relations: 3 }
+          kin: [{ role: mother, bond: 3 }, { role: father, bond: 3 }]
+    - id: grandchildren
+      label: "Nhờ ông bà trông các cháu"
+      when: 'home.children_here > 0 && kin.eldest < 12'
+      outcomes:
+        - weight: 1
+          text: "Có ông bà ở nhà, lũ trẻ có bữa ăn nóng sau giờ học và học thêm được mấy câu tiếng quê. Bạn đỡ hẳn một khoản thuê người trông trẻ."
+          effects: { money: 0.03, happiness: 2, relations: 2 }
+          kin: [{ role: child, bond: 3 }]
+    - id: send_back
+      label: "Đưa người già về lại quê"
+      when: 'home_closed == ""'
+      outcomes:
+        - weight: 1
+          text: "Thấy người già buồn, bạn thu xếp đưa về quê, hứa năm nào cũng về thăm. Lúc chia tay, người già dặn đi dặn lại bạn giữ sức."
+          effects: { money: -0.05, happiness: -1, relations: 1 }
+          facts: { set_values: { parent_care: visits } }
