@@ -21,7 +21,7 @@
       outcomes:
         - weight: 3
           text: Ai nấy đều trọng đãi bạn hết mực, tiền bạc cũng tự tìm đến tay.
-          effects: { money: 2.2, power: 6, heat: 6, renown: 1 }
+          effects: { money: 1.98, power: 6, heat: 6, renown: 1 }
           skills: { deception: 3, persuasion: 1 }
           deeds: [fraud]
           odds:
@@ -32,7 +32,7 @@
         - weight: 2.3
           bad: true
           text: Một người biết rõ chân tướng nhận ra bạn ngay.
-          effects: { money: -2.5, renown: -6, heat: 24, happiness: -20 }
+          effects: { money: -3, renown: -7, heat: 24, happiness: -24 }
           deeds: [fraud]
           odds:
             - { when: "heat >= 35", mult: 1.8, why: tiếng đồn về bạn đã lan khắp nơi }
@@ -44,7 +44,7 @@
           odds:
             - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn rành giấy tờ và thủ tục pháp lý" }
           text: Bạn vớ được món hời nhỏ, chẳng ai buồn để tâm.
-          effects: { money: 0.9, power: 1, heat: 2 }
+          effects: { money: 0.81, power: 1, heat: 2 }
           skills: { deception: 1 }
           deeds: [fraud]
         - weight: 1.15
@@ -98,7 +98,7 @@
       outcomes:
         - weight: 1.5
           text: Bạn ôm trọn số tiền rồi lặn mất tăm.
-          effects: { money: 8.1, power: 11, heat: 22, relations: -3, renown: -8 }
+          effects: { money: 7.29, power: 11, heat: 22, relations: -4, renown: -10 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
@@ -109,7 +109,7 @@
         - weight: 2.3
           bad: true
           text: Người mất tiền kéo nhau đi tố cáo trước khi bạn kịp cao chạy xa bay.
-          effects: { money: -6.2, renown: -9, heat: 30, relations: -6, health: -30, happiness: -16 }
+          effects: { money: -7.44, renown: -11, heat: 30, relations: -7, health: -36, happiness: -19 }
           deeds: [fraud]
           odds:
             - { when: "gdp >= 15", mult: 1.5, why: cơ quan quản lý theo dõi rất sát }
@@ -121,13 +121,13 @@
           odds:
             - { when: "facts.field == \"economics\"", mult: 1.4, why: "bạn rành tài chính và sổ sách" }
           text: Tiền vào ra đều đặn, phần hoa hồng chảy vào túi bạn không ngớt.
-          effects: { money: 1.2, heat: 8 }
+          effects: { money: 1.08, heat: 8 }
           skills: { deception: 1, commerce: 1 }
           deeds: [fraud]
         - weight: 2.3
           bad: true
           text: Dây tiền đứt gánh giữa đường, cả đám người kéo đến đòi nợ.
-          effects: { money: -2.2, renown: -6, heat: 24, relations: -4 }
+          effects: { money: -2.64, renown: -7, heat: 24, relations: -5 }
           deeds: [fraud]
           then: arrest
     - id: stop
@@ -135,7 +135,7 @@
       outcomes:
         - weight: 1
           text: Bạn rút êm với chút lãi còm, giữ nguyên thanh danh.
-          effects: { money: 0.1, heat: -8 }
+          effects: { money: 0.09, heat: -8 }
 
 - id: con_hui_scheme
   status: reviewed
@@ -168,7 +168,7 @@
       outcomes:
         - weight: 3
           text: Bạn làm lại từ đầu ở một chốn chẳng ai hay biết lai lịch.
-          effects: { heat: -30, relations: -8, money: -0.4, renown: 8 }
+          effects: { heat: -30, relations: -10, money: -0.48, renown: 8 }
           skills: { stealth: 1 }
           deeds: [fraud]
           odds:
@@ -178,7 +178,7 @@
         - weight: 1.15
           bad: true
           text: Thân phận mới lộ sơ hở, người ta nhận ngay ra mặt bạn.
-          effects: { money: -0.8, heat: 15 }
+          effects: { money: -0.96, heat: 15 }
           deeds: [fraud]
           then: arrest
     - id: lie_low
@@ -186,17 +186,17 @@
       outcomes:
         - weight: 2
           text: Chuyện cũ dần nguội lạnh.
-          effects: { heat: -15, money: -0.2, renown: 4 }
+          effects: { heat: -15, money: -0.24, renown: 4 }
     - id: bluff
       label: Làm ngơ, tiếp tục cuộc chơi
       outcomes:
         - weight: 1
           text: Chẳng ai sờ được vào gáy bạn.
-          effects: { heat: -4, money: 0.2 }
+          effects: { heat: -4, money: 0.18 }
         - weight: 2.3
           bad: true
           text: Tiếng xấu lan xa, mọi cánh cửa đều đóng sập trước mặt bạn.
-          effects: { heat: 14, renown: -4 }
+          effects: { heat: 14, renown: -5 }
           then: arrest
 
 - id: con_mark
@@ -212,28 +212,28 @@
       outcomes:
         - weight: 2
           text: Người kia xuôi lòng, thậm chí còn tin bạn hơn cả lúc đầu.
-          effects: { money: 0.6, heat: -5 }
+          effects: { money: 0.54, heat: -5 }
           skills: { persuasion: 2 }
           odds:
             - { when: "skills.persuasion >= 35", mult: 1.8, why: bạn quá sành sỏi cách lấy lòng người }
         - weight: 2.3
           bad: true
           text: Người kia nhìn thấu tim đen của bạn, lập tức đi trình báo.
-          effects: { renown: -5, heat: 20 }
+          effects: { renown: -6, heat: 20 }
           then: arrest
     - id: vanish
       label: Rút êm khỏi cuộc chơi
       outcomes:
         - weight: 3
           text: Bạn kịp chuồn êm trước khi sự việc vỡ lở.
-          effects: { heat: -6, money: -0.1 }
+          effects: { heat: -6, money: -0.12 }
           skills: { stealth: 1 }
     - id: pay
       label: Nhả lại một phần cho êm chuyện
       outcomes:
         - weight: 2
           text: Người kia nguôi ngoai, đổi lại túi bạn vơi đi một khoản.
-          effects: { money: -0.6, heat: -12 }
+          effects: { money: -0.72, heat: -12 }
 
 - id: con_grand_score
   status: reviewed
@@ -249,7 +249,7 @@
       outcomes:
         - weight: 2
           text: Ván bài thắng lớn ngoài sức tưởng tượng, bạn một bước đổi đời.
-          effects: { money: 7.5, power: 37, heat: 15, renown: -25 }
+          effects: { money: 6.75, power: 37, heat: 15, renown: -30 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
@@ -258,7 +258,7 @@
         - weight: 2.88
           bad: true
           text: Cơ đồ sụp đổ trong chớp mắt; bạn mất trắng, đám nạn nhân kéo đến tận nhà trút giận.
-          effects: { money: -8.8, power: -18, renown: -8, heat: 25, health: -40, relations: -8, happiness: -16 }
+          effects: { money: -10.56, power: -22, renown: -10, heat: 25, health: -48, relations: -10, happiness: -19 }
           deeds: [fraud]
           then: arrest
     - id: safe
@@ -266,5 +266,5 @@
       outcomes:
         - weight: 1
           text: Bạn gặt phần nhỏ rồi rút chân êm thấm.
-          effects: { money: 0.5, heat: 4, renown: 9 }
+          effects: { money: 0.45, heat: 4, renown: 9 }
           deeds: [fraud]
