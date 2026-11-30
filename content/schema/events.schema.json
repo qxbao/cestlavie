@@ -95,7 +95,7 @@
           "type": "object",
           "additionalProperties": false,
           "description": "Exactly one of: sell (the weakest business now; a one-person shop of the first size has no buyer and sells only its fittings and stock), close (closes it for the closure recovery) or open (a bright business type taken over without paying the capital, for example from an ageing parent; skipped if the stakes are full, the type is held or private trade is banned).",
-          "properties": { "sell": { "const": true }, "close": { "const": true }, "open": { "type": "string" } }
+          "properties": { "sell": { "const": true }, "close": { "const": true }, "open": { "type": "string" }, "manage": { "const": true } }
         },
         "retire": { "enum": ["retire", "forced", "part_time"], "description": "Ends the working life (retire, or forced by health, caregiving or the end of a contract) at a pension cut by the years before the legal age, or keeps the job part-time at a share of the pay (life.yml late_life)." },
         "move_to": { "type": "string", "minLength": 1, "description": "Destination Territory of a successful move, or \"origin\" for the Territory of birth (a return or a deportation)." },
@@ -296,6 +296,11 @@
                 "type": "string"
               },
                 "when": { "type": "string", "description": "expr-lang condition: the choice is offered only while it holds; keep at least one choice without it" },
+              "business": {
+                "type": "object", "additionalProperties": false,
+                "description": "Acts when the choice is taken, before its outcome: manage puts every bright business the Life runs itself under a hired manager (it stays behind on a move).",
+                "properties": { "manage": { "const": true } }
+              },
               "outcomes": {
                 "type": "array",
                 "minItems": 1,

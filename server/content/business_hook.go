@@ -9,17 +9,20 @@ type BusinessHook struct {
 	Sell  bool   `yaml:"sell"`
 	Close bool   `yaml:"close"`
 	Open  string `yaml:"open"`
+	// Manage puts every bright business the Life runs itself under a hired manager, so it stays where it stands when
+	// the Life moves away (playtest 2026-12-01: an emigrant's print shop was sold on arrival with no say).
+	Manage bool `yaml:"manage"`
 }
 
 func (h *BusinessHook) validate(b *Bundle) error {
 	n := 0
-	for _, set := range []bool{h.Sell, h.Close, h.Open != ""} {
+	for _, set := range []bool{h.Sell, h.Close, h.Open != "", h.Manage} {
 		if set {
 			n++
 		}
 	}
 	if n != 1 {
-		return fmt.Errorf("business needs exactly one of sell, close or open")
+		return fmt.Errorf("business needs exactly one of sell, close, open or manage")
 	}
 	if h.Open != "" {
 		for _, def := range b.Investment.Businesses {
