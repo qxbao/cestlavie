@@ -37,7 +37,7 @@ func labels(code string) lang {
 			tone:  map[string]string{"good": "Good", "plain": "Plain", "hard": "Hard"},
 			faith: map[string]string{
 				"christian": "Christian", "muslim": "Muslim", "hindu": "Hindu", "buddhist": "Buddhist",
-				"folk": "Folk religion", "jewish": "Jewish", "none": "No religion", "other": "Other faith",
+				"folk": "Folk religion", "jewish": "Jewish", "none": "No religion", "other": "Other faith", "shinto": "Shinto",
 			},
 			any: "(not restricted)", anyTerritory: "(any Territory)", notInCatalog: "not in the catalog",
 			ranks: "ranks", quests: "quests", steps: "steps", crossings: "crossings",
@@ -92,7 +92,7 @@ func labels(code string) lang {
 		tone:  map[string]string{"good": "Vui", "plain": "Bình thường", "hard": "Khó khăn"},
 		faith: map[string]string{
 			"christian": "Kitô giáo", "muslim": "Hồi giáo", "hindu": "Ấn Độ giáo", "buddhist": "Phật giáo",
-			"folk": "Tín ngưỡng dân gian", "jewish": "Do Thái giáo", "none": "Không tôn giáo", "other": "Tín ngưỡng khác",
+			"folk": "Tín ngưỡng dân gian", "jewish": "Do Thái giáo", "none": "Không tôn giáo", "other": "Tín ngưỡng khác", "shinto": "Thần đạo",
 		},
 		any: "(không giới hạn)", anyTerritory: "(mọi lãnh thổ)", notInCatalog: "không có trong danh mục",
 		ranks: "bậc", quests: "nhiệm vụ", steps: "bước", crossings: "lần trở lại",

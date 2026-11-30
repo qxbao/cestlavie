@@ -34,6 +34,7 @@ export const strings = {
     jewish: "Người thân xé một vạt áo, đọc lời cầu nguyện và rải từng nắm đất lên quan tài giản dị của bạn.",
     none: "Không có nghi lễ nào. Vài người đứng lặng bên bạn, nhớ lại những năm tháng đã qua.",
     other: "Người thân quây quần trong im lặng, làm theo nghi thức họ vẫn giữ để tiễn bạn.",
+    shinto: "Người thân dâng cành sakaki lên linh cữu, vỗ tay khẽ hai lần rồi cúi đầu. Từ nay bạn sẽ dõi theo cả nhà từ bàn thờ tổ tiên.",
   },
   anonymous: "Người vô danh",
   lessThanYear: "Chưa tròn một năm tuổi",

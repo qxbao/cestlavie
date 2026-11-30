@@ -16,7 +16,7 @@ import (
 // Faith shares and Birth Standing shares use these fixed category ids (the order is part of
 // the deterministic birth draw).
 var (
-	FaithIDs    = []string{"christian", "muslim", "hindu", "buddhist", "folk", "jewish", "none", "other"}
+	FaithIDs    = []string{"christian", "muslim", "hindu", "buddhist", "folk", "jewish", "none", "other", "shinto"}
 	StandingIDs = []string{"free", "slave", "serf", "caste", "persecuted"}
 	// Temperaments are the inborn dispositions of a Life (drawn at birth, or set by a Rebirth Gate option).
 	Temperaments = []string{"calm", "curious", "outgoing", "steadfast", "cautious", "impetuous"}

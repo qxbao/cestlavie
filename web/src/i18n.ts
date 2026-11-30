@@ -165,6 +165,7 @@ export const vi = {
       norse: "Bắc Âu",
       judaism: "Do Thái giáo",
       hindu: "Ấn Độ giáo",
+      shinto: "Thần đạo",
     },
     sexes: { male: "Nam", female: "Nữ" },
     temperaments: {
@@ -449,6 +450,7 @@ export const vi = {
     jewish: "Do Thái giáo",
     none: "Không tôn giáo",
     other: "Tín ngưỡng khác",
+    shinto: "Thần đạo",
   },
   living: {
     title: "Con cháu và người cũ",

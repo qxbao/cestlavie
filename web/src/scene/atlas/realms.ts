@@ -15,6 +15,7 @@ const families: Readonly<Record<string, RealmFamily>> = {
   valhalla: "blessed", gan_eden: "blessed", pitrloka: "blessed", svarga: "blessed", brahmaloka: "blessed",
   purgatory: "shadow", limbo: "shadow", toll_houses: "shadow", barzakh: "shadow", hel: "shadow", gehinnom: "shadow",
   sheol: "shadow", yamapuri: "shadow", pretaloka: "shadow", patala: "shadow",
+  yomi: "shadow", lost_spirits: "shadow", tokoyo: "blessed", ancestral_mountain: "blessed",
   shadow: "shadow", torment: "torment", blessed: "blessed",
 };
 

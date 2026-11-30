@@ -11,10 +11,10 @@ const riteOf = (faith: string): Rite => (FAITHS.includes(faith as Rite) ? (faith
 /** Incense wisps, candles or neither, by the Faith the funeral follows. */
 const SMOKE = [18, 33, 52, 70, 84];
 const CANDLES: Record<Rite, number[]> = {
-  buddhist: [], folk: [], hindu: [], other: [], muslim: [],
+  buddhist: [], folk: [], hindu: [], other: [], muslim: [], shinto: [],
   christian: [22, 38, 62, 78], jewish: [30, 70], none: [50],
 };
-const SMOKY: Rite[] = ["buddhist", "folk", "hindu", "other"];
+const SMOKY: Rite[] = ["buddhist", "folk", "hindu", "other", "shinto"];
 
 const MOURNER_ROLES = ["mother", "father", "sibling", "partner", "spouse", "child", "friend", "patron"];
 const mourners = (figures: Figure[]) =>
