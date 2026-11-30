@@ -1,20 +1,18 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 # Hiềm nghi that stays high brings the law to the door. Before this card a Life could keep Heat at 60-99 for thirty
 # years without one arrest (2026-11-30 playtest, gang boss): only `heat_close` (weight 8) and a few path cards read
-# Heat. A passage card (ADR 0020) comes in the first year Heat reaches 70; an answer that leaves Heat high plans the
-# card again (a card that plans itself is a retake), so the pressure returns every few years while Heat stays up.
+# Heat. An ordinary repeatable card with a weight that dominates the draw while Heat is 70 or more: in most years that
+# draw a card the law comes, and it keeps coming while Heat stays up. (A passage card with self-plans came on top of the
+# year's card and pushed the dark paths past their pacing gate, one decision card per 2-3 years.)
 # Wording is neutral in era, Territory and the kind of wrongdoing. Draft until a human reviews it.
 
 - id: heat_investigation
   status: draft
   title: "Có người đang lập hồ sơ"
   text: "Một người quen trong giới có chức trách nhắn riêng: tên bạn đã nằm trên bàn của người ta. Mấy tuần nay có kẻ lạ hỏi han hàng xóm về giờ giấc đi về của bạn."
-  when: 'heat >= 70 && age >= 16 && !in_prison && !in_service'
-  still: 'heat >= 70 && !in_prison'
+  when: 'heat >= 70 && age >= 16 && !in_prison && !in_service && pursuit != "corrupt" && occupation != "corrupt_office"' # an official meets its own inspection cards (path_corrupt.yml)
   scene: [desk, night]
-  salience: passage
-  weight: 10000
-  once: true
+  weight: 35
   choices:
     - id: lie_low
       label: "Cắt đứt mọi mối làm ăn mờ ám một thời gian"
@@ -22,8 +20,7 @@
         - weight: 3
           text: "Bạn đóng cửa im lặng, không gặp ai, không nhận việc gì. Hồ sơ thiếu chứng cứ nên dần bị xếp lại."
           effects: { heat: -25, money: -0.3, happiness: -3, underworld: -3 }
-          plan: { event: heat_investigation, in_years: 4 }
-        - weight: 2
+        - weight: 1
           bad: true
           text: "Bạn đã dừng tay, nhưng chứng cứ cũ vẫn còn đó. Một buổi sáng, người ta đến gõ cửa."
           effects: { heat: 5 }
@@ -38,11 +35,10 @@
           text: "Một phong bì dày đổi lấy một tập hồ sơ mỏng đi. Người ta dặn bạn mấy năm tới nên biết điều."
           effects: { heat: -30, money: -1.2 }
           deeds: [bribery]
-          plan: { event: heat_investigation, in_years: 4 }
           odds:
             - { when: "skills.persuasion >= 30", mult: 1.5, why: "bạn biết nói chuyện với người có quyền" }
             - { when: "alive.patron >= 1", mult: 1.5, why: "có người trên che chở cho bạn" }
-        - weight: 2
+        - weight: 1
           bad: true
           text: "Người nhận phong bì lại là người đang bị theo dõi. Tiền mất, tội đưa hối lộ ghi thêm vào hồ sơ."
           effects: { heat: 10, money: -1.2 }
@@ -54,10 +50,9 @@
         - weight: 2
           text: "Lần này họ chưa đủ chứng cứ. Bạn vẫn làm như cũ, nhưng biết rằng họ sẽ quay lại."
           effects: { heat: 3, underworld: 2 }
-          plan: { event: heat_investigation, in_years: 2 }
           odds:
             - { when: "skills.deception >= 35", mult: 1.5, why: "bạn khéo che mắt người khác" }
-        - weight: 3
+        - weight: 2
           bad: true
           text: "Cuộc điều tra khép lại bằng một lệnh bắt."
           effects: { heat: 5 }
