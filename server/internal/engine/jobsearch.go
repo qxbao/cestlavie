@@ -25,6 +25,14 @@ const (
 // searchedIn reports whether the Life started a job search in year.
 func (l *Life) searchedIn(year int) bool { return l.jobSearchYear != 0 && l.jobSearchYear == year }
 
+// jobID is the id of the Occupation held ("" without one).
+func (l *Life) jobID() string {
+	if l.work.job == nil {
+		return ""
+	}
+	return l.work.job.ID
+}
+
 // canSearchWork reports whether a job search can start in year at.
 func (l *Life) canSearchWork(at int) bool {
 	return at-l.birthYear >= adultAge && !l.work.retired && l.confinement() == "" && !l.searchedIn(at) && len(l.work.offers) == 0
@@ -35,7 +43,7 @@ func (l *Life) startJobSearch(at int) (Entry, error) {
 	if !l.canSearchWork(at) {
 		return Entry{}, fmt.Errorf("the Life cannot look for work in %d", at)
 	}
-	l.jobSearchYear = at
+	l.jobSearchYear, l.jobSearchFrom = at, l.jobID()
 	return Entry{EventID: jobSearchStartID, Text: l.c.JobSearch.StartText}, nil
 }
 
@@ -44,6 +52,9 @@ func (l *Life) startJobSearch(at int) (Entry, error) {
 func (l *Life) resolveJobSearch() []Entry {
 	if l.jobSearchYear == 0 || l.jobSearchYear != l.year-1 || l.work.retired || l.work.searching || len(l.work.offers) != 0 {
 		return nil
+	}
+	if l.work.job != nil && l.work.job.ID != l.jobSearchFrom && l.work.hired >= l.jobSearchYear {
+		return nil // another job taken since the search (an application in the same year) ends it: no "not found" line
 	}
 	env := l.workEnv(l.year)
 	chance, why := l.c.JobSearch.Chance(env)

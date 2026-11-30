@@ -5,6 +5,7 @@ import (
 	"maps"
 	"math/rand/v2"
 	"slices"
+	"strconv"
 	"strings"
 
 	"cestlavie/server/content"
@@ -231,7 +232,8 @@ func growthLine(up, down []string) string {
 func (a *Afterlife) lockedReason(p *content.RealmPursuit) string {
 	switch {
 	case p.ID == content.WatchPursuit:
-		return a.c.Afterlife.Cycle.Watch.Locked
+		w := &a.c.Afterlife.Cycle.Watch // the line names the Veneration a blessing or a haunting costs
+		return strings.ReplaceAll(w.Locked, "{n}", strconv.Itoa(min(w.Bless.Cost, w.Haunt.Cost)))
 	case !p.Available(a.env()):
 		if p.Locked != "" {
 			return p.Locked

@@ -251,7 +251,8 @@ type Life struct {
 	office          officeState // the Office held (ADR 0017, office.go)
 	resume          resumeRank  // the step a Life fell back to after losing a job above the lowest step (arc_hooks.go)
 	applicationYear int
-	jobSearchYear   int // the year of the last job search; its result comes the year after (jobsearch.go)
+	jobSearchYear   int    // the year of the last job search; its result comes the year after (jobsearch.go)
+	jobSearchFrom   string // the Occupation held when that search began ("" without one)
 	credentials     map[string]bool
 	credentialYear  int
 	focus           string

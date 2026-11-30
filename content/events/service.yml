@@ -827,7 +827,11 @@
   text: "Đơn vị nhận lệnh tiến vào vùng giao tranh. Đường hành quân dằng dặc, đêm đi ngày ẩn, ai cũng ngầm hiểu chuyến này có đi khó có về."
   when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && polity in ["drv","rvn"] && year >= 1965 && year <= 1975'
   scene: [rifle, fire]
-  weight: 6
+  # A rite of passage: a soldier of a state at war meets the front once, the first year it can (fourth playtest of
+  # 2026-11-30: 5 of 117 conscripts of 1965-75 did, the card drawn at random among the barracks cards).
+  salience: passage
+  once: true
+  weight: 30
   choices:
     - id: push_on
       label: "Cùng đơn vị tiến lên"
@@ -919,7 +923,11 @@
   text: "Chiến tranh lan khắp bán đảo. Đơn vị của bạn nhận lệnh lên tuyến đầu, chẳng ai biết bao giờ mới được về."
   when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && polity in ["rok", "dprk"] && year >= 1950 && year <= 1953'
   scene: [rifle, fire]
-  weight: 6
+  # A rite of passage: a soldier of a state at war meets the front once, the first year it can (fourth playtest of
+  # 2026-11-30: 5 of 117 conscripts of 1965-75 did, the card drawn at random among the barracks cards).
+  salience: passage
+  once: true
+  weight: 30
   choices:
     - id: hold
       label: "Giữ chốt cùng đồng đội"
@@ -957,7 +965,7 @@
   text: "Đơn vị nhận lệnh tiến sang vùng biên giới xa xôi, nơi tiếng súng đã rền suốt nhiều năm. Cả đoàn lặng lẽ kiểm tra lại ba lô trước giờ xuất phát."
   when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && ((polity == "ussr" && year >= 1979 && year <= 1989) || (polity == "srv" && year >= 1978 && year <= 1989))'
   scene: [rifle, fire]
-  weight: 6
+  weight: 20 # a soldier at war meets the front (fourth playtest of 2026-11-30: 5 of 117 conscripts of 1965-75 did)
   choices:
     - id: push_on
       label: "Cùng đơn vị lên đường"

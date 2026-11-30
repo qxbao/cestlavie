@@ -32,7 +32,7 @@ Pick a goal before the first year (become General Secretary, build a business em
 - **A business you own**: its actions (expand, hire, borrow, sell, close) are in `raw GetLife --path life.investments.businesses` under `actions[].choiceId`.
 - **Afterlife**: the Realm's Pursuits include the way to the Rebirth Gate (`pursuit <gate pursuit id>`); Judgment, the Gate, Mạnh Bà's potion and the End of the Three Worlds come as pending scenes you answer with `choose`.
 
-`run` fast-forwards with a simple policy (`--prefer word1,word2` picks the first choice whose id or label holds a word). Use it only to cross stretches that do not matter to your goal, then go back to `adv 1` and real choices; a run on autopilot finds the engine's defaults, not a player's experience.
+`run` fast-forwards with a simple policy (it stops at a stage change and before Judgment, an Offer, the Gate, the potion or the Kalpa; `--through-scenes` goes on) (`--prefer word1,word2` picks the first choice whose id or label holds a word). Use it only to cross stretches that do not matter to your goal, then go back to `adv 1` and real choices; a run on autopilot finds the engine's defaults, not a player's experience.
 
 When an illness, a debt or an arrest line appears, step with `adv 1`: what follows comes as cards in the next years, and `adv 5` would answer nothing but also show nothing in between.
 
@@ -63,6 +63,8 @@ Open the same Soul in the web client when a finding is visual or you need the pl
    `localStorage.setItem("cestlavie.token", "<$P <session> token>")`
 3. Continue the Soul from the list.
 
+Several agents on one origin overwrite each other's token (2026-11-30: four of seven agents saw another Soul). Give each agent that opens the browser its own origin, a port of its own: `pnpm --dir web exec vite --port 5181` (5182, 5183…; each port keeps its own `localStorage`, the dev proxy still reaches the API on `:8080`), and open `http://[::1]:<port>/`. Without one, set the token right before every look and check the name on screen.
+
 Close the tabs and stop any server you started when you are done.
 
 ## 5. Report
@@ -71,4 +73,4 @@ Write the report to `docs/reports/playtest-<yyyy-mm-dd>.md` (git-ignored) in the
 
 ## Fanning out
 
-Several paths at once go to subagents, one goal and one session name each (subagents run on the `sonnet` model in this project). Brief each one with: this skill's path (`.agents/skills/playtest/SKILL.md`), the goal and the start (`new <country> <year>`), "play by hand with the levers of step 2, `run` only across stretches that do not matter", read-only on the repository, and the report format of step 5 returned as their final message (at most about 900 words). Merge their reports into yours, and recheck any finding you pass on that you did not see yourself: a subagent's claim can be wrong, and a playtest report is only as good as its evidence.
+Several paths at once go to subagents, one goal, one session name and one web port each (step 4) (subagents run on the `sonnet` model in this project). Brief each one with: this skill's path (`.agents/skills/playtest/SKILL.md`), the goal and the start (`new <country> <year>`), "play by hand with the levers of step 2, `run` only across stretches that do not matter", read-only on the repository, and the report format of step 5 returned as their final message (at most about 900 words). Merge their reports into yours, and recheck any finding you pass on that you did not see yourself: a subagent's claim can be wrong, and a playtest report is only as good as its evidence.

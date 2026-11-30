@@ -574,7 +574,7 @@ func (l *Life) applySpend(action string, def content.Spend) Entry {
 	l.moveWithin(def.Residence, &entry)
 	l.schedule(def.Plan, l.money.Year, "")
 	if def.JobSearch {
-		l.jobSearchYear = l.money.Year
+		l.jobSearchYear, l.jobSearchFrom = l.money.Year, l.jobID()
 	}
 	return entry
 }

@@ -14,7 +14,9 @@ Commands:
                                         new guest + new Soul (country: vietnam, china, korea…; a Territory id such as
                                         vietnam_south or korea_north picks that Territory)
   status                                the Life or Soul now: stats, money, work, Office, facts, Pursuits, Figures
-  adv [n]                               Advance up to n times; prints each year; stops at a decision or a stage change
+  adv [n]                               Advance up to n times; prints each year; stops at a decision or a stage change.
+                                        One Advance plays every year up to the next card (as the web clock does): to
+                                        act in a quiet year, use `spend` right after, it lists that year's rows
   choose <choice_id>                    answer the pending decision (a card, Judgment, the Gate, the potion, the End)
   pursuit <main> [secondary]            change Pursuit (in the Afterlife: a Realm Pursuit, e.g. the way to the Gate)
   work <action> [target]                focus|search|accept|apply|retire|study_credential|night_school|buy|forge
@@ -70,7 +72,18 @@ def load(session):
 def save(session, st):
     os.makedirs(STATE_DIR, exist_ok=True)
     with open(state_path(session), "w", encoding="utf-8") as f:
-        json.dump(st, f, ensure_ascii=False)
+        json.dump({k: v for k, v in st.items() if not k.startswith("_")}, f, ensure_ascii=False)
+
+
+def remember_shown(st, years):
+    """Keep the Spend & invest options of the last year on screen: one Advance plays every year up to the next card,
+    and GetLife reads the Life at its last logged action, so its options carry an older year (2026-11-30 playtest).
+    `spend` lists these, the way the web client uses the options of the year it shows."""
+    for y in reversed(years or []):
+        if y.get("investments"):
+            st["shownYear"], st["shownInvest"] = y.get("year"), y["investments"]
+            save(st["_session"], st)
+            return
 
 
 def decision_no(life):
@@ -194,6 +207,7 @@ def cmd_adv(st, n):
         life, years = r["life"], r.get("years") or []
         for y in years:
             print_year(y)
+        remember_shown(st, years)
         p = pending_of(life, years)
         if p and not any(y.get("decision") for y in years):
             print_decision(p, ">>> PENDING")
@@ -252,6 +266,9 @@ def cmd_spend(st):
             print(f"- {o.get('choiceId')} | {o.get('title')} afford={o.get('affordable')} price={o.get('price')}")
         return
     inv = life.get("investments") or {}
+    if st.get("shownInvest") and (st.get("shownYear") or 0) >= (life.get("year") or 0):
+        inv = st["shownInvest"]
+        print(f"(Spend & invest of {st.get('shownYear')}, the last year shown)")
     for o in inv.get("options") or []:
         price = (o.get("price") or {}).get("nominal", 0)
         group = f"{o.get('groupTitle')} / " if o.get("groupTitle") else ""
@@ -298,6 +315,7 @@ def cmd_run(st, args):
         life, years = r["life"], r.get("years") or []
         for y in years:
             print_year(y)
+        remember_shown(st, years)
         age = (years[-1].get("age", 0) if years else 0)
         start_stage = start_stage or life.get("stage")
         if not through and not opts["--until-stage"] and life.get("stage") != start_stage:
@@ -339,6 +357,7 @@ def main():
     st = load(session)
     if not st:
         sys.exit(f"no session {session!r}: start one with `new`")
+    st["_session"] = session
     if cmd == "status":
         cmd_status(st)
     elif cmd == "adv":
