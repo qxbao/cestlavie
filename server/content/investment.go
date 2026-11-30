@@ -309,8 +309,10 @@ type BusinessLocks struct {
 // Asset prices and annual cash flows are in years of Territory-year median income, except traded goods
 // (vehicles), which cost the same real amount everywhere: real_price and real_upkeep in today's dollars.
 type Asset struct {
-	ID         string  `yaml:"id"`
-	Title      string  `yaml:"title"`
+	ID    string `yaml:"id"`
+	Title string `yaml:"title"`
+	// Hint is a line of the content's own under the row, after what the engine says of its returns.
+	Hint       string  `yaml:"hint"`
 	Price      float64 `yaml:"price"`
 	RealPrice  float64 `yaml:"real_price"`
 	Yield      float64 `yaml:"yield"`

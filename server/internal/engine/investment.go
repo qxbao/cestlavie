@@ -755,5 +755,8 @@ func assetHint(def content.Asset) string {
 	if def.Transport != "" {
 		parts = append(parts, "Dùng để đi lại.")
 	}
+	if def.Hint != "" {
+		parts = append(parts, def.Hint)
+	}
 	return strings.Join(parts, " ")
 }

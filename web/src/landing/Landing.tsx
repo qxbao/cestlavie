@@ -79,7 +79,10 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
     saveLifeMinutes(minutes);
     onLifeMinutes?.(minutes);
   };
-  const latest = running.at(-1)?.soul;
+  // "Chơi tiếp" resumes the Soul played last that can still be played, not the one made last (a playtest of
+  // 2026-11-30 pressed where the button usually is and started a new Life when the newest Soul was outdated).
+  const latest = running.map(({ soul }) => soul).filter((soul) => !soul.outdated)
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
   const latestName = latest && (latest.name || landingText.soulOrigin(latest.territoryName, latest.birthYear));
 
   return (
@@ -98,7 +101,7 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
               <span className="hero-start-label">{busy ? landingText.starting : landingText.start}</span>
             </button>
             <div className="hero-secondary">
-              {latest && !latest.outdated && (
+              {latest && (
                 <button type="button" className="btn btn-outline hero-more" disabled={busy} onClick={() => onResume(latest.lifeId)}>
                   <Icon name="resume" /><span className="hero-more-label">{landingText.continueLatest(latestName!)}</span>
                 </button>
