@@ -22,7 +22,9 @@ assets:
   - id: house
     title: "Căn nhà"
     appreciates: true
-    price: 0.8
+    # Years of the median income. 0.8 made a house cheaper than a motorbike in 1970 Vietnam (2026-11-30 playtest);
+    # a modest home costs a few years of a median income nearly everywhere.
+    price: 2.0
     upkeep: 0.012
     effects: {happiness: 1}
     credit: true
@@ -83,6 +85,41 @@ assets:
     # A stock exchange open to private buyers (the years per Territory are `stock_exchange` in material.yml) and a
     # bank account to buy through.
     when: 'age >= 18 && stock_market && bank'
+  # Larger holdings for a rich Life (2026-11-30 playtest: one unit of each small asset left a tycoon's money idle).
+  # Land and rental buildings need private land rights: none under collectivised land (Vietnam before the 1993 Land
+  # Law, China after 1956, Soviet Russia).
+  - id: bonds
+    title: "Trái phiếu"
+    price: 0.5
+    yield: 0.025
+    when: 'age >= 18 && bank && year >= 1880'
+  - id: land_plot
+    title: "Lô đất để dành"
+    appreciates: true
+    price: 2.5
+    upkeep: 0.005
+    when: 'age >= 21 && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year < 1993) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year < 1993) && !(territory == "china" && year >= 1956) && !(territory == "russia" && year >= 1918 && year < 1992)'
+  - id: rental_flat
+    title: "Căn hộ cho thuê"
+    appreciates: true
+    price: 3.5
+    yield: 0.22
+    upkeep: 0.03
+    credit: true
+    when: 'age >= 21 && year >= 1900 && !(state_housing && residence == "urban") && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year < 1993) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year < 1993) && !(territory == "china" && year >= 1956) && !(territory == "russia" && year >= 1918 && year < 1992)'
+  - id: stock_portfolio
+    title: "Danh mục cổ phiếu lớn"
+    price: 6
+    yield: 0.6
+    when: 'age >= 25 && stock_market && bank && wealth >= 60'
+  - id: office_tower
+    title: "Tòa nhà văn phòng cho thuê"
+    appreciates: true
+    price: 20
+    yield: 1.5
+    upkeep: 0.2
+    credit: true
+    when: 'age >= 30 && year >= 1920 && wealth >= 80 && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year < 1993) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year < 1993) && !(territory == "china" && year >= 1956) && !(territory == "russia" && year >= 1918 && year < 1992)'
 
 # Businesses (Cơ nghiệp, ADR 0012). They are not bought from Spend & invest: the plan row "Tìm hiểu việc khởi nghiệp"
 # schedules the card business_offer, which lists the types that fit the Life (the trade it knows, the era and place,
@@ -136,7 +173,9 @@ business_bans:
   - {territories: [vietnam_south, vietnam_south_central], from: 1976, to: 1986, note: "Cải tạo tư sản thương nghiệp sau 1975 đến Đổi Mới 1986."}
 
 business_rules:
-  max_stakes: 2
+  # 2026-11-30 playtest: two businesses capped a would-be tycoon; real business families run several (a group with a
+  # trading arm, a factory and real estate), so four.
+  max_stakes: 4
   # Scale (ADR 0021): a number that grows and shrinks by factors; a one-person shop is 1. The stages are its display
   # bands. A leading firm (from leading_scale) halves its closure risk and no recession closes it.
   leading_scale: 12

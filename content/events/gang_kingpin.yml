@@ -1,0 +1,682 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# The top of the gang ladder: rank cards for the two ranks above "lead" of `gang_network` (boss, kingpin) and the
+# late-game underworld life of someone who already runs a gang: rival wars, informants, special investigations,
+# laundering, bribed officials, a lieutenant who wants the throne, succession, children, a journalist, a funeral.
+# Wording is neutral in era and Territory and never implies the player's gender. Every card is a draft until a human
+# reviews it. Cards that can lead to prison use `then: arrest` (paths_shared.yml); each `when` keeps `!in_prison`.
+
+# --- Rank cards: boss (Trùm một vùng) -------------------------------------------------------
+
+- id: work_gang_boss_regional_carve
+  status: draft
+  heavy: [violence]
+  title: "Chia lại các vùng"
+  text: "Mấy đầu mối lớn trong vùng gửi lời mời. Họ muốn ngồi lại vạch ranh giới mới, và ai cũng biết chiếc ghế của bạn nằm gần chỗ trống nhất."
+  when: "!in_prison"
+  scene: [night]
+  weight: 3
+  once: true
+  choices:
+    - id: take_more
+      label: "Đòi phần lớn nhất, chấp nhận đối đầu"
+      outcomes:
+        - weight: 2
+          text: "Bạn nói ít, nhưng ai cũng hiểu bạn không đùa. Cuối buổi, phần lớn các mối hàng đổi sang tay bạn."
+          effects: { power: 5, underworld: 5, money: 0.6, heat: 8 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "underworld >= 60", mult: 1.5, why: "tiếng của bạn trong giới đã đủ nặng" }
+            - { when: "alive.accomplice >= 2", mult: 1.4, why: "bạn có người trung thành đứng sau" }
+        - weight: 1
+          bad: true
+          text: "Có người bỏ ra về giữa chừng. Mấy ngày sau, một kho hàng của bạn bốc cháy."
+          effects: { money: -0.6, underworld: -2, heat: 12 }
+          deeds: [violence]
+    - id: fair_split
+      label: "Nhận phần vừa phải, đổi lấy yên ổn"
+      outcomes:
+        - weight: 1
+          text: "Ai cũng hơi tiếc nhưng ai cũng gật đầu. Vài năm tới, các bên sẽ bớt nhìn nhau bằng ánh mắt dò xét."
+          effects: { underworld: 3, money: 0.3, heat: 2, relations: 2 }
+    - id: refuse
+      label: "Không đến. Bạn tự giữ vùng của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi nhà, để người khác tự bàn nhau. Khi họ chia xong, phần của bạn chỉ còn là những gì bạn đủ sức giữ."
+          effects: { underworld: -1, power: -1 }
+
+- id: work_gang_boss_front_business
+  status: draft
+  sensitive: true
+  title: "Một cơ sở làm ăn đứng tên người khác"
+  text: "Tiền mặt chất nhiều quá mà không đem ra tiêu được. Người kế toán lâu năm đề nghị lập một cơ sở làm ăn đàng hoàng để tiền chảy qua đó cho sạch."
+  when: "!in_prison"
+  scene: [day, ledger]
+  weight: 3
+  once: true
+  choices:
+    - id: laundry
+      label: "Mở quán xá, cửa hàng đứng tên người thân tín"
+      outcomes:
+        - weight: 3
+          text: "Cơ sở ấy đông khách thật. Sổ sách đẹp đến mức chính bạn cũng suýt tin đó là việc làm ăn đàng hoàng."
+          effects: { money: 0.7, heat: -4, renown: 2 }
+          deeds: [fraud]
+          figures: [{ role: accomplice, attachment: 40, loyalty: 60 }]
+          odds:
+            - { when: "skills.deception >= 40", mult: 1.4, why: "bạn biết cách dựng sổ sách cho hợp lý" }
+        - weight: 1
+          bad: true
+          text: "Người đứng tên bắt đầu thấy mình mới là chủ thật, đòi chia phần và nói bóng gió về những gì mình biết."
+          effects: { money: -0.4, heat: 6, relations: -2 }
+          deeds: [fraud]
+    - id: split_small
+      label: "Rải tiền qua nhiều khoản nhỏ, nhiều người"
+      outcomes:
+        - weight: 1
+          text: "Chậm hơn và tốn công hơn, nhưng không có khoản nào đủ lớn để ai đó phải thắc mắc."
+          effects: { money: 0.3, heat: -1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+    - id: keep_cash
+      label: "Giữ tiền mặt, cất ở nhiều nơi"
+      outcomes:
+        - weight: 1
+          text: "Không ai tra được dòng tiền của bạn, vì nó chẳng đi đâu cả. Nhưng đó chỉ là những xấp giấy nằm yên trong bóng tối."
+          effects: { heat: 1, happiness: -1 }
+
+- id: work_gang_boss_paid_officials
+  status: draft
+  sensitive: true
+  title: "Phong bì cho người có chức"
+  text: "Một người có chức vụ ở địa phương nhắn rằng cuối tháng họ cần một khoản thiết thực. Đổi lại, các đợt kiểm tra sẽ biết đường tránh nhà bạn."
+  when: "!in_prison"
+  scene: [day, envelope]
+  weight: 3
+  once: true
+  choices:
+    - id: pay
+      label: "Chi đều đặn mỗi tháng"
+      outcomes:
+        - weight: 3
+          text: "Các đợt kiểm tra cứ đến rồi đi, hồ sơ về bạn mỏng đi thấy rõ."
+          effects: { money: -0.4, heat: -12, power: 2 }
+          deeds: [bribery]
+          odds:
+            - { when: "alive.patron >= 1", mult: 1.4, why: "có người đỡ đầu bắc cầu giúp bạn" }
+        - weight: 1
+          bad: true
+          text: "Người nhận tiền bị điều tra vì chuyện khác. Sổ ghi khoản chi nằm trong tay những người đang tìm bạn."
+          effects: { money: -0.4, heat: 18, renown: -3 }
+          deeds: [bribery]
+          then: arrest
+          odds:
+            - { when: "heat >= 55", mult: 1.5, why: "bạn đã nằm trong tầm ngắm sẵn" }
+    - id: hold_back
+      label: "Trả giá hời một lần rồi thôi"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận tiền nhưng không hứa gì thêm. Bạn yên ổn được một thời gian rồi tự lo liệu."
+          effects: { money: -0.3, heat: -4 }
+          deeds: [bribery]
+    - id: refuse
+      label: "Từ chối. Bạn không muốn dính dáng với ai"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cười nhạt. Sau đó, những lần ghé thăm của nhà chức trách dày lên thấy rõ."
+          effects: { heat: 7, power: -1 }
+
+# --- Rank cards: kingpin (Trùm đường dây xuyên vùng) ----------------------------------------
+
+- id: work_gang_kingpin_crown
+  status: draft
+  title: "Những người cúi đầu"
+  text: "Đến lúc này, người ta đến xin gặp bạn không phải để hỏi việc mà để được nhận ra. Có người mang quà, có người chỉ cúi đầu đứng chờ ngoài cửa."
+  when: "!in_prison"
+  scene: [night]
+  weight: 3
+  once: true
+  choices:
+    - id: receive
+      label: "Tiếp từng người, nhận lễ vật của họ"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận lễ, nhớ mặt, nhớ tên. Chỉ trong một buổi, lời bạn nói đã thành luật ở nhiều nơi."
+          effects: { underworld: 4, power: 4, money: 0.6, heat: 5 }
+        - weight: 1
+          bad: true
+          text: "Trong những người cúi đầu có một kẻ ghi lại mọi gương mặt. Ít lâu sau bạn mới biết người ấy làm việc cho ai."
+          effects: { heat: 14, underworld: -2 }
+    - id: stay_quiet
+      label: "Chỉ gặp vài người cũ, không phô trương"
+      outcomes:
+        - weight: 1
+          text: "Người ngoài chẳng thấy bạn đâu, nhưng chính vì thế tiếng của bạn càng nặng. Kẻ khó đoán thì không ai dám xem thường."
+          effects: { underworld: 2, heat: -2 }
+          skills: { stealth: 1 }
+
+- id: work_gang_kingpin_corridor
+  status: draft
+  heavy: [violence]
+  title: "Con đường chạy qua nhiều vùng"
+  text: "Một đường dây vận chuyển chạy qua nhiều vùng đang cần một người đứng ra bảo kê toàn tuyến. Lời lãi lớn, nhưng chỉ cần một khâu đứt là cả tuyến lộ."
+  when: "!in_prison"
+  scene: [night]
+  weight: 3
+  once: true
+  choices:
+    - id: take_whole
+      label: "Nhận bảo kê toàn tuyến"
+      outcomes:
+        - weight: 2
+          text: "Hàng chạy thông suốt, mỗi mối nối đều có người của bạn. Tiền về đều như nước mạch."
+          effects: { money: 1.2, underworld: 5, power: 3, heat: 10 }
+          deeds: [theft]
+          odds:
+            - { when: "alive.accomplice >= 3", mult: 1.5, why: "bạn có đủ người rải khắp tuyến" }
+        - weight: 1
+          bad: true
+          text: "Một khâu ở xa bị bắt. Người ấy nhận tội thay và không khai gì, nhưng cả tuyến đóng cửa nhiều tháng."
+          effects: { money: -0.7, heat: 14, underworld: -2 }
+          deeds: [theft]
+    - id: partner_only
+      label: "Chỉ nhận phần của mình, giao phần còn lại cho đối tác"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ khoảng cách. Tiền ít hơn, nhưng nếu có chuyện, tên bạn chưa chắc đã bị réo lên."
+          effects: { money: 0.5, underworld: 2, heat: 3 }
+    - id: decline
+      label: "Từ chối. Bạn đã có đủ rồi"
+      outcomes:
+        - weight: 1
+          text: "Một người khác nhận phần ấy, rồi dần dần mọc lên thành đối thủ ở những nơi bạn từng đặt chân."
+          effects: { underworld: -1, happiness: 1 }
+
+- id: work_gang_kingpin_old_debt
+  status: draft
+  title: "Người cũ đến xin"
+  text: "Người từng cùng bạn chạy việc những ngày đầu giờ cơ cực lắm. Họ đứng trước cửa, không đòi hỏi gì, chỉ nói đã hết cách rồi."
+  when: "!in_prison"
+  scene: [day]
+  weight: 3
+  once: true
+  choices:
+    - id: help
+      label: "Giúp họ một khoản đủ sống"
+      outcomes:
+        - weight: 2
+          text: "Người ấy khóc, rồi đi. Chuyện lan ra, anh em cũ biết bạn không quên ai."
+          effects: { money: -0.3, relations: 3, underworld: 2, happiness: 2 }
+          figures: [{ role: accomplice, attachment: 50, loyalty: 70 }]
+        - weight: 1
+          bad: true
+          text: "Họ nhận tiền rồi mang theo cả những gì đã thấy trong nhà bạn đi nói với người khác."
+          effects: { money: -0.3, heat: 8, relations: -1 }
+    - id: turn_away
+      label: "Bảo người đưa ra cửa"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cúi đầu, quay lưng. Bạn biết lời đồn về chuyện này sẽ đi nhanh hơn bất cứ lệnh nào của bạn."
+          effects: { relations: -3, underworld: 1, happiness: -2 }
+
+# --- Late-game underworld life -----------------------------------------------------------------
+
+- id: gang_kingpin_rival_war
+  status: draft
+  heavy: [violence]
+  title: "Chiến tranh giành địa bàn"
+  text: "Một băng nhóm mới nổi cắm người vào chính khu vực của bạn. Họ không còn đòi chia phần nữa, họ muốn thay chỗ bạn."
+  when: 'occupation == "gang_network" && occupation_years >= 6 && underworld >= 40 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [night, fire]
+  weight: 3
+  once: true
+  choices:
+    - id: crush
+      label: "Ra lệnh đánh trả, dứt điểm một lần"
+      outcomes:
+        - weight: 2
+          text: "Chỉ trong vài đêm, đối thủ tan thành từng mảnh. Nhưng khu phố của bạn giờ ai cũng sợ bạn thật sự."
+          effects: { power: 5, underworld: 5, heat: 16, money: 0.3, happiness: -2 }
+          skills: { combat: 1 }
+          deeds: [violence]
+          odds:
+            - { when: "alive.accomplice >= 3", mult: 1.5, why: "bạn có đủ người ra tay" }
+            - { when: "skills.combat >= 50", mult: 1.2, why: "bạn từng trải qua nhiều trận đánh" }
+        - weight: 2
+          bad: true
+          text: "Cuộc phản công kéo dài, người chết cả hai phía. Nhà chức trách vào cuộc, và tên bạn nằm đầu tờ danh sách."
+          effects: { health: -8, heat: 26, underworld: -2, renown: -4 }
+          deeds: [violence]
+          then: arrest
+          odds:
+            - { when: "heat >= 60", mult: 1.5, why: "bạn đã bị theo dõi từ trước" }
+    - id: parley
+      label: "Nhờ người có uy tín đứng ra hòa giải"
+      outcomes:
+        - weight: 2
+          text: "Hai bên ký một thỏa thuận miệng, ranh giới mới được vạch. Không ai thực sự hài lòng, nhưng súng tạm im."
+          effects: { underworld: 2, money: -0.2, heat: 2 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 40", mult: 1.4, why: "bạn biết cách thương lượng" }
+            - { when: "alive.patron >= 1", mult: 1.4, why: "người đỡ đầu đứng ra làm trung gian" }
+        - weight: 1
+          bad: true
+          text: "Đối thủ coi lời hòa giải là dấu hiệu của sự yếu ớt và tiếp tục lấn thêm."
+          effects: { underworld: -3, power: -3, happiness: -2 }
+    - id: retreat
+      label: "Nhường bớt vùng ngoài rìa để giữ lõi"
+      outcomes:
+        - weight: 1
+          text: "Bạn mất vài mối hàng xa nhưng giữ được lõi, và giữ được cả mạng người của mình."
+          effects: { underworld: -2, money: -0.2, heat: -3 }
+
+- id: gang_kingpin_informant
+  status: draft
+  title: "Có người của họ trong nhà"
+  text: "Một việc kín đáo vừa bị chặn trước ngay khi bắt đầu. Chuyện đó chỉ xảy ra khi có ai đó trong những người thân tín nhất đã nói ra."
+  when: 'occupation == "gang_network" && occupation_years >= 5 && heat >= 30 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [night]
+  weight: 3
+  once: true
+  choices:
+    - id: hunt
+      label: "Âm thầm lọc từng người một"
+      outcomes:
+        - weight: 2
+          text: "Qua vài tuần, bạn tìm ra kẻ ấy. Không cần ai ra tay, người đó tự biến mất khỏi thành phố."
+          effects: { heat: -8, underworld: 2, happiness: -2 }
+          skills: { stealth: 1 }
+          odds:
+            - { when: "skills.stealth >= 40", mult: 1.4, why: "bạn quen nghe ngóng những chuyện kín" }
+        - weight: 1
+          bad: true
+          text: "Bạn đổ lỗi cho nhầm người. Khi sự thật lộ ra thì cả đám anh em đã bắt đầu sợ bạn hơn là tin bạn."
+          effects: { underworld: -3, relations: -4, heat: 6, happiness: -4 }
+          deeds: [violence]
+    - id: feed
+      label: "Giả vờ chưa biết, nhưng chỉ cho kẻ ấy nghe tin giả"
+      outcomes:
+        - weight: 2
+          text: "Phía bên kia lao vào cái bẫy bạn dựng sẵn. Họ hiểu rằng đã bị lừa, và chính họ cũng phải nghi nhau."
+          effects: { heat: -10, power: 2, money: 0.1 }
+          skills: { deception: 2 }
+          deeds: [fraud]
+          odds:
+            - { when: "skills.deception >= 45", mult: 1.5, why: "bạn quen dựng những màn kịch kín kẽ" }
+        - weight: 1
+          bad: true
+          text: "Kẻ báo tin ranh hơn bạn tưởng và nhận ra mình bị thử. Cả mạng lưới của bạn lộ thêm một mảng lớn."
+          effects: { heat: 16, underworld: -2 }
+    - id: ignore
+      label: "Không làm gì, chờ xem tình hình"
+      outcomes:
+        - weight: 1
+          text: "Bạn để mọi thứ trôi, và nỗi bất an cũng theo đó ở lại trong từng bữa ăn."
+          effects: { heat: 4, happiness: -3 }
+
+- id: gang_kingpin_special_case
+  status: draft
+  title: "Một tổ điều tra riêng cho bạn"
+  text: "Người quen trong giới chức nhắn rằng cấp trên vừa lập một tổ điều tra riêng, chỉ để lần theo những đường dây mang tên bạn."
+  when: 'occupation == "gang_network" && occupation_years >= 6 && heat >= 55 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [night]
+  weight: 4
+  once: true
+  choices:
+    - id: scrub
+      label: "Xóa dấu vết, đóng bớt mọi việc làm ăn"
+      outcomes:
+        - weight: 3
+          text: "Mấy tháng liền bạn gần như không làm gì. Tổ điều tra tìm không ra bằng chứng đủ nặng và dần chuyển sang việc khác."
+          effects: { money: -0.5, heat: -20, underworld: -2 }
+          skills: { stealth: 1 }
+          odds:
+            - { when: "skills.stealth >= 45", mult: 1.5, why: "bạn xóa dấu vết rất kỹ" }
+        - weight: 1
+          bad: true
+          text: "Họ đã giữ sẵn một bản sao sổ sách. Một sáng sớm, cửa nhà bạn bị gõ."
+          effects: { heat: 22, renown: -4 }
+          deeds: [fraud]
+          then: arrest
+    - id: bribe
+      label: "Tìm một người trong tổ để mua chuộc"
+      outcomes:
+        - weight: 2
+          text: "Một người trong tổ nhận tiền và bắt đầu báo trước từng bước đi của đồng nghiệp."
+          effects: { money: -0.6, heat: -12, power: 1 }
+          deeds: [bribery]
+          odds:
+            - { when: "alive.patron >= 1", mult: 1.3, why: "người đỡ đầu chỉ cho bạn đúng người" }
+        - weight: 2
+          bad: true
+          text: "Người bạn mua chuộc lại là người của tổ cài vào để thử bạn. Mọi cuộc gặp đều đã được ghi lại."
+          effects: { money: -0.6, heat: 25, renown: -5 }
+          deeds: [bribery]
+          then: arrest
+          odds:
+            - { when: "heat >= 75", mult: 1.4, why: "bạn đã ở quá gần ranh giới" }
+    - id: leave
+      label: "Rời đi một thời gian, giao việc cho người tin cậy"
+      outcomes:
+        - weight: 2
+          text: "Bạn vắng mặt vài tháng, để người khác chịu sức ép. Khi quay lại, mọi thứ vẫn đứng nguyên, nhưng không còn như cũ."
+          effects: { heat: -12, power: -2, underworld: -1, money: -0.2 }
+        - weight: 1
+          bad: true
+          text: "Người bạn giao việc lợi dụng lúc bạn đi vắng để thu gom quyền hành về tay mình."
+          effects: { power: -4, underworld: -3, heat: 4 }
+
+- id: gang_kingpin_lieutenant
+  status: draft
+  heavy: [violence]
+  title: "Người chạy việc muốn ngồi ghế bạn"
+  text: "Người phó cũ của bạn đã bắt đầu nhắc đến tên mình trong những buổi họp. Họ không đối đầu công khai, nhưng quanh người ấy ngày một đông."
+  when: 'occupation == "gang_network" && occupation_years >= 6 && alive.accomplice >= 1 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [night]
+  weight: 3
+  once: true
+  choices:
+    - id: promote
+      label: "Giao thêm quyền và phần lợi để giữ họ lại"
+      outcomes:
+        - weight: 2
+          text: "Người ấy nhận quyền mới, nói những lời biết ơn. Bạn biết lòng biết ơn thì ngắn, quyền thì dài."
+          effects: { power: -2, underworld: 2, money: -0.2 }
+          figures: [{ role: accomplice, attachment: 45, loyalty: 60 }]
+        - weight: 1
+          bad: true
+          text: "Họ nhận đủ rồi vẫn muốn nhiều hơn. Quyền lợi trao ra không thu lại được nữa."
+          effects: { power: -5, underworld: -2 }
+    - id: cut
+      label: "Chặn từ sớm, cho người ấy một bài học"
+      outcomes:
+        - weight: 2
+          text: "Người ấy bị đuổi khỏi băng, người theo cũng tản đi. Cả giới hiểu bạn chưa già đến mức dễ bị soán."
+          effects: { power: 3, underworld: 3, heat: 5, relations: -3 }
+          deeds: [violence]
+          figures: [{ role: enemy, attachment: 5, loyalty: 0 }]
+          odds:
+            - { when: "skills.combat >= 45", mult: 1.3, why: "không ai muốn đối đầu thẳng với bạn" }
+        - weight: 1
+          bad: true
+          text: "Người ấy đã chuẩn bị từ trước. Một đêm, người của họ đón đường bạn, và bạn chỉ thoát được với vết thương nặng."
+          effects: { health: -14, power: -4, heat: 12 }
+          deeds: [violence]
+          figures: [{ role: enemy, attachment: 0, loyalty: 0 }]
+    - id: talk
+      label: "Ngồi nói chuyện thẳng với người ấy"
+      outcomes:
+        - weight: 2
+          text: "Cuộc nói chuyện kéo dài đến sáng. Cuối cùng cả hai thống nhất một thời hạn, và một lời hứa mà cả hai đều biết sẽ khó giữ."
+          effects: { power: 1, happiness: -1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 40", mult: 1.4, why: "bạn nói ra điều người ta cần nghe" }
+        - weight: 1
+          bad: true
+          text: "Người ấy nghe, gật đầu, và ngay hôm sau bắt đầu liên lạc với phe đối địch."
+          effects: { power: -3, underworld: -2, heat: 4 }
+
+- id: gang_kingpin_successor
+  status: draft
+  title: "Chọn người kế nghiệp"
+  text: "Tuổi tác và những vết thương cũ nhắc bạn rằng không ai ngồi mãi một chỗ. Bên ngoài mọi người đang chờ xem bạn chọn ai."
+  when: 'occupation == "gang_network" && occupation_years >= 8 && age >= 50 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [night]
+  weight: 4
+  once: true
+  choices:
+    - id: loyal
+      label: "Chọn người trung thành nhất, dù không giỏi nhất"
+      outcomes:
+        - weight: 2
+          text: "Người ấy nghe lời, giữ được yên ổn. Giới trong ngoài hiểu rằng bạn vẫn là người quyết định."
+          effects: { power: -2, underworld: 1, relations: 2, happiness: 3, heat: -4 }
+        - weight: 1
+          bad: true
+          text: "Người ấy quá yếu. Chưa đầy một mùa, đối thủ đã lấn qua từng ranh giới cũ."
+          effects: { underworld: -4, money: -0.3, happiness: -3 }
+    - id: capable
+      label: "Chọn người giỏi nhất, dù có thể sẽ không nghe bạn"
+      outcomes:
+        - weight: 2
+          text: "Người ấy làm tốt hơn bạn nghĩ. Băng nhóm lớn mạnh, và bạn nhìn từ xa với cảm giác lẫn lộn."
+          effects: { money: 0.3, underworld: 2, happiness: 2, power: -3 }
+        - weight: 1
+          bad: true
+          text: "Người ấy giỏi đến mức không cần bạn nữa. Có tiếng thì thầm rằng người cũ giờ chỉ gây vướng."
+          effects: { power: -5, happiness: -3, relations: -2 }
+    - id: kin
+      label: "Giao cho người trong nhà"
+      when: "alive.child > 0 || alive.sibling > 0"
+      outcomes:
+        - weight: 2
+          text: "Máu mủ thì không phản bội dễ dàng. Nhưng trong giới có người lắc đầu vì không thấy tài của người ấy."
+          effects: { relations: 2, underworld: -1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Người nhà nhận cả cái bóng của bạn mà không có sức nặng của bạn, và những kẻ cũ bắt đầu thử giới hạn."
+          effects: { underworld: -3, relations: -3, heat: 4 }
+    - id: none
+      label: "Không chọn ai, để mọi việc tự quyết"
+      outcomes:
+        - weight: 1
+          text: "Bạn để câu hỏi treo lơ lửng. Quanh bạn, những cuộc cạnh tranh ngầm bắt đầu nổi lên."
+          effects: { heat: 3, underworld: -2, happiness: -2 }
+
+- id: gang_kingpin_step_back
+  status: draft
+  title: "Rửa tay"
+  text: "Một buổi sáng bạn thấy mình không còn muốn cầm đầu nữa. Rút khỏi giới này không phải việc ai cũng làm được, và giới này không dễ buông tha ai."
+  when: 'occupation == "gang_network" && occupation_years >= 10 && age >= 55 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [day]
+  weight: 3
+  once: true
+  choices:
+    - id: retire
+      label: "Giao lại mọi thứ và xin rút lui"
+      outcomes:
+        - weight: 2
+          text: "Bạn trao lại mọi quyền hành cho người kế nhiệm. Người ta tôn trọng bạn, và để bạn yên."
+          effects: { power: -5, underworld: -4, heat: -15, happiness: 6, relations: 2 }
+          employment: dismiss
+          odds:
+            - { when: "underworld >= 70", mult: 1.4, why: "bạn có đủ vai vế để rút lui êm đẹp" }
+        - weight: 1
+          bad: true
+          text: "Lời xin rút của bạn bị coi là mối lo. Những ai biết quá nhiều về bạn không dễ để bạn đi."
+          effects: { power: -5, heat: 8, happiness: -4, money: -0.4 }
+    - id: stay
+      label: "Ở lại thêm vài năm nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt ý nghĩ ấy đi. Đồng hồ vẫn chạy, nhưng bạn chưa sẵn sàng đứng dậy."
+          effects: { happiness: -1 }
+
+- id: gang_kingpin_children
+  status: draft
+  title: "Con nhìn nghề của bạn"
+  text: "Con bạn đủ lớn để hiểu cả nhà đang sống bằng nghề gì. Ánh mắt của đứa trẻ hôm nay không còn giống ánh mắt thuở bé."
+  when: 'occupation == "gang_network" && alive.child > 0 && occupation_years >= 5 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [night, hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: honest
+      label: "Nói thật với con, không giấu giếm"
+      outcomes:
+        - weight: 2
+          text: "Con im lặng rất lâu rồi nói rằng mình hiểu, nhưng không muốn đi theo con đường ấy. Bạn thấy nhẹ và nặng cùng lúc."
+          effects: { happiness: 2, relations: 2, heat: 1 }
+          kin: [{ role: child, bond: 4 }]
+        - weight: 1
+          bad: true
+          text: "Con không chịu nổi. Từ hôm ấy đứa nhỏ tránh bạn, và trong nhà có thêm một chỗ ngồi trống."
+          effects: { happiness: -5, relations: -3 }
+          kin: [{ role: child, bond: -6 }]
+    - id: shield
+      label: "Giữ con tránh xa, cho theo học đàng hoàng"
+      outcomes:
+        - weight: 2
+          text: "Bạn bỏ tiền cho con học hành tử tế, không để ai trong giới được phép gặp con. Con lớn lên với một cái tên sạch."
+          effects: { money: -0.4, happiness: 3, renown: 1 }
+          kin: [{ role: child, bond: 2 }]
+        - weight: 1
+          bad: true
+          text: "Ở trường có người biết chuyện nhà bạn. Con trở về, im lặng, với đôi mắt đỏ."
+          effects: { happiness: -4, renown: -2 }
+          kin: [{ role: child, bond: -3 }]
+    - id: heir
+      label: "Cho con làm quen với việc của nhà"
+      outcomes:
+        - weight: 2
+          text: "Đứa trẻ tỏ ra nhanh nhẹn đến đáng ngại. Người trong giới nhìn con và bắt đầu gọi con bằng tên của bạn."
+          effects: { underworld: 3, power: 2, happiness: -2, heat: 4 }
+          kin: [{ role: child, bond: -2 }]
+        - weight: 1
+          bad: true
+          text: "Con vấp ngay lần đầu, và cái tên của bạn bị réo lên cùng với tên con."
+          effects: { heat: 12, happiness: -5, renown: -3 }
+          kin: [{ role: child, bond: -4 }]
+
+- id: gang_kingpin_journalist
+  status: draft
+  sensitive: true
+  title: "Người viết báo hỏi về bạn"
+  text: "Một người viết báo gọi nhiều lần, nói rằng đang làm loạt bài về cách các băng nhóm sống nhờ những mối quen trong guồng máy. Tên bạn xuất hiện trong ghi chép của họ."
+  when: 'occupation == "gang_network" && occupation_years >= 5 && underworld >= 50 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [day]
+  weight: 3
+  once: true
+  choices:
+    - id: pay
+      label: "Mua bài, mua cả sự im lặng"
+      outcomes:
+        - weight: 2
+          text: "Bài báo không bao giờ lên khuôn. Nhưng người viết biết bạn đã mua gì, và cả hai đều nhớ điều đó."
+          effects: { money: -0.5, heat: -4 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: "Người ấy nhận tiền, rồi in luôn cả chuyện nhận tiền. Cả thành phố đọc được tên bạn cạnh dòng chữ ấy."
+          effects: { money: -0.5, heat: 18, renown: -6 }
+          deeds: [bribery]
+          then: arrest
+          odds:
+            - { when: "heat >= 55", mult: 1.4, why: "chuyện của bạn đã không còn kín" }
+    - id: talk
+      label: "Nhận trả lời một buổi, nói những gì bạn muốn họ viết"
+      outcomes:
+        - weight: 2
+          text: "Bài báo hiện lên với giọng nửa nể nửa sợ. Người đọc nhìn bạn như một nhân vật hơn là một mối đe dọa."
+          effects: { renown: 2, underworld: 2, heat: 6 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 45", mult: 1.4, why: "bạn nói chuyện khéo, dẫn người nghe đi đúng hướng" }
+        - weight: 1
+          bad: true
+          text: "Người ấy ghi lại từng chữ, nhưng sắp xếp theo cách của họ. Bản in ra khiến bạn khó tin vào mắt mình."
+          effects: { heat: 14, renown: -4, happiness: -3 }
+    - id: threaten
+      label: "Cho người ấy hiểu rằng nên dừng lại"
+      outcomes:
+        - weight: 2
+          text: "Người ấy thôi gọi. Bài viết im lặng, nhưng một vài đồng nghiệp của họ lại bắt đầu hỏi."
+          effects: { heat: 6, underworld: 1 }
+          deeds: [violence]
+        - weight: 1
+          bad: true
+          text: "Lời đe dọa được người ấy kể lại nguyên văn, và các tờ báo khác đòi lấy đầu đề đó."
+          effects: { heat: 22, renown: -6 }
+          deeds: [violence]
+          then: arrest
+
+- id: gang_kingpin_funeral
+  status: draft
+  title: "Đám tang của một bậc đàn anh"
+  text: "Người từng dạy bạn những bài học đầu tiên trong giới đã mất. Từ khắp các vùng, người ta đổ về dự đám tang, kể cả những người xưa nay chẳng muốn nhìn mặt nhau."
+  when: 'occupation == "gang_network" && occupation_years >= 8 && age >= 45 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [day, altar]
+  weight: 3
+  once: true
+  choices:
+    - id: lead
+      label: "Đứng ra lo toàn bộ đám tang"
+      outcomes:
+        - weight: 3
+          text: "Bạn lo từng bàn ăn, từng hàng vòng hoa. Khi quan tài hạ xuống, cả giới hiểu ai là người đứng cạnh nơi ấy."
+          effects: { money: -0.5, underworld: 5, power: 3, relations: 2, heat: 6 }
+          odds:
+            - { when: "underworld >= 60", mult: 1.3, why: "người trong giới đã quen coi bạn là người đứng đầu" }
+        - weight: 1
+          bad: true
+          text: "Giữa đám tang, hai phe cãi nhau rồi xô đẩy. Cảnh sát có mặt ở mọi góc phố, ghi lại từng gương mặt."
+          effects: { heat: 18, renown: -3, happiness: -3 }
+          deeds: [violence]
+    - id: attend
+      label: "Đến viếng lặng lẽ, ở phía cuối"
+      outcomes:
+        - weight: 1
+          text: "Bạn thắp nén hương, cúi đầu, rồi rời đi trước khi lễ xong. Có người thầm ghi nhớ điều đó, có người thở phào."
+          effects: { happiness: -2, heat: -1, underworld: 1 }
+    - id: skip
+      label: "Không đến, gửi người đại diện"
+      outcomes:
+        - weight: 1
+          text: "Chiếc ghế dành cho bạn trong buổi lễ để trống. Người ta thôi gọi bạn là người trọng nghĩa."
+          effects: { underworld: -2, relations: -3 }
+
+- id: gang_kingpin_old_enemy
+  status: draft
+  heavy: [violence]
+  title: "Món nợ cũ quay lại"
+  text: "Người từng thua bạn ở những năm đầu đã không bỏ qua. Họ im lặng bao năm, và giờ có người của họ xuất hiện ở những nơi bạn thường lui tới."
+  when: 'occupation == "gang_network" && occupation_years >= 6 && alive.enemy >= 1 && !in_prison'
+  still: "!in_prison && !in_service"
+  scene: [night]
+  weight: 3
+  once: true
+  choices:
+    - id: meet
+      label: "Tự đến gặp để dứt chuyện cũ"
+      outcomes:
+        - weight: 2
+          text: "Hai bên nói rất nhiều điều chưa từng nói. Cuối cùng, người ấy đưa tay ra, và bạn bắt lấy."
+          effects: { happiness: 3, heat: -3, underworld: 1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 40", mult: 1.4, why: "bạn nói đúng lúc, đúng chỗ" }
+        - weight: 1
+          bad: true
+          text: "Cuộc gặp hóa thành cái bẫy. Bạn thoát được, nhưng không phải không để lại máu."
+          effects: { health: -12, heat: 10, underworld: -1 }
+          deeds: [violence]
+    - id: strike_first
+      label: "Ra tay trước khi họ kịp ra tay"
+      outcomes:
+        - weight: 2
+          text: "Người của bạn chặn đường họ trước. Mối nguy ấy không còn, nhưng bạn biết mình vừa gieo thêm một món nợ mới."
+          effects: { power: 2, underworld: 3, heat: 14, happiness: -3 }
+          deeds: [violence]
+        - weight: 1
+          bad: true
+          text: "Chuyện bại lộ. Người ta tìm thấy dấu vết nối thẳng về băng của bạn."
+          effects: { heat: 24, renown: -5 }
+          deeds: [violence]
+          then: arrest
+    - id: guard
+      label: "Tăng người canh giữ nhà và nơi làm ăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn sống thêm những năm trong vòng bảo vệ dày đặc. Yên ổn, nhưng chẳng khác nào một cái lồng."
+          effects: { money: -0.3, happiness: -3, heat: 2 }

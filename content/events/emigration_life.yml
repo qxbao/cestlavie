@@ -466,6 +466,41 @@
           text: "Bạn quyết định không xin. Giờ chỉ còn câu hỏi về hay ở."
           then: abroad_return_home
 
+- id: abroad_first_year_investor
+  status: draft
+  title: "Năm đầu của một nhà đầu tư nơi đất khách"
+  text: "Bạn không đến tay trắng, nên năm đầu không bắt đầu từ việc tìm chỗ ngủ. Nhưng tiền đã gửi vào đâu đó thì cũng phải có người trông, và bạn vẫn là người lạ ở một xứ mà ai cũng nói nhanh hơn mình."
+  when: "false"
+  still: 'facts.migrated in ["usa", "uk", "japan"]'
+  scene: [western_street, day]
+  weight: 1
+  choices:
+    - id: run_it
+      label: "Tự mình theo dõi khoản đầu tư"
+      outcomes:
+        - weight: 3
+          text: "Bạn đến công trường, đến văn phòng, hỏi từng khoản chi. Người ta thôi coi bạn là một ví tiền xa lạ, và bắt đầu coi bạn là người trong nghề."
+          effects: { money: 0.15, knowledge: 1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Dự án chậm tiến độ và bên nhận vốn cứ hẹn lần hẹn lữa. Bạn mất cả mùa đi lại, giấy tờ cư trú lại phụ thuộc vào chính khoản vốn ấy."
+          effects: { money: -0.12, happiness: -3 }
+          odds:
+            - { when: 'facts.migrated == "usa"', mult: 1.5, why: "dự án nhận vốn nhà đầu tư nước ngoài thường phải kéo dài để đủ việc làm theo luật" }
+            - { when: 'skills.scholarship >= 40', mult: 0.6, why: "bạn đọc hiểu được hợp đồng và biên bản" }
+    - id: hands_off
+      label: "Giao cho người quản lý chuyên nghiệp, lo ổn định gia đình"
+      outcomes:
+        - weight: 3
+          text: "Bạn thuê nhà, tìm trường cho con, làm quen hàng xóm. Cuối năm bạn nhận bản báo cáo tài chính đầu tiên, gọn gàng và nhạt nhẽo như một tờ báo cũ."
+          effects: { relations: 2, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Người quản lý thu phí cao hơn bạn hình dung, còn những báo cáo thì cố tình khó đọc. Bạn chỉ phát hiện ra khi tiền đã mất đi một khoản."
+          effects: { money: -0.1, happiness: -2 }
+          odds:
+            - { when: 'skills.scholarship < 25', mult: 2, why: "bạn chưa đủ tiếng để tự đọc các báo cáo" }
+
 # --- Gates after arrival: residence and naturalisation ---------------------------------------------------------
 - id: abroad_residence
   status: reviewed

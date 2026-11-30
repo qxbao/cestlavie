@@ -198,7 +198,7 @@ func (l *Life) advanceLifestyle() []Entry {
 			if loss := l.cashLoss(l.year); loss > 0 && l.money.Savings > 0 {
 				lost := l.money.Savings * loss
 				l.changeMoney(-lost)
-				entries = append(entries, Entry{EventID: "lifestyle_inflation", Title: o.Title, Text: "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.", MoneyChange: -lost, Kind: KindSystem, Tone: content.ToneHard})
+				entries = append(entries, Entry{EventID: "lifestyle_inflation", Title: o.Title, Text: "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn: bạn có thể đổi nơi giữ tiền trong mục Lối sống của Chi tiêu và đầu tư.", MoneyChange: -lost, Kind: KindSystem, Tone: content.ToneHard})
 			}
 		}
 		l.money.YearlyIncome -= o.Cost * median

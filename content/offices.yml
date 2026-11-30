@@ -76,8 +76,9 @@ polities:
       - { id: department_director, title: Giám đốc sở, pay: 1.8, min_years: 2 }
       - { id: province_chair, title: Chủ tịch tỉnh, pay: 2.2, min_years: 2 }
       - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.5, min_years: 2, retire: 70 }
-      - { id: minister, title: Bộ trưởng, pay: 3.0, min_years: 3, retire: 75 }
-      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 3, retire: 75 }
+      - { id: minister, title: Bộ trưởng, pay: 3.0, min_years: 2, retire: 75 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 3.3, min_years: 2, retire: 75 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 2, retire: 75 }
       - { id: state_president, title: Chủ tịch nước, pay: 3.6, min_years: 2, retire: 80 }
       - { id: general_secretary, title: Tổng Bí thư, pay: 4.0, min_years: 2, retire: 80 }
     army:
@@ -88,6 +89,12 @@ polities:
       - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.2, min_years: 2, retire: 75 }
     crossings:
       - { from: defence_minister, to: state_president }
+      # The Politburo is where the top posts are chosen: the party secretaries of Hà Nội and Thành phố Hồ Chí Minh
+      # and the Defence Minister sit in it, and its members, not only a Prime Minister, become General Secretary
+      # (Lê Khả Phiêu 1997, Nông Đức Mạnh 2001, Nguyễn Phú Trọng 2011 came from the Politburo by other posts).
+      - { from: province_secretary, to: politburo }
+      - { from: defence_minister, to: politburo }
+      - { from: politburo, to: general_secretary }
       # Đỗ Mười went from Prime Minister to General Secretary in 1991: a Prime Minister need not pass the presidency.
       - { from: prime_minister, to: general_secretary }
 
@@ -171,8 +178,9 @@ polities:
       - { id: province_chair, title: Chủ tịch Ủy ban hành chính tỉnh, pay: 1.8, min_years: 2 }
       - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 2, retire: 70 }
       - { id: deputy_minister, title: Thứ trưởng, pay: 2.4, min_years: 2, retire: 70 }
-      - { id: minister, title: Bộ trưởng, pay: 2.8, min_years: 3, retire: 75 }
-      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 3, retire: 80 }
+      - { id: minister, title: Bộ trưởng, pay: 2.8, min_years: 2, retire: 75 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 3.1, min_years: 2, retire: 80 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 2, retire: 80 }
       - { id: party_head, title: Tổng Bí thư, pay: 3.8, min_years: 2, retire: 80 }
     army: &drv_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
@@ -180,6 +188,9 @@ polities:
       - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3, retire: 68 }
       - { id: senior_general, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.7, min_years: 3, retire: 70 }
       - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.1, min_years: 2, retire: 75 }
+    crossings:
+      - { from: province_secretary, to: politburo }
+      - { from: politburo, to: party_head }
   - polity: drv
     from: 1960
     way: appointment
@@ -189,10 +200,14 @@ polities:
       - { id: province_chair, title: Chủ tịch Ủy ban hành chính tỉnh, pay: 1.8, min_years: 2 }
       - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 2, retire: 70 }
       - { id: deputy_minister, title: Thứ trưởng, pay: 2.4, min_years: 2, retire: 70 }
-      - { id: minister, title: Bộ trưởng, pay: 2.8, min_years: 3, retire: 75 }
-      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 3, retire: 80 }
+      - { id: minister, title: Bộ trưởng, pay: 2.8, min_years: 2, retire: 75 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 3.1, min_years: 2, retire: 80 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 2, retire: 80 }
       - { id: party_head, title: Bí thư thứ nhất Ban Chấp hành Trung ương Đảng, pay: 3.8, min_years: 2, retire: 80 }
     army: *drv_army
+    crossings:
+      - { from: province_secretary, to: politburo }
+      - { from: politburo, to: party_head }
 
   # People's Republic of China. The party head was Chairman until 1982, General Secretary after. The PLA had no
   # personal ranks from 1965 to 1988, so the army track is by command post.
@@ -205,7 +220,8 @@ polities:
       - { id: province_governor, title: Tỉnh trưởng, pay: 1.8, min_years: 3 }
       - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 3 }
       - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 3 }
-      - { id: vice_premier, title: Phó Thủ tướng Quốc vụ viện, pay: 3.0, min_years: 3 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 2.8, min_years: 2 }
+      - { id: vice_premier, title: Phó Thủ tướng Quốc vụ viện, pay: 3.0, min_years: 2 }
       - { id: premier, title: Thủ tướng Quốc vụ viện, pay: 3.4, min_years: 4 }
       - { id: party_head, title: Chủ tịch Đảng Cộng sản Trung Quốc, pay: 3.8, min_years: 3 }
     army: &prc_army
@@ -215,6 +231,9 @@ polities:
       - { id: chief_of_staff, title: Tổng Tham mưu trưởng, pay: 2.7, min_years: 4 }
       - { id: defence_minister, title: Bộ trưởng Bộ Quốc phòng, pay: 3.0, min_years: 3 }
       - { id: cmc_vice_chair, title: Phó Chủ tịch Quân ủy Trung ương, pay: 3.3, min_years: 3 }
+    crossings:
+      - { from: province_secretary, to: politburo }
+      - { from: politburo, to: party_head }
   - polity: prc
     from: 1982
     way: appointment
@@ -224,11 +243,15 @@ polities:
       - { id: province_governor, title: Tỉnh trưởng, pay: 1.8, min_years: 3 }
       - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.1, min_years: 3 }
       - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 3 }
-      - { id: vice_premier, title: Phó Thủ tướng Quốc vụ viện, pay: 3.0, min_years: 3 }
+      - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 2.8, min_years: 2 }
+      - { id: vice_premier, title: Phó Thủ tướng Quốc vụ viện, pay: 3.0, min_years: 2 }
       - { id: premier, title: Thủ tướng Quốc vụ viện, pay: 3.4, min_years: 4 }
       - { id: state_president, title: Chủ tịch nước, pay: 3.6, min_years: 3 }
       - { id: party_head, title: Tổng Bí thư, pay: 3.8, min_years: 3 }
     army: *prc_army
+    crossings:
+      - { from: province_secretary, to: politburo }
+      - { from: politburo, to: party_head }
 
   # Provisional Government and Soviet Russia (1917–1921): the civil war years, coups possible.
   - polity: revolution

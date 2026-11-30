@@ -6,6 +6,8 @@
 #   - 1920–1979: permits, ration coupons and housing allocations;
 #   - from 1980: licenses, tenders and project approvals.
 # Being caught leads to the `arrest` card (paths_shared.yml): bribe, flee, inform or stand trial.
+# 2026-11-30 playtest: the path felt like "always caught". A patron (won by "Biếu xén cấp trên"), an accomplice and
+# Lừa lọc now lower the risk on the bad outcomes, each with its reason shown, so the player sees how to play it.
 
 - id: corrupt_petty_early
   status: reviewed
@@ -33,6 +35,8 @@
           deeds: [bribery]
           odds:
             - { when: "gdp >= 12", mult: 1.8, why: cấp trên đang soi rất kỹ người dưới quyền }
+            - { when: "alive.patron >= 1", mult: 0.6, why: có người trên che chắn cho bạn }
+            - { when: "skills.deception >= 40", mult: 0.7, why: bạn quen việc đến mức không để lại dấu vết }
           then: arrest
     - id: honest
       label: Làm đúng quy định
@@ -102,6 +106,8 @@
           odds:
             - { when: "heat >= 40", mult: 2.0, why: bạn đã lọt vào tầm ngắm từ lâu }
             - { when: "gdp >= 12", mult: 1.4, why: bộ máy kiểm tra làm việc rất gắt gao }
+            - { when: "alive.patron >= 1", mult: 0.6, why: có người trên che chắn cho bạn }
+            - { when: "alive.accomplice >= 1", mult: 0.8, why: tay trong giúp bạn lấp chỗ hở }
           then: arrest
     - id: grab
       label: Vơ một mẻ lớn rồi thôi
@@ -118,6 +124,8 @@
           text: Vụ việc bại lộ tức thì, cái giá phải trả không hề nhẹ.
           effects: { money: -7.2, power: -45, happiness: -30, health: -40, heat: 30 }
           deeds: [fraud]
+          odds:
+            - { when: "alive.patron >= 1", mult: 0.7, why: có người trên che chắn cho bạn }
           then: arrest
     - id: return
       label: Giữ nguyên, không đụng đến

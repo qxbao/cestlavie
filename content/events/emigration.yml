@@ -146,6 +146,10 @@
             - { when: 'facts.abroad_route in ["marriage_usa", "marriage_uk"] && relations >= 50', mult: 1.4, why: "hồ sơ quan hệ của bạn và người bảo lãnh thuyết phục" }
             - { when: 'facts.abroad_route == "reunion"', mult: 2, why: "đã có người thân bảo lãnh" }
             - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "usa" && year >= 1990 && (territory == "india" || territory == "china" || territory startsWith "vietnam")', mult: 0.6, why: "hàng chờ bảo lãnh người thân từ nước bạn rất dài" }
+            - { when: 'facts.abroad_route in ["usa_eb5", "uk_investor"] && wealth >= 85', mult: 1.6, why: "khoản vốn của bạn lớn và nguồn tiền lâu năm đều có sổ sách" }
+            - { when: 'facts.abroad_route == "japan_business_manager" && wealth >= 70', mult: 1.4, why: "vốn lập công ty của bạn dư dả so với mức tối thiểu" }
+            - { when: 'facts.abroad_route == "usa_eb5" && year >= 2015 && (territory == "china" || territory == "india")', mult: 0.55, why: "hàng chờ thị thực nhà đầu tư của người nộp đơn từ nước bạn đã kéo dài nhiều năm" }
+            - { when: 'facts.abroad_route == "uk_investor" && year >= 2018', mult: 0.6, why: "từ năm 2018 Bộ Nội vụ Anh soi kỹ nguồn tiền của nhà đầu tư nước ngoài" }
             - { when: 'skills.scholarship >= 40', mult: 1.3, why: "vốn ngoại ngữ của bạn khá" }
             - { when: 'wealth >= 70', mult: 1.4, why: "bạn chứng minh được tài chính vững" }
             - { when: 'occupation != "" && facts.abroad_route in ["uk_work", "usa_work", "china_work"]', mult: 1.3, why: "bạn đang có việc làm, dễ tìm được nơi bảo lãnh" }
@@ -160,6 +164,7 @@
             - { when: 'wealth < 30', mult: 4, why: "tài sản của bạn chưa đủ để chứng minh khả năng tự lo" }
             - { when: 'facts.abroad_route == "ussr_labour"', mult: 0.05, why: "người lao động theo hiệp định không phải chứng minh tài chính" }
             - { when: 'facts.abroad_route == "japan_trainee" || facts.abroad_route == "japan_skill_dev"', mult: 0.1, why: "xí nghiệp tiếp nhận lo chỗ ở và lương nên không đòi bạn chứng minh tài chính" }
+            - { when: 'facts.abroad_route in ["usa_eb5", "uk_investor", "japan_business_manager"]', mult: 0.2, why: "vốn đầu tư đã nằm sẵn trong hồ sơ" }
         - weight: 0.5
           bad: true
           text: "Hồ sơ của bạn bị giữ lại để kiểm tra thêm, rồi trả về với dòng chữ khô khốc: không đủ điều kiện."
@@ -177,6 +182,7 @@
           odds:
             - { when: 'skills.scholarship < 25', mult: 3.5, why: "vốn ngoại ngữ của bạn còn yếu" }
             - { when: 'facts.abroad_route == "ussr_labour"', mult: 0.2, why: "người lao động theo hiệp định được học tiếng sau khi tới nơi" }
+            - { when: 'facts.abroad_route in ["usa_eb5", "uk_investor", "japan_business_manager"]', mult: 0.05, why: "nhà đầu tư không phải qua bài kiểm tra ngoại ngữ, có thông dịch viên lo hộ" }
             - { when: '(territory == "uk" || territory == "usa") && facts.abroad_route in ["uk_work", "usa_work", "study_usa", "study_uk", "marriage_usa", "marriage_uk"]', mult: 0.05, why: "bạn đã nói sẵn thứ tiếng của nước đó" }
         - weight: 1.2
           bad: true
@@ -191,6 +197,7 @@
             - { when: 'facts.abroad_route == "russia_trade" && year >= 2007', mult: 3, why: "nước Nga đã siết chặt giấy phép của người nước ngoài" }
             - { when: 'facts.abroad_route == "japan_usa_labour" && year >= 1907', mult: 3, why: "thỏa ước giữa hai chính phủ năm 1907 đóng cửa đợt tuyển lao động" }
             - { when: 'facts.abroad_route == "picture_bride_usa" && year >= 1919', mult: 3, why: "Nhật sắp ngừng cấp hộ chiếu cho cô dâu qua ảnh" }
+            - { when: 'facts.abroad_route == "usa_eb5" && year >= 2019', mult: 1.8, why: "mức vốn tối thiểu tăng và chương trình nhiều lần bị đình lại chờ Quốc hội gia hạn" }
             - { when: 'year >= 2020 && year <= 2021', mult: 4, why: "biên giới đóng cửa vì đại dịch" }
         - weight: 1.5
           text: "Hồ sơ nằm trong hàng chờ. Người ta hẹn bạn quay lại sau một thời gian."
@@ -386,6 +393,32 @@
       then: abroad_first_year_russia
       odds:
         - { when: 'facts.abroad_route == "far_east_trade"', mult: 1000000, why: "bạn sang Nga theo đường buôn bán qua biên giới" }
+    - weight: 1
+      text: "Bạn đáp xuống Mỹ với thẻ cư trú có điều kiện trong túi, còn khoản vốn đã nằm trong một dự án mà bạn mới chỉ thấy trên bản vẽ. Luật sư nhắc: hai năm nữa phải chứng minh việc làm đã được tạo ra."
+      effects: { money: -1.5, relations: -2, happiness: 1 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_investor
+      plan: { event: abroad_naturalisation, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "usa_eb5"', mult: 1000000, why: "bạn đi theo diện nhà đầu tư sang Mỹ" }
+    - weight: 1
+      text: "Bạn đến London với thị thực nhà đầu tư và một tập chứng từ dày hơn cả hộ chiếu. Số vốn đã gửi vào trái phiếu và cổ phần, người quản lý tài sản gọi bạn bằng cái tên mới: khách hàng cao cấp."
+      effects: { money: -1.2, relations: -2, happiness: 1 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_investor
+      plan: { event: abroad_naturalisation, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "uk_investor"', mult: 1000000, why: "bạn đi theo diện nhà đầu tư sang Anh" }
+    - weight: 1
+      text: "Bạn đến Tokyo, nhận thẻ lưu trú với tư cách quản lý doanh nghiệp. Công ty mới đăng ký của bạn có một văn phòng nhỏ cạnh ga, một con dấu, và những tờ khai thuế mà bạn chưa đọc nổi."
+      effects: { money: -0.6, relations: -2 }
+      move_to: japan
+      facts: { set_values: { migrated: japan, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_investor
+      odds:
+        - { when: 'facts.abroad_route == "japan_business_manager"', mult: 1000000, why: "bạn sang Nhật để lập và điều hành một công ty" }
     - weight: 1
       text: "Bạn nhập học ở Mỹ với một chiếc va li và tấm thư mời. Phòng ký túc nhỏ hơn bạn nghĩ, nhưng thư viện thì lớn hơn bạn từng mơ."
       effects: { money: -0.3 }

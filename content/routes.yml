@@ -779,6 +779,57 @@ routes:
     from:
       japan: [1876, 1922]
 
+  # Investor visas: money, not language, is the ticket. The US EB-5 programme (Immigration Act of 1990, first visas
+  # from 1992): one million dollars, half of it in a targeted employment area, and ten full-time jobs created; the
+  # largest users were China, then Vietnam and India in the 2010s.
+  - id: usa_eb5
+    to: usa
+    kind: work
+    ages: [25, 75]
+    weight: 0.7
+    when: "wealth >= 75"
+    label: "Xin thị thực nhà đầu tư sang Mỹ"
+    needs: "Cần vốn lớn: Tài sản từ 75 (chương trình đòi khoảng một triệu đô la, một nửa nếu đầu tư ở vùng được khuyến khích). Không cần chứng minh ngoại ngữ; nguồn tiền phải rõ ràng, Hiềm nghi cao thì khó."
+    text: "Một công ty tư vấn đầu tư nhận lo hồ sơ cho bạn: góp vốn vào một dự án ở Mỹ, cam kết tạo việc làm cho người dân ở đó, đổi lại cả nhà được cấp thẻ cư trú. Bạn bắt đầu gom giấy tờ chứng minh nguồn tiền."
+    from:
+      china: [1992]
+      india: [1992]
+      russia: [1992]
+      vietnam: [2008]
+
+  # The UK Tier 1 (Investor) visa, opened in 2008 with a stake of one million pounds in UK government bonds, shares or
+  # companies; closed to new applicants on 17 February 2022 over concern about the source of the money.
+  - id: uk_investor
+    to: uk
+    kind: work
+    ages: [25, 75]
+    weight: 0.7
+    when: "wealth >= 75"
+    label: "Xin thị thực nhà đầu tư sang Anh"
+    needs: "Cần vốn lớn: Tài sản từ 75 (khoảng một triệu bảng gửi vào trái phiếu và doanh nghiệp Anh). Không phải chứng minh ngoại ngữ nhưng nguồn tiền bị soi kỹ, nhất là từ năm 2018."
+    text: "Một văn phòng luật ở London nhận lo hồ sơ cho bạn: khoản vốn gửi vào trái phiếu và cổ phần ở Anh, kèm sao kê ngân hàng nhiều năm. Họ nói rõ: bỏ tiền ra thì được vào, nhưng tiền phải sạch."
+    from:
+      china: [2008, 2021]
+      russia: [2008, 2021]
+      india: [2008, 2021]
+      vietnam: [2008, 2021]
+
+  # Japan's Business Manager status (経営・管理) of April 2015, for founders who open a company or run one with at
+  # least five million yen of capital and an office; the largest group of holders is Chinese.
+  - id: japan_business_manager
+    to: japan
+    kind: work
+    ages: [25, 70]
+    weight: 0.8
+    when: "wealth >= 55"
+    label: "Lập công ty để xin tư cách kinh doanh ở Nhật"
+    needs: "Cần vốn lập công ty (Tài sản từ 55, khoảng năm triệu yên), có văn phòng và kế hoạch kinh doanh. Không đòi tiếng Nhật giỏi; Hiềm nghi cao thì khó."
+    text: "Một văn phòng hành chính thư sĩ ở Tokyo nhận lo hồ sơ cho bạn: đăng ký công ty, thuê một văn phòng nhỏ, lập kế hoạch kinh doanh để xin tư cách quản lý doanh nghiệp. Bạn gom vốn và giấy tờ gửi sang."
+    from:
+      china: [2015]
+      vietnam: [2015]
+      india: [2015]
+
 # Flow index (0-1, rough) of migrants from an origin to a destination, by the first year of each span; the latest
 # span that has begun holds. A relative weight between pairs, not a count. Sources: UN DESA International Migrant
 # Stock 2020 (origin x destination, 1990-2020) for the recent spans; for earlier ones the national histories of each

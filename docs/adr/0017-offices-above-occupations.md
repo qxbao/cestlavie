@@ -97,3 +97,13 @@ A browser check found a new American mayor at Power 1, and every Office fed Powe
 a President no faster than a mayor. `rules.growth` is now applied times the rung (the first Office 1, the seventh 7),
 and `rules.enter` (Power 4, Renown 2) once on taking a higher Office, times its rung. Keeping the Occupation beside the
 Office stays as decided above (its pay is replaced). `make balance-gates` is due.
+
+## Addendum (2026-11-30): age limits on bids, the Politburo, skipping rungs
+
+A playtest of five ambitions found a 76-year-old buying a district chair that retires at 65 and a would-be General
+Secretary stuck behind the presidency. An Office the Life is already too old to hold is never offered, and the
+requirement rows go quiet past the age. A crossing may now join two Offices of the same track when it skips at least
+one rung upward (the loader refuses a sideways or downward one): the Vietnamese and Chinese ladders gain
+`politburo` ("Ủy viên Bộ Chính trị") between the ministers and the heads of government, reached from a province's
+party secretary or the Defence Minister, and the Politburo (and a Prime Minister) may bid for the party head
+directly, as Đỗ Mười, Lê Khả Phiêu and Nguyễn Phú Trọng did by different posts.
