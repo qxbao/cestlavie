@@ -3,6 +3,7 @@ package content
 import (
 	"errors"
 	"fmt"
+	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -19,6 +20,35 @@ const (
 	MinGateOptions  = 2        // a chosen Rebirth Gate offers 2–3 options
 	MaxGateOptions  = 3
 )
+
+// The rarities of an Imprint (ADR 0033), easiest first: the harder an Imprint is to get, the stronger it may be.
+const (
+	RarityCommon    = "common"
+	RarityRare      = "rare"
+	RarityLegendary = "legendary"
+)
+
+// ImprintRarities lists the rarities, easiest first.
+var ImprintRarities = []string{RarityCommon, RarityRare, RarityLegendary}
+
+// ImprintCap is the most an Imprint of a rarity may do, each as an absolute value: Skill growth per Skill, Heat,
+// mortality and income in percent; Yearly the sum of its yearly stat points; Start each birth stat; Skills each
+// birth Skill; Money the birth money; Weights each card weight; Lives how many Lives it lasts.
+type ImprintCap struct {
+	Growth, Heat, Mortality, Income, Yearly, Start, Skills, Weights, Lives int
+	Money                                                                  float64
+}
+
+// ImprintCaps are the effect budgets of each rarity (decided with the user 2026-12-01): a common Imprint passes
+// lightly, a legendary one may reshape a Life.
+var ImprintCaps = map[string]ImprintCap{
+	RarityCommon:    {Growth: 25, Heat: 25, Mortality: 10, Income: 10, Yearly: 0, Start: 8, Skills: 5, Weights: 60, Lives: 1, Money: 0.5},
+	RarityRare:      {Growth: 60, Heat: 50, Mortality: 25, Income: 30, Yearly: 1, Start: 15, Skills: 10, Weights: 150, Lives: 2, Money: 1},
+	RarityLegendary: {Growth: 150, Heat: 100, Mortality: 50, Income: 80, Yearly: 3, Start: 40, Skills: 20, Weights: 300, Lives: 3, Money: 3},
+}
+
+// SummitKeys are the fixed keys of the `summit` map (ADR 0033); an Occupation id is the other kind of key.
+var SummitKeys = []string{TrackPolitics, TrackArmy, WayCoup, "billion"}
 
 // ImprintKinds are the moods of an Imprint: some are negative and some mixed.
 var ImprintKinds = []string{"positive", "negative", "mixed"}
@@ -324,12 +354,15 @@ type Realm struct {
 
 // Imprint is what an Afterlife leaves on a Soul: it lasts Lives Lives, then fades.
 type Imprint struct {
-	ID    string  `yaml:"id"`
-	Name  string  `yaml:"name"`
-	Text  string  `yaml:"text"`
-	Kind  string  `yaml:"kind"`
-	Lives int     `yaml:"lives"`
-	Start Effects `yaml:"start"` // Life effects at birth
+	ID   string `yaml:"id"`
+	Name string `yaml:"name"`
+	Text string `yaml:"text"`
+	Kind string `yaml:"kind"`
+	// Rarity (common, rare or legendary) is how hard the Imprint is to get; it caps how strong its effects may be
+	// (ImprintCaps, ADR 0033).
+	Rarity string  `yaml:"rarity"`
+	Lives  int     `yaml:"lives"`
+	Start  Effects `yaml:"start"` // Life effects at birth
 	// Skills are Skill deltas at birth.
 	Skills map[string]int `yaml:"skills"`
 	// WipeMemory empties the shared past-life memory stat when the Imprint is gained.
@@ -515,6 +548,11 @@ func (b *Bundle) checkImprintLines(add func(file string, err error)) {
 				if e := b.Event(id); e == nil || len(e.Realms) > 0 {
 					add("afterlife/", fmt.Errorf("imprint %q: line %q: %q is not a Life event", i.ID, l.ID, id))
 				}
+			}
+		}
+		for _, m := range summitRef.FindAllStringSubmatch(i.Earn, -1) { // after the Occupations are loaded
+			if !slices.Contains(SummitKeys, m[1]) && len(b.Occupations) > 0 && b.Occupation(m[1]) == nil { // a catalogue without Occupations cannot say
+				add("afterlife/", fmt.Errorf("imprint %q: earn reads summit.%s, which is neither %v nor an Occupation", i.ID, m[1], SummitKeys))
 			}
 		}
 	}
@@ -727,6 +765,48 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 	}
 }
 
+// checkImprintRarity holds the Imprint's effects to the budget of its rarity (ADR 0033).
+func (b *Bundle) checkImprintRarity(i *Imprint, f func(format string, args ...any)) {
+	c, ok := ImprintCaps[i.Rarity]
+	if !ok {
+		f("rarity %q must be one of %v", i.Rarity, ImprintRarities)
+		return
+	}
+	over := func(what string, v, limit int) {
+		if v > limit || -v > limit {
+			f("%s %d is beyond what a %s Imprint may do (%d)", what, v, i.Rarity, limit)
+		}
+	}
+	for _, k := range sortedKeysOf(i.SkillGrowth) {
+		over("skill_growth."+k, i.SkillGrowth[k], c.Growth)
+	}
+	over("heat", i.Heat, c.Heat)
+	over("mortality", i.Mortality, c.Mortality)
+	over("income", i.Income, c.Income)
+	yearly := 0
+	for _, v := range i.Yearly {
+		yearly += max(v, -v)
+	}
+	over("yearly (sum)", yearly, c.Yearly)
+	for _, k := range sortedKeysOf(i.Start.Stats) {
+		over("start."+k, i.Start.Stats[k], c.Start)
+	}
+	if i.Start.Money > c.Money || -i.Start.Money > c.Money {
+		f("start.money %g is beyond what a %s Imprint may do (%g)", i.Start.Money, i.Rarity, c.Money)
+	}
+	for _, k := range sortedKeysOf(i.Skills) {
+		over("skills."+k, i.Skills[k], c.Skills)
+	}
+	for _, k := range sortedKeysOf(i.CardWeights) {
+		over("card_weights."+k, i.CardWeights[k], c.Weights)
+	}
+	if i.Lives <= MaxImprintLives { // beyond it the Lives range already failed
+		over("lives", i.Lives, c.Lives)
+	}
+}
+
+var summitRef = regexp.MustCompile(`summit\.([a-z_]+)`)
+
 func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 	f := func(format string, args ...any) {
 		bad(fmt.Errorf("imprint %q: "+format, append([]any{i.ID}, args...)...))
@@ -748,6 +828,7 @@ func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 			f("start: unknown stat %q", s)
 		}
 	}
+	b.checkImprintRarity(i, f)
 	for s := range i.Skills {
 		if !slices.Contains(Skills, s) {
 			f("skills: unknown skill %q", s)

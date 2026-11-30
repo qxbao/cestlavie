@@ -683,6 +683,7 @@ message ImprintView {
   string from = 7;   // where it was gained: a Realm's name; empty when the Soul started with it
   int32 life_no = 8; // the Life whose Afterlife gave it, or that earned it (0 = the Soul started with it)
   bool earned = 9;   // a Life earned it while alive (ADR 0030)
+  string rarity = 10; // common | rare | legendary (ADR 0033)
 }
 
 // ImprintNotice is the toast of something the account meets for the first time (ADR 0030).
@@ -693,6 +694,7 @@ message ImprintNotice {
   string imprint_name = 4; // for a line: the name of the Imprint that opened it
   string mood = 5;         // for an Imprint: positive | negative | mixed
   bool pending = 6;        // an Imprint earned in the Life being played: it acts from the next Life
+  string rarity = 7;       // for an Imprint: common | rare | legendary (ADR 0033)
 }
 
 // ImprintEffect is one thing an Imprint does; the client words it with its own names.
@@ -798,6 +800,7 @@ message ImprintBookEntry {
   string text = 8;     // empty until met
   repeated ImprintEffect effects = 9; // empty until met
   repeated HiddenLine lines = 10;     // the Hidden lines it opens (ADR 0030); empty until met
+  string rarity = 11; // common | rare | legendary (ADR 0033), shown before it is met
 }
 
 // HiddenLine is a Hidden line of a met Imprint in the Imprint Book: its name once the account opened it, "" before.

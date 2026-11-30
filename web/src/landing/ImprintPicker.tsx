@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ImprintBookEntry } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
-import { ImprintDetail, KIND_STYLE } from "../play/panels";
+import { ImprintDetail, KIND_STYLE, RarityBadge } from "../play/panels";
 import { Icon } from "../ui/icons";
 
 /** The starting-Imprint choice of Tùy chọn (ADR 0022): one button naming the choice, which opens an inventory of the
@@ -59,6 +59,7 @@ export function ImprintPicker({ imprints, value, onChange }: {
                   <Icon name="imprints" className="imprint-tile-icon" />
                   <span className="imprint-tile-name">{im.name}</span>
                   <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>{label(vi.afterlife.kinds, im.kind)}</span>
+                  <RarityBadge rarity={im.rarity} />
                 </button>
               </li>
             ))}

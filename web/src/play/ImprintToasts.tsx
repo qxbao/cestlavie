@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import type { ImprintNotice } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
 import { Icon } from "../ui/icons";
-import { KIND_STYLE } from "./panels";
+import { KIND_STYLE, RarityBadge } from "./panels";
 
 const showMs = 6_500;
 
@@ -40,6 +40,7 @@ export function ImprintToasts({ notices }: { notices: readonly ImprintNotice[] |
           {!line && shown.mood && (
             <span className={`ml-2 rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[shown.mood] ?? ""}`}>{label(vi.afterlife.kinds, shown.mood)}</span>
           )}
+          {!line && <RarityBadge rarity={shown.rarity} className="ml-2" />}
         </span>
         <span className="imprint-toast-sub">{line ? t.lineOf(shown.imprintName) : shown.pending ? t.pending : t.held}</span>
       </span>

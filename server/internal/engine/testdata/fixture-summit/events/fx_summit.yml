@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# Fixture of ADR 0033 (TestSummitOutlastsTheFall): a Life is put at the top rank of an Occupation at 20 and sent
+# away from it at 21, so the Imprint that reads `summit` must remember a height the Life no longer stands on.
+- id: fx_summit_top
+  status: draft
+  title: "Lên đỉnh"
+  text: "Bạn được giao chỉ huy."
+  when: 'age == 20'
+  salience: passage
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận lệnh."
+      join: { occupation: army_service, rank: lead }
+- id: fx_summit_fall
+  status: draft
+  title: "Rời chức"
+  text: "Bạn bị cho thôi việc."
+  when: 'age == 21 && occupation == "army_service"'
+  salience: passage
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn về nhà."
+      employment: dismiss

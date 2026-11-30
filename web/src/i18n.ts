@@ -495,6 +495,8 @@ export const vi = {
     crossingScene: "Cảnh dương gian",
     crossingYear: "Năm",
     kinds: { positive: "Tốt", negative: "Xấu", mixed: "Lẫn lộn" },
+    // How hard an Imprint is to get (ADR 0033): the harder, the stronger.
+    rarities: { common: "Thường gặp", rare: "Hiếm", legendary: "Huyền thoại" },
   },
   cycle: {
     soul: "Linh hồn",

@@ -8,9 +8,10 @@ imprints:
     name: Hồn trường thọ
     text: Bạn từng sống qua trăm tuổi. Thân xác mới mang theo sức bền của một kiếp dài, nhưng cũng mang cả nỗi mỏi mệt của người đã thấy quá nhiều cuộc chia ly.
     kind: mixed
+    rarity: rare
     hint: Sống qua trăm tuổi.
     earn: "age >= 100"
-    mortality: -35
+    mortality: -25
     yearly: { health: 1 }
     quests:
       - id: iq_day_reunion
@@ -42,11 +43,12 @@ imprints:
               - { id: "bind", label: "Hẹn tìm lại nhau ở kiếp sau", text: "Bạn siết chặt tay họ. Một sợi chỉ mảnh bỗng quấn quanh cổ tay bạn, ấm áp mà bền chắc.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: bond_renewed }
               - { id: "let", label: "Buông tay, mỗi người một đường", text: "Bạn mỉm cười buông tay. Có những cuộc tương phùng chỉ cần một lần là đủ.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
     lives: 2
-    start: { health: 15, happiness: -8 }
+    start: { health: 12, happiness: -6 }
   - id: fallen_soldier
     name: Hồn tử sĩ
     text: Bạn đã ngã xuống nơi chiến trận. Tiếng súng vẫn vọng trong giấc ngủ, đôi tay vẫn nhớ cách cầm vũ khí, và đâu đó những người đồng đội cũ vẫn chờ bạn.
     kind: mixed
+    rarity: rare
     hint: Tử trận.
     earn: "death_cause in ['battle', 'war']"
     card_weights: { "pursuit:military": 80, "scene:rifle": 60 }
@@ -59,12 +61,13 @@ imprints:
         cards: [line_comrade_1, line_comrade_2, line_comrade_3, line_comrade_4]
     lives: 2
     start: { health: 10, happiness: -10 }
-    skills: { combat: 12 }
+    skills: { combat: 10 }
     pickable: false
   - id: unavenged
     name: Mối hận chưa tan
     text: Bạn chết dưới tay người khác. Mối hận ấy chưa tan, khiến bạn đa nghi, lặng lẽ và nhạy bén với mọi mối nguy.
     kind: mixed
+    rarity: rare
     hint: Bị kẻ khác sát hại.
     earn: "death_cause == 'homicide'"
     skill_growth: { stealth: 50, deception: 30 }
@@ -77,6 +80,7 @@ imprints:
     name: Hồn dưới lưỡi đao
     text: Bạn từng bị hành quyết. Hồn bạn nhớ mãi giây phút ấy, nên kiếp này bạn chẳng còn sợ cường quyền, cũng chẳng dễ tin luật pháp.
     kind: mixed
+    rarity: rare
     hint: Bị hành quyết.
     earn: "death_cause == 'execution'"
     skill_growth: { persuasion: 40 }
@@ -88,6 +92,7 @@ imprints:
     name: Án oan
     text: Bạn từng mang án oan. Kiếp này bạn có một giọng nói khiến người khác phải nghe, và chẳng thể làm ngơ trước bất công.
     kind: mixed
+    rarity: rare
     hint: Bị kết án oan.
     earn: "facts.wrongly_convicted"
     lines:
@@ -103,17 +108,19 @@ imprints:
     name: Dấu song sắt
     text: Những năm sau song sắt dạy bạn cách sống sót, đi không tiếng động, nhìn người qua ánh mắt. Bóng dáng ấy cũng khiến kẻ có quyền chú ý tới bạn.
     kind: mixed
+    rarity: common
     hint: Ra tù sau khi mãn hạn.
     earn: "facts.served_time"
-    skill_growth: { stealth: 60, deception: 40 }
-    heat: 50
-    lives: 2
-    start: { relations: -8 }
-    skills: { stealth: 8 }
+    skill_growth: { stealth: 25, deception: 20 }
+    heat: 25
+    lives: 1
+    start: { relations: -6 }
+    skills: { stealth: 4 }
   - id: old_wounds
     name: Vết đạn cũ
     text: Bạn đã sống sót qua một cuộc chiến. Thân thể mới vẫn biết đau theo mỗi trận gió, nhưng không gì làm bạn run tay được nữa.
     kind: mixed
+    rarity: rare
     hint: Đi qua chiến tranh rồi trở về.
     earn: "facts.war_veteran"
     skill_growth: { combat: 40 }
@@ -126,35 +133,37 @@ imprints:
     name: Sao phú quý
     text: Bạn từng giàu nứt đố đổ vách. Kiếp này tiền bạc như vẫn nhận ra chủ cũ, đi đâu cũng tìm về tay bạn.
     kind: positive
+    rarity: rare
     hint: Lìa đời khi đứng vào hàng giàu nhất xứ.
     earn: "wealth >= 95"
-    income: 60
-    skill_growth: { commerce: 50 }
+    income: 30
+    skill_growth: { commerce: 40 }
     lines:
       - id: buried_treasure
         name: Kho báu tiền kiếp
         hint: Lìa đời giàu có, rồi nhớ lại chỗ mình từng chôn của.
         cards: [line_treasure_1, line_treasure_2, line_treasure_3]
     lives: 1
-    start: { money: 2 }
+    start: { money: 1 }
     skills: { commerce: 8 }
   - id: humble_hands
     name: Đôi tay lam lũ
     text: Bạn từng sống cả đời trong nghèo khó. Bàn tay ấy học được mọi nghề, và lòng bạn biết bằng lòng với những gì mình có.
     kind: positive
+    rarity: common
     hint: Sống quá bốn mươi tuổi mà vẫn nghèo đến cùng.
     earn: "wealth <= 5 && age >= 40"
-    skill_growth: { craft: 70 }
-    yearly: { happiness: 1 }
-    lives: 2
-    skills: { craft: 10 }
+    skill_growth: { craft: 25 }
+    lives: 1
+    skills: { craft: 5 }
   - id: seal_of_office
     name: Ấn tín
-    text: Bạn từng ngồi ở chỗ cao nhất của một nền cai trị. Kiếp này người ta vẫn bất giác cúi đầu trước bạn, và cũng có kẻ bất giác muốn kéo bạn xuống.
+    text: Bạn từng nhắm mắt khi ấn tín còn trong tay. Kiếp này người ta vẫn bất giác cúi đầu trước bạn, và cũng có kẻ bất giác muốn kéo bạn xuống.
     kind: mixed
-    hint: Lìa đời khi đang giữ chức cao nhất.
-    earn: "office.top"
-    skill_growth: { persuasion: 60 }
+    rarity: rare
+    hint: Lìa đời khi còn đang tại chức.
+    earn: "office.rank >= 1"
+    skill_growth: { persuasion: 40 }
     heat: 30
     quests:
       - id: iq_summoned_court
@@ -186,12 +195,13 @@ imprints:
               - { id: "apologize", label: "Xin lỗi người ấy", text: "Bạn cúi đầu trước một linh hồn nhỏ bé. Người ấy khẽ gật, gánh nặng trên vai bạn bỗng nhẹ bẫng.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 } }
               - { id: "decree", label: "Ban lệnh bồi thường rồi lui", text: "Bạn ra lệnh bồi thường theo đúng thể thức. Việc xong, chẳng ai nói thêm lời nào.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
     lives: 2
-    start: { power: 15, relations: -6 }
+    start: { power: 10, relations: -6 }
     pickable: false
   - id: full_house
     name: Tứ đại đồng đường
     text: Bạn từng sống tới ngày con cháu đầy nhà. Hơi ấm ấy theo bạn sang kiếp mới, khiến người ta dễ thương mến bạn.
     kind: positive
+    rarity: rare
     hint: Sống tới bảy mươi tuổi với bốn người con khôn lớn.
     earn: "age >= 70 && grown_children >= 4"
     yearly: { relations: 1 }
@@ -201,10 +211,11 @@ imprints:
     name: Kinh luân đầy bụng
     text: Bạn từng là người hiểu biết bậc nhất. Chữ nghĩa kiếp trước còn đọng lại, nên kiếp này đọc gì bạn cũng nhớ, học gì cũng nhanh.
     kind: positive
+    rarity: rare
     hint: Lìa đời khi học vấn đã cao hiếm có.
     earn: "knowledge >= 90"
     card_weights: { "pursuit:study": 50, "scene:desk": 40 }
-    skill_growth: { scholarship: 80 }
+    skill_growth: { scholarship: 60 }
     lives: 2
     start: { knowledge: 15 }
     skills: { scholarship: 10 }
@@ -212,10 +223,11 @@ imprints:
     name: Tâm đạo
     text: Bạn từng sống trọn đời với đức tin. Lòng bạn vẫn yên như mặt nước giữa những ngày bão tố.
     kind: positive
+    rarity: rare
     hint: Lìa đời với một lòng mộ đạo hiếm có.
     earn: "devotion >= 90"
     card_weights: { "pursuit:monk": 60, "pursuit:faith": 60, "scene:altar": 40 }
-    skill_growth: { spirituality: 80 }
+    skill_growth: { spirituality: 60 }
     yearly: { happiness: 1 }
     quests:
       - id: iq_far_bell
@@ -253,12 +265,13 @@ imprints:
     name: Ấn hắc đạo
     text: Bạn từng nắm cả một vùng tối dưới tay. Kiếp này giới giang hồ vẫn nhận ra mùi quen, còn luật pháp vẫn nhớ mặt kẻ cũ.
     kind: mixed
+    rarity: rare
     hint: Lìa đời khi thế lực ngầm đã lớn mạnh.
     earn: "underworld >= 80"
     card_weights: { "pursuit:gang": 80, "pursuit:trafficker": 50, "scene:gambling_table": 40 }
     skill_growth: { deception: 60, stealth: 60 }
-    heat: 60
-    income: 40
+    heat: 50
+    income: 30
     quests:
       - id: iq_blood_debt
         name: Món nợ máu
@@ -297,36 +310,38 @@ imprints:
     name: Người xa xứ
     text: Bạn từng bỏ quê ra đi. Kiếp này bạn học tiếng lạ thật nhanh, ở đâu cũng sống được, nhưng chẳng nơi nào thật sự là nhà.
     kind: mixed
+    rarity: common
     hint: Rời quê đi lập nghiệp nơi xứ người.
     earn: "facts.migrated"
-    skill_growth: { persuasion: 40, commerce: 40 }
-    yearly: { happiness: -1 }
-    lives: 2
-    start: { knowledge: 8 }
+    skill_growth: { persuasion: 25, commerce: 25 }
+    lives: 1
+    start: { knowledge: 5 }
   - id: cut_short
     name: Kiếp dở dang
     text: Kiếp trước bạn ra đi khi còn quá nhỏ. Hồn bạn quay lại vội vàng, khao khát sống cho trọn những gì chưa kịp sống.
     kind: mixed
+    rarity: common
     hint: Mất khi chưa tới mười lăm tuổi.
     earn: "age < 15 && death_cause != 'perinatal'"
-    mortality: -20
-    yearly: { happiness: 1 }
+    mortality: -10
     lives: 1
-    start: { health: 10, knowledge: -6 }
+    start: { health: 6, knowledge: -4 }
 
   # Rewards of Hidden lines: given only by a line's last card or an Afterlife quest answer.
   - id: bond_renewed
     name: Nhân duyên nối lại
     text: Bạn đã tìm lại được người thân của kiếp trước. Sợi dây ấy còn đó, nên ở đâu bạn cũng gặp người tốt với mình.
     kind: positive
+    rarity: rare
     hint: Đi trọn tuyến ẩn "Người xưa".
-    yearly: { relations: 2 }
+    yearly: { relations: 1 }
     lives: 2
     start: { relations: 12, happiness: 8 }
   - id: oath_fulfilled
     name: Lời thề đã trọn
     text: Lời thề từ kiếp xa xưa cuối cùng đã thành. Gánh nặng ấy hóa thành sự sáng suốt và lòng thanh thản.
     kind: positive
+    rarity: rare
     hint: Đi trọn tuyến ẩn "Lời thề dang dở".
     skill_growth: { scholarship: 60, persuasion: 30 }
     yearly: { happiness: 1 }
@@ -336,6 +351,7 @@ imprints:
     name: Đồng đội đã yên
     text: Bạn đã đưa đồng đội cũ về với đất. Giấc ngủ của bạn không còn tiếng súng, và lòng gan dạ ấy giờ thành sự che chở cho người khác.
     kind: positive
+    rarity: rare
     hint: Đi trọn tuyến ẩn "Đồng đội cũ".
     skill_growth: { combat: 30, persuasion: 30 }
     mortality: -15
@@ -345,17 +361,19 @@ imprints:
     name: Mắt nhìn thấu
     text: Ký ức về một thế giới đã mất giúp bạn đoán trước nhiều điều. Bạn biết lúc nào nên đi, lúc nào nên dừng, nhưng hiếm ai hiểu được bạn.
     kind: mixed
+    rarity: legendary
     hint: Đi trọn tuyến ẩn "Thế giới đã mất".
     card_weights: { anomaly: 120 }
-    income: 30
-    mortality: -15
+    income: 50
+    mortality: -25
     yearly: { relations: -1 }
     lives: 2
-    start: { knowledge: 12 }
+    start: { knowledge: 20 }
   - id: tempered_will
     name: Ý chí đã tôi
     text: Cơn giận cũ đã được tôi thành thép. Bạn mạnh mẽ mà điềm tĩnh, ra đòn đúng lúc và biết dừng đúng lúc.
     kind: positive
+    rarity: rare
     hint: Đi trọn tuyến ẩn "Võ đạo".
     temperament: calm
     skill_growth: { combat: 50, spirituality: 30 }

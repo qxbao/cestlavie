@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Api } from "../api";
 import { label, vi } from "../i18n";
-import { ImprintDetail, KIND_STYLE } from "../play/panels";
+import { ImprintDetail, KIND_STYLE, RarityBadge } from "../play/panels";
 import { Icon } from "../ui/icons";
 
 /** The Imprint Book query, shared by the book and the starting-Imprint choice (ADR 0022). */
@@ -38,6 +38,7 @@ export function ImprintBook({ api }: { api: Api }) {
               <p>
                 <span className="font-semibold">{im.name}</span>{" "}
                 <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>{label(vi.afterlife.kinds, im.kind)}</span>{" "}
+                <RarityBadge rarity={im.rarity} />{" "}
                 <span className="text-xs text-fg-2">{vi.afterlife.imprintLasts(im.lives)}</span>
               </p>
               {im.met ? <ImprintDetail text={im.text} effects={im.effects} /> : <p className="text-xs text-fg-2">{t.unmet}</p>}

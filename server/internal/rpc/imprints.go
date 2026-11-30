@@ -110,7 +110,7 @@ func (s *Service) recordBook(ctx context.Context, account uuid.UUID, sl *engine.
 			continue
 		}
 		if im := c.Afterlife.Imprint(id); im != nil {
-			out = append(out, &pb.ImprintNotice{Kind: "imprint", Id: id, Name: im.Name, Mood: im.Kind, Pending: slices.Contains(pending, id)})
+			out = append(out, &pb.ImprintNotice{Kind: "imprint", Id: id, Name: im.Name, Mood: im.Kind, Rarity: im.Rarity, Pending: slices.Contains(pending, id)})
 			continue
 		}
 		for _, im := range c.Afterlife.Imprints {
@@ -132,7 +132,7 @@ func (s *Service) GetImprintBook(ctx context.Context, _ *connect.Request[pb.GetI
 	}
 	out := &pb.GetImprintBookResponse{}
 	for _, im := range s.c.Afterlife.Imprints {
-		e := &pb.ImprintBookEntry{Id: im.ID, Name: im.Name, Kind: im.Kind, Lives: int32(im.Lives), Hint: im.Hint,
+		e := &pb.ImprintBookEntry{Id: im.ID, Name: im.Name, Kind: im.Kind, Rarity: im.Rarity, Lives: int32(im.Lives), Hint: im.Hint,
 			Met: slices.Contains(met, im.ID), Pickable: im.CanPick()}
 		if e.Met {
 			e.Text, e.Effects = im.Text, imprintEffects(s.c, im)

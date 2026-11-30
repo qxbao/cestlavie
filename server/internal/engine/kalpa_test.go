@@ -31,7 +31,7 @@ func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *cont
 			dir, base := path.Split(name)
 			switch {
 			case dir != "events/":
-			case base == "anomalies.yml", base == "debt.yml", base == "emigration.yml", base == "emigration_life.yml", base == "business.yml", base == "love_family.yml", base == "love_family_ext.yml", base == "illness.yml", base == "late_life.yml", base == "assisted_dying.yml", base == "business_arc_b.yml", base == "emigration_arc_b.yml", base == "work_arc_b.yml", base == "adult_education.yml", base == "gang_ops.yml", base == "office_party.yml", base == "path_monk.yml", base == "faith.yml", base == "prison.yml", base == "imprint_lines.yml", base == "homeward.yml": // the spends, illness arcs and the debt prison answer plan their cards; the shipped Imprints name the Hidden line cards
+			case base == "anomalies.yml", base == "debt.yml", base == "emigration.yml", base == "emigration_life.yml", base == "business.yml", base == "love_family.yml", base == "love_family_ext.yml", base == "illness.yml", base == "late_life.yml", base == "assisted_dying.yml", base == "business_arc_b.yml", base == "emigration_arc_b.yml", base == "work_arc_b.yml", base == "adult_education.yml", base == "gang_ops.yml", base == "office_party.yml", base == "path_monk.yml", base == "faith.yml", base == "prison.yml", base == "imprint_lines.yml", base == "imprint_lines_summits.yml", base == "homeward.yml": // the spends, illness arcs and the debt prison answer plan their cards; the shipped Imprints name the Hidden line cards
 			default:
 				drop = append(drop, name)
 			}

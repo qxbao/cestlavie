@@ -705,6 +705,7 @@ spend_groups:
   - {id: hobbies, title: "Sở thích", text: "Chọn một sở thích để theo đuổi. Mỗi lần tập thêm, sở thích lên một bậc."}
   - {id: gang_ops, title: "Việc giang hồ", text: "Những việc của người sống ngoài vòng pháp luật: tiền đến nhanh, Hiềm nghi cũng tăng nhanh."}
   - {id: cool_heat, title: "Hạ Hiềm nghi", text: "Khi nhiều con mắt đã đổ dồn về phía bạn, tiền và sự kín đáo giúp bạn tránh một cuộc khám xét."}
+  - {id: imprint_gifts, title: "Dấu ấn kiếp trước", text: "Những việc chỉ người mang một Dấu ấn từ kiếp trước mới làm được."}
 
 # A spend with `auto_every` can be switched on in "Lối sống > Tự động": it then repeats on its own while the
 # savings stay several times its price. `group` and `variant` fold rows into one row with a pill per variant.
@@ -1632,6 +1633,81 @@ spends:
     max_per_year: 1
     plan: { event: love_divorce_hearing, in_years: 1 }
     confirm: true
+  # Hidden rows of ADR 0033: each is shown only to a Soul carrying the Imprint named first in its `when`.
+  - id: imprint_quan_khi_call
+    title: "Gọi lại những người cũ tin phục"
+    text: "Bạn nhắn một lời tới mấy người chưa từng gặp, vậy mà họ tới đủ, cúi đầu như đã quen việc nghe lệnh bạn từ lâu."
+    hint: "Tốn một khoản tiền chiêu đãi; Quyền lực và Quan hệ tăng."
+    status: draft
+    scene: [desk, hearth]
+    when: 'imprint.quan_khi && age >= 18 && !in_prison && !in_service && (office.rank >= 1 || pursuit in ["civil", "corrupt"])'
+    price: 0.15
+    max_per_year: 1
+    effects: {power: 2, relations: 2}
+    group: imprint_gifts
+    variant: "gọi người cũ"
+  - id: imprint_tuong_hon_drill
+    title: "Luyện binh và đọc lại binh pháp"
+    text: "Bạn dựng sa bàn bằng đất và đá, xếp trận như đã xếp cả ngàn lần. Người xem đứng nghiêm lúc nào không hay."
+    hint: "Quyền lực và Thanh danh tăng."
+    status: draft
+    scene: [rifle, day]
+    when: 'imprint.tuong_hon && age >= 18 && !in_prison && !in_service && (pursuit == "military" || office.track == "army")'
+    price: 0.06
+    max_per_year: 1
+    effects: {power: 2, renown: 1}
+    group: imprint_gifts
+    variant: "luyện binh"
+  - id: imprint_cu_phu_deal
+    title: "Đánh hơi một món hời"
+    text: "Bạn đi một vòng chợ búa, nghe vài câu chuyện phiếm, rồi chọn đúng một mối để xuống tiền, như thể đã biết trước kết cục."
+    hint: "Bỏ ra một khoản vốn nhỏ, thu về nhiều hơn một chút."
+    status: draft
+    scene: [market, ledger]
+    when: 'imprint.cu_phu && age >= 18 && !in_prison && !in_service && wealth >= 20'
+    price: 0.1
+    max_per_year: 1
+    effects: {money: 0.16}
+    group: imprint_gifts
+    variant: "đánh hơi món hời"
+  - id: imprint_kieu_hung_brothers
+    title: "Gọi lại anh em giang hồ cũ"
+    text: "Bạn ghé một quán quen, gọi đúng tên mấy người. Họ nhìn bạn rất lâu rồi rót rượu, không ai hỏi vì sao bạn biết."
+    hint: "Mạng lưới ngầm và Hiềm nghi cùng tăng."
+    status: draft
+    scene: [night, gambling_table]
+    when: 'imprint.kieu_hung && age >= 18 && !in_prison && !in_service && underworld < 70'
+    price: 0.05
+    max_per_year: 1
+    effects: {underworld: 3, heat: 3}
+    dark: true
+    risk: medium
+    group: imprint_gifts
+    variant: "gọi anh em cũ"
+  - id: imprint_van_tinh_manuscript
+    title: "Chép lại bản thảo từ giấc mơ"
+    text: "Đêm nào bạn cũng mơ thấy những trang chữ dài. Sáng ra bạn ngồi chép lại, và chữ cứ tuôn như đã nằm sẵn trong đầu."
+    hint: "Tri thức và Thanh danh tăng."
+    status: draft
+    scene: [desk, night]
+    when: 'imprint.van_tinh && age >= 18 && !in_prison && !in_service'
+    price: 0.03
+    max_per_year: 1
+    effects: {knowledge: 2, renown: 1}
+    group: imprint_gifts
+    variant: "chép bản thảo"
+  - id: imprint_y_thanh_remedy
+    title: "Chữa bệnh cho người nghèo bằng bài thuốc cũ"
+    text: "Bạn bốc một thang thuốc mà chưa ai dạy, rồi mang tới tận nhà người ốm không có tiền mua. Họ khỏi bệnh và nhớ ơn bạn lâu."
+    hint: "Tốn một ít tiền thuốc; Quan hệ và Thanh danh tăng."
+    status: draft
+    scene: [village, hearth]
+    when: 'imprint.y_thanh && age >= 18 && !in_prison && !in_service'
+    price: 0.03
+    max_per_year: 1
+    effects: {relations: 2, renown: 1}
+    group: imprint_gifts
+    variant: "chữa người nghèo"
 
 hobbies:
   - {id: reading, title: "Đọc sách", max_level: 5}

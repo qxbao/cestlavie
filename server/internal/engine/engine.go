@@ -179,9 +179,10 @@ type Year struct {
 
 // Life is a running Life.
 type Life struct {
-	imprintFx       imprintFx // what the Imprints the Soul carries do through the Life (imprints.go)
-	earned          []string  // Imprints the Life earned by its cards, for the next Life (ADR 0030)
-	rec             *[]Year   // the Soul's trace of played years, when it keeps one
+	imprintFx       imprintFx       // what the Imprints the Soul carries do through the Life (imprints.go)
+	earned          []string        // Imprints the Life earned by its cards, for the next Life (ADR 0030)
+	summits         map[string]bool // the heights reached at least once (summit.go, ADR 0033)
+	rec             *[]Year         // the Soul's trace of played years, when it keeps one
 	c               *content.Bundle
 	deathCause      string
 	deathLine       string

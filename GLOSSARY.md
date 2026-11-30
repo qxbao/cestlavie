@@ -58,6 +58,14 @@ _Avoid_: codex, collection
 A quest line only a Soul bearing a given Imprint can meet: a chain of Life cards, or an Afterlife quest line; the Imprint Book shows it as "???" until it opens (ADR 0030).
 _Avoid_: secret quest, side quest
 
+**Rarity** (Độ hiếm):
+How hard an Imprint is to get: common, rare or legendary; it caps how strong the Imprint may be (ADR 0033).
+_Avoid_: tier, level, grade
+
+**Summit** (Đỉnh cao):
+A height a Life has reached at least once, kept after it falls from it: the top of an Office track, power seized in a Coup, a billion-dollar Venture, the top rank of an Occupation; hard-route Imprints are earned by it (ADR 0033).
+_Avoid_: achievement, peak (reserved for an Afterlife Role's highest rank)
+
 **Imprint notice** (Thông báo dấu ấn):
 The toast shown when an account meets an Imprint or opens a Hidden line for the first time.
 _Avoid_: achievement, trophy

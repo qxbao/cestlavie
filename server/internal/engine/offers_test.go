@@ -8,6 +8,7 @@ import (
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 // A Soul that declines every rebirth Offer is asked again on the Realm's schedule and then has the Gate forced on it
@@ -191,5 +192,39 @@ func TestImprintEarnedInALifeOpensAHiddenQuest(t *testing.T) {
 	}
 	if !reflect.DeepEqual(replayed.Imprints(), d.s.Imprints()) {
 		t.Fatalf("a replay rebuilds the same Imprints: %+v vs %+v", replayed.Imprints(), d.s.Imprints())
+	}
+}
+
+// A height reached once is kept after the Life falls from it (ADR 0033): a Life put at the top rank of the army at
+// 20 and dismissed at 21 still earns, when it ends, the Imprint whose `earn` reads `summit.army_service`.
+func TestSummitOutlastsTheFall(t *testing.T) {
+	t.Parallel()
+	c := fixtureBundle(t, sandboxFiles(t), os.DirFS("testdata/fixture"), os.DirFS("testdata/sample-afterlife"), os.DirFS("testdata/fixture-summit"))
+	birth := engine.Birth{Year: 1990, Territory: "vietnam_south"}
+	held := func(s *engine.Soul) bool {
+		return slices.ContainsFunc(s.Imprints(), func(h engine.HeldImprint) bool { return h.ID == "fx_summit" })
+	}
+	toJudgment := func(seed uint64) *engine.Soul {
+		s, err := engine.StartSoul(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i := 0; i < 2000 && s.Stage() == engine.StageLife; i++ {
+			if p := s.Pending(); p != nil {
+				if _, err := s.Choose(p.Choices[0].ID); err != nil {
+					t.Fatal(err)
+				}
+				continue
+			}
+			s.Advance()
+		}
+		return s
+	}
+	seed, ok := seedsearch.First(1, 200, func(seed uint64) bool { return toJudgment(seed).Life().Age() >= 22 })
+	if !ok {
+		t.Fatal("no Life in the seed range lived past 21")
+	}
+	if s := toJudgment(seed); !held(s) {
+		t.Fatalf("seed %d: the Life that once led the army did not earn fx_summit: %+v", seed, s.Imprints())
 	}
 }

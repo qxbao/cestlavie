@@ -139,6 +139,10 @@ type Env struct {
 	// Office is the Office the Life holds (ADR 0017): office.id, office.track, office.rank (1-based, 0 without one),
 	// office.top, office.way and office.years.
 	Office OfficeEnv `expr:"office"`
+	// Summit holds the heights the Life has reached at least once (ADR 0033): `summit.politics` and `summit.army` (the
+	// top rung of that Office track), `summit.coup` (an Office seized by a Coup), `summit.billion` (a Venture valued at
+	// a billion constant dollars) and `summit.<occupation>` (its top rank).
+	Summit map[string]bool `expr:"summit"`
 	// Abroad is true while the Life lives outside its Territory of birth.
 	Abroad bool `expr:"abroad"`
 	// Homesickness (ADR 0032, homesick.yml), all zero while the Life lives in its Territory of birth: Homesick is the

@@ -763,7 +763,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
-		v.ArrivingImprint = &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(im.Lives)}
+		v.ArrivingImprint = &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Rarity: im.Rarity, Left: int32(im.Lives)}
 	}
 	pursuits := l.Pursuits()
 	if a := sl.Afterlife(); a != nil {
@@ -828,12 +828,12 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	}
 	for _, h := range sl.Imprints() {
 		im := sl.Content().Afterlife.Imprint(h.ID)
-		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(h.Left),
+		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Rarity: im.Rarity, Left: int32(h.Left),
 			Effects: imprintEffects(sl.Content(), im), From: h.From, LifeNo: int32(h.Life), Earned: h.Earned})
 	}
 	for _, id := range sl.PendingImprints() { // earned, acting from the next Life (ADR 0030)
 		im := sl.Content().Afterlife.Imprint(id)
-		v.PendingImprints = append(v.PendingImprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind,
+		v.PendingImprints = append(v.PendingImprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Rarity: im.Rarity,
 			Left: int32(im.Lives), Effects: imprintEffects(sl.Content(), im), LifeNo: int32(sl.Lives()), Earned: true})
 	}
 	switch sl.Stage() { // the scenes between stages are answered with Choose; event cards come with the years

@@ -126,6 +126,7 @@ func TestLint(t *testing.T) {
 		{"derived Wealth effect", "", "effect-wealth", "unknown stat \"wealth\""},
 		{"event with a scene tag outside the vocabulary", "", "scene-unknown-tag", "unknown scene tag \"no_such_tag\""},
 		{"Imprint lasts too many Lives", "", "imprint-bad-lives", "lives 5 is outside [1,3]"},
+		{"common Imprint beyond its budget", "", "imprint-over-rarity", "mortality -40 is beyond what a common Imprint may do (10)"},
 		{"Realm of an unknown Cosmology", "", "realm-unknown-cosmology", "unknown cosmology \"nowhere\""},
 		{"Afterlife Money crosses Cosmologies", "", "money-cross-cosmology", "spending option \"invalid_guide\": target must be a Realm this Realm makes an Offer to"},
 		{"Realm Offer leads to an unknown Realm", "", "realm-travel-unknown", "move to \"nowhere\": must lead to another Realm of the same Cosmology"},

@@ -73,6 +73,7 @@ func main() {
 	future := flag.Bool("future", false, "print only the World Line report: scenario draw rates and Souls reaching the End")
 	probe := flag.Int("probe", 0, "print only the probe report (exam give-up, retirement, 1954 migration, fade of kin, Christian circle_2 reach) with this many cases (random births or Souls) per item")
 	ventures := flag.Int("ventures", 0, "print only the Venture report (ADR 0021): how many of this many sampled founders build a billion-dollar Venture")
+	imprints := flag.Int("imprints", 0, "print only the Imprint report (ADR 0033): how many of this many random Souls gain each Imprint in their first cycle")
 	offices := flag.Int("offices", 0, "print only the Office report (ADR 0017): how far this many sampled people on the civil, military and corrupt paths climb")
 	flag.Parse()
 	dir := "../content"
@@ -103,6 +104,10 @@ func main() {
 	}
 	if *offices > 0 {
 		printOffices(b, *offices, *seed)
+		return
+	}
+	if *imprints > 0 {
+		printImprints(b, *imprints, *seed)
 		return
 	}
 	if *probe > 0 {
@@ -375,6 +380,23 @@ func printVentures(b *content.Bundle, n int, seed uint64) {
 	if len(r.Peaks) > 0 {
 		at := func(q float64) float64 { return r.Peaks[min(len(r.Peaks)-1, int(q*float64(len(r.Peaks))))] }
 		fmt.Printf("peak valuation (constant $): P50 %.0f, P90 %.0f, P99 %.0f, max %.0f\n", at(0.5), at(0.9), at(0.99), r.Peaks[len(r.Peaks)-1])
+	}
+}
+
+// printImprints writes how often each Imprint is gained in a first cycle under random play, rarest first, beside the
+// rarity its content declares (ADR 0033).
+func printImprints(b *content.Bundle, n int, seed uint64) {
+	start := time.Now()
+	r, err := balance.ImprintSimulate(b, n, seed)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	fmt.Printf("== imprints: %d random Souls, first cycle (%.0fs)\n", r.Souls, time.Since(start).Seconds())
+	ims := slices.Clone(b.Afterlife.Imprints)
+	slices.SortStableFunc(ims, func(x, y *content.Imprint) int { return r.Gained[x.ID] - r.Gained[y.ID] })
+	for _, im := range ims {
+		fmt.Printf("%-22s %-10s %6d  %7.3f%%\n", im.ID, im.Rarity, r.Gained[im.ID], 100*float64(r.Gained[im.ID])/float64(max(1, r.Souls)))
 	}
 }
 

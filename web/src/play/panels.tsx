@@ -66,6 +66,22 @@ export const KIND_STYLE: Record<string, string> = {
   mixed: "bg-yellow-900 text-yellow-200",
 };
 
+/** The rarity of an Imprint (ADR 0033): how hard it is to get, and so how strong it may be. */
+export const RARITY_STYLE: Record<string, string> = {
+  common: "border border-line text-fg-2",
+  rare: "bg-sky-900 text-sky-200",
+  legendary: "bg-amber-700 text-amber-100",
+};
+
+export function RarityBadge({ rarity, className = "" }: { rarity?: string; className?: string }) {
+  if (!rarity) return null;
+  return (
+    <span className={`rounded px-1.5 py-0.5 text-xs ${RARITY_STYLE[rarity] ?? ""} ${className}`} data-rarity={rarity}>
+      {label(vi.afterlife.rarities, rarity)}
+    </span>
+  );
+}
+
 export function ImprintList({ imprints, pending = [] }: { imprints: ImprintView[]; pending?: ImprintView[] }) {
   if (imprints.length === 0 && pending.length === 0) return null;
   return (
@@ -79,7 +95,8 @@ export function ImprintList({ imprints, pending = [] }: { imprints: ImprintView[
                 <span className="font-medium">{im.name}</span>{" "}
                 <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
                   {label(vi.afterlife.kinds, im.kind)}
-                </span>
+                </span>{" "}
+                <RarityBadge rarity={im.rarity} />
                 <span className="block text-xs text-fg-2">
                   {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
                 </span>
@@ -96,7 +113,8 @@ export function ImprintList({ imprints, pending = [] }: { imprints: ImprintView[
                 <span className="font-medium">{im.name}</span>{" "}
                 <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
                   {label(vi.afterlife.kinds, im.kind)}
-                </span>
+                </span>{" "}
+                <RarityBadge rarity={im.rarity} />
                 <span className="block text-xs text-fg-2">{vi.afterlife.imprintPending}</span>
               </summary>
               <ImprintDetail text={im.text} effects={im.effects} origin={vi.afterlife.imprintEarned(im.lifeNo)} />

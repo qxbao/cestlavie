@@ -5145,6 +5145,7 @@ type ImprintView struct {
 	From          string                 `protobuf:"bytes,7,opt,name=from,proto3" json:"from,omitempty"`                    // where it was gained: a Realm's name; empty when the Soul started with it
 	LifeNo        int32                  `protobuf:"varint,8,opt,name=life_no,json=lifeNo,proto3" json:"life_no,omitempty"` // the Life whose Afterlife gave it, or that earned it (0 = the Soul started with it)
 	Earned        bool                   `protobuf:"varint,9,opt,name=earned,proto3" json:"earned,omitempty"`               // a Life earned it while alive (ADR 0030)
+	Rarity        string                 `protobuf:"bytes,10,opt,name=rarity,proto3" json:"rarity,omitempty"`               // common | rare | legendary (ADR 0033)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5242,6 +5243,13 @@ func (x *ImprintView) GetEarned() bool {
 	return false
 }
 
+func (x *ImprintView) GetRarity() string {
+	if x != nil {
+		return x.Rarity
+	}
+	return ""
+}
+
 // ImprintNotice is the toast of something the account meets for the first time (ADR 0030).
 type ImprintNotice struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -5251,6 +5259,7 @@ type ImprintNotice struct {
 	ImprintName   string                 `protobuf:"bytes,4,opt,name=imprint_name,json=imprintName,proto3" json:"imprint_name,omitempty"` // for a line: the name of the Imprint that opened it
 	Mood          string                 `protobuf:"bytes,5,opt,name=mood,proto3" json:"mood,omitempty"`                                  // for an Imprint: positive | negative | mixed
 	Pending       bool                   `protobuf:"varint,6,opt,name=pending,proto3" json:"pending,omitempty"`                           // an Imprint earned in the Life being played: it acts from the next Life
+	Rarity        string                 `protobuf:"bytes,7,opt,name=rarity,proto3" json:"rarity,omitempty"`                              // for an Imprint: common | rare | legendary (ADR 0033)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5325,6 +5334,13 @@ func (x *ImprintNotice) GetPending() bool {
 		return x.Pending
 	}
 	return false
+}
+
+func (x *ImprintNotice) GetRarity() string {
+	if x != nil {
+		return x.Rarity
+	}
+	return ""
 }
 
 // ImprintEffect is one thing an Imprint does; the client words it with its own names.
@@ -6389,6 +6405,7 @@ type ImprintBookEntry struct {
 	Text          string                 `protobuf:"bytes,8,opt,name=text,proto3" json:"text,omitempty"`          // empty until met
 	Effects       []*ImprintEffect       `protobuf:"bytes,9,rep,name=effects,proto3" json:"effects,omitempty"`    // empty until met
 	Lines         []*HiddenLine          `protobuf:"bytes,10,rep,name=lines,proto3" json:"lines,omitempty"`       // the Hidden lines it opens (ADR 0030); empty until met
+	Rarity        string                 `protobuf:"bytes,11,opt,name=rarity,proto3" json:"rarity,omitempty"`     // common | rare | legendary (ADR 0033), shown before it is met
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6491,6 +6508,13 @@ func (x *ImprintBookEntry) GetLines() []*HiddenLine {
 		return x.Lines
 	}
 	return nil
+}
+
+func (x *ImprintBookEntry) GetRarity() string {
+	if x != nil {
+		return x.Rarity
+	}
+	return ""
 }
 
 // HiddenLine is a Hidden line of a met Imprint in the Imprint Book: its name once the account opened it, "" before.
@@ -10108,7 +10132,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\bGateView\x12\x16\n" +
 	"\x06forced\x18\x01 \x01(\bR\x06forced\x122\n" +
 	"\aoptions\x18\x02 \x03(\v2\x18.cestlavie.v1.GateOptionR\aoptions\x12\x14\n" +
-	"\x05grade\x18\x03 \x01(\tR\x05grade\"\xe9\x01\n" +
+	"\x05grade\x18\x03 \x01(\tR\x05grade\"\x81\x02\n" +
 	"\vImprintView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -10118,14 +10142,17 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\aeffects\x18\x06 \x03(\v2\x1b.cestlavie.v1.ImprintEffectR\aeffects\x12\x12\n" +
 	"\x04from\x18\a \x01(\tR\x04from\x12\x17\n" +
 	"\alife_no\x18\b \x01(\x05R\x06lifeNo\x12\x16\n" +
-	"\x06earned\x18\t \x01(\bR\x06earned\"\x98\x01\n" +
+	"\x06earned\x18\t \x01(\bR\x06earned\x12\x16\n" +
+	"\x06rarity\x18\n" +
+	" \x01(\tR\x06rarity\"\xb0\x01\n" +
 	"\rImprintNotice\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12!\n" +
 	"\fimprint_name\x18\x04 \x01(\tR\vimprintName\x12\x12\n" +
 	"\x04mood\x18\x05 \x01(\tR\x04mood\x12\x18\n" +
-	"\apending\x18\x06 \x01(\bR\apending\"K\n" +
+	"\apending\x18\x06 \x01(\bR\apending\x12\x16\n" +
+	"\x06rarity\x18\a \x01(\tR\x06rarity\"K\n" +
 	"\rImprintEffect\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x10\n" +
 	"\x03key\x18\x02 \x01(\tR\x03key\x12\x14\n" +
@@ -10193,7 +10220,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x06realms\x18\x03 \x03(\v2\x18.cestlavie.v1.CycleCountR\x06realms\"\x17\n" +
 	"\x15GetImprintBookRequest\"T\n" +
 	"\x16GetImprintBookResponse\x12:\n" +
-	"\bimprints\x18\x01 \x03(\v2\x1e.cestlavie.v1.ImprintBookEntryR\bimprints\"\x9d\x02\n" +
+	"\bimprints\x18\x01 \x03(\v2\x1e.cestlavie.v1.ImprintBookEntryR\bimprints\"\xb5\x02\n" +
 	"\x10ImprintBookEntry\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -10205,7 +10232,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04text\x18\b \x01(\tR\x04text\x125\n" +
 	"\aeffects\x18\t \x03(\v2\x1b.cestlavie.v1.ImprintEffectR\aeffects\x12.\n" +
 	"\x05lines\x18\n" +
-	" \x03(\v2\x18.cestlavie.v1.HiddenLineR\x05lines\"j\n" +
+	" \x03(\v2\x18.cestlavie.v1.HiddenLineR\x05lines\x12\x16\n" +
+	"\x06rarity\x18\v \x01(\tR\x06rarity\"j\n" +
 	"\n" +
 	"HiddenLine\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +

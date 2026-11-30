@@ -6,6 +6,7 @@ imprints:
     name: Hồn vỡ
     text: Hồn bạn từng vỡ một lần. Ký ức tiền kiếp tan sạch, thân thể sinh ra cũng yếu ớt.
     kind: negative
+    rarity: legendary
     hint: Chết lần thứ hai ở Hậu kiếp.
     pickable: false
     mortality: 30
@@ -16,6 +17,7 @@ imprints:
     name: Vết hằn khổ đau
     text: Những tháng ngày chịu khổ vẫn hằn trong lòng bạn, kiếp nào cũng vậy.
     kind: negative
+    rarity: rare
     hint: Đầu thai từ một tầng địa ngục, hoặc bị lật đổ khỏi ngai ở cõi sau.
     mortality: 10
     yearly: { happiness: -1 }
@@ -25,21 +27,23 @@ imprints:
     name: Lời thề cũ
     text: Lời thề từ kiếp trước thúc bạn dốc sức học hành, nhưng cũng đè nặng trong lòng.
     kind: mixed
+    rarity: common
     hint: Chọn đầu thai vào nhà khoa bảng ở Cửa luân hồi của Thập Điện.
     card_weights: { "pursuit:study": 60, "scene:desk": 40 }
-    skill_growth: { scholarship: 60 }
+    skill_growth: { scholarship: 25 }
     lines:
       - id: unfinished_oath
         name: Lời thề dang dở
         hint: Mang Lời thề cũ vào đời, rồi đi tìm điều mình đã hứa.
         cards: [line_oath_1, line_oath_2, line_oath_3, line_oath_4]
-    lives: 2
-    start: { knowledge: 15, happiness: -10 }
-    skills: { scholarship: 12 }
+    lives: 1
+    start: { knowledge: 8, happiness: -5 }
+    skills: { scholarship: 5 }
   - id: blessing
     name: Phúc ấm
     text: Phúc đức từ cõi cũ vẫn che chở cho bạn.
     kind: positive
+    rarity: common
     hint: Đầu thai từ cõi tổ tiên hay Vườn Địa Đàng, hoặc chọn một mái nhà nhân hậu ở Cửa luân hồi.
     gate_options:
       - id: blessing_home
@@ -48,28 +52,29 @@ imprints:
         years: [1990, 2025]
         territories: [vietnam_north]
         start: { happiness: -2 }
-    mortality: -25
-    income: 20
-    yearly: { health: 1 }
-    lives: 2
-    start: { health: 12, relations: 10 }
+    mortality: -10
+    income: 10
+    lives: 1
+    start: { health: 8, relations: 6 }
   - id: unquenched_memory
     name: Ký ức không nguôi
     text: Bạn đã không uống canh Mạnh Bà. Những gương mặt cũ vẫn theo bạn qua kiếp mới, vừa là chỗ nương tựa vừa là nỗi day dứt.
     kind: mixed
+    rarity: common
     hint: Từ chối bát canh của Mạnh Bà bên cầu Nại Hà.
-    card_weights: { anomaly: 200 }
+    card_weights: { anomaly: 60 }
     lines:
       - id: old_faces
         name: Người xưa
         hint: Không uống canh Mạnh Bà, rồi đi tìm những gương mặt cũ.
         cards: [line_kin_1, line_kin_2, line_kin_3, line_kin_4]
-    lives: 2
-    start: { knowledge: 10, happiness: -12 }
+    lives: 1
+    start: { knowledge: 6, happiness: -6 }
   - id: hungry_gnaw
     name: Cơn đói cũ
     text: Cơn đói cõi ngạ quỷ vẫn âm ỉ gặm nhấm. Mâm cơm đầy trước mặt mà bạn vẫn chẳng thấy no.
     kind: negative
+    rarity: rare
     hint: Đầu thai từ cõi ngạ quỷ.
     card_weights: { "scene:famine": 80 }
     mortality: 10
@@ -112,9 +117,10 @@ imprints:
     name: Chiến ý
     text: Tiếng trống trận cõi A-tu-la vẫn dội trong huyết quản. Bạn mạnh mẽ hơn, nhưng cũng dễ nổi nóng.
     kind: mixed
+    rarity: rare
     hint: Đầu thai từ cõi A-tu-la hoặc Patala.
     card_weights: { "pursuit:military": 70, "scene:rifle": 50 }
-    skill_growth: { combat: 80 }
+    skill_growth: { combat: 60 }
     heat: 40
     lines:
       - id: way_of_arms
@@ -123,21 +129,23 @@ imprints:
         cards: [line_fury_1, line_fury_2, line_fury_3, line_fury_4]
     lives: 2
     start: { health: 8, relations: -12 }
-    skills: { combat: 12 }
+    skills: { combat: 10 }
   - id: animal_instinct
     name: Bản năng loài vật
     text: Kiếp thú để lại cho bạn bản năng nhạy bén, nhưng đầu óc có phần chậm chạp.
     kind: mixed
+    rarity: common
     hint: Đầu thai sau một kiếp súc sinh.
     card_weights: { "scene:village": 20 }
-    skill_growth: { stealth: 60 }
-    mortality: -10
+    skill_growth: { stealth: 25 }
+    mortality: -8
     lives: 1
-    start: { health: 10, knowledge: -8 }
+    start: { health: 6, knowledge: -5 }
   - id: heavenly_grace
     name: Thiên ân
     text: Ánh sáng Thiên Đình vẫn còn vương lại; người đời dễ mến bạn mà chẳng hiểu vì sao.
     kind: positive
+    rarity: rare
     hint: Đầu thai từ Thiên Đình, Jannah hoặc Svarga.
     card_weights: { "pursuit:healer": 50 }
     skill_growth: { persuasion: 50 }
@@ -148,34 +156,36 @@ imprints:
     name: Oan khuất
     text: Rời cõi tạm quá sớm hoặc quá oan, nỗi ấm ức ấy theo bạn sang kiếp mới, hóa thành một thứ nghị lực lạ lùng.
     kind: mixed
+    rarity: common
     hint: Chết oan rồi đầu thai từ Uổng Tử Thành hay Pretaloka.
-    mortality: -10
-    skill_growth: { persuasion: 30 }
-    lives: 2
-    start: { happiness: -8, health: 10 }
+    mortality: -8
+    skill_growth: { persuasion: 20 }
+    lives: 1
+    start: { happiness: -5, health: 6 }
   - id: homesick
     name: Nỗi nhớ quê
     text: Từng đứng trên Vọng Hương Đài ngóng về nhà, bạn mang theo nỗi nhớ ấy sang kiếp mới, biết trân trọng người bên cạnh hơn.
     kind: mixed
+    rarity: common
     hint: Lên Vọng Hương Đài nhìn về quê nhà rồi đầu thai từ đó.
     temperament: steadfast
-    yearly: { relations: 1 }
-    lives: 2
-    start: { relations: 12, happiness: -5 }
+    lives: 1
+    start: { relations: 8, happiness: -3 }
 
   # Given only by crossing the Kalpa at the End of the Three Worlds (phase 5b): rare, never drawn at a Rebirth Gate.
   - id: kalpa_crosser
     name: Kẻ vượt đại kiếp
     text: Bạn đã bước qua ngày ba cõi sụp đổ để sang một vòng thế giới mới. Ký ức về thế giới đã mất vẫn bám theo, khiến bạn thấu hiểu hơn người đồng trang lứa nhưng cũng thêm lẻ loi.
     kind: mixed
+    rarity: legendary
     hint: Bước qua ngày Diệt vong tam giới để sang một Đại kiếp mới.
     card_weights: { anomaly: 100 }
     pickable: false
-    skill_growth: { scholarship: 40 }
+    skill_growth: { scholarship: 80, spirituality: 60 }
     lines:
       - id: lost_world
         name: Thế giới đã mất
         hint: Vượt qua một Đại kiếp, rồi lần theo ký ức về thế giới cũ.
         cards: [line_kalpa_1, line_kalpa_2, line_kalpa_3, line_kalpa_4]
     lives: 3
-    start: { knowledge: 15, happiness: -8 }
+    start: { knowledge: 20, happiness: -8 }
