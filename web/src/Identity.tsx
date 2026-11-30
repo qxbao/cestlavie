@@ -85,7 +85,9 @@ export function LifeIdentity({ identity, portrait, birth, residence, work, faith
   const stage = degrees || facts?.find((fact) => fact.id === "edu")?.label || "";
   const education = stage && fieldLabel ? `${stage} · ${fieldLabel}` : stage;
   const shownFacts = (facts ?? []).filter((fact) => fact.id !== "edu" && fact.id !== "field");
-  const job = work?.occupationName || (work?.retired ? vi.work.retired : "");
+  const job = work?.occupationName
+    ? (work.retired ? vi.work.retiredFrom(work.occupationName) : work.occupationName)
+    : work?.retired ? vi.work.retired : "";
   const rows: [string, ReactNode][] = ([
     [f.sex, label(vi.identity.sexes, identity.sex)],
     birth ? [f.born, play.identity.bornAt(birth.place, birth.year)] : undefined,

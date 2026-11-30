@@ -15,7 +15,7 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
   return (
     <section aria-label={v.occupation} className="sub-block text-sm">
       <h3 className="mb-1 font-semibold">{v.occupation}</h3>
-      <p>{work.occupationName || (work.retired ? v.retired : v.none)}</p>
+      <p>{work.occupationName ? (work.retired ? v.retiredFrom(work.occupationName) : work.occupationName) : work.retired ? v.retired : v.none}</p>
       {work.rankName && (
         <dl className="flex flex-wrap gap-x-2">
           <dt className="text-fg-2">{v.rank}</dt><dd>{work.rankName}</dd>

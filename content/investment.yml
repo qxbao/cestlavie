@@ -711,7 +711,7 @@ spends:
     hint: "Năm sau, nhà chùa có thể nhận bạn ở lại học việc."
     status: reviewed
     scene: [altar, day]
-    when: '(pursuit == "monk" || secondary == "monk") && !facts.temple_novice && age >= 16 && !in_prison && !in_service'
+    when: '(pursuit == "monk" || secondary == "monk") && !facts.temple_novice && age >= 16 && !in_prison && !facts.in_service'
     price: 0.01
     max_per_year: 1
     effects: {devotion: 1}
@@ -722,7 +722,7 @@ spends:
     hint: "Năm sau sẽ có dịp làm lễ quy y."
     status: reviewed
     scene: [altar]
-    when: 'faith != "buddhist" && age >= 16 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "india"] && !in_prison && !in_service'
+    when: 'faith != "buddhist" && age >= 16 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "india"] && !in_prison && !facts.in_service'
     price: 0.01
     max_per_year: 1
     plan: {event: conversion_buddhist, in_years: 1}
@@ -745,7 +745,7 @@ spends:
     hint: "Hiềm nghi giảm mạnh, nhưng đây cũng là một lần đưa hối lộ."
     status: reviewed
     scene: [night, envelope]
-    when: 'heat >= 10 && age >= 18 && !in_prison && !in_service'
+    when: 'heat >= 10 && age >= 18 && !in_prison && !facts.in_service'
     price: 0.08
     max_per_year: 1
     effects: {heat: -10}
@@ -760,7 +760,7 @@ spends:
     hint: "Hiềm nghi giảm, nhưng anh em bên ngoài cũng nhạt dần với bạn."
     status: reviewed
     scene: [village, night]
-    when: 'heat >= 10 && age >= 18 && !in_prison && !in_service'
+    when: 'heat >= 10 && age >= 18 && !in_prison && !facts.in_service'
     price: 0.03
     max_per_year: 1
     effects: {heat: -6, underworld: -2, happiness: -2}
@@ -811,6 +811,7 @@ spends:
     price: 0
     max_per_year: 1
     plan: {event: civil_exam, in_years: 1}
+  # A career soldier (army_service, env in_service) courts and marries; only a conscript (the fact) cannot.
   - id: seek_partner_friends
     title: "Nhờ bạn bè giới thiệu"
     text: "Bạn năng ra ngoài hơn và ngỏ ý với vài người bạn: có ai hợp thì giới thiệu giúp."
@@ -819,7 +820,7 @@ spends:
     scene: [hearth]
     # Mirrors love_meet_friends one year on (the card it plans): up to 40, outside an arranged-marriage setting unless the
     # Life refused a match, and not on the gang, corrupt or con paths.
-    when: 'age >= 18 && age <= 39 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && pursuit not in ["gang", "corrupt", "con"] && !in_prison && !in_service && alive.friend > 0 && (!((territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year < 1959 || (residence == "rural" && year < 1974))) || (territory == "china" && (year < 1949 || (residence == "rural" && year < 1954))) || (territory == "india" && year < 1974) || (territory == "russia" && year < 1916)) || facts.refused_match)'
+    when: 'age >= 18 && age <= 39 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && pursuit not in ["gang", "corrupt", "con"] && !in_prison && !facts.in_service && alive.friend > 0 && (!((territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year < 1959 || (residence == "rural" && year < 1974))) || (territory == "china" && (year < 1949 || (residence == "rural" && year < 1954))) || (territory == "india" && year < 1974) || (territory == "russia" && year < 1916)) || facts.refused_match)'
     price: 0.02
     max_per_year: 1
     plan: {event: love_meet_friends, in_years: 1}
@@ -833,7 +834,7 @@ spends:
     scene: [hearth]
     # Mirrors love_arranged_matchmaker one year on (the card it plans): up to 32 and only where matches were still
     # arranged, so the fee never buys nothing.
-    when: 'age >= 18 && age <= 31 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && !in_prison && !in_service && !facts.refused_match && !facts.matchmade && ((territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year < 1959 || (residence == "rural" && year < 1974))) || (territory == "china" && (year < 1949 || (residence == "rural" && year < 1954))) || territory == "india" || (territory == "russia" && year < 1916))'
+    when: 'age >= 18 && age <= 31 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && !in_prison && !facts.in_service && !facts.refused_match && !facts.matchmade && ((territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year < 1959 || (residence == "rural" && year < 1974))) || (territory == "china" && (year < 1949 || (residence == "rural" && year < 1954))) || territory == "india" || (territory == "russia" && year < 1916))'
     price: 0.08
     max_per_year: 1
     plan: {event: love_arranged_matchmaker, in_years: 1}

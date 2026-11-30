@@ -97,8 +97,10 @@ type Lender struct {
 
 type Default struct {
 	DebtAnswer `yaml:",inline"`
-	ID         string          `yaml:"id"`
-	PayShare   float64         `yaml:"pay_share"` // fraction of the debt collected immediately, from available funds
+	ID         string  `yaml:"id"`
+	PayShare   float64 `yaml:"pay_share"` // fraction of the debt collected immediately, from available funds
+	// Seize takes every asset and business for the creditors before the cash (a seizure), as a bankruptcy does.
+	Seize      bool            `yaml:"seize"`
 	Collection *DebtCollection `yaml:"collection"`
 	Effects    map[string]int  `yaml:"effects"`
 	// Facts, Plan and Employment are the outcome hooks of a card (ADR 0012): the prison answer sets in_prison,
