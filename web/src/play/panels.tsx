@@ -198,6 +198,7 @@ export function FigureList({ roster, year, ageless = false }: { roster: Roster |
                 {f.twin ? ` · ${vi.figures.twin}` : ""}
                 {f.bestFriend ? ` · ${vi.figures.bestFriend}` : ""}
                 {f.alive && f.estranged ? ` · ${vi.figures.estranged}` : ""}
+                {f.alive && f.ill ? ` · ${vi.figures.ill}` : ""}
               </span>
             </span>
           </li>

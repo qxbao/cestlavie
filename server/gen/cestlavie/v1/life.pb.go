@@ -3159,6 +3159,7 @@ type Figure struct {
 	Sex                 string                 `protobuf:"bytes,18,opt,name=sex,proto3" json:"sex,omitempty"`                                  // "male" | "female"
 	KinLabel            string                 `protobuf:"bytes,19,opt,name=kin_label,json=kinLabel,proto3" json:"kin_label,omitempty"`        // a sibling's birth-order name, Northern style: "Anh cả", "Chị hai", "Em gái út" (ADR 0023)
 	Work                string                 `protobuf:"bytes,20,opt,name=work,proto3" json:"work,omitempty"`                                // the work the Figure holds now (Vietnamese): a rank name, "Nội trợ", "Đi học"…; empty for a small child
+	Ill                 bool                   `protobuf:"varint,21,opt,name=ill,proto3" json:"ill,omitempty"`                                 // in a last illness (figures.kin.illness): the panel says "ốm nặng"
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -3331,6 +3332,13 @@ func (x *Figure) GetWork() string {
 		return x.Work
 	}
 	return ""
+}
+
+func (x *Figure) GetIll() bool {
+	if x != nil {
+		return x.Ill
+	}
+	return false
 }
 
 // A Life fact the Life holds (ADR 0012): a flag shows its own label, a fact with a value the label of that value.
@@ -8623,7 +8631,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
 	"\x05state\x18\x03 \x01(\tR\x05state\x12\x16\n" +
 	"\x06played\x18\x04 \x03(\tR\x06played\x12\x18\n" +
-	"\acurrent\x18\x05 \x01(\tR\acurrent\"\xb3\x04\n" +
+	"\acurrent\x18\x05 \x01(\tR\acurrent\"\xc5\x04\n" +
 	"\x06Figure\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -8650,7 +8658,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"bestFriend\x12\x10\n" +
 	"\x03sex\x18\x12 \x01(\tR\x03sex\x12\x1b\n" +
 	"\tkin_label\x18\x13 \x01(\tR\bkinLabel\x12\x12\n" +
-	"\x04work\x18\x14 \x01(\tR\x04work\"F\n" +
+	"\x04work\x18\x14 \x01(\tR\x04work\x12\x10\n" +
+	"\x03ill\x18\x15 \x01(\bR\x03ill\"F\n" +
 	"\bLifeFact\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x14\n" +

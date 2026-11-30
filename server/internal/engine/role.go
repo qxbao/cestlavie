@@ -314,7 +314,8 @@ func (a *Afterlife) questCard(y *Year) bool {
 
 // mortalFigure picks the first Figure of the dead Life, among the roles the crossing meets, that is still
 // alive on the mortal clock: it aged as many years as the Afterlife has run and survived each of them by
-// its Territory's mortality tables. The Figure returned carries the age it has now.
+// its Territory's mortality tables, or until a last illness it had at the Life's death ends. The Figure returned
+// carries the age it has now.
 func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
 	for _, f := range a.death.figures {
 		if !f.Alive || !slices.Contains(cr.FigureRoles, f.Role) {
@@ -324,6 +325,9 @@ func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
 		for i := 1; i <= a.year && alive; i++ {
 			f.Age++
 			alive = a.rng.Float64() >= a.death.terr.At(a.death.year+i).Mortality.Q(f.Age)
+			if f.IllUntil > 0 { // a last illness begun in the Life ends when it was due
+				alive = a.death.year+i < f.IllUntil
+			}
 		}
 		if alive {
 			return &f

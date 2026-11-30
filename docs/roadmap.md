@@ -45,7 +45,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 
 **Tech debt** (noted 2026-11-30, gathered from every "open" line on this page; each item is one commit, small ones in-session; worked in this order)
 1. ✅ (ADR 0024) Answers are logged as `<choice>@<card>`; a replay stops at an answer whose card changed, so a moved Soul is cut there; older logs are annotated on the content they play when listed or opened.
-2. A Figure's last illness has no badge on the "Quan hệ" card (proto, web and a 1in8b deviation row) and is not followed after the Life's death; `make content-coverage` does not count `kin.ill` cards.
+2. ✅ A Figure in its last illness is marked "ốm nặng" on the "Quan hệ" card (proto `Figure.ill`, deviation row 56) and still dies in the year the illness set after the Life's death (lineage and crossings); `make content-coverage` already counted the `kin.ill` cards (the `kin` row: "ill 10").
 3. The Ten Courts Sentences catch arguing Souls in the Asura realm before the hells (Afterlife reform phase 1).
 4. Kin work (ADR 0023): a cohabiting partner does not share the purse; Figures draw only bright Occupations.
 5. Business: `business_offer` is a lottery and does not offer a closed owner's own trade again; no year-end money line (income against the change in net worth).
@@ -85,8 +85,6 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 **Final pass after wave 2**: done on 2026-11-29. The wording lint is clean, seed-pinned tests run on fixtures or seed search (ADR 0014), the balance retune landed (5b18cbaa, then the dark-path retune merged in 98aac2ad), defining history events reach every Life they touch (`salience: major`, 4258ac11), and the content-coverage skill covers the new systems (1e513b48).
 
 **Known limits (backlog, from wave 2; re-checked 2026-11-29)**
-- **Illness**
-  - A Figure's last illness (2026-11-30, `figures.kin.illness`) is not followed after the Life's own death: the lineage and crossings keep the plain yearly draw.
 - **Material world**
   - `material_item` in `tools/contentlint/wording.yml` (enforced) allows 58 unguarded cards (2026-11-29: the six "nhắn tin" cards reworded, ten Moments guarded with `home_has`, the remaining nine Moments read and kept; the 45 non-Moment entries were re-read on 2026-11-29: one guarded with `home_has.electricity`, one reworded, 43 kept because the item is a neighbour's, a shop's, a public booth's, a relative's, a purchase or an event everyone hears of).
 - **Late life**

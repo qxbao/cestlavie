@@ -80,7 +80,11 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 				q *= r.HauntedMortality
 			}
 		}
-		if ly.rng.Float64() < min(q, 1) {
+		dies := ly.rng.Float64() < min(q, 1) // drawn every year, ill or not, so the draws after it stay in step
+		if f.IllUntil > 0 {
+			dies = year >= f.IllUntil // a last illness begun in the Life ends when it was due
+		}
+		if dies {
 			f.Alive, ly.dirty = false, true
 			ly.news = append(ly.news, lineageNews{kind: "died", name: f.Name, blessing: f.Blessing})
 			if ly.children[f.ID] > 0 && (f.Money > 0 || len(f.InheritedBusinesses) > 0) {

@@ -811,7 +811,7 @@ func figuresPB(fs []engine.Figure) []*pb.Figure {
 			Attachment: int32(f.Attachment), Loyalty: int32(f.Loyalty), Blessing: int32(f.Blessing), Generation: int32(f.Generation),
 			Wealth: int32(f.Wealth), Money: f.Money, InheritedMoney: f.InheritedMoney, Apart: f.Apart,
 			Twin: f.Twin, Estranged: f.Estranged, BestFriend: f.BestOf != "",
-			Sex: f.Sex, KinLabel: f.KinLabel, Work: f.WorkLabel,
+			Sex: f.Sex, KinLabel: f.KinLabel, Work: f.WorkLabel, Ill: f.Alive && f.IllUntil > 0,
 		}
 		for _, business := range f.InheritedBusinesses {
 			figure.InheritedBusinesses = append(figure.InheritedBusinesses, businessPB(business, 0))

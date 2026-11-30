@@ -349,7 +349,7 @@ export const vi = {
       hobby: "Sở thích",
     },
   },
-  figures: { title: "Quan hệ", dead: "đã mất", loyalty: "Trung thành", attachment: "Gắn bó", age: "tuổi", twin: "sinh đôi", bestFriend: "bạn thân", estranged: "xa cách", oldFriends: (n: number) => `và ${n} người bạn cũ đã ít gặp` },
+  figures: { title: "Quan hệ", dead: "đã mất", loyalty: "Trung thành", attachment: "Gắn bó", age: "tuổi", twin: "sinh đôi", bestFriend: "bạn thân", estranged: "xa cách", ill: "ốm nặng", oldFriends: (n: number) => `và ${n} người bạn cũ đã ít gặp` },
   afterlife: {
     yearInRealm: "Năm thứ",
     imprintsTitle: "Dấu ấn",
