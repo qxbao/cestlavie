@@ -952,3 +952,46 @@
       bad: true
       text: "Mùa đó thời tiết xấu, vụ thu hoạch thiếu. Cả xóm chia nhau từng bữa cơm."
       effects: { money: -0.03, happiness: -2 }
+- id: abroad_first_year_korea_north
+  status: draft
+  title: "Chỗ ở dưới chân đồi"
+  text: "Những ngày đầu ở phía bắc bán đảo Triều Tiên, bạn học đường từ chỗ ở ra phố. Người ở nhà bên hay ngồi ngoài hiên, thấy bạn đi ngang thì gật đầu chào."
+  when: "false"
+  still: 'facts.migrated == "korea_north"'
+  scene: [korean_town]
+  weight: 1
+  choices:
+    - id: neighbors
+      label: "Qua chào người ở nhà bên"
+      outcomes:
+        - weight: 1
+          text: "Họ mời bạn ngồi lại một lát. Lúc ra về, bạn đã biết ở đầu phố có chỗ sửa giày."
+          effects: { relations: 2 }
+    - id: walk
+      label: "Tự đi một vòng cho quen đường"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ đường về nhờ một bức tường có gốc cây mọc sát bên. Hôm sau, nhìn thấy gốc cây ấy, bạn thở phào."
+          effects: { happiness: 1 }
+
+- id: abroad_first_year_korea_south
+  status: draft
+  title: "Tờ giấy ghi địa chỉ"
+  text: "Sang phía nam bán đảo Triều Tiên, bạn lúc nào cũng mang theo địa chỉ chỗ ở. Có lần đưa tờ giấy ra hỏi đường, bạn nhận ra bấy lâu mình đã đọc nhầm tên phố."
+  when: "false"
+  still: 'facts.migrated == "korea_south"'
+  scene: [korean_town]
+  weight: 1
+  choices:
+    - id: language
+      label: "Nhờ người quen sửa cách phát âm"
+      outcomes:
+        - weight: 1
+          text: "Hai người tập mãi một âm. Vài hôm sau, bạn hỏi đường mà không cần giở giấy ra."
+          skills: { scholarship: 2 }
+    - id: market
+      label: "Tập mua đồ ở quầy gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Người bán nhận ra bạn và chỉ sang chiếc rổ đựng thứ bạn hỏi. Lần này, bạn tự đếm được tiền thừa."
+          effects: { relations: 2 }
