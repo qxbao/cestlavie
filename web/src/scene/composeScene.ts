@@ -63,9 +63,26 @@ function people(p: Paint, picture: ScenePicture, feet: number, centre: number, t
   });
 }
 
+// The still frames last composed, by picture: a still frame is a pure function of its picture, and composing one at
+// 640×360 costs well over a hundred milliseconds, so a re-render, the landing's cross-fade or a test that draws the
+// same picture again takes the frame already made. Callers only read a frame (blit), never write it.
+const stills = new Map<string, IndexedFrame>();
+const STILLS_KEPT = 16;
+
 /** Compose a Picture into a palette-indexed 320×180 sơn mài frame. `t` (seconds) animates water, flames, smoke,
  *  weather, lanterns and birds; t = 0 is the still frame. Unknown names fall back to a neutral scene. */
 export function composeScene(picture: ScenePicture, t = 0): IndexedFrame {
+  if (t !== 0) return composeFrame(picture, t);
+  const key = JSON.stringify(picture);
+  const kept = stills.get(key);
+  if (kept) return kept;
+  const frame = composeFrame(picture, 0);
+  if (stills.size >= STILLS_KEPT) stills.delete(stills.keys().next().value as string);
+  stills.set(key, frame);
+  return frame;
+}
+
+function composeFrame(picture: ScenePicture, t: number): IndexedFrame {
   const p = new Paint();
   const afterlife = picture.kind === "afterlife";
   let family = afterlife ? realmFamily(picture.realm) ?? "shadow" : undefined;
