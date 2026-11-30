@@ -187,6 +187,19 @@ func (l *Life) chooseDebt(id string) (Entry, error) {
 				continue
 			}
 			e := Entry{EventID: event, Text: option.Text, Explanation: d.Why}
+			if option.Seize { // the holdings go first (2026-11-30 playtest: a seizure took only the cash and wiped the rest)
+				var assets, businesses []string
+				for _, a := range l.investment.assets {
+					assets = append(assets, a.def.ID)
+				}
+				for _, b := range l.investment.businesses {
+					businesses = append(businesses, b.ID)
+				}
+				pay := min(l.money.Debt, l.loseHoldings(assets, businesses))
+				l.money.Debt -= pay
+				l.money.NetWorth += pay
+				l.changeMoney(0)
+			}
 			payment := min(l.money.Savings, option.PayShare*l.money.Debt)
 			switch {
 			case option.Collection != nil:

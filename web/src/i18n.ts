@@ -338,6 +338,7 @@ export const vi = {
     office: "Chức vụ",
     none: "Chưa có nghề",
     retired: "Đã nghỉ hưu",
+    retiredFrom: (job: string) => `${job} (đã nghỉ hưu)`,
     offers: "Lời mời làm việc",
     search: "Tìm việc",
     searched: "Đã đi tìm năm nay",
