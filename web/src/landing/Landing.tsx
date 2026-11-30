@@ -58,6 +58,8 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [imprint, setImprint] = useState("");
   const book = useImprintBook(api);
+  // Today's Fate Lot: the same birth for every player (UTC day); the button names it before it is drawn.
+  const lot = useQuery({ queryKey: ["dailyLot"], queryFn: () => api.getDailyLot({}), retry: false, staleTime: 10 * 60_000 });
   const pickable = (book.data?.imprints ?? []).filter((im) => im.met && im.pickable);
 
   const all = souls.data?.souls ?? [];
@@ -101,6 +103,12 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
               {latest && !latest.outdated && (
                 <button type="button" className="btn btn-outline hero-more" disabled={busy} onClick={() => onResume(latest.lifeId)}>
                   <Icon name="resume" /><span className="hero-more-label">{landingText.continueLatest(latestName!)}</span>
+                </button>
+              )}
+              {lot.data && (
+                <button type="button" className="btn btn-outline hero-more" disabled={busy || full}
+                  title={landingText.lot.hint} onClick={() => onStart(name.trim(), { dailyLot: true })}>
+                  <Icon name="lot" /><span className="hero-more-label">{landingText.lot.button(lot.data.birthYear, lot.data.territoryName)}</span>
                 </button>
               )}
               <button type="button" className="btn btn-outline hero-more" aria-haspopup="dialog" aria-expanded={optionsOpen}

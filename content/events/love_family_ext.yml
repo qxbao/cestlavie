@@ -502,7 +502,7 @@
 # --- The affair arc ---------------------------------------------------------------------------------------------------
 
 - id: love_affair_cost
-  status: reviewed
+  status: draft
   title: "Cái giá của sự giấu giếm"
   text: "Những lời nói dối nhỏ bắt đầu dồn lại: một cuộc hẹn nói thành tăng ca, một khoản chi giấu đi, một cái tên phải đổi cho khỏi lộ. Giấu giếm một chuyện còn tốn sức hơn bạn nghĩ."
   when: "alive.spouse > 0 && facts.affair"
@@ -527,12 +527,14 @@
           partner: { bond: -5 }
           deeds: [infidelity]
           plan: { event: love_affair_exposed, in_years: 1 }
+          karma: { add: wronged_partner }
         - weight: 2
           text: "Bạn khéo léo hơn lần trước, và vài tháng trôi qua êm ả. Nhưng cái giá giấu giếm vẫn tăng đều, chỉ chờ một dịp bật ra."
           effects: { money: -0.08, happiness: -1 }
           partner: { bond: -4 }
           deeds: [infidelity]
           plan: { event: love_affair_exposed, in_years: 2 }
+          karma: { add: wronged_partner }
     - id: tell
       label: "Tự nói với người bạn đời"
       outcomes:
@@ -550,7 +552,7 @@
           facts: { clear: [affair] }
 
 - id: love_affair_exposed
-  status: reviewed
+  status: draft
   title: "Chuyện đã lộ"
   text: "Không còn giấu được nữa. Có người nói ra, hoặc chính người bạn đời tìm thấy. Căn nhà im bặt, đến mức nghe cả tiếng đồng hồ."
   when: "alive.spouse > 0 && facts.affair"
@@ -582,6 +584,7 @@
           effects: { happiness: -4, relations: -4 }
           partner: { bond: -30 }
           facts: { clear: [affair] }
+          karma: { add: wronged_partner }
     - id: let_go
       label: "Chấp nhận để người ấy ra đi"
       outcomes:
@@ -673,7 +676,7 @@
           kin: [{ role: child, bond: 2 }]
 
 - id: love_child_support
-  status: reviewed
+  status: draft
   title: "Tiền nuôi con"
   text: "Sau ly hôn, việc nuôi con vẫn còn đó. Người cũ nhắc đến khoản cấp dưỡng cho các con, mỗi đứa một phần, và bạn phải nói mình sẽ lo thế nào."
   when: "alive.child > 0 && facts.divorced && (facts.children_live_with == \"ex\" || facts.children_live_with == \"shared\")"
@@ -723,6 +726,7 @@
           kin: [{ role: child, bond: -4 }]
           odds:
             - { when: "alive.child < 3", mult: 0.000001, why: "mức cấp dưỡng tính theo số con" }
+          karma: { add: unpaid_debt }
     - id: none
       label: "Không trả được"
       outcomes:
@@ -731,6 +735,7 @@
           text: "Bạn không gửi được đồng nào. Người cũ không nói thêm, nhưng các con thì hiểu, và bạn thấy khoảng cách giữa mình với chúng rộng thêm."
           effects: { happiness: -2, relations: -2 }
           kin: [{ role: child, bond: -12 }]
+          karma: { add: abandoned_family }
 
 - id: love_child_support_asks
   status: reviewed

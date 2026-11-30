@@ -181,7 +181,7 @@ SELECT souls.id, $1::bigint, $2::integer, $3::text,
 FROM souls
 WHERE souls.id = $7 AND merged_into IS NULL AND (NOT guest_retired OR $8::boolean)
 FOR SHARE
-RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments
+RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments, lot_day
 `
 
 type CreateLifeParams struct {
@@ -223,6 +223,7 @@ func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, e
 		&i.ClosedAt,
 		&i.FirstLifeName,
 		&i.Moments,
+		&i.LotDay,
 	)
 	return i, err
 }
@@ -375,7 +376,7 @@ func (q *Queries) GetAccountSession(ctx context.Context, tokenHash string) (GetA
 }
 
 const getLife = `-- name: GetLife :one
-SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments FROM lives WHERE id = $1 AND soul_id = $2
+SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments, lot_day FROM lives WHERE id = $1 AND soul_id = $2
 `
 
 type GetLifeParams struct {
@@ -402,6 +403,7 @@ func (q *Queries) GetLife(ctx context.Context, arg GetLifeParams) (Life, error) 
 		&i.ClosedAt,
 		&i.FirstLifeName,
 		&i.Moments,
+		&i.LotDay,
 	)
 	return i, err
 }
@@ -467,7 +469,7 @@ func (q *Queries) GetOrCreateSoul(ctx context.Context, tokenHash string) (Soul, 
 }
 
 const getSharedSoul = `-- name: GetSharedSoul :one
-SELECT lives.id, lives.soul_id, lives.seed, lives.birth_year, lives.content_version, lives.choices, lives.status, lives.snapshot, lives.created_at, lives.updated_at, lives.territory, lives.chronicle, lives.closed_at, lives.first_life_name, lives.moments FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHERE key_hash = $1
+SELECT lives.id, lives.soul_id, lives.seed, lives.birth_year, lives.content_version, lives.choices, lives.status, lives.snapshot, lives.created_at, lives.updated_at, lives.territory, lives.chronicle, lives.closed_at, lives.first_life_name, lives.moments, lives.lot_day FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHERE key_hash = $1
 `
 
 func (q *Queries) GetSharedSoul(ctx context.Context, keyHash string) (Life, error) {
@@ -489,6 +491,7 @@ func (q *Queries) GetSharedSoul(ctx context.Context, keyHash string) (Life, erro
 		&i.ClosedAt,
 		&i.FirstLifeName,
 		&i.Moments,
+		&i.LotDay,
 	)
 	return i, err
 }
@@ -574,7 +577,7 @@ func (q *Queries) ListRunningKin(ctx context.Context, soulID uuid.UUID) ([]ListR
 }
 
 const listSouls = `-- name: ListSouls :many
-SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments FROM lives WHERE soul_id = $1 ORDER BY created_at, id
+SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments, lot_day FROM lives WHERE soul_id = $1 ORDER BY created_at, id
 `
 
 func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, error) {
@@ -602,6 +605,7 @@ func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, erro
 			&i.ClosedAt,
 			&i.FirstLifeName,
 			&i.Moments,
+			&i.LotDay,
 		); err != nil {
 			return nil, err
 		}
@@ -728,6 +732,21 @@ func (q *Queries) SaveProgress(ctx context.Context, arg SaveProgressParams) erro
 		arg.Snapshot,
 		arg.ActionCount,
 	)
+	return err
+}
+
+const setLotDay = `-- name: SetLotDay :exec
+UPDATE lives SET lot_day = $1::text WHERE id = $2 AND lot_day IS NULL
+`
+
+type SetLotDayParams struct {
+	LotDay string
+	ID     uuid.UUID
+}
+
+// The daily Fate Lot: the day whose lot started the Soul (set once, right after CreateLife).
+func (q *Queries) SetLotDay(ctx context.Context, arg SetLotDayParams) error {
+	_, err := q.db.Exec(ctx, setLotDay, arg.LotDay, arg.ID)
 	return err
 }
 

@@ -273,6 +273,7 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
         </dl>
       )}
       {/* The fact box (cham, with source) has no slot yet: Decision carries no brief, fact or source field. */}
+      {!auto && choices.some((c) => c.risk) && <ContextHint topic="risk" />}
       <div className="decision-options">
         {choices.map((c, i) => (
           <Option key={c.id} choice={c} index={i} busy={busy} auto={auto} picked={auto && autoPick === c.id} previous={c.id === decision.previous} unit={unit} onChoose={onChoose} />

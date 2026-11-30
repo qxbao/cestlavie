@@ -74,6 +74,14 @@ _Avoid_: world, pantheon
 Worship and prayers by living descendants for the deceased, which become a resource for the Soul in the Afterlife.
 _Avoid_: descendant buff
 
+**Fate Lot** (Quẻ ngày):
+The one seed a UTC day shares among all players: every Soul started from it begins as the same person, in the same year and place.
+_Avoid_: daily challenge, seed of the day
+
+**Karma Ledger** (Nợ ân oán):
+The debts and favours a Soul carries between Lives, each tied to a person (a betrayed friend, a saviour, a life taken); one comes due in a later Life as a card about someone of that Life, and its answer settles it (ADR 0028).
+_Avoid_: karma points, morality score
+
 **Cycle map** (Dấu chân luân hồi):
 Where a Soul, or every Soul of an account, has been born (Territory × period), which Faiths it lived and which Realms it reached. A record to look at, never a score.
 _Avoid_: achievements, completion, progress

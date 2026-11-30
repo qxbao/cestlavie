@@ -1,3 +1,4 @@
+import { BirthMap } from "./BirthMap";
 import { useMemo, useState, type CSSProperties } from "react";
 import type { LifeView } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
@@ -127,6 +128,12 @@ export function BirthSequence({ life, onBegin }: { life: LifeView; onBegin: () =
               <Seal year={life.birthYear} />
             </header>
             <p className="birth-scribe">{birthText.scribe}</p>
+            {life.birthOneIn > 0 && (
+              <div className="birth-odds">
+                <BirthMap territory={life.territory} label={birthText.mapLabel(life.territoryName)} />
+                <p>{birthText.odds(life.birthOneIn, life.territoryName, life.birthYear)}</p>
+              </div>
+            )}
             <dl className="birth-facts">
               {facts.map((fact, i) => (
                 <div key={fact.name} style={{ "--i": i } as CSSProperties}>

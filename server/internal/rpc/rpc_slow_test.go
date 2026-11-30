@@ -899,3 +899,43 @@ func TestCountryBirthAndReopenedLedger(t *testing.T) {
 	}
 	t.Fatal("never reached a decision card")
 }
+
+// The daily Fate Lot: every player who draws today's lot is born in the same year and Territory, the one the public
+// preview names, and the Soul keeps the day; a lot that also names a year is refused.
+func TestDailyLotIsSharedBetweenPlayers(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	lot, err := client.GetDailyLot(ctx, connect.NewRequest(&pb.GetDailyLotRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var births []*pb.LifeView
+	for range 2 {
+		soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		setToken(soul.Msg.Token)
+		res, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{DailyLot: true}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		births = append(births, res.Msg.Life)
+	}
+	for _, b := range births {
+		if b.BirthYear != lot.Msg.BirthYear || b.TerritoryName != lot.Msg.TerritoryName || b.LotDay != lot.Msg.Day {
+			t.Fatalf("a lot birth %d %q (day %q) differs from the preview %v", b.BirthYear, b.TerritoryName, b.LotDay, lot.Msg)
+		}
+	}
+	if births[0].Identity.GetName() != births[1].Identity.GetName() {
+		t.Errorf("two players drew different people from the same lot: %q, %q", births[0].Identity.GetName(), births[1].Identity.GetName())
+	}
+	reopened, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: births[1].LifeId}))
+	if err != nil || reopened.Msg.Life.LotDay != lot.Msg.Day {
+		t.Fatalf("the reopened Soul lost its lot day: %v", err)
+	}
+	if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{DailyLot: true, BirthYear: 1900})); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Errorf("a lot with a chosen year must be refused, got %v", err)
+	}
+}

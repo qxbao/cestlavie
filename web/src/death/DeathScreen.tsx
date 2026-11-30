@@ -159,7 +159,8 @@ export function DeathScreen({ run, features }: { run: LifeRun; features?: GameAp
         )}
         {step.kind === "record" && (
           <div className="paper-sheet w-full max-w-4xl overflow-hidden rounded-2xl shadow-2xl">
-            <LifeRecord life={life} moments={moments} features={features} />
+            <LifeRecord life={life} moments={moments} features={features}
+              portrait={{ age: life.age, work: run.shown?.work ?? life.work, ...costume }} />
           </div>
         )}
       </section>

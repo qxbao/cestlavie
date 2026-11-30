@@ -41,6 +41,7 @@ type Life struct {
 	ClosedAt       pgtype.Timestamptz
 	FirstLifeName  string
 	Moments        json.RawMessage
+	LotDay         pgtype.Text
 }
 
 type LifeShare struct {

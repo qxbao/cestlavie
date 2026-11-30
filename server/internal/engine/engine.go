@@ -194,6 +194,8 @@ type Life struct {
 	disaster        *content.Disaster // the hard year where the Life lives (disaster.go), nil in a normal year
 	disasterYear    int               // the year disaster was found for
 	disasterHit     bool              // the hard year cut this Life's income
+	karma           []KarmaDebt       // the open debts of the Soul's Karma Ledger (karma.go)
+	lifeNo          int               // the number of this Life in its Soul (1 = the first)
 	focusYears      map[string]int    // adult years by the Focus that shaped them (looking back at death)
 	kindChosen      bool              // the player moved between town and country: job offers then lean to the new setting
 	departures      []residenceDeparture
@@ -308,8 +310,12 @@ type Mods struct {
 	// Imprints are the ids of the Imprints the Soul carries into the Life: their lasting effects act through it
 	// (ADR 0022) and cards read them as `imprint.<id>`.
 	Imprints []string
-	family   BirthFamily
-	seen     map[string]bool // card ids the Soul met in earlier Lives
+	// Karma is the Soul's open Karma Ledger carried into the Life, and LifeNo the Life's number in its Soul
+	// (0 = a Life on its own, the first).
+	Karma  []KarmaDebt
+	LifeNo int
+	family BirthFamily
+	seen   map[string]bool // card ids the Soul met in earlier Lives
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
@@ -356,6 +362,8 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		familiar:      max(0, m.Familiar),
 		familiarAge:   m.FamiliarAge,
 		gentle:        m.Gentle,
+		karma:         slices.Clone(m.Karma),
+		lifeNo:        max(1, m.LifeNo),
 	}
 	kalpa, wseed := m.Kalpa, m.WorldSeed
 	if kalpa == 0 {
@@ -1029,6 +1037,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
 	l.moveWithin(pick.Residence, &e)
+	l.hookKarma(pick.Karma)
 	return e
 }
 

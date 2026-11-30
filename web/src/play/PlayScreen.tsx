@@ -16,7 +16,7 @@ import { DecisionCard, Scene } from "./DecisionCard";
 import { Feed } from "./Feed";
 import { Hud } from "./Hud";
 import { FocusChips } from "./FocusChips";
-import { FigureList, ImprintList, LivingList, QuestLog, RolePanel, WorkPanel } from "./panels";
+import { FigureList, ImprintList, KarmaList, LivingList, QuestLog, RolePanel, WorkPanel } from "./panels";
 import { PathCard } from "./PathCard";
 import { realmLight } from "./realmLight";
 import { HelpProvider } from "../safety";
@@ -135,13 +135,17 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const canSpend = !run.auto && (money || (wallet && (!run.scene || afterlifeScene)));
   usePlayShortcuts(run, !!canSpend);
   const spendButton = canSpend ? (
+    <>
+    <ContextHint topic="spend" />
     <button type="button" className="btn btn-outline w-full" disabled={run.skipping} aria-keyshortcuts="S" title={play.shortcuts.hint(vi.money.spend, "S")} onClick={run.openSpending}>
       <Icon name="spend" />{vi.money.spend}
     </button>
+    </>
   ) : undefined;
   // "Định hướng" leads the column, above "Quan hệ"; Occupation and Skills fold inside it.
   const pathCard = (
     <PathCard life={life} open={now?.openPursuits ?? []} age={age} busy={run.pursuitBusy} onChange={run.setPursuit} onChoosing={run.holdForPursuit}>
+      {!inAfterlife && age >= 6 && <ContextHint topic="pursuit" />}
       {work && (
         <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
           hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork} />
@@ -179,6 +183,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           <Stage picture={scenePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
             worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
           {inAfterlife && <ContextHint topic="afterlife" />}
+          {!inAfterlife && life.livesLived === 1 && <ContextHint topic="firstLife" />}
           {run.scene && (
             <Scene scene={run.scene} life={life} autoPick={run.autoPick} busy={run.busy || !online} auto={run.auto} autoChoosing={run.autoChoosing}
               onChoose={run.choose} />
@@ -191,6 +196,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           {run.scene && run.stage === "judgment" && <DeedsPanel deeds={life.deeds ?? []} />}
           {work && (
             <div className={`panel px-4 py-3 max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
+              {!inAfterlife && age >= 6 && <ContextHint topic="focus" />}
               <FocusChips work={work} age={age} place={place} auto={run.auto} locked={!!investmentCard} pending={run.pendingFocus} onFocus={run.setFocus} />
               {/* 1in8b keeps "Spend & invest" under the Focus pills: the year's two choices sit together. */}
               {canSpend && (
@@ -259,6 +265,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               <div className={`${pane("family")} lg:col-span-2 xl:col-span-1`}>
                 <FigureList roster={run.roster} year={year} />
                 <ImprintList imprints={life.imprints ?? []} />
+                <KarmaList lines={life.karma ?? []} forgotten={life.karmaForgotten ?? 0} />
                 {features && <CycleMap api={features} lifeId={life.lifeId} lives={life.livesLived} />}
               </div>
               <div className={`${pane("world")} lg:col-span-2 xl:col-span-1`}>

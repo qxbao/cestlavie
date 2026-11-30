@@ -18,6 +18,7 @@ var perMinute = map[string]int{
 	cestlaviev1connect.LifeServiceStartLifeProcedure:        20,
 	cestlaviev1connect.LifeServiceCreateLifeShareProcedure:  20,
 	cestlaviev1connect.LifeServiceGetSharedLifeProcedure:    60,
+	cestlaviev1connect.LifeServiceGetDailyLotProcedure:      60,
 	cestlaviev1connect.LifeServiceReplaySharedLifeProcedure: 20,
 }
 

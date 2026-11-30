@@ -10,6 +10,11 @@ export const landingText = {
   cycle: ["Ban ngày", "Chiều tà", "Đêm", "Cõi âm", "Bình minh"],
   showScene: (name: string) => `Xem cảnh ${name.toLowerCase()}`,
   continueLatest: (name: string) => `Chơi tiếp · ${name}`,
+  // The daily Fate Lot: the same birth for every player today.
+  lot: {
+    button: (year: number, place: string) => `Quẻ hôm nay · ${place}, ${year}`,
+    hint: "Hôm nay ai rút quẻ cũng sinh ra ở cùng một nơi, cùng một năm. Kiếp ấy đi về đâu là do bạn.",
+  },
   /** The live strip under the hero, from real world births and deaths (worldPulse in heroCycle.ts). */
   pulse: {
     label: "Ước tính số ca sinh và tử vong trên thế giới từ lúc bạn mở trang",

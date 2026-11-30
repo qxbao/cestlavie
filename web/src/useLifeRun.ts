@@ -1,3 +1,4 @@
+import { deviceHasSeen, markDeviceSeen } from "./devicePreferences";
 import { vi } from "./i18n";
 import { play } from "./play/strings";
 import { useMutation } from "@tanstack/react-query";
@@ -12,6 +13,9 @@ export type Speed = (typeof SPEEDS)[number];
 
 /** About 15 seconds per year at 1× (design: Life, pacing). */
 export const MS_PER_YEAR = 15_000;
+const GUIDED_YEARS = 10; // the slowed years of the first Life
+const GUIDED_SLOWER = 1.5; // how much longer each of them lasts
+const GUIDED_DONE = "cestlavie.guidedDone";
 
 /** One line of the year stream: either a server year or the outcome after a choice. */
 export type FeedItem =
@@ -127,6 +131,13 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [queue, setQueue] = useState<Year[]>([]);
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [shown, setShown] = useState<ShownYear | null>(null); // the year the player is looking at
+  // The guided first Life (docs/ui-design.md "Guided first Life"): the first ten years of the first Life on this device
+  // run slower, so a new player can read along; once a first Life passes ten, no later Life is slowed.
+  const guided = life?.livesLived === 1 && (shown?.age ?? 0) < GUIDED_YEARS && !deviceHasSeen(GUIDED_DONE);
+  useEffect(() => {
+    if (life && (life.livesLived > 1 || (shown?.age ?? 0) >= GUIDED_YEARS)) markDeviceSeen(GUIDED_DONE);
+  }, [life, shown?.age]);
+  const yearMs = guided ? msPerYear * GUIDED_SLOWER : msPerYear;
   const [roster, setRoster] = useState<Roster | null>(null);
   const [facts, setFacts] = useState<LifeFact[]>([]);
   const [living, setLiving] = useState<Figure[]>([]); // the descendants and old enemies the Afterlife watches
@@ -160,9 +171,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     progress: () => {
       const c = clockState.current;
       const elapsed = c.resumedAt === null ? c.elapsed : c.elapsed + (Date.now() - c.resumedAt) * c.speed;
-      return Math.min(1, Math.max(0, elapsed / msPerYear));
+      return Math.min(1, Math.max(0, elapsed / yearMs));
     },
-  }), [msPerYear]);
+  }), [yearMs]);
   const shownYear = useRef(0);
   // The year this tab last showed of a reopened Soul: the server replays only to the last answer, so the years the
   // player already watched after it are put in the ledger at once instead of being played again from that answer.
@@ -226,7 +237,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (year.living?.length) setLiving(year.living);
     }
     shownYear.current = last.year;
-    clockState.current.elapsed = msPerYear;
+    clockState.current.elapsed = yearMs;
     setShown(last);
   };
 
@@ -497,7 +508,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     if (!ticking) return;
     const clock = clockState.current;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let point = msPerYear; // the base-time moment the pending reveal/end timer is set for
+    let point = yearMs; // the base-time moment the pending reveal/end timer is set for
     let q = queue;
     let cur = shown;
     let open = yearOpen;
@@ -538,7 +549,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     /** The open year ends; the next one follows unless a card, a death or a fetch stops the clock. */
     const endYear = () => {
       const year = cur;
-      clock.elapsed = msPerYear;
+      clock.elapsed = yearMs;
       open = false;
       setYearOpen(false);
       setRevealed(year ? countEntries(year) : 0);
@@ -562,7 +573,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     /** "Next decision": finish the open year at once, then reveal the queue up to the next card or death. */
     const skipStep = () => {
       if (open) {
-        clock.elapsed = msPerYear;
+        clock.elapsed = yearMs;
         open = false;
         setYearOpen(false);
         if (!cur) return;
@@ -604,7 +615,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         if (year.factsChanged) nextFacts = year.facts ?? [];
         if (year.living?.length) nextLiving = year.living;
       }
-      clock.elapsed = msPerYear;
+      clock.elapsed = yearMs;
       shownYear.current = last.year;
       setQueue(q.slice(years.length));
       setFeed((f) => withYears(f, shownItems));
@@ -624,7 +635,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       } else {
         // The next reveal point (line i of n at (i+1)/(n+1) of the year) or the year's end.
         const n = cur ? countEntries(cur) : 0;
-        point = rev < n ? ((rev + 1) / (n + 1)) * msPerYear : msPerYear;
+        point = rev < n ? ((rev + 1) / (n + 1)) * yearMs : yearMs;
         clock.speed = speed;
         clock.resumedAt = Date.now();
         timer = setTimeout(() => {
@@ -650,7 +661,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         clock.resumedAt = null;
       }
     };
-  }, [ticking, skipping, queue, shown, yearOpen, revealed, stage, lifeId, lifeNo, decisionNo, hasPendingScene, askMore, speed, msPerYear]);
+  }, [ticking, skipping, queue, shown, yearOpen, revealed, stage, lifeId, lifeNo, decisionNo, hasPendingScene, askMore, speed, yearMs]);
 
   // The scene of the stage the Soul is in, once the years before it have been played.
   // An Abiding Soul has left the Cycle: its last years are played, then the Soul rests.

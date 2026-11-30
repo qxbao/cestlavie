@@ -58,7 +58,7 @@ Dimensions added for the ADR 0012 and 0013 systems (each is an ordinary entry of
 - `heavy`: cards and Moments per heavy tag (`HeavyTags` in `server/content/safety.go`); `sensitive` on the
   row is how many also carry `sensitive: true`. No target.
 - `small`: `small: true` cards per life stage; the `_any` row has no age window.
-- `env`: cards whose `when` reads each household or material guard: `home.*`, `home_has.*`, `kin.*` (one row
+- `env`: cards whose `when` reads each household or material guard: `home.*`, `home_has.*`, `kin.*`, `karma.*` (the Karma Ledger, ADR 0028; one row
   per family, `detail` lists the keys with counts) and `abroad`, `in_school`, `in_service`, `in_prison`,
   `in_care`, `bank`, `stock_market`, `state_housing`, `disaster`, `disaster_event` (ADR 0027, hard years). Any polarity counts (`!abroad` is a read). No target:
   it shows which guards have play and which are declared but unread (`empty`). `in_prison` and

@@ -76,6 +76,8 @@ const (
 	LifeServiceGetImprintBookProcedure = "/cestlavie.v1.LifeService/GetImprintBook"
 	// LifeServiceGetCycleMapProcedure is the fully-qualified name of the LifeService's GetCycleMap RPC.
 	LifeServiceGetCycleMapProcedure = "/cestlavie.v1.LifeService/GetCycleMap"
+	// LifeServiceGetDailyLotProcedure is the fully-qualified name of the LifeService's GetDailyLot RPC.
+	LifeServiceGetDailyLotProcedure = "/cestlavie.v1.LifeService/GetDailyLot"
 )
 
 // LifeServiceClient is a client for the cestlavie.v1.LifeService service.
@@ -117,6 +119,8 @@ type LifeServiceClient interface {
 	// The Cycle map: where one Soul (life_id) or every Soul of the account (empty life_id) has been born, which Faiths
 	// it lived and which Realms it reached, and the rarest birthplace not yet met. Read from saved rows, no replay.
 	GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error)
+	// GetDailyLot previews today's Fate Lot (UTC day): the birth every player who draws it gets. Public: no account.
+	GetDailyLot(context.Context, *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error)
 }
 
 // NewLifeServiceClient constructs a client for the cestlavie.v1.LifeService service. By default, it
@@ -238,6 +242,12 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("GetCycleMap")),
 			connect.WithClientOptions(opts...),
 		),
+		getDailyLot: connect.NewClient[v1.GetDailyLotRequest, v1.GetDailyLotResponse](
+			httpClient,
+			baseURL+LifeServiceGetDailyLotProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetDailyLot")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -261,6 +271,7 @@ type lifeServiceClient struct {
 	getHelpLines     *connect.Client[v1.GetHelpLinesRequest, v1.GetHelpLinesResponse]
 	getImprintBook   *connect.Client[v1.GetImprintBookRequest, v1.GetImprintBookResponse]
 	getCycleMap      *connect.Client[v1.GetCycleMapRequest, v1.GetCycleMapResponse]
+	getDailyLot      *connect.Client[v1.GetDailyLotRequest, v1.GetDailyLotResponse]
 }
 
 // CreateGuestSoul calls cestlavie.v1.LifeService.CreateGuestSoul.
@@ -353,6 +364,11 @@ func (c *lifeServiceClient) GetCycleMap(ctx context.Context, req *connect.Reques
 	return c.getCycleMap.CallUnary(ctx, req)
 }
 
+// GetDailyLot calls cestlavie.v1.LifeService.GetDailyLot.
+func (c *lifeServiceClient) GetDailyLot(ctx context.Context, req *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error) {
+	return c.getDailyLot.CallUnary(ctx, req)
+}
+
 // LifeServiceHandler is an implementation of the cestlavie.v1.LifeService service.
 type LifeServiceHandler interface {
 	CreateGuestSoul(context.Context, *connect.Request[v1.CreateGuestSoulRequest]) (*connect.Response[v1.CreateGuestSoulResponse], error)
@@ -392,6 +408,8 @@ type LifeServiceHandler interface {
 	// The Cycle map: where one Soul (life_id) or every Soul of the account (empty life_id) has been born, which Faiths
 	// it lived and which Realms it reached, and the rarest birthplace not yet met. Read from saved rows, no replay.
 	GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error)
+	// GetDailyLot previews today's Fate Lot (UTC day): the birth every player who draws it gets. Public: no account.
+	GetDailyLot(context.Context, *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error)
 }
 
 // NewLifeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -509,6 +527,12 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("GetCycleMap")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceGetDailyLotHandler := connect.NewUnaryHandler(
+		LifeServiceGetDailyLotProcedure,
+		svc.GetDailyLot,
+		connect.WithSchema(lifeServiceMethods.ByName("GetDailyLot")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cestlavie.v1.LifeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case LifeServiceCreateGuestSoulProcedure:
@@ -547,6 +571,8 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceGetImprintBookHandler.ServeHTTP(w, r)
 		case LifeServiceGetCycleMapProcedure:
 			lifeServiceGetCycleMapHandler.ServeHTTP(w, r)
+		case LifeServiceGetDailyLotProcedure:
+			lifeServiceGetDailyLotHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -626,4 +652,8 @@ func (UnimplementedLifeServiceHandler) GetImprintBook(context.Context, *connect.
 
 func (UnimplementedLifeServiceHandler) GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetCycleMap is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetDailyLot(context.Context, *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetDailyLot is not implemented"))
 }

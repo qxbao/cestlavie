@@ -59,7 +59,7 @@ func labels(code string) lang {
 				"drugs": "Drugs", "abuse": "Abuse", "death_of_child": "Death of a child",
 			},
 			env: map[string]string{
-				"home": "Household (home.*)", "home_has": "What the home has (home_has.*)", "kin": "Friends and kin (kin.*)",
+				"home": "Household (home.*)", "home_has": "What the home has (home_has.*)", "kin": "Friends and kin (kin.*)", "karma": "Karma Ledger (karma.*)",
 				"abroad": "Abroad", "in_school": "In school", "in_service": "In military service",
 				"in_prison": "In prison", "in_care": "In a care home", "bank": "Bank",
 				"stock_market": "Stock market", "state_housing": "State housing", "disaster": "Hard year (disaster)", "disaster_event": "Sourced disaster",
@@ -114,7 +114,7 @@ func labels(code string) lang {
 			"drugs": "Ma túy", "abuse": "Bạo hành", "death_of_child": "Con nhỏ qua đời",
 		},
 		env: map[string]string{
-			"home": "Hộ gia đình (home.*)", "home_has": "Đồ dùng trong nhà (home_has.*)", "kin": "Bạn bè và họ hàng (kin.*)",
+			"home": "Hộ gia đình (home.*)", "home_has": "Đồ dùng trong nhà (home_has.*)", "kin": "Bạn bè và họ hàng (kin.*)", "karma": "Nợ ân oán (karma.*)",
 			"abroad": "Sống ở nước ngoài", "in_school": "Đang đi học", "in_service": "Đang đi lính",
 			"in_prison": "Đang ở tù", "in_care": "Đang ở viện dưỡng lão", "bank": "Ngân hàng",
 			"stock_market": "Sàn chứng khoán", "state_housing": "Nhà nước cấp nhà", "disaster": "Năm thiên tai", "disaster_event": "Thiên tai có nguồn",
