@@ -25,7 +25,7 @@ type lineage struct {
 	married         map[int]BirthParent // the father in each descendant's household
 	children        map[int]int
 	nameSeed        uint64
-	worldLine       []*content.Scenario
+	worldLine       worldLine
 	faith, standing string
 	said            struct{ gone, starving bool }
 	dirty           bool

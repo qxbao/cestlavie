@@ -21,10 +21,10 @@ judgment:
       - when: "deeds.violence >= 3 && deeds.violence >= deeds.charity + deeds.service"
         realm: asura
         text: Cán cân nghiệp nghiêng về phía gươm giáo. Chưa kịp xét xử, tiếng trống chiến đã cuốn bạn về cõi A-tu-la.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9 && devotion < 60"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 9 && devotion < 60"
         realm: hell_7
         text: Nghiệp nặng như núi kéo bạn xuống thật sâu. Bạn tỉnh dậy trước một dãy núi dao trong địa ngục.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 5 && devotion < 60"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 5 && devotion < 60"
         realm: hell_1
         text: Gương nghiệp soi rõ từng việc bạn đã làm. Án vừa tuyên, bạn bị áp giải xuống tầng địa ngục đầu tiên.
       - when: "deeds.theft + deeds.bribery >= 3 && devotion < 50"
@@ -36,16 +36,16 @@ judgment:
       - when: "deeds.assisted_dying >= 1 && devotion < 90"
         realm: ten_courts
         text: Bạn ra đi theo ý mình giữa cơn bệnh nặng, không vì oán giận ai. Mười điện chỉ cân xem lòng bạn lúc ấy, rồi cho bạn đứng chờ như mọi người.
-      - when: "devotion >= 90 && deeds.charity + deeds.devotion + deeds.service >= 5"
+      - when: "devotion >= 90 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 5"
         realm: pure_land
         text: Nghiệp lành của bạn nhẹ như hoa sen. Ánh sáng từ phương Tây dẫn bạn về Tịnh Độ, nơi không còn khổ não.
-      - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service >= 3 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud <= 2"
+      - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 3 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe <= 2"
         realm: heaven
         text: Công đức và lòng tin của bạn đủ đầy. Mười điện tiễn bạn lên Thiên Đình.
       - when: 'age < 30 && death_cause in ["homicide", "war"]'
         realm: wrongly_dead
         text: Bạn mất mạng vì bạo lực khi tuổi đời còn trẻ. Thập Điện xét nỗi oan và đưa bạn vào Uổng Tử Thành.
-      - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud == 0"
+      - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe == 0"
         realm: wrongly_dead
         text: Bạn ra đi sớm khi chưa mắc tội nào. Mười điện xét thấy oan ức, đưa bạn vào Uổng Tử Thành.
       - realm: ten_courts
@@ -65,7 +65,7 @@ judgment:
       - when: "deeds.violence >= 3 && deeds.violence >= deeds.charity + deeds.service"
         realm: asura
         text: Bạn chẳng chịu cúi đầu trước ai. Tiếng trống chiến nổi lên, cuốn bạn thẳng vào cõi A-tu-la.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 6 && devotion < 50"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 6 && devotion < 50"
         realm: hell_1
         text: Món nợ bạn gây ra cho người đời nay quay lại đòi. Bạn bị áp giải xuống địa ngục, từ tầng đầu tiên.
       - when: "deeds.theft + deeds.bribery >= 3 && devotion < 35"
@@ -73,7 +73,7 @@ judgment:
         text: Không ai lập bàn thờ cho bạn, lòng tham lại chưa dứt. Bạn hóa thành cô hồn đói khát lang thang.
       # Devotion late in life does not wash out a life of bribes (2026-11-30 playtest: a corrupt cadre with six
       # bribery Deeds and Devotion 82 went to the Heavens): the Heavens take only a Life with few dark Deeds.
-      - when: "devotion >= 70 && deeds.charity + deeds.devotion + deeds.service >= 4 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud <= 2"
+      - when: "devotion >= 70 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 4 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe <= 2"
         realm: heaven
         text: Những việc lành bạn làm được ghi đủ trong sổ. Bạn được rước lên Thiên Đình.
       - when: "devotion >= 40"
@@ -82,7 +82,7 @@ judgment:
       - when: 'age < 30 && death_cause in ["homicide", "war"]'
         realm: wrongly_dead
         text: Bạn mất mạng vì bạo lực khi tuổi đời còn trẻ. Thập Điện xét nỗi oan và đưa bạn vào Uổng Tử Thành.
-      - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud == 0"
+      - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe == 0"
         realm: wrongly_dead
         text: Bạn đi quá sớm khi chưa mắc nợ ai. Người đời thương tiếc gọi là chết oan, đưa bạn vào Uổng Tử Thành.
       - realm: ten_courts

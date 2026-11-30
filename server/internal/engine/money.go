@@ -78,15 +78,13 @@ type yearlyEconomy struct {
 	gdp, gini, unrest float64
 }
 
-func economyAt(terr *content.Territory, year int, line []*content.Scenario) yearlyEconomy {
+func economyAt(terr *content.Territory, year int, line worldLine) yearlyEconomy {
 	y := terr.At(year)
 	e := yearlyEconomy{gdp: y.GDP, gini: y.Gini}
-	for _, s := range line {
-		if s.Active(year, terr.ID) {
-			e.gdp *= s.Mod(content.ModGDP, 1)
-			e.gini += s.Mod(content.ModGini, 0)
-			e.unrest += s.Mod(content.ModUnrest, 0)
-		}
+	for _, s := range line.activeAt(year, terr.ID) {
+		e.gdp *= s.Mod(content.ModGDP, 1)
+		e.gini += s.Mod(content.ModGini, 0)
+		e.unrest += s.Mod(content.ModUnrest, 0)
 	}
 	e.gini = max(0, min(0.95, e.gini))
 	e.unrest = min(1, e.unrest)

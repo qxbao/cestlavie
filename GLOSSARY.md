@@ -300,6 +300,10 @@ _Avoid_: nation, country
 The fixed combination of future scenarios (after 2025) for one Soul; every Life of that Soul sees the same future.
 _Avoid_: timeline, world seed
 
+**World Line Shift** (Xoay thế tuyến):
+A change a Life makes to its Soul's World Line in one Territory, averting, ending early or provoking one scenario there from a given year; it holds for the rest of that Life and every later Life of the Soul until the Kalpa turns.
+_Avoid_: world change, butterfly effect, timeline edit
+
 **Anomaly** (Dị thường):
 A rare surreal event within a Life (past-life memory, divine intervention…), usually triggered by a Soul's Imprints.
 _Avoid_: magic, glitch

@@ -349,6 +349,8 @@ type Outcome struct {
 	Karma *KarmaHook `yaml:"karma"`
 	// Imprint is an Imprint the Life earns; it acts from the next Life on (ADR 0030). Life cards only.
 	Imprint string `yaml:"imprint"`
+	// World shifts the Soul's World Line in the Territory the Life lives in (ADR 0031, future.go).
+	World *WorldHook `yaml:"world"`
 	// Facts sets and clears Life facts; Plan schedules a card for a later year; Pursuit sets the Pursuit;
 	// Partner adds, promotes or ends a partnership (ADR 0012).
 	Facts   *FactHook    `yaml:"facts"`
@@ -852,6 +854,9 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	}
 	if o.Imprint != "" && (b.Afterlife.Imprint(o.Imprint) == nil || len(e.Realms) != 0) {
 		errs = append(errs, fmt.Errorf("event %q %s: imprint %q must be a known Imprint, on a Life card", eventID, where, o.Imprint))
+	}
+	if err := b.checkWorldHook(o.World, len(e.Realms) != 0); err != nil {
+		errs = append(errs, fmt.Errorf("event %q %s: %w", eventID, where, err))
 	}
 	if o.Join != nil {
 		if job := b.Occupation(o.Join.Occupation); job == nil {

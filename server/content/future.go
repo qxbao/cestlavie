@@ -142,3 +142,43 @@ func (b *Bundle) loadFuture(files map[string][]byte, add func(file string, err e
 		add(name, errors.New("no scenarios"))
 	}
 }
+
+// World Line Shift (ADR 0031): an outcome bends the Soul's World Line in the Territory the Life lives in, from the
+// year it plays. `avert` turns a scenario off there from that year (before its window: it never comes; inside it:
+// it ends early); `provoke` turns it on there from that year to the end of its own window, whether or not the World
+// Line drew it. The Shift holds for the rest of the Life and every later Life of the Soul until the Kalpa turns.
+
+// WorldHook is the `world` outcome hook.
+type WorldHook struct {
+	Avert   string `yaml:"avert"`
+	Provoke string `yaml:"provoke"`
+}
+
+// The Deeds a World Line Shift records for Judgment (ADR 0002); life.yml must declare them.
+const (
+	DeedAvert   = "avert_catastrophe"
+	DeedProvoke = "provoke_catastrophe"
+)
+
+// checkWorldHook validates an outcome's world hook.
+func (b *Bundle) checkWorldHook(h *WorldHook, afterlife bool) error {
+	if h == nil {
+		return nil
+	}
+	id := h.Avert + h.Provoke
+	deed := DeedAvert
+	if h.Provoke != "" {
+		deed = DeedProvoke
+	}
+	switch {
+	case afterlife:
+		return errors.New("world requires a Life card")
+	case (h.Avert == "") == (h.Provoke == ""):
+		return errors.New("world needs exactly one of avert or provoke")
+	case b.Scenario(id) == nil:
+		return fmt.Errorf("broken reference world scenario %q", id)
+	case !slices.Contains(b.Life.Deeds, deed):
+		return fmt.Errorf("world needs the Deed %q in life.yml deeds", deed)
+	}
+	return nil
+}

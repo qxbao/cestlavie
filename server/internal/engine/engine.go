@@ -249,10 +249,10 @@ type Life struct {
 	answers         map[string]string // the last answer to each `remember` card
 	queue           []string
 	pending         *content.Event
-	started         bool                // whether the birth year (age 0) has been emitted
-	endFired        bool                // the End of the Three Worlds already happened during this Life
-	kalpa           int                 // the Kalpa the Life is lived in
-	worldLine       []*content.Scenario // the Soul's World Line in that Kalpa
+	started         bool      // whether the birth year (age 0) has been emitted
+	endFired        bool      // the End of the Three Worlds already happened during this Life
+	kalpa           int       // the Kalpa the Life is lived in
+	worldLine       worldLine // the Soul's World Line in that Kalpa, with the Shifts made on it (worldline.go)
 	cur             *Year
 	work            employment
 	office          officeState // the Office held (ADR 0017, office.go)
@@ -317,6 +317,8 @@ type Mods struct {
 	// (0 = a Life on its own, the first).
 	Karma  []KarmaDebt
 	LifeNo int
+	// Shifts are the World Line Shifts earlier Lives of the Soul made in this Kalpa (ADR 0031), oldest first.
+	Shifts []WorldShift
 	family BirthFamily
 	seen   map[string]bool // card ids the Soul met in earlier Lives
 }
@@ -372,7 +374,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 	if kalpa == 0 {
 		kalpa, wseed = 1, seed
 	}
-	l.kalpa, l.worldLine = kalpa, DrawWorldLine(c, wseed, kalpa)
+	l.kalpa, l.worldLine = kalpa, newWorldLine(c, DrawWorldLine(c, wseed, kalpa), m.Shifts)
 	for _, s := range content.Stats {
 		*l.stats.ptr(s) = c.Life.StartStats[s]
 	}
@@ -622,7 +624,7 @@ func (l *Life) stepYearRaw() Year {
 	// Mortality: the Territory–year table at this age, scaled by the individual hazard modifier
 	// (Birth Standing, income fifth) and by Health relative to its starting value.
 	conditions := l.terr.At(l.year)
-	scenarios := activeAt(l.worldLine, l.year, l.terr.ID)
+	scenarios := l.worldLine.activeAt(l.year, l.terr.ID)
 	q := conditions.Mortality.Q(age)
 	q = math.Min(1, q*mortalityMult(scenarios))
 	if l.stats.Health <= 0 {
@@ -1064,6 +1066,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.moveWithin(pick.Residence, &e)
 	l.hookKarma(pick.Karma)
 	l.earnImprint(pick.Imprint)
+	l.hookWorld(pick.World, eventID)
 	return e
 }
 

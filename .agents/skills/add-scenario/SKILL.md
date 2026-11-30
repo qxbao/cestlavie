@@ -19,6 +19,7 @@ Loader: `server/content/future.go` `loadFuture`.
 - **Append at the end of the file.** The draw (`server/internal/engine/worldline.go` `DrawWorldLine`) takes one random number per scenario in file order; inserting one in the middle changes every later scenario's draw for every Soul.
 - **Count window**: `tools/worldlineprobe/probe_test.go` accepts 10–16 scenarios (12 today). Past 16, raise that bound in the same change (say why in the commit).
 
+- **World Line Shift** (ADR 0031): a Life card may avert or provoke the scenario in the Life's Territory (`world: {avert|provoke: <id>}`); the scenario's cards and modifiers follow the Shift. Removing a scenario drops the Shifts of saved Souls on replay, so prefer keeping an id.
 - **Offices** (ADR 0017): a scenario does not change the Polity, so the Office rows of `content/offices.yml` still apply. If it is meant to (a collapse, a new regime), that needs a new Polity in `content/world/world.yml` and its Office row; until then write the change as cards. A scenario card may read `office.*` (a minister facing the crisis) and use `office: {do: lose|demote}`.
 
 ## 2. Its cards (required: some; target 12)

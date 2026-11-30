@@ -1037,6 +1037,9 @@ func (s *Soul) reborn() {
 	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
 	m.Gentle = s.gentle
 	m.Karma, m.LifeNo = carriedKarma(s.c, s.life.karma, s.lives+1), s.lives+1
+	if s.life.kalpa == s.kalpa { // a Kalpa crossing draws a new World Line: the Shifts stay behind
+		m.Shifts = s.life.Shifts()
+	}
 
 	l, err := StartWith(s.c, LifeSeed(s.seed, s.lives+1), b, m)
 	if err != nil { // the content linter guarantees a valid era and Territories

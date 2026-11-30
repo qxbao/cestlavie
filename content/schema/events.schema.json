@@ -106,7 +106,12 @@
           "description": "Writes a debt into the Soul's Karma Ledger or settles one (ADR 0028, content/karma.yml).",
           "properties": { "add": { "type": "string" }, "settle": { "type": "string" } }
         },
-        "facts": { "$ref": "#/definitions/factHook" },
+        "world": {
+          "type": "object", "additionalProperties": false,
+          "description": "World Line Shift (ADR 0031): exactly one of avert (the scenario is off in the Life's Territory from this year) or provoke (on there from this year to the end of its window). Life cards only; records the Deed avert_catastrophe or provoke_catastrophe.",
+          "properties": { "avert": { "type": "string" }, "provoke": { "type": "string" } }
+        },
+        "facts":{ "$ref": "#/definitions/factHook" },
         "plan": { "$ref": "#/definitions/planHook" },
         "pursuit": {
           "type": "object",

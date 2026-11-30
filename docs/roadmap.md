@@ -258,7 +258,7 @@ Not scheduled; ordered roughly by expected value.
 1. **English localization** (content is Vietnamese-first; i18n keys exist from day one).
 2. **Full Islam and Norse Cosmologies**, plus cross-Cosmology Anomalies. Goal: Islam as rich in content as the other Faiths, including its own Afterlife Money (left out of phase 3d).
 3. **More countries/Territories** (e.g. Japan, Korea, Germany, Indonesia, Nigeria, Brazil), each a data + content wave (France landed 2026-11-29).
-4. **Player influence on the World Line** (a powerful enough Life shifts the 2025–2075 scenarios for its Soul).
+4. **Player influence on the World Line** (a powerful enough Life shifts the 2025–2075 scenarios for its Soul). In flight from 2026-12-01: World Line Shift (ADR 0031), branch `world-line-shift` in a worktree, one commit per part: 1 engine, loader, lint, Judgment ✅; 2 web (year line, Chronicle mark); 3 first content wave (~20 draft cards).
 5. **Steam (Tauri) and mobile (Capacitor) packaging.**
 6. **Social layer**: shared Chronicles, comparing Cycles, possibly meeting other players' Souls.
 7. **Content packs** as the only monetization (never selling RNG advantages).

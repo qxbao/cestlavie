@@ -34,7 +34,7 @@ type deathInfo struct {
 	faith     string
 	standing  string
 	terr      *content.Territory
-	worldLine []*content.Scenario
+	worldLine worldLine
 	figures   []Figure
 	facts     map[string]string // the dead Life's facts, readable by Afterlife cards
 	origin    string            // the Territory the Life was born in

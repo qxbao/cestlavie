@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014, ADR 0031), not game content: a Chinese Life ends the regional war of its World Line in
+# 2033; the scenario cards before and after that year show whether the war bends China then.
+- id: fx_ctx_world_war
+  status: draft
+  title: "Chiến sự"
+  text: "Chiến sự nổ ra ở vùng biên."
+  scenario: regional_war
+  salience: passage
+  weight: 1
+  once: true
+  when: 'territory == "china" && year >= 2029'
+  choices:
+    - id: fx_world_wait
+      label: "Chờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn chờ."
+- id: fx_ctx_world_end
+  status: draft
+  title: "Hòa ước"
+  text: "Bạn có dịp chấm dứt chiến sự."
+  salience: passage
+  weight: 1
+  once: true
+  when: 'territory == "china" && year >= 2033'
+  choices:
+    - id: fx_world_keep
+      label: "Để yên"
+      outcomes:
+        - weight: 1
+          text: "Bạn để yên."
+    - id: fx_world_end
+      label: "Ký hòa ước"
+      outcomes:
+        - weight: 1
+          text: "Chiến sự chấm dứt."
+          world: { avert: regional_war }
+- id: fx_ctx_world_after
+  status: draft
+  title: "Chiến sự còn đó"
+  text: "Chiến sự vẫn chưa dứt."
+  scenario: regional_war
+  salience: passage
+  weight: 1
+  once: true
+  when: 'territory == "china" && year >= 2034'
+  choices:
+    - id: fx_world_after
+      label: "Chờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn chờ."
