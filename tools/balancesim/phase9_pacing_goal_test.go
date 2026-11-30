@@ -15,11 +15,10 @@ import (
 	"testing"
 
 	"cestlavie/server/balance"
-	"cestlavie/server/content"
 )
 
 func TestPhase9PacingGoal(t *testing.T) {
-	bundle, err := content.Load(os.DirFS("../../content"))
+	bundle, err := balance.Load(os.DirFS("../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}

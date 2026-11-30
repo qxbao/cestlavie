@@ -9,7 +9,6 @@ import (
 	"testing"
 
 	"cestlavie/server/balance"
-	"cestlavie/server/content"
 )
 
 func TestPhase9ProofPathTails(t *testing.T) {
@@ -21,7 +20,7 @@ func TestPhase9ProofPathTails(t *testing.T) {
 		minMedian  = 0.90
 		maxMedian  = 1.10
 	)
-	c, err := content.Load(os.DirFS("../../content"))
+	c, err := balance.Load(os.DirFS("../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}

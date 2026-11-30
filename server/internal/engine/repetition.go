@@ -101,6 +101,9 @@ func (a *Afterlife) seenWeight(id string, w float64) float64 {
 // markSeen adds the cards of a finished Afterlife to the Soul's set of met cards.
 func (a *Afterlife) markSeen(into map[string]bool) {
 	maps.Copy(into, a.used)
+	for _, st := range a.quests { // a started quest, for the Imprint Book's Hidden lines (ADR 0030)
+		into["quest:"+st.q.ID] = true
+	}
 	for id := range a.momentLast {
 		into[id] = true
 	}

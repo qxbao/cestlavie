@@ -180,6 +180,7 @@ type Year struct {
 // Life is a running Life.
 type Life struct {
 	imprintFx       imprintFx // what the Imprints the Soul carries do through the Life (imprints.go)
+	earned          []string  // Imprints the Life earned by its cards, for the next Life (ADR 0030)
 	rec             *[]Year   // the Soul's trace of played years, when it keeps one
 	c               *content.Bundle
 	deathCause      string
@@ -657,6 +658,7 @@ func (l *Life) stepYearRaw() Year {
 		y.Entries = append(y.Entries, e)
 	}
 	l.adaptStats()
+	l.imprintYear()
 	l.accrueInterest()
 	y.Entries = append(y.Entries, l.advanceInvestments()...)
 	if e, short := l.settleBudget(); short {
@@ -1061,6 +1063,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.moveTo(pick.MoveTo, l.year, &e)
 	l.moveWithin(pick.Residence, &e)
 	l.hookKarma(pick.Karma)
+	l.earnImprint(pick.Imprint)
 	return e
 }
 

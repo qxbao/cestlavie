@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"cestlavie/server/balance"
-	"cestlavie/server/content"
 )
 
 // Bulk simulation of the six proof paths (design: Life): each dark path must reach a Legacy
@@ -26,10 +25,10 @@ import (
 // Dark Lives must also offer several continuations of an arrest and a good share must never be
 // caught; the decision cards must come one per 2–3 years on every path, with some in childhood.
 func TestProofPathsAreBalanced(t *testing.T) {
-	const n = 10000 // the assertions need this many: at 1500–2000 the corrupt tail gap and gang catch rate flicker
+	const n = 10000         // the assertions need this many: at 1500–2000 the corrupt tail gap and gang catch rate flicker
 	const minLow10Gap = 1.0 // composite Legacy points
 	start := time.Now()
-	c, err := content.Load(os.DirFS("../../content"))
+	c, err := balance.Load(os.DirFS("../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -118,7 +117,7 @@ func TestProofPathsAreBalanced(t *testing.T) {
 // Every Pursuit (and the extra eligible cohorts that once ran denser) keeps one decision card per 2–3 years
 // and a 70-year Life within 15–22 minutes at 1×; the zero-lineage samples are explained (docs/game-design.md).
 func TestPursuitPacing(t *testing.T) {
-	c, err := content.Load(os.DirFS("../../content"))
+	c, err := balance.Load(os.DirFS("../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -181,7 +180,7 @@ func TestPursuitPacing(t *testing.T) {
 }
 
 func TestVarietyBelowTarget(t *testing.T) {
-	c, err := content.Load(os.DirFS("../../content"))
+	c, err := balance.Load(os.DirFS("../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -203,7 +202,7 @@ func TestVarietyBelowTarget(t *testing.T) {
 // (Judgment sends Souls there, or a Soul seeking it gets there), every Role ladder can be climbed to its top,
 // and an Afterlife journey is comparable to a Life in length and in decision cards.
 func TestAfterlifeIsReachableAndComparableToALife(t *testing.T) {
-	c, err := content.Load(os.DirFS("../../content"))
+	c, err := balance.Load(os.DirFS("../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -242,7 +241,7 @@ func TestAfterlifeIsReachableAndComparableToALife(t *testing.T) {
 // Cosmologies are the ones that judged them. The Pursuits are the seven of Paths (an odd number, so that the
 // natural journeys, every other Soul, still cover all of them).
 func TestAfterDeathDoesNotPunishDarkLives(t *testing.T) {
-	c, err := content.Load(os.DirFS("../../content"))
+	c, err := balance.Load(os.DirFS("../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}

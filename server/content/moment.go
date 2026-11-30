@@ -68,9 +68,10 @@ type Moment struct {
 	Once     *bool         `yaml:"once"`     // default true
 	Cooldown int           `yaml:"cooldown"` // with once: false, years before the same Moment can come again (0 = none)
 	Effects  MomentEffects `yaml:"effects"`
-	Tone     string        `yaml:"tone"`  // default plain
-	Facts    *FactHook     `yaml:"facts"` // facts the Moment sets or clears (ADR 0012)
-	Kin      []KinHook     `yaml:"kin"`   // the Moment deepens (or strains) a bond with a kind of Figure (ADR 0013)
+	Tone     string        `yaml:"tone"`    // default plain
+	Facts    *FactHook     `yaml:"facts"`   // facts the Moment sets or clears (ADR 0012)
+	Imprint  string        `yaml:"imprint"` // an Imprint the Life earns, acting from the next Life on (ADR 0030)
+	Kin      []KinHook     `yaml:"kin"`     // the Moment deepens (or strains) a bond with a kind of Figure (ADR 0013)
 
 	program *vm.Program
 	confine confinement // the confinement conditions its `when` reads (ADR 0015)
@@ -292,6 +293,9 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 	}
 	errs = append(errs, b.checkFactHook(fmt.Sprintf("moment %q", m.ID), m.Facts)...)
 	errs = append(errs, b.checkKinHooks(fmt.Sprintf("moment %q", m.ID), m.Kin)...)
+	if m.Imprint != "" && b.Afterlife.Imprint(m.Imprint) == nil {
+		bad("broken reference imprint=%q", m.Imprint)
+	}
 	if terr, period, ok := strings.Cut(m.Brief, "/"); ok {
 		from, to, _ := strings.Cut(period, "-")
 		f, err1 := strconv.Atoi(from)

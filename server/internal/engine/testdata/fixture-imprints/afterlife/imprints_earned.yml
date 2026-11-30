@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../../../../content/schema/afterlife.schema.json
+# Fixture Imprints of ADR 0030 (TestImprintEarnedInALifeOpensAHiddenQuest): one every Life earns when it ends, with a
+# Hidden quest line whose answer gives a second Imprint.
+imprints:
+  - id: fx_lived
+    name: Dấu đã sống
+    text: Một kiếp đã qua để lại dấu trên hồn.
+    kind: mixed
+    hint: Sống trọn một kiếp.
+    earn: "age >= 0"
+    yearly: { happiness: 2 }
+    income: 50
+    lives: 2
+    quests:
+      - id: fx_vigil
+        name: Đêm canh
+        steps:
+          - id: watch
+            status: draft
+            title: Đêm canh
+            text: Bạn ngồi canh một ngọn đèn.
+            choices:
+              - { id: "keep", label: "Giữ đèn", text: "Đèn còn sáng.", effects: { memory: 1 }, imprint: fx_vow }
+  - id: fx_vow
+    name: Lời nguyện canh
+    text: Lời nguyện từ đêm canh theo bạn.
+    kind: positive
+    hint: Giữ đèn trong đêm canh.
+    lives: 1

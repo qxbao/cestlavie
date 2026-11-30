@@ -45,6 +45,8 @@ type QuestChoice struct {
 	Text    string         `yaml:"text"`    // the outcome line
 	Effects map[string]int `yaml:"effects"` // Cosmology stat deltas
 	Next    string         `yaml:"next"`
+	// Imprint (optional) is an Imprint the answer gives, taken at the next Rebirth Gate (ADR 0030).
+	Imprint string `yaml:"imprint"`
 }
 
 // QuestStep is one scene of a quest line. A step either offers Choices or is a mortal-world Crossing.
@@ -364,19 +366,40 @@ func (b *Bundle) checkQuests(r *Role, cosmo *Cosmology, f func(string, ...any)) 
 		if (len(c.FigureRoles) > 0) != (c.FigureText != "") {
 			cf("figure_roles and figure_text go together")
 		}
-		checkChoices(c.Choices, nil, cosmo, cf)
+		b.checkChoices(c.Choices, nil, statIn(cosmo), cf)
 	}
 	for i := range r.Quests {
-		q := &r.Quests[i]
+		for _, rk := range r.Quests[i].Ranks {
+			if r.Rank(rk) == nil {
+				f("quest %q: broken reference ranks=%q", r.Quests[i].ID, rk)
+			}
+		}
+	}
+	b.checkQuestLines(r.Quests, crossing, statIn(cosmo), f)
+}
+
+// statIn says whether a quest choice may change a stat of the Cosmology (any stat when it is unknown: that error is
+// reported on its own).
+func statIn(cosmo *Cosmology) func(string) bool {
+	return func(s string) bool { return cosmo == nil || slices.Contains(cosmo.StatIDs(), s) }
+}
+
+// checkQuestLines validates quest lines (a Role's or an Imprint's): crossing lists the crossings a step may name,
+// stat says which stats a choice may change.
+func (b *Bundle) checkQuestLines(qs []Quest, crossing map[string]bool, stat func(string) bool, f func(string, ...any)) {
+	for i := range qs {
+		q := &qs[i]
 		qf := func(format string, args ...any) { f("quest %q: "+format, append([]any{q.ID}, args...)...) }
 		if q.ID == "" || q.Name == "" || len(q.Steps) == 0 {
 			qf("needs an id, a name and steps")
 		}
-		for _, rk := range q.Ranks {
-			if r.Rank(rk) == nil {
-				qf("broken reference ranks=%q", rk)
-			}
+		if b.questIDs == nil {
+			b.questIDs = map[string]bool{}
 		}
+		if b.questIDs[q.ID] {
+			qf("duplicate quest id (quest ids are unique across Roles and Imprints)")
+		}
+		b.questIDs[q.ID] = true
 		q.when = compileEnv(q.When, func(err error) { qf("when expression %q is invalid: %v", q.When, err) })
 		steps := map[string]bool{}
 		for _, s := range q.Steps {
@@ -409,14 +432,14 @@ func (b *Bundle) checkQuests(r *Role, cosmo *Cosmology, f func(string, ...any)) 
 			case len(s.Choices) == 0:
 				sf("needs choices or a crossing")
 			default:
-				checkChoices(s.Choices, link, cosmo, sf)
+				b.checkChoices(s.Choices, link, stat, sf)
 			}
 		}
 	}
 }
 
 // checkChoices validates quest choices; link (nil for crossings) checks where each one leads.
-func checkChoices(cs []QuestChoice, link func(string), cosmo *Cosmology, f func(string, ...any)) {
+func (b *Bundle) checkChoices(cs []QuestChoice, link func(string), stat func(string) bool, f func(string, ...any)) {
 	if len(cs) == 0 {
 		f("needs choices")
 	}
@@ -429,12 +452,13 @@ func checkChoices(cs []QuestChoice, link func(string), cosmo *Cosmology, f func(
 		if link != nil {
 			link(c.Next)
 		}
-		if cosmo != nil {
-			for s := range c.Effects {
-				if !slices.Contains(cosmo.StatIDs(), s) {
-					f("choice %q: unknown stat %q", c.ID, s)
-				}
+		for s := range c.Effects {
+			if !stat(s) {
+				f("choice %q: unknown stat %q", c.ID, s)
 			}
+		}
+		if c.Imprint != "" && b.Afterlife.Imprint(c.Imprint) == nil {
+			f("choice %q: broken reference imprint=%q", c.ID, c.Imprint)
 		}
 	}
 }

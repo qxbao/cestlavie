@@ -79,7 +79,7 @@ func main() {
 	if flag.NArg() > 0 {
 		dir = flag.Arg(0)
 	}
-	b, err := content.Load(os.DirFS(dir))
+	b, err := balance.Load(os.DirFS(dir))
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)

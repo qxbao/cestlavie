@@ -11,7 +11,7 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-30, the tech-debt list below gathers every open item; stale "open" lines closed (the Hindu Cosmology is on main, and the full `make balance-gates` passed in 578a3ed7 on top of every wave below).
 
 **In flight**
-- Imprints reform (ADR 0030, settled with the user 2026-12-01), run directly in-session, one commit per phase: 0 ADR, glossary, design ✅; 1 engine and loader (earned in a Life, `income`/`yearly`, hidden lines, 5 held, balance without Imprints); 2 RPC and web (Hidden lines in the Book, Imprint notices); 3 content (34 new Imprints to reach 50, stronger effects, Hidden lines, draft); 4 golden, gates.
+- Imprints reform (ADR 0030, settled with the user 2026-12-01), run directly in-session, one commit per phase: 0 ADR, glossary, design ✅; 1 engine and loader ✅ (earned in a Life by `earn` or the `imprint` hook, held when the Life ends or waiting for the Gate; `income`/`yearly`; Imprint `lines` and `quests`, a quest choice's `imprint` reward; 5 held; `balance.Load` mutes Imprints; +1 test, two cap tests reworked); 2 RPC and web (Hidden lines in the Book, Imprint notices); 3 content (34 new Imprints to reach 50, stronger effects, Hidden lines, draft); 4 golden, gates.
 - The tech-debt list below, one commit per item, in its order.
 - The proposed features (end of this file), on branch `feat/proposed-features` in a worktree, one commit each, a short grill round before each: the small ones first (reading settings, Cycle map, disasters and seasons), then the top five in order, then the others.
 - Japan, the eighth Country and eleventh Territory, is on main. See the Japan block below.

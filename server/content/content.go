@@ -347,6 +347,8 @@ type Outcome struct {
 	Residence string `yaml:"residence"`
 	// Karma writes a debt into the Soul's Karma Ledger or settles one (ADR 0028).
 	Karma *KarmaHook `yaml:"karma"`
+	// Imprint is an Imprint the Life earns; it acts from the next Life on (ADR 0030). Life cards only.
+	Imprint string `yaml:"imprint"`
 	// Facts sets and clears Life facts; Plan schedules a card for a later year; Pursuit sets the Pursuit;
 	// Partner adds, promotes or ends a partnership (ADR 0012).
 	Facts   *FactHook    `yaml:"facts"`
@@ -506,6 +508,7 @@ type Bundle struct {
 	Offices          *OfficeBook           // the Office ladders by Polity (offices.yml, ADR 0017), nil without one
 	Disasters        *DisasterBook         // hard years by Territory: sourced disasters and bad seasons (disasters.yml, ADR 0027)
 	Karma            map[string]*KarmaKind // the Karma Ledger's kinds of debt (karma.yml, ADR 0028)
+	questIDs         map[string]bool       // every quest id of the Roles and Imprints (unique: a step's card id carries it)
 	WorldBirths      *WorldBirths          // the world's births per year, for the birth page's odds line (world_births.yml)
 	Rites            []*Rite               // the yearly duties of kin where ancestors are honoured (rites.yml, ADR 0029)
 	byID             map[string]*Event
@@ -678,6 +681,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 	b.checkSpendHooks(add)
 	b.checkDebtHooks(add)
+	b.checkImprintLines(add)
 	for role, id := range b.Life.Figures.Kin.DeathCards {
 		if e := b.byID[id]; !slices.Contains(Roles, role) || e == nil || len(e.Choices) == 0 && len(e.Outcomes) == 0 || len(e.Realms) > 0 {
 			add("life.yml", fmt.Errorf("figures.kin.death_cards[%s]: %q is not a known role and Life event", role, id))
@@ -845,6 +849,9 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	}
 	if err := b.checkKarmaHook(o.Karma, len(e.Realms) != 0); err != nil {
 		errs = append(errs, fmt.Errorf("event %q %s: %w", eventID, where, err))
+	}
+	if o.Imprint != "" && (b.Afterlife.Imprint(o.Imprint) == nil || len(e.Realms) != 0) {
+		errs = append(errs, fmt.Errorf("event %q %s: imprint %q must be a known Imprint, on a Life card", eventID, where, o.Imprint))
 	}
 	if o.Join != nil {
 		if job := b.Occupation(o.Join.Occupation); job == nil {

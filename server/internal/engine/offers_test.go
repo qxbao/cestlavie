@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"os"
 	"reflect"
 	"slices"
 	"testing"
@@ -145,5 +146,50 @@ func TestHeldImprintOpensAGateOption(t *testing.T) {
 	d.openGate()
 	if g := d.s.Gate(); g == nil || len(g.Options) == 0 || g.Options[0].ID != "oath_door" {
 		t.Fatalf("the held Imprint's option comes first at the Gate: %+v", g)
+	}
+}
+
+// An Imprint a Life earns while alive (its `earn` condition, read when the Life ends) is held by the Soul from then
+// on, as earned in that Life; it opens its Hidden quest line in the Afterlife, whose answer gives another Imprint at
+// the Gate, and a replay of the log rebuilds the same Imprints (ADR 0030).
+func TestImprintEarnedInALifeOpensAHiddenQuest(t *testing.T) {
+	t.Parallel()
+	c := fixtureBundle(t, sandboxFiles(t), os.DirFS("testdata/fixture"), os.DirFS("testdata/sample-afterlife"), os.DirFS("testdata/fixture-imprints"))
+	birth := engine.Birth{Year: 1900, Territory: "vietnam_south"}
+	d := newDriver(t, c, 2, birth)
+	d.until(engine.StageJudgment)
+	if got := d.s.Imprints(); len(got) != 1 || got[0].ID != "fx_lived" || !got[0].Earned || got[0].Life != 1 || got[0].Left != 2 {
+		t.Fatalf("the ended Life earned the Imprint, held from now on: %+v", got)
+	}
+	d.choose(engine.ChoiceContinue)
+	quest := false
+	for i := 0; i < 50 && !quest && d.s.Stage() == engine.StageAfterlife; i++ {
+		if p := d.s.Pending(); p != nil && p.EventID == "quest:fx_vigil:watch" {
+			quest = true
+		}
+		d.tick(d.realm().DefaultPursuit().ID, 1)
+	}
+	if !quest || !slices.Contains(d.s.MetLines(), content.LineKey("fx_lived", "fx_vigil")) {
+		t.Fatalf("the held Imprint's Hidden quest came and is remembered as opened: %v", d.s.MetLines())
+	}
+	d.openGate()
+	d.choose(d.s.Gate().Options[0].ID)
+	d.until(engine.StageLife)
+	ids := func(s *engine.Soul) []string {
+		var out []string
+		for _, h := range s.Imprints() {
+			out = append(out, h.ID)
+		}
+		return out
+	}
+	if got := ids(d.s); !slices.Contains(got, "fx_lived") || !slices.Contains(got, "fx_vow") {
+		t.Fatalf("the quest's reward came with the Gate: %v", got)
+	}
+	replayed, err := engine.ReplaySoul(c, 2, birth, d.log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(replayed.Imprints(), d.s.Imprints()) {
+		t.Fatalf("a replay rebuilds the same Imprints: %+v vs %+v", replayed.Imprints(), d.s.Imprints())
 	}
 }

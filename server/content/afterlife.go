@@ -14,7 +14,7 @@ import (
 // Afterlife limits fixed by the design (Afterlife; Cycle & meta).
 const (
 	StatMemory      = "memory" // the shared past-life memory stat, present in every Cosmology
-	MaxImprints     = 3        // a Soul holds at most this many Imprints
+	MaxImprints     = 5        // a Soul holds at most this many Imprints (ADR 0030; 3 before)
 	MaxImprintLives = 3        // an Imprint lasts 1–3 Lives
 	MinGateOptions  = 2        // a chosen Rebirth Gate offers 2–3 options
 	MaxGateOptions  = 3
@@ -341,6 +341,44 @@ type Imprint struct {
 	CardWeights map[string]int `yaml:"card_weights"`
 	// GateOptions are Rebirth Gate options the Imprint opens at any Gate while the Soul holds it.
 	GateOptions []GateOption `yaml:"gate_options"`
+	// Income adds percent to the Life's own yearly income; Yearly adds stat points every year of the Life (ADR 0030).
+	Income int            `yaml:"income"`
+	Yearly map[string]int `yaml:"yearly"`
+	// Earn (optional) is a condition read on the Life's env when it ends: a Life it holds for earns the Imprint, which
+	// acts from the next Life on (ADR 0030). A Life card may also earn it with the outcome hook `imprint: <id>`.
+	Earn string `yaml:"earn"`
+	// Lines are the Hidden lines the Imprint opens in a Life (chains of Life cards); Quests its Afterlife quest lines,
+	// offered to a Soul that holds it (ADR 0030).
+	Lines  []ImprintLine `yaml:"lines"`
+	Quests []Quest       `yaml:"quests"`
+
+	earn *vm.Program
+}
+
+// ImprintLine is a Hidden line of a Life: Cards are the ids of its Life cards, first to last. It opens when its
+// first card is met and is finished when its last one is (ADR 0030).
+type ImprintLine struct {
+	ID    string   `yaml:"id"`
+	Name  string   `yaml:"name"`
+	Hint  string   `yaml:"hint"`
+	Cards []string `yaml:"cards"`
+}
+
+// Earned reports whether a Life that ends with env earns the Imprint through its `earn` condition.
+func (i *Imprint) Earned(env Env) bool { return i.earn != nil && holds(i.earn, env) }
+
+// LineKey is the id under which the Imprint Book remembers a Hidden line (a Life line or an Afterlife quest).
+func LineKey(imprint, line string) string { return "line:" + imprint + ":" + line }
+
+// LineKeys lists the Imprint's Hidden lines as LineKey ids with their names, Life lines first.
+func (i *Imprint) LineKeys() (keys, names []string) {
+	for _, l := range i.Lines {
+		keys, names = append(keys, LineKey(i.ID, l.ID)), append(names, l.Name)
+	}
+	for _, q := range i.Quests {
+		keys, names = append(keys, LineKey(i.ID, q.ID)), append(names, q.Name)
+	}
+	return keys, names
 }
 
 // CardWeight is the factor the Imprint applies to the draw weight of a card (1 when none of its keys match).
@@ -453,6 +491,24 @@ func (a *Afterlife) Realm(id string) *Realm {
 		}
 	}
 	return nil
+}
+
+// checkImprintLines checks that every card of an Imprint's Hidden lines is a Life event (run after the events load).
+func (b *Bundle) checkImprintLines(add func(file string, err error)) {
+	for _, i := range b.Afterlife.Imprints {
+		for _, l := range i.Lines {
+			for _, id := range l.Cards {
+				if e := b.Event(id); e == nil || len(e.Realms) > 0 {
+					add("afterlife/", fmt.Errorf("imprint %q: line %q: %q is not a Life event", i.ID, l.ID, id))
+				}
+			}
+		}
+	}
+}
+
+// anyStat says whether s is the shared memory stat or a stat of some Cosmology (an Imprint's quest may run in any).
+func (a *Afterlife) anyStat(s string) bool {
+	return s == StatMemory || slices.ContainsFunc(a.Cosmologies, func(c *Cosmology) bool { return slices.Contains(c.StatIDs(), s) })
 }
 
 // Imprint looks an Imprint up by id (nil if unknown).
@@ -687,13 +743,42 @@ func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 		f("needs a hint (how it is gained, for the Imprint Book)")
 	}
 	for s, v := range i.SkillGrowth {
-		if !slices.Contains(Skills, s) || v < -90 || v > 200 {
-			f("skill_growth: %q %d must be a Skill and within [-90,200]", s, v)
+		if !slices.Contains(Skills, s) || v < -90 || v > 300 {
+			f("skill_growth: %q %d must be a Skill and within [-90,300]", s, v)
 		}
 	}
-	if i.Heat < -90 || i.Heat > 200 || i.Mortality < -50 || i.Mortality > 100 {
-		f("heat must be within [-90,200] and mortality within [-50,100]")
+	if i.Heat < -90 || i.Heat > 300 || i.Mortality < -60 || i.Mortality > 150 || i.Income < -90 || i.Income > 300 {
+		f("heat and income must be within [-90,300] and mortality within [-60,150]")
 	}
+	for s, v := range i.Yearly {
+		if !validStat(s) || s == StatWealth || v < -5 || v > 5 || v == 0 {
+			f("yearly: %q %d must be a Life stat other than wealth, within [-5,5] and not 0", s, v)
+		}
+	}
+	i.earn = compileEnv(i.Earn, func(err error) { f("earn expression %q is invalid: %v", i.Earn, err) })
+	lines := map[string]bool{}
+	for _, l := range i.Lines {
+		if l.ID == "" || l.Name == "" || l.Hint == "" || len(l.Cards) < 2 || lines[l.ID] || strings.Contains(l.ID, ":") {
+			f("line %q needs a unique id (without ':'), a name, a hint and at least two cards", l.ID)
+		}
+		lines[l.ID] = true
+	}
+	for j := range i.Quests {
+		q := &i.Quests[j]
+		if lines[q.ID] {
+			f("quest %q has the id of a line", q.ID)
+		}
+		lines[q.ID] = true
+		if len(q.Ranks) > 0 {
+			f("quest %q: an Imprint's quest has no ranks", q.ID)
+		}
+		for _, s := range q.Steps {
+			if s.Crossing != "" {
+				f("quest %q: step %q: an Imprint's quest has no crossing", q.ID, s.ID)
+			}
+		}
+	}
+	b.checkQuestLines(i.Quests, nil, a.anyStat, func(format string, args ...any) { f(format, args...) })
 	if i.Temperament != "" && !slices.Contains(Temperaments, i.Temperament) {
 		f("temperament %q must be one of %v", i.Temperament, Temperaments)
 	}

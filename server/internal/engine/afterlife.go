@@ -76,6 +76,7 @@ type Afterlife struct {
 	deferUntil int            // a bribe holds the Sentences off until this Afterlife year
 	held       []string       // the Imprints the Soul holds (a cleanse spend drops one)
 	bought     []string       // Imprints bought at the Rebirth Gate, taken with the option
+	earned     []string       // Imprints quest answers gave, taken at the Gate (ADR 0030)
 	peak       int            // the highest rank number reached in the Role (0 without one)
 }
 
@@ -148,7 +149,7 @@ func (a *Afterlife) env() content.Env {
 	}
 	env.Peak = a.peak
 	for _, st := range a.quests {
-		if st.state == QuestDone {
+		if st.state == QuestDone && st.imprint == "" { // a Role's rungs count only its own quests
 			env.Quests++
 		}
 	}

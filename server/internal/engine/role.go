@@ -53,10 +53,11 @@ type afterIn struct {
 
 // questState is the persistent state of one quest. It is rebuilt by replaying the action log.
 type questState struct {
-	q     *content.Quest
-	step  string   // the step waiting to be played (while active)
-	done  []string // the steps played, in order
-	state string
+	imprint string // the Imprint whose Hidden line this is ("" for a Role's quest, ADR 0030)
+	q       *content.Quest
+	step    string   // the step waiting to be played (while active)
+	done    []string // the steps played, in order
+	state   string
 }
 
 // questPending is the quest step or crossing waiting for an answer.
@@ -255,21 +256,38 @@ func (a *Afterlife) forcedImprint() string {
 // questCard plays the quest line for the year: it starts the first quest that opens (one at a time) and
 // raises the card of the step waiting. It reports whether a card is now pending (the year is sealed).
 func (a *Afterlife) questCard(y *Year) bool {
-	if a.role == nil || a.errand { // away on an errand: the Role's quests wait until the Soul is home
+	if a.errand { // away on an errand: the quests wait until the Soul is home
 		return false
+	}
+	started := func(q *content.Quest) bool {
+		return slices.ContainsFunc(a.quests, func(s *questState) bool { return s.q == q })
 	}
 	var st *questState
 	if i := slices.IndexFunc(a.quests, func(s *questState) bool { return s.state == QuestActive }); i >= 0 {
-		st = a.quests[i]
-	} else {
-		env, rank := a.env(), a.role.Ranks[a.rank].ID
-		for i := range a.role.Quests {
-			q := &a.role.Quests[i]
-			if !slices.ContainsFunc(a.quests, func(s *questState) bool { return s.q == q }) && q.Open(rank, env) {
-				st = &questState{q: q, step: q.Steps[0].ID, state: QuestActive}
-				a.quests = append(a.quests, st)
-				break
+		if st = a.quests[i]; st.imprint == "" && a.role == nil {
+			return false
+		}
+	} else if a.role != nil || a.heldQuests() {
+		env := a.env()
+		if a.role != nil {
+			rank := a.role.Ranks[a.rank].ID
+			for i := range a.role.Quests {
+				if q := &a.role.Quests[i]; !started(q) && q.Open(rank, env) {
+					st = &questState{q: q, step: q.Steps[0].ID, state: QuestActive}
+					break
+				}
 			}
+		}
+		for _, id := range a.held { // the Hidden lines of the Imprints held, once no Role quest opens (ADR 0030)
+			im := a.c.Afterlife.Imprint(id)
+			for i := 0; st == nil && im != nil && i < len(im.Quests); i++ {
+				if q := &im.Quests[i]; !started(q) && q.Open("", env) {
+					st = &questState{q: q, step: q.Steps[0].ID, state: QuestActive, imprint: id}
+				}
+			}
+		}
+		if st != nil {
+			a.quests = append(a.quests, st)
 		}
 	}
 	if st == nil {
@@ -310,6 +328,11 @@ func (a *Afterlife) questCard(y *Year) bool {
 	a.seal(y)
 	a.cur = y
 	return true
+}
+
+// heldQuests reports whether an Imprint the Soul holds has quest lines.
+func (a *Afterlife) heldQuests() bool {
+	return slices.ContainsFunc(a.held, func(id string) bool { im := a.c.Afterlife.Imprint(id); return im != nil && len(im.Quests) > 0 })
 }
 
 // mortalFigure picks the first Figure of the dead Life, among the roles the crossing meets, that is still
@@ -355,6 +378,9 @@ func (a *Afterlife) chooseQuest(id string) ([]Entry, error) {
 	for _, s := range sortedKeys(ch.Effects) {
 		a.apply(s, ch.Effects[s])
 		e.Effects = append(e.Effects, Effect{Stat: s, Delta: ch.Effects[s]})
+	}
+	if ch.Imprint != "" && !slices.Contains(a.earned, ch.Imprint) {
+		a.earned = append(a.earned, ch.Imprint)
 	}
 	next := ch.Next
 	if qp.crossing != nil {

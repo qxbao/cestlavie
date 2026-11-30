@@ -150,6 +150,9 @@ func (l *Life) openMoneyYear() {
 	} else if l.work.retired {
 		l.money.YearlyIncome *= l.retirement(l.year).Pension * (1 - l.work.pensionCut)
 	}
+	if fx := l.imprintFx.income; fx != 0 && !l.money.HouseholdIncome { // an Imprint's pull on the Life's own pay (ADR 0030)
+		l.money.YearlyIncome *= max(0.1, 1+float64(fx)/100)
+	}
 	if l.work.job != nil || l.work.retired || l.office.held() {
 		l.updateIncomeRank()
 	}
