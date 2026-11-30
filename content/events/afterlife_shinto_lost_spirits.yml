@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Shinto Cosmology, Realm Chốn Lạc Hồn (lost_spirits: the restless dead). Restrained, sensitive, draft: only a human approves.
+
+- id: al_shinto_los_roadside_shrine
+  status: draft
+  sensitive: true
+  scene: [day, village]
+  title: "Miếu nhỏ ven đường"
+  text: "Bên lối ra đồng có một cái miếu bé bằng gỗ, mái chỉ cao tới đầu gối. Ai đó đặt trước miếu một chén nước và một nắm gạo. Ở đây, chỗ ấy là nơi duy nhất còn thơm mùi nhang."
+  realms: [lost_spirits]
+  weight: 3
+  choices:
+    - id: shelter_in_shrine
+      label: "Nép vào dưới mái miếu"
+      outcomes:
+        - weight: 1
+          text: "Mái miếu bé đến mức chỉ đủ che cho một cái bóng. Mưa không rơi vào bạn nữa, và bạn thấy mình được ai đó để ý tới."
+          effects: { kegare: -2, tama: 1 }
+    - id: guard_shrine
+      label: "Ngồi canh cho miếu khỏi bị lãng quên"
+      outcomes:
+        - weight: 1
+          text: "Bạn quét lá rụng bằng một cơn gió nhỏ. Sáng hôm sau, người qua đường dừng lại, chắp tay một cái rồi đi tiếp."
+          deeds: [devotion]
+          effects: { makoto: 2, tama: -1 }
+
+- id: al_shinto_los_dusk_crossroads
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Ngã tư lúc chạng vạng"
+  text: "Giờ chạng vạng, khi người ta chẳng còn phân biệt được bóng cây với bóng người, bạn đứng ở ngã tư đường làng. Cả bốn ngả đều quen, và không ngả nào dẫn bạn về nhà."
+  realms: [lost_spirits]
+  weight: 3
+  choices:
+    - id: walk_toward_lamp
+      label: "Đi về phía ngọn đèn xa nhất"
+      outcomes:
+        - weight: 1
+          text: "Ánh đèn hóa ra là đèn lồng trước một ngôi đền. Bạn chưa vào, nhưng chỉ đứng gần cũng thấy mình dễ thở hơn."
+          effects: { kegare: -1, makoto: 1 }
+    - id: stay_at_crossing
+      label: "Ở lại, vì đây là nơi bạn quen nhất"
+      outcomes:
+        - weight: 1
+          text: "Gió thổi qua bạn như qua một cọc rào. Thời gian trôi mà bạn không chắc đã bao lâu."
+          effects: { tama: -1, kegare: 1 }
+
+- id: al_shinto_los_sweeping_woman
+  status: draft
+  sensitive: true
+  scene: [day, village]
+  title: "Bà lão quét sân"
+  text: "Một bà lão quét sân miếu mỗi sáng và luôn quét cả phía bạn đang đứng, như thể bà biết bạn ở đó. Bà chưa từng nhìn thẳng vào bạn, chỉ khẽ lẩm bẩm vài lời như lời chúc bình an."
+  realms: [lost_spirits]
+  weight: 3
+  choices:
+    - id: follow_broom
+      label: "Đi theo những vệt chổi"
+      outcomes:
+        - weight: 1
+          text: "Vệt chổi dẫn bạn tới bậc thềm đền. Ở đó bạn nghe tiếng chuông gió, và nỗi bồn chồn lắng bớt."
+          effects: { kegare: -1, tama: 1 }
+    - id: thank_her
+      label: "Cúi chào bà, dù bà không thấy"
+      outcomes:
+        - weight: 1
+          text: "Bà dừng tay một thoáng, ngẩng lên nhìn cành cây đung đưa rồi lại tiếp tục quét. Bạn chắc bà đã nhận được."
+          effects: { makoto: 2 }
+
+- id: al_shinto_los_chinkon
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Lễ trấn hồn"
+  text: "Ở đền làng, thầy cúng đang làm lễ cho những người chết không yên. Tiếng trống đều đặn, tiếng chuông ngân dài, và lời đọc nghe như nước chảy qua đá. Họ gọi những hồn vất vưởng, không quát tháo, chỉ mời."
+  realms: [lost_spirits]
+  weight: 4
+  choices:
+    - id: come_to_rite
+      label: "Bước tới gần nơi có tiếng trống"
+      outcomes:
+        - weight: 1
+          text: "Mỗi tiếng trống đập vào người bạn rồi tan đi, mang theo một ít bứt rứt. Khi lễ xong, bạn thấy mình thôi chạy trốn khỏi chính mình."
+          deeds: [devotion]
+          effects: { kegare: -3, tama: 1 }
+    - id: listen_from_afar
+      label: "Đứng ngoài cổng, chưa dám vào"
+      outcomes:
+        - weight: 1
+          text: "Tiếng chuông vẫn tới chỗ bạn đứng. Nó không ép buộc, chỉ để ngỏ, và bạn biết lễ này còn sẽ có thêm lần nữa."
+          effects: { makoto: 1, kegare: -1 }
+
+- id: al_shinto_los_forgotten_place
+  status: draft
+  sensitive: true
+  scene: [night, rain]
+  title: "Nơi mình đã ngã xuống"
+  text: "Bạn lại đứng ở chỗ mình ra đi, một khúc đường mòn sau cơn mưa. Mọi thứ xảy ra quá nhanh, bạn chưa kịp chào ai, chưa kịp nói lời nào. Cỏ đã mọc kín dấu chân."
+  realms: [lost_spirits]
+  weight: 3
+  choices:
+    - id: say_goodbye_aloud
+      label: "Nói lời tạm biệt, dù chẳng ai nghe"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn tan vào mưa, nhưng khi nói xong, bạn thấy mình có thể bước đi, như người vừa đóng cửa sau lưng."
+          effects: { kegare: -2, makoto: 1 }
+    - id: keep_waiting
+      label: "Đứng đợi, biết đâu ai đó sẽ qua"
+      outcomes:
+        - weight: 1
+          text: "Người qua đường thấy lạnh sống lưng, rảo bước. Bạn nhìn họ đi, vừa muốn gọi lại vừa sợ làm họ hoảng."
+          effects: { tama: -1, kegare: 1 }
+
+- id: al_shinto_los_rice_ball
+  status: draft
+  sensitive: true
+  scene: [day, village]
+  title: "Nắm cơm bên bờ ruộng"
+  text: "Một người nông dân gói nắm cơm nhỏ, đặt lên tảng đá bờ ruộng trước khi về. Ông không nói đặt cho ai, chỉ khẽ cúi đầu, như người chào một người quen."
+  realms: [lost_spirits]
+  weight: 3
+  choices:
+    - id: take_rice
+      label: "Nhận nắm cơm, cúi đầu cảm ơn"
+      outcomes:
+        - weight: 1
+          text: "Cơm không hiện ra thật, nhưng hơi ấm của nó đi vào bạn. Lần đầu sau nhiều ngày, bụng bạn không còn trống rỗng."
+          effects: { tama: 2, kegare: -1 }
+    - id: leave_for_other
+      label: "Để lại, nhường cho hồn nào đói hơn"
+      outcomes:
+        - weight: 1
+          text: "Một bóng người nhỏ hơn bạn lách tới, nhận nắm cơm bằng cả hai tay. Bạn thấy mình nhẹ nhõm lạ lùng."
+          deeds: [charity]
+          effects: { makoto: 2, tama: -1 }
+
+- id: al_shinto_los_paper_strips
+  status: draft
+  sensitive: true
+  scene: [day, village]
+  title: "Dải giấy trên sợi dây thừng"
+  text: "Trước một ngôi đền nhỏ, sợi dây thừng rơm giăng ngang cổng, những dải giấy trắng gấp thành hình tia chớp đung đưa theo gió. Mỗi lần gió thổi, chúng phát ra tiếng sột soạt rất khẽ."
+  realms: [lost_spirits]
+  weight: 3
+  choices:
+    - id: listen_rustle
+      label: "Đứng nghe tiếng sột soạt"
+      outcomes:
+        - weight: 1
+          text: "Tiếng ấy nghe như lời thì thầm của ai rất kiên nhẫn. Bạn nghe đến khi hơi thở bình lại."
+          effects: { kegare: -1, tama: 1 }
+    - id: pass_under_rope
+      label: "Thử bước qua sợi dây vào sân đền"
+      outcomes:
+        - weight: 1
+          text: "Bạn chưa vượt qua được, nhưng sợi dây khẽ lay, như một cái gật đầu: chưa tới lúc, rồi sẽ tới."
+          effects: { makoto: 1 }
+
+- id: al_shinto_los_far_festival
+  status: draft
+  sensitive: true
+  scene: [night, summer]
+  title: "Hội làng ở đằng xa"
+  text: "Từ phía bên kia thung lũng vọng tiếng trống hội và tiếng cười. Những ngọn đèn giấy chạy thành hàng dài trên con đường làng. Bạn đứng nhìn từ chỗ tối, giống như ngày nhỏ đứng ngoài hàng rào nhìn bạn bè vào chơi."
+  realms: [lost_spirits]
+  weight: 3
+  choices:
+    - id: join_edge
+      label: "Lại gần, đứng ở rìa đám đông"
+      outcomes:
+        - weight: 1
+          text: "Không ai thấy bạn, nhưng ánh đèn quét qua mặt bạn một lúc. Bạn đứng đó cho tới khi đèn tắt, lòng đỡ lạnh."
+          effects: { tama: 1, kegare: -1 }
+    - id: turn_away
+      label: "Quay đi, sợ nhìn lâu thêm sẽ càng buồn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi vào bóng tối quen thuộc. Tiếng trống nhỏ dần phía sau, và bạn tự nhủ mình ổn."
+          effects: { tama: -1 }
+
+- id: al_shinto_los_who_wronged_me
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Kẻ đã hại mình"
+  text: "Người từng gây ra cái chết của bạn vẫn sống, đang ngủ ngon trong căn nhà ấm. Bạn đứng ở cuối giường họ. Gieo một lời thì thầm vào giấc mơ hay quay lưng đi, chỉ tùy ở bạn."
+  realms: [lost_spirits]
+  weight: 3
+  choices:
+    - id: turn_back_home
+      label: "Quay lưng, để họ ngủ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi ra, không để lại một dấu vết. Trên đường về, sương sớm lau dịu cơn nóng trong ngực."
+          effects: { kegare: -2, makoto: 2 }
+    - id: whisper_bad_dream
+      label: "Gieo một cơn ác mộng cho họ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy trở mình, thở gấp. Bạn thấy hả hê trong chốc lát, rồi bóng tối quanh bạn dày hơn mọi lần."
+          effects: { kegare: 3, tama: 1 }

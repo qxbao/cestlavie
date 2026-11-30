@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Shinto Cosmology, Realm Yomi (Hoàng Tuyền, the dark land under the mountain). Restrained, sensitive, draft: only a human approves.
+
+- id: al_shinto_yom_boulder
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Tảng đá ở cửa hang"
+  text: "Phía trên đầu bạn, một tảng đá khổng lồ chặn kín lối lên. Người ta kể rằng Izanagi đã đẩy nó vào chỗ ấy để bóng tối của người chết không theo ra dương gian. Qua một khe nhỏ, một sợi ánh sáng mỏng như chỉ rơi xuống."
+  realms: [yomi]
+  weight: 3
+  choices:
+    - id: palm_on_stone
+      label: "Áp lòng bàn tay lên mặt đá lạnh"
+      outcomes:
+        - weight: 1
+          text: "Đá không nhúc nhích. Nhưng bạn nghe sau lớp đá có tiếng người đi lại, tiếng nồi niêu, và tay bạn bớt run."
+          effects: { makoto: 1, kegare: -1 }
+    - id: sit_in_the_thread
+      label: "Ngồi xuống dưới sợi ánh sáng"
+      outcomes:
+        - weight: 1
+          text: "Sợi sáng ấy chỉ đủ rọi một vòng nhỏ quanh đầu gối. Bạn ngồi trong đó như ngồi bên bếp lửa ai bỏ lại."
+          effects: { tama: 1 }
+
+- id: al_shinto_yom_rice_water
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Bát cơm và chén nước"
+  text: "Từ trên cao, một bát cơm trắng và một chén nước trong được đặt lên bàn thờ nhỏ trong nhà. Hơi ấm của chúng lọt qua kẽ đá, chạm vào bạn như một cái vỗ nhẹ vào vai."
+  realms: [yomi]
+  weight: 3
+  choices:
+    - id: receive_it
+      label: "Nhận lấy phần cúng của người nhà"
+      outcomes:
+        - weight: 1
+          text: "Cơm có vị gạo mới, nước mát lạnh như nước giếng đầu làng. Bạn thấy lớp bụi tối trên người mỏng đi một chút."
+          deeds: [devotion]
+          effects: { kegare: -2, tama: 1 }
+    - id: keep_for_others
+      label: "Chia cho những hồn ngồi gần, chưa ai cúng"
+      outcomes:
+        - weight: 1
+          text: "Mỗi người nhận một nhúm cơm, một ngụm nước. Không ai nói, nhưng trong bóng tối có tiếng cúi đầu rất khẽ."
+          effects: { makoto: 2, tama: -1 }
+
+- id: al_shinto_yom_salt
+  status: draft
+  sensitive: true
+  scene: [day, village]
+  title: "Muối rắc trước cửa"
+  text: "Ở dương gian, người nhà bạn rắc một nhúm muối trước ngưỡng cửa sau buổi tang lễ. Những hạt trắng rơi xuống Yomi lấp lánh như tuyết nhỏ, và mùi biển lẫn vào bóng tối."
+  realms: [yomi]
+  weight: 3
+  choices:
+    - id: stand_in_salt
+      label: "Đứng giữa những hạt muối rơi"
+      outcomes:
+        - weight: 1
+          text: "Muối chạm vào vai, vào tóc, hơi xót rồi mát. Cái nặng bám theo bạn từ lúc ra đi như được rũ bớt xuống nền đất."
+          effects: { kegare: -2 }
+    - id: gather_a_pinch
+      label: "Nhặt một nhúm cất vào tay áo"
+      outcomes:
+        - weight: 1
+          text: "Nhúm muối nhỏ nằm trong tay áo, lúc nào bạn nắm lại cũng thấy được an ủi. Ở đây, giữ được một thứ của nhà là quý lắm."
+          effects: { tama: 1, makoto: 1 }
+
+- id: al_shinto_yom_two_claps
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Hai tiếng vỗ tay"
+  text: "Trước bàn thờ thần trong nhà, người nhà bạn cúi đầu hai lần, vỗ tay hai tiếng, rồi cúi thêm một lần. Tiếng vỗ tay vang xuống tận Yomi, giòn như tiếng ai bẻ một cành khô."
+  realms: [yomi]
+  weight: 3
+  choices:
+    - id: answer_the_claps
+      label: "Chắp tay đáp lại, dù không ai thấy"
+      outcomes:
+        - weight: 1
+          text: "Hai bàn tay bạn chạm nhau trong bóng tối. Tiếng vỗ rất nhỏ, nhưng ở đâu đó phía trên, có người chợt ngẩng lên."
+          deeds: [devotion]
+          effects: { makoto: 2 }
+    - id: listen_only
+      label: "Chỉ ngồi nghe cho đến khi âm vang tắt hẳn"
+      outcomes:
+        - weight: 1
+          text: "Tiếng vang lùi xa dần như sóng rút. Còn lại trong bạn một khoảng yên tĩnh dễ chịu."
+          effects: { tama: 1, kegare: -1 }
+
+- id: al_shinto_yom_sake
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Chén rượu gạo"
+  text: "Một chén rượu gạo được rót ra trước bàn thờ, mùi men ngọt lan khắp hang tối. Bạn nhận ra mùi ấy: đó là loại rượu ông bạn hay nấu mỗi dịp cuối năm."
+  realms: [yomi]
+  weight: 3
+  choices:
+    - id: drink_to_the_house
+      label: "Nâng chén, chúc cho cả nhà"
+      outcomes:
+        - weight: 1
+          text: "Rượu ấm đi xuống cổ họng, và trong một lúc bạn thấy mình ngồi giữa gian nhà cũ, ai cũng đang cười nói."
+          effects: { tama: 2, kegare: -1 }
+    - id: pour_on_the_ground
+      label: "Rót xuống đất cho những người ngồi quanh"
+      outcomes:
+        - weight: 1
+          text: "Rượu thấm vào đất, và vài bóng người xung quanh khẽ ngả đầu cảm ơn. Bạn thấy lòng mình rộng ra."
+          effects: { makoto: 2, tama: -1 }
+
+- id: al_shinto_yom_memorial_year
+  status: draft
+  sensitive: true
+  scene: [autumn, altar]
+  title: "Lễ giỗ năm thứ ba"
+  text: "Người nhà bạn tụ họp để làm lễ năm thứ ba. Người ta tính mốc cho người đã khuất theo từng năm: thứ nhất, thứ ba, thứ bảy, và cứ thế cho đến năm thứ ba mươi ba. Mỗi mốc, ô uế trên người bạn lại nhạt thêm một lớp."
+  realms: [yomi]
+  weight: 3
+  choices:
+    - id: sit_with_them
+      label: "Ngồi giữa mâm cỗ như một người khách"
+      outcomes:
+        - weight: 1
+          text: "Con cháu kể chuyện cũ, người lớn tuổi nhắc một thói quen của bạn khiến cả nhà bật cười. Trong bóng tối, bạn thấy mình gần nhà hơn."
+          effects: { kegare: -2, makoto: 1 }
+    - id: stay_at_the_edge
+      label: "Đứng lùi ra rìa, sợ mình làm họ buồn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ nhìn từ xa. Có người ngoảnh lại như cảm thấy điều gì, rồi lặng lẽ đặt thêm một đôi đũa."
+          effects: { makoto: 1, tama: -1 }
+
+- id: al_shinto_yom_voice_in_dark
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Tiếng gọi trong bóng tối"
+  text: "Từ phía sâu của Yomi, một giọng nói thì thầm gọi tên bạn. Giọng ấy dịu dàng, quen quen, như tiếng người từng thương bạn. Nó rủ bạn đi sâu thêm, nơi không còn ai đòi hỏi điều gì."
+  realms: [yomi]
+  weight: 3
+  choices:
+    - id: refuse_voice
+      label: "Quay mặt về phía sợi ánh sáng"
+      outcomes:
+        - weight: 1
+          text: "Tiếng thì thầm nhỏ dần rồi tắt. Bạn thấy chân mình còn đứng vững, và mùi khói hương mơ hồ từ phía trên."
+          effects: { makoto: 2, kegare: -1 }
+    - id: follow_a_little
+      label: "Đi theo thử vài bước"
+      outcomes:
+        - weight: 1
+          text: "Bóng tối ở đó đặc hơn, ấm ẩm như đất sau mưa. Bạn quay đầu lại thì thấy sợi sáng đã xa hơn trước một đoạn."
+          effects: { kegare: 2, tama: 1 }
+
+- id: al_shinto_yom_newcomer
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Người mới xuống"
+  text: "Một hồn mới tới ngồi cạnh bạn, còn run vì chuyến đi. Người ấy hỏi nhỏ rằng ở đây có phải là nơi người ta bị quên không."
+  realms: [yomi]
+  weight: 3
+  choices:
+    - id: comfort_newcomer
+      label: "Kể cho người ấy nghe về lễ cúng của người nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể về bát cơm, chén nước, hai tiếng vỗ tay. Người ấy thôi run, và cả hai cùng nhìn lên khe sáng."
+          deeds: [charity]
+          effects: { makoto: 2, tama: -1 }
+    - id: say_nothing
+      label: "Im lặng, vì chính bạn cũng chưa chắc"
+      outcomes:
+        - weight: 1
+          text: "Hai bóng ngồi sát nhau mà không nói. Chỉ vậy mà cả hai đỡ đơn độc phần nào."
+          effects: { tama: 1 }
+
+- id: al_shinto_yom_grudge_held
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Hòn đá trong lòng"
+  text: "Bạn chợt nhớ một người còn sống đã làm bạn thiệt thòi, và chưa từng xin lỗi. Cơn giận cuộn lên trong bóng tối, nóng và quen thuộc, như một ngọn đèn dầu nhỏ cháy giữa chỗ lạnh."
+  realms: [yomi]
+  weight: 3
+  choices:
+    - id: let_it_go
+      label: "Đặt cơn giận xuống như đặt một hòn đá"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt nó xuống, nó nằm lại bên chân. Lòng nhẹ đi, dù người kia chẳng bao giờ biết."
+          effects: { kegare: -2, makoto: 1 }
+    - id: nurse_it
+      label: "Giữ nó lại, vì nó là của bạn"
+      outcomes:
+        - weight: 1
+          text: "Cơn giận cho bạn sức nóng, nhưng cũng làm bóng tối quanh bạn dày hơn một chút."
+          effects: { kegare: 2, tama: 1 }
