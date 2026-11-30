@@ -567,8 +567,8 @@ func TestAfterlifeContentProbe(t *testing.T) {
 					}
 				}
 				if strings.Contains(s.key, "year") || strings.Contains(s.key, "era") {
-					if v, ok := isInt(s.node); ok && (v < 1850 || v > 2075) {
-						t.Errorf("option %d (%s) has year %d outside the World range 1850–2075", i, o.file.rel, v)
+					if v, ok := isInt(s.node); ok && (v < 1850 || v > 2150) {
+						t.Errorf("option %d (%s) has year %d outside the World range 1850–2150", i, o.file.rel, v)
 					}
 				}
 			}

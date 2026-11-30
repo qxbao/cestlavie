@@ -3729,7 +3729,7 @@ export const CreateGuestSoulResponseSchema: GenMessage<CreateGuestSoulResponse> 
  */
 export type StartLifeRequest = Message<"cestlavie.v1.StartLifeRequest"> & {
   /**
-   * 0 = the engine draws the year uniformly over the World range (1850–2075).
+   * 0 = the engine draws the year uniformly from the first timeline year to world.yml last_birth (1850–2026); a later year is refused.
    *
    * @generated from field: int32 birth_year = 1;
    */

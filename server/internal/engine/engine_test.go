@@ -325,14 +325,14 @@ func TestBirthDrawFollowsTheData(t *testing.T) {
 			t.Fatal(err)
 		}
 		y := l.Origin().Year
-		// A random birth leaves 50 years before the timeline ends (docs/game-design.md, Birth).
-		if y < w.From || y > w.To-50 {
-			t.Fatalf("birth year %d outside %d–%d", y, w.From, w.To-50)
+		// A random birth is never after the present, world.yml last_birth (ADR 0026).
+		if y < w.From || y > w.LastBirth {
+			t.Fatalf("birth year %d outside %d–%d", y, w.From, w.LastBirth)
 		}
 		sumYear += float64(y)
 	}
 	// Mean of a uniform year; the standard error is about 1, so 8 years is a wide margin.
-	if mean, want := sumYear/n, float64(w.From+w.To-50)/2; math.Abs(mean-want) > 8 {
+	if mean, want := sumYear/n, float64(w.From+w.LastBirth)/2; math.Abs(mean-want) > 8 {
 		t.Fatalf("mean birth year %.1f, want about %.1f (uniform)", mean, want)
 	}
 
@@ -524,7 +524,7 @@ func TestBirthOverrideAndRebuild(t *testing.T) {
 	if o := l.Origin(); o.Year != 1950 || o.Territory != "vietnam_south" || o.Polity != "french_cochinchina" && o.Polity != "cochinchina_republic" && o.Polity != "state_of_vietnam" {
 		t.Fatalf("override not honoured: %+v", o)
 	}
-	for _, bad := range []engine.Birth{{Year: 1849}, {Year: 2076}, {Territory: "atlantis"}} {
+	for _, bad := range []engine.Birth{{Year: c.World.From - 1}, {Year: c.World.To + 1}, {Territory: "atlantis"}} {
 		if _, err := engine.Start(c, 5, bad); err == nil {
 			t.Fatalf("Start(%+v) must fail", bad)
 		}

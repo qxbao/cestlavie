@@ -282,7 +282,7 @@ func ProbeCircleSimulate(c *content.Bundle, souls int, seed uint64, cosmology, r
 	res := make([]soulRun, souls)
 	parallel(souls, func(i int) {
 		sd := seed + uint64(i)
-		year := c.World.From + rand.New(rand.NewPCG(sd, 0xbb67ae8584caa73b)).IntN(c.World.To-c.World.From+1)
+		year := c.World.From + rand.New(rand.NewPCG(sd, 0xbb67ae8584caa73b)).IntN(c.World.LastBirth-c.World.From+1)
 		p := c.Pursuits[i%len(c.Pursuits)].ID
 		res[i] = playSoul(&open, graph, sd, engine.Birth{Year: year}, p, nil, soulRun{onlyCosmology: cosmology, target: realm})
 	})

@@ -6391,7 +6391,7 @@ func (x *CreateGuestSoulResponse) GetToken() string {
 
 type StartLifeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 0 = the engine draws the year uniformly over the World range (1850–2075).
+	// 0 = the engine draws the year uniformly from the first timeline year to world.yml last_birth (1850–2026); a later year is refused.
 	BirthYear int32 `protobuf:"varint,1,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"`
 	// Empty = the engine draws the Territory by the real births of the birth year.
 	Territory string `protobuf:"bytes,2,opt,name=territory,proto3" json:"territory,omitempty"`

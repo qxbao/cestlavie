@@ -11,6 +11,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"slices"
@@ -202,6 +203,9 @@ func (s *Service) CreateGuestSoul(ctx context.Context, msg *connect.Request[pb.C
 
 func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLifeRequest]) (*connect.Response[pb.StartLifeResponse], error) {
 	req := msg.Msg
+	if req.BirthYear != 0 && int(req.BirthYear) > s.c.World.LastBirth { // a new Life is never born after the present (ADR 0026)
+		return nil, connect.NewError(connect.CodeInvalidArgument, fmt.Errorf("birth year %d is after %d", req.BirthYear, s.c.World.LastBirth))
+	}
 	var raw [8]byte
 	if _, err := rand.Read(raw[:]); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)

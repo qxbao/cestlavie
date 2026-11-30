@@ -878,8 +878,8 @@ func (b *Bundle) checkGateOption(a *Afterlife, o *GateOption, seen map[string]bo
 	}
 	seen[o.ID] = true
 	w := b.World
-	if o.Years[0] > o.Years[1] || o.Years[0] < w.From || o.Years[1] > w.To {
-		of("years %v must be an ascending range within %d–%d", o.Years, w.From, w.To)
+	if o.Years[0] > o.Years[1] || o.Years[0] < w.From || o.Years[1] > w.LastBirth { // a rebirth is a birth: never after the present
+		of("years %v must be an ascending range within %d–%d (last_birth)", o.Years, w.From, w.LastBirth)
 	}
 	for _, t := range o.Territories {
 		if w.Territory(t) == nil {
