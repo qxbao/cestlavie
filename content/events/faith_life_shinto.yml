@@ -1,0 +1,393 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Life cards of Shinto Lives (unit R5c): the household altar, the shrine year, rites of passage, State Shinto and the
+# shrines of a shrinking village, plus two Conversions. Shinto does not proselytise, so a Conversion comes only
+# through a household. All cards are draft.
+
+- id: faith_shinto_miyamairi
+  status: draft
+  sensitive: true
+  title: "Lễ ra mắt thần làng"
+  text: "Đứa con đầu lòng của bạn được ba mươi ngày tuổi. Bà nội muốn bế cháu lên đền của làng để thầy tế đọc lời cầu cho cháu khỏe mạnh. Lần ra mắt thần này gọi là miyamairi."
+  when: 'faith == "shinto" && territory == "japan" && age >= 20 && age <= 42'
+  scene: [day, altar]
+  once: true
+  weight: 4
+  choices:
+    - id: full_rite
+      label: "Mặc áo lễ cho con, mời cả họ lên đền"
+      outcomes:
+        - { weight: 3, text: "Cả họ đi sau bà nội, đứa bé ngủ yên trong tay bạn suốt buổi lễ. Thầy tế đọc tên con bạn trước điện thờ, và bà nội lau nước mắt.", effects: { devotion: 3, relations: 2, money: -0.2 } }
+        - { weight: 1, bad: true, text: "Trời mưa tầm tã, đứa bé khóc suốt buổi lễ. Mọi người cười xòa, nhưng bạn thấy mệt lả.", effects: { devotion: 2, happiness: -1, money: -0.2 } }
+    - id: quiet_visit
+      label: "Chỉ ghé đền một lát, bế con đi cùng"
+      outcomes:
+        - { weight: 1, text: "Bạn đứng trước đền, vỗ tay hai lần rồi cúi đầu thật lâu. Chừng ấy với bạn là đủ.", effects: { devotion: 1, happiness: 1 } }
+    - id: skip
+      label: "Để dịp khác, nhà đang bận"
+      outcomes:
+        - { weight: 1, text: "Bà nội không nói gì, nhưng sáng hôm sau bà tự mình dâng gạo lên bàn thờ thần trong nhà để xin thần che chở cho cháu.", effects: { devotion: -1, relations: -1 } }
+
+- id: faith_shinto_shichi_go_san
+  status: draft
+  sensitive: true
+  title: "Lễ Shichi-Go-San"
+  text: "Giữa tháng Mười một, gia đình đưa con bạn lên đền. Đây là lễ Shichi-Go-San, mừng trẻ ba, năm và bảy tuổi khôn lớn. Đứa nhỏ nắm túi kẹo dài, chân vấp vào vạt áo lễ."
+  when: 'faith == "shinto" && territory == "japan" && age >= 25 && age <= 50'
+  scene: [autumn, day]
+  once: true
+  weight: 4
+  choices:
+    - id: shrine_photo
+      label: "Lên đền lễ rồi chụp ảnh cả nhà"
+      outcomes:
+        - { weight: 3, text: "Bức ảnh trước cổng đền còn treo trong nhà nhiều năm. Đứa nhỏ nhớ mãi cái túi kẹo dài.", effects: { devotion: 2, happiness: 2, money: -0.2 } }
+        - { weight: 1, bad: true, text: "Đứa nhỏ mệt và quấy, buổi chụp ảnh cuối cùng phải bỏ dở. Cả nhà ăn tối muộn.", effects: { devotion: 1, happiness: -1 } }
+    - id: home_meal
+      label: "Làm bữa cơm ở nhà, không mặc áo lễ"
+      outcomes:
+        - { weight: 1, text: "Bữa cơm ấm cúng, đứa nhỏ chỉ lấy làm lạ vì hôm nay cả nhà nấu món mình thích.", effects: { happiness: 1, money: 0.1 } }
+
+- id: faith_shinto_hatsumode
+  status: draft
+  sensitive: true
+  title: "Hatsumode đêm giao thừa"
+  text: "Đêm giao thừa người cả xóm kéo lên đền, xếp hàng dài chờ tiếng chuông đầu năm. Hơi thở ai cũng thành khói trắng trong tiết lạnh. Chuyến đi này gọi là hatsumode, lần lễ đầu tiên của năm."
+  when: 'faith == "shinto" && territory == "japan" && age >= 12'
+  scene: [winter, night]
+  weight: 3
+  choices:
+    - id: queue_up
+      label: "Xếp hàng chờ đến lượt lễ"
+      outcomes:
+        - { weight: 3, text: "Bạn chờ hơn một tiếng, rồi ném đồng xu vào hòm, vỗ tay hai lần và cầu cho cả nhà một năm bình an. Chén rượu ngọt nóng người ta phát ngoài sân làm bạn ấm lên.", effects: { devotion: 2, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Đám đông chen nhau, bạn bị mất cái ví nhỏ giữa chừng. Bạn đành cười trừ rồi cầu cho năm mới đỡ xui hơn.", effects: { devotion: 1, money: -0.1, happiness: -1 } }
+    - id: first_morning
+      label: "Ở nhà, sáng mùng một mới đến lễ khi vắng người"
+      outcomes:
+        - { weight: 1, text: "Sáng mùng một đền vắng, tuyết mỏng bám trên mái. Bạn lễ chậm rãi hơn mọi năm và nghe rõ cả tiếng chim.", effects: { devotion: 2, happiness: 1 } }
+
+- id: faith_shinto_omikuji
+  status: draft
+  sensitive: true
+  title: "Tờ omikuji"
+  text: "Ở đền, bạn bỏ đồng xu rút một tờ giấy dự đoán vận may, gọi là omikuji. Tờ giấy ghi một chữ đáng ngại, kèm lời khuyên về việc bạn đang lo."
+  when: 'faith == "shinto" && territory == "japan" && age >= 10'
+  scene: [day, altar]
+  weight: 2
+  choices:
+    - id: tie_it
+      label: "Buộc tờ giấy vào cành thông ở đền, để vận xấu ở lại đó"
+      outcomes:
+        - { weight: 3, text: "Bạn buộc tờ giấy lên cành, cạnh hàng trăm tờ khác trắng như hoa. Bước ra khỏi cổng đền, lòng nhẹ hẳn đi.", effects: { devotion: 2, happiness: 1 } }
+    - id: keep_it
+      label: "Gấp tờ giấy lại cất vào ví để nhớ lời khuyên"
+      outcomes:
+        - { weight: 2, text: "Lời khuyên trên giấy làm bạn thận trọng hơn một chút trong chuyện đang lo, và chuyện cũng qua êm.", effects: { devotion: 1, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Bạn nghĩ mãi về chữ đáng ngại ấy cả tuần, làm việc gì cũng dè dặt.", effects: { devotion: 1, happiness: -1 } }
+
+- id: faith_shinto_ema_exam
+  status: draft
+  sensitive: true
+  title: "Tấm ema trước kỳ thi"
+  text: "Kỳ thi đầu vào đến gần. Ở đền có những tấm gỗ nhỏ gọi là ema để người ta viết lời cầu nguyện rồi treo lên giá. Bạn bè đã treo kín cả một hàng."
+  when: 'faith == "shinto" && territory == "japan" && age >= 14 && age <= 19'
+  scene: [day, altar]
+  once: true
+  weight: 4
+  choices:
+    - id: write_ema
+      label: "Viết điều mình mong lên tấm ema và treo lên giá"
+      outcomes:
+        - { weight: 3, text: "Bạn viết tên trường và ký tên thật nắn nót. Mỗi lần thấy mình lo, bạn nhớ đến tấm gỗ ấy và học tiếp.", effects: { devotion: 2, knowledge: 1, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Bạn treo ema xong thì thấy yên tâm quá mức, học lơ là mất mấy tuần.", effects: { devotion: 1, knowledge: -1 } }
+    - id: study_only
+      label: "Dành cả buổi chiều ấy ngồi học"
+      outcomes:
+        - { weight: 1, text: "Bạn ôn thêm được một chương. Khi nhìn lại, bạn thấy giờ học ấy cũng yên bình không kém giờ lễ.", effects: { knowledge: 1, devotion: -1 } }
+
+- id: faith_shinto_matsuri_mikoshi
+  status: draft
+  sensitive: true
+  title: "Lễ hội của đền làng"
+  text: "Đến ngày lễ hội của đền làng, người trong xóm khiêng chiếc kiệu thờ (mikoshi) đi qua từng con ngõ, vừa đi vừa hô nhịp. Người ta mời bạn vào đội khiêng năm nay."
+  when: 'faith == "shinto" && territory == "japan" && age >= 16 && age <= 55'
+  scene: [village, summer]
+  weight: 3
+  choices:
+    - id: carry
+      label: "Vào đội khiêng kiệu"
+      outcomes:
+        - { weight: 3, text: "Vai bạn đỏ rát vì đòn kiệu, giọng khản đặc vì hô nhịp, nhưng cả xóm đứng hai bên đường vỗ tay chào. Tối đến bạn ngồi uống với những người cùng khiêng.", effects: { devotion: 2, relations: 2, health: -1 } }
+        - { weight: 1, bad: true, text: "Bạn trượt chân giữa đường, chiếc kiệu nghiêng một chút. Mọi người đỡ kịp, nhưng bạn xấu hổ cả tuần.", effects: { devotion: 1, relations: -1, health: -1 } }
+    - id: help_stalls
+      label: "Phụ dọn quầy hàng và nấu cơm cho đội khiêng"
+      outcomes:
+        - { weight: 1, text: "Bạn đứng bếp suốt ngày, tối nhận một bát canh nóng từ tay người trong đội. Lễ hội năm nay có phần của bạn dù bạn không khiêng.", effects: { relations: 2, devotion: 1 } }
+    - id: watch
+      label: "Đứng xem rồi về, hôm nay còn nhiều việc"
+      outcomes:
+        - { weight: 1, text: "Bạn xem kiệu đi qua, nghe tiếng chuông và tiếng hô rồi quay về làm việc. Xóm này vẫn ghi nhớ ai ra đường, ai ở nhà.", effects: { devotion: -1, relations: -1 } }
+
+- id: faith_shinto_misogi
+  status: draft
+  sensitive: true
+  title: "Rửa sạch trước thềm đền"
+  text: "Sau một chuỗi ngày nặng nề, bạn thấy mình cần được gột sạch. Người trong làng bảo hãy đến đền, múc nước ở chậu đá rửa tay và súc miệng, hoặc xuống dòng suối bên cạnh làm lễ misogi, rửa mình dưới nước lạnh."
+  when: 'faith == "shinto" && territory == "japan" && age >= 18 && age <= 75'
+  scene: [day, spring]
+  weight: 2
+  choices:
+    - id: misogi
+      label: "Xuống suối làm lễ rửa mình cùng thầy tế"
+      outcomes:
+        - { weight: 3, text: "Nước lạnh cắt vào da, bạn thở dốc rồi thở ra thật chậm. Khi bước lên bờ, đầu óc bạn sáng ra và những điều nặng nề dường như đã trôi theo dòng.", effects: { devotion: 3, health: -1, happiness: 2 } }
+        - { weight: 1, bad: true, text: "Bạn chịu lạnh quá sức rồi ốm một tuần. Bạn vẫn thấy lòng thanh thản hơn.", effects: { devotion: 2, health: -2 } }
+    - id: basin_only
+      label: "Rửa tay ở chậu đá rồi lễ ngắn trước đền"
+      outcomes:
+        - { weight: 1, text: "Bạn múc nước, rửa tay trái rồi tay phải, súc miệng nhẹ rồi lễ. Việc nhỏ ấy đủ làm bạn dịu lại.", effects: { devotion: 1, happiness: 1 } }
+
+- id: faith_shinto_setsubun
+  status: draft
+  sensitive: true
+  title: "Ném đậu đêm Setsubun"
+  text: "Chiều cuối đông, nhà bạn làm lễ Setsubun, đuổi tà đón may. Cả nhà ra cửa, tung đậu rang ra ngoài trời và hô lên đuổi quỷ, mời phúc vào nhà."
+  when: 'faith == "shinto" && territory == "japan" && age >= 8'
+  scene: [winter, hearth]
+  weight: 2
+  choices:
+    - id: whole_house
+      label: "Cùng cả nhà tung đậu, mỗi người ăn số đậu bằng tuổi mình"
+      outcomes:
+        - { weight: 3, text: "Đứa nhỏ cười ngặt nghẽo mỗi lần bạn hô, hàng xóm bên cạnh cũng vang lên tiếng hô đáp lại. Hạt đậu rơi đầy bậc cửa mãi đến sáng mới quét.", effects: { devotion: 1, happiness: 2, relations: 1 } }
+    - id: just_eat
+      label: "Chỉ nhai vài hạt đậu rồi đi ngủ sớm"
+      outcomes:
+        - { weight: 1, text: "Tiếng hô của hàng xóm vọng sang, bạn nằm nghe mà không dậy.", effects: { devotion: -1 } }
+
+- id: faith_shinto_obon
+  status: draft
+  sensitive: true
+  title: "Obon với cả hai bàn thờ"
+  text: "Giữa tháng Tám là mùa Obon, đón hồn người đã mất về nhà. Nhà bạn có bàn thờ thần (kamidana) ở một góc, còn bàn thờ tổ tiên theo Phật giáo ở góc kia. Bà nội muốn bạn lo cả hai, rồi mời sư ở chùa đến tụng kinh."
+  when: 'faith == "shinto" && territory == "japan" && age >= 14'
+  scene: [summer, hearth]
+  weight: 3
+  choices:
+    - id: both_sides
+      label: "Cúng ở cả hai bàn thờ và mời sư đến nhà"
+      outcomes:
+        - { weight: 3, text: "Bạn đặt dưa chuột làm ngựa và cà tím làm bò cho linh hồn đi về, rồi đón sư tụng kinh bên bàn thờ tổ tiên. Nhà bạn không thấy hai bên ấy trái nhau.", effects: { devotion: 2, relations: 2, money: -0.1 } }
+    - id: shinto_side
+      label: "Chỉ lo bàn thờ thần, việc kinh để người lớn trong nhà lo"
+      outcomes:
+        - { weight: 1, text: "Bạn thay nước, dâng gạo và muối rồi lễ trước bàn thờ thần. Bên kia, bà nội lặng lẽ thắp hương, tụng kinh một mình.", effects: { devotion: 1, relations: -1 } }
+    - id: lantern_river
+      label: "Thả đèn lồng trôi sông tiễn hồn rồi về"
+      outcomes:
+        - { weight: 1, text: "Những ngọn đèn nhỏ trôi xuôi dòng nước tối. Bạn đứng nhìn đến khi chúng khuất sau khúc quanh.", effects: { happiness: 1, devotion: 1 } }
+
+- id: faith_shinto_wedding
+  status: draft
+  sensitive: true
+  title: "Lễ cưới ở đền"
+  text: "Đến lúc lập gia đình, hai bên bàn nhau làm lễ cưới theo nghi thức Thần đạo ở đền: đôi người cưới nhau mặc áo lễ truyền thống, uống rượu thiêng chia ba chén và thầy tế đọc lời cầu."
+  when: 'faith == "shinto" && territory == "japan" && year >= 1900 && age >= 20 && age <= 40 && home.partner != "spouse"'
+  scene: [day, altar]
+  once: true
+  weight: 4
+  choices:
+    - id: shrine_wedding
+      label: "Làm lễ ở đền, mời hai họ đến chứng kiến"
+      outcomes:
+        - { weight: 3, text: "Trong tiếng sáo của đền, hai người đi chậm theo thầy tế đến điện thờ. Chén rượu thiêng chia ba lần làm bạn run tay, rồi cả hai cùng bật cười.", effects: { devotion: 3, relations: 2, happiness: 2, money: -0.4 } }
+        - { weight: 1, bad: true, text: "Chi phí lễ ở đền vượt xa dự tính, nhà bạn phải vay thêm một khoản. Buổi lễ vẫn đẹp, nhưng món nợ đè nặng mấy năm đầu.", effects: { devotion: 2, money: -0.8, happiness: 1 } }
+    - id: simple_registry
+      label: "Chỉ làm giấy tờ rồi mời bữa cơm giản dị"
+      outcomes:
+        - { weight: 1, text: "Hai người ký tên, sau đó ăn một bữa với vài người thân. Bà nội đòi hôm nào cũng phải đưa nhau đến đền cầu phúc cho đủ.", effects: { happiness: 1, money: 0.1, devotion: -1 } }
+
+- id: faith_shinto_jichinsai
+  status: draft
+  sensitive: true
+  title: "Lễ động thổ"
+  text: "Bạn sắp xây nhà mới. Theo lệ, trước khi đào móng phải làm lễ jichinsai, mời thầy tế đến xin thần đất cho phép dựng nhà và giữ bình an cho người thợ. Nhà thầu nhắc rằng việc này không bắt buộc, nhưng ai cũng làm."
+  when: 'faith == "shinto" && territory == "japan" && age >= 25 && age <= 60 && year >= 1900'
+  scene: [day, spring]
+  once: true
+  weight: 3
+  choices:
+    - id: hold_rite
+      label: "Mời thầy tế đến làm lễ trước khi đào móng"
+      outcomes:
+        - { weight: 3, text: "Bốn góc đất được buộc dây thiêng. Thầy tế đọc lời cầu, bạn đặt nhát xẻng đầu tiên cùng người thợ cả. Cả đội làm việc yên lòng hơn từ hôm ấy.", effects: { devotion: 2, happiness: 1, money: -0.2 } }
+        - { weight: 1, bad: true, text: "Lễ xong, trời đổ mưa suốt hai tuần khiến công trình chậm lại. Người thợ cả vẫn bảo đó là điềm tốt, vì đất đã được tưới.", effects: { devotion: 1, money: -0.3 } }
+    - id: skip_rite
+      label: "Bỏ qua lễ để tiết kiệm"
+      outcomes:
+        - { weight: 2, text: "Công trình đi đúng tiến độ, và bạn tiết kiệm được khoản nhỏ. Dù vậy, người thợ cả cứ lặng lẽ vẩy chút muối ở góc móng mỗi sáng.", effects: { money: 0.2, devotion: -1 } }
+
+- id: faith_shinto_shrine_apprentice
+  status: draft
+  sensitive: true
+  title: "Thầy tế muốn tìm người nối nghiệp"
+  text: "Thầy tế giữ ngôi đền nhỏ của làng đã già, tay run khi cầm cành cây thiêng. Ông hỏi bạn có muốn học cách lo đền: lau dọn, chuẩn bị lễ quanh năm và sống bằng khoản cúng của làng."
+  when: 'faith == "shinto" && territory == "japan" && age >= 20 && age <= 45'
+  scene: [day, altar]
+  once: true
+  weight: 2
+  choices:
+    - id: take_over
+      label: "Nhận học việc và dần trông coi ngôi đền"
+      outcomes:
+        - { weight: 3, text: "Bạn học thuộc từng bài tụng, cách mặc áo lễ, ngày giờ của mỗi cuộc lễ. Thu nhập ít, nhưng cả làng chào bạn bằng cái cúi đầu khác trước.", effects: { devotion: 5, relations: 2, money: -0.2 } }
+        - { weight: 1, bad: true, text: "Khoản cúng của làng mỗi năm một ít vì người trẻ đi xa. Bạn phải làm thêm nghề ngoài để giữ mái đền không dột.", effects: { devotion: 4, money: -0.4, health: -1 } }
+    - id: help_big_days
+      label: "Chỉ giúp vào các dịp lễ lớn, vẫn giữ nghề riêng"
+      outcomes:
+        - { weight: 1, text: "Bạn về mỗi dịp lễ, khoác áo lễ rồi lại lên đường. Ngôi đền vẫn sáng đèn nhờ bạn và một người họ xa của thầy tế.", effects: { devotion: 2, relations: 1 } }
+    - id: decline
+      label: "Từ chối, bạn đi theo đường riêng"
+      outcomes:
+        - { weight: 1, text: "Bạn ra đi nhẹ nhõm mà cũng áy náy. Mỗi lần ngang qua, bạn đứng lặng một lát trước cổng đền.", effects: { devotion: -1, happiness: 1 } }
+
+- id: faith_shinto_state_shrine_school
+  status: draft
+  sensitive: true
+  title: "Tới đền cùng cả trường"
+  text: "Trường bạn đưa học trò đến đền trong các ngày lễ của nhà nước. Ai cũng phải xếp hàng cúi chào trước điện thờ, kể cả những em nhà theo đạo khác. Lệnh trên đưa xuống như vậy."
+  when: 'faith == "shinto" && territory == "japan" && year >= 1890 && year <= 1945 && age >= 6 && age <= 15'
+  scene: [old, day]
+  once: true
+  weight: 5
+  choices:
+    - id: bow
+      label: "Cúi chào như mọi người"
+      outcomes:
+        - { weight: 3, text: "Bạn đứng thẳng trong hàng, cúi chào đúng hiệu lệnh. Với bạn, đền vừa là chỗ của làng, vừa là chỗ của nhà nước.", effects: { devotion: 1, relations: 1 } }
+    - id: bow_quietly
+      label: "Cúi chào, nhưng thầm xin thần làng như vẫn thường xin"
+      outcomes:
+        - { weight: 2, text: "Trong khi cả trường hô vang, bạn nhắm mắt và lẩm nhẩm điều riêng của mình với thần đất quê nhà.", effects: { devotion: 2 } }
+
+- id: faith_shinto_sacred_grove
+  status: draft
+  sensitive: true
+  title: "Rừng thiêng sau đền"
+  text: "Một công ty muốn mua mảnh đất sau đền để làm bãi xe và bán gỗ. Rừng cây cổ ở đó từ lâu được coi là nơi thần ngự. Ban lo việc đền họp bàn và hỏi ý kiến bạn."
+  when: 'faith == "shinto" && territory == "japan" && year >= 1950 && age >= 25 && age <= 70'
+  scene: [village, day]
+  once: true
+  weight: 2
+  choices:
+    - id: defend_grove
+      label: "Ký đơn phản đối và đi vận động trong làng"
+      outcomes:
+        - { weight: 2, text: "Cả xóm cùng ký, kể cả những người ít khi đến đền. Công ty rút lui, và mùa thu năm ấy bạn đứng dưới những cây cổ thụ mà thấy lòng yên.", effects: { devotion: 3, relations: 2, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Dù cả làng phản đối, công ty vẫn mua được nửa mảnh đất. Bạn còn giữ được một góc rừng nhỏ, và nỗi tiếc nuối cũng ở lại.", effects: { devotion: 2, relations: 1, happiness: -1 } }
+    - id: sell_land
+      label: "Đồng ý bán, tiền sẽ giúp sửa lại mái đền"
+      outcomes:
+        - { weight: 1, text: "Mái đền được lợp lại, nhưng gió từ phía mới trống thổi thẳng vào sân. Bạn thấy nhiều người già không muốn nhìn về hướng ấy nữa.", effects: { money: 0.3, devotion: -2, relations: -1 } }
+
+- id: faith_shinto_shrinking_village
+  status: draft
+  sensitive: true
+  title: "Đền của làng vắng người"
+  text: "Làng ngày càng ít người, trường học đã đóng và người trẻ đi lên thành phố. Đền vẫn mở, nhưng lễ hội năm nay thiếu người khiêng kiệu. Một người trong ban lo việc đền hỏi bạn có thể giúp gì."
+  when: 'faith == "shinto" && territory == "japan" && year >= 1990 && age >= 20 && age <= 75'
+  scene: [village, autumn]
+  once: true
+  weight: 3
+  choices:
+    - id: gather
+      label: "Gọi người làng ở xa về cùng giữ lễ hội"
+      outcomes:
+        - { weight: 2, text: "Vài người trẻ từ thành phố về, cả những người chưa bao giờ khiêng kiệu. Năm ấy lễ hội ngắn hơn và lặng hơn, nhưng đền không tắt đèn.", effects: { devotion: 3, relations: 2 } }
+        - { weight: 1, bad: true, text: "Người về chưa đủ, lễ hội phải rút còn một buổi sáng. Bạn đứng dưới mái đền, nhìn chiếc kiệu nằm yên trong nhà kho.", effects: { devotion: 2, happiness: -1 } }
+    - id: merge_shrines
+      label: "Bàn việc sáp nhập với đền lớn ở làng bên"
+      outcomes:
+        - { weight: 1, text: "Ngôi đền nhỏ được gom về làng bên cùng bàn thờ thần. Lễ hội lớn hơn, nhưng nhiều người già không còn đi bộ tới được.", effects: { devotion: -1, relations: -1, money: 0.1 } }
+
+- id: faith_shinto_kamidana_offering
+  status: draft
+  sensitive: true
+  title: "Bàn thờ thần trong nhà"
+  text: "Góc nhà bạn có một bàn thờ thần nhỏ (kamidana) đặt trên cao, nơi người ta dâng gạo, muối và nước mỗi sáng. Dạo này bạn bận rộn, và bình nước đã khô từ mấy hôm."
+  when: 'faith == "shinto" && territory == "japan" && age >= 18'
+  scene: [hearth, day]
+  weight: 2
+  choices:
+    - id: renew
+      label: "Thay nước, lau bụi và dâng gạo muối mới"
+      outcomes:
+        - { weight: 3, text: "Bạn vỗ tay hai lần, cúi đầu một lát. Cả buổi sáng ấy nhà bạn như yên ắng hơn.", effects: { devotion: 2, happiness: 1 } }
+    - id: next_week
+      label: "Để tuần sau, bây giờ chưa kịp"
+      outcomes:
+        - { weight: 1, text: "Tuần sau rồi tuần nữa, chiếc bình khô dần. Người trong nhà thôi hỏi.", effects: { devotion: -2 } }
+
+- id: conv_shinto_shrine_family_marriage
+  status: draft
+  sensitive: true
+  title: "Kết thân với nhà giữ đền"
+  text: "Bạn sắp nên duyên với người trong một gia đình giữ ngôi đền của làng đã nhiều đời. Họ không ép bạn điều gì, nhưng nhà ấy làm lễ lớn mỗi mùa và chuyện trong nhà luôn gắn với đền. Họ hỏi bạn có muốn cùng dự các nghi lễ ấy không."
+  when: 'age >= 20 && age <= 40 && faith == "none" && territory == "japan" && year >= 1946 && year <= 2025'
+  scene: [day, altar]
+  once: true
+  weight: 0.5
+  choices:
+    - id: follow
+      label: "Cùng dự các nghi lễ của nhà đền và học cách lo bàn thờ thần"
+      outcomes:
+        - weight: 3
+          text: "Mùa đầu tiên bạn chỉ đứng sau cùng, cầm khay lễ. Sang năm thứ hai bạn thuộc cả nhịp chuông và cách buộc dây thiêng, và cả nhà gọi bạn như người trong họ."
+          effects: { devotion: -10, relations: 2, happiness: 2 }
+          faith: shinto
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn cố học, nhưng các nghi lễ vẫn thấy xa lạ. Bạn xin họ cho mình chỉ giúp việc dọn dẹp, và họ vui lòng chấp nhận."
+          effects: { happiness: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Chỉ giúp việc nhà, giữ nguyên cách sống của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp dọn đền, đứng xem lễ rồi về. Nhà bên kia không hỏi thêm điều gì."
+          effects: { relations: 1, devotion: 1 }
+
+- id: conv_shinto_kamidana_only
+  status: draft
+  sensitive: true
+  title: "Chỉ còn bàn thờ thần trong nhà"
+  text: "Nhà bạn vốn đăng ký với một ngôi chùa từ nhiều đời, nhưng những năm gần đây người trong họ ít lui tới chùa, chỉ còn đứng trước bàn thờ thần nhỏ trong nhà mỗi sáng. Cả nhà bàn có nên thôi lệ nhà chùa và chỉ giữ lễ này."
+  when: 'age >= 25 && age <= 65 && faith == "buddhist" && territory == "japan" && year >= 1960 && year <= 2025'
+  scene: [hearth, day]
+  once: true
+  weight: 0.4
+  choices:
+    - id: follow
+      label: "Chỉ giữ bàn thờ thần và các lễ đền trong năm"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhắn nhà chùa rằng cả nhà sẽ ít đến hơn. Từ đó sáng nào bạn cũng vỗ tay hai lần trước bàn thờ thần, và mùa nào cũng đưa cả nhà lên đền."
+          effects: { devotion: -10, happiness: 1, relations: 1 }
+          faith: shinto
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bà ngoại nghe chuyện thì buồn lắm, bà nói bàn thờ tổ tiên không thể bỏ. Bạn đành giữ cả hai như trước."
+          effects: { happiness: -1, relations: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Giữ cả hai như bao đời nay"
+      outcomes:
+        - weight: 1
+          text: "Sáng đi chùa, tối vỗ tay trước bàn thờ thần. Cả nhà thấy chẳng có gì phải chọn."
+          effects: { devotion: 2, happiness: 1 }
