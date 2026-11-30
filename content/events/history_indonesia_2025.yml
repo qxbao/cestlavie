@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 
 - id: hist_indonesia_future_clinic_district
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [desk]
   title: "Bàn khám đặt gần cửa"
-  text: "Ở trạm khám, bàn đăng ký dời đến sát cửa để người đi lại khó khỏi phải leo hết cầu thang. Bạn hỏi có thể đặt thêm ghế ở phía không bị mưa hắt không."
+  text: "Trạm khám dời bàn đăng ký xuống sát cửa cho người yếu chân đỡ leo cầu thang. Bạn hỏi kê thêm dãy ghế phía khuất mưa."
   when: "year >= 2026 && year <= 2075 && age >= 55"
   weight: 1
   choices:
@@ -14,166 +14,166 @@
       label: "Chỉ chỗ có mái rộng hơn"
       outcomes:
         - weight: 1
-          text: "Nhân viên đổi chỗ chiếc ghế và để người đang đứng thử đi qua."
+          text: "Nhân viên dời dãy ghế vào trong, nhường lối thoáng cho người đang đứng chờ."
           effects: {relations: 2}
     - id: second
-      label: "Hỏi xem còn buổi khám gần nhà hơn"
+      label: "Hỏi lịch khám ở phường gần hơn"
       outcomes:
         - weight: 1
-          text: "Bạn biết ngày đoàn khám sang các phường xa và ghi giờ vào phiếu."
+          text: "Bạn hỏi được ngày đoàn y tế về phường bên, ghi vội giờ hẹn vào góc phiếu."
           effects: {knowledge: 1}
 
 - id: hist_indonesia_future_wood_archive
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [desk]
   title: "Ghi lại mẫu chạm cũ"
-  text: "Nhóm giữ mẫu gỗ mời người trong làng đến nhận diện hoa văn. Bạn nhìn thấy hai mảnh tưởng cùng kiểu, nhưng người thợ tách ra thành hai thời."
+  text: "Nhóm giữ mẫu gỗ mời dân làng tới nhận mặt hoa văn cũ. Thoạt nhìn hai mảnh chạm y hệt nhau, vậy mà người thợ tách hẳn ra làm hai đời."
   when: "year >= 2028 && year <= 2075 && age >= 14 && age <= 29"
   weight: 1
   choices:
     - id: first
-      label: "Hỏi người thợ chỉ nét khác nhất"
+      label: "Hỏi người thợ nét khác nhất"
       outcomes:
         - weight: 1
-          text: "Họ đặt hai mẫu cạnh nhau. Bây giờ bạn biết vì sao một chiếc phải giữ theo chiều ngược lại."
+          text: "Ông đặt hai mảnh gỗ cạnh nhau; nhìn kỹ vân đục, bạn mới hiểu vì sao một chiếc phải lật ngược chiều."
           effects: {knowledge: 2}
     - id: second
       label: "Viết tên người còn nhớ mẫu gốc"
       outcomes:
         - weight: 1
-          text: "Người giữ kho nhờ bạn hẹn họ đến một buổi để ghi lời kể."
+          text: "Người giữ kho nhờ bạn mời giúp mấy bậc cao niên tới kể lại tích cũ."
           effects: {relations: 1}
 
 - id: hist_indonesia_future_water_shared
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [village]
-  title: "Góp ý về lượt giữ nước"
-  text: "Trong buổi họp chia nước, một người đề nghị tính thêm phần cho những hộ ở dưới dốc. Bản vẽ họ mang tới đã đánh dấu hết các nhánh."
+  title: "Chia lại lượt giữ nước"
+  text: "Buổi họp chia nước có người xin thêm phần cho mấy hộ cuối dốc. Tờ sơ đồ họ trải ra bàn đã khoanh sẵn từng nhánh mương."
   when: "year >= 2028 && year <= 2075 && age >= 15 && residence == \"rural\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_future_repair_community
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [hearth]
-  title: "Ngày góp dụng cụ sửa đồ"
-  text: "Nhà chung mở bàn sửa đồ. Một người tới sửa quạt cùng lúc mang theo chiếc tua vít mà người trước đang cần."
+  title: "Bàn sửa đồ chung của xóm"
+  text: "Nhà chung bày bàn sửa đồ vặt. Người mang quạt hỏng tới sửa lại đem đúng chiếc tua vít mà người ngồi trước đang tìm."
   when: "year >= 2026 && year <= 2075 && age >= 18 && age <= 65"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_future_rail_route
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [indonesian_town]
   title: "Đi thử lối sang ga mới"
-  text: "Bạn đi qua ga khi đường nối còn đang sửa. Người giữ cửa chỉ cho khách lối vòng có bậc thấp và nhắc trời mưa chỗ nào hay trơn."
+  text: "Bạn ghé ga lúc lối nối vẫn đang sửa dở. Nhân viên trực cửa chỉ cho khách đường vòng bậc thấp, dặn kỹ mấy đoạn gạch dễ trơn khi mưa."
   when: "year >= 2027 && year <= 2075 && age >= 12 && residence == \"urban\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_future_stall_space
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [market]
-  title: "Chỗ bày hàng đổi từng tuần"
-  text: "Ban chợ đề nghị luân phiên những quầy gần lối chính. Chủ mấy quầy nhỏ muốn xem trước lịch để biết tuần nào có thể đưa thêm hàng tới."
+  title: "Đổi chỗ sạp hàng theo tuần"
+  text: "Ban quản lý chợ tính chuyện xoay vòng mấy sạp gần cổng chính. Chủ sạp nhỏ đòi xem trước lịch để còn liệu đường nhập thêm hàng."
   when: "year >= 2026 && year <= 2075 && age >= 18 && age <= 65"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_future_ferry_ramp
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [stilt_house]
   title: "Tay vịn xuống phà"
-  text: "Bến thử đổi độ dốc của cầu lên phà. Một người chống gậy đi qua, quay lại báo đoạn nối còn lệch một chút."
+  text: "Bến thử hạ bớt độ dốc cầu phà. Một cụ chống gậy đi thử qua rồi quay lại nhắc đoạn khớp nối vẫn còn hơi hẫng."
   when: "year >= 2026 && year <= 2075 && age >= 55"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_future_youth_batik
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [hearth]
   title: "Mẫu hoa trên túi vải"
-  text: "Người hướng dẫn đưa bạn chọn một trong hai khuôn in. Có người giữ lại cái khuôn mẻ để xem nó sẽ tạo ra hình gì."
+  text: "Thầy dạy in vải đưa bạn chọn một trong hai khuôn hoa. Có bạn lại nhặt đúng cái khuôn mẻ cạnh để xem in lên túi sẽ ra hình gì."
   when: "year >= 2028 && year <= 2075 && age >= 6 && age <= 15"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_future_pesantren_plant
-  status: draft
+  status: reviewed
   sensitive: true
   brief: indonesia/2025-2075
   once: true
   scene: [village]
   title: "Giàn cây bên nhà học kinh"
-  text: "Nhóm học góp mỗi người một chậu cây nhỏ. Khi trời mưa, họ treo thêm máng để nước chảy xuống chỗ vừa đặt chậu."
+  text: "Nhóm học trò góp mỗi người một chậu cây nhỏ. Trời đổ mưa, cả đám bắc thêm máng tre hứng nước chảy thẳng xuống hàng chậu."
   when: "year >= 2028 && year <= 2075 && age >= 12 && faith == \"muslim\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_future_bali_slope
-  status: draft
+  status: reviewed
   sensitive: true
   brief: indonesia/2025-2075
   once: true
   scene: [altar]
   title: "Mái che ở lối đền"
-  text: "Người coi đền họp với các hộ quanh đường dốc để sửa lối thoát nước. Có người mang ảnh bậc đá bị ngập hôm mưa lớn."
+  text: "Người giữ đền họp cùng mấy hộ quanh dốc bàn cách khơi rãnh thoát nước. Có người chìa tấm ảnh chụp bậc đá ngập lênh láng trận mưa trước."
   when: "year >= 2028 && year <= 2075 && age >= 12 && faith == \"hindu\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_future_food_mark
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [ledger]
-  title: "Tìm nguồn lô gạo trong sổ"
-  text: "Một số bao đến chợ ẩm hơn bình thường. Người mua và người bán lấy danh sách giao hàng ra so xem chúng tới từ chuyến nào."
+  title: "Dò sổ tìm lô gạo ẩm"
+  text: "Mấy bao gạo về chợ hơi ẩm tay. Cả người mua lẫn chủ vựa lật sổ giao nhận, dò xem lô này đi chuyến xe nào."
   when: "year >= 2026 && year <= 2075 && age >= 18 && age <= 65"
   weight: 1
   choices:
     - id: first
-      label: "Đề nghị kiểm cả lô trước khi bán"
+      label: "Kiểm hết cả lô trước khi bán"
       outcomes:
         - weight: 1
-          text: "Mấy bao có chung mã được để riêng, còn phần khô chuyển sang quầy bên cạnh."
+          text: "Mấy bao chung mã bị tách riêng, phần gạo khô được đẩy ngay sang sạp bên cạnh."
           effects: {knowledge: 2}
     - id: second
       label: "Gọi người giao hàng tới cùng xem"
       outcomes:
         - weight: 1
-          text: "Người giao nhớ một kiện đã đứng ngoài mái trong lúc chờ xe."
+          text: "Anh giao hàng nhớ ngay ra một kiện từng để dầm mưa ngoài hiên lúc chờ bốc xếp."
           effects: {relations: 1}
 
 - id: hist_indonesia_future_old_recipe
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   once: true
   scene: [hearth]
   title: "Một thìa đầy đến đâu"
-  text: "Người ghi công thức hỏi phải dùng cái thìa nào. Bạn thấy họ vét ngang thìa, trong khi người nấu bao năm nay vẫn đong đầy có ngọn."
+  text: "Người chép công thức nấu ăn cứ gặng hỏi cỡ thìa. Bạn nhìn họ gạt ngang miệng thìa, trong khi người đứng bếp cả đời vẫn quen múc đầy có ngọn."
   when: "year >= 2026 && year <= 2075 && age >= 55"
   weight: 1
   outcomes:

@@ -99,7 +99,7 @@
           skills: { craft: 1 }
 
 - id: school_college_vn_colonial
-  status: draft
+  status: reviewed
   title: "Đại học dưới thời Pháp"
   text: "Cả xứ chỉ có một trường đại học và vài trường cao đẳng, nên mỗi chỗ ngồi đều phải tranh nhau. Trúng tuyển là nở mặt cả nhà."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory startsWith \"vietnam\" && year >= 1920 && year < 1945"
@@ -113,7 +113,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.525
-          text: "Tên bạn nằm trong danh sách trúng tuyển, người nhà gom tiền cho bạn lên thành phố học. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Tên bạn có trong danh sách trúng tuyển, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.4 }
           skills: { scholarship: 2 }
           odds:
@@ -136,7 +136,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.63
-          text: "Tên bạn nằm trong danh sách trúng tuyển, người nhà gom tiền cho bạn lên thành phố học. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Tên bạn có trong danh sách trúng tuyển, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.4 }
           skills: { scholarship: 2 }
           odds:
@@ -158,7 +158,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.665
-          text: "Tên bạn nằm trong danh sách trúng tuyển, người nhà gom tiền cho bạn lên thành phố học. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Tên bạn có trong danh sách trúng tuyển, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.4 }
           skills: { scholarship: 2 }
           odds:
@@ -180,7 +180,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 0.805
-          text: "Tên bạn nằm trong danh sách trúng tuyển, người nhà gom tiền cho bạn lên thành phố học. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Tên bạn có trong danh sách trúng tuyển, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.4 }
           skills: { scholarship: 2 }
           odds:
@@ -202,7 +202,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.63
-          text: "Tên bạn nằm trong danh sách trúng tuyển, người nhà gom tiền cho bạn lên thành phố học. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Tên bạn có trong danh sách trúng tuyển, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.4 }
           skills: { scholarship: 2 }
           odds:
@@ -225,7 +225,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.665
-          text: "Tên bạn nằm trong danh sách trúng tuyển, người nhà gom tiền cho bạn lên thành phố học. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Tên bạn có trong danh sách trúng tuyển, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.4 }
           skills: { scholarship: 2 }
           odds:
@@ -304,10 +304,10 @@
           skills: { craft: 1 }
 
 - id: school_college_vn_north
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Thi vào đại học trong thời chiến"
-  text: "Chiến tranh khiến các trường đại học phải sơ tán lên vùng núi. Số chỗ ít, ai đỗ cũng được cả làng nhớ mặt. Nhà nước phân bổ ngành theo nhu cầu."
+  text: "Thời chiến, các trường đại học đều sơ tán lên vùng núi. Chỉ tiêu ít ỏi, ai đỗ cũng rạng danh cả làng; ngành học do nhà nước phân bổ theo nhu cầu."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && (territory == \"vietnam_north\" || territory == \"vietnam_north_central\") && year >= 1945 && year < 1976"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
@@ -319,7 +319,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.712
-          text: "Bạn đỗ đại học, mang ba lô lên khu sơ tán nhập học. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Bạn đỗ đại học, khoác ba lô lên khu sơ tán. Bạn theo ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -340,7 +340,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.562
-          text: "Bạn đỗ đại học, mang ba lô lên khu sơ tán nhập học. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Bạn đỗ đại học, khoác ba lô lên khu sơ tán. Bạn theo ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -362,7 +362,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 0.862
-          text: "Bạn đỗ đại học, mang ba lô lên khu sơ tán nhập học. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Bạn đỗ đại học, khoác ba lô lên khu sơ tán. Bạn theo ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -383,7 +383,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.712
-          text: "Bạn đỗ đại học, mang ba lô lên khu sơ tán nhập học. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Bạn đỗ đại học, khoác ba lô lên khu sơ tán. Bạn theo ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -404,7 +404,7 @@
       label: "Thi vào ngành hóa học"
       outcomes:
         - weight: 0.75
-          text: "Bạn đỗ đại học, mang ba lô lên khu sơ tán nhập học. Bạn nhập học ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
+          text: "Bạn đỗ đại học, khoác ba lô lên khu sơ tán. Bạn theo ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -425,7 +425,7 @@
       label: "Thi vào trường quân sự"
       outcomes:
         - weight: 0.75
-          text: "Bạn đỗ đại học, mang ba lô lên khu sơ tán nhập học. Bạn nhập học trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
+          text: "Bạn đỗ đại học, khoác ba lô lên khu sơ tán. Bạn theo trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -481,7 +481,7 @@
           skills: { craft: 1 }
 
 - id: school_college_vn_south
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Thi vào đại học ở miền Nam"
   text: "Những trường đại học ở thành phố mở cửa cho ai đủ điểm, còn người khá giả có thể xin đi học nước ngoài. Học phí không rẻ, nhưng tấm bằng là tấm vé vào đời."
@@ -496,7 +496,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.6
-          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí cho bạn. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.25 }
           skills: { scholarship: 2 }
           odds:
@@ -518,7 +518,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.72
-          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí cho bạn. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí. Bạn vào ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.25 }
           skills: { scholarship: 2 }
           odds:
@@ -539,7 +539,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.76
-          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí cho bạn. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.25 }
           skills: { scholarship: 2 }
           odds:
@@ -560,7 +560,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 0.92
-          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí cho bạn. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.25 }
           skills: { scholarship: 2 }
           odds:
@@ -581,7 +581,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.72
-          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí cho bạn. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí. Bạn vào ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.25 }
           skills: { scholarship: 2 }
           odds:
@@ -603,7 +603,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.76
-          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí cho bạn. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.25 }
           skills: { scholarship: 2 }
           odds:
@@ -624,7 +624,7 @@
       label: "Thi vào trường quân sự"
       outcomes:
         - weight: 0.8
-          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí cho bạn. Bạn nhập học trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
+          text: "Bạn trúng tuyển, cả nhà gom tiền đóng học phí. Bạn vào trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
           effects: { knowledge: 1, money: -0.25 }
           skills: { scholarship: 2 }
           odds:
@@ -701,7 +701,7 @@
           skills: { craft: 1 }
 
 - id: school_college_vn_1976
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Kỳ thi tuyển sinh đại học và cao đẳng"
   text: "Mỗi mùa hè hàng trăm nghìn thí sinh dồn về các điểm thi, chỉ một phần nhỏ được nhận. Cả xóm đợi tin báo kết quả."
@@ -716,7 +716,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.665
-          text: "Bạn có tên trong danh sách trúng tuyển, cả nhà mổ gà ăn mừng. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Giấy báo trúng tuyển về tay, cả nhà mổ gà ăn mừng. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -739,7 +739,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.665
-          text: "Bạn có tên trong danh sách trúng tuyển, cả nhà mổ gà ăn mừng. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Giấy báo trúng tuyển về tay, cả nhà mổ gà ăn mừng. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -762,7 +762,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.525
-          text: "Bạn có tên trong danh sách trúng tuyển, cả nhà mổ gà ăn mừng. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Giấy báo trúng tuyển về tay, cả nhà mổ gà ăn mừng. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -786,7 +786,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 0.805
-          text: "Bạn có tên trong danh sách trúng tuyển, cả nhà mổ gà ăn mừng. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Giấy báo trúng tuyển về tay, cả nhà mổ gà ăn mừng. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -809,7 +809,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.63
-          text: "Bạn có tên trong danh sách trúng tuyển, cả nhà mổ gà ăn mừng. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Giấy báo trúng tuyển về tay, cả nhà mổ gà ăn mừng. Bạn vào ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -832,7 +832,7 @@
       label: "Thi vào ngành hóa học"
       outcomes:
         - weight: 0.7
-          text: "Bạn có tên trong danh sách trúng tuyển, cả nhà mổ gà ăn mừng. Bạn nhập học ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
+          text: "Giấy báo trúng tuyển về tay, cả nhà mổ gà ăn mừng. Bạn vào ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -855,7 +855,7 @@
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
         - weight: 0.63
-          text: "Bạn có tên trong danh sách trúng tuyển, cả nhà mổ gà ăn mừng. Bạn nhập học ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
+          text: "Giấy báo trúng tuyển về tay, cả nhà mổ gà ăn mừng. Bạn vào ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -879,7 +879,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.63
-          text: "Bạn có tên trong danh sách trúng tuyển, cả nhà mổ gà ăn mừng. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Giấy báo trúng tuyển về tay, cả nhà mổ gà ăn mừng. Bạn vào ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -903,7 +903,7 @@
       label: "Thi vào trường quân sự"
       outcomes:
         - weight: 0.7
-          text: "Bạn có tên trong danh sách trúng tuyển, cả nhà mổ gà ăn mừng. Bạn nhập học trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
+          text: "Giấy báo trúng tuyển về tay, cả nhà mổ gà ăn mừng. Bạn vào trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -962,7 +962,7 @@
           skills: { craft: 1 }
 
 - id: school_college_vn_modern
-  status: draft
+  status: reviewed
   title: "Mùa thi đại học"
   text: "Mùa thi đại học tới, lò luyện thi đông nghẹt người. Điểm chuẩn của mỗi ngành mỗi trường mỗi khác, mà học phí thì tăng theo từng năm."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory startsWith \"vietnam\" && year >= 2000"
@@ -976,7 +976,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.855
-          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào nhẹ nhõm. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
@@ -998,7 +998,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.855
-          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào nhẹ nhõm. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
@@ -1020,7 +1020,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.675
-          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào nhẹ nhõm. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
@@ -1043,7 +1043,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 1.035
-          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào nhẹ nhõm. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
@@ -1065,7 +1065,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.81
-          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào nhẹ nhõm. Bạn vào ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
@@ -1087,7 +1087,7 @@
       label: "Thi vào ngành hóa học"
       outcomes:
         - weight: 0.9
-          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào. Bạn nhập học ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
+          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào nhẹ nhõm. Bạn vào ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
           effects: { knowledge: 1, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
@@ -1109,7 +1109,7 @@
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
         - weight: 0.81
-          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào. Bạn nhập học ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
+          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào nhẹ nhõm. Bạn vào ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
           effects: { knowledge: 1, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
@@ -1131,7 +1131,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.81
-          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào nhẹ nhõm. Bạn vào ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
@@ -1154,7 +1154,7 @@
       label: "Thi vào trường quân sự"
       outcomes:
         - weight: 0.9
-          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào. Bạn nhập học trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
+          text: "Bạn đủ điểm trúng tuyển, cả nhà thở phào nhẹ nhõm. Bạn vào trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
           effects: { knowledge: 1, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
@@ -1231,7 +1231,7 @@
           skills: { craft: 1 }
 
 - id: school_college_cn_republic
-  status: draft
+  status: reviewed
   title: "Thi vào đại học thời Dân quốc"
   text: "Các trường đại học danh tiếng ở thành phố tự tổ chức kỳ thi tuyển. Ai trúng tuyển là nở mặt nở mày, còn học phí thì không nhỏ."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"china\" && year >= 1906 && year < 1949"
@@ -1245,7 +1245,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.665
-          text: "Bạn trúng tuyển, người nhà gom góp tiền cho bạn vào học. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Bạn trúng tuyển, người nhà gom góp tiền cho đi học. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1267,7 +1267,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.525
-          text: "Bạn trúng tuyển, người nhà gom góp tiền cho bạn vào học. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Bạn trúng tuyển, người nhà gom góp tiền cho đi học. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1290,7 +1290,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.63
-          text: "Bạn trúng tuyển, người nhà gom góp tiền cho bạn vào học. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Bạn trúng tuyển, người nhà gom góp tiền cho đi học. Bạn vào ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1312,7 +1312,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.665
-          text: "Bạn trúng tuyển, người nhà gom góp tiền cho bạn vào học. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Bạn trúng tuyển, người nhà gom góp tiền cho đi học. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1334,7 +1334,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 0.805
-          text: "Bạn trúng tuyển, người nhà gom góp tiền cho bạn vào học. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Bạn trúng tuyển, người nhà gom góp tiền cho đi học. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1356,7 +1356,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.63
-          text: "Bạn trúng tuyển, người nhà gom góp tiền cho bạn vào học. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Bạn trúng tuyển, người nhà gom góp tiền cho đi học. Bạn vào ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1414,10 +1414,10 @@
           skills: { craft: 1 }
 
 - id: school_college_cn_prc
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Thi vào đại học theo kế hoạch"
-  text: "Số chỗ vào đại học do nhà nước định theo nhu cầu của đất nước, và lý lịch gia đình cũng được cân nhắc. Từ năm 1966 kỳ thi tuyển bị đình chỉ, người đi học do đơn vị tiến cử."
+  text: "Chỉ tiêu đại học do nhà nước định theo nhu cầu, lý lịch gia đình cũng được xét kỹ. Từ năm 1966 kỳ thi bị đình chỉ, ai đi học đều phải do đơn vị tiến cử."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"china\" && year >= 1949 && year < 1977"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
@@ -1429,7 +1429,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.665
-          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở cho bạn. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -1452,7 +1452,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.525
-          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở cho bạn. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -1476,7 +1476,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 0.805
-          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở cho bạn. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -1499,7 +1499,7 @@
       label: "Thi vào ngành hóa học"
       outcomes:
         - weight: 0.7
-          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở cho bạn. Bạn nhập học ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
+          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở. Bạn vào ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -1522,7 +1522,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.665
-          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở cho bạn. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -1545,7 +1545,7 @@
       label: "Thi vào trường quân sự"
       outcomes:
         - weight: 0.7
-          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở cho bạn. Bạn nhập học trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
+          text: "Bạn được nhận vào đại học, nhà nước lo chỗ ăn ở. Bạn vào trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -1896,7 +1896,7 @@
           skills: { craft: 1 }
 
 - id: school_college_in_early
-  status: draft
+  status: reviewed
   title: "Thi vào trường đại học thời thuộc địa"
   text: "Chỉ các thành phố lớn mới có đại học dạy theo kiểu phương Tây. Học phí cao, mà tấm bằng mở ra cả con đường làm quan chức."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"india\" && year < 1947"
@@ -1910,7 +1910,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.63
-          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho bạn lên thành phố. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1932,7 +1932,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.525
-          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho bạn lên thành phố. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1955,7 +1955,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.665
-          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho bạn lên thành phố. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1977,7 +1977,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 0.805
-          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho bạn lên thành phố. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -1999,7 +1999,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.63
-          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho bạn lên thành phố. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -2022,7 +2022,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.665
-          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho bạn lên thành phố. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Bạn đỗ kỳ thi đầu vào, người nhà gom góp tiền cho lên thành phố. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.35 }
           skills: { scholarship: 2 }
           odds:
@@ -2101,7 +2101,7 @@
           skills: { craft: 1 }
 
 - id: school_college_in_modern
-  status: draft
+  status: reviewed
   title: "Thi vào đại học cạnh tranh"
   text: "Hàng triệu thí sinh đăng ký cho vài chục nghìn chỗ ở các trường kỹ thuật và y khoa danh tiếng. Mỗi nhà đều có người ôn thi miệt mài."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"india\" && year >= 1947"
@@ -2115,7 +2115,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.57
-          text: "Thứ hạng của bạn đủ để vào trường, người nhà mừng ra nước mắt. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Thứ hạng của bạn đủ vào trường, người nhà mừng rơi nước mắt. Bạn theo ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -2136,7 +2136,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.57
-          text: "Thứ hạng của bạn đủ để vào trường, người nhà mừng ra nước mắt. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Thứ hạng của bạn đủ vào trường, người nhà mừng rơi nước mắt. Bạn theo ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -2157,7 +2157,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.45
-          text: "Thứ hạng của bạn đủ để vào trường, người nhà mừng ra nước mắt. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Thứ hạng của bạn đủ vào trường, người nhà mừng rơi nước mắt. Bạn theo ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -2179,7 +2179,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 0.69
-          text: "Thứ hạng của bạn đủ để vào trường, người nhà mừng ra nước mắt. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Thứ hạng của bạn đủ vào trường, người nhà mừng rơi nước mắt. Bạn theo ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -2200,7 +2200,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.54
-          text: "Thứ hạng của bạn đủ để vào trường, người nhà mừng ra nước mắt. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Thứ hạng của bạn đủ vào trường, người nhà mừng rơi nước mắt. Bạn theo ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -2221,7 +2221,7 @@
       label: "Thi vào ngành hóa học"
       outcomes:
         - weight: 0.6
-          text: "Thứ hạng của bạn đủ để vào trường, người nhà mừng ra nước mắt. Bạn nhập học ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
+          text: "Thứ hạng của bạn đủ vào trường, người nhà mừng rơi nước mắt. Bạn theo ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -2242,7 +2242,7 @@
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
         - weight: 0.54
-          text: "Thứ hạng của bạn đủ để vào trường, người nhà mừng ra nước mắt. Bạn nhập học ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
+          text: "Thứ hạng của bạn đủ vào trường, người nhà mừng rơi nước mắt. Bạn theo ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -2264,7 +2264,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.54
-          text: "Thứ hạng của bạn đủ để vào trường, người nhà mừng ra nước mắt. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Thứ hạng của bạn đủ vào trường, người nhà mừng rơi nước mắt. Bạn theo ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -2286,7 +2286,7 @@
       label: "Thi vào trường quân sự"
       outcomes:
         - weight: 0.6
-          text: "Thứ hạng của bạn đủ để vào trường, người nhà mừng ra nước mắt. Bạn nhập học trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
+          text: "Thứ hạng của bạn đủ vào trường, người nhà mừng rơi nước mắt. Bạn theo trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
           effects: { knowledge: 1, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
@@ -2548,7 +2548,7 @@
           skills: { craft: 1 }
 
 - id: school_college_ru_ussr
-  status: draft
+  status: reviewed
   title: "Kỳ thi vào viện cao đẳng"
   text: "Muốn vào đại học phải qua kỳ thi tuyển. Chỗ học miễn phí và sinh viên được cấp học bổng, nhưng mỗi ngành chỉ nhận vài suất."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"russia\" && year >= 1918"
@@ -2562,7 +2562,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.57
-          text: "Bạn đủ điểm trúng tuyển, được cấp chỗ ở trong ký túc xá. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Bạn đủ điểm trúng tuyển, được xếp chỗ trong ký túc xá. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -2584,7 +2584,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.57
-          text: "Bạn đủ điểm trúng tuyển, được cấp chỗ ở trong ký túc xá. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Bạn đủ điểm trúng tuyển, được xếp chỗ trong ký túc xá. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -2606,7 +2606,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.45
-          text: "Bạn đủ điểm trúng tuyển, được cấp chỗ ở trong ký túc xá. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Bạn đủ điểm trúng tuyển, được xếp chỗ trong ký túc xá. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -2629,7 +2629,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 0.69
-          text: "Bạn đủ điểm trúng tuyển, được cấp chỗ ở trong ký túc xá. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Bạn đủ điểm trúng tuyển, được xếp chỗ trong ký túc xá. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -2651,7 +2651,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.54
-          text: "Bạn đủ điểm trúng tuyển, được cấp chỗ ở trong ký túc xá. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Bạn đủ điểm trúng tuyển, được xếp chỗ trong ký túc xá. Bạn vào ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -2673,7 +2673,7 @@
       label: "Thi vào ngành hóa học"
       outcomes:
         - weight: 0.6
-          text: "Bạn đủ điểm trúng tuyển, được cấp chỗ ở trong ký túc xá. Bạn nhập học ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
+          text: "Bạn đủ điểm trúng tuyển, được xếp chỗ trong ký túc xá. Bạn vào ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -2695,7 +2695,7 @@
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
         - weight: 0.54
-          text: "Bạn đủ điểm trúng tuyển, được cấp chỗ ở trong ký túc xá. Bạn nhập học ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
+          text: "Bạn đủ điểm trúng tuyển, được xếp chỗ trong ký túc xá. Bạn vào ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -2718,7 +2718,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.54
-          text: "Bạn đủ điểm trúng tuyển, được cấp chỗ ở trong ký túc xá. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Bạn đủ điểm trúng tuyển, được xếp chỗ trong ký túc xá. Bạn vào ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -2741,7 +2741,7 @@
       label: "Thi vào trường quân sự"
       outcomes:
         - weight: 0.6
-          text: "Bạn đủ điểm trúng tuyển, được cấp chỗ ở trong ký túc xá. Bạn nhập học trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
+          text: "Bạn đủ điểm trúng tuyển, được xếp chỗ trong ký túc xá. Bạn vào trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
           effects: { knowledge: 1, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
@@ -3852,9 +3852,9 @@
           skills: { craft: 1 }
 
 - id: school_college_usa_modern
-  status: draft
+  status: reviewed
   title: "Hồ sơ vào đại học"
-  text: "Bạn gửi hồ sơ đến nhiều trường cùng lúc. Gia đình có điều kiện nên bạn có thể chọn trường theo ý mình, và điểm thi tuyển sinh cùng bài luận là những thứ quyết định."
+  text: "Bạn nộp hồ sơ vào nhiều trường cùng lúc. Nhà có điều kiện nên bạn tha hồ chọn trường theo ý, chỉ còn đợi điểm thi và bài luận định đoạt."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"usa\" && year >= 1945 && wealth >= 62"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
@@ -3866,7 +3866,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.855
-          text: "Bạn nhận được thư báo nhập học của trường mình chọn. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Thư báo nhập học từ ngôi trường mơ ước đã về tay. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -3887,7 +3887,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.855
-          text: "Bạn nhận được thư báo nhập học của trường mình chọn. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Thư báo nhập học từ ngôi trường mơ ước đã về tay. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -3908,7 +3908,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.675
-          text: "Bạn nhận được thư báo nhập học của trường mình chọn. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Thư báo nhập học từ ngôi trường mơ ước đã về tay. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -3930,7 +3930,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 1.035
-          text: "Bạn nhận được thư báo nhập học của trường mình chọn. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Thư báo nhập học từ ngôi trường mơ ước đã về tay. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -3951,7 +3951,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.81
-          text: "Bạn nhận được thư báo nhập học của trường mình chọn. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Thư báo nhập học từ ngôi trường mơ ước đã về tay. Bạn vào ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -3972,7 +3972,7 @@
       label: "Thi vào ngành hóa học"
       outcomes:
         - weight: 0.9
-          text: "Bạn nhận được thư báo nhập học của trường mình chọn. Bạn nhập học ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
+          text: "Thư báo nhập học từ ngôi trường mơ ước đã về tay. Bạn vào ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -3993,7 +3993,7 @@
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
         - weight: 0.81
-          text: "Bạn nhận được thư báo nhập học của trường mình chọn. Bạn nhập học ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
+          text: "Thư báo nhập học từ ngôi trường mơ ước đã về tay. Bạn vào ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4015,7 +4015,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.81
-          text: "Bạn nhận được thư báo nhập học của trường mình chọn. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Thư báo nhập học từ ngôi trường mơ ước đã về tay. Bạn vào ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4037,7 +4037,7 @@
       label: "Thi vào trường quân sự"
       outcomes:
         - weight: 0.9
-          text: "Bạn nhận được thư báo nhập học của trường mình chọn. Bạn nhập học trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
+          text: "Thư báo nhập học từ ngôi trường mơ ước đã về tay. Bạn vào trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4073,9 +4073,9 @@
           skills: { craft: 1 }
 
 - id: school_college_usa_modern_loan
-  status: draft
+  status: reviewed
   title: "Thư báo học bổng"
-  text: "Bạn gửi hồ sơ đến nhiều trường cùng lúc, nhưng học phí là nỗi lo lớn. Một suất học bổng hay một khoản vay sinh viên có thể quyết định bạn học ở đâu."
+  text: "Bạn nộp hồ sơ vào nhiều trường cùng lúc, nhưng học phí là gánh nặng lớn. Có kiếm được suất học bổng hay khoản vay sinh viên mới quyết định nổi chuyện học hành."
   when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"usa\" && year >= 1945 && wealth < 62"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
@@ -4087,7 +4087,7 @@
       label: "Thi vào ngành kỹ thuật"
       outcomes:
         - weight: 0.855
-          text: "Bạn nhận được thư báo nhập học kèm một gói học bổng nho nhỏ và một khoản vay. Bạn nhập học ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
+          text: "Thư báo nhập học về tay, kèm suất học bổng nhỏ và một khoản vay sinh viên. Bạn vào ngành kỹ thuật, trước mắt là những bài toán và bản vẽ."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4108,7 +4108,7 @@
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
         - weight: 0.855
-          text: "Bạn nhận được thư báo nhập học kèm một gói học bổng nho nhỏ và một khoản vay. Bạn nhập học ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
+          text: "Thư báo nhập học về tay, kèm suất học bổng nhỏ và một khoản vay sinh viên. Bạn vào ngành kinh tế – tài chính, bắt đầu làm quen với sổ sách và số liệu."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4129,7 +4129,7 @@
       label: "Thi vào ngành y – dược"
       outcomes:
         - weight: 0.675
-          text: "Bạn nhận được thư báo nhập học kèm một gói học bổng nho nhỏ và một khoản vay. Bạn nhập học ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
+          text: "Thư báo nhập học về tay, kèm suất học bổng nhỏ và một khoản vay sinh viên. Bạn vào ngành y – dược, những năm dài bên giáo trình và phòng thực hành đang chờ."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4151,7 +4151,7 @@
       label: "Thi vào ngành sư phạm"
       outcomes:
         - weight: 1.035
-          text: "Bạn nhận được thư báo nhập học kèm một gói học bổng nho nhỏ và một khoản vay. Bạn nhập học ngành sư phạm, mong một ngày được đứng trên bục giảng."
+          text: "Thư báo nhập học về tay, kèm suất học bổng nhỏ và một khoản vay sinh viên. Bạn vào ngành sư phạm, mong một ngày được đứng trên bục giảng."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4172,7 +4172,7 @@
       label: "Thi vào ngành luật"
       outcomes:
         - weight: 0.81
-          text: "Bạn nhận được thư báo nhập học kèm một gói học bổng nho nhỏ và một khoản vay. Bạn nhập học ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
+          text: "Thư báo nhập học về tay, kèm suất học bổng nhỏ và một khoản vay sinh viên. Bạn vào ngành luật, làm quen với từng điều khoản và những vụ án mẫu."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4193,7 +4193,7 @@
       label: "Thi vào ngành hóa học"
       outcomes:
         - weight: 0.9
-          text: "Bạn nhận được thư báo nhập học kèm một gói học bổng nho nhỏ và một khoản vay. Bạn nhập học ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
+          text: "Thư báo nhập học về tay, kèm suất học bổng nhỏ và một khoản vay sinh viên. Bạn vào ngành hóa học, những buổi ở phòng thí nghiệm đang chờ."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4214,7 +4214,7 @@
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
         - weight: 0.81
-          text: "Bạn nhận được thư báo nhập học kèm một gói học bổng nho nhỏ và một khoản vay. Bạn nhập học ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
+          text: "Thư báo nhập học về tay, kèm suất học bổng nhỏ và một khoản vay sinh viên. Bạn vào ngành công nghệ thông tin, bên cạnh những dòng mã và những chiếc máy tính."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4236,7 +4236,7 @@
       label: "Thi vào ngành nghệ thuật"
       outcomes:
         - weight: 0.81
-          text: "Bạn nhận được thư báo nhập học kèm một gói học bổng nho nhỏ và một khoản vay. Bạn nhập học ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
+          text: "Thư báo nhập học về tay, kèm suất học bổng nhỏ và một khoản vay sinh viên. Bạn vào ngành nghệ thuật, nơi giá vẽ và những buổi tập luyện đang chờ."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
@@ -4258,7 +4258,7 @@
       label: "Thi vào trường quân sự"
       outcomes:
         - weight: 0.9
-          text: "Bạn nhận được thư báo nhập học kèm một gói học bổng nho nhỏ và một khoản vay. Bạn nhập học trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
+          text: "Thư báo nhập học về tay, kèm suất học bổng nhỏ và một khoản vay sinh viên. Bạn vào trường quân sự, bước vào kỷ luật nghiêm ngặt của doanh trại."
           effects: { knowledge: 1, money: -0.6 }
           skills: { scholarship: 2 }
           odds:

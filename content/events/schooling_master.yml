@@ -61,17 +61,17 @@
           skills: { craft: 1 }
 
 - id: school_master_vn_north
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Cử đi học bậc cao"
-  text: "Nhà nước cần người có trình độ cao để xây dựng đất nước. Cơ quan có thể giới thiệu bạn đi học ở các trường đại học trong hay ngoài nước."
+  text: "Nhà nước đang cần người có trình độ cao để xây dựng đất nước. Cơ quan ngỏ ý giới thiệu bạn đi học tiếp ở trường trong nước hoặc nước ngoài."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && (territory == \"vietnam_north\" || territory == \"vietnam_north_central\") && year >= 1946 && year < 1976"
   scene: [desk]
   weight: 2
   once: true
   choices:
     - id: home
-      label: "Học bậc sau đại học ở trong nước"
+      label: "Học sau đại học trong nước"
       outcomes:
         - weight: 0.7
           text: "Bạn được nhận vào lớp sau đại học, ban ngày làm ban đêm học."
@@ -111,10 +111,10 @@
           text: "Bạn không được chọn trong đợt cử đi học. Nếu còn trong tuổi dự tuyển, bạn sẽ thử lại vào đợt sau."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, tiếp tục đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn gác chuyện đèn sách, chọn một công việc ổn định để gắn bó."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 

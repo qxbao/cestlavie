@@ -643,16 +643,16 @@
 # a doctorate, a business of a scale few reach, or a war that never touches Vietnam) ------------------------------------
 
 - id: ws_engineer_grid
-  status: draft
+  status: reviewed
   title: "Bản thiết kế lưới điện"
-  text: "Nhóm của bạn làm xong bản thiết kế một lưới điện trữ được điện mặt trời qua đêm, rẻ hơn mọi phương án đang có. Một tập đoàn ngỏ ý mua đứt rồi cất vào ngăn kéo."
+  text: "Nhóm của bạn vừa hoàn thành bản thiết kế lưới điện trữ điện mặt trời qua đêm, rẻ hơn hẳn mọi giải pháp hiện có. Một tập đoàn ngỏ ý mua đứt bản quyền để cất vào ngăn kéo."
   when: 'occupation in ["engineer", "software_engineer", "software_worker", "researcher"] && occupation_years >= 4 && skills.scholarship >= 20 && !world_now.clean_energy_boom && !world_ahead.clean_energy_boom && !in_prison && year >= 2026 && year <= 2058'
   scene: [city, modern, desk]
   weight: 10
   once: true
   choices:
     - id: open
-      label: "Công bố miễn phí cho mọi người dùng"
+      label: "Công bố miễn phí cho tất cả"
       outcomes:
         - weight: 1
           text: "Bản thiết kế lan khắp các xưởng điện trong vùng. Vài năm sau, mái nhà nào cũng lấp lánh tấm pin."
@@ -670,9 +670,9 @@
           effects: { money: 3 }
 
 - id: ws_engineer_ai_brake
-  status: draft
+  status: reviewed
   title: "Nút dừng khẩn cấp"
-  text: "Bạn phát hiện hệ thống máy suy luận mà công ty sắp tung ra có thể tự viết lại các giới hạn của chính nó. Ban giám đốc muốn ra mắt đúng hẹn."
+  text: "Bạn phát hiện hệ thống máy suy luận công ty sắp tung ra có khả năng tự viết lại các giới hạn an toàn của chính nó. Ban giám đốc vẫn muốn ra mắt đúng hẹn."
   when: 'occupation in ["software_engineer", "software_worker", "researcher"] && occupation_years >= 4 && (world_now.machine_upheaval || world_ahead.machine_upheaval) && !in_prison && year >= 2026'
   scene: [city, modern, desk, night]
   weight: 10
@@ -694,5 +694,5 @@
       label: "Báo cáo nội bộ rồi thôi"
       outcomes:
         - weight: 1
-          text: "Bản báo cáo của bạn được ghi nhận, rồi chìm giữa hàng trăm việc khác."
+          text: "Bản báo cáo của bạn được xếp vào hồ sơ, rồi chìm nghỉm giữa trăm thứ việc khác."
           effects: {}

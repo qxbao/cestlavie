@@ -1,693 +1,693 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 
 - id: hist_indonesia_oil_budget
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [ledger]
-  title: "Năm nay làm được mấy đoạn đường"
-  text: "Người ghi bảng công trình nói năm nay có tiền làm thêm một đoạn. Xóm dưới hỏi đường họ nằm ở đâu trong danh sách."
+  title: "Danh sách làm đường năm nay"
+  text: "Cán bộ công trình báo năm nay có ngân sách trải thêm một đoạn đường. Cả xóm dưới nhao nhao hỏi lối nhà mình xếp thứ mấy."
   when: "year >= 1975 && year <= 1983 && age >= 18 && age <= 65"
   weight: 1
   choices:
     - id: first
-      label: "Đề nghị công khai thứ tự làm đường"
+      label: "Đề nghị đọc công khai thứ tự"
       outcomes:
         - weight: 1
-          text: "Người phụ trách lấy một bản dự toán ra đọc tên từng đoạn."
+          text: "Người phụ trách mở xấp dự toán, đọc to tên từng đoạn đường trước mặt bà con."
           effects: {relations: 2}
     - id: second
-      label: "Hỏi riêng khi nào tới con đường của xóm"
+      label: "Hỏi riêng lịch làm đường xóm mình"
       outcomes:
         - weight: 1
-          text: "Bạn được hẹn xem thêm lịch giao đá vào cuối tuần."
+          text: "Người phụ trách hẹn cuối tuần ghé xem lịch chở đá dăm về đầu ngõ."
           effects: {knowledge: 1}
 
 - id: hist_indonesia_oil_decline
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [ledger]
-  title: "Đợt mua hàng phải hoãn"
-  text: "Bản thông báo ở chỗ làm nói chi phí sẽ bị cắt. Người quản lý giữ lại danh sách những việc có thể làm với số vật tư hiện có."
+  title: "Thông báo cắt giảm chi tiêu"
+  text: "Bảng tin chỗ làm vừa dán giấy cắt giảm kinh phí. Quản lý gạch bớt mấy đầu mục, chỉ giữ lại những việc đủ vật tư trong kho."
   when: "year >= 1983 && year <= 1988 && age >= 18 && occupation != \"\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_tin_coast
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [market]
-  title: "Thùng quặng chưa đủ cân"
-  text: "Người thu mua kiểm lại thùng rồi gạch số cũ. Vài người nhìn đống đá ngoài hiên, tính xem hôm sau có quay lại không."
+  title: "Thùng quặng hụt cân"
+  text: "Lái buôn cân lại thùng quặng rồi gạch phắt con số cũ. Mấy phu mỏ nhìn đống đá ngoài hiên, lẩm nhẩm tính xem mai có nên ra bãi nữa không."
   when: "year >= 1975 && year <= 1995 && age >= 15 && residence == \"rural\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_oil_boat
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [stilt_house]
-  title: "Chuyến tàu đổi người"
-  text: "Người giữ bến gọi tên những ai được đổi ca. Một người có giờ về khác hẳn trên giấy và xin kiểm lại trước khi chuyển hành lý."
+  title: "Chuyến tàu đổi ca"
+  text: "Người trực bến xướng tên từng người lên tàu đổi ca. Có anh thợ thấy giờ về lệch hẳn so với giấy báo, vội xin đối chiếu lại trước khi vác ba lô xuống boong."
   when: "year >= 1975 && year <= 1997 && age >= 18 && age <= 65"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_transmigration_form
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [envelope]
-  title: "Tờ đăng ký đi lập nghiệp"
-  text: "Người phát đơn nói nơi đến đã có đất và chỗ ở. Đến đoạn hỏi đất nằm ở đâu, họ phải mở thêm một tấm bản đồ."
+  title: "Tờ đơn đi lập nghiệp"
+  text: "Người phát đơn bảo vùng đất mới đã chia sẵn ruộng vườn, nhà cửa. Tới lúc bị hỏi đất nằm khúc nào, ông ta mới lúng túng giở tấm bản đồ ra tra."
   when: "year >= 1975 && year <= 1995 && age >= 18 && age <= 65"
   weight: 1
   choices:
     - id: first
-      label: "Xin xem cả giấy về quyền sử dụng đất"
+      label: "Xin xem giấy tờ chia đất"
       outcomes:
         - weight: 1
-          text: "Bạn biết phần nào đã được đo và phần nào còn phải đợi xác nhận."
+          text: "Bạn xem kỹ bản vẽ, biết rõ khoảnh nào đã cắm mốc, khoảnh nào còn chờ giấy xác nhận."
           effects: {knowledge: 2}
     - id: second
-      label: "Gặp người từng sống ở nơi ghi trên đơn"
+      label: "Hỏi thăm người từng ở vùng đó"
       outcomes:
         - weight: 1
-          text: "Người ấy chỉ ra đoạn đường khó đi lúc mùa mưa đến."
+          text: "Người quen cũ chỉ cho bạn đoạn đường đất đỏ lầy lội mỗi khi mùa mưa ập về."
           effects: {relations: 1}
 
 - id: hist_indonesia_transmigration_boundaries
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [village]
-  title: "Đường đất đã có người đi"
-  text: "Trong sơ đồ nơi định cư mới, đường kẻ đi qua một lối đã có từ lâu. Người chỉ đường xin người đo hỏi các hộ dùng lối ấy trước khi cắm cọc."
+  title: "Lối mòn trên bản đồ mới"
+  text: "Trên sơ đồ khu định cư mới, nét bút kẻ thẳng qua một lối mòn dân đi từ bao đời. Người dẫn đoàn vội xin thợ đo đạc hỏi qua các hộ quanh đó trước khi đóng cọc."
   when: "year >= 1975 && year <= 1995 && age >= 15 && residence == \"rural\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_transmigration_letters
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [envelope]
-  title: "Thư từ khu lập nghiệp"
-  text: "Người nhận đọc đoạn kể về giếng đào chưa tới nước. Họ gấp thư lại rồi hỏi quanh xóm có ai sắp đi chuyến sau."
+  title: "Lá thư từ vùng đất mới"
+  text: "Đọc tới đoạn kể cái giếng đào mãi chưa chạm mạch nước, người nhận thư thở dài gấp tờ giấy lại, quay sang hỏi quanh xóm xem còn ai sắp đi chuyến sau."
   when: "year >= 1975 && year <= 1995 && age >= 18 && age <= 65"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_seed_payment
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [ledger]
-  title: "Tiền giống trừ sau vụ"
-  text: "Người giữ sổ đọc cả tiền giống lẫn tiền phân, đến mục cuối thì ngừng xem lại. Mấy nhà xin ghi số còn nợ vào từng cuốn riêng."
+  title: "Sổ nợ tiền giống, phân bón"
+  text: "Thủ quỹ đọc vanh vách tiền giống, tiền phân, tới dòng cuối bỗng khựng lại dò sổ. Mấy hộ nông dân liền xin chép riêng phần nợ của nhà mình vào sổ tay."
   when: "year >= 1975 && year <= 1991 && age >= 15 && residence == \"rural\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_rice_1984
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [market]
-  title: "Tin tự túc gạo"
-  text: "Loa phát tin cả nước đã tự túc được gạo. Ở sạp, một người vẫn hỏi liệu phần thóc nhà mình có bán được trước kỳ trả nợ."
+  title: "Loa báo tin tự túc gạo"
+  text: "Loa phát thanh vang tin cả nước đã tự túc được gạo. Ngoài sạp chợ, một bác nông dân vẫn thấp thỏm hỏi đống thóc nhà mình có kịp bán trước kỳ trả nợ không."
   when: "year >= 1984 && year <= 1986 && age >= 15 && residence == \"rural\""
   weight: 1
   choices:
     - id: first
-      label: "Hỏi chỗ nào còn mua thóc"
+      label: "Hỏi thăm kho nào còn thu mua"
       outcomes:
         - weight: 1
-          text: "Bạn biết kho sẽ nhận đến cuối tuần rồi mới nghỉ để kiểm kê."
+          text: "Bạn dò được tin kho lớn vẫn nhận thóc hết cuối tuần rồi mới đóng cửa kiểm kê."
           effects: {knowledge: 1}
     - id: second
-      label: "Chờ nghe hết bản tin rồi cùng so giá"
+      label: "Nghe hết tin rồi cùng so giá"
       outcomes:
         - weight: 1
-          text: "Hai người nhận ra giá thu mua dưới làng vừa đổi, bèn đi hỏi lại."
+          text: "Nghe xong bản tin, hai người mới hay giá thu mua ở làng vừa đổi, liền rủ nhau đi hỏi lại."
           effects: {relations: 1}
 
 - id: hist_indonesia_muddy_pumps
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [village]
-  title: "Giờ bơm cho ruộng thấp"
-  text: "Người coi máy bơm đổi giờ vì nước đầu mương cạn. Họ dùng phấn viết ở cửa kho để người đến sau khỏi phải đợi."
+  title: "Đổi giờ bơm nước ruộng trũng"
+  text: "Nước đầu mương rút cạn, thợ máy bơm phải dời lịch chạy máy. Anh ta lấy phấn viết to giờ mới lên cánh cửa kho để bà con đến sau khỏi chờ uổng công."
   when: "year >= 1975 && year <= 1998 && age >= 15 && residence == \"rural\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_mill_coop
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [hearth]
-  title: "Bao cám nặng hơn thường lệ"
-  text: "Người xay xin khách kiểm lại gạo và cám trước khi đi. Họ sợ tới buổi tối không còn nhớ bao nào của nhà nào."
+  title: "Kiểm lại gạo cám ở lò xay"
+  text: "Chủ máy xay nhắc khách đếm lại từng bao gạo, bao cám trước khi chở về, kẻo tới tối mịt lại lẫn hết bao nhà nọ sang nhà kia."
   when: "year >= 1975 && year <= 1998 && age >= 15 && residence == \"rural\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_industrial_gate
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [indonesian_town]
-  title: "Cổng xưởng đông người xin việc"
-  text: "Người ở cổng đọc tên ngành cần tuyển. Một nhóm mang giấy đến chỉ qua được cửa sau khi có người trải giấy ra để đối chiếu."
+  title: "Chờ tuyển người trước cổng xưởng"
+  text: "Bảo vệ đứng ở cổng xướng tên từng phân xưởng đang tuyển thợ. Đám thanh niên cầm hồ sơ chen chúc mãi, đợi người ra trải giấy đối chiếu từng tên mới được lọt vào."
   when: "year >= 1977 && year <= 1997 && age >= 14 && age <= 29"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_garment_count
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [ledger]
-  title: "Mấy đường chỉ phải làm lại"
-  text: "Cuối ca, một đơn hàng bị giữ lại để sửa. Người ghi sổ đếm số áo rồi hỏi bạn đã được tính công sửa riêng chưa."
+  title: "Lô áo lỗi phải may lại"
+  text: "Cuối ca, một lô hàng bị giữ lại vì lỗi đường chỉ. Cô ghi sổ đếm từng chiếc áo rồi quay sang hỏi công sửa đã được tính riêng cho bạn chưa."
   when: "year >= 1977 && year <= 1997 && age >= 18 && occupation != \"\""
   weight: 1
   choices:
     - id: first
-      label: "Đề nghị ghi số áo sửa vào biên nhận"
+      label: "Nhờ ghi số áo sửa vào biên nhận"
       outcomes:
         - weight: 1
-          text: "Khi quản lý tới, người cầm sổ chỉ được ngay số việc đã làm thêm."
+          text: "Lúc quản lý xuống xưởng, cô ghi sổ chìa ngay tờ biên nhận làm chứng phần việc tăng thêm."
           effects: {relations: 2}
     - id: second
-      label: "Đối chiếu với phiếu giao áo"
+      label: "Đối chiếu lại với phiếu giao hàng"
       outcomes:
         - weight: 1
-          text: "Bạn tìm được hai áo đã tính trùng, còn một áo cần hỏi lại người nhận."
+          text: "Bạn rà lại phiếu giao, phát hiện hai chiếc bị đếm trùng và một chiếc thiếu tên người nhận."
           effects: {knowledge: 1}
 
 - id: hist_indonesia_factory_bus
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [indonesian_town]
-  title: "Chuyến xe ca tối"
-  text: "Chiếc xe đợi mọi người qua cổng. Một người tới muộn xin giữ hộ trên ghế cuộn vải mang về sửa."
+  title: "Chuyến xe tan ca tối"
+  text: "Xe ca nổ máy chờ công nhân ùa ra khỏi cổng xưởng. Một chị chạy tới muộn, thở hổn hển nhờ giữ hộ cuộn vải vụn mang về vá lại trên băng ghế."
   when: "year >= 1977 && year <= 1997 && age >= 18 && occupation != \"\" && residence == \"urban\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_thermal_vest
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [market_stall]
-  title: "Hàng xuất còn một lô"
-  text: "Người nhận hàng dán lại mấy thùng còn thiếu địa chỉ. Đến thùng cuối, tem cũ bóc ra để lại một góc giấy trên nắp."
+  title: "Dán lại tem cho lô hàng xuất"
+  text: "Nhân viên kho dán bổ sung địa chỉ lên mấy thùng hàng xuất khẩu. Tới thùng cuối, miếng tem cũ bóc dở rách toạc, dính lại một mẩu giấy nham nhở trên nắp."
   when: "year >= 1980 && year <= 1997 && age >= 12 && residence == \"urban\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_savings_book
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [ledger]
-  title: "Lần đầu ghi khoản gửi"
-  text: "Người ở quầy xoay sổ để bạn thấy số tiền vừa ghi. Chỗ trống bên dưới còn đủ cho nhiều tháng sau."
+  title: "Dòng tiền đầu tiên trong sổ tiết kiệm"
+  text: "Giao dịch viên xoay cuốn sổ tiết kiệm về phía bạn để xem dòng số vừa in. Những dòng kẻ trống bên dưới vẫn còn dài, chờ những tháng tích góp phía trước."
   when: "year >= 1975 && year <= 1997 && age >= 18 && age <= 65 && bank"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_street_plastic
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [market]
-  title: "Hộp nước đọng ở đáy rãnh"
-  text: "Một chiếc hộp nhẹ bị mưa đẩy xuống rãnh. Người quét chợ lấy que gẩy ra trước khi nước dồn lên vỉa hè."
+  title: "Hộp nhựa mắc dưới rãnh nước"
+  text: "Cơn mưa cuốn chiếc hộp nhựa trôi tuột xuống rãnh thoát nước. Bác lao công chợ vội cầm que khều ra trước khi nước ứ ngập lên vỉa hè."
   when: "year >= 1980 && year <= 2000 && age >= 6 && age <= 15"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_bus_ticket
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [indonesian_town]
-  title: "Vé tháng còn thiếu một dấu"
-  text: "Người soát vé đục thêm một lỗ khi thấy tờ vé chưa bấm lượt sáng. Bạn cất vé vào chỗ dễ lấy cho lần sau."
+  title: "Tờ vé tháng thiếu một lỗ bấm"
+  text: "Phụ xe thấy tờ vé tháng chưa bấm lượt sáng liền kẹp kìm đục thêm một lỗ. Bạn vuốt phẳng tờ vé, nhét vào ngăn túi ngoài cho tiện rút."
   when: "year >= 1975 && year <= 2000 && age >= 14 && age <= 29"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_school_uniform
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [hearth]
-  title: "Đường chỉ trên tay áo"
-  text: "Đến lúc mặc thử, một tay áo đồng phục dài hơn tay kia. Người cầm kim gấp nếp lại và hỏi bạn muốn chừa bao nhiêu vải để năm sau còn nới."
+  title: "Lên gấu tay áo đồng phục"
+  text: "Mặc thử bộ đồng phục mới, một bên tay áo dài quá cổ tay. Người thợ may gập nếp vải lại, hỏi bạn muốn chừa dư mấy phân để sang năm còn nới."
   when: "year >= 1975 && year <= 2000 && age >= 6 && age <= 15 && in_school"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_graduation_ride
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [indonesian_town]
-  title: "Đi nhận giấy từ sáng sớm"
-  text: "Một nhóm đi cùng nhau đến lấy giấy ở trường. Khi xe qua bến cuối, bạn mới thấy người ngồi cạnh vẫn giữ một góc giấy hộ ai đó."
+  title: "Chuyến xe sớm đi lấy giấy trường"
+  text: "Cả nhóm rủ nhau đi lấy giấy chứng nhận ở trường từ tờ mờ sáng. Xe chạy qua bến cuối, bạn mới để ý người ngồi cạnh vẫn giữ khư khư một góc tờ giấy hộ bạn mình."
   when: "year >= 1975 && year <= 2000 && age >= 14 && age <= 29 && in_school"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_tv_news
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [hearth]
-  title: "Bản tin ở giờ cơm"
-  text: "Ti vi đang mở lúc có người nhắc đợi ăn xong mới vặn lớn. Bạn nghe được vài tiếng rồi tiếng bát đũa lại át đi."
+  title: "Bản tin thời sự bên mâm cơm"
+  text: "Chiếc ti vi mở nhỏ tiếng khi có người nhắc ăn xong hãy vặn to. Bạn chỉ nghe lõm bõm vài câu rồi tiếng va chạm của bát đũa lại át mất."
   when: "year >= 1975 && year <= 1997 && age >= 8 && home_has.tv"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_satellite_antenna
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [day]
-  title: "Chảo thu tín hiệu trên mái"
-  text: "Người lắp đứng trên thang hỏi bên dưới đã rõ hình chưa. Mỗi lần dịch chảo, họ đợi người dưới nhà hô lên mới thôi."
+  title: "Xoay chảo thu sóng trên mái nhà"
+  text: "Thợ lắp đặt đứng chênh vênh trên thang, vừa xoay chảo vừa gào hỏi bên dưới đã bắt được hình chưa. Cứ nhích một chút, anh ta lại nín thở chờ tiếng hô từ phòng khách vọng lên."
   when: "year >= 1976 && year <= 1995 && age >= 12 && residence == \"urban\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_public_health_corner
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [desk]
-  title: "Ngày cân đo ở nhà chung"
-  text: "Người phụ trách ghi số cân lên phiếu. Có người phải lau tay khô mới cầm được phiếu vừa viết."
+  title: "Ngày cân đo ở trạm y tế xóm"
+  text: "Nhân viên y tế cắm cúi ghi số cân lên từng tờ phiếu. Người mẹ trẻ vội lau khô tay vào vạt áo mới dám đón lấy tờ giấy vừa ráo mực."
   when: "year >= 1986 && year <= 2000 && age >= 18 && age <= 65"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_family_planning_booklet
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [desk]
-  title: "Cuốn sổ tay ở trạm y tế"
-  text: "Người phụ trách đưa một quyển sổ về kế hoạch gia đình. Trong phòng còn người muốn hỏi riêng, bạn thấy nhân viên hẹn họ cuối buổi."
+  title: "Sổ tay kế hoạch hóa gia đình"
+  text: "Cán bộ trạm xá phát cho mỗi người một cuốn sổ tay sinh đẻ có kế hoạch. Thấy có người ngập ngừng muốn hỏi riêng, cô nhân viên khẽ ra hiệu nán lại cuối buổi."
   when: "year >= 1975 && year <= 1998 && age >= 18 && age <= 65"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_arisan_extra
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [hearth]
-  title: "Kỳ góp có người đến trễ"
-  text: "Mọi người chưa bốc thăm vì còn một người chưa tới. Có nhà mang thêm trà, quyết định đợi họ qua ngã tư rồi mới mở ống giấy."
+  title: "Kỳ góp họ chờ người đến muộn"
+  text: "Cả nhóm vẫn chưa chịu bốc thăm vì còn thiếu một chân. Chủ nhà bưng thêm ấm trà ra tiếp, thống nhất đợi người kia qua ngã tư rồi mới khui ống phiếu."
   when: "year >= 1975 && year <= 2000 && age >= 18 && age <= 65"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_worship_megaphone
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [night]
-  title: "Loa ngoài mái hiên"
-  text: "Người coi phòng cầu nguyện hạ giọng khi thử loa. Họ không muốn tiếng thử vang tới nhà đang có người ốm."
+  title: "Thử loa thánh đường"
+  text: "Người trông coi thánh đường vặn nhỏ âm lượng khi thử loa. Ông không muốn tiếng rè rè vang sang căn nhà có người đang ốm bên cạnh."
   when: "year >= 1975 && year <= 2000 && age >= 12 && faith == \"muslim\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_bali_visitors
-  status: draft
+  status: reviewed
   sensitive: true
   brief: indonesia/1975-2000
   once: true
   scene: [altar]
-  title: "Lối riêng qua cổng"
-  text: "Người giữ đền đặt bảng ở cổng vì khách tới đông. Họ chỉ bên nào được đứng xem, nhờ mọi người chừa lối cho người mang lễ."
+  title: "Chia lối trước cổng đền"
+  text: "Khách du lịch kéo tới đông nghịt, người giữ đền phải dựng biển ngay cổng. Ông chỉ rõ khu vực đứng xem, nhắc khách dạt sang bên để chừa lối cho người đội lễ."
   when: "year >= 1975 && year <= 2000 && age >= 12 && faith == \"hindu\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_batik_souvenir
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [market_stall]
-  title: "Tấm vải dành cho người muốn biết nghề"
-  text: "Khách muốn mua vải nhưng chưa biết khác nhau ở đâu. Người thợ chỉ mặt trái còn dấu sáp và đưa họ xem tấm in cạnh đó."
+  title: "Phân biệt vải vẽ sáp và vải in"
+  text: "Khách cầm tấm vải ngắm nghía mà chưa biết hàng thủ công khác hàng in ở đâu. Người thợ lật mặt trái còn hằn dấu sáp ong, đặt cạnh tấm vải in máy cho khách tự so."
   when: "year >= 1975 && year <= 2000 && age >= 14 && age <= 29"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_shadow_tour
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [night]
-  title: "Buổi diễn bắt đầu sớm hơn"
-  text: "Nghệ nhân nhận lời diễn sớm cho một đoàn khách, rồi vẫn để đèn lại cho trẻ trong xóm xem phần sau."
+  title: "Đêm rối bóng mở màn sớm"
+  text: "Nghệ nhân nhận lời diễn sớm cho đoàn khách ghé thăm, xong vẫn để ngọn đèn dầu cháy tiếp cho lũ trẻ trong xóm xem nốt phần sau."
   when: "year >= 1975 && year <= 2000 && age >= 8"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_foreign_remittance
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [envelope]
-  title: "Phiếu gửi tiền kèm thư"
-  text: "Người nhận xem số tiền trước, rồi lật qua mặt có địa chỉ người gửi. Họ cất hai thứ vào hai chỗ khác nhau."
+  title: "Phiếu chuyển tiền từ phương xa"
+  text: "Người nhận liếc nhanh con số tiền gửi trước, rồi mới lật sang mặt ghi địa chỉ người gửi. Xong xuôi, bà cẩn thận cất tờ phiếu và lá thư vào hai ngăn khác nhau."
   when: "year >= 1980 && year <= 2000 && age >= 18 && age <= 65"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_worker_prep
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [desk]
-  title: "Từ đầu tiên trong tập giấy đi làm"
-  text: "Người chuẩn bị sang Nhật tập đọc tên những đồ dùng sẽ gặp ở xưởng. Một cột trong sổ là cách đọc, cột kia ghi nghĩa."
+  title: "Trang vở trước ngày sang Nhật"
+  text: "Đám thanh niên sắp đi xuất khẩu lao động sang Nhật cắm cúi tập đọc tên dụng cụ trong xưởng. Một cột vở ghi phiên âm, cột bên cạnh chú nghĩa từng món."
   when: "year >= 1993 && year <= 2000 && age >= 14 && age <= 29"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_dry_season_crop
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [village]
-  title: "Mương ngắn hơn vì cạn nước"
-  text: "Vụ khô kéo dài. Người phụ trách chia lượt tưới đề nghị chia lại giờ giữa các nhà vì nước không còn tới cuối mương."
+  title: "Chia lại giờ tưới mùa hạn"
+  text: "Nắng hạn kéo dài, nước không còn chảy nổi tới cuối mương. Người coi thủy lợi đề nghị chia lại lượt tưới giữa các hộ."
   when: "year >= 1997 && year <= 1998 && age >= 15 && residence == \"rural\""
   weight: 1
   choices:
     - id: first
-      label: "Kiểm lại nhà nào vừa gieo xong"
+      label: "Rà xem ruộng nào vừa gieo"
       outcomes:
         - weight: 1
-          text: "Các nhà thống nhất tưới ruộng mới gieo trước khi mặt đất nứt thêm."
+          text: "Cả xóm đồng lòng ưu tiên bơm nước cho mấy thửa mới gieo trước khi đất nứt toác."
           effects: {relations: 2}
     - id: second
-      label: "Ghi mực nước lên cọc rồi trở lại chiều nay"
+      label: "Đánh dấu mực nước trên cọc"
       outcomes:
         - weight: 1
-          text: "Đến chiều, bạn có hai vạch để chỉ cho người giữ mương thấy nước đã xuống nhanh thế nào."
+          text: "Tới chiều, hai vạch phấn trên cọc đã cho người coi mương thấy rõ nước rút nhanh cỡ nào."
           effects: {knowledge: 1}
 
 - id: hist_indonesia_fire_haze
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [fog]
-  title: "Khói mù ở tận bến"
-  text: "Bản tin nói đến các đám cháy lớn ở Sumatra và Kalimantan. Người chờ bến đưa tay chỉ chỗ ngày thường thấy rõ bờ đối diện."
+  title: "Khói mù phủ kín bến sông"
+  text: "Đài báo tin cháy rừng dữ dội ở Sumatra và Kalimantan. Người đứng chờ đò đưa tay chỉ về phía bờ bên kia, nơi ngày thường vẫn nhìn rõ mồn một nay chỉ còn một màn khói trắng."
   when: "year >= 1997 && year <= 1998 && age >= 8"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_crisis_exchange
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [ledger]
-  title: "Tỷ giá đổi hai lần trong ngày"
-  text: "Người ở quầy đổi tiền viết con số mới vào chỗ còn trống. Một khách hỏi nếu đem đúng số vừa tính tới thì có đổi được nữa không."
+  title: "Bảng tỷ giá nhảy số liên tục"
+  text: "Nhân viên quầy đổi tiền xóa bảng, viết đè tỷ giá mới lên chỗ trống. Một vị khách vội hỏi nếu quay lại với đúng số tiền vừa nhẩm thì có còn đổi kịp giá này không."
   when: "year >= 1997 && year <= 1998 && age >= 12 && residence == \"urban\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_crisis_supplier
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [market]
-  title: "Giữ giá được tới lúc nào"
-  text: "Người giao hàng nói chỉ giữ giá đến hết buổi. Người mua muốn lấy cả lô, nhưng cả hai phải ngồi xuống tính lại tiền vận chuyển."
+  title: "Giá hàng chỉ giữ hết buổi"
+  text: "Mối giao hàng báo thẳng chỉ giữ giá cũ tới trưa. Bạn muốn ôm cả lô, nhưng hai bên đành ngồi bệt xuống cộng trừ lại tiền xe."
   when: "year >= 1997 && year <= 1999 && age >= 18 && age <= 65"
   weight: 1
   choices:
     - id: first
-      label: "Thỏa thuận mua một phần trước"
+      label: "Thỏa thuận lấy trước một phần"
       outcomes:
         - weight: 1
-          text: "Hai bên giữ được ngày giao và để lại số hàng còn lại cho lần sau."
+          text: "Hai bên chốt được ngày giao đợt đầu, phần hàng còn lại hẹn tính tiếp chuyến sau."
           effects: {relations: 1}
     - id: second
-      label: "Tìm thêm vài quầy mua chung"
+      label: "Rủ thêm mấy sạp góp đơn"
       outcomes:
         - weight: 1
-          text: "Hai quầy bên cạnh đồng ý góp đơn nếu chia được phí xe."
+          text: "Hai sạp bên cạnh gật đầu mua chung ngay nếu được chia đều tiền cước xe tải."
           effects: {knowledge: 1}
 
 - id: hist_indonesia_crisis_gaunt
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [ledger]
-  title: "Cuối tháng nhận một nửa"
-  text: "Phiếu trả lương ghi phần còn lại sẽ thanh toán sau. Người đứng cuối hàng hỏi liệu họ nên quay lại vào ngày nào."
+  title: "Kỳ lương chỉ phát một nửa"
+  text: "Trên phiếu lương ghi rõ phần tiền còn lại sẽ trả sau. Người đứng cuối hàng rụt rè hỏi kế toán xem hôm nào quay lại lĩnh nốt."
   when: "year >= 1997 && year <= 1999 && age >= 18 && occupation != \"\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_crisis_school
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [desk]
-  title: "Một chỗ ngồi bị bỏ trống"
-  text: "Tới lúc người dạy gọi tên, bàn cạnh vẫn trống. Bạn nghe người ở dãy phía sau nói nhà ấy vừa chuyển đi tìm việc."
+  title: "Chiếc bàn trống trong lớp học"
+  text: "Thầy giáo điểm danh tới tên bạn ngồi cạnh mà chỗ vẫn trống trơn. Đám bàn dưới khẽ rỉ tai nhau nhà bạn ấy vừa dọn đi nơi khác tìm việc."
   when: "year >= 1997 && year <= 1999 && age >= 6 && age <= 15 && in_school"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_crisis_rice_shared
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [hearth]
-  title: "Nồi cơm lớn chia nhiều phần"
-  text: "Một nhóm hàng xóm góp gạo nấu chung. Người đong bảo ai chưa góp được cứ lấy đủ phần tối."
+  title: "Nồi cơm chung của cả xóm"
+  text: "Mấy nhà hàng xóm góp gạo thổi chung một nồi cơm lớn. Bà xới cơm dặn ai chưa có gạo góp cứ múc đủ phần ăn tối nay đã."
   when: "year >= 1997 && year <= 1999 && age >= 18 && age <= 65"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_riots_closure
-  status: draft
+  status: reviewed
   sensitive: true
   brief: indonesia/1975-2000
   once: true
   scene: [indonesian_town]
-  title: "Cửa tiệm đóng từ giữa buổi"
-  text: "Sau tin bạo loạn, một dãy hàng đã hạ cửa. Người trong phố hỏi nhau nhà nào cần đưa trẻ sang nơi yên hơn."
+  title: "Cả dãy phố sập cửa giữa trưa"
+  text: "Tin bạo loạn vừa dội tới, cả dãy cửa tiệm vội kéo sập cửa sắt. Người trong phố gọi nhau í ới hỏi xem nhà nào cần gửi trẻ nhỏ sang khu yên ổn hơn."
   when: "year == 1998 && age >= 12 && residence == \"urban\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_riots_repair
-  status: draft
+  status: reviewed
   sensitive: true
   brief: indonesia/1975-2000
   once: true
   scene: [hearth]
-  title: "Tấm ván che cửa bị vỡ"
-  text: "Một nhóm hàng xóm dựng ván trước cửa tiệm bị phá trong bạo loạn. Khi có người đến giúp, họ chỉ chỗ đỡ mà không hỏi tên."
+  title: "Đóng ván che cửa hàng bị đập"
+  text: "Mấy người hàng xóm xúm lại dựng ván gỗ che mặt tiền cửa hàng bị đập phá sau trận bạo loạn. Có người lạ bước tới phụ một tay, chẳng ai hỏi tên mà cứ thế chuyền đinh búa cho nhau."
   when: "year >= 1998 && year <= 1999 && age >= 12 && residence == \"urban\""
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_reform_board
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [desk]
-  title: "Hẹn một buổi nói chuyện công khai"
-  text: "Một nhóm thanh niên thuê phòng để nói chuyện về cuộc bầu cử sắp tới. Họ để giấy ở cửa, mời người muốn phát biểu ghi tên."
+  title: "Buổi diễn đàn trước ngày bầu cử"
+  text: "Nhóm thanh niên thuê một căn phòng để bàn chuyện bầu cử sắp tới. Tờ giấy đặt ngay cửa ra vào, mời ai muốn lên tiếng cứ tự nhiên ghi tên."
   when: "year >= 1998 && year <= 2000 && age >= 14 && age <= 29"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_reform_election
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [desk]
-  title: "Nhiều tên đảng trên tờ hướng dẫn"
-  text: "Người phát giấy hướng dẫn xếp tên các đảng thành gần kín trang. Một người xin thêm bản để mang cho ai không thể ra chợ hôm nay."
+  title: "Tờ hướng dẫn kín tên các đảng"
+  text: "Trên tờ hướng dẫn bầu cử, tên hàng chục đảng phái xếp dày đặc kín trang. Có người xin thêm mấy tờ mang về cho bà con hôm nay không ra chợ được."
   when: "year == 1999 && age >= 18 && age <= 65"
   weight: 1
   choices:
     - id: first
-      label: "Cùng họ đọc hướng dẫn tới cuối"
+      label: "Cùng đọc hết tờ hướng dẫn"
       outcomes:
         - weight: 1
-          text: "Bạn biết điểm bỏ phiếu đã dời từ trường sang nhà chung."
+          text: "Đọc tới dòng cuối, bạn mới hay điểm bỏ phiếu đã dời từ trường học sang nhà văn hóa."
           effects: {knowledge: 2}
     - id: second
-      label: "Chỉ đường cho mấy người đang hỏi"
+      label: "Chỉ đường cho mấy người hỏi thăm"
       outcomes:
         - weight: 1
-          text: "Họ đi thử một đoạn rồi quay lại nhắc bạn chỗ đường rẽ khó nhìn."
+          text: "Họ đi thử một đoạn rồi quay lại dặn bạn chỗ ngã rẽ khuất tầm nhìn."
           effects: {relations: 1}
 
 - id: hist_indonesia_aceh_post
-  status: draft
+  status: reviewed
   sensitive: true
   brief: indonesia/1975-2000
   once: true
   scene: [envelope]
-  title: "Thư từ Aceh thiếu chuyến chuyển"
-  text: "Người giữ bưu cục xếp thư trả lại thành một chồng để gọi người gửi. Nhiều phong bì đã có hai vết đóng dấu khác ngày."
+  title: "Chồng thư trả lại từ Aceh"
+  text: "Nhân viên bưu cục xếp những lá thư bị trả về từ Aceh thành một chồng để báo người gửi. Nhiều phong bì đã in hai con dấu bưu điện lệch nhau cả tháng trời."
   when: "year >= 1989 && year <= 2000 && age >= 8"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_street_badges
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [market]
-  title: "Mấy huy hiệu bày trên chiếu"
-  text: "Người bán xếp các huy hiệu thành từng hàng. Hai đứa nhỏ đang cố đọc tên trên một cái thì gió lật tấm chiếu."
+  title: "Sạp huy hiệu bên lề đường"
+  text: "Người bán hàng rong xếp từng hàng huy hiệu đảng phái ngay ngắn trên manh chiếu. Hai đứa nhỏ đang chúi đầu đánh vần dòng chữ thì một cơn gió thổi tốc mép chiếu."
   when: "year >= 1998 && year <= 2000 && age >= 6 && age <= 15"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_rural_kite
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [village]
-  title: "Diều mắc vào bụi tre"
-  text: "Sợi dây chùng xuống trước khi bạn thấy diều nằm trên ngọn tre. Một đứa khác đưa cho bạn cuộn dây để khỏi bị rối."
+  title: "Cánh diều vướng ngọn tre"
+  text: "Sợi dây bỗng chùng hẳn xuống, ngước lên đã thấy cánh diều vắt vẻo trên ngọn tre. Đứa bạn bên cạnh vội chìa cuộn dây ra hứng để khỏi rối tung."
   when: "year >= 1975 && year <= 2000 && age >= 6 && age <= 15"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_workshop_listener
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [hearth]
-  title: "Chiếc máy được thử bằng tai"
-  text: "Thợ cho máy chạy một lát rồi tắt. Họ hỏi bạn đoạn tiếng kêu lạ bắt đầu lúc nào."
+  title: "Bắt bệnh máy móc bằng tai"
+  text: "Bác thợ cho máy nổ rì rì một lúc rồi tắt phụt. Bác quay sang hỏi bạn tiếng lọc xọc lạ tai lúc nãy bắt đầu từ nhịp nào."
   when: "year >= 1975 && year <= 2000 && age >= 14 && age <= 29"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_ceramic_repair
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [hearth]
-  title: "Cái bát giữ lâu nhất"
-  text: "Một người cất chiếc bát đã gắn lại vào trong tủ. Họ nói nó không dùng được với nước nóng, nhưng còn đựng chìa khóa được."
+  title: "Chiếc bát sành gắn keo"
+  text: "Bà cụ cất chiếc bát sành vừa gắn lại vào góc tủ. Bà bảo nó chẳng chan canh nóng được nữa, nhưng để đựng chìa khóa thì vẫn còn dùng tốt."
   when: "year >= 1975 && year <= 2000 && age >= 55"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_first_internet_notice
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [desk]
-  title: "Mở một trang mất cả buổi"
-  text: "Trang trên mạng hiện từng hàng một. Đến lúc hình hiện đủ, bạn đã đọc xong cả dòng chữ nhỏ bên dưới."
+  title: "Trang mạng chạy chậm rì"
+  text: "Trang web nhích từng dòng chữ một trên màn hình. Đợi mãi tới lúc tấm ảnh hiện rõ hình thù, bạn đã đọc nhẵn cả hàng chú thích nhỏ xíu bên dưới."
   when: "year >= 1995 && year <= 2000 && age >= 14 && age <= 29 && home_has.internet"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_bank_window
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [ledger]
-  title: "Xếp hàng hỏi về tiền gửi"
-  text: "Người ở quầy báo chỉ một cửa còn mở. Mọi người chuyển hàng sang phía ấy mà vẫn giữ ai đứng trước, ai tới sau."
+  title: "Xếp hàng trước quầy ngân hàng"
+  text: "Nhân viên ngân hàng báo hôm nay chỉ mở một cửa giao dịch. Cả hàng người lặng lẽ dồn sang phía ấy, vẫn giữ nguyên thứ tự trước sau không ai chen lấn."
   when: "year >= 1998 && year <= 2000 && age >= 18 && age <= 65 && bank"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_school_paper_return
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [desk]
-  title: "Tờ giấy có hai mặt chữ"
-  text: "Bài ở mặt trước đã được trả. Bạn lật ra mới thấy người dạy viết thêm một câu ngắn ở mặt sau."
+  title: "Lời phê ở mặt sau bài kiểm tra"
+  text: "Cô giáo trả lại tờ bài kiểm tra với điểm số ở mặt trước. Lật ra mặt sau, bạn mới thấy cô nắn nót viết thêm một dòng nhắn nhủ."
   when: "year >= 1975 && year <= 2000 && age >= 6 && age <= 15 && in_school"
   weight: 1
   outcomes:
     - { weight: 1 }
 
 - id: hist_indonesia_lamp_path
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   once: true
   scene: [night]
-  title: "Đèn trên lối ra nhà chung"
-  text: "Một người kê đèn thấp hơn để chiếu rõ bậc tam cấp. Người đi cạnh vô thức bước chậm lại ở chỗ không còn tối."
+  title: "Ngọn đèn soi bậc tam cấp"
+  text: "Có người hạ thấp ngọn đèn xuống sát nền để soi rõ mấy bậc tam cấp nhà sinh hoạt xóm. Người đi bên cạnh thấy lối sáng hẳn lên, bước chân cũng chậm lại cho khỏi hụt."
   when: "year >= 1975 && year <= 2000 && age >= 15 && residence == \"rural\""
   weight: 1
   outcomes:

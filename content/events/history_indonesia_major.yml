@@ -1,39 +1,39 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 
 - id: hist_indonesia_abolition
-  status: draft
+  status: reviewed
   brief: indonesia/1850-1900
   salience: major
   once: true
   sensitive: true
   scene: [indonesian_town, ledger]
   title: "Tờ cáo thị ở Đông Ấn"
-  text: "Ở vùng Hà Lan trực tiếp cai trị, một cáo thị báo chế độ nô lệ đã bị bãi bỏ. Người đứng chen trước tờ giấy hỏi bao giờ việc đó mới đến làng của họ."
+  text: "Tại vùng Hà Lan trực tiếp cai trị, tờ cáo thị mới dán báo chế độ nô lệ đã bãi bỏ. Đám đông đứng chen trước bảng tin, xôn xao hỏi bao giờ lệnh ấy mới về tới làng mình."
   when: "year == 1860 && age >= 8"
   weight: 1
   choices:
     - id: read
-      label: "Nghe người biết chữ đọc hết tờ cáo thị"
+      label: "Nghe người biết chữ đọc tờ cáo thị"
       outcomes:
         - weight: 1
-          text: "Đọc tới cuối, người ấy vẫn chưa tìm thấy tên làng. Bạn nghe họ hẹn sẽ hỏi thêm ở phủ."
+          text: "Đọc đến dòng cuối vẫn chẳng thấy tên làng mình, người ấy đành hẹn mai lên phủ hỏi lại."
           effects: {knowledge: 2}
     - id: record
       label: "Nhớ lấy ngày ghi ở đầu tờ giấy"
       outcomes:
         - weight: 1
-          text: "Bạn nhắc lại ngày cho người bên cạnh. Họ bảo sẽ ghi riêng ngày người nhà thực sự được trở về."
+          text: "Bạn đọc lại ngày tháng cho người bên cạnh nhớ. Họ lẩm nhẩm bảo sẽ tự ghi thêm ngày người nhà thật sự bước chân về."
           effects: {relations: 2}
 
 - id: hist_indonesia_occupation
-  status: draft
+  status: reviewed
   brief: indonesia/1900-1945
   salience: major
   once: true
   sensitive: true
   scene: [indonesian_town, rain]
   title: "Bảng hiệu đổi chữ"
-  text: "Tin quân Hà Lan đầu hàng đến cùng với một loạt lệnh mới của quân Nhật. Người bán gạo gỡ cái bảng cũ xuống, rồi hỏi ai biết đọc tờ lệnh dán ở chợ."
+  text: "Tin quân Hà Lan đầu hàng truyền tới cùng loạt quân lệnh mới của quân Nhật. Chủ hàng gạo vội hạ tấm bảng cũ xuống, quay sang hỏi xem ai đọc được tờ giấy mới dán ngoài chợ."
   when: "year == 1942 && age >= 8"
   weight: 1
   choices:
@@ -41,23 +41,23 @@
       label: "Cùng mọi người tìm người đọc được"
       outcomes:
         - weight: 1
-          text: "Người đọc chậm từng đoạn. Đến chỗ nói về việc trưng thu, ai đứng xa cũng nhích lại."
+          text: "Người biết chữ đọc chậm rãi từng đoạn. Vừa nghe tới mấy chữ trưng thu, những người đứng vòng ngoài đều nhích lại gần."
           effects: {knowledge: 2}
     - id: leave
       label: "Rời chợ trước khi đường đông hơn"
       outcomes:
         - weight: 1
-          text: "Ra khỏi chợ, bạn thấy lính chặn ở ngã ba. Bạn vòng qua ngõ nhỏ về nhà."
+          text: "Vừa ra khỏi cổng chợ đã thấy lính gác chặn ngang ngã ba, bạn vội rẽ vào ngõ nhỏ tìm đường về nhà."
           effects: {happiness: -2}
 
 - id: hist_indonesia_proclamation
-  status: draft
+  status: reviewed
   brief: indonesia/1945-1975
   salience: major
   once: true
   scene: [indonesian_town, envelope]
   title: "Tin tuyên bố độc lập"
-  text: "Tin Sukarno và Mohammad Hatta tuyên bố độc lập được chép ra từng mảnh giấy. Đọc xong một mảnh, người bên cạnh hỏi liệu ngày mai ở đây sẽ do ai cai quản."
+  text: "Tin Sukarno và Mohammad Hatta tuyên bố độc lập được chép tay truyền đi khắp xóm. Đọc xong mẩu giấy, người bên cạnh ngẩng lên hỏi mai này ở đây sẽ do ai cai quản."
   when: "year == 1945 && age >= 8"
   weight: 1
   choices:
@@ -65,29 +65,29 @@
       label: "Chép một bản cho người đến sau"
       outcomes:
         - weight: 1
-          text: "Bạn giữ nguyên ngày 17 tháng 8 trên đầu tờ giấy. Người nhận đọc lại rồi gấp cất vào túi."
+          text: "Bạn ghi rõ ngày 17 tháng 8 lên đầu trang. Người nhận đọc lướt một lượt rồi gấp gọn, cất kỹ vào túi áo."
           effects: {relations: 2}
     - id: listen
       label: "Ở lại nghe những tin khác trong ngày"
       outcomes:
         - weight: 1
-          text: "Có người kể lễ tuyên bố đã xong. Một người khác vừa đi ngang chốt gác nói lính vẫn còn đứng ở đó."
+          text: "Có người bảo lễ tuyên bố đã cử hành xong xuôi, nhưng một người vừa ngang chốt gác lại kể lính vẫn đứng gác y nguyên."
           effects: {knowledge: 2}
 
 - id: hist_indonesia_reformasi
-  status: draft
+  status: reviewed
   brief: indonesia/1975-2000
   salience: major
   once: true
   sensitive: true
   scene: [indonesian_town, desk]
   title: "Tin từ chức"
-  text: "Đài phát thanh đưa tin Tổng thống Suharto từ chức. Vài người đang đợi mua gạo đứng yên nghe hết bản tin. Đến lúc hàng nhúc nhích, người bán lại phải đọc giá mới."
+  text: "Đài phát thanh báo tin Tổng thống Suharto từ chức. Mấy người đang xếp hàng mua gạo đứng lặng nghe hết bản tin; đến lúc hàng nhúc nhích, chủ sạp lại cất tiếng báo giá mới."
   when: "year == 1998 && age >= 8 && office.id != \"president\""
   weight: 1
   choices:
     - id: talk
-      label: "Ở lại nghe người trong hàng bàn chuyện sắp tới"
+      label: "Nghe mọi người bàn chuyện sắp tới"
       outcomes:
         - weight: 1
           text: "Một người hỏi khi nào được bầu lại. Người khác chỉ mong tuần sau tiền công đuổi kịp giá gạo."
@@ -96,11 +96,11 @@
       label: "Nhường chỗ cho người đứng chờ lâu nhất"
       outcomes:
         - weight: 1
-          text: "Người ấy cân xong gạo quay lại báo còn bao nhiêu trong bao. Mấy người phía sau thôi chen lên."
+          text: "Cân xong gạo, người ấy quay lại báo trong bao còn đủ chia, mấy người phía sau mới thôi chen lấn."
           effects: {relations: 2}
 
 - id: hist_indonesia_aceh_tsunami
-  status: draft
+  status: reviewed
   brief: indonesia/2000-2025
   salience: major
   once: true
@@ -115,11 +115,11 @@
       label: "Giúp phân đồ gửi theo nơi nhận"
       outcomes:
         - weight: 1
-          text: "Bạn hỏi rõ mỗi thùng sẽ tới đâu rồi mới ghi tên lên nắp. Người phụ trách buộc lại mấy thùng hay bung dây."
+          text: "Bạn hỏi kỹ địa chỉ từng thùng rồi mới ghi đậm lên nắp, để người phụ trách tiện chằng lại mấy kiện hàng dễ bung dây."
           effects: {relations: 2}
     - id: check
-      label: "Hỏi danh sách được cập nhật lúc mấy giờ"
+      label: "Hỏi giờ cập nhật danh sách mới nhất"
       outcomes:
         - weight: 1
-          text: "Bạn nghe người nhận tin nói có làng chưa thể báo về. Bạn ghi giờ cập nhật để khỏi chuyền đi một bản cũ."
+          text: "Nghe người trực báo còn nhiều làng mất liên lạc, bạn ghi rõ giờ cập nhật lên góc giấy để khỏi truyền nhầm bản cũ."
           effects: {knowledge: 2}

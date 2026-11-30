@@ -1,39 +1,39 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 
 - id: hist_indonesia_future_coast
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   salience: major
   once: true
   scenario: rising_seas
   scene: [indonesian_town, flood]
   title: "Dời chợ khỏi mép nước"
-  text: "Nước nhiều lần lên tới bậc chợ. Phường căng sơ đồ chỗ họp chợ tạm, đánh dấu những lối còn đi được khi triều lên."
+  text: "Triều dâng mấp mé bậc chợ hết lần này tới lần khác. Phường treo sơ đồ khu họp chợ tạm, khoanh sẵn những lối còn khô ráo lúc nước lên."
   when: "year >= 2035 && year <= 2070 && age >= 8"
   weight: 1
   choices:
     - id: mark
-      label: "Góp ý để chừa lối cho người đi bộ"
+      label: "Góp ý chừa lối cho người đi bộ"
       outcomes:
         - weight: 1
-          text: "Người vẽ sơ đồ đánh dấu một lối từ bến xe sang chợ. Các hàng nặng sẽ dọn trước khi đường đông."
+          text: "Người vẽ sơ đồ gạch thêm một lối từ bến xe sang chợ, dặn các sạp nặng dọn ra trước giờ đông."
           effects: {relations: 2}
     - id: check
       label: "Đi thử một vòng theo lối mới"
       outcomes:
         - weight: 1
-          text: "Bạn gặp một bậc cao ở lối tắt và quay lại báo để họ kịp sửa."
+          text: "Đi thử một đoạn, bạn vấp ngay bậc thềm cao ở lối tắt, bèn quay lại báo để họ kịp sửa."
           effects: {knowledge: 2}
 
 - id: hist_indonesia_future_heat
-  status: draft
+  status: reviewed
   brief: indonesia/2025-2075
   salience: major
   once: true
   scenario: heat_waves
   scene: [indonesian_town, day]
   title: "Mái hiên mở giữa trưa"
-  text: "Đợt nóng kéo dài. Người coi hội trường kê ghế dưới mái hiên và mang bình nước lớn ra cho người qua đường."
+  text: "Nắng nóng kéo dài nhiều ngày. Người coi hội trường kê dãy ghế dài dưới mái hiên, đặt thêm bình nước lớn cho khách qua đường."
   when: "year >= 2030 && year <= 2055 && age >= 8"
   weight: 1
   choices:
@@ -41,11 +41,11 @@
       label: "Giúp chuyển ghế vào trong bóng râm"
       outcomes:
         - weight: 1
-          text: "Một người vừa đi bộ tới đây ngồi xuống ngay. Bạn dịch ghế xa cửa để người sau còn lối vào."
+          text: "Một khách bộ hành vừa tới liền ngồi phịch xuống nghỉ. Bạn kéo hàng ghế dịch ra xa cửa, chừa lối cho người sau."
           effects: {relations: 2}
     - id: ask
       label: "Hỏi khi nào hội trường đóng cửa"
       outcomes:
         - weight: 1
-          text: "Bạn biết ngày mai chỗ nghỉ mở sớm hơn. Ra ngoài, bạn báo giờ cho mấy người chờ xe."
+          text: "Hỏi xong mới biết ngày mai chỗ nghỉ mở cửa sớm hơn. Ra ngoài, bạn nhắn lại giờ giấc cho mấy người đứng chờ xe."
           effects: {knowledge: 1}

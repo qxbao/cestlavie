@@ -511,15 +511,15 @@
 # ---------- High rungs (central level, or the top of the ladder) ----------
 
 - id: office_appt_central_meeting
-  status: draft
+  status: reviewed
   title: "Cuộc họp quyết đường lối"
-  text: "Cuộc họp lớn định đoạt đường lối cho nhiều năm tới. Hai luồng ý kiến găng nhau, cả phòng đổ dồn ánh mắt chờ bạn lên tiếng."
+  text: "Cuộc họp lớn định đoạt đường lối nhiều năm tới. Hai luồng ý kiến găng nhau, cả phòng đổ dồn ánh mắt chờ bạn lên tiếng."
   when: "(office.rank >= 5 || office.top) && office.way == \"appointment\" && !in_prison"
   scene: [day, desk]
   weight: 3
   choices:
     - id: side_reform
-      label: "Ủng hộ đổi mới, bất chấp nhiều người ngại"
+      label: "Ủng hộ đổi mới, dù nhiều người ngại"
       outcomes:
         - weight: 2
           text: "Phe đổi mới thắng sát nút. Tên bạn được nhắc đến như người dám phá rào."
@@ -538,13 +538,13 @@
           effects: { power: 2 }
         - weight: 1
           bad: true
-          text: "Đường lối ấy sớm lộ ra sai lầm, và người ta lôi chuyện bạn từng giơ tay tán thành ra nhắc lại."
+          text: "Đường lối ấy sớm lộ sai lầm, người ta lại lôi chuyện bạn từng giơ tay tán thành ra nhắc."
           effects: { renown: -3, power: -2 }
     - id: abstain
       label: "Xin nghiên cứu thêm trước khi biểu quyết"
       outcomes:
         - weight: 3
-          text: "Bạn khéo léo né cuộc biểu quyết. Cả hai phe đều ghi nhận bạn là kẻ đứng ngoài."
+          text: "Bạn khéo léo né cuộc biểu quyết. Cả hai phe đều ngầm xếp bạn vào hàng đứng ngoài."
           effects: { heat: 1, power: -1 }
         - weight: 1
           bad: true

@@ -143,9 +143,9 @@
       facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_lower_mid
-  status: draft
+  status: reviewed
   title: "Cấp 2"
-  text: "Hết tiểu học, bạn sắp vào cấp 2. Lớp học xa nhà hơn và bài vở nhiều hơn."
+  text: "Hết tiểu học, bạn chuẩn bị lên cấp 2. Đường tới trường xa hơn trước, bài vở cũng nặng dần."
   when: "age >= 11 && age <= 14 && facts.edu == \"primary\" && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && year >= 1950 && year < 1990"
   scene: [desk]
   weight: 10000
@@ -153,7 +153,7 @@
   salience: passage
   outcomes:
     - weight: 7
-      text: "Bạn vào cấp 2 và học đều tay, thầy cô khen bạn chăm chỉ."
+      text: "Bạn lên cấp 2, sức học đều đặn nên được thầy cô khen chăm chỉ."
       effects: { knowledge: 1 }
       skills: { scholarship: 1 }
       odds:
@@ -163,7 +163,7 @@
       credential: lower_secondary_certificate
     - weight: 1
       bad: true
-      text: "Trường xa, việc nhà lại cần thêm người, nên bạn bỏ dở cấp 2 giữa chừng."
+      text: "Trường xa, việc nhà lại neo người, bạn đành bỏ dở cấp 2 giữa chừng."
       effects: { happiness: -2 }
       odds:
         - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
