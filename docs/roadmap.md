@@ -259,7 +259,7 @@ Not scheduled; each needs a grill round with the user and, where it changes how 
 - **Disasters and seasons by Territory (S–M).** Flood and typhoon years, the 1945 famine, harvests and droughts that move income and migration odds; mostly content, on the scenario and `recession`/`unrest` odds model.
 - **Women's life arc depth (M).** Dowry and arranged marriage, widowhood, Office bans made playable instead of only filtered (ADR 0006, `partner` hooks, Office `locked` lines).
 - **Judging your own past Souls; Realm politics (L).** A high-ranked Soul sits in judgment of its earlier Soul; power struggles over the Courts become playable (design doc post-MVP item).
-- **Cycle map (S).** Where a Soul has been across Territories, eras, Faiths and Realms, with the rarest bucket not yet visited; nudges variety without a score.
+- ✅ **Cycle map (S).** Done 2026-11-30: "Dấu chân luân hồi", per Soul on the play screen and for the whole account in the Chronicle, with the rarest unmet birthplace (`GetCycleMap`, `docs/game-design.md` "Cycle & meta", deviation row 61).
 - **Cohort Chronicle (M).** "Others born in this Territory and year": anonymous aggregate endings, Realms and Pursuits (deviation register row 14); needs a privacy setting and an aggregate table.
 - ✅ **Text size, dyslexia-friendly font and calmer motion (S).** Done 2026-11-30: three rows in the "⋯" settings (`web/src/readingPreferences.tsx`, `docs/ui-design.md` "Reading settings", deviation row 60).
 

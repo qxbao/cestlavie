@@ -74,6 +74,8 @@ const (
 	// LifeServiceGetImprintBookProcedure is the fully-qualified name of the LifeService's
 	// GetImprintBook RPC.
 	LifeServiceGetImprintBookProcedure = "/cestlavie.v1.LifeService/GetImprintBook"
+	// LifeServiceGetCycleMapProcedure is the fully-qualified name of the LifeService's GetCycleMap RPC.
+	LifeServiceGetCycleMapProcedure = "/cestlavie.v1.LifeService/GetCycleMap"
 )
 
 // LifeServiceClient is a client for the cestlavie.v1.LifeService service.
@@ -112,6 +114,9 @@ type LifeServiceClient interface {
 	GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error)
 	// The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
 	GetImprintBook(context.Context, *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error)
+	// The Cycle map: where one Soul (life_id) or every Soul of the account (empty life_id) has been born, which Faiths
+	// it lived and which Realms it reached, and the rarest birthplace not yet met. Read from saved rows, no replay.
+	GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error)
 }
 
 // NewLifeServiceClient constructs a client for the cestlavie.v1.LifeService service. By default, it
@@ -227,6 +232,12 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("GetImprintBook")),
 			connect.WithClientOptions(opts...),
 		),
+		getCycleMap: connect.NewClient[v1.GetCycleMapRequest, v1.GetCycleMapResponse](
+			httpClient,
+			baseURL+LifeServiceGetCycleMapProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetCycleMap")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -249,6 +260,7 @@ type lifeServiceClient struct {
 	replaySharedLife *connect.Client[v1.ReplaySharedLifeRequest, v1.StartLifeResponse]
 	getHelpLines     *connect.Client[v1.GetHelpLinesRequest, v1.GetHelpLinesResponse]
 	getImprintBook   *connect.Client[v1.GetImprintBookRequest, v1.GetImprintBookResponse]
+	getCycleMap      *connect.Client[v1.GetCycleMapRequest, v1.GetCycleMapResponse]
 }
 
 // CreateGuestSoul calls cestlavie.v1.LifeService.CreateGuestSoul.
@@ -336,6 +348,11 @@ func (c *lifeServiceClient) GetImprintBook(ctx context.Context, req *connect.Req
 	return c.getImprintBook.CallUnary(ctx, req)
 }
 
+// GetCycleMap calls cestlavie.v1.LifeService.GetCycleMap.
+func (c *lifeServiceClient) GetCycleMap(ctx context.Context, req *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error) {
+	return c.getCycleMap.CallUnary(ctx, req)
+}
+
 // LifeServiceHandler is an implementation of the cestlavie.v1.LifeService service.
 type LifeServiceHandler interface {
 	CreateGuestSoul(context.Context, *connect.Request[v1.CreateGuestSoulRequest]) (*connect.Response[v1.CreateGuestSoulResponse], error)
@@ -372,6 +389,9 @@ type LifeServiceHandler interface {
 	GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error)
 	// The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
 	GetImprintBook(context.Context, *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error)
+	// The Cycle map: where one Soul (life_id) or every Soul of the account (empty life_id) has been born, which Faiths
+	// it lived and which Realms it reached, and the rarest birthplace not yet met. Read from saved rows, no replay.
+	GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error)
 }
 
 // NewLifeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -483,6 +503,12 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("GetImprintBook")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceGetCycleMapHandler := connect.NewUnaryHandler(
+		LifeServiceGetCycleMapProcedure,
+		svc.GetCycleMap,
+		connect.WithSchema(lifeServiceMethods.ByName("GetCycleMap")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cestlavie.v1.LifeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case LifeServiceCreateGuestSoulProcedure:
@@ -519,6 +545,8 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceGetHelpLinesHandler.ServeHTTP(w, r)
 		case LifeServiceGetImprintBookProcedure:
 			lifeServiceGetImprintBookHandler.ServeHTTP(w, r)
+		case LifeServiceGetCycleMapProcedure:
+			lifeServiceGetCycleMapHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -594,4 +622,8 @@ func (UnimplementedLifeServiceHandler) GetHelpLines(context.Context, *connect.Re
 
 func (UnimplementedLifeServiceHandler) GetImprintBook(context.Context, *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetImprintBook is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetCycleMap is not implemented"))
 }

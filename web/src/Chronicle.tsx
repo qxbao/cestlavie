@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { playerError, type Api, type GameApi } from "./api";
+import { CycleMap } from "./CycleMap";
 import "./death/death.css";
 import { strings } from "./death/strings";
 import type { ChronicleLife, ChronicleSoul, KeptMoment, Legacy } from "./gen/cestlavie/v1/life_pb";
@@ -194,6 +195,7 @@ export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => v
               <div className="shelf-plank" aria-hidden="true" />
             </section>
             {remove.error && <Notice floating onClose={() => remove.reset()}>{playerError(remove.error, landingText.souls.actionFailed)}</Notice>}
+            <CycleMap api={api} lives={list.length} />
             {open && <SoulPages key={open.lifeId} soul={open} no={noOf(open)} features={features}
               onRemove={() => remove.mutate(open.lifeId)} removing={remove.isPending} />}
           </>

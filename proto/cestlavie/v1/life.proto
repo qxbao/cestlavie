@@ -43,6 +43,9 @@ service LifeService {
   rpc GetHelpLines(GetHelpLinesRequest) returns (GetHelpLinesResponse);
   // The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
   rpc GetImprintBook(GetImprintBookRequest) returns (GetImprintBookResponse);
+  // The Cycle map: where one Soul (life_id) or every Soul of the account (empty life_id) has been born, which Faiths
+  // it lived and which Realms it reached, and the rarest birthplace not yet met. Read from saved rows, no replay.
+  rpc GetCycleMap(GetCycleMapRequest) returns (GetCycleMapResponse);
 }
 
 enum LifeStatus {
@@ -677,6 +680,35 @@ message ImprintEffect {
   string kind = 1;
   string key = 2;
   int32 value = 3;
+}
+
+message GetCycleMapRequest {
+  string life_id = 1; // one Soul; empty: every Soul of the account
+}
+message GetCycleMapResponse {
+  int32 lives = 1;                          // Lives counted
+  repeated string periods = 2;              // the period labels, the columns of every Territory row
+  repeated CycleTerritory territories = 3;  // every Territory, in world order
+  repeated CycleCount faiths = 4;           // Faith ids (the client names them) with the Lives of each (the Faith a Life ended with)
+  repeated CycleCosmology cosmologies = 5;  // every Cosmology with every Realm, reached or not
+  string rarest = 6;                        // one Vietnamese line naming the rarest unmet birthplace ("" when none is left)
+  string rarest_territory = 7;              // the Territory id and period index of that cell, to mark it
+  int32 rarest_period = 8;
+}
+message CycleTerritory {
+  string id = 1;
+  string name = 2;
+  repeated int32 lives = 3; // Lives born here in each period (same order as periods)
+}
+message CycleCount {
+  string id = 1;
+  string name = 2;
+  int32 count = 3;
+}
+message CycleCosmology {
+  string id = 1;
+  string name = 2;
+  repeated CycleCount realms = 3; // count: the Lives whose Afterlife reached the Realm
 }
 
 message GetImprintBookRequest {}

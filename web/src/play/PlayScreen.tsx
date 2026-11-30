@@ -7,6 +7,7 @@ import { AfterlifeMoneyPanel, BusinessCard, MoneyPanel, nominalFactor } from "..
 import { portraitCostume } from "../portrait";
 import type { ScenePicture } from "../scene/SceneView";
 import { ShareLifeButton } from "../ShareLifeButton";
+import { CycleMap } from "../CycleMap";
 import { FactsPanel, HistoryNotesSwitch, LifeMap, SidePanelLayout, SurvivalCurve } from "../SidePanels";
 import { SpendDialog } from "../SpendDialog";
 import type { LifeRun } from "../useLifeRun";
@@ -258,6 +259,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               <div className={`${pane("family")} lg:col-span-2 xl:col-span-1`}>
                 <FigureList roster={run.roster} year={year} />
                 <ImprintList imprints={life.imprints ?? []} />
+                {features && <CycleMap api={features} lifeId={life.lifeId} lives={life.livesLived} />}
               </div>
               <div className={`${pane("world")} lg:col-span-2 xl:col-span-1`}>
                 {inLife && life.birthLifeExpectancy > 0 && (

@@ -74,6 +74,10 @@ _Avoid_: world, pantheon
 Worship and prayers by living descendants for the deceased, which become a resource for the Soul in the Afterlife.
 _Avoid_: descendant buff
 
+**Cycle map** (Dấu chân luân hồi):
+Where a Soul, or every Soul of an account, has been born (Territory × period), which Faiths it lived and which Realms it reached. A record to look at, never a score.
+_Avoid_: achievements, completion, progress
+
 **Chronicle** (Biên niên sử):
 The archive of Souls that have Dissolved or Abided, together with their whole Cycle.
 _Avoid_: history, hall of fame

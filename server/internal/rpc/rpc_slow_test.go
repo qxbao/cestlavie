@@ -799,6 +799,28 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 		t.Fatalf("rebuilt Soul differs from before the restart:\n%v\n%v", v, after.Msg.Life)
 	}
 
+	// The Cycle map reads the two Lives from the saved row: the UK birth of 1900 and the Ten Courts reached.
+	cmap, err := client.GetCycleMap(ctx, connect.NewRequest(&pb.GetCycleMapRequest{LifeId: id}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cells := map[string][]int32{}
+	for _, row := range cmap.Msg.Territories {
+		cells[row.Id] = row.Lives
+	}
+	courtsReached := int32(0)
+	for _, c := range cmap.Msg.Cosmologies {
+		for _, r := range c.Realms {
+			if r.Id == "ten_courts" {
+				courtsReached = r.Count
+			}
+		}
+	}
+	if cmap.Msg.Lives != 2 || cells["uk"][1] < 1 || courtsReached != 1 || cmap.Msg.Rarest == "" ||
+		cells[cmap.Msg.RarestTerritory][cmap.Msg.RarestPeriod] != 0 {
+		t.Fatalf("the Cycle map must show both Lives, the 1900 UK birth, the Ten Courts and an unmet rarest cell: %v", cmap.Msg)
+	}
+
 	share, err := client.CreateLifeShare(ctx, connect.NewRequest(&pb.CreateLifeShareRequest{
 		LifeId: id, LifeNo: 2, DisplayedYear: &v.Year,
 	}))

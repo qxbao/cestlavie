@@ -432,6 +432,22 @@ export const vi = {
     newSoul: "Bắt đầu Linh hồn mới",
     toList: "Về danh sách Linh hồn",
   },
+  // The Cycle map (CycleMap.tsx): where the Soul, or every Soul of the account, has been. Never a score.
+  cycleMap: {
+    title: "Dấu chân luân hồi",
+    accountTitle: "Dấu chân của mọi Linh hồn",
+    summary: (lives: number, met: number, cells: number) => `${lives} Kiếp · đã chào đời ở ${met}/${cells} nơi và thời`,
+    places: "Nơi và thời chào đời",
+    territory: "Lãnh thổ",
+    shortPeriod: (label: string) => (label.includes("về sau") ? `${label.slice(0, 4)}+` : label.slice(0, 4)),
+    livesHere: (n: number) => `${n} Kiếp chào đời ở đây`,
+    notYet: "chưa từng đến",
+    rarestCell: "nơi hiếm có nhất chưa từng đến",
+    faiths: "Tôn giáo đã sống",
+    realms: "Cõi giới đã qua",
+    unmetRealms: (n: number) => `${n} Cõi chưa đến`,
+    loadFailed: "Chưa tải được dấu chân luân hồi. Bạn thử lại sau.",
+  },
   chronicle: {
     title: "Biên niên sử",
     loadFailed: "Chưa tải được Biên niên sử. Bạn thử lại nhé.",

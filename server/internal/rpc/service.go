@@ -686,6 +686,7 @@ func snapshot(sl *engine.Soul) []byte {
 		"stage": sl.Stage(), "life_status": l.Status(), "lives": sl.Lives(), "lineage": sl.Lineage(), "name": l.Identity().Name,
 		"birth_year": o.Year, "territory_name": l.Territory().NameAt(o.Year),
 		"year": l.Year(), "age": l.Age(), "stats": l.Stats(), "skills": l.Skills(), "facts": l.Facts(),
+		"cycle": soulVisits(sl), // the Cycle map reads it (cyclemap.go)
 	})
 	return b
 }
