@@ -399,6 +399,16 @@ type Event struct {
 type bucket struct {
 	territory string
 	from, to  int
+	natives   []string // the brief's Territories of birth, empty for all (Brief.Natives)
+}
+
+// bucketOf builds the bucket of a brief id "<territory>/<from>-<to>" with its natives.
+func (b *Bundle) bucketOf(brief, terr string, from, to int) *bucket {
+	bk := &bucket{territory: terr, from: from, to: to}
+	if br := b.briefs[brief]; br != nil {
+		bk.natives = br.Natives
+	}
+	return bk
 }
 
 // InBucket reports whether the event may be drawn in this Territory and year: a card that follows a brief
@@ -406,6 +416,12 @@ type bucket struct {
 // so history cards of other buckets cost almost nothing however many there are. True for a card with no brief.
 func (e *Event) InBucket(territory string, year int) bool {
 	return e.bucket == nil || e.bucket.territory == territory && year >= e.bucket.from && year <= e.bucket.to
+}
+
+// ForOrigin reports whether a Life born in origin may draw the card: a card of a brief written for its natives is
+// for Lives born there, unless it is a defining (major) event, which reaches everyone living there.
+func (e *Event) ForOrigin(origin string) bool {
+	return e.bucket == nil || len(e.bucket.natives) == 0 || e.Salience == SalienceMajor || slices.Contains(e.bucket.natives, origin)
 }
 
 // InTerritory reports whether the card can be drawn in territory in some year (a card without a brief always can).
@@ -697,7 +713,7 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		if err1 != nil || err2 != nil {
 			bad("brief %q must be <territory>/<from>-<to>", e.Brief)
 		} else {
-			e.bucket = &bucket{territory: terr, from: f, to: t}
+			e.bucket = b.bucketOf(e.Brief, terr, f, t)
 		}
 	}
 	switch {
@@ -1076,8 +1092,19 @@ func version(files map[string][]byte) string {
 	skip := make([]bool, len(names))
 	var wg sync.WaitGroup
 	for i, n := range names {
-		if strings.HasPrefix(n, "reviews/") || strings.HasPrefix(n, "briefs/") {
+		if strings.HasPrefix(n, "reviews/") {
 			skip[i] = true // review data does not change what a Life plays
+			continue
+		}
+		if strings.HasPrefix(n, "briefs/") { // only a brief's natives change what a Life plays (ADR 0007 addendum)
+			var keep []byte
+			for line := range bytes.Lines(files[n]) {
+				if bytes.HasPrefix(line, []byte("natives:")) {
+					keep = append(keep, bytes.TrimRight(line, "\r\n")...)
+					keep = append(keep, '\n')
+				}
+			}
+			prepared[i], skip[i] = keep, len(keep) == 0
 			continue
 		}
 		wg.Add(1)

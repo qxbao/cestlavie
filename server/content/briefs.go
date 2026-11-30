@@ -71,6 +71,10 @@ func (b *Bundle) HistoryNotes(territory string, year int) []HistoryNote {
 type Brief struct {
 	ID    string `yaml:"-"` // "<territory>/<period>", from the file path
 	Facts []Fact `yaml:"facts"`
+	// Natives lists the Territories of birth whose Lives the brief's cards are written for (India: india; Vietnam:
+	// its four Territories). A Life born elsewhere that lives in the Territory draws only the brief's defining
+	// (major) cards. Empty: every Life living there draws them (ADR 0007).
+	Natives []string `yaml:"natives"`
 }
 
 // Brief looks a brief up by id (nil if unknown).
@@ -119,6 +123,14 @@ func (b *Bundle) loadBriefs(files map[string][]byte, add func(file string, err e
 		}
 		if len(br.Facts) == 0 {
 			add(name, fmt.Errorf("brief has no facts"))
+		}
+		for _, n := range br.Natives {
+			if b.World != nil && b.World.Territory(n) == nil {
+				add(name, fmt.Errorf("natives: unknown Territory %q", n))
+			}
+		}
+		if len(br.Natives) > 0 && !slices.Contains(br.Natives, terr) {
+			add(name, fmt.Errorf("natives must include the brief's own Territory %q", terr))
 		}
 		from, to, _ := strings.Cut(period, "-")
 		start, _ := strconv.Atoi(from)

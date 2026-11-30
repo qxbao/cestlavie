@@ -90,6 +90,11 @@ func (m *Moment) Ready(last, year int) bool {
 	return !m.Single() && year-last >= m.Cooldown
 }
 
+// ForOrigin is Event.ForOrigin for a Moment (a Moment is never a defining event).
+func (m *Moment) ForOrigin(origin string) bool {
+	return m.bucket == nil || len(m.bucket.natives) == 0 || slices.Contains(m.bucket.natives, origin)
+}
+
 // InBucket is Event.InBucket for a Moment: a Moment with a brief is drawn only in that Territory and period.
 func (m *Moment) InBucket(territory string, year int) bool {
 	return m.bucket == nil || m.bucket.territory == territory && year >= m.bucket.from && year <= m.bucket.to
@@ -284,7 +289,7 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 		if err1 != nil || err2 != nil {
 			bad("brief %q must be <territory>/<from>-<to>", m.Brief)
 		} else {
-			m.bucket = &bucket{territory: terr, from: f, to: t}
+			m.bucket = b.bucketOf(m.Brief, terr, f, t)
 			// Never eligible: nobody can be that young in the period (the timeline starts in 1850).
 			if agesOK && t-m.Ages[0] < 1850 {
 				bad("ages %v can never be lived in %s", m.Ages, m.Brief)

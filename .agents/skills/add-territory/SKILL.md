@@ -36,7 +36,7 @@ Decide with the user before starting: the Territory id(s) (a split country such 
 ## T3–T6. Briefs, history, defining events, place Moments
 
 - `content/briefs/<t>/<period>.yml` for the six periods (`1850-1900 1900-1945 1945-1975 1975-2000 2000-2025 2025-2075`): sourced `facts[]` and history notes (`id: history-…`, `status: draft`). Disputed events follow `docs/game-design.md` "Disputed events and defining events".
-- History cards in `content/events/history_<t>*.yml`, each with `brief: <t>/<period>`; 75–100 per period (matrix targets 100/90/60/50/50/100 = 450). A brief gates by the Territory of **Residence** (ADR 0007). Avoid an id that is a substring of another Territory id (the coverage tool matches file names).
+- History cards in `content/events/history_<t>*.yml`, each with `brief: <t>/<period>`; 75–100 per period (matrix targets 100/90/60/50/50/100 = 450). A brief gates by the Territory of **Residence** (ADR 0007); when its cards are written for the people born there, give each brief file `natives: [<t>, …]` (India, the four Vietnamese Territories) so a foreigner living there draws only the major cards. Avoid an id that is a substring of another Territory id (the coverage tool matches file names).
 - One `salience: major` + `once: true` card per period (shape: `content/events/history_major_2000_2025.yml`); add the Territory to the 2025–2075 scenarios it touches in `content/future/scenarios.yml`.
 - About 20 place Moments in `content/moments/place_<t>.yml` with `brief:`.
 - All `status: draft`, `scene` tags, Vietnamese proofread; new proper names into `tools/polishcheck/main.go` `properNames`.

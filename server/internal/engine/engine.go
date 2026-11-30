@@ -809,7 +809,7 @@ func (l *Life) pickEvent() *content.Event {
 		l.queue = l.queue[1:]
 		// A follow-up keeps the confinement rule of the draw (ADR 0015): a card not written for the cell or the
 		// barracks does not reach a Life held there.
-		if e := l.c.Event(id); e != nil && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) &&
+		if e := l.c.Event(id); e != nil && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.ForOrigin(l.origin.Territory) && e.InOccupation(jobID, l.work.rank) &&
 			e.DrawableIn(l.confinement()) && e.StillHolds(l.env()) && l.plannedHolds(e) {
 			return e
 		}
@@ -885,7 +885,7 @@ func (l *Life) drawPool() []*content.Event {
 // Pursuit that is not used up and whose `when` holds.
 func (l *Life) drawable(e *content.Event, env any, jobID, place string) bool {
 	// The cheap field checks come first (most cards belong to another bucket), the map lookups after them.
-	if e.DebtDecision || e.Planned || len(e.Realms) > 0 || !e.InBucket(l.terr.ID, l.year) || !e.DrawableIn(place) || l.skipHeavy(e.Heavy) {
+	if e.DebtDecision || e.Planned || len(e.Realms) > 0 || !e.InBucket(l.terr.ID, l.year) || !e.ForOrigin(l.origin.Territory) || !e.DrawableIn(place) || l.skipHeavy(e.Heavy) {
 		return false
 	}
 	if e.ID == content.JobOfferID || (e.Once && l.used[e.ID]) || !e.InOccupation(jobID, l.work.rank) || !l.eligibleScenario(e) {

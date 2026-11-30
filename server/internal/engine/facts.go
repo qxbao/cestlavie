@@ -158,7 +158,7 @@ func (l *Life) duePlan(jobID string) *content.Event {
 		l.plans = slices.Delete(l.plans, i, i+1)
 		// A `once` card already played (drawn at random before its plan came due) is not asked twice, unless the card
 		// planned itself (a retry), which then needs its `when` to hold as a planned card does.
-		if e := l.c.Event(p.event); e != nil && !(e.Once && l.used[e.ID] && !p.retry) && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) && (!p.retry || l.holdsNow(e)) {
+		if e := l.c.Event(p.event); e != nil && !(e.Once && l.used[e.ID] && !p.retry) && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.ForOrigin(l.origin.Territory) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) && (!p.retry || l.holdsNow(e)) {
 			return e
 		}
 	}
