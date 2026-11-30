@@ -36,7 +36,7 @@ export function ImprintPicker({ imprints, value, onChange }: {
         <span className="imprint-pick-count">{t.count(imprints.length)}</span>
       </button>
       <dialog ref={ref} className="imprint-inventory" aria-label={t.title}
-        onClose={() => setOpen(false)}
+        onClose={(event) => { event.stopPropagation(); setOpen(false); }}
         onClick={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
         <header className="options-head">
           <h3 className="options-title">{t.title}</h3>
