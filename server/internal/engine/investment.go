@@ -223,11 +223,17 @@ func (l *Life) investmentOptions() []SpendOption {
 		taken := def.JobSearch && l.searchedIn(env.Year)
 		// The plan row of a new business stays, locked with its reason, while the Life holds all it can.
 		full := def.Plan != nil && def.Plan.Event == content.BusinessOfferID && len(l.investment.businesses) >= c.BusinessRules.MaxStakes
-		if def.Available(env) && (taken || full || l.canSpend(def)) {
+		why := ""
+		if def.Available(env) {
+			why = def.LockedBy(env)
+		}
+		if def.Available(env) && (taken || full || why != "" || l.canSpend(def)) {
 			price := def.Price * l.market.medianIncome
 			cash := l.spendCash(def)
-			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, cash >= price && !taken && !full, def.Effects)
-			if full {
+			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, cash >= price && !taken && !full && why == "", def.Effects)
+			if why != "" {
+				o.Locked = why
+			} else if full {
 				o.Locked = c.BusinessRules.Locked.StakesFull
 			} else if !o.Affordable && !taken {
 				o.Shortfall = max(0, price-max(0, cash)) // short of the household's money for a spend asked of the parents
@@ -335,7 +341,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 		return l.toggleAuto(action, id)
 	case "spend":
 		for _, def := range l.c.Investment.Spends {
-			if def.ID == id && def.Available(l.investmentEnv()) && l.canSpend(def) && def.Price*l.market.medianIncome <= l.spendCash(def) {
+			if env := l.investmentEnv(); def.ID == id && def.Available(env) && def.LockedBy(env) == "" && l.canSpend(def) && def.Price*l.market.medianIncome <= l.spendCash(def) {
 				return []Entry{l.takeSpend(action, def)}, nil
 			}
 		}

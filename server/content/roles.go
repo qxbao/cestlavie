@@ -267,7 +267,7 @@ func (b *Bundle) checkRole(a *Afterlife, r *Role, bad func(error)) {
 	if r.Entry == "" {
 		f("needs an entry condition")
 	} else {
-		prog, err := expr.Compile(r.Entry, expr.Env(JudgmentEnv{}), expr.AsBool())
+		prog, err := compileJudgmentCond(r.Entry)
 		if err != nil {
 			f("entry expression %q is invalid: %v", r.Entry, err)
 		}
@@ -459,7 +459,7 @@ func compileEnv(src string, bad func(error)) *vm.Program {
 	if src == "" {
 		return nil
 	}
-	prog, err := expr.Compile(src, expr.Env(Env{}), expr.AsBool())
+	prog, err := compileCond(src)
 	if err != nil {
 		bad(err)
 	}

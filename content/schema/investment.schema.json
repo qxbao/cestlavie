@@ -91,7 +91,8 @@
         "habit": {"$ref": "#/$defs/id"}, "group": {"$ref": "#/$defs/id"}, "variant": {"$ref": "#/$defs/text"}, "hint": {"$ref": "#/$defs/text"},
         "auto_every": {"type": "integer", "minimum": 1},
         "job_search": {"type": "boolean", "description": "Starts the job search, like the Tìm việc button (occupations.yml job_search); its text is job_search.start_text."},
-        "household": {"type": "boolean", "description": "Asked of the parents (ADR 0011): while the Life lives at home the household pays it and the row is affordable only when the household's wealth covers the price."}
+        "household": {"type": "boolean", "description": "Asked of the parents (ADR 0011): while the Life lives at home the household pays it and the row is affordable only when the household's wealth covers the price."},
+        "locked": {"type": "array", "description": "Keeps an available row on screen but closed while a `when` holds, with its `why` (the first match).", "items": {"type": "object", "additionalProperties": false, "required": ["when", "why"], "properties": {"when": {"type": "string"}, "why": {"$ref": "#/$defs/text"}}}}
       }
     },
     "lifestyleGroup": {

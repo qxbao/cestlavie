@@ -545,7 +545,7 @@ func (l *Life) businessActions(b ownedBusiness) []BusinessAction {
 	lender := l.businessLender()
 	apart := l.apartRoles()
 	loanable := b.Value * r.BorrowRatio
-	out = append(out, locked(act("borrow", "Vay thế chấp", loanable, true, true), when(b.Pledged != 0, r.Locked.Pledged), when(lender == nil, r.Locked.NoLender)))
+	out = append(out, locked(act("borrow", "Vay thế chấp", loanable, true, true), when(l.pledged(&b), r.Locked.Pledged), when(lender == nil, r.Locked.NoLender)))
 	if b.Managed {
 		out = append(out, act("manage", "Tự trông coi lại", 0, false, true))
 	} else {
@@ -558,7 +558,7 @@ func (l *Life) businessActions(b ownedBusiness) []BusinessAction {
 	out = append(out, act("sell", sellTitle, b.Value*l.saleRate(&b), true, true))
 	for _, f := range l.figures {
 		if f.Alive && f.Role == content.RoleChild && f.Age >= bizEnoughAdult && !apart[f.Role] {
-			out = append(out, locked(act("heir."+fmt.Sprint(f.ID), "Giao cho "+f.Name, 0, false, true), when(b.Pledged != 0, r.Locked.Pledged)))
+			out = append(out, locked(act("heir."+fmt.Sprint(f.ID), "Giao cho "+f.Name, 0, false, true), when(l.pledged(&b), r.Locked.Pledged)))
 		}
 	}
 	closing, _ := l.liquidation(&b)
@@ -641,7 +641,7 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 		entry.Text = l.bizLine([]string{line}, b.Title, 9)
 	case "borrow":
 		lender := l.businessLender()
-		if lender == nil || b.Pledged != 0 {
+		if lender == nil || l.pledged(b) {
 			return nil, fmt.Errorf("business action %q is unavailable", action)
 		}
 		amount := b.Value * r.BorrowRatio
@@ -667,7 +667,7 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 		entry.Text, entry.MoneyChange = text, proceeds
 		l.closeBusiness(i, proceeds)
 	case "heir":
-		if b.Pledged != 0 {
+		if l.pledged(b) {
 			return nil, fmt.Errorf("business action %q is unavailable", action)
 		}
 		n := slices.IndexFunc(l.figures, func(f Figure) bool {
@@ -689,6 +689,21 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 	return []Entry{entry}, nil
 }
 
+// sellBusinessesLeftBehind sells every business before a move to another Territory: a business runs on the market
+// of the Territory it stands in, and the Life leaves it (2026-11-30 playtest: a café in Vietnam earned US profits
+// once its owner had moved to the US). Like the job, the business stays behind.
+func (l *Life) sellBusinessesLeftBehind(entry *Entry) {
+	for len(l.investment.businesses) > 0 {
+		b := &l.investment.businesses[0]
+		entry.Text += " Trước khi đi, bạn bán lại " + strings.ToLower(b.Title) + "."
+		l.closeBusiness(0, b.Value*l.saleRate(b))
+	}
+}
+
+// pledged reports whether a loan still rests on b: a pledge ends with the debt it secured (2026-11-30 playtest: a
+// repaid mortgage kept the business locked for borrowing and inheritance for good).
+func (l *Life) pledged(b *ownedBusiness) bool { return b.Pledged != 0 && l.money.Debt > 0 }
+
 // closeBusiness removes business i and brings in the proceeds; a loan pledged on it is paid off first.
 func (l *Life) closeBusiness(i int, proceeds float64) {
 	pledged := l.investment.businesses[i].Pledged
@@ -706,6 +721,11 @@ func (l *Life) advanceBusinesses() []Entry {
 	inv := &l.investment
 	if len(inv.businesses) == 0 {
 		return nil
+	}
+	if l.money.Debt <= 0 { // the loan is paid: every pledge is released
+		for i := range inv.businesses {
+			inv.businesses[i].Pledged = 0
+		}
 	}
 	r := l.bizRules()
 	median := l.market.medianIncome

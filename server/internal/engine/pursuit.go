@@ -137,7 +137,7 @@ func (l *Life) pursue(p *content.Pursuit) []Entry {
 			continue
 		}
 		if f := l.meet(m.Role, 0, 0); f != nil {
-			out = append(out, Entry{EventID: "figure_meet", Text: strings.ReplaceAll(l.c.Life.Figures.Texts.Meet, "{name}", f.Name)})
+			out = append(out, Entry{EventID: "figure_meet", Text: l.c.Life.Figures.Texts.MeetLine(f.Role, f.Name)})
 		}
 	}
 	return out

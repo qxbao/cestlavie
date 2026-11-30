@@ -7,6 +7,7 @@
   "properties": {
     "offers": { "type": "integer", "minimum": 1, "description": "most routes the board card abroad_scout offers a year" },
     "floor": { "type": "number", "exclusiveMinimum": 0, "description": "flow weight of a pair with no flow row" },
+    "needs": { "type": "object", "description": "the line under each route on the board, per kind", "additionalProperties": { "type": "string" } },
     "routes": {
       "type": "array",
       "items": {
@@ -23,6 +24,7 @@
           "text": { "type": "string" },
           "then": { "type": "string", "description": "the first gate (default abroad_exit_check)" },
           "when": { "type": "string", "description": "an extra expr-lang condition" },
+          "needs": { "type": "string", "description": "the line under the route on the board (default: needs of its kind)" },
           "from": {
             "type": "object",
             "description": "origin (Country or Territory id) -> [from] | [from, to] | {years, when}",

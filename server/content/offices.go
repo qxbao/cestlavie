@@ -169,7 +169,8 @@ type OfficeRow struct {
 	Follows  []string  `yaml:"follows"`
 	Politics []*Office `yaml:"politics"`
 	Army     []*Office `yaml:"army"`
-	// Crossings let the holder of From (or a higher Office on its track) bid for To on the other track.
+	// Crossings let the holder of From (or a higher Office on its track) bid for To on the other track, or for a
+	// higher Office of its own track past the rungs between (a Prime Minister who becomes General Secretary).
 	Crossings []OfficeCrossing `yaml:"crossings"`
 }
 
@@ -375,10 +376,10 @@ func (b *Bundle) checkOfficeRow(row *OfficeRow, bad func(error)) {
 		}
 	}
 	for _, c := range row.Crossings {
-		ft, _ := row.Find(c.From)
-		tt, _ := row.Find(c.To)
-		if ft == "" || tt == "" || ft == tt {
-			bad(fmt.Errorf("%s: crossing %s → %s must join two Offices of different tracks", name, c.From, c.To))
+		ft, fi := row.Find(c.From)
+		tt, ti := row.Find(c.To)
+		if ft == "" || tt == "" || ft == tt && ti <= fi+1 {
+			bad(fmt.Errorf("%s: crossing %s → %s must join two tracks or skip a rung upward", name, c.From, c.To))
 		}
 	}
 }

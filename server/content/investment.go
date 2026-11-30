@@ -404,11 +404,31 @@ type Spend struct {
 	// the row is affordable only when the household's wealth covers the price, so what a child can have follows the
 	// family's means. After leaving home the Life pays it like any other spend.
 	Household bool `yaml:"household"`
-	when      *vm.Program
-	confine   confinement // the confinement conditions its `when` reads (ADR 0015)
+	// Locked keeps an available row on screen but closed, with the first matching reason: the player learns why it
+	// cannot be taken instead of seeing it vanish (a work visa forbids starting a business).
+	Locked  []SpendLock `yaml:"locked"`
+	when    *vm.Program
+	confine confinement // the confinement conditions its `when` reads (ADR 0015)
+}
+
+// SpendLock closes a spend row while When holds; Why is the line shown on it.
+type SpendLock struct {
+	When string `yaml:"when"`
+	Why  string `yaml:"why"`
+	when *vm.Program
 }
 
 func (s Spend) Available(env Env) bool { return matches(s.when, env) }
+
+// LockedBy is the reason the row is closed now, or "".
+func (s Spend) LockedBy(env Env) string {
+	for _, l := range s.Locked {
+		if matches(l.when, env) {
+			return l.Why
+		}
+	}
+	return ""
+}
 
 // OpenIn reports whether a Life confined to place ("" when free) may take the spend: like the draw, a confined Life
 // gets only the rows whose `when` names its place (ADR 0015).
@@ -582,6 +602,13 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 			bad(fmt.Errorf("spend %q: residence must be urban or rural", spend.ID))
 		}
 		spend.when = investmentCondition("spend", spend.ID, spend.When, bad)
+		for j := range spend.Locked {
+			lock := &spend.Locked[j]
+			if lock.When == "" || lock.Why == "" {
+				bad(fmt.Errorf("spend %q: a locked entry needs when and why", spend.ID))
+			}
+			lock.when = investmentCondition("spend", spend.ID+" locked", lock.When, bad)
+		}
 		spend.confine = confinementOf(spend.When)
 		if (spend.Group == "") != (spend.Variant == "") || spend.Group != "" && !ids["group:"+spend.Group] {
 			bad(fmt.Errorf("spend %q needs a group of spend_groups together with a variant", spend.ID))
@@ -605,10 +632,11 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 		if len(territory.years) == 0 || len(territory.Polities) == 0 {
 			continue // loadWorld already reported the invalid Territory
 		}
+		hint := [2]int{-1, -1} // the bright and dark spends that covered the year before: usually still open
 		for year := b.World.From; year <= b.World.To; year++ {
 			y := territory.At(year)
 			env := Env{Age: 30, Year: year, Territory: territory.ID, Polity: territory.PolityAt(year).ID, GDP: y.GDP / 1000, Gini: y.Gini}
-			if !b.Investment.hasSpendCoverage(env) {
+			if !b.Investment.hasSpendCoverage(env, &hint) {
 				bad(fmt.Errorf("both bright and dark spending options are required in %s in %d", territory.ID, year))
 				return
 			}
@@ -633,13 +661,24 @@ func investmentCondition(kind, id, when string, bad func(error)) *vm.Program {
 	return compileEnv(when, func(err error) { bad(fmt.Errorf("%s %q when expression: %w", kind, id, err)) })
 }
 
-func (i Investment) hasSpendCoverage(env Env) bool {
-	var bright, dark bool
-	for _, spend := range i.Spends {
-		if spend.Available(env) {
-			bright = bright || !spend.Dark
-			dark = dark || spend.Dark
-			if bright && dark {
+// hasSpendCoverage reports whether some bright and some dark spend are open in env. hint holds the indices of the
+// bright and dark spends that covered the previous check (-1: none); they are tried first and updated.
+func (i Investment) hasSpendCoverage(env Env, hint *[2]int) bool {
+	var found [2]bool // bright, dark
+	for k, at := range hint {
+		found[k] = at >= 0 && i.Spends[at].Available(env)
+	}
+	if found[0] && found[1] {
+		return true
+	}
+	for at, spend := range i.Spends {
+		k := 0
+		if spend.Dark {
+			k = 1
+		}
+		if !found[k] && spend.Available(env) {
+			found[k], hint[k] = true, at
+			if found[0] && found[1] {
 				return true
 			}
 		}

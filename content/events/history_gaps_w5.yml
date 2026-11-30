@@ -265,7 +265,7 @@
   scene: [village, desk]
   title: "Lệnh trình diện"
   text: "Chế độ cũ sụp đổ. Chính quyền mới yêu cầu sĩ quan và binh lính quân đội Việt Nam Cộng hòa ra trình diện, nộp lại vũ khí và quân phục."
-  when: 'year >= 1975 && year <= 1976 && origin in ["vietnam_south", "vietnam_south_central"] && (facts.in_service || occupation in ["army_service", "military_officer"]) && pursuit != "revolutionary"'
+  when: 'year >= 1975 && year <= 1976 && origin in ["vietnam_south", "vietnam_south_central"] && !facts.reeducation && (facts.in_service || occupation in ["army_service", "military_officer"]) && pursuit != "revolutionary"'
   weight: 1
   choices:
     - id: report

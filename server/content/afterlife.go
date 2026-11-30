@@ -226,7 +226,7 @@ func compileWhen(when string, bad func(string, ...any)) *vm.Program {
 	if when == "" {
 		return nil
 	}
-	prog, err := expr.Compile(when, expr.Env(Env{}), expr.AsBool())
+	prog, err := compileCond(when)
 	if err != nil {
 		bad("when expression %q is invalid: %v", when, err)
 	}
@@ -956,7 +956,7 @@ func (b *Bundle) checkJudgment(a *Afterlife, j *Judgment, covered map[string]boo
 			f("rule %d: %q is not a Realm of the Cosmology %q", i, r.Realm, j.Cosmology)
 		}
 		if r.When != "" {
-			prog, err := expr.Compile(r.When, expr.Env(JudgmentEnv{}), expr.AsBool())
+			prog, err := compileJudgmentCond(r.When)
 			if err != nil {
 				f("rule %d: when expression %q is invalid: %v", i, r.When, err)
 			}

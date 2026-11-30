@@ -256,7 +256,7 @@ func (l *Life) advanceAutos() []Entry {
 	for _, def := range l.autoSpends() {
 		price := def.Price * l.market.medianIncome
 		last, taken := l.investment.autoLast[def.ID]
-		if !l.investment.auto[def.ID] || taken && l.year-last < def.AutoEvery || !def.Available(env) || !l.canSpend(def) ||
+		if !l.investment.auto[def.ID] || taken && l.year-last < def.AutoEvery || !def.Available(env) || def.LockedBy(env) != "" || !l.canSpend(def) ||
 			l.spendCash(def) < autoSafety*price {
 			continue
 		}
