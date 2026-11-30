@@ -392,6 +392,8 @@ type Texts struct {
 	OfferDeclined string `yaml:"offer_declined"` // the line of a declined Offer
 	RebirthForced string `yaml:"rebirth_forced"`
 	RebirthCount  string `yaml:"rebirth_count"` // added to the rebirth Offer once declined: "%d" declines so far, "%d" the limit
+	// RebirthFinal (optional) replaces RebirthCount on the last Offer a Soul may still decline.
+	RebirthFinal string `yaml:"rebirth_final"`
 	// RebirthWait is the line under "stay" on a rebirth Offer ("%d" years to the next one); RebirthLast replaces it
 	// when the End of the Three Worlds comes first. Both optional.
 	RebirthWait  string `yaml:"rebirth_wait"`

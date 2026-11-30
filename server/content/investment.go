@@ -384,6 +384,9 @@ type Spend struct {
 	Hobby      string   `yaml:"hobby"`
 	Habit      string   `yaml:"habit"`
 	MaxPerYear int      `yaml:"max_per_year"`
+	// Excludes lists spends that cannot be taken in the same year as this one, either way round (lying low and
+	// collecting protection money in one year, 2026-11-30 playtest).
+	Excludes []string `yaml:"excludes"`
 	// Group and Variant fold rows into one row with a pill per variant; Hint is the line under the row's title.
 	Group   string `yaml:"group"`
 	Variant string `yaml:"variant"`
@@ -585,6 +588,11 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 		checkEffects("spend", spend.ID, spend.Effects)
 		if !nonnegativeFinite(spend.Price) || spend.MaxPerYear < 1 || !investmentRisk(spend.Dark, spend.Risk) {
 			bad(fmt.Errorf("spend %q needs a nonnegative price, positive max_per_year and valid risk", spend.ID))
+		}
+		for _, other := range spend.Excludes {
+			if !slices.ContainsFunc(b.Investment.Spends, func(s Spend) bool { return s.ID == other && s.ID != spend.ID }) {
+				bad(fmt.Errorf("spend %q: excludes %q, which is not another spend", spend.ID, other))
+			}
 		}
 		if spend.Habit != "" && !ids["habit:"+spend.Habit] {
 			bad(fmt.Errorf("spend %q: broken reference habit=%q", spend.ID, spend.Habit))

@@ -135,7 +135,11 @@ func (a *Afterlife) offerCard(y *Year) bool {
 		return true
 	}
 	text := t.RebirthText
-	if a.refusals > 0 && !a.reigning() {
+	switch {
+	case a.reigning() || a.refusals == 0:
+	case a.refusals == rb.Limit()-1 && t.RebirthFinal != "":
+		text += " " + t.RebirthFinal // say plainly that this is the last (2026-11-30 playtest)
+	default:
 		text += " " + fmt.Sprintf(t.RebirthCount, a.refusals, rb.Limit())
 	}
 	asked := ask(offerRebirth, "", t.RebirthTitle, text, t.RebirthAccept)

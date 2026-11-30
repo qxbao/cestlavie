@@ -7,6 +7,9 @@ import { landingText } from "./landing/strings";
 
 test("a first visit opens the intro and 18+ warning as a modal over the landing", async () => {
   localStorage.clear();
+  // The whole app is mounted and never unmounted: a real 250 ms counter on the landing kept scheduling React work
+  // after the test environment was torn down ("window is not defined"). Fake intervals never fire here.
+  vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
   const root = document.createElement("div");
   root.id = "root";
   document.body.append(root);
@@ -24,6 +27,7 @@ test("a first visit opens the intro and 18+ warning as a modal over the landing"
     expect(screen.getByText(labels.welcome.open)).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: landingText.title })).toBeTruthy();
   } finally {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     root.remove();
     localStorage.clear();

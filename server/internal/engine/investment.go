@@ -485,6 +485,21 @@ func (l *Life) answerInvestment(action, kind, answer string) ([]Entry, error) {
 	return nil, fmt.Errorf("unknown Business %q", target)
 }
 
+// excludedNow reports whether a spend taken this year excludes def, or def excludes one taken this year.
+func (l *Life) excludedNow(def content.Spend) bool {
+	for _, id := range def.Excludes {
+		if l.investment.spent[id] > 0 {
+			return true
+		}
+	}
+	for _, other := range l.c.Investment.Spends {
+		if l.investment.spent[other.ID] > 0 && slices.Contains(other.Excludes, def.ID) {
+			return true
+		}
+	}
+	return false
+}
+
 func (l *Life) canSpend(def content.Spend) bool {
 	if !def.OpenIn(l.confinement()) {
 		return false
@@ -500,6 +515,9 @@ func (l *Life) canSpend(def content.Spend) bool {
 		return false
 	}
 	if def.MaxPerYear > 0 && l.investment.spentYear == l.money.Year && l.investment.spent[def.ID] >= def.MaxPerYear {
+		return false
+	}
+	if l.investment.spentYear == l.money.Year && l.excludedNow(def) {
 		return false
 	}
 	if def.Hobby != "" {
