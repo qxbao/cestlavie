@@ -101,6 +101,13 @@ export const vi = {
     why: "Đăng nhập để giữ các Linh hồn của bạn trên mọi thiết bị.",
   },
   menu: { settings: "Cài đặt", account: "Tài khoản" },
+  // Reading settings of this device (readingPreferences.tsx): never part of a Soul.
+  reading: {
+    textSize: "Cỡ chữ",
+    sizes: { normal: "Cỡ chữ vừa", large: "Cỡ chữ lớn", larger: "Cỡ chữ rất lớn" },
+    legibleFont: "Chữ dễ đọc",
+    reduceMotion: "Giảm chuyển động",
+  },
   share: {
     title: "Kiếp được chia sẻ",
     create: "Chia sẻ Kiếp này",

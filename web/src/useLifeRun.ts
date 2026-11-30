@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { isStale, type Api } from "./api";
 import { gentleField } from "./safety";
 import type { ChoiceTaken, Decision, Entry, Figure, InvestmentView, KeptMoment, LifeFact, LifeView, Residence, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
+import { prefersReducedMotion } from "./readingPreferences";
 
 export const SPEEDS = [1, 2, 4, 8, 16] as const;
 export type Speed = (typeof SPEEDS)[number];
@@ -93,7 +94,7 @@ const passing = (notice: RunNotice | null) => (notice?.text ? notice : null);
 
 /** How long a run at 4× or faster rests on a big event, in real milliseconds. */
 const MAJOR_PAUSE_MS = 1_400;
-const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+const reducedMotion = () => typeof window !== "undefined" && prefersReducedMotion();
 
 /** A uniform random index, drawn once per card (kept out of the hook body so renders stay pure). */
 const randomIndex = (n: number) => Math.floor(Math.random() * n);

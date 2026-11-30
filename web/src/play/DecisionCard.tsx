@@ -10,6 +10,7 @@ import { decisionStrings as s } from "./decisionStrings";
 import { compactMoney, nominalMoney } from "../money";
 import { effectHint } from "./effects";
 import "./decision.css";
+import { prefersReducedMotion } from "../readingPreferences";
 
 /** Where and when a crossing happens: the mortal world on the mortal clock, apart from the Realm. */
 function MortalPlace({ m }: { m: MortalView }) {
@@ -195,7 +196,7 @@ function ModalBody({ label: name, lacquer, onKeyDown, onAside, children }: {
     return () => {
       observer?.disconnect();
       window.removeEventListener("resize", fit);
-      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      if (prefersReducedMotion()) return;
       const ghost = node.cloneNode(true) as HTMLElement;
       ghost.classList.add("modal-leaving");
       ghost.setAttribute("aria-hidden", "true");

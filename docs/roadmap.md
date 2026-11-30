@@ -13,6 +13,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 **In flight**
 - Korea on main, the ninth Country and the twelfth and thirteenth Territories. The two Territories share their Polity through 1944, have separate occupation zones in 1945–1947 and separate states from 1948. The worktree implements their year tables, name books, scene, selected migration corridors and Rebirth Gate options. Twelve briefs, 336 history cards including 12 defining events, and 42 place Moments are draft. The T4 wave on main added 292 history cards and eight sourced brief notes. The five historical cells before 2025 still need 345 cards across both Territories. World data reproduced byte for byte. The golden replay changed only its content version, and the 200 web tests and fast suite passed in 113 seconds. Browser checks used 1360 px and 375 px. The fast suite passed again after the merge and T4 expansion in 112 seconds, with 201 web tests. Balance is measured against the merged content.
 - The tech-debt list below, one commit per item, in its order.
+- The proposed features (end of this file), on branch `feat/proposed-features` in a worktree, one commit each, a short grill round before each: the small ones first (reading settings, Cycle map, disasters and seasons), then the top five in order, then the others.
 - Japan, the eighth Country and eleventh Territory, is on main. See the Japan block below.
 
 **Done on 2026-11-30 (Japan and Shinto, branch `content/japan`, all draft)**
@@ -260,7 +261,7 @@ Not scheduled; each needs a grill round with the user and, where it changes how 
 - **Judging your own past Souls; Realm politics (L).** A high-ranked Soul sits in judgment of its earlier Soul; power struggles over the Courts become playable (design doc post-MVP item).
 - **Cycle map (S).** Where a Soul has been across Territories, eras, Faiths and Realms, with the rarest bucket not yet visited; nudges variety without a score.
 - **Cohort Chronicle (M).** "Others born in this Territory and year": anonymous aggregate endings, Realms and Pursuits (deviation register row 14); needs a privacy setting and an aggregate table.
-- **Text size, dyslexia-friendly font and calmer motion (S).**
+- ✅ **Text size, dyslexia-friendly font and calmer motion (S).** Done 2026-11-30: three rows in the "⋯" settings (`web/src/readingPreferences.tsx`, `docs/ui-design.md` "Reading settings", deviation row 60).
 
 **Priority notes from the same review**
 - Localization multiplies the cost of every later content wave while most content is still draft; a Vietnamese retention pass (the top five) may come first.

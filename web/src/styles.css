@@ -90,13 +90,38 @@
 .game-shell[data-realm-light="hell"] { --skin-glow: var(--color-realm-hell); }
 .game-shell[data-realm-light="heaven"] { --skin-glow: var(--color-realm-heaven); }
 
+/* Calmer motion (readingPreferences.tsx): the system setting until the player picks one in the "⋯" menu. */
 @media (prefers-reduced-motion: reduce) {
-  .game-shell *, .game-shell *::before, .game-shell *::after {
+  :root:not([data-motion="full"]) *, :root:not([data-motion="full"]) *::before, :root:not([data-motion="full"]) *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
 }
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Text size: only the text that is read grows (the record, the scene caption, decision text and choices, spend
+   rows); the HUD, buttons, tabs and headings keep their size, so the layout holds at 375 px. Each of those rules
+   multiplies its size by --reading-scale. */
+:root { --reading-scale: 1; }
+:root[data-text-size="large"] { --reading-scale: 1.12; }
+:root[data-text-size="larger"] { --reading-scale: 1.25; }
+
+/* "Chữ dễ đọc": Lexend for every face (the serif display, the pixel digits and the body), upright, a little looser. */
+:root[data-font="legible"] {
+  --font-sans: "Lexend", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Lexend", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-pixel: "Lexend", "Be Vietnam Pro", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  word-spacing: 0.04em;
+}
+:root[data-font="legible"] body { line-height: 1.6; }
+:root[data-font="legible"] *, :root[data-font="legible"] *::before { font-style: normal !important; }
 
 @theme {
   --color-page-background: light-dark(#fbf9f6, #171310);
@@ -292,6 +317,19 @@
 }
 [aria-pressed="true"] > .menu-switch { background: var(--skin-accent); }
 [aria-pressed="true"] > .menu-switch::after { transform: translateX(0.9rem); background: var(--skin-accent-fg); }
+/* The text-size row: three "A"s of growing size, the chosen one filled. */
+.menu-steps { display: inline-flex; gap: 0.25rem; }
+.menu-step {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--skin-fg) 20%, transparent); color: var(--skin-fg);
+}
+.menu-step:hover { background: color-mix(in srgb, var(--skin-fg) 8%, transparent); }
+.menu-step:focus-visible { outline: 2px solid var(--skin-accent); outline-offset: 1px; }
+.menu-step[aria-pressed="true"] { background: var(--skin-accent); border-color: var(--skin-accent); color: var(--skin-accent-fg); }
+.menu-step-glyph { font-weight: 600; line-height: 1; }
+.menu-step-normal { font-size: 0.75rem; }
+.menu-step-large { font-size: 0.95rem; }
+.menu-step-larger { font-size: 1.25rem; }
 
 /* No field ever spills out of its box: selects and inputs shrink with their container. */
 .game-shell select,

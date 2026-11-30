@@ -107,6 +107,14 @@ All three families are free on Google Fonts (OFL) with full Vietnamese support. 
 - Feed and narrative lines are at most about 70 characters wide.
 - Labels are sentence case. Do not add uppercase eyebrows above every heading.
 
+### Reading settings (settled 2026-11-30)
+
+Three rows in the settings group of the "⋯" menu, after "Bớt cảnh nặng" (`web/src/readingPreferences.tsx`). They are device preferences in localStorage like the theme, never sent to the server and never part of a Soul's action log.
+
+- **Cỡ chữ**: three steps, *vừa / lớn / rất lớn*, shown as three growing "A"s. Only the text that is read grows (`--reading-scale` 1, 1.12, 1.25): the life record, the scene caption, decision text and choices, their effects line and the Spend rows. The HUD, buttons, tabs, headings and panels keep their size, so the 375 px layout holds (a first try that scaled the whole root to 130% made every control huge and was dropped).
+- **Chữ dễ đọc**: every face (Alegreya, VT323, Be Vietnam Pro) becomes **Lexend** (OFL, Vietnamese subset, self-hosted with `@fontsource/lexend`), upright (no italics), with a little more letter and word spacing and line-height 1.6. The font files load only once the setting is first turned on.
+- **Giảm chuyển động**: follows the system's `prefers-reduced-motion` until the player flips it; then the choice wins both ways (`data-motion="reduce|full"` on `<html>`). It stills the same things the system setting does (section 8) and never changes the year clock's pace.
+
 ## 5. Layout
 
 ### Hard rules
@@ -271,7 +279,7 @@ A shelf of Souls. Each opens to its Lives as ledger pages with portraits, Realms
 
 ## 8. Motion catalogue
 
-All motion is off under `prefers-reduced-motion`, which falls back to instant swaps or fades of 150 ms or less.
+All motion is off under `prefers-reduced-motion` or the "Giảm chuyển động" setting (section 4, "Reading settings"), which fall back to instant swaps or fades of 150 ms or less. Scripts ask `prefersReducedMotion()` (`web/src/readingPreferences.tsx`), never `matchMedia` directly.
 
 Motion must be **smooth**: use ease-out or spring-like cubic-bézier curves, 60 fps transforms and opacity, and cross-fades between scenes. Do not use `steps()` timing to fake a pixel look; the pixel look comes from the sprites, not from choppy motion.
 
