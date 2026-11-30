@@ -282,6 +282,9 @@ func (l *Life) officeRequirements(env content.Env) []SpendOption {
 		if slices.ContainsFunc(out, func(o SpendOption) bool { return o.ID == "require."+g.Track }) {
 			continue
 		}
+		if job := l.work.job; inGate && l.work.rank == len(job.Ranks)-1 {
+			continue // the rank is reached: only another condition (the Party) is missing, and its own row says so
+		}
 		var hint string
 		if job := l.work.job; job != nil && slices.Contains(g.Occupations, job.ID) {
 			top := job.Ranks[len(job.Ranks)-1].Name

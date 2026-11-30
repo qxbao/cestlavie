@@ -211,10 +211,20 @@ func (ly *lineage) birthFamily(c *content.Bundle, terr *content.Territory, year 
 	return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing}, IncomeFifth: fifth(f)}
 }
 
-// yield is the Veneration the living descendants give this year, and whether anyone alive still remembers
-// the ancestor (a descendant of a generation the yield table covers).
+// yield is the Veneration the living descendants and the surviving spouse give this year, and whether anyone alive
+// still remembers the ancestor (the spouse, or a descendant of a generation the yield table covers).
 func (ly *lineage) yield(v *content.Veneration, faith string) (gain int, remembered bool, wealth int) {
 	for _, f := range ly.members {
+		if f.Alive && f.Generation == 0 && f.Role == content.RoleSpouse {
+			// A surviving spouse keeps the altar like a child does (2026-11-30 playtest: a childless Soul starved
+			// in its first Afterlife year while its widow still lived).
+			wealth += f.Wealth
+			remembered = true
+			if len(v.Yield) > 0 {
+				gain += v.Yield[0]
+			}
+			continue
+		}
 		if !f.Alive || f.Generation < 1 {
 			continue
 		}

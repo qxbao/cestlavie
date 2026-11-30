@@ -392,11 +392,15 @@ type Texts struct {
 	OfferDeclined string `yaml:"offer_declined"` // the line of a declined Offer
 	RebirthForced string `yaml:"rebirth_forced"`
 	RebirthCount  string `yaml:"rebirth_count"` // added to the rebirth Offer once declined: "%d" declines so far, "%d" the limit
-	AbideTitle    string `yaml:"abide_title"`
-	ReturnText    string `yaml:"return_text"`
-	ReturnLabel   string `yaml:"return_label"`
-	ImprintTitle  string `yaml:"imprint_title"`
-	ImprintText   string `yaml:"imprint_text"` // the drop-one choice when a fourth Imprint arrives
+	// RebirthWait is the line under "stay" on a rebirth Offer ("%d" years to the next one); RebirthLast replaces it
+	// when the End of the Three Worlds comes first. Both optional.
+	RebirthWait  string `yaml:"rebirth_wait"`
+	RebirthLast  string `yaml:"rebirth_last"`
+	AbideTitle   string `yaml:"abide_title"`
+	ReturnText   string `yaml:"return_text"`
+	ReturnLabel  string `yaml:"return_label"`
+	ImprintTitle string `yaml:"imprint_title"`
+	ImprintText  string `yaml:"imprint_text"` // the drop-one choice when a fourth Imprint arrives
 }
 
 // Afterlife is all Afterlife content.

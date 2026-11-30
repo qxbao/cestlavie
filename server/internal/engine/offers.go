@@ -138,7 +138,16 @@ func (a *Afterlife) offerCard(y *Year) bool {
 	if a.refusals > 0 && !a.reigning() {
 		text += " " + fmt.Sprintf(t.RebirthCount, a.refusals, rb.Limit())
 	}
-	return ask(offerRebirth, "", t.RebirthTitle, text, t.RebirthAccept)
+	asked := ask(offerRebirth, "", t.RebirthTitle, text, t.RebirthAccept)
+	// "Stay" says when the next Offer comes, or that the End comes first (2026-11-30 playtest: a declined Offer
+	// was never asked again before the End, unannounced).
+	stay := &a.offer.decision.Choices[1]
+	if a.MortalYear()+rb.Interval() >= a.c.World.To && t.RebirthLast != "" {
+		stay.Detail = t.RebirthLast
+	} else if t.RebirthWait != "" {
+		stay.Detail = fmt.Sprintf(t.RebirthWait, rb.Interval())
+	}
+	return asked
 }
 
 // chooseOffer answers the pending Offer.
