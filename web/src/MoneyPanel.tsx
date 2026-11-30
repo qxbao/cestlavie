@@ -41,6 +41,8 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
     return amount && amount.nominal > 0 ? [{ key, name: v.budget[key as keyof typeof v.budget], amount }] : [];
   });
   const total = lines.reduce((sum, line) => sum + line.amount.nominal, 0);
+  // What the year spent: the budget without what was left over (savings) and without debt repayment.
+  const spent = lines.reduce((sum, line) => (line.key === "savings" || line.key === "debtPayment" ? sum : sum + line.amount.nominal), 0);
   const change = money.lastYearChange?.nominal;
   const holdings = [
     ...(money.savings && money.savings.nominal > 0 ? [m.savingsItem(compactMoney(money.savings.nominal, unit))] : []),
@@ -77,8 +79,8 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
         </div>
         {change !== undefined && (
           <p className="text-xs text-fg-2" title={nominalMoney(change, unit)}>
-            {!money.livesWithParents && total > 0
-              ? m.yearSummary(compactMoney(money.yearlyIncome?.nominal ?? 0, unit), compactMoney(total, unit),
+            {!money.livesWithParents && spent > 0
+              ? m.yearSummary(compactMoney(money.yearlyIncome?.nominal ?? 0, unit), compactMoney(spent, unit),
                 `${change > 0 ? "+" : ""}${compactMoney(change, unit)}`)
               : m.lastYear(`${change > 0 ? "+" : ""}${compactMoney(change, unit)}`)}
           </p>
