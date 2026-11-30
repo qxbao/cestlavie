@@ -108,6 +108,10 @@ type KinConfig struct {
 	Illness *FigureIllness `yaml:"illness"`
 	// Friends caps the friends a Life keeps (ADR 0023); zero Max keeps every friend.
 	Friends KinFriends `yaml:"friends"`
+	// DeathCards plans a card for the year after a Figure of the role dies (the spouse: widowhood), so the Life's
+	// state follows the death instead of waiting for a random draw (2026-11-30 playtest: widowhood came 20 years
+	// late; a measure found 18% of widowed Lives never met the card).
+	DeathCards map[string]string `yaml:"death_cards"`
 }
 
 // KinFriends is life.yml `figures.kin.friends`: a new friend past Max turns the faintest friend into an old friend,

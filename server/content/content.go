@@ -649,6 +649,11 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 	b.checkSpendHooks(add)
 	b.checkDebtHooks(add)
+	for role, id := range b.Life.Figures.Kin.DeathCards {
+		if e := b.byID[id]; !slices.Contains(Roles, role) || e == nil || len(e.Choices) == 0 && len(e.Outcomes) == 0 || len(e.Realms) > 0 {
+			add("life.yml", fmt.Errorf("figures.kin.death_cards[%s]: %q is not a known role and Life event", role, id))
+		}
+	}
 	b.checkAssistedDyingConfig(add)
 	b.loadMoments(files, add)
 	b.loadAfterlifeMoments(files, add)

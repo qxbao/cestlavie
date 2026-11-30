@@ -389,6 +389,9 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 				}
 				l.scheduleRemembrance(*f)
 			}
+			if id := cfg.Kin.DeathCards[f.Role]; id != "" { // the card that follows this death (widowhood)
+				l.plans = append(l.plans, plan{event: id, year: l.year + 1, until: l.year + 3})
+			}
 			out = append(out, e)
 			if inherited, ok := l.inheritFrom(*f); ok {
 				out = append(out, inherited)
