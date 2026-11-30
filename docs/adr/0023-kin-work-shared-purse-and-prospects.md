@@ -54,9 +54,12 @@ The user settled four points the same day:
 
 - A married Life saves more, so the Legacy wealth axis of married Lives rises; `make balance-gates` is due.
 - The golden replay moves: partner and friend names now come from their own streams.
-- Known limits: a Figure's pay is not a Money of its own (`Figure.money` is still the inheritance); a cohabiting
-  partner does not share the purse; a remarriage starts a new wedding worth; Occupations are drawn among the bright
-  ones only, so no Figure is a smuggler unless a card makes them an accomplice.
+- Known limits: a Figure's pay is not a Money of its own (`Figure.money` is still the inheritance); a remarriage
+  starts a new wedding worth.
+- Kept on purpose (user decision, 2026-11-30): a cohabiting partner does not share the purse; only a marriage does.
+- Addendum (2026-11-30, user decision): a job drawn for a Figure is, with `figures.work.dark_share` (0.03), one of
+  the dark or grey Occupations open to it (a smuggler, a bookmaker), drawn among them alone; the draw takes three
+  numbers whatever is open. The golden replay moved (pay factors and works).
 
 ## Considered options
 

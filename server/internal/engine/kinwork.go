@@ -108,20 +108,24 @@ func (l *Life) updateWork(f *Figure, r *rand.Rand) string {
 	return name(w.Texts.SpouseNewJob)
 }
 
-// drawJob gives the Figure a bright Occupation: a sector by the Territory-year employment shares, then one of its
-// Occupations open to the Figure (one asking for a Credential weighs less). None open: out of work.
+// drawJob gives the Figure an Occupation: with figures.work.dark_share one of the dark or grey Occupations open to it,
+// otherwise a sector by the Territory-year employment shares, then one of its bright Occupations open to the Figure
+// (one asking for a Credential weighs less). None open: out of work. Three draws whatever is open.
 func (l *Life) drawJob(f *Figure, r *rand.Rand) {
 	w := l.c.Life.Figures.Work
 	env := content.Env{Year: l.year, Age: f.Age, Sex: f.Sex, Territory: l.terr.ID, Polity: l.terr.PolityAt(l.year).ID,
 		Standing: f.Standing, Residence: l.residenceKind}
-	var pool [3][]*content.Occupation
-	var weights [3][]float64
-	var sums [3]float64
+	var pool [4][]*content.Occupation // the three sectors, then the dark and grey Occupations
+	var weights [4][]float64
+	var sums [4]float64
 	for _, o := range l.c.Occupations {
-		if o.Kind != "bright" || slices.Contains(w.Exclude, o.ID) || !o.OpenTo(env) {
+		if slices.Contains(w.Exclude, o.ID) || !o.OpenTo(env) {
 			continue
 		}
-		i := slices.Index(sectorIDs[:], o.Sector)
+		i := 3
+		if o.Kind == "bright" {
+			i = slices.Index(sectorIDs[:], o.Sector)
+		}
 		wt := 1.0
 		if len(o.Credentials) > 0 {
 			wt = w.CredentialWeight
@@ -137,15 +141,18 @@ func (l *Life) drawJob(f *Figure, r *rand.Rand) {
 		}
 		total += shares[i]
 	}
-	pickS, pickO := r.Float64()*total, r.Float64() // two draws whatever is open
+	pickS, pickO, pickD := r.Float64()*total, r.Float64(), r.Float64()
 	f.Work, f.WorkRank = content.WorkUnemployed, 0
-	if total == 0 {
-		return
-	}
-	sector := 0
-	for sector < 2 && (shares[sector] == 0 || pickS >= shares[sector]) {
-		pickS -= shares[sector]
-		sector++
+	sector := 3
+	if pickD >= w.DarkShare || sums[3] == 0 {
+		if total == 0 {
+			return
+		}
+		sector = 0
+		for sector < 2 && (shares[sector] == 0 || pickS >= shares[sector]) {
+			pickS -= shares[sector]
+			sector++
+		}
 	}
 	pickO *= sums[sector]
 	o := len(pool[sector]) - 1

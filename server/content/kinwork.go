@@ -33,6 +33,9 @@ type FigureWork struct {
 	// farmhand); Exclude lists Occupations no Figure is drawn into (conscription).
 	CredentialWeight float64  `yaml:"credential_weight"`
 	Exclude          []string `yaml:"exclude"`
+	// DarkShare is the chance that a job drawn for a Figure is one of the dark or grey Occupations open to it
+	// (a smuggler, a bookmaker), drawn among them alone; the rest come by the sector shares from the bright ones.
+	DarkShare float64 `yaml:"dark_share"`
 	// RankYears multiplies the min_years of each rank: the years a Figure works before taking the next rank.
 	RankYears float64 `yaml:"rank_years"`
 	// Yearly chances of a working Figure: a new job, a lost job; of a Figure out of work: finding one.
@@ -82,7 +85,7 @@ func (b *Bundle) checkFigureWork(w *FigureWork, bad func(string, ...any)) {
 	if w.SchoolAge < 0 || w.WorkAge <= w.SchoolAge || w.StudyUntil < w.WorkAge || w.RankYears <= 0 || w.RetireAge <= w.WorkAge {
 		bad("figures.work: school_age < work_age <= study_until, rank_years > 0 and retire_age > work_age")
 	}
-	for _, p := range []float64{w.CredentialWeight, w.ChangeChance, w.LoseChance, w.FindChance, w.PaySpread, w.DivorceShare} {
+	for _, p := range []float64{w.CredentialWeight, w.DarkShare, w.ChangeChance, w.LoseChance, w.FindChance, w.PaySpread, w.DivorceShare} {
 		if p < 0 || p > 1 {
 			bad("figures.work: chances, weights, pay_spread and divorce_share lie in [0,1]")
 		}

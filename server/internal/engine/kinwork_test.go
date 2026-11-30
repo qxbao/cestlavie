@@ -133,4 +133,37 @@ func TestKinWorkProspectsAndSharedPurse(t *testing.T) {
 	if len(names) != 1 || names[0] != r.spouse.Name {
 		t.Errorf("replay: exes %v, want [%s]", names, r.spouse.Name)
 	}
+
+	// figures.work.dark_share: at 1 every job a Figure is drawn into is a dark or grey Occupation.
+	files = shippedContent(t)
+	for name := range milestoneFiles {
+		delete(files, name)
+	}
+	dark := fixtureBundle(t, files, os.DirFS("testdata/fixture-kin"))
+	dark.Life.Figures.Work.DarkShare = 1
+	s, err := engine.StartSoul(dark, seed, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	working := 0
+	for range 40 {
+		s.AdvanceToDecision()
+		if s.Stage() != engine.StageLife || s.Pending() == nil {
+			break
+		}
+		for _, f := range s.Life().Figures() {
+			if o := dark.Occupation(f.Work); f.Alive && o != nil {
+				working++
+				if o.Kind == "bright" {
+					t.Fatalf("with dark_share 1, %s works as %s (%s)", f.Name, o.ID, o.Kind)
+				}
+			}
+		}
+		if _, err := s.Choose(s.Pending().Choices[0].ID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if working == 0 {
+		t.Error("no Figure held a dark or grey Occupation with dark_share 1")
+	}
 }
