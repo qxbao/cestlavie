@@ -157,9 +157,11 @@ export const play = {
     noOwnMoney: "Bạn chưa có tiền riêng",
     livesWithParents: "Vẫn sống cùng bố mẹ",
     lastYear: (amount: string) => `Tài sản ròng năm qua: ${amount}`,
-    /** The year in one line: what came in, what the budget spent and how the net worth moved. */
-    yearSummary: (income: string, spent: string, change: string) =>
-      `Năm qua: thu nhập ${income} · chi tiêu ${spent} · tài sản ròng ${change}`,
+    /** The lines of the year's account under "Tài sản ròng năm qua". */
+    savedFromIncome: "Để dành được từ thu nhập",
+    otherChange: "Của cải, cơ nghiệp và các khoản khác",
+    debt: "Khoản nợ",
+    partnerIncome: "Trong đó, người bạn đời góp",
     holdings: "Những thứ bạn có",
     /** What the home has (InvestmentView.home_items), listed after the holdings. */
     homeItems: {
@@ -173,11 +175,9 @@ export const play = {
       bank: "tài khoản ngân hàng",
     } as Record<string, string>,
     savingsItem: (amount: string) => `tiền để dành ${amount}`,
-    debtItem: (amount: string) => `nợ ${amount}`,
     howCalculated: "Số tiền được tính thế nào?",
     howCalculatedBody: "Số tiền ghi bằng đơn vị tiền của lãnh thổ vào thời kỳ bạn sống. Số đô la tính theo giá cả ngày nay, để so sánh được giữa các thời.",
     monthly: (amount: string) => `${amount} mỗi tháng`,
-    partnerShare: (amount: string) => `trong đó vợ/chồng góp ${amount}`,
     where: "Thu nhập một năm được chi vào đâu (ước tính)",
     rank: {
       top: "Nhóm thu nhập cao nhất lãnh thổ",

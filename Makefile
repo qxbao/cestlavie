@@ -54,12 +54,12 @@ lint: lint-go lint-web
 
 # golangci-lint holds a lock, so its two runs stay one after the other.
 lint-go:
-	cd server && golangci-lint run ./...
+	cd server && golangci-lint run --timeout 10m ./...
 	@# math.Exp, Log, Pow… differ in the last bit between amd64 and arm64: the engine and the loader use internal/fmath.
 	@if grep -rnE '(^|[^a-z])math\.(Exp|Exp2|Expm1|Log|Log1p|Log2|Log10|Pow|Erf|Erfc|Erfinv|Erfcinv|Sin|Cos|Tan|Atan|Atan2|Sinh|Cosh|Tanh|Cbrt|Hypot|Gamma|Lgamma)\(' \
 		server/internal/engine server/content --include='*.go' --exclude='*_test.go'; then \
 		echo "use cestlavie/server/internal/fmath instead (the same bits on every platform)"; exit 1; fi
-	cd tools && golangci-lint run ./...
+	cd tools && golangci-lint run --timeout 10m ./...
 lint-web:
 	pnpm --dir web lint
 

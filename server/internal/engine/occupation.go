@@ -184,7 +184,9 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 		if l.workRand(at, 0xd1b54a32d192ed03).Float64() >= odds {
 			return []Entry{{EventID: "application_declined", Text: "Nơi bạn tìm đến không nhận bạn."}}, nil
 		}
-		return []Entry{l.takeJob(job, l.startRank(job, l.workEnv(at)), at)}, nil
+		e := l.takeJob(job, l.startRank(job, l.workEnv(at)), at)
+		l.leaveSchoolForWork(&e)
+		return []Entry{e}, nil
 	case "retire":
 		if at-l.birthYear < l.retirement(at).Age {
 			return nil, fmt.Errorf("this Life has not reached retirement age")
@@ -301,7 +303,9 @@ func (l *Life) chooseJobOffer(choiceID string) ([]Entry, error) {
 			if rank >= len(job.Ranks) || !job.Ranks[rank].Available(env) {
 				rank = l.startRank(job, env)
 			}
-			return []Entry{l.takeJob(job, rank, l.year)}, nil
+			e := l.takeJob(job, rank, l.year)
+			l.leaveSchoolForWork(&e)
+			return []Entry{e}, nil
 		}
 	}
 	return nil, fmt.Errorf("job offer choice %q is unavailable", choiceID)
@@ -406,6 +410,22 @@ func (l *Life) leaveJobForSchool(eventID string, entry *Entry) {
 	l.resume = resumeRank{job: l.work.job.ID, rank: l.work.rank}
 	l.work = employment{}
 	entry.Text += " Bạn nghỉ việc để đi học."
+}
+
+// leaveSchoolForWork ends the schooling of an adult who takes a job found on its own or offered: a day course and a
+// full-time job do not go together (2026-11-30: a Life that left work to study, then found a job, stayed enrolled and
+// kept its school cards). An evening class (an adult_ card planned) goes on beside the job, as leaveJobForSchool
+// lets it.
+func (l *Life) leaveSchoolForWork(entry *Entry) {
+	if !l.inSchool() || l.Age() < adultAge-1 {
+		return
+	}
+	if slices.ContainsFunc(l.plans, func(p plan) bool { return strings.HasPrefix(p.event, "adult_") }) {
+		return
+	}
+	l.plans = slices.DeleteFunc(l.plans, func(p plan) bool { return strings.HasPrefix(p.event, "school_") })
+	l.setFacts(&content.FactHook{Clear: []string{factEnrolled}})
+	entry.Text += " Bạn bỏ dở việc học để đi làm."
 }
 
 // hookJoin applies a `join` hook: the Life takes the Occupation at the named rank, or the highest rank below it

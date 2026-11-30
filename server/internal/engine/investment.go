@@ -52,7 +52,11 @@ type BusinessHolding struct {
 	Fund       float64
 	Venture    bool // a Venture: it can leap in Scale and take Funding rounds
 	Managed    bool // a hired manager runs it
-	Actions    []BusinessAction
+	// ClosureRisk is the chance that next year's roll fails (a shop closes or warns, a large business shrinks or, in
+	// trouble, goes bankrupt); Profits are the owner's profits of the last years, oldest first.
+	ClosureRisk float64
+	Profits     []float64
+	Actions     []BusinessAction
 }
 
 // LifestyleView is one setting of "Lối sống"; ChoiceID of each option selects it.
@@ -181,6 +185,10 @@ func (l *Life) Investments() InvestmentView {
 	editable := l.status != Dead && l.investment.decision == nil
 	for _, holding := range l.investment.businesses {
 		h := holding.BusinessHolding
+		h.Profits = slices.Clone(h.Profits)
+		next := holding
+		next.Years++
+		h.ClosureRisk = l.closureRisk(&next)
 		if editable {
 			h.Actions = l.businessActions(holding)
 		}

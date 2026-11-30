@@ -74,6 +74,20 @@ exists, turning the Owner share into listed shares sold over time. It is optiona
 with proto and web; (2) Ventures, Funding rounds, Owner share, the hired manager, `capital_markets`; (3) the Legacy credit, the balance gate and, if kept,
 listing.
 
+**Amendment of 2026-11-30 (owner time, failure and bankruptcy).** A simulation of 1 500 founders who opened the most
+profitable types up to the four-business cap and expanded every year found 88% reaching Wealth 90 within about 16
+years. Three causes and their changes: an owner gave each business its full share of time, so four shops beside a job
+counted as 2.4 people working; the owner's time (`part_time` beside a job, now 0.5) is now shared out among the
+businesses it runs itself (a hired manager's do not count). A worker's net profit and the cost of Mở rộng paid back
+within a year; `staff_wage` rises to 0.4 and `expand_cost` to 5. Failure cost the owner nothing beyond the stake; now
+a shop below `limited_from` that closes on a failed roll leaves debts (`failure.debt` × Scale × the type's opening
+price: suppliers, rent, wages), a large business shrinks on a first failed roll and is in trouble, and a second failed
+roll in a row is a bankruptcy (a company goes to its creditors with nothing back; a smaller one closes with its shop
+debts), and a recession lays off staff of a business that is not a leading firm (`layoff.odds`). The same simulation
+now finds 47% reaching Wealth 90, after about 28 years, and a median Wealth of 16 at 60 for these reckless founders.
+The player sees the chance of a failed roll in the year to come (`BusinessHolding.closure_risk`) and the last ten
+years of profit (`profits`) in the "Quản lý cơ nghiệp" manager.
+
 ## Considered options
 
 - **Keep five sizes and add tiers above them.** Rejected: a jump from "Hãng dẫn đầu" to a billion has no in-between,

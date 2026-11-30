@@ -47,38 +47,65 @@ func TestFocusReplay(t *testing.T) {
 	t.Parallel()
 	c := loadSample(t)
 	birth := engine.Birth{Year: 1860, Territory: "russia"}
-	const seed = 17
-	start := func() (*engine.Life, int) {
+	// playTo plays a Life with its first choices to age 20 (false when it dies first).
+	playTo := func(seed uint64) (*engine.Life, int, bool) {
 		l, err := engine.Start(c, seed, birth)
 		if err != nil {
-			t.Fatal(err)
+			return nil, 0, false
 		}
-		return l, livedTo(t, l, birth.Year, 20)
+		for range 2000 {
+			if l.Status() == engine.Dead {
+				return nil, 0, false
+			}
+			if d := l.Pending(); d != nil {
+				if _, err := l.Choose(d.Choices[0].ID); err != nil {
+					return nil, 0, false
+				}
+				continue
+			}
+			if l.Year()-1-birth.Year >= 20 {
+				return l, l.Year() - 1, true
+			}
+			l.Advance()
+		}
+		return nil, 0, false
 	}
-	l, at := start()
-	adult := focusIDs(l)
-	if err := l.SetFocus(at, "health"); err != nil {
-		t.Fatal(err)
+	// pair plays the same Life twice to 20 and then one more year, once with the Health Focus and once balanced.
+	pair := func(seed uint64) (l *engine.Life, at int, got, normal []engine.Year, ok bool) {
+		l, at, ok = playTo(seed)
+		control, controlAt, okControl := playTo(seed)
+		if !ok || !okControl || controlAt != at || l.SetFocus(at, "health") != nil || control.SetFocus(at, "balanced") != nil {
+			return nil, 0, nil, nil, false
+		}
+		return l, at, l.Advance(), control.Advance(), true
 	}
+	ids := func(y engine.Year) []string {
+		var out []string
+		for _, e := range y.Entries {
+			out = append(out, e.EventID)
+		}
+		return out
+	}
+	// A seed whose year after the choice draws the same cards either way (ADR 0014): only the Focus differs.
+	seed, found := seedsearch.First(1, 300, func(seed uint64) bool {
+		_, _, got, normal, ok := pair(seed)
+		return ok && len(got) > 0 && len(normal) > 0 && slices.Equal(ids(got[0]), ids(normal[0]))
+	})
+	if !found {
+		t.Fatal("no seed drew the same year with and without the Health Focus")
+	}
+	l, at, got, normal, _ := pair(seed)
 	if err := l.SetFocus(at, "study"); err == nil {
 		t.Fatal("a childhood Focus must be refused at age 20")
 	}
-	control, controlAt := start()
-	if controlAt != at {
-		t.Fatal("the control Life drifted")
+	if got[0].Year != at+1 || got[0].Work.Focus != "health" || got[0].Stats.Health != normal[0].Stats.Health+1 {
+		t.Fatalf("Health Focus must take effect in the following year (seed %d: %d against %d)", seed, got[0].Stats.Health, normal[0].Stats.Health)
 	}
-	if err := control.SetFocus(at, "balanced"); err != nil {
-		t.Fatal(err)
-	}
-	got, normal := l.Advance(), control.Advance()
-	if len(got) == 0 || len(normal) == 0 || got[0].Year != at+1 ||
-		got[0].Work.Focus != "health" || got[0].Stats.Health != normal[0].Stats.Health+1 {
-		t.Fatal("Health Focus must take effect in the following year")
-	}
+	adult := focusIDs(l)
 	if want := []string{"balanced", "work", "family-friends", "health", "self-improvement", "hobby"}; !slices.Equal(sortedCopy(adult), sortedCopy(want)) {
 		t.Fatalf("an adult is offered %v, want the six adult ids %v", adult, want)
 	}
-	child, _ := engine.Start(c, seed, engine.Birth{Year: 1960, Territory: "russia"})
+	child, _ := engine.Start(c, 17, engine.Birth{Year: 1960, Territory: "russia"})
 	livedTo(t, child, 1960, 8)
 	for _, id := range focusIDs(child) {
 		if slices.Contains([]string{"work", "self-improvement", "family-friends"}, id) {

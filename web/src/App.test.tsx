@@ -728,4 +728,4 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     </QueryClientProvider>,
   );
   expect(await screen.findByRole("img", { name: "Đại kiếp", description: /ba cõi vừa tàn.*thế giới mới/i })).toBeTruthy();
-}, 60_000); // two real-clock waits for a year to pass on a slow CI runner
+}, 60_000 * Number(import.meta.env.CLV_TIMEOUT_SCALE ?? 1)); // two real-clock waits for a year to pass on a slow CI runner

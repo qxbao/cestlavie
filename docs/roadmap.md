@@ -15,6 +15,9 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 - The proposed features (end of this file), on branch `feat/proposed-features` in a worktree, one commit each, a short grill round before each: the small ones first (reading settings, Cycle map, disasters and seasons), then the top five in order, then the others.
 - Japan, the eighth Country and eleventh Territory, is on main. See the Japan block below.
 
+**Done on 2026-11-30 (business nerf, Cơ nghiệp manager, money panel)**
+- Businesses were too easy money (88% of founders who expand every year reached Wealth 90): the owner's time is shared among the businesses it runs itself, workers cost more and Mở rộng pays back slower, a failed shop leaves debts, a large business in trouble that fails again is bankrupt, recessions lay off staff (ADR 0021 amendment; now 47%, after about 28 years). The new "Quản lý cơ nghiệp" modal replaces the tall card (list beside detail, profit bars, the risk of the year to come, grouped actions) and the money panel follows 1in8b's layout (1in8b deviations 70–71). Taking a job found or offered ends a day course (an evening class goes on). Tests +0 / −0 (TestFocusReplay now searches its seed, ADR 0014). Golden re-pinned. `make balance-gates` passes (the Venture billion rate fell to 1 in 442; the rarest leap now 0.0035).
+
 **Done on 2026-11-30 (Korea T4, draft)**
 - Korea is the ninth Country and adds the twelfth and thirteenth Territories. It has twelve briefs, 681 history cards including 12 defining events, and 42 place Moments. The final T4 wave adds 345 history cards (62 Decisions) and 11 sourced brief notes. Both Territories reach the coverage targets in all six periods. The 2025–2075 figures include shared World Line cards. Tests +0 / −0.
 

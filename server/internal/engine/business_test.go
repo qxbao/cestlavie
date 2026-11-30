@@ -304,7 +304,7 @@ func TestVentureTakesAFundingRound(t *testing.T) {
 			post := pre / (1 - v.RoundShare)
 			if math.Abs(after.OwnerShare-before.OwnerShare*(1-v.RoundShare)) > 1e-9 || after.Valuation < post-1e-6 ||
 				math.Abs(after.Fund-before.Fund-(post-pre)) > 1e-6 || math.Abs(after.Value-after.Valuation*after.OwnerShare) > 1e-6 ||
-				life.Money().Savings != savings {
+				math.Abs(life.Money().Savings-savings) > 1e-6*max(1, math.Abs(savings)) { // the money is the same up to rounding
 				t.Fatalf("round: share %.3f -> %.3f, valuation %.0f (post %.0f), fund %.0f -> %.0f, savings %.0f -> %.0f",
 					before.OwnerShare, after.OwnerShare, after.Valuation, post, before.Fund, after.Fund, savings, life.Money().Savings)
 			}

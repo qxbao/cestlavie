@@ -152,16 +152,25 @@ func (l *Life) closureRisk(b *ownedBusiness) float64 {
 	return math.Max(0.005, math.Min(0.6, risk))
 }
 
-// ownerShare is how much of the owner's time the business gets: all of it, or part of it beside a job.
-func (l *Life) ownerShare() float64 {
+// ownerShare is how much of the owner's time one business it runs itself gets: all of it, or part of it beside a
+// job, shared out among every business the owner runs itself (extra counts one about to open). An owner of four
+// shops does not work four full days (2026-11-30: a founder with a job and four businesses worked 2.4 people's time).
+func (l *Life) ownerShare(extra int) float64 {
+	hours := 1.0
 	if l.work.job != nil && !l.work.retired {
-		return l.bizRules().PartTime
+		hours = l.bizRules().PartTime
 	}
-	return 1
+	run := extra
+	for _, b := range l.investment.businesses {
+		if !b.Managed {
+			run++
+		}
+	}
+	return hours / float64(max(1, run))
 }
 
 func (l *Life) capacity(b *ownedBusiness) float64 {
-	own := l.ownerShare()
+	own := l.ownerShare(0)
 	if b.Managed {
 		own = 1 // a hired manager works full time
 	}
@@ -264,6 +273,15 @@ func (l *Life) shrinkBy(b *ownedBusiness, recovery float64) (back, lost float64)
 	l.changeMoney(back)
 	l.setScale(&b.BusinessHolding, scale)
 	return back, lost
+}
+
+// bizProfitYears is how many past years of profit a business shows.
+const bizProfitYears = 10
+
+// failureDebt is what a failed shop still owes its suppliers, landlord and workers: business_rules.failure.debt x its
+// Scale x its type's opening price, the owner's part of it.
+func (l *Life) failureDebt(b *ownedBusiness) float64 {
+	return l.bizRules().Failure.Debt * b.Scale * l.unitPrice(b) * b.OwnerShare
 }
 
 // liquidation is what closing a business brings: its book at the closure rate, and part of an expansion paid the
@@ -443,9 +461,13 @@ func (l *Life) askBizStaff(def *content.Business) {
 	r := l.bizRules()
 	median := l.market.medianIncome
 	q := l.baseQuality(def)
-	alone := bizProfit(def, q) * l.ownerShare()
-	withStaff := bizProfit(def, q)*(l.ownerShare()+r.StaffCapacity) - r.StaffWage
+	own := l.ownerShare(1)
+	alone := bizProfit(def, q) * own
+	withStaff := bizProfit(def, q)*(own+r.StaffCapacity) - r.StaffWage
 	text := "Bạn tự làm một mình thì vừa sức, nhưng có người phụ thì bán được nhiều hơn. Người làm phải trả lương mỗi năm, dù năm ấy ế hay đắt hàng."
+	if len(l.investment.businesses) > 0 {
+		text = "Bạn còn phải chia thời gian cho những cơ nghiệp đang có. " + text
+	}
 	if l.work.job != nil {
 		text = "Bạn vẫn đang đi làm, nên chỉ rảnh một phần thời gian cho cơ nghiệp. " + text
 	}
@@ -782,12 +804,37 @@ func (l *Life) advanceBusinesses() []Entry {
 				continue
 			}
 		}
+		laidOff := false
+		if lay := random.Float64(); l.recession() && b.Scale >= r.ShrinkFrom && b.Scale < r.LeadingScale && lay < r.Layoff.Odds {
+			// A recession cuts the staff of a business that is not a leading firm.
+			laidOff = true
+			back, lost := l.shrinkBy(b, r.CloseRecovery)
+			entries = append(entries, Entry{EventID: "business_layoff", Title: b.Title, Text: l.bizLine(r.Layoff.Lines, b.Title, 10),
+				MoneyChange: back - lost, Kind: KindSystem, Tone: content.ToneHard})
+		}
 		failed := random.Float64() < l.closureRisk(b)
 		b.braced = false
-		shrunk := failed && b.Scale >= r.ShrinkFrom
-		if shrunk {
-			// A large business does not close on one bad roll: it shrinks to fit the custom it still has.
+		if failed && b.Scale >= r.ShrinkFrom && b.Trouble {
+			// A second failed roll in a row of a large business is a bankruptcy.
+			value := b.Value
+			recovered, owed := 0.0, 0.0
+			text := l.bizLine(r.Failure.Bankrupt, b.Title, 11)
+			if b.Scale < r.LimitedFrom { // not yet a company: the owner answers for its debts
+				recovered, _ = l.liquidation(b)
+				owed = l.failureDebt(b)
+				text += " " + r.Failure.DebtText
+			}
+			entries = append(entries, Entry{EventID: "business_bankrupt", Title: b.Title, Text: text, MoneyChange: recovered - owed - value,
+				Kind: KindSystem, Tone: content.ToneHard})
+			l.closeBusiness(i, recovered-owed)
+			continue
+		}
+		shrunk := failed && b.Scale >= r.ShrinkFrom || laidOff
+		if failed && b.Scale >= r.ShrinkFrom {
+			// A large business does not close on one bad roll: it shrinks to fit the custom it still has, and is in
+			// trouble: a second failed roll in a row is a bankruptcy.
 			failed = false
+			b.Trouble = true
 			back, lost := l.shrinkBy(b, r.CloseRecovery)
 			entries = append(entries, Entry{EventID: "business_shrunk", Title: b.Title, Text: l.bizLine(r.ForcedShrink, b.Title, 8),
 				MoneyChange: back - lost, Kind: KindSystem, Tone: content.ToneHard})
@@ -819,9 +866,14 @@ func (l *Life) advanceBusinesses() []Entry {
 			if refund {
 				text += " " + r.RefundText
 			}
-			entries = append(entries, Entry{EventID: "business_closed", Title: b.Title, Text: text, MoneyChange: recovered - b.Value,
+			owed := 0.0
+			if b.Scale < r.LimitedFrom {
+				owed = l.failureDebt(b)
+				text += " " + r.Failure.DebtText
+			}
+			entries = append(entries, Entry{EventID: "business_closed", Title: b.Title, Text: text, MoneyChange: recovered - owed - b.Value,
 				Kind: KindSystem, Tone: content.ToneHard})
-			l.closeBusiness(i, recovered)
+			l.closeBusiness(i, recovered-owed)
 			continue
 		}
 		q := math.Max(0, math.Min(1, l.baseQuality(&b.def)+0.8*(random.Float64()-0.5)))
@@ -850,6 +902,8 @@ func (l *Life) advanceBusinesses() []Entry {
 			own *= 1 - r.Manager.Fee
 		}
 		b.LastProfit = own
+		// A fresh slice each year: a copied holding (an heir's) never shares the history's array.
+		b.Profits = append(slices.Clone(b.Profits[max(0, len(b.Profits)-bizProfitYears+1):]), own)
 		l.money.YearlyIncome += own
 		b.Tone = ""
 		good, hard := r.GoodYear, r.HardYear

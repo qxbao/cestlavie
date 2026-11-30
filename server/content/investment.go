@@ -229,6 +229,27 @@ type BusinessRules struct {
 	HardYearClosure float64  `yaml:"hard_year_closure"`
 	Trouble         []string `yaml:"trouble"`   // {title} is the business
 	Recovered       []string `yaml:"recovered"` // the trouble passed
+	// Failure is what a failed business leaves behind: the debts of a shop and the bankruptcy of a company.
+	Failure BusinessFailure `yaml:"failure"`
+	// Layoff is the staff cut a recession forces on a business of at least ShrinkFrom.
+	Layoff BusinessLayoff `yaml:"layoff"`
+}
+
+// BusinessFailure: a shop below LimitedFrom that closes on a failed roll leaves its owner owing Debt x its Scale x
+// its type's opening price (suppliers, rent, wages), with DebtText. A business of at least ShrinkFrom shrinks on a
+// first failed roll and is in trouble; a second failed roll in a row is a bankruptcy (Bankrupt lines): a company
+// (from LimitedFrom) goes to its creditors with nothing back, a smaller one closes with its shop debts.
+type BusinessFailure struct {
+	Debt     float64  `yaml:"debt"`
+	DebtText string   `yaml:"debt_text"`
+	Bankrupt []string `yaml:"bankrupt"` // {title} is the business
+}
+
+// BusinessLayoff: in a recession a business of at least ShrinkFrom that is not a leading firm lays off staff
+// (shrinks by the expansion factor) with these Odds a year.
+type BusinessLayoff struct {
+	Odds  float64  `yaml:"odds"`
+	Lines []string `yaml:"lines"` // {title} is the business
 }
 
 // FounderRules: the Renown of a founder whose business reaches Scale, with its ledger line ({title}).
