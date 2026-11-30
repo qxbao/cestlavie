@@ -8,7 +8,7 @@
 # --- General: any market economy -------------------------------------------------------------------------------------
 
 - id: tycoon_second_trade
-  status: draft
+  status: reviewed
   title: "Mở thêm một ngành mới"
   text: "Hãng của bạn đã đứng vững ở ngành cũ, nhưng ban điều hành bắt đầu bàn chuyện đặt thêm một chân kiềng nữa, để lỡ ngành cũ gặp năm xấu thì còn có chỗ dựa."
   when: 'biz_scale >= 12 && age >= 30 && !in_prison && !state_jobs'
@@ -50,7 +50,7 @@
           effects: { money: 3, happiness: 1 }
 
 - id: tycoon_second_trade_b
-  status: draft
+  status: reviewed
   title: "Một ngành khác cần vốn"
   text: "Một người bạn làm ăn lâu năm tìm đến, nói về một cơ sở sắp bán với giá dễ chịu. Làm tốt thì nó sẽ nuôi lại chính hãng bạn."
   when: 'biz_scale >= 12 && age >= 30 && !in_prison && !state_jobs && !businesses["print_shop"]'
@@ -85,7 +85,7 @@
           effects: { relations: -1 }
 
 - id: tycoon_going_public
-  status: draft
+  status: reviewed
   title: "Đưa hãng lên sàn chứng khoán"
   text: "Các ngân hàng đầu tư nói hãng của bạn đã đủ lớn để chào bán cổ phiếu ra công chúng. Tiền thu về sẽ rất lớn, nhưng từ đó mọi quyết định đều phải giải trình với người ngoài."
   when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
@@ -119,7 +119,7 @@
           effects: { money: 3, power: 1 }
 
 - id: tycoon_hostile_takeover
-  status: draft
+  status: reviewed
   title: "Có kẻ gom cổ phần của hãng"
   text: "Phòng tài chính báo rằng một tập đoàn khác đang lặng lẽ mua gom cổ phần của hãng bạn, mỗi ngày một ít. Nếu không ngăn, vài tháng nữa họ sẽ đòi một ghế quyết định."
   when: 'biz_scale >= 40 && age >= 30 && year >= 1950 && !in_prison && !state_jobs'
@@ -151,7 +151,7 @@
           effects: { money: 22, renown: -2, relations: -2 }
 
 - id: tycoon_tax_audit
-  status: draft
+  status: reviewed
   title: "Cơ quan thuế kiểm tra sổ sách"
   text: "Một đoàn kiểm tra của cơ quan thuế dọn vào văn phòng hãng, đòi xem sổ sách nhiều năm. Họ khá lịch sự, nhưng ai cũng hiểu họ không đến để uống trà."
   when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
@@ -195,7 +195,7 @@
           then: arrest
 
 - id: tycoon_political_donation
-  status: draft
+  status: reviewed
   title: "Một chính khách xin tài trợ"
   text: "Một chính khách đang lên đến thăm văn phòng của bạn. Người ấy nói chuyện rất khéo, và cuối buổi nhắc rằng chiến dịch tranh cử đang cần những người bạn hào phóng."
   when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
@@ -229,7 +229,7 @@
           effects: { money: -1, power: -1, heat: -2 }
 
 - id: tycoon_press_expose
-  status: draft
+  status: reviewed
   title: "Báo chí đăng loạt bài về hãng"
   text: "Một tờ báo điều tra đăng loạt bài về chuyện hãng ép giá nhà cung cấp và chậm trả lương công nhân ở các xưởng vệ tinh. Tên bạn nằm ngay dòng đầu."
   when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
@@ -262,7 +262,7 @@
           effects: { renown: -2, relations: -2 }
 
 - id: tycoon_factory_accident
-  status: draft
+  status: reviewed
   title: "Tai nạn ở xưởng lớn"
   text: "Một vụ tai nạn xảy ra ở xưởng lớn nhất của hãng, có người làm bị thương nặng. Cơ quan chức năng hỏi ai chịu trách nhiệm, và ban điều hành nhìn về phía bạn."
   when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
@@ -296,7 +296,7 @@
           effects: { money: -12, happiness: -3, heat: 4 }
 
 - id: tycoon_strike
-  status: draft
+  status: reviewed
   title: "Công nhân đình công"
   text: "Mấy nghìn công nhân của hãng ngừng việc, đứng trước cổng nhà máy đòi tăng lương và giảm giờ làm. Mỗi ngày dây chuyền đứng là một ngày hãng thua lỗ."
   when: 'biz_scale >= 12 && age >= 30 && year >= 1880 && !in_prison && !state_jobs'
@@ -329,7 +329,7 @@
           effects: { money: -16, relations: -4, renown: -3 }
 
 - id: tycoon_foundation
-  status: draft
+  status: reviewed
   title: "Lập quỹ từ thiện"
   text: "Nhìn lại cả quãng đường, bạn thấy mình có thể làm gì đó với phần tài sản đã vượt xa nhu cầu của gia đình. Các cố vấn đề nghị lập quỹ riêng, có người lo và có tên."
   when: 'biz_scale >= 40 && age >= 40 && year >= 1880 && !in_prison && !state_jobs'
@@ -355,12 +355,12 @@
       label: "Lập quỹ cho đẹp tiếng, phần lớn tiền vẫn giữ trong gia đình"
       outcomes:
         - weight: 1
-          text: "Quỹ có tên có biển, nhưng ngân sách chủ yếu quay lại phục vụ chính hãng. Báo chí chưa để ý, và bạn cố tin là sẽ không ai để ý."
+          text: "Quỹ có tên có biển, nhưng ngân sách chủ yếu quay lại phục vụ chính hãng. Báo chí chưa để ý, bạn cố tin là sẽ không ai để ý."
           effects: { money: 4, renown: 2, heat: 3 }
           deeds: [fraud]
 
 - id: tycoon_buy_club
-  status: draft
+  status: reviewed
   title: "Mua câu lạc bộ thể thao"
   text: "Câu lạc bộ thể thao của thành phố sắp phá sản, hàng nghìn người hâm mộ mong có người đứng ra cứu. Có người đề nghị bạn đứng tên, và nói thêm rằng việc ấy sẽ làm thương hiệu của hãng lên thật nhiều."
   when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
@@ -392,7 +392,7 @@
           effects: { money: 2, happiness: 1 }
 
 - id: tycoon_rival_trick
-  status: draft
+  status: reviewed
   title: "Đối thủ chơi đòn bẩn"
   text: "Một đối thủ lớn trong ngành cho người mua chuộc cấp dưới của bạn, tuồn công thức và bảng giá ra ngoài, rồi tung tin hãng bạn sắp mất khả năng thanh toán."
   when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
@@ -433,7 +433,7 @@
           skills: { commerce: 1 }
 
 - id: tycoon_founder_health
-  status: draft
+  status: reviewed
   title: "Bác sĩ khuyên bạn nghỉ bớt"
   text: "Năm nào bạn cũng bay họp ở hết nơi này đến nơi khác, ăn vội ngủ vội. Lần khám sức khỏe này, bác sĩ nói thẳng rằng cơ thể bạn không còn trẻ như công việc đòi hỏi."
   when: 'biz_scale >= 12 && age >= 55 && !in_prison'
@@ -467,7 +467,7 @@
           effects: { money: 25, happiness: 1, power: -4, health: 2 }
 
 - id: tycoon_choose_successor
-  status: draft
+  status: reviewed
   title: "Chọn người kế nghiệp"
   text: "Con của bạn đã trưởng thành, ai cũng biết một ngày nào đó hãng phải về tay một người. Cả họ lẫn ban điều hành đều chờ bạn nói trước."
   when: 'biz_scale >= 12 && age >= 45 && kin.eldest >= 20 && alive.child >= 1 && !in_prison'
@@ -499,7 +499,7 @@
           effects: { money: 4, power: -2, relations: 1 }
 
 - id: tycoon_heirs_quarrel
-  status: draft
+  status: reviewed
   title: "Các con tranh nhau"
   text: "Từ ngày bạn nói chuyện chia hãng, các con chẳng còn ngồi chung một bàn ăn. Mỗi người có phe cánh trong ban điều hành, và các cuộc họp đầy những lời nói khéo."
   when: 'biz_scale >= 12 && age >= 50 && kin.eldest >= 22 && alive.child >= 2 && !in_prison'
@@ -527,11 +527,11 @@
       label: "Tuyên bố ủng hộ một người con"
       outcomes:
         - weight: 1
-          text: "Bạn chọn, và cuộc tranh cãi tắt đi. Nhưng người không được chọn không còn gọi điện cho bạn như trước."
+          text: "Bạn chọn rồi cuộc tranh cãi cũng tắt đi. Nhưng người không được chọn không còn gọi điện cho bạn như trước."
           effects: { power: 1, relations: -4, happiness: -2 }
 
 - id: tycoon_in_law
-  status: draft
+  status: reviewed
   title: "Người nhà con muốn vào hãng"
   text: "Người bạn đời của một người con muốn vào làm trong hãng, và có vẻ rất có năng lực. Nhưng nếu bạn nhận, những người lâu năm sẽ xì xào về chuyện ưu ái người nhà."
   when: 'biz_scale >= 12 && age >= 45 && kin.eldest >= 24 && alive.child >= 1 && !in_prison'
@@ -557,7 +557,7 @@
           effects: { relations: -2, renown: 1 }
 
 - id: tycoon_pardon_scandal
-  status: draft
+  status: reviewed
   title: "Một thương vụ nhập nhằng"
   text: "Một thương vụ sáp nhập lớn của hãng bị nghi có dấu vết lót tay quan chức. Công tố viên gửi giấy mời lên làm việc, còn báo chí đã nhắc chuyện này từ mấy tuần trước."
   when: 'biz_scale >= 40 && age >= 35 && year >= 1950 && power >= 30 && !in_prison && !state_jobs'
@@ -595,7 +595,7 @@
 # --- South Korea: the chaebol --------------------------------------------------------------------------------------
 
 - id: tycoon_kr_state_credit
-  status: draft
+  status: reviewed
   title: "Cho vay ưu đãi theo kế hoạch của nhà nước"
   text: "Ban kế hoạch của chính phủ gọi các nhà kinh doanh lớn đến. Ngân hàng do nhà nước nắm sẽ cho vay lãi rất thấp, đổi lại hãng phải đạt chỉ tiêu xuất khẩu mà họ đề ra mỗi năm."
   when: 'territory == "korea_south" && year >= 1962 && year <= 1979 && biz_scale >= 12 && age >= 25 && !in_prison'
@@ -629,7 +629,7 @@
           effects: { money: -5, power: -2 }
 
 - id: tycoon_kr_heavy_industry
-  status: draft
+  status: reviewed
   title: "Làn sóng công nghiệp nặng"
   text: "Chính phủ công bố kế hoạch xây dựng nhà máy đóng tàu, luyện thép và hóa chất, kêu gọi vài tập đoàn lớn nhận lấy những dự án đồ sộ. Khoản vay khổng lồ, và rủi ro cũng khổng lồ."
   when: 'territory == "korea_south" && year >= 1973 && year <= 1979 && biz_scale >= 40 && age >= 30 && !in_prison'
@@ -661,7 +661,7 @@
           effects: { money: 2, power: -2, renown: -1 }
 
 - id: tycoon_kr_restructuring
-  status: draft
+  status: reviewed
   title: "Cuộc sắp xếp lại các ngành"
   text: "Chính quyền mới yêu cầu các tập đoàn lớn chia lại ngành nghề: ai giữ ngành nào, ai phải nhượng lại. Quyết định đến từ trên xuống, và không ai được hỏi ý kiến."
   when: 'territory == "korea_south" && year >= 1980 && year <= 1981 && biz_scale >= 40 && age >= 30 && !in_prison'
@@ -694,7 +694,7 @@
           effects: { money: 4, power: -2, heat: 3 }
 
 - id: tycoon_kr_imf_crisis
-  status: draft
+  status: reviewed
   title: "Khủng hoảng ngoại tệ"
   text: "Dự trữ ngoại tệ cạn, ngân hàng ngừng cho vay, nhiều tập đoàn lớn đã sụp. Trong các cuộc họp, ai cũng thôi nói 'lớn quá không thể đổ', vì thực tế đã chứng minh điều ngược lại."
   when: 'territory == "korea_south" && year >= 1997 && year <= 1999 && biz_scale >= 40 && age >= 30 && !in_prison'
@@ -716,7 +716,7 @@
           effects: { money: 10, power: 2, renown: 3 }
         - weight: 2
           bad: true
-          text: "Nợ chồng lên nợ, ngân hàng không còn chịu đảo. Tập đoàn bị đưa vào diện cơ cấu lại, và cả họ hàng lẫn ban điều hành đều nhìn bạn."
+          text: "Nợ chồng lên nợ, ngân hàng không còn chịu đảo. Tập đoàn bị đưa vào diện cơ cấu lại; cả họ hàng lẫn ban điều hành đều nhìn vào bạn."
           effects: { money: -35, power: -5, renown: -4, happiness: -4 }
           odds:
             - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, ngân hàng thu hồi nợ nhanh hơn" }
@@ -728,7 +728,7 @@
           effects: { money: -8, relations: -3, renown: 1, happiness: -2 }
 
 - id: tycoon_kr_cross_holdings
-  status: draft
+  status: reviewed
   title: "Sợi dây cổ phần chéo"
   text: "Cả tập đoàn đứng vững nhờ vòng cổ phần chéo: công ty này giữ cổ phần công ty kia, và gia đình bạn chỉ cần nắm một phần nhỏ là điều khiển được tất cả. Cổ đông nhỏ bắt đầu hỏi cho ra lẽ."
   when: 'territory == "korea_south" && year >= 1987 && biz_scale >= 40 && age >= 35 && !in_prison'
@@ -756,7 +756,7 @@
           effects: { money: -16, relations: 1, heat: 2 }
 
 - id: tycoon_kr_chairman_pardon
-  status: draft
+  status: reviewed
   title: "Ân xá cho ông chủ tập đoàn"
   text: "Một ông chủ tập đoàn bị tòa kết tội hối lộ vừa được ân xá, với lý do cần ông ấy lo cho nền kinh tế. Người dân phẫn nộ, còn những người cùng giới kinh doanh thì lặng lẽ đếm xem khi nào đến lượt mình."
   when: 'territory == "korea_south" && year >= 1995 && year <= 2020 && biz_scale >= 40 && age >= 35 && !in_prison'
@@ -781,11 +781,11 @@
       label: "Cùng giới kinh doanh gửi thỉnh nguyện cho ông ấy"
       outcomes:
         - weight: 1
-          text: "Bạn đứng tên trong bản thỉnh nguyện. Người có quyền ghi nhớ rằng bạn là bạn tốt trong giới, và người dân cũng ghi nhớ."
+          text: "Bạn đứng tên trong bản thỉnh nguyện. Người có quyền ghi nhớ bạn là bạn tốt trong giới, người dân cũng ghi nhớ."
           effects: { power: 3, renown: -3, heat: 3 }
 
 - id: tycoon_kr_owner_family_scandal
-  status: draft
+  status: reviewed
   title: "Người nhà chủ tịch quát nạt nhân viên"
   text: "Một đoạn ghi âm lan khắp mạng: một người trong gia đình chủ hãng quát tháo, bắt nhân viên làm việc riêng cho mình. Báo chí gọi đó là thói quen của dòng họ chủ sở hữu."
   when: 'territory == "korea_south" && year >= 2010 && biz_scale >= 40 && age >= 35 && !in_prison'
@@ -816,7 +816,7 @@
           effects: { money: -2, renown: 2, relations: 1 }
 
 - id: tycoon_kr_reform_call
-  status: draft
+  status: reviewed
   title: "Tiếng gọi cải cách tập đoàn"
   text: "Quốc hội bàn một đạo luật hạn chế cổ phần chéo, siết giao dịch nội bộ giữa các công ty con và buộc các tập đoàn công khai thêm thông tin. Hội thương mại gọi bạn đến để chọn lập trường chung."
   when: 'territory == "korea_south" && year >= 2012 && biz_scale >= 40 && age >= 35 && !in_prison'
@@ -839,7 +839,7 @@
           effects: { power: 2, renown: -3, heat: 4 }
         - weight: 1
           bad: true
-          text: "Chiến dịch phản tác dụng: đạo luật được thông qua với điều khoản còn nặng hơn bản đầu, và bạn thành người bị chỉ trích."
+          text: "Chiến dịch phản tác dụng: đạo luật được thông qua với điều khoản còn nặng hơn bản đầu, bạn thành người bị chỉ trích."
           effects: { money: -8, renown: -5, power: -2 }
     - id: adapt
       label: "Tự điều chỉnh trước khi luật có hiệu lực"
@@ -851,7 +851,7 @@
 # --- Vietnam ----------------------------------------------------------------------------------------------------------
 
 - id: tycoon_vn_land_deal
-  status: draft
+  status: reviewed
   title: "Dự án đất của tập đoàn"
   text: "Một quan chức cấp tỉnh gợi ý rằng tập đoàn của bạn nhận một khu đất lớn ven đô để làm khu đô thị, với giá khá mềm. Vị ấy nói thêm: những chuyện như vậy nên có 'sự cảm ơn' thích hợp."
   when: 'territory startsWith "vietnam" && year >= 2007 && biz_scale >= 40 && age >= 30 && !in_prison'
@@ -876,7 +876,7 @@
       label: "Chỉ nhận qua đấu giá công khai"
       outcomes:
         - weight: 2
-          text: "Hãng phải đấu giá cạnh tranh và trả giá cao hơn dự tính, nhưng hồ sơ sạch. Khu đất về tay bạn, và bạn ngủ ngon."
+          text: "Hãng phải đấu giá cạnh tranh và trả giá cao hơn dự tính, nhưng hồ sơ sạch. Khu đất về tay bạn, đêm về bạn ngủ ngon."
           effects: { money: 8, renown: 1 }
           deeds: [honest_service]
         - weight: 1
@@ -891,7 +891,7 @@
           effects: { money: -2, power: -1, heat: -2 }
 
 - id: tycoon_vn_bond_issue
-  status: draft
+  status: reviewed
   title: "Phát hành trái phiếu doanh nghiệp"
   text: "Công ty chứng khoán đề nghị tập đoàn phát hành trái phiếu riêng lẻ, lãi suất cao, bán cho nhiều nhà đầu tư. Tiền về nhanh để đổ vào các dự án dở dang, nhưng cơ chế kiểm soát còn lỏng."
   when: 'territory startsWith "vietnam" && year >= 2015 && biz_scale >= 40 && age >= 30 && !in_prison'
@@ -925,7 +925,7 @@
           effects: { money: 2, happiness: 1 }
 
 - id: tycoon_vn_chairman_arrested
-  status: draft
+  status: reviewed
   title: "Một chủ tịch tập đoàn bị bắt"
   text: "Một chủ tịch tập đoàn bất động sản lớn bị bắt vì thao túng thị trường trái phiếu. Cả giới kinh doanh rục rịch, ai cũng nhìn lại sổ sách của mình."
   when: 'territory startsWith "vietnam" && year >= 2022 && year <= 2025 && biz_scale >= 40 && age >= 30 && !in_prison'
@@ -957,5 +957,5 @@
       label: "Đưa gia đình và một phần tài sản ra nước ngoài"
       outcomes:
         - weight: 1
-          text: "Bạn thu xếp chỗ ở mới cho gia đình, và chuyển một phần tài sản đi. Hãng giữ cho vận hành, nhưng cảm giác bất an không rời bạn."
+          text: "Bạn thu xếp chỗ ở mới cho gia đình, chuyển một phần tài sản đi. Hãng vẫn vận hành, nhưng cảm giác bất an không rời bạn."
           effects: { money: -4, relations: -2, happiness: -2 }

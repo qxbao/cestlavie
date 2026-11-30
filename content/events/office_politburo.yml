@@ -13,10 +13,10 @@
 # Every card is a draft until a human reviews it.
 
 - id: politburo_cc_list
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Danh sách đề cử Ban Chấp hành Trung ương"
-  text: "Đại hội sắp họp. Ban nhân sự trình danh sách giới thiệu vào Ban Chấp hành Trung ương, và tên bạn nằm trong những dòng cuối của trang thứ hai. Trên danh sách chỉ có người được đề cử, còn phiếu bầu thì không ai hứa trước được."
+  text: "Đại hội sắp họp. Ban nhân sự trình danh sách giới thiệu vào Ban Chấp hành Trung ương, tên bạn nằm ở những dòng cuối trang thứ hai. Trên danh sách chỉ có người được đề cử, còn phiếu bầu thì không ai hứa trước được."
   when: 'polity in ["drv", "srv"] && year in [1960, 1976, 1982, 1986, 1991, 1996, 2001, 2006, 2011, 2016, 2021, 2026] && facts.party_member && office.track == "politics" && office.id in ["province_secretary", "deputy_minister", "minister"] && !in_prison'
   scene: [desk, day]
   weight: 40
@@ -48,7 +48,7 @@
           effects: { happiness: -3, power: -2 }
 
 - id: politburo_vn_election
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Bầu Bộ Chính trị"
   text: "Ban Chấp hành mới họp phiên đầu tiên để bầu Bộ Chính trị. Đã có mấy cái tên chắc chắn, còn mấy chiếc ghế cuối, ai ngồi vào thì cả hành lang đều đang bàn."
@@ -60,7 +60,7 @@
       label: "Nhờ những người có tiếng nói giữ chỗ cho mình"
       outcomes:
         - weight: 2
-          text: "Phiên bầu kín chọn bạn. Từ sáng hôm sau, xe và người bảo vệ đến đón bạn, và ai cũng gọi bạn là Ủy viên Bộ Chính trị."
+          text: "Phiên bầu kín chọn bạn. Từ sáng hôm sau, xe và người bảo vệ đến đón bạn; ai cũng gọi bạn là Ủy viên Bộ Chính trị."
           effects: { power: 6, renown: 3, relations: 1 }
           office: { do: enter, track: politics, rank: 6 }
           odds:
@@ -79,7 +79,7 @@
           effects: { renown: 1, relations: 1 }
 
 - id: politburo_prc_election
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Bầu Bộ Chính trị"
   text: "Đại hội kết thúc, Ủy ban Trung ương mới họp phiên đầu để bầu Bộ Chính trị. Danh sách đã được bàn nhiều tháng trước ở những cuộc họp kín, và hầu như chỉ còn chờ một cuộc bỏ phiếu theo thông lệ."
@@ -110,7 +110,7 @@
           effects: { relations: 3, renown: 1 }
 
 - id: politburo_top_posts_bargain
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Bàn nhân sự cho những chức vụ cao nhất"
   text: "Trước thềm đại hội, những cuộc gặp kín bàn về người đứng đầu Đảng, chính phủ, quốc hội và nhà nước. Ai cũng biết bốn chức vụ này thường được cân đối cùng nhau, và bạn có một lá phiếu trong cuộc bàn đó."
@@ -146,10 +146,10 @@
           figures: [{ role: enemy }]
 
 - id: politburo_patron_retires
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Người đỡ đầu về hưu"
-  text: "Người đã dẫn dắt bạn suốt những năm qua đến tuổi nghỉ. Người ấy vẫn còn vài người quen cũ, nhưng chiếc ghế cũ đã có người khác ngồi, và người mới không nợ bạn gì."
+  text: "Người đã dẫn dắt bạn suốt những năm qua đến tuổi nghỉ. Người ấy vẫn còn vài người quen cũ, nhưng chiếc ghế cũ đã có người khác ngồi, người mới chẳng nợ bạn gì."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.track == "politics" && office.rank >= 3 && alive["patron"] > 0 && age >= 50 && !in_prison'
   scene: [desk, day]
   weight: 6
@@ -175,7 +175,7 @@
           deeds: [honest_service]
 
 - id: politburo_rival_file
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Tập hồ sơ về một đối thủ"
   text: "Một phong bì không đề tên người gửi được đặt lên bàn bạn. Trong đó là những giấy tờ về tài sản của một người ngang hàng với bạn, đúng lúc cả hai cùng được nhắc tên cho một chức vụ cao hơn."
@@ -215,7 +215,7 @@
           effects: { heat: 7, power: -3, renown: -2 }
 
 - id: politburo_family_business
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Cơ sở làm ăn của người nhà"
   text: "Một người trong gia đình bạn mở công ty và trúng nhiều hợp đồng với cơ quan nơi bạn có tiếng nói. Báo chí và thư nặc danh bắt đầu để ý đến cái tên chung của hai bên."
@@ -259,7 +259,7 @@
           deeds: [fraud]
 
 - id: politburo_discipline_vn
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Ủy ban Kiểm tra Trung ương gọi làm việc"
   text: "Giấy mời của Ủy ban Kiểm tra Trung ương đến vào một buổi sáng. Trong mấy năm gần đây, Ban Chỉ đạo Trung ương về phòng, chống tham nhũng đã kiểm điểm nhiều cán bộ cấp cao, và những người từng đứng ngang hàng bạn nay có người đã không còn chức. Họ muốn bạn giải trình về một số việc cũ."
@@ -307,7 +307,7 @@
           then: arrest
 
 - id: politburo_discipline_prc
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Ủy ban Kiểm tra kỷ luật Trung ương vào cuộc"
   text: "Từ sau Đại hội lần thứ 18, chiến dịch chống tham nhũng được nói là không có vùng cấm, và nhiều cán bộ cấp cao đã bị điều tra. Một buổi sáng, người của Ủy ban Kiểm tra kỷ luật Trung ương đến cơ quan, mời bạn đi làm việc và không nói bao giờ trở về."
@@ -342,7 +342,7 @@
           then: arrest
 
 - id: politburo_campaign_duty
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Ký tên cho một cuộc điều tra"
   text: "Cuộc vận động chống tham nhũng đang được đẩy mạnh. Ủy ban kiểm tra gửi bạn đề nghị cho phép kiểm tra một cán bộ từng làm việc dưới quyền bạn nhiều năm. Người ấy từng giúp bạn lúc khó khăn, và cũng là người có hồ sơ không sạch."
@@ -382,7 +382,7 @@
           office: { do: demote }
 
 - id: politburo_state_visit
-  status: draft
+  status: reviewed
   title: "Chuyến thăm cấp nhà nước"
   text: "Bạn nằm trong đoàn cấp cao sang thăm một nước bạn. Chương trình kéo dài một tuần, từ lễ đón tận chân cầu thang máy bay đến những bữa tiệc và bản tuyên bố chung đã được soạn xong trước từ lâu."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.track == "politics" && ((office.id == "politburo") || (polity == "ussr" && office.rank >= 4)) && !in_prison'
@@ -416,7 +416,7 @@
           deeds: [bribery]
 
 - id: politburo_disaster_response
-  status: draft
+  status: reviewed
   title: "Thiên tai và nhiệm vụ chỉ đạo"
   text: "Một cơn bão lớn đổ vào miền duyên hải, đê vỡ ở nhiều nơi. Thiệt hại lan nhanh trong những báo cáo gửi về trung ương, và bạn được giao đứng đầu việc chỉ đạo khắc phục."
   when: 'polity in ["srv", "prc", "drv"] && facts.party_member && office.track == "politics" && office.id in ["politburo", "minister", "province_secretary"] && !in_prison'
@@ -458,7 +458,7 @@
           deeds: [fraud]
 
 - id: politburo_price_wage_money
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Giá, lương, tiền"
   text: "Bộ Chính trị bàn việc điều chỉnh giá, lương và đổi tiền để chấm dứt cảnh bao cấp bằng tem phiếu. Kho nhà nước thiếu hàng, chợ giá cao hơn mấy lần, và người nào trong phòng họp cũng biết mình đang đánh một canh bạc lớn."
@@ -471,7 +471,7 @@
       label: "Ủng hộ làm nhanh, làm đồng loạt"
       outcomes:
         - weight: 2
-          text: "Quyết định được thông qua. Nhưng giá hàng nhảy vọt và lạm phát lên rất cao ngay những tháng sau đó. Bạn được ghi là người ủng hộ, và ai cũng nhớ."
+          text: "Quyết định được thông qua. Nhưng giá hàng nhảy vọt và lạm phát lên rất cao ngay những tháng sau đó. Bạn được ghi là người ủng hộ, ai cũng nhớ."
           effects: { power: 2, renown: -3, happiness: -3, heat: 2 }
         - weight: 2
           bad: true
@@ -496,7 +496,7 @@
           effects: { relations: 1 }
 
 - id: politburo_doi_moi
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Đại hội Đổi mới"
   text: "Đại hội lần thứ VI họp vào cuối năm, sau nhiều năm kinh tế khó khăn. Cả hành lang bàn về một điều: Đảng có dám thừa nhận những sai lầm trong quản lý kinh tế và mở đường cho kinh tế nhiều thành phần hay không."
@@ -527,7 +527,7 @@
           effects: { power: -1, happiness: -1 }
 
 - id: politburo_funeral
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Lễ tang cấp nhà nước"
   text: "Một nhà lãnh đạo lâu năm của Đảng qua đời. Ban Chấp hành thành lập Ban lễ tang, và bạn được cử vào một vị trí trong đó. Hàng chục nghìn người xếp hàng để viếng."
@@ -559,10 +559,10 @@
           effects: { happiness: -2, relations: 1 }
 
 - id: politburo_ho_chi_minh_funeral
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Quốc tang"
-  text: "Chủ tịch Hồ Chí Minh qua đời đầu tháng chín. Ban Chấp hành Trung ương thành lập Ban lễ tang và tổ chức lễ tang cấp quốc gia ở Hà Nội. Bạn được giao một phần việc trong những ngày tang."
+  text: "Chủ tịch Hồ Chí Minh qua đời đầu tháng Chín. Ban Chấp hành Trung ương thành lập Ban lễ tang và tổ chức lễ tang cấp quốc gia ở Hà Nội. Bạn được giao một phần việc trong những ngày tang."
   when: 'polity == "drv" && year == 1969 && facts.party_member && office.track == "politics" && office.rank >= 3 && !in_prison'
   scene: [city, rain]
   weight: 70
@@ -582,7 +582,7 @@
           effects: { happiness: -3, renown: 1 }
 
 - id: politburo_special_hospital
-  status: draft
+  status: reviewed
   title: "Khám sức khỏe định kỳ"
   text: "Mỗi năm, cán bộ cấp cao được mời đi kiểm tra sức khỏe ở bệnh viện dành riêng cho họ. Các bác sĩ rất chu đáo, và bản kết quả của bạn có thêm vài dòng đáng để ý."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.track == "politics" && office.rank >= 4 && age >= 55 && !in_prison'
@@ -611,9 +611,9 @@
           effects: { health: -10, power: -2, happiness: -4 }
 
 - id: politburo_security_isolation
-  status: draft
+  status: reviewed
   title: "Xe riêng và người bảo vệ"
-  text: "Từ ngày giữ chức, bạn có xe riêng, người bảo vệ và một khu nhà ở riêng. Bạn bè cũ gọi điện ít dần, và người đến thăm đều mang theo một đề nghị."
+  text: "Từ ngày giữ chức, bạn có xe riêng, người bảo vệ và một khu nhà ở riêng. Bạn bè cũ gọi điện ít dần, người đến thăm đều mang theo một đề nghị."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.track == "politics" && office.rank >= 4 && office.years >= 3 && !in_prison'
   scene: [desk, night]
   weight: 6
@@ -623,11 +623,11 @@
       label: "Chủ động mời bạn cũ về ăn cơm như xưa"
       outcomes:
         - weight: 2
-          text: "Vài người đến, ăn trong ngượng ngập, và khi ra về có người chắp tay chào bạn như chào cấp trên. Bạn nhận ra khoảng cách không còn nằm ở bạn."
+          text: "Vài người đến, ăn trong ngượng ngập; lúc ra về có người chắp tay chào bạn như chào cấp trên. Bạn nhận ra khoảng cách không còn nằm ở bạn."
           effects: { relations: 2, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Một người bạn cũ nhờ bạn can thiệp vào một vụ việc. Bạn từ chối, và hai người không còn gặp nhau."
+          text: "Một người bạn cũ nhờ bạn can thiệp vào một vụ việc. Bạn từ chối, hai người không còn gặp nhau nữa."
           effects: { relations: -3, happiness: -3 }
     - id: accept
       label: "Chấp nhận, dành thời gian cho công việc và gia đình"
@@ -637,7 +637,7 @@
           effects: { happiness: -2, power: 1 }
 
 - id: politburo_retired_invited
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Nghỉ hưu, vẫn được mời dự Đại hội"
   text: "Bạn đã nghỉ hưu mấy năm. Văn phòng Trung ương gửi giấy mời dự phiên khai mạc Đại hội với tư cách khách mời, và ghế của bạn ở hàng thứ ba."
