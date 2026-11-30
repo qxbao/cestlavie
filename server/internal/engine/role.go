@@ -341,19 +341,30 @@ func (a *Afterlife) heldQuests() bool {
 // carries the age it has now.
 func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
 	abroad := a.death.terr != nil && a.death.terr.ID != a.death.origin
-	for _, f := range a.death.figures {
+	for i, f := range a.death.figures {
 		if !f.Alive || !slices.Contains(cr.FigureRoles, f.Role) {
 			continue
 		}
 		if abroad && f.Apart {
 			continue // the scene is where the Life died abroad; kin who stayed home are not there (2026-11-30 playtest)
 		}
+		// Kin the lineage follows (descendants, the spouse, old enemies) live and die there: the scene reads that
+		// record, so no one the ledger told dead comes back (2026-12-01 playtest: a granddaughter reported dead in
+		// year 35 lit incense in a crossing of year 38).
+		if m, ok := a.lineageMember(f); ok {
+			if m.Alive {
+				return &m
+			}
+			continue
+		}
+		// The others age on a stream of their own, so every crossing tells the same fate.
+		r := newRand(mix(a.seed, i, 0x6d6f7274616c))
 		alive := true
-		for i := 1; i <= a.year && alive; i++ {
+		for y := 1; y <= a.year && alive; y++ {
 			f.Age++
-			alive = a.rng.Float64() >= a.death.terr.At(a.death.year+i).Mortality.Q(f.Age)
+			alive = r.Float64() >= a.death.terr.At(a.death.year+y).Mortality.Q(f.Age)
 			if f.IllUntil > 0 { // a last illness begun in the Life ends when it was due
-				alive = a.death.year+i < f.IllUntil
+				alive = a.death.year+y < f.IllUntil
 			}
 		}
 		if alive {
@@ -361,6 +372,19 @@ func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
 		}
 	}
 	return nil
+}
+
+// lineageMember finds a Figure of the dead Life in the lineage, which carries it on with its own age and fate.
+func (a *Afterlife) lineageMember(f Figure) (Figure, bool) {
+	if a.ly == nil {
+		return Figure{}, false
+	}
+	for _, m := range a.ly.members {
+		if m.Role == f.Role && m.Name == f.Name && m.Generation <= 1 {
+			return m, true
+		}
+	}
+	return Figure{}, false
 }
 
 // chooseQuest answers the pending quest step or crossing: its effects apply and the quest moves on.

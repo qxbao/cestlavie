@@ -154,7 +154,7 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 		return l.acquireCredential(at, kind, target)
 	}
 	if at-l.birthYear < adultAge || l.work.retired {
-		return nil, fmt.Errorf("work actions require a working-age Life")
+		return nil, fmt.Errorf("work actions at %d need a Life of %d or more, not retired (age %d)", at, adultAge, at-l.birthYear)
 	}
 	if l.confinement() != "" {
 		return nil, fmt.Errorf("a confined Life holds no job board (ADR 0015)")
@@ -209,8 +209,12 @@ func (l *Life) advanceToWorkYear(at int) error {
 	for l.status == Running && l.year <= at {
 		l.step()
 	}
-	if l.status == Dead || l.status == Deciding && l.year != at {
-		return fmt.Errorf("the Life cannot act at %d", at)
+	if l.status == Dead {
+		return fmt.Errorf("the Life ended before %d", at)
+	}
+	if l.status == Deciding && l.year != at {
+		// Said plainly (2026-12-01 playtest: "cannot act" read as a ban, not as a card waiting for its answer).
+		return fmt.Errorf("a card of %d waits for an answer before %d can be acted on", l.year, at)
 	}
 	return nil
 }

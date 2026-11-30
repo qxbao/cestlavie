@@ -328,7 +328,7 @@
   status: reviewed
   title: "Sổ sách thứ hai"
   text: "Một kế toán ngân hàng hẹn gặp bạn ở quán cà phê vắng, đưa cho bạn một ổ cứng: sổ sách thật của ba ngân hàng lớn, khác hẳn những gì họ công bố."
-  when: 'occupation == "reporter" && occupation_years >= 4 && world_ahead.financial_crash && !world_now.financial_crash && !in_prison && year >= 2026'
+  when: 'occupation == "reporter" && occupation_years >= 2 && world_ahead.financial_crash && !world_now.financial_crash && !in_prison && year >= 2026'
   scene: [city, modern, desk]
   weight: 12
   once: true
@@ -358,7 +358,7 @@
   status: reviewed
   title: "Vụ đụng độ dàn dựng"
   text: "Một người lính giải ngũ kể với bạn rằng vụ đụng độ ở biên giới tuần trước là do chính phe mình dựng lên. Chiến tranh chưa nổ ra, nhưng ai cũng nói về nó."
-  when: 'occupation == "reporter" && occupation_years >= 4 && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
+  when: 'occupation == "reporter" && occupation_years >= 2 && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
   scene: [city, modern, desk, night]
   weight: 12
   once: true
@@ -419,7 +419,7 @@
   status: reviewed
   title: "Nhà máy lọc nước biển"
   text: "Các kỹ sư của tập đoàn trình bạn bản vẽ một chuỗi nhà máy lọc nước biển và hồ chứa ngầm. Nếu hạn lớn đến, chúng sẽ là nguồn nước của cả vùng."
-  when: 'biz_scale >= 40 && age >= 30 && !state_jobs && world_ahead.great_drought && !world_now.great_drought && !in_prison && year >= 2026'
+  when: 'biz_scale >= 12 && wealth >= 80 && age >= 30 && !state_jobs && world_ahead.great_drought && !world_now.great_drought && !in_prison && year >= 2026'
   scene: [city, modern, ledger]
   weight: 12
   once: true
@@ -446,7 +446,7 @@
   status: reviewed
   title: "Chuyển dây chuyền"
   text: "Dịch đang lan, cả nước thiếu khẩu trang, máy thở và vắc-xin. Các nhà máy của tập đoàn bạn có thể chuyển sang làm những thứ ấy trong vài tuần, nhưng sẽ lỗ nặng."
-  when: 'biz_scale >= 40 && age >= 30 && world_now.new_pandemic && !in_prison && year >= 2026'
+  when: 'biz_scale >= 12 && wealth >= 80 && age >= 30 && world_now.new_pandemic && !in_prison && year >= 2026'
   scene: [city, modern, ledger]
   weight: 12
   once: true
@@ -637,4 +637,62 @@
       outcomes:
         - weight: 1
           text: "Các đơn vị công binh tiếp tục tập luyện trong doanh trại."
+          effects: {}
+
+# --- Engineers (2026-12-01 playtest: a Life born in 2005 met no Shift at all; the ways in were the top of an Office,
+# a doctorate, a business of a scale few reach, or a war that never touches Vietnam) ------------------------------------
+
+- id: ws_engineer_grid
+  status: draft
+  title: "Bản thiết kế lưới điện"
+  text: "Nhóm của bạn làm xong bản thiết kế một lưới điện trữ được điện mặt trời qua đêm, rẻ hơn mọi phương án đang có. Một tập đoàn ngỏ ý mua đứt rồi cất vào ngăn kéo."
+  when: 'occupation in ["engineer", "software_engineer", "software_worker", "researcher"] && occupation_years >= 4 && skills.scholarship >= 20 && !world_now.clean_energy_boom && !world_ahead.clean_energy_boom && !in_prison && year >= 2026 && year <= 2058'
+  scene: [city, modern, desk]
+  weight: 10
+  once: true
+  choices:
+    - id: open
+      label: "Công bố miễn phí cho mọi người dùng"
+      outcomes:
+        - weight: 1
+          text: "Bản thiết kế lan khắp các xưởng điện trong vùng. Vài năm sau, mái nhà nào cũng lấp lánh tấm pin."
+          effects: { renown: 5, happiness: 3 }
+          world: { provoke: clean_energy_boom }
+        - weight: 2
+          bad: true
+          text: "Bản thiết kế được tải về rất nhiều, nhưng chẳng nhà máy nào dám làm theo khi chưa có ai bảo lãnh."
+          effects: { happiness: -2 }
+    - id: sell
+      label: "Bán bản quyền cho tập đoàn"
+      outcomes:
+        - weight: 1
+          text: "Món tiền đủ để bạn sống thong thả nhiều năm. Bản thiết kế nằm yên trong két sắt của họ."
+          effects: { money: 3 }
+
+- id: ws_engineer_ai_brake
+  status: draft
+  title: "Nút dừng khẩn cấp"
+  text: "Bạn phát hiện hệ thống máy suy luận mà công ty sắp tung ra có thể tự viết lại các giới hạn của chính nó. Ban giám đốc muốn ra mắt đúng hẹn."
+  when: 'occupation in ["software_engineer", "software_worker", "researcher"] && occupation_years >= 4 && (world_now.machine_upheaval || world_ahead.machine_upheaval) && !in_prison && year >= 2026'
+  scene: [city, modern, desk, night]
+  weight: 10
+  once: true
+  choices:
+    - id: blow
+      label: "Công bố lỗ hổng, kêu gọi các hãng cùng dừng lại"
+      outcomes:
+        - weight: 1
+          text: "Lời cảnh báo của bạn khiến các hãng lớn ký cam kết dừng tung ra những hệ thống chưa kiểm chứng. Làn sóng sa thải chững lại."
+          effects: { renown: 6, heat: 2 }
+          world: { avert: machine_upheaval }
+        - weight: 2
+          bad: true
+          text: "Công ty kiện bạn vì tiết lộ bí mật kinh doanh. Bạn mất việc, còn sản phẩm vẫn ra mắt đúng hẹn."
+          effects: { money: -1, happiness: -3 }
+          employment: dismiss
+    - id: quiet
+      label: "Báo cáo nội bộ rồi thôi"
+      outcomes:
+        - weight: 1
+          text: "Bản báo cáo của bạn được ghi nhận, rồi chìm giữa hàng trăm việc khác."
           effects: {}

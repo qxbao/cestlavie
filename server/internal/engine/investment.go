@@ -247,6 +247,11 @@ func (l *Life) investmentOptions() []SpendOption {
 		if def.Available(env) {
 			why = def.LockedBy(env)
 		}
+		// A row a spend of this year rules out stays listed, locked with the reason (2026-12-01 playtest: lying low
+		// vanished, or failed with a bare "unavailable", once the gang had taken protection money that year).
+		if why == "" && def.Available(env) && l.investment.spentYear == l.money.Year && l.excludedNow(def) {
+			why = excludedLine
+		}
 		if def.Available(env) && (taken || full || why != "" || l.canSpend(def)) {
 			price := def.Price * l.market.medianIncome
 			cash := l.spendCash(def)
@@ -495,6 +500,9 @@ func (l *Life) answerInvestment(action, kind, answer string) ([]Entry, error) {
 	}
 	return nil, fmt.Errorf("unknown Business %q", target)
 }
+
+// excludedLine is the lock of a row ruled out by a spend of the same year.
+const excludedLine = "Năm nay bạn đã chọn một việc không đi cùng được với việc này."
 
 // excludedNow reports whether a spend taken this year excludes def, or def excludes one taken this year.
 func (l *Life) excludedNow(def content.Spend) bool {

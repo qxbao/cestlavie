@@ -26,6 +26,11 @@ func (l *Life) keepRites() []Entry {
 			continue
 		}
 		cost := r.Cost * l.market.medianIncome
+		if !l.atHome() && l.money.Savings <= 0 {
+			// A house with nothing left keeps the rite with a bowl of rice and a stick of incense, not on credit
+			// (2026-12-01 playtest: rites kept adding to a debt that was already eating the essentials).
+			cost = 0
+		}
 		if l.atHome() {
 			l.household.wealth = max(0, l.household.wealth-cost)
 			l.syncWealth()

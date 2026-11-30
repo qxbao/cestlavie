@@ -68,15 +68,22 @@ judgment:
       - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 6 && devotion < 50"
         realm: hell_1
         text: Món nợ bạn gây ra cho người đời nay quay lại đòi. Bạn bị áp giải xuống địa ngục, từ tầng đầu tiên.
-      - when: "deeds.theft + deeds.bribery >= 3 && devotion < 35"
+      # The words follow the altar: a Soul whose spouse or children live is not told that no one keeps one (2026-12-01
+      # playtest: a corrupt cadre with a son and grandchildren heard it, then was offered incense the next year).
+      - when: "deeds.theft + deeds.bribery >= 3 && devotion < 35 && !remembered"
         realm: hungry_ghosts
         text: Không ai lập bàn thờ cho bạn, lòng tham lại chưa dứt. Bạn hóa thành cô hồn đói khát lang thang.
+      - when: "deeds.theft + deeds.bribery >= 3 && devotion < 35"
+        realm: hungry_ghosts
+        text: Con cháu vẫn thắp hương cho bạn, nhưng lòng tham chưa dứt nên chẳng gì làm bạn no được. Bạn hóa thành cô hồn đói khát lang thang.
       # Devotion late in life does not wash out a life of bribes (2026-11-30 playtest: a corrupt cadre with six
       # bribery Deeds and Devotion 82 went to the Heavens): the Heavens take only a Life with few dark Deeds.
       - when: "devotion >= 70 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 4 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe <= 2"
         realm: heaven
         text: Những việc lành bạn làm được ghi đủ trong sổ. Bạn được rước lên Thiên Đình.
-      - when: "devotion >= 40"
+      # The Realm of the ancestors lives on the altar, as the way in from the Ten Courts does (realms.yml): a Soul with no
+      # one left to keep it goes before the courts (2026-12-01 playtest: a childless Soul starved there in year one).
+      - when: "devotion >= 40 && remembered"
         realm: ancestors
         text: Lòng thành với tổ tiên theo bạn tới cửa tử. Bạn về cõi tổ tiên, nơi những người đi trước đã chờ sẵn.
       - when: 'age < 30 && death_cause in ["homicide", "war"]'

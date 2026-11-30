@@ -692,6 +692,10 @@ func (l *Life) stepYearRaw() Year {
 	var ev *content.Event
 	if majorDue {
 		ev = l.pickEvent()
+	} else if debtStop == nil && l.passageDue() {
+		// A rite of passage takes its year before a job offer too (2026-12-01 playtest: a job offer, a typhoon and a
+		// planned card pushed a university entrance exam from 18 to 24).
+		ev = l.pickEvent()
 	} else if debtStop == nil {
 		var missed []Entry
 		if jobStop, missed = l.jobOfferCard(); jobStop == nil {
@@ -840,9 +844,6 @@ func (l *Life) pickEvent() *content.Event {
 			return e
 		}
 	}
-	if e := l.duePlan(jobID); e != nil {
-		return e
-	}
 	var env any = l.env() // boxed once for the whole scan
 	place := l.confinement()
 	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll. It
@@ -852,7 +853,12 @@ func (l *Life) pickEvent() *content.Event {
 		return e
 	}
 	// A rite of passage (a school entrance, an exam) comes in the first year its window opens, without the roll either.
+	// Both come before a planned card, which waits for the next year: a major card holds for its year only and a
+	// passage has a narrow window (2026-12-01 playtest), while a plan stays due until it is drawn.
 	if e := l.pickPassage(env, jobID, place); e != nil {
+		return e
+	}
+	if e := l.duePlan(jobID); e != nil {
 		return e
 	}
 	if l.rng.Float64() >= l.c.Life.EventChance {
@@ -937,6 +943,15 @@ func (l *Life) majorDue() bool {
 		}
 	}
 	return false
+}
+
+// passageDue reports whether a passage card can be drawn this year, without drawing from the RNG.
+func (l *Life) passageDue() bool {
+	jobID := ""
+	if l.work.job != nil {
+		jobID = l.work.job.ID
+	}
+	return l.pickPassage(l.env(), jobID, l.confinement()) != nil
 }
 
 // pickMajor draws among the eligible major cards (Salience "major") by weight, nil when none is eligible this year.

@@ -738,7 +738,8 @@ func (s *Soul) endLife() {
 		s.cardsSeen = map[string]bool{}
 	}
 	l.markSeen(s.cardsSeen)
-	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause, l.factEnv())
+	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause, l.factEnv(),
+		l.hasAlive(content.RoleSpouse) || l.hasAlive(content.RoleChild))
 	s.stage = StageJudgment
 	faith, _, _ := strings.Cut(s.verdict.Faith, ":")
 	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Origin().Territory, Faith: faith, Age: l.Age(),
@@ -1022,6 +1023,9 @@ func (s *Soul) reborn() {
 		}
 	}
 	imprintMods(s.c, s.imprints, &m)
+	if opt.ID != content.LineageGateID || s.heir == nil {
+		m.family.IncomeFifth = opt.IncomeFifth
+	}
 	m.Money += opt.Start.Money
 	for k, v := range opt.Start.Stats {
 		m.Stats[k] += v

@@ -24,10 +24,10 @@ type Verdict struct {
 // Deed log and Devotion (ADR 0002). Only a confirmed deliberate atheism leads to Dissolution; "no religion"
 // at birth is judged as the default Faith its Territory declares in world.yml.
 func JudgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, devotion, age int, deeds []Deed) *Verdict {
-	return judgeAs(c, territory, faith, branch, atheist, devotion, age, deeds, "", nil)
+	return judgeAs(c, territory, faith, branch, atheist, devotion, age, deeds, "", nil, false)
 }
 
-func judgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, devotion, age int, deeds []Deed, deathCause string, facts map[string]any) *Verdict {
+func judgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, devotion, age int, deeds []Deed, deathCause string, facts map[string]any, remembered bool) *Verdict {
 	a := c.Afterlife
 	if atheist {
 		return &Verdict{Faith: "none", Dissolution: true, Text: a.Texts.Dissolution}
@@ -50,7 +50,7 @@ func judgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, d
 		counts[d.Kind]++
 	}
 	j := a.JudgmentForBranch(faith, branch)
-	env := content.JudgmentEnv{Faith: faith, Branch: branch, Devotion: devotion, Deeds: counts, Age: age, DeathCause: deathCause, Facts: facts}
+	env := content.JudgmentEnv{Faith: faith, Branch: branch, Devotion: devotion, Deeds: counts, Age: age, DeathCause: deathCause, Facts: facts, Remembered: remembered}
 	r := j.Decide(env)
 	label := faith
 	if branch != "" {

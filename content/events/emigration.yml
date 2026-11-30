@@ -67,14 +67,16 @@
             - { when: 'territory == "india" && year >= 1983 && knowledge < 30', mult: 0.7, why: "người ít học muốn đi làm xa phải qua bước kiểm tra riêng của nhà nước" }
             - { when: 'heat >= 40', mult: 0.3, why: "hồ sơ của bạn từng bị chú ý" }
             - { when: 'facts.deported', mult: 0.5, why: "lần bị trục xuất trước còn ghi trong hồ sơ" }
-        - weight: 1
+        # A watch list needs something on file (2026-12-01 playtest: a Life with no Suspicion was listed): rare
+        # without it, about as likely as before with it.
+        - weight: 0.2
           bad: true
           text: "Hồ sơ bị trả lại. Tên bạn nằm trong diện cần theo dõi, nên không ai dám ký."
           facts: { clear: [abroad_route] }
           effects: { happiness: -4 }
           odds:
-            - { when: 'heat >= 40', mult: 6, why: "hồ sơ của bạn từng bị chú ý" }
-            - { when: 'facts.deported', mult: 4, why: "lần bị trục xuất trước còn ghi trong hồ sơ" }
+            - { when: 'heat >= 40', mult: 30, why: "hồ sơ của bạn từng bị chú ý" }
+            - { when: 'facts.deported', mult: 20, why: "lần bị trục xuất trước còn ghi trong hồ sơ" }
         - weight: 0.6
           bad: true
           text: "Giấy khám sức khỏe không đạt, nên hồ sơ bị gạt ra ngay từ vòng đầu."

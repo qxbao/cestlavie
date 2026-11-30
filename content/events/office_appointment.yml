@@ -10,7 +10,7 @@
   status: reviewed
   title: "Chỉ tiêu từ cấp trên"
   text: "Cấp trên ép xuống một chỉ tiêu vượt xa sức dân. Hạn nộp đã định sẵn, ai không đạt sẽ bị bêu tên giữa cuộc họp."
-  when: "office.rank >= 1 && office.rank <= 2 && office.way == \"appointment\" && !in_prison"
+  when: "office.track == \"politics\" && office.rank >= 1 && office.rank <= 2 && office.way == \"appointment\" && !in_prison"
   scene: [day, ledger]
   weight: 3
   choices:
@@ -54,7 +54,7 @@
   status: reviewed
   title: "Tranh chấp ruộng đất"
   text: "Hai dòng họ trong vùng kiện nhau vì một mảnh ruộng. Một bên có người quen ở trên, bên kia chỉ có lẽ phải."
-  when: "office.rank >= 1 && office.rank <= 2 && office.way == \"appointment\" && !in_prison"
+  when: "office.track == \"politics\" && office.rank >= 1 && office.rank <= 2 && office.way == \"appointment\" && !in_prison"
   scene: [day, village]
   weight: 2
   choices:
@@ -133,7 +133,7 @@
   status: reviewed
   title: "Đơn của nông dân"
   text: "Một nhóm nông dân đứng chực trước cửa, tay cầm lá đơn nhàu nát. Mùa này mất trắng, họ xin giảm bớt phần đóng góp."
-  when: "office.rank >= 1 && office.rank <= 2 && office.way == \"appointment\" && !in_prison"
+  when: "office.track == \"politics\" && office.rank >= 1 && office.rank <= 2 && office.way == \"appointment\" && !in_prison"
   scene: [day, village]
   weight: 2
   choices:
@@ -387,7 +387,7 @@
   status: reviewed
   title: "Báo cáo sau thiên tai"
   text: "Trận thiên tai quét qua làm mất mùa khắp tỉnh. Cấp trên đang chờ báo cáo, nhưng con số thiệt hại lớn đồng nghĩa với tiếng quản lý yếu kém."
-  when: "office.rank >= 3 && office.rank <= 4 && office.way == \"appointment\" && !in_prison"
+  when: "office.track == \"politics\" && office.rank >= 3 && office.rank <= 4 && office.way == \"appointment\" && !in_prison"
   scene: [day, flood]
   weight: 2
   choices:
@@ -432,7 +432,7 @@
   status: reviewed
   title: "Con số đẹp hơn thực tế"
   text: "Sản lượng của tỉnh năm nay hụt hơn hẳn tỉnh bạn. Cấp dưới đặt lên bàn hai bản báo cáo: một bản thật, một bản tô hồng."
-  when: "office.rank >= 3 && office.rank <= 4 && office.way == \"appointment\" && !in_prison"
+  when: "office.track == \"politics\" && office.rank >= 3 && office.rank <= 4 && office.way == \"appointment\" && !in_prison"
   scene: [day, ledger]
   weight: 2
   choices:
@@ -511,7 +511,7 @@
 # ---------- High rungs (central level, or the top of the ladder) ----------
 
 - id: office_appt_central_meeting
-  status: reviewed
+  status: draft
   title: "Cuộc họp quyết đường lối"
   text: "Cuộc họp lớn định đoạt đường lối cho nhiều năm tới. Hai luồng ý kiến găng nhau, cả phòng đổ dồn ánh mắt chờ bạn lên tiếng."
   when: "(office.rank >= 5 || office.top) && office.way == \"appointment\" && !in_prison"
@@ -538,7 +538,7 @@
           effects: { power: 2 }
         - weight: 1
           bad: true
-          text: "Mấy năm sau đường lối ấy vỡ trận, người ta lôi chuyện bạn từng giơ tay tán thành ra nhắc lại."
+          text: "Đường lối ấy sớm lộ ra sai lầm, và người ta lôi chuyện bạn từng giơ tay tán thành ra nhắc lại."
           effects: { renown: -3, power: -2 }
     - id: abstain
       label: "Xin nghiên cứu thêm trước khi biểu quyết"
@@ -672,7 +672,7 @@
   status: reviewed
   title: "Chính sách làm khổ quê nhà"
   text: "Chính sách mới sắp trưng dụng đất và nhân lực từ một vùng nghèo, đúng ngay quê bạn. Lẽ chung thì thuận, nhưng bà con quê nhà chẳng thể nuốt trôi."
-  when: "(office.rank >= 5 || office.top) && office.way == \"appointment\" && !in_prison"
+  when: "office.track == \"politics\" && (office.rank >= 5 || office.top) && office.way == \"appointment\" && !in_prison"
   scene: [day, village]
   weight: 2
   choices:

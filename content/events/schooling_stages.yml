@@ -143,7 +143,7 @@
       facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_lower_mid
-  status: reviewed
+  status: draft
   title: "Cấp 2"
   text: "Hết tiểu học, bạn sắp vào cấp 2. Lớp học xa nhà hơn và bài vở nhiều hơn."
   when: "age >= 11 && age <= 14 && facts.edu == \"primary\" && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && year >= 1950 && year < 1990"
@@ -163,10 +163,11 @@
       credential: lower_secondary_certificate
     - weight: 1
       bad: true
-      text: "Nhà khó khăn nên bạn phải bỏ dở cấp 2."
+      text: "Trường xa, việc nhà lại cần thêm người, nên bạn bỏ dở cấp 2 giữa chừng."
       effects: { happiness: -2 }
       odds:
         - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
+        - { when: "wealth >= 60", mult: 0.4, why: "nhà đủ ăn, không cần bạn bỏ học đỡ đần" }
         - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
       facts: { set: [dropped_out], clear: [enrolled] }
 

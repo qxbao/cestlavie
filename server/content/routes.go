@@ -268,6 +268,9 @@ func (b *Bundle) routeWhen(r *Route) string {
 	if r.When != "" {
 		w += " && (" + r.When + ")"
 	}
+	if r.Kind == RouteMarriage { // one marries abroad only while unwed (2026-12-01 playtest: a wife was offered a Korean match)
+		w += " && alive.spouse == 0"
+	}
 	return w
 }
 
