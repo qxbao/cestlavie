@@ -121,7 +121,7 @@ func (l *Life) officeTargets(year int) []officeTarget {
 	if row == nil || l.officeLocked(row) {
 		return nil
 	}
-	if l.partyBarred(year) {
+	if l.partyBarred(year) || l.foreignBarred() {
 		return nil
 	}
 	// An Office the Life is already too old to hold is never offered (2026-11-30 playtest: a 76-year-old paid for a
@@ -228,6 +228,17 @@ func (l *Life) partyBarred(year int) bool {
 	return p.Fact != "" && slices.Contains(p.Polities, l.terr.PolityAt(year).ID) && l.facts[p.Fact] == ""
 }
 
+// foreignBarred reports whether the Life lives outside its Country of birth without the citizenship there (a move
+// between the Territories of one Country, such as North to South Vietnam in 1954, bars nothing).
+func (l *Life) foreignBarred() bool {
+	c := l.c.Offices.Rules.Citizen
+	if c.Fact == "" || l.terr.ID == l.origin.Territory || l.facts[c.Fact] == c.Value {
+		return false
+	}
+	home := l.c.World.Territory(l.origin.Territory)
+	return home == nil || home.Country != l.terr.Country
+}
+
 // officeRequirements are the rows that say what is still missing before a bid opens: the top rank of a gate
 // Occupation, or the years to hold the current Office before the next one. They are never affordable; they only
 // tell the player the way (2026-11-30 playtest: two would-be leaders never learned what the ladder asked).
@@ -251,6 +262,9 @@ func (l *Life) officeRequirements(env content.Env) []SpendOption {
 	var out []SpendOption
 	if l.partyBarred(env.Year) && env.Age < book.RetireAge(row, nil) {
 		out = append(out, row2("party", book.Rules.Party.Text))
+	}
+	if l.foreignBarred() && env.Age < book.RetireAge(row, nil) {
+		out = append(out, row2("citizen", book.Rules.Citizen.Text))
 	}
 	if o := &l.office; o.held() {
 		// The next rung and every crossing from the post (2026-12-01 playtest: a Politburo member was told only of

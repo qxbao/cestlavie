@@ -628,13 +628,15 @@
           plan: { event: abroad_naturalisation, in_years: 2 }
           odds:
             - { when: 'skills.scholarship < 25', mult: 4, why: "vốn ngoại ngữ của bạn còn yếu" }
-        - weight: 0.5
+        # A clean record is almost never refused on the record (playtest 2026-12-01: 6% of clean files were): the
+        # weight is small and the marks on the record carry it, as at the exit step (emigration.yml).
+        - weight: 0.03
           bad: true
           text: "Đơn bị từ chối: hồ sơ của bạn còn những dòng chưa được xóa từ những năm trước."
           effects: { money: -0.03, happiness: -4 }
           odds:
-            - { when: 'heat >= 35', mult: 5, why: "hồ sơ của bạn có dấu vết bị chú ý" }
-            - { when: 'facts.overstayed', mult: 4, why: "bạn từng ở quá hạn giấy tờ" }
+            - { when: 'heat >= 35', mult: 80, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+            - { when: 'facts.overstayed', mult: 60, why: "bạn từng ở quá hạn giấy tờ" }
         - weight: 1.5
           text: "Hồ sơ vẫn nằm chờ trong một hàng dài. Người ta hẹn bạn sang năm."
           effects: { happiness: -1 }
@@ -740,7 +742,8 @@
   text: "Nhiều năm rồi bạn sống ở đây mà không có giấy tờ hợp lệ. Mỗi lần có tiếng gõ cửa, bạn lại giật mình."
   when: 'facts.status_abroad == "irregular" && years_here >= 2'
   scene: [night, hearth]
-  weight: 3
+  # 3 left an undocumented Life of 28 years abroad without meeting it once (playtest 2026-12-01).
+  weight: 25
   once: true
   choices:
     - id: regularise
@@ -775,6 +778,44 @@
           facts: { set: [deported], clear: [migrated, status_abroad] }
           odds:
             - { when: 'temperament == "outgoing"', mult: 1.2, why: "bạn vốn cởi mở, quen nhiều người nên dễ bị lộ" }
+
+# Marrying where one lives opens a way to papers (playtest 2026-12-01: an undocumented Life married a local and stayed
+# undocumented for thirty years).
+- id: abroad_irregular_spouse_petition
+  status: draft
+  sensitive: true
+  title: "Lá đơn bảo lãnh của người bạn đời"
+  text: "Người bạn đời của bạn hỏi sao không làm giấy tờ theo diện vợ chồng. Phải ra trình diện, khai hết những năm sống không giấy tờ, rồi chờ người ta xét."
+  when: 'abroad && facts.status_abroad == "irregular" && home.partner == "spouse" && age >= 18'
+  scene: [desk, day]
+  weight: 20
+  once: true
+  choices:
+    - id: file
+      label: "Cùng nhau nộp đơn"
+      outcomes:
+        - weight: 3
+          text: "Buổi phỏng vấn dài cả buổi sáng, người ta hỏi đủ chuyện từ ngày quen nhau tới màu rèm cửa. Mấy tháng sau, thư báo đến: bạn được ở lại theo diện vợ chồng."
+          effects: { happiness: 5, money: -0.05, relations: 2 }
+          facts: { set_values: { status_abroad: spouse } }
+          plan: { event: abroad_residence, in_years: 3 }
+          odds:
+            - { when: 'heat >= 35', mult: 0.3, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+            - { when: 'years_here >= 10', mult: 1.3, why: "bạn đã gắn bó với nơi này nhiều năm" }
+        - weight: 1
+          bad: true
+          text: "Hồ sơ bị bác vì những năm ở quá hạn. Người ta cho bạn về nước rồi nộp lại từ đầu."
+          effects: { happiness: -6, money: -0.05 }
+          move_to: origin
+          facts: { set: [deported], clear: [migrated, status_abroad] }
+          odds:
+            - { when: 'heat >= 35', mult: 3, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+    - id: wait
+      label: "Chưa dám, cứ để vậy đã"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt chuyện ấy đi. Người bạn đời không nói gì thêm, chỉ thở dài."
+          effects: { happiness: -1 }
 
 - id: abroad_return_home
   status: reviewed

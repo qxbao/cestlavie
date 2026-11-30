@@ -47,7 +47,7 @@ const AFTERLIFE_TABS: Tab[] = [
 
 /** The play screen of a Life or an Afterlife (docs/ui-design.md §5–6): one page scroll, a sticky HUD, tabs below
  *  1024 px and three columns from 1024 px. Every tab stays in the DOM; CSS hides the inactive ones on mobile. */
-export function PlayScreen({ run, features, online }: { run: LifeRun; features?: GameApi; online: boolean }) {
+export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRun; features?: GameApi; online: boolean; onChronicle?: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const [showHistoryNotes, setShowHistoryNotes] = useState(false);
   const [tab, setTab] = useState("feed");
@@ -165,6 +165,10 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
     <>
       {/* The way back to the home page mid-play (start another Soul, open a different one); a reload keeps this one. */}
       <button type="button" className="menu-item" onClick={run.leave}><span className="menu-label"><Icon name="home" />{vi.cycle.toList}</span></button>
+      {/* The past Lives and Afterlives of every Soul, mid-play too (playtest 2026-12-01: five players looked for them in vain). */}
+      {onChronicle && (
+        <button type="button" className="menu-item" onClick={onChronicle}><span className="menu-label"><Icon name="chronicle" />{vi.chronicle.title}</span></button>
+      )}
       {features && (
         <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
           displayedYear={inLife ? year : life.money?.year ?? life.year} menu />

@@ -13,7 +13,9 @@ func (l *Life) keepRites() []Entry {
 	env := l.env()
 	var out []Entry
 	for _, r := range l.c.Rites {
-		if !r.Holds(l.terr.ID, env) {
+		// The family altar travels with an emigrant: a Life abroad keeps the rites of its Territory of birth too
+		// (playtest 2026-12-01: parents who died while the Life lived in the USA had no anniversary at all).
+		if !r.Holds(l.terr.ID, env) && !(env.Abroad && r.Holds(l.origin.Territory, env)) {
 			continue
 		}
 		if r.Neglected(env) {

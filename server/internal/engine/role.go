@@ -320,7 +320,13 @@ func (a *Afterlife) questCard(y *Year) bool {
 			Picture: a.crossingPicture(m, append(slices.Clone(step.Scene), cr.Scene...))}
 	}
 	for _, c := range qp.choices {
-		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Effects: effectsHints(content.Effects{Stats: c.Effects})})
+		own := make(map[string]int, len(c.Effects))
+		for k, v := range c.Effects {
+			if _, ok := a.stats[k]; ok {
+				own[k] = v
+			}
+		}
+		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Effects: effectsHints(content.Effects{Stats: own})})
 	}
 	qp.decision = d
 	a.qp, a.status = qp, Deciding
@@ -400,6 +406,11 @@ func (a *Afterlife) chooseQuest(id string) ([]Entry, error) {
 	ch := qp.choices[i]
 	e := Entry{EventID: qp.decision.EventID, Title: qp.decision.Title, Text: ch.Text}
 	for _, s := range sortedKeys(ch.Effects) {
+		// A quest shared by every Cosmology names each one's stat (merit, grace, punya…); the Soul keeps and is
+		// told only its own (playtest 2026-12-01: a Buddhist read "grace+1, mitzvah+1").
+		if _, ok := a.stats[s]; !ok {
+			continue
+		}
 		a.apply(s, ch.Effects[s])
 		e.Effects = append(e.Effects, Effect{Stat: s, Delta: ch.Effects[s]})
 	}

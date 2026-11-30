@@ -136,7 +136,14 @@ func (l *Life) drawOffers(year int) []JobOffer {
 		}
 	}
 	var pool []offerDraft
+	cloistered := false
+	if p := l.c.Pursuit(l.main); p != nil {
+		cloistered = p.Cloistered
+	}
 	for _, o := range l.c.Occupations {
+		if cloistered && o.Kind == "dark" && o != l.work.job {
+			continue
+		}
 		rank := 0
 		if o == l.work.job { // a post one step up in the same trade, elsewhere
 			rank = l.work.rank + 1

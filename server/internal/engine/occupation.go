@@ -181,6 +181,17 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 		}
 		l.applicationYear = at
 		odds := 0.20 + float64(l.skills[job.Skill])*0.004
+		// A degree and a calling count at the door too (playtest 2026-12-01: a graduate in economics was turned
+		// away from the civil service twice and stayed out of work for nine years).
+		switch l.facts["edu"] {
+		case "bachelor", "master", "doctorate":
+			odds += 0.15
+		case "upper", "vocational":
+			odds += 0.05
+		}
+		if job.Pursuit != "" && (job.Pursuit == l.main || job.Pursuit == l.second) {
+			odds += 0.10
+		}
 		if l.workRand(at, 0xd1b54a32d192ed03).Float64() >= odds {
 			return []Entry{{EventID: "application_declined", Text: "Nơi bạn tìm đến không nhận bạn."}}, nil
 		}

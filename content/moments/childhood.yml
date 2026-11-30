@@ -14,8 +14,8 @@
 - {id: m_child_festival_treat, status: reviewed, ages: [3, 12], tone: good, weight: 2, effects: {happiness: 1}, text: "Ngày hội, bạn được cầm trên tay món quà vặt chỉ dịp này mới có. Đường dính đầy má mà chẳng buồn lau."}
 - {id: m_child_chores, status: reviewed, ages: [6, 12], tone: plain, weight: 3, text: "Bạn quét sân, xách nước, nhặt rau. Việc nào cũng vừa sức, mà chiều đến vai vẫn mỏi."}
 - {id: m_child_first_lie, status: reviewed, ages: [4, 8], tone: plain, text: "Bạn nói dối một chuyện nhỏ, bị bắt bài ngay tại trận. Mặt nóng bừng, chuyện ấy bạn nhớ rất lâu."}
-- {id: m_child_lullaby, status: reviewed, ages: [0, 3], tone: good, when: 'alive["mother"] > 0', effects: {happiness: 1}, text: "Bạn ngủ thiếp đi trong tiếng ru quen thuộc, nhịp võng đưa đều."}
-- {id: m_child_father_shoulders, status: reviewed, ages: [2, 7], tone: good, when: 'alive["father"] > 0', effects: {happiness: 1}, text: "Trên vai cha, bạn thấy cả con đường lẫn mái nhà hàng xóm nhỏ xíu bên dưới."}
+- {id: m_child_lullaby, status: reviewed, ages: [0, 3], tone: good, when: 'alive["mother"] > 0 && (!abroad || home.parents > 0)', effects: {happiness: 1}, text: "Bạn ngủ thiếp đi trong tiếng ru quen thuộc, nhịp võng đưa đều."}
+- {id: m_child_father_shoulders, status: reviewed, ages: [2, 7], tone: good, when: 'alive["father"] > 0 && (!abroad || home.parents > 0)', effects: {happiness: 1}, text: "Trên vai cha, bạn thấy cả con đường lẫn mái nhà hàng xóm nhỏ xíu bên dưới."}
 - {id: m_child_hungry_season, status: reviewed, ages: [3, 12], tone: hard, when: 'wealth < 40', effects: {health: -1}, text: "Mấy tháng giáp hạt, bữa cơm loãng dần. Bạn học cách không đòi thêm."}
 - {id: m_child_hand_me_down, status: reviewed, ages: [4, 12], tone: plain, when: 'wealth < 50', text: "Cái áo bạn mặc đã qua tay nhiều người. Tay áo xắn lên mấy vòng mới vừa."}
 - {id: m_child_new_clothes, status: reviewed, ages: [3, 12], tone: good, effects: {happiness: 1}, text: "Dịp lễ, bạn có bộ đồ mới. Cả buổi bạn đi rất khẽ vì sợ làm bẩn."}
@@ -30,7 +30,7 @@
 - {id: m_child_lost_market, status: reviewed, ages: [3, 8], weight: 1.5, tone: hard, effects: {happiness: -1}, text: "Giữa chợ đông, bạn tuột tay người lớn rồi lạc mất một lúc. Tìm thấy nhau rồi mới dám òa lên khóc."}
 - {id: m_child_rain_roof, status: reviewed, ages: [2, 12], tone: plain, text: "Mưa dội xuống mái, trong nhà mọi người đặt thau hứng nước. Bạn đếm tiếng giọt rơi để ngủ."}
 - {id: m_child_heat_wave, status: reviewed, ages: [2, 12], tone: hard, effects: {health: -1}, text: "Mùa hè oi đến mức đồ vật trong nhà nóng ran. Cả nhà ra ngồi ngoài hiên đến khuya."}
-- {id: m_child_cold_winter, status: reviewed, ages: [2, 12], tone: hard, effects: {health: -1}, text: "Trời trở rét, bạn co ro dưới tấm chăn chung, mũi đỏ ửng suốt cả tuần."}
+- {id: m_child_cold_winter, status: reviewed, ages: [2, 12], tone: hard, effects: {health: -1}, when: '!(territory in ["vietnam_south", "vietnam_south_central", "indonesia"])', text: "Trời trở rét, bạn co ro dưới tấm chăn chung, mũi đỏ ửng suốt cả tuần."}
 - {id: m_child_cat_kittens, status: reviewed, ages: [3, 12], tone: good, effects: {happiness: 1}, text: "Con mèo nhà đẻ một ổ con nhỏ xíu. Bạn ngồi xổm bên cạnh cả buổi, muốn sờ mà lại rụt tay."}
 - {id: m_child_animal_help, status: reviewed, ages: [5, 12], tone: plain, text: "Bạn được giao trông đàn gà vịt. Con nào lạc, bạn lùng sục cả sân vườn mới tìm ra."}
 - {id: m_child_first_song, status: reviewed, ages: [3, 9], tone: good, effects: {happiness: 1}, text: "Bạn thuộc lỏm một bài hát ngoài ngõ rồi nghêu ngao khắp nhà, sai lời cũng mặc."}
@@ -46,8 +46,8 @@
 - {id: m_child_sibling_born, status: reviewed, ages: [2, 12], tone: plain, when: 'kin.baby > 0', text: "Trong nhà có thêm một đứa nhỏ khóc đêm. Bạn nhìn nó mà chưa biết nên vui hay lo."}
 - {id: m_child_parents_argue, status: reviewed, ages: [4, 12], weight: 1.5, tone: hard, when: 'alive["mother"] > 0 && alive["father"] > 0', effects: {happiness: -2}, text: "Qua vách ngăn, bạn nghe cha mẹ to tiếng với nhau. Bạn nằm yên, giả vờ ngủ."}
 - {id: m_child_missing_parent, status: reviewed, ages: [3, 12], weight: 1.5, tone: hard, when: 'alive["mother"] == 0 || alive["father"] == 0', effects: {happiness: -2}, text: "Nhìn bạn bè được người thân đón về, ngực bạn chợt hẫng đi một nhịp."}
-- {id: m_child_bedtime_tale, status: reviewed, ages: [2, 9], tone: good, when: 'alive["mother"] > 0', effects: {relations: 1}, text: "Trước giờ ngủ, mẹ kể cho bạn nghe một chuyện cổ. Giọng nhỏ dần, bạn ngủ trước khi hết truyện."}
-- {id: m_child_fish_with_father, status: reviewed, ages: [6, 12], tone: good, when: 'alive["father"] > 0', effects: {health: 1}, text: "Cha dạy bạn cách giữ cần và chờ đợi. Cả buổi chỉ được một con cá nhỏ, mà bạn mang về như chiến lợi phẩm."}
+- {id: m_child_bedtime_tale, status: reviewed, ages: [2, 9], tone: good, when: 'alive["mother"] > 0 && (!abroad || home.parents > 0)', effects: {relations: 1}, text: "Trước giờ ngủ, mẹ kể cho bạn nghe một chuyện cổ. Giọng nhỏ dần, bạn ngủ trước khi hết truyện."}
+- {id: m_child_fish_with_father, status: reviewed, ages: [6, 12], tone: good, when: 'alive["father"] > 0 && (!abroad || home.parents > 0)', effects: {health: 1}, text: "Cha dạy bạn cách giữ cần và chờ đợi. Cả buổi chỉ được một con cá nhỏ, mà bạn mang về như chiến lợi phẩm."}
 - {id: m_child_neighbor_sweets, status: reviewed, ages: [3, 10], tone: plain, text: "Người hàng xóm dúi vào tay bạn nắm hạt rang. Bạn nhai nhẩn nha từng hạt cho đỡ chóng hết."}
 - {id: m_child_prayer_learn, status: reviewed, ages: [5, 12], tone: good, when: 'faith != "" && faith != "none"', effects: {devotion: 1}, text: "Bạn học thuộc những lời cầu nguyện đầu tiên, miệng đọc mà chưa hiểu hết nghĩa."}
 - {id: m_child_funeral_seen, status: reviewed, ages: [5, 12], weight: 1.5, tone: hard, effects: {happiness: -2}, text: "Bạn đứng ở cuối hàng người đưa tang một người trong xóm. Lần đầu bạn nhìn cái chết gần đến thế."}

@@ -48,7 +48,9 @@ export function Options({ open, onToggle, name, onName, era, onEra, minutes, onM
   }, [open]);
   return (
     <dialog ref={ref} id="landing-options" className="options-sheet" aria-labelledby="landing-options-title"
-      onClose={() => onToggle(false)}
+      // React passes a nested dialog's close up the component tree although the DOM event does not bubble: closing
+      // the Imprint inventory closed Tùy chọn with it. Only this dialog's own close counts.
+      onClose={(event) => { if (event.target === event.currentTarget) onToggle(false); }}
       onClick={(event) => { if (event.target === event.currentTarget) onToggle(false); }}>
       <div className="options-inner">
         <header className="options-head">

@@ -69,7 +69,10 @@ type Pursuit struct {
 	Matters string `yaml:"matters"`
 	Group   string `yaml:"group"`
 	Locked  string `yaml:"locked"`
-	program *vm.Program
+	// Cloistered: a Life with it as its main Pursuit lives by a temple or a church, and the job board never offers it
+	// an illegal (dark) trade (playtest 2026-12-01: a monk of Devotion 100 was offered illegal logging).
+	Cloistered bool `yaml:"cloistered"`
+	program    *vm.Program
 }
 
 // Available reports whether the Pursuit can be taken in env (age window and condition).

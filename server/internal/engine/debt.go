@@ -115,12 +115,14 @@ func (l *Life) debtCard() *Decision {
 		}
 		return card
 	}
-	if l.year < l.loan.nextOffer || l.locked(l.year) || l.Age() >= adultAge+d.Term && !l.money.BelowSubsistence {
+	// No lender comes to the barracks or the cell (playtest 2026-12-01: a conscript on service was offered a loan).
+	if l.year < l.loan.nextOffer || l.locked(l.year) || l.confinement() != "" || l.Age() >= adultAge+d.Term && !l.money.BelowSubsistence {
 		return nil
 	}
+	env := l.env()
 	var choices []ChoiceOption
 	for _, lender := range d.Lenders {
-		if lenderInYear(lender, l.year) && (d.Credit == nil || l.loanAmount(lender) >= d.Credit.MinOffer*l.market.medianIncome) {
+		if lenderInYear(lender, l.year) && lender.Offers(env) && (d.Credit == nil || l.loanAmount(lender) >= d.Credit.MinOffer*l.market.medianIncome) {
 			risk := loanRisk(lender.Rate)
 			choices = append(choices, ChoiceOption{ID: borrowPrefix + lender.ID, Risk: risk,
 				Label: interestLabel("Vay tiền từ "+lender.Name, lender.Rate)})

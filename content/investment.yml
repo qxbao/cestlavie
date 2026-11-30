@@ -31,6 +31,15 @@ assets:
     # Where the state allocates urban housing (waiting lists; see `state_housing` in material.yml) a town household
     # cannot buy a home.
     when: 'age >= 18 && !(state_housing && residence == "urban")'
+  # The way a well-off emigrant puts money back home (playtest 2026-12-01: a millionaire abroad had no row for it but
+  # to go home for good). Priced in years of the median income where the Life lives, like any asset.
+  - id: land_back_home
+    title: "Đất ở quê, nhờ người nhà đứng tên"
+    appreciates: true
+    price: 0.6
+    yield: 0.015
+    effects: {relations: 1}
+    when: 'abroad && age >= 25 && years_here >= 3 && wealth >= 55 && facts.status_abroad != "irregular" && home_closed == ""'
   - id: buffalo
     title: "Con trâu"
     price: 0.18
@@ -850,7 +859,9 @@ spends:
     when: 'heat >= 10 && age >= 18 && !in_prison && (office.rank >= 1 || occupation_kind == "dark")'
     price: 0.3
     max_per_year: 1
-    effects: {heat: -8}
+    # -8 cost more than a bribe to the police and did less (playtest 2026-12-01): hiding the wealth itself is the
+    # stronger, dearer cool-down.
+    effects: {heat: -15}
     deed: fraud
     dark: true
     risk: medium
