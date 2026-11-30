@@ -1,0 +1,1201 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Draft cards for the Japan fact brief japan/1975-2000, second file: school, work and everyday life, disasters, the
+# Okinawa and Ainu cards, old age and children, and foreigners in Japan. The defining card is in history_japan_1975.yml.
+
+# School and the exam
+
+- id: hist_jp_1975_juku
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, night]
+  title: "Lớp học thêm buổi tối"
+  text: "Tan trường, nhiều đứa trong khu đã vác cặp đến lớp học thêm ở khu phố bên. Chín giờ tối, ánh đèn các lớp luyện thi vẫn còn sáng, và người lớn trong nhà bảo rằng kỳ thi vào cấp ba đã gần."
+  when: 'year >= 1976 && year <= 1999 && age >= 9 && age <= 15 && in_school && residence == "urban" && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: attend
+      label: "Đi học thêm đều đặn"
+      outcomes:
+        - weight: 1
+          text: "Bạn quen dần việc ăn vội cơm nắm trên tàu và làm bài khuya. Điểm thi tăng rõ rệt, nhưng chiều nào bạn cũng mệt lử."
+          effects: { knowledge: 2, health: -1, happiness: -1 }
+    - id: play
+      label: "Xin ở nhà chơi với bạn bè"
+      outcomes:
+        - weight: 1
+          text: "Chiều nào bạn cũng đá bóng ngoài bãi đất trống. Điểm số tụt nhẹ, nhưng nụ cười thì còn nguyên."
+          effects: { happiness: 2, relations: 2, knowledge: -1 }
+
+- id: hist_jp_1975_exam_hell
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Mùa thi tháng Giêng"
+  text: "Tháng Giêng là mùa thi đại học: cả nước chìm vào một cuộc 'địa ngục thi cử'. Bạn thức khuya nhiều tuần, trên tường dán đầy tờ giấy chép công thức. Người lớn trong nhà không dám bật tiếng nói to ở phòng bên."
+  when: 'year >= 1976 && year <= 1999 && age >= 17 && age <= 19 && in_school && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: top
+      label: "Dốc sức thi vào trường danh tiếng"
+      outcomes:
+        - weight: 2
+          text: "Bạn đỗ. Cả nhà thở ra một hơi dài, và tên trường ghi trên giấy báo trở thành tấm vé cho nhiều cánh cửa sau này."
+          effects: { knowledge: 3, renown: 1, health: -1 }
+          deeds: [study]
+        - weight: 2
+          bad: true
+          text: "Bạn trượt, hai điểm thôi. Mùa xuân đến mà trong nhà vẫn lạnh, và bạn biết phải đợi thêm một năm."
+          effects: { happiness: -4, knowledge: 1 }
+    - id: safe
+      label: "Chọn trường vừa sức, bảo đảm có chỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đỗ dễ dàng và có một mùa xuân nhẹ nhõm. Tên trường không đủ làm người ta trầm trồ, nhưng bạn có thời gian sống."
+          effects: { knowledge: 1, happiness: 2 }
+
+- id: hist_jp_1975_shrine_prayer
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, altar]
+  title: "Tấm bảng gỗ ở đền thờ"
+  text: "Đầu năm, bạn đến đền Shinto gần nhà, mua một tấm bảng gỗ ema để ghi điều ước. Quanh bạn, hàng trăm tấm khác đã treo kín, phần lớn viết cùng một lời xin: đỗ kỳ thi."
+  when: 'year >= 1976 && year <= 1999 && age >= 14 && age <= 19 && faith == "shinto" && in_school && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn viết tên trường và treo tấm bảng lên giá, vỗ tay hai lần cầu khấn. Về nhà, bạn mở sách ra học ngay, như để chứng tỏ mình không chỉ trông chờ vào thần."
+      effects: { devotion: 1, happiness: 1, knowledge: 1 }
+
+- id: hist_jp_1975_ronin
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Một năm làm 'lãng nhân'"
+  text: "Bạn trượt kỳ thi. Người ta gọi những người như bạn là 'ronin' (lãng nhân), tức là ôm sách đợi một mùa thi nữa. Trường luyện thi mở cửa cho bạn, nhưng bạn không biết nên đặt tay vào đâu trước."
+  when: 'year >= 1976 && year <= 1999 && age >= 18 && age <= 20 && !in_school && occupation == "" && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: retake
+      label: "Vào trường luyện thi, học thêm một năm"
+      outcomes:
+        - weight: 1
+          text: "Mỗi sáng bạn đến lớp luyện thi như đi làm. Sang năm, nhiều chỗ ngồi mới mở ra, mà bạn biết mình đã thay đổi."
+          effects: { knowledge: 2, happiness: -1 }
+          deeds: [study]
+    - id: work
+      label: "Đi làm, bỏ ý định vào đại học"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin vào một cửa hàng gần ga làm việc cả ngày. Tháng đầu tiên nhận lương, bạn thấy lòng nhẹ đi một nửa."
+          effects: { money: 0.2, happiness: 1 }
+
+- id: hist_jp_1975_bullying
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Chỗ ngồi bị cô lập"
+  text: "Một bạn cùng lớp bị cả nhóm tẩy chay: không ai nói chuyện, bàn ghế bị viết đầy chữ. Từ năm 1985, bộ giáo dục bắt đầu thống kê các vụ bắt nạt, nhưng ở lớp bạn, giáo viên chỉ coi đó là chuyện trẻ con."
+  when: 'year >= 1985 && year <= 1999 && age >= 11 && age <= 15 && in_school && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: stand
+      label: "Ngồi cạnh bạn ấy, nói chuyện như thường"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm chuyển sang để ý bạn mấy tuần. Nhưng rồi một đứa khác cũng ngồi xuống, và đến cuối học kỳ, chỗ ngồi ấy không còn trống nữa."
+          effects: { relations: 2, renown: 1, happiness: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Cả nhóm quay sang bắt nạt cả bạn. Bạn cắn răng chịu đến hết học kỳ, rồi xin chuyển chỗ ngồi."
+          effects: { happiness: -3, relations: -1 }
+    - id: silent
+      label: "Làm ngơ, chỉ lo thân mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn cúi đầu qua mặt bạn ấy mỗi ngày. Không ai nói gì với bạn, nhưng ánh mắt ấy theo bạn rất lâu."
+          effects: { happiness: -2 }
+    - id: join
+      label: "Hùa theo cả nhóm cho khỏi bị để ý"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn cười cùng nhóm, rồi cả tuần sau thấy mình đáng ghét. Bạn ấy nghỉ học mấy hôm, chẳng ai nhắc đến."
+          effects: { happiness: -3, relations: -2 }
+
+- id: hist_jp_1975_school_violence
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Cổng trường lúc tan học"
+  text: "Đầu thập niên tám mươi, báo chí nói nhiều về bạo lực trong trường cấp hai: băng nhóm học sinh, giáo viên đứng canh ngoài cổng. Ở trường bạn, mấy đứa lớn hơn đứng chặn ngoài cổng, chờ những đứa nhỏ đi qua."
+  when: 'year >= 1980 && year <= 1985 && age >= 12 && age <= 15 && in_school && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: detour
+      label: "Đi đường vòng cho an toàn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi đường vòng qua con hẻm sau trường, thêm hai mươi phút mỗi chiều. Bạn tránh được chuyện, chỉ là chẳng bao giờ kể với ai."
+          effects: { happiness: -1, health: 1 }
+    - id: group
+      label: "Rủ vài bạn cùng đi về một lượt"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm đi sát nhau, mấy đứa lớn chỉ nhìn rồi tránh ra. Từ đó nhóm bạn gắn bó hơn trước."
+          effects: { relations: 3, happiness: 1 }
+
+- id: hist_jp_1975_five_day_week
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Thứ Bảy nghỉ học"
+  text: "Từ năm 1992, trường học bắt đầu nghỉ thứ Bảy từng đợt, mỗi tháng một buổi rồi hai buổi. Sáng thứ Bảy bỗng dài lạ thường, trong khu phố đầy trẻ con chưa biết làm gì."
+  when: 'year >= 1992 && year <= 1999 && age >= 7 && age <= 17 && in_school && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: outside
+      label: "Rủ bạn ra công viên chơi"
+      outcomes:
+        - weight: 1
+          text: "Cả đám đá bóng, bắt ve, về nhà dính đầy đất. Người lớn trong nhà cười, bảo lâu rồi mới thấy bạn lấm lem thế."
+          effects: { happiness: 3, relations: 2 }
+    - id: cram
+      label: "Ở nhà ôn bài hoặc đi học thêm"
+      outcomes:
+        - weight: 1
+          text: "Nhiều bạn cũng làm thế. Trường nghỉ, lớp luyện thi thì mở thêm buổi sáng thứ Bảy."
+          effects: { knowledge: 1, happiness: -1 }
+
+# Work, company life and the economy
+
+- id: hist_jp_1975_overtime
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, night]
+  title: "Đèn văn phòng sáng đến khuya"
+  text: "Chín giờ tối, cả phòng vẫn còn đủ người. Không ai rời ghế trước sếp, dù việc trong ngày đã xong. Trưởng phòng đứng dậy, hỏi ai đi uống một ly rồi mới về."
+  when: 'year >= 1980 && year <= 1999 && age >= 24 && age <= 55 && occupation in ["civil_office", "bookkeeper", "administrator", "wholesale_trade", "finance_officer", "engineer", "software_worker"] && residence == "urban" && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: drink
+      label: "Đi cùng trưởng phòng đến quán"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe sếp kể chuyện năm xưa và gật đầu liên tục. Đến tàu cuối, bạn mới hiểu vì sao người ta gọi đó là 'công việc thứ hai'."
+          effects: { relations: 2, renown: 1, health: -1, money: -0.1 }
+    - id: leave
+      label: "Xin phép về, đã xong việc trong ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn cúi chào rồi ra thang máy. Hôm sau, không ai nhắc đến, nhưng bạn cảm thấy mình bị ghi vào một cuốn sổ vô hình."
+          effects: { happiness: 2, renown: -1 }
+
+- id: hist_jp_1975_karoshi
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, night]
+  title: "Đồng nghiệp ngã trong giờ làm"
+  text: "Một đồng nghiệp cùng phòng làm hơn một trăm giờ tăng ca mỗi tháng, hôm nay ngã quỵ ngay ở bàn và phải đưa vào bệnh viện. Từ năm 1988, đã có đường dây hỗ trợ về 'karoshi', cái chết vì làm việc quá sức, và báo chí nhắc đến nó ngày một nhiều."
+  when: 'year >= 1988 && year <= 1999 && age >= 28 && age <= 58 && occupation != "" && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: report
+      label: "Đề nghị phòng nhân sự xem lại giờ làm"
+      outcomes:
+        - weight: 1
+          text: "Lời đề nghị của bạn bị gạt đi lần đầu, nhưng sang tháng sau, cả phòng được hạn chế tăng ca. Đồng nghiệp ấy trở lại làm, người gầy hẳn."
+          effects: { renown: 1, relations: 2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Trưởng phòng nhìn bạn lạnh nhạt: 'Ai cũng chịu như vậy'. Mãi lâu sau, giờ làm vẫn không đổi."
+          effects: { happiness: -2, renown: -1 }
+    - id: visit
+      label: "Chỉ ghé thăm bệnh viện, giúp việc dở"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận việc dở dang của đồng nghiệp, thêm vài đêm ở lại muộn. Anh ấy cảm ơn mãi, còn bạn tự hỏi sau mình sẽ ra sao."
+          effects: { relations: 2, health: -1 }
+          deeds: [service]
+
+- id: hist_jp_1975_forty_hours
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Tuần làm việc bốn mươi giờ"
+  text: "Luật lao động sửa năm 1987 hạ tuần làm việc hợp pháp từ bốn mươi tám xuống bốn mươi giờ, thực hiện dần đến năm 1997. Trên giấy tờ, bạn có thêm thời gian cho gia đình. Trên thực tế, đến giờ ấy chẳng ai dám đứng dậy."
+  when: 'year >= 1988 && year <= 1997 && age >= 22 && age <= 58 && occupation != "" && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: use
+      label: "Dùng ngày nghỉ phép đã được cấp"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin nghỉ ba ngày dẫn gia đình về quê. Trưởng phòng ký giấy mà mặt thoáng khó coi."
+          effects: { happiness: 3, health: 1, renown: -1 }
+    - id: skip
+      label: "Cứ làm như thường lệ"
+      outcomes:
+        - weight: 1
+          text: "Ngày nghỉ phép vẫn nằm yên trong sổ. Tiền lương được trả đủ, còn thời gian riêng thì cạn dần."
+          effects: { money: 0.1, health: -1 }
+
+- id: hist_jp_1975_household_budget
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, hearth]
+  title: "Sổ chi tiêu của gia đình"
+  text: "Cuối tháng, bạn ngồi ghi từng khoản vào cuốn sổ chi tiêu: gạo, tiền học, tiền điện. Người đi làm đưa nguyên lương cho bạn giữ, còn bạn phát lại cho họ tiền tiêu vặt mỗi ngày."
+  when: 'year >= 1975 && year <= 1995 && age >= 28 && age <= 60 && sex == "female" && occupation == "" && residence == "urban" && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: save
+      label: "Dành thêm một phần gửi tiết kiệm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhịn bớt mua sắm, tháng nào cũng đem gửi một khoản nhỏ ở bưu điện. Sau vài năm, con số ấy đủ để bạn thấy mình có chỗ dựa."
+          effects: { money: 0.2, happiness: 0 }
+    - id: spend
+      label: "Dùng bớt tiền sắm đồ cho cả nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn sắm chiếc máy giặt mới, và những buổi sáng của bạn bỗng nhẹ đi trông thấy."
+          effects: { money: -0.15, happiness: 2 }
+
+- id: hist_jp_1975_part_time_farm
+  status: draft
+  brief: japan/1975-2000
+  scene: [village, day]
+  title: "Làm ruộng ngày nghỉ"
+  text: "Nhiều nhà ở quê đã thành nhà nông kiêm nghề: ngày thường người lớn đi làm ở xưởng trong thị trấn, đến cuối tuần mới ra ruộng cấy gặt. Thửa ruộng thì nhỏ, giá gạo do nhà nước định, và người trẻ trong nhà ngày một muốn đi hẳn lên thành phố."
+  when: 'year >= 1975 && year <= 1995 && age >= 25 && age <= 60 && residence == "rural" && occupation in ["rice_farmer", "field_worker", "farmhand", "tractor_operator"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: keep
+      label: "Giữ ruộng, cuối tuần vẫn ra đồng"
+      outcomes:
+        - weight: 1
+          text: "Bạn ra đồng sau giờ làm, ăn cơm nắm giữa bờ ruộng. Mùa gặt, cả nhà họp lại, và bạn thấy chút gì đó đáng giữ."
+          effects: { health: -1, happiness: 1, relations: 2 }
+    - id: lease
+      label: "Cho thuê bớt ruộng, tập trung ở xưởng"
+      outcomes:
+        - weight: 1
+          text: "Tiền thuê ít, nhưng cuối tuần bạn được nghỉ. Cánh đồng bên cạnh dần thuộc về người khác."
+          effects: { money: 0.1, happiness: 1, relations: -1 }
+
+- id: hist_jp_1975_distant_fishing
+  status: draft
+  brief: japan/1975-2000
+  scene: [village, rain]
+  title: "Vùng biển hai trăm hải lý"
+  text: "Từ năm 1977, nhiều nước tuyên bố vùng biển hai trăm hải lý của mình, và tàu cá Nhật bị đuổi khỏi những ngư trường xa vốn quen thuộc. Ở cảng, thuyền chủ lo lắng bàn nhau chuyện cắt giảm số tàu."
+  when: 'year >= 1977 && year <= 1980 && age >= 20 && age <= 60 && occupation in ["fisher", "boat_operator"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: coastal
+      label: "Chuyển sang đánh bắt gần bờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đánh cá quanh vịnh, về nhà mỗi tối. Sản lượng ít hơn, bù lại bạn ít phải xa nhà."
+          effects: { money: -0.1, happiness: 1 }
+    - id: other_port
+      label: "Xin đi tàu nhận hợp đồng đến vùng khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn theo tàu sang ngư trường mới, ngày tháng trên biển dài ra. Tiền công khá hơn, mà nhà cửa nhớ nhiều."
+          effects: { money: 0.2, relations: -1, health: -1 }
+
+- id: hist_jp_1975_mill_closing
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Xưởng dệt đóng cửa"
+  text: "Hàng dệt may nhập từ nước ngoài ngày càng rẻ. Chủ xưởng dệt nhỏ ở thị trấn thông báo sẽ đóng cửa vào cuối năm, và giữ lại chỉ vài người trong số công nhân lâu năm."
+  when: 'year >= 1975 && year <= 1985 && age >= 18 && age <= 55 && occupation in ["loom_worker", "mill_worker", "seamstress_workshop", "tailor"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: stay
+      label: "Xin ở lại làm đến ngày cuối"
+      outcomes:
+        - weight: 1
+          text: "Bạn thu dọn từng khung dệt, rồi nhận phong bì tiền thôi việc mỏng. Ông chủ cúi đầu thật sâu trước bạn."
+          effects: { money: 0.05, happiness: -2, relations: 1 }
+    - id: new_trade
+      label: "Học thêm nghề ở xưởng khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn học sửa máy ở một xưởng ngoài khu công nghiệp. Mấy tháng đầu cực nhọc, nhưng bạn có một nghề khác."
+          effects: { money: -0.1, knowledge: 1 }
+          skills: { craft: 1 }
+
+- id: hist_jp_1975_miike_closure
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, rain]
+  title: "Mỏ than Miike đóng cửa"
+  text: "Tháng Ba 1997, mỏ than Miike, mỏ lớn cuối cùng của Nhật, đóng cửa sau hơn một thế kỷ khai thác. Than nhập khẩu rẻ hơn nhiều, và những người thợ như bạn nhận được tờ thông báo cuối cùng."
+  when: 'year == 1997 && age >= 25 && age <= 60 && occupation == "miner" && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: retrain
+      label: "Ghi danh khóa đào tạo nghề mới"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi học sửa điện trong một phòng trống của nhà máy cũ. Tiếng giảng viên nhỏ, nhưng bạn hiểu mình đang bước vào đời khác."
+          effects: { money: -0.1, knowledge: 1 }
+          skills: { craft: 1 }
+    - id: leave_town
+      label: "Rời thị trấn tìm việc ở nơi khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn gói gọn đồ đạc lên tàu. Thị trấn cũ vẫn còn hình bóng đường sắt chở than, chỉ không còn người đi lại."
+          effects: { money: 0.1, relations: -2, happiness: -2 }
+
+- id: hist_jp_1975_freeter
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Làm thêm, chưa vội vào công ty"
+  text: "Từ cuối thập niên tám mươi, nhiều người trẻ chọn làm thêm theo giờ ở cửa hàng, quán ăn rồi dành thời gian cho sở thích. Người ta gọi họ là 'freeter', hồi đó nghe còn tự do lắm. Một quản lý cửa hàng hỏi bạn có muốn làm thường xuyên không."
+  when: 'year >= 1987 && year <= 1999 && age >= 18 && age <= 30 && !in_school && occupation == "" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: part_time
+      label: "Nhận làm theo giờ, không ràng buộc"
+      outcomes:
+        - weight: 1
+          text: "Tiền công đủ trả phòng và tiêu vặt, giờ giấc lại tự do. Mấy năm sau, bạn nhận ra việc này không dẫn tới đâu cả."
+          effects: { money: 0.1, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Cửa hàng cắt giờ bất ngờ, chẳng cần báo trước. Bạn không có hợp đồng, nên cũng không còn chỗ nào để đòi."
+          effects: { money: -0.1, happiness: -3 }
+    - id: regular
+      label: "Xin việc chính thức ở nơi khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi hồ sơ đi ba nơi, nhận được một chỗ trong công ty nhỏ. Lương thấp, nhưng có bảo hiểm và có tên trong sổ lương."
+          effects: { money: 0.1, relations: 1 }
+
+- id: hist_jp_1975_temp_agency
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Nhân viên phái cử"
+  text: "Nhiều phụ nữ nay làm theo hợp đồng phái cử từ một công ty môi giới. Họ làm cùng chỗ với nhân viên chính thức, mặc cùng đồng phục, nhưng lương thấp hơn, và hợp đồng chỉ kéo dài vài tháng."
+  when: 'year >= 1986 && year <= 1999 && age >= 22 && age <= 45 && sex == "female" && !in_school && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: agency
+      label: "Nhận hợp đồng phái cử"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận việc nhanh và được thay đổi chỗ làm, không phải về trễ. Chỉ là cuối hợp đồng, bạn lại phải bắt đầu tìm từ đầu."
+          effects: { money: 0.05, happiness: 1 }
+          skills: { commerce: 1 }
+    - id: wait
+      label: "Chờ một vị trí chính thức"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn chờ lâu hơn dự tính, tiền tiết kiệm cạn dần. Đến khi nộp đơn, người ta đã ưu tiên người trẻ hơn."
+          effects: { money: -0.2, happiness: -2 }
+        - weight: 1
+          text: "Cuối cùng bạn cũng vào được một văn phòng nhỏ làm chính thức. Lương không cao, nhưng bạn thở phào vì có chỗ ổn định."
+          effects: { money: 0.1, happiness: 2 }
+
+- id: hist_jp_1975_ice_age
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Băng giá trên thị trường việc làm"
+  text: "Từ năm 1993, các công ty cắt mạnh số người nhận vào làm. Bạn gửi hơn bốn mươi hồ sơ, mỗi lần chỉ nhận về một lá thư từ chối ngắn gọn. Báo chí gọi những năm này là 'kỷ băng hà' của người mới tốt nghiệp."
+  when: 'year >= 1994 && year <= 2000 && age >= 21 && age <= 24 && !in_school && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: keep_trying
+      label: "Tiếp tục nộp đơn, thêm một năm nữa"
+      outcomes:
+        - weight: 1
+          text: "Sang năm sau, bạn nhận được một chỗ làm ở công ty trung bình. Lương thấp hơn các khóa trước, nhưng bạn đã có chân trong thang bậc."
+          effects: { money: 0.1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Cánh cửa vẫn không mở. Mỗi mùa tuyển dụng đi qua, bạn thấy người trẻ hơn mình lướt qua trước mặt."
+          effects: { happiness: -3, money: -0.1 }
+    - id: contract
+      label: "Nhận việc theo hợp đồng, làm trước đã"
+      outcomes:
+        - weight: 1
+          text: "Việc không bền, nhưng tháng nào cũng có lương. Bạn tự nhủ sẽ tìm việc chính thức sau, mà chưa biết khi nào."
+          effects: { money: 0.1, happiness: -1 }
+
+- id: hist_jp_1975_job_ratio
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Phòng giới thiệu việc làm"
+  text: "Năm 1999, cứ hai người tìm việc mới có chưa đến một chỗ trống. Ở phòng giới thiệu việc làm công, hàng người xếp từ sáng, ai cũng cầm tờ phiếu số trong tay."
+  when: 'year >= 1998 && year <= 2000 && age >= 25 && age <= 58 && occupation == "" && !in_school && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: any_job
+      label: "Nhận bất cứ việc gì được giới thiệu"
+      outcomes:
+        - weight: 1
+          text: "Bạn bắt đầu ở một kho hàng, lương thấp hơn xa chỗ làm cũ. Nhưng đến cuối tháng, bạn vẫn có tiền về nhà."
+          effects: { money: 0.1, happiness: -1 }
+    - id: training
+      label: "Ghi danh học nghề do nhà nước tài trợ"
+      outcomes:
+        - weight: 1
+          text: "Ba tháng ngồi học, tiền trợ cấp đủ sống tạm. Cuối khóa, bạn cầm tấm chứng chỉ mà vẫn chưa biết nó mở được cửa nào."
+          effects: { knowledge: 1, money: -0.05 }
+
+- id: hist_jp_1975_credit_crunch
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, ledger]
+  title: "Ngân hàng rút khoản vay"
+  text: "Sau các vụ ngân hàng đổ vỡ, các ngân hàng còn lại siết chặt cho vay để giữ vốn. Chủ xưởng và chủ tiệm nhỏ đột ngột nhận được thư đòi lại khoản vay sớm, kể cả những người chưa từng trễ hạn."
+  when: 'year >= 1998 && year <= 1999 && age >= 28 && age <= 65 && occupation in ["shop_assistant", "innkeeper", "cook", "tailor", "wholesale_trade", "seamstress_workshop"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: negotiate
+      label: "Đến ngân hàng xin gia hạn"
+      outcomes:
+        - weight: 2
+          text: "Bạn ngồi chờ cả buổi sáng rồi được gia hạn thêm sáu tháng, với lãi suất cao hơn. Tạm đủ để thở."
+          effects: { money: -0.1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Ngân hàng không gia hạn. Bạn phải bán bớt hàng tồn với giá rẻ để kịp trả."
+          effects: { money: -0.4, happiness: -3 }
+    - id: relatives
+      label: "Nhờ họ hàng ứng giúp ít tiền"
+      outcomes:
+        - weight: 1
+          text: "Họ hàng ngần ngừ rồi gom đủ giúp bạn. Món nợ này không ghi trên sổ nào, mà bạn nhớ rất kỹ."
+          effects: { money: 0.1, relations: -1, happiness: -1 }
+
+# Disasters and the 1990s
+
+- id: hist_jp_1975_unzen
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [village, fire]
+  title: "Núi Unzen phun trào"
+  text: "Ngày 3 tháng Sáu 1991, dòng nham thạch nóng từ núi Unzen ở Nagasaki cuốn xuống khu Kita-Kamikoba, làm 43 người chết, trong đó có cả các nhà báo và nhà khoa học núi lửa đứng gần quan sát. Cả nước theo dõi tin tức suốt nhiều ngày."
+  when: 'year == 1991 && age >= 10 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: donate
+      label: "Quyên góp cho vùng bị nạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ vài tờ tiền vào hòm quyên góp ở cổng ga. Có người cúi chào bạn, rồi lại cúi chào người kế tiếp."
+          effects: { money: -0.05, relations: 1, happiness: 1 }
+          deeds: [charity]
+    - id: watch
+      label: "Chỉ dõi theo, rồi trở lại việc mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tin mỗi buổi tối, rồi mọi chuyện dần mờ đi như những tin thiên tai khác."
+          effects: { happiness: -1 }
+
+- id: hist_jp_1975_kobe_quake
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, fire]
+  title: "Buổi sáng ở Kobe"
+  text: "Lúc 5 giờ 46 sáng ngày 17 tháng Giêng 1995, trận động đất lớn Hanshin-Awaji làm rung chuyển vùng Kobe. Hơn sáu nghìn người chết, phần lớn do nhà gỗ sập và hỏa hoạn, một đoạn đường cao tốc đổ nghiêng. Tin tức lan khắp nước, và người ta bắt đầu hỏi mình có thể làm gì."
+  when: 'year == 1995 && age >= 12 && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: volunteer
+      label: "Lên đường làm tình nguyện"
+      when: "age >= 16"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi chuyến tàu đầu tiên được phép, mang theo nước và túi ngủ. Ở Kobe, bạn xúc gạch ngói và phát cơm nắm. Cả nước sẽ gọi năm ấy là 'năm đầu của tình nguyện'."
+          effects: { relations: 3, happiness: 1, health: -1, renown: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Đến nơi, bạn mới thấy mình chưa chuẩn bị gì đủ cho cảnh tượng ấy. Bạn làm được một tuần thì kiệt sức, phải về sớm."
+          effects: { health: -2, happiness: -2, relations: 1 }
+          deeds: [service]
+    - id: donate
+      label: "Gửi tiền và đồ cứu trợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi chăn, nước uống và một khoản tiền nhỏ cho điểm tiếp nhận ở địa phương. Mong thế cũng giúp được ít nhiều."
+          effects: { money: -0.1, relations: 1 }
+          deeds: [charity]
+    - id: stay
+      label: "Ở nhà, lo cho người thân"
+      outcomes:
+        - weight: 1
+          text: "Bạn dành mấy hôm kiểm tra lại chỗ ở: tủ có chốt chưa, đường thoát hiểm có thông không. Mối lo ấy ở lại rất lâu."
+          effects: { happiness: -1, knowledge: 1 }
+
+- id: hist_jp_1975_sarin
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Sáng thứ Hai ở ga tàu điện ngầm"
+  text: "Sáng 20 tháng Ba 1995, giờ cao điểm, một số người của giáo phái Aum Shinrikyo rải khí độc sarin trên ba tuyến tàu điện ngầm ở Tokyo. Mười ba người chết, hơn năm nghìn người bị thương. Ở sân ga, người ta ho sặc, mắt cay, tàu tạm dừng, đám đông chen nhau ra phía cầu thang."
+  when: 'year == 1995 && age >= 16 && age <= 70 && residence == "urban" && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: help
+      label: "Dìu người yếu ra chỗ thoáng"
+      outcomes:
+        - weight: 1
+          text: "Bạn dìu một người đang quỵ xuống bậc thang lên mặt đất, gọi nhân viên nhà ga. Mãi đến trưa, cổ họng bạn vẫn còn rát."
+          effects: { relations: 2, health: -1, renown: 1 }
+          deeds: [service]
+    - id: leave
+      label: "Tìm đường ra, rời xa chỗ ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn chen ra khỏi ga, đi bộ qua nhiều dãy phố rồi mới dám thở mạnh. Cả ngày hôm đó bạn không thể nghĩ đến việc gì khác."
+          effects: { happiness: -3, health: -1 }
+
+- id: hist_jp_1975_npo_law
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Luật cho các nhóm thiện nguyện"
+  text: "Từ trận Kobe, nhiều nhóm tình nguyện muốn ở lại làm việc lâu dài, nhưng không có tư cách pháp nhân để thuê nhà hay mở tài khoản. Năm 1998, Quốc hội thông qua luật cho phép lập tổ chức phi lợi nhuận. Một nhóm trong khu phố mời bạn tham gia."
+  when: 'year >= 1998 && year <= 2000 && age >= 22 && age <= 70 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: join
+      label: "Tham gia, dành cuối tuần cho nhóm"
+      outcomes:
+        - weight: 1
+          text: "Mỗi thứ Bảy bạn phát cơm cho người già sống một mình. Sau vài tháng, bạn quen tên cả khu phố."
+          effects: { relations: 3, happiness: 2 }
+          deeds: [service]
+    - id: donate
+      label: "Chỉ ủng hộ một khoản nhỏ hằng tháng"
+      outcomes:
+        - weight: 1
+          text: "Mỗi tháng bạn chuyển một khoản nhỏ vào quỹ, đủ thấy mình có góp phần mà không mất thêm thời gian."
+          effects: { money: -0.05, relations: 1 }
+          deeds: [charity]
+
+- id: hist_jp_1975_cold_summer_rice
+  status: draft
+  brief: japan/1975-2000
+  scene: [village, rain]
+  title: "Mùa hè lạnh, vụ lúa xấu"
+  text: "Mùa hè 1993 lạnh và mưa suốt. Lúa trổ muộn, chỉ được khoảng ba phần tư vụ thường. Trên thửa ruộng ướt sũng, nông dân đứng nhìn bông lúa lép, và nhà nước lần đầu sau nhiều thập niên phải tính chuyện nhập gạo."
+  when: 'year == 1993 && age >= 20 && age <= 75 && residence == "rural" && occupation in ["rice_farmer", "field_worker", "farmhand"] && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: harvest
+      label: "Gặt hết phần còn cứu được"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà thức khuya hong lúa trên giàn, tiếc từng bông. Thu hoạch ít, nhưng giá gạo năm ấy tăng nên bạn không lỗ nặng."
+          effects: { money: -0.1, health: -1 }
+    - id: sideline
+      label: "Tìm thêm việc làm thêm ở thị trấn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận làm ở xưởng chế biến thực phẩm bên thị trấn mấy tháng. Tiền công bù được phần thiếu của vụ mùa."
+          effects: { money: 0.1, health: -1 }
+
+- id: hist_jp_1975_imported_rice
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, market_stall]
+  title: "Gạo ngoại ở cửa hàng"
+  text: "Mùa đông 1993, trên kệ cửa hàng xuất hiện những bao gạo từ Thái Lan và Mỹ, hạt dài, nấu ra không dẻo. Người nội trợ bàn tán, người thì chê, người thì tiếc tiền khi gạo trong nước đắt vọt vì mất mùa."
+  when: 'year >= 1993 && year <= 1994 && age >= 22 && age <= 75 && residence == "urban" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: try
+      label: "Mua thử một bao"
+      outcomes:
+        - weight: 1
+          text: "Bạn nấu thử, trộn với gạo nội, ăn cũng được. Người lớn tuổi trong nhà chê mãi, nhưng cũng dùng hết."
+          effects: { money: 0.05, happiness: -1 }
+    - id: domestic
+      label: "Cứ mua gạo nội dù đắt"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ thêm tiền, nấu bát cơm quen thuộc. Bạn thấy đáng, dù ví nhẹ hơn một chút."
+          effects: { money: -0.1, happiness: 1 }
+
+- id: hist_jp_1975_hosokawa
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Đảng cầm quyền mất ghế"
+  text: "Tháng Tám 1993, lần đầu tiên từ năm 1955, Đảng Dân chủ Tự do mất đa số, và một liên minh đứng đầu là Hosokawa Morihiro lên nắm chính phủ. Trong xóm, nhiều cụ già đã bỏ phiếu cho một đảng suốt bốn mươi năm lặng đi vì không tin nổi."
+  when: 'year == 1993 && age >= 20 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe chuyện ấy trong tiệm cắt tóc. Có người mừng, có người ngờ vực. Ai cũng nhận ra: một thế giới chính trị quen thuộc đã khép lại."
+      effects: { knowledge: 1 }
+
+- id: hist_jp_1975_apology
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Lời xin lỗi về quá khứ"
+  text: "Tháng Tám 1993, chánh văn phòng nội các Kono Yohei thừa nhận quân đội Nhật có dính líu đến việc tuyển mộ và quản lý 'trạm an ủi' thời chiến. Ngày 15 tháng Tám 1995, thủ tướng Murayama Tomiichi bày tỏ 'sự hối hận sâu sắc' và 'lời xin lỗi chân thành' về chế độ thuộc địa và chiến tranh xâm lược."
+  when: 'year >= 1993 && year <= 1995 && age >= 25 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: welcome
+      label: "Hoan nghênh, thấy đó là điều cần làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghĩ chuyện ấy đáng được nói rõ từ lâu. Ở quán cà phê, có người đồng tình, nhưng cũng có người gắt lên."
+          effects: { knowledge: 1, relations: -1 }
+    - id: doubt
+      label: "Thấy chưa đủ, hoặc không nên nhắc nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn lặng lẽ tranh luận với chính mình, rồi nhận ra mỗi người trong xóm mang một câu chuyện riêng về chiến tranh."
+          effects: { knowledge: 1, happiness: -1 }
+
+# Okinawa and the Ainu
+
+- id: hist_jp_1975_okinawa_incident
+  status: draft
+  sensitive: true
+  heavy: [sexual_violence]
+  brief: japan/1975-2000
+  scene: [city, night]
+  title: "Vụ việc ở Okinawa"
+  text: "Ngày 4 tháng Chín 1995, ba lính Mỹ xâm hại một bé gái mười hai tuổi ở Okinawa. Tin lan khắp đảo rồi cả nước. Với nhiều người Okinawa, đó là giọt nước tràn ly sau nhiều thập niên căn cứ quân sự Mỹ chiếm một phần đất đảo."
+  when: 'year == 1995 && age >= 14 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc tin ấy mà không nói được gì. Ở quán cơm, mọi người ngồi lặng, rồi có người đặt đũa xuống nói khẽ: đã đến lúc phải có người lên tiếng."
+      effects: { happiness: -2, knowledge: 1 }
+
+- id: hist_jp_1975_okinawa_rally
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Cuộc mít tinh ở Ginowan"
+  text: "Ngày 21 tháng Mười 1995, khoảng tám mươi lăm nghìn người kéo về Ginowan, Okinawa, đòi thu hẹp căn cứ quân sự Mỹ. Thống đốc từ chối ký gia hạn hợp đồng thuê đất cho căn cứ. Người dân khắp các làng đi xe buýt đến, cầm theo biểu ngữ viết tay."
+  when: 'year == 1995 && age >= 16 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: attend
+      label: "Đến dự, đứng giữa đám đông"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng nhiều giờ giữa sân, nghe từng cụ già, từng học sinh lên nói. Khi đám đông cất tiếng đồng thanh, bạn thấy nổi gai ốc."
+          effects: { relations: 2, renown: 1, happiness: -1 }
+    - id: stay_home
+      label: "Ở nhà, theo dõi qua tin tức"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe báo cáo mà trong lòng thấy mình đứng ngoài một chuyện rất lớn."
+          effects: { knowledge: 1 }
+
+- id: hist_jp_1975_henoko_vote
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Trưng cầu ý dân ở Nago"
+  text: "Năm 1996, Nhật và Mỹ đồng ý trả lại căn cứ không quân Futenma, miễn là có một căn cứ thay thế được xây ngay trên đảo Okinawa. Tháng Mười Hai 1997, người dân thành phố Nago đi bỏ phiếu về việc xây căn cứ mới ở vùng biển Henoko."
+  when: 'year >= 1997 && year <= 1998 && age >= 20 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: no
+      label: "Bỏ phiếu chống căn cứ mới"
+      outcomes:
+        - weight: 1
+          text: "Phần đông cử tri cũng chọn chống như bạn. Nhưng nhiều tháng sau, kế hoạch vẫn tiếp tục như thể phiếu ấy không có."
+          effects: { happiness: -2, renown: 1 }
+    - id: yes
+      label: "Bỏ phiếu ủng hộ, vì khoản hỗ trợ cho thành phố"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn vì tin rằng thành phố cần việc làm và đường sá. Hàng xóm không nói gì, nhưng ánh nhìn của vài người khiến bạn nhớ lâu."
+          effects: { money: 0.1, relations: -2 }
+    - id: abstain
+      label: "Không đi bỏ phiếu"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở nhà, tự nhủ chuyện ấy quá nặng nề để quyết định thay ai."
+          effects: { happiness: -1 }
+
+- id: hist_jp_1975_ainu_law
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [village, day]
+  title: "Luật mới cho người Ainu"
+  text: "Năm 1997, Quốc hội thông qua luật thúc đẩy văn hóa Ainu, thay cho đạo luật bảo hộ năm 1899 vốn coi người Ainu là 'thổ dân cũ'. Cùng năm, tòa án quận Sapporo lần đầu phán rằng người Ainu là một dân tộc bản địa có quyền văn hóa, dù vẫn để con đập ở Nibutani tiếp tục."
+  when: 'year == 1997 && age >= 16 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: learn
+      label: "Đến buổi giao lưu văn hóa ở Hokkaido"
+      outcomes:
+        - weight: 1
+          text: "Một cụ già Ainu dạy bạn hát một bài ca xưa, giọng cụ trầm mà vững. Lúc về, bạn nhận ra mình biết quá ít về chính đất nước mình."
+          effects: { knowledge: 2, relations: 1, happiness: 1 }
+    - id: read
+      label: "Đọc tin rồi thôi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc xong, gấp báo lại. Chuyện ấy vẫn còn xa lạ với bạn, như một góc đất nước chưa từng nhìn tới."
+          effects: { knowledge: 1 }
+
+# Old age, children and the family
+
+- id: hist_jp_1975_empty_village
+  status: draft
+  brief: japan/1975-2000
+  scene: [village, day]
+  title: "Xóm vắng người trẻ"
+  text: "Người trẻ ở xóm lần lượt lên thành phố làm việc. Trường làng còn hai lớp, hội đình làng thiếu người khiêng kiệu. Người lớn tuổi nói đùa rằng giờ xóm này chỉ còn trâu và cụ già."
+  when: 'year >= 1985 && year <= 1999 && age >= 60 && age <= 90 && residence == "rural" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: festival
+      label: "Góp sức giữ lễ hội làng"
+      outcomes:
+        - weight: 1
+          text: "Cả xóm góp từng người để khiêng kiệu năm nay. Có mấy người trẻ về quê đúng ngày hội, và cụ già nào cũng cười móm mém."
+          effects: { relations: 3, happiness: 2, health: -1 }
+    - id: move
+      label: "Dọn lên ở gần người nhà trên thành phố"
+      outcomes:
+        - weight: 1
+          text: "Căn hộ chật hơn nhà cũ, không có ruộng để ra, nhưng gần người nhà. Bạn nhớ cánh đồng mỗi sáng."
+          effects: { relations: 2, happiness: -1 }
+
+- id: hist_jp_1975_family_care
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, hearth]
+  title: "Chăm người già trong nhà"
+  text: "Từ lâu, việc chăm người già trong nhà thuộc về con dâu. Bạn là người phải thức đêm thay tã, lau người, đưa đi khám. Trong xóm, nhiều người cùng cảnh, nhưng ít ai nói ra."
+  when: 'year >= 1985 && year <= 1999 && age >= 35 && age <= 65 && sex == "female" && home.parents >= 1 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: alone
+      label: "Tự gánh vác, không nhờ ai"
+      outcomes:
+        - weight: 1
+          text: "Bạn gánh việc ấy nhiều năm, tay chân rã rời. Người trong nhà ít nhìn thấy cực nhọc ấy, còn bạn đã quen lặng lẽ chịu."
+          effects: { health: -2, happiness: -2, relations: 1 }
+          deeds: [service]
+    - id: day_service
+      label: "Gửi người già đến trung tâm chăm sóc ban ngày"
+      outcomes:
+        - weight: 1
+          text: "Mỗi sáng, xe đến đón, tối lại đưa về. Có người trong xóm xì xào, nhưng bạn có thêm vài giờ để thở."
+          effects: { health: 1, happiness: 1, money: -0.1, relations: -1 }
+
+- id: hist_jp_1975_gold_plan
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Trung tâm chăm sóc ban ngày"
+  text: "Từ kế hoạch 'Gold Plan' năm 1989, thị trấn mở thêm trung tâm chăm sóc ban ngày và nhà dưỡng lão. Người già trong xóm ngày nào cũng có xe đến đón, đến chiều lại về, mang theo một đống bức tranh giấy tự làm."
+  when: 'year >= 1990 && year <= 1999 && age >= 60 && age <= 92 && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: attend
+      label: "Thử đến trung tâm vài buổi"
+      outcomes:
+        - weight: 1
+          text: "Ban đầu bạn ngượng ngùng, rồi quen dần với tiếng cười và chiếc bàn trà dài. Một buổi chiều, bạn nhận ra mình chờ ngày đến lại."
+          effects: { relations: 3, happiness: 2, health: 1 }
+    - id: home
+      label: "Ở nhà, không muốn làm phiền ai"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi bên cửa sổ, nghe tiếng xe đi qua. Ngày dài hơn thường lệ, và căn nhà bỗng yên ắng quá mức."
+          effects: { happiness: -1 }
+
+- id: hist_jp_1975_care_insurance
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Bảo hiểm chăm sóc dài hạn"
+  text: "Tháng Tư 2000, bảo hiểm chăm sóc dài hạn có hiệu lực: mọi người từ bốn mươi tuổi trở lên đóng phí, đổi lại ai già yếu sẽ được đánh giá mức cần chăm sóc và nhận dịch vụ tại nhà hoặc ở trung tâm. Lần đầu, việc chăm người già không chỉ là chuyện của gia đình."
+  when: 'year == 2000 && age >= 40 && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận tờ giấy đóng phí đầu tiên và nhìn con số khá lâu. Nhưng khi nghe hàng xóm kể việc có người đến giúp tắm cho cụ nhà, bạn thấy khoản này không phí."
+      effects: { money: -0.05, happiness: 1 }
+
+- id: hist_jp_1975_fertility_shock
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, hearth]
+  title: "Cú sốc 1,57"
+  text: "Tháng Sáu 1990, chính phủ công bố số con trung bình mỗi phụ nữ năm 1989 chỉ còn 1,57, thấp hơn cả năm 'bính ngọ' 1966 mà ai cũng sợ. Báo chí gọi đó là 'cú sốc 1,57'. Năm 1994, kế hoạch Thiên Sứ đầu tiên của nhà nước cho việc chăm trẻ ra đời."
+  when: 'year >= 1990 && year <= 1995 && age >= 22 && age <= 42 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc tin ấy rồi nhìn quanh, thấy xóm có ít trẻ hơn trước thật. Đồng nghiệp trong phòng bảo: lương thế này, nuôi con thế nào được."
+      effects: { knowledge: 1 }
+
+- id: hist_jp_1975_daycare_waitlist
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, hearth]
+  title: "Chỗ gửi trẻ"
+  text: "Thủ tục gửi trẻ nhỏ vào nhà trẻ công lập luôn chậm vì không đủ chỗ. Sau kế hoạch Thiên Sứ năm 1994, nhà nước bắt đầu hỗ trợ thêm, nhưng ở khu bạn danh sách chờ vẫn dài."
+  when: 'year >= 1994 && year <= 2000 && age >= 22 && age <= 42 && home.children_here >= 1 && residence == "urban" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: public
+      label: "Chờ chỗ ở nhà trẻ công lập"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp hồ sơ, chờ nhiều tháng. Cuối cùng chỗ cũng có, và khoản phí thấp giúp bạn dễ thở."
+          effects: { money: 0.05, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Chỗ không có kịp, bạn phải xin nghỉ làm thêm vài tháng, tiền nhà hụt đi trông thấy."
+          effects: { money: -0.2, happiness: -2 }
+    - id: private
+      label: "Gửi nhà trẻ tư, phí cao hơn"
+      outcomes:
+        - weight: 1
+          text: "Con được nhận ngay, nhưng phí chiếm gần hết một phần lương. Bạn tặc lưỡi: ít ra còn đi làm được."
+          effects: { money: -0.2, happiness: 1 }
+
+- id: hist_jp_1975_hikikomori
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, night]
+  title: "Phòng đóng kín"
+  text: "Sau cuốn sách của bác sĩ tâm thần Saito Tamaki năm 1998, người ta bắt đầu gọi những người trẻ không bước ra khỏi nhà hàng tháng, hàng năm là 'hikikomori'. Trong khu bạn, nhà cạnh bên có một người như vậy; người lớn trong nhà ấy không muốn ai nhắc đến."
+  when: 'year >= 1998 && year <= 2000 && age >= 16 && age <= 60 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: visit
+      label: "Sang hỏi thăm, để lại ít đồ ăn trước cửa"
+      outcomes:
+        - weight: 1
+          text: "Người ấy không ra, chỉ nghe tiếng trả lời nhỏ qua tấm cửa. Nhưng lần sau, đĩa đồ ăn được trả lại sạch sẽ."
+          effects: { relations: 2, happiness: 1 }
+          deeds: [service]
+    - id: ignore
+      label: "Không can dự vào chuyện nhà người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn tôn trọng cửa nhà người ta. Chỉ là mỗi lần đi ngang, bạn lại ngẩng nhìn ô cửa sổ luôn đóng rèm."
+          effects: { happiness: -1 }
+
+# Foreigners in Japan, Vietnam and discrimination
+
+- id: hist_jp_1975_nikkei_factory
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Công nhân gốc Nhật từ Brazil"
+  text: "Từ khi luật nhập cư sửa đổi có hiệu lực tháng Sáu 1990, con cháu người Nhật di cư sang Brazil và Peru được vào làm ở Nhật. Ở nhà máy xe và đồ điện, đám công nhân mới nói tiếng Bồ Đào Nha với nhau, ăn trưa bằng món thịt nướng mang theo."
+  when: 'year >= 1990 && year <= 1998 && age >= 18 && age <= 58 && occupation in ["line_worker", "mechanic", "welder", "mill_worker"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: befriend
+      label: "Mời họ ăn trưa cùng, dạy vài từ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ họ dạy mấy câu chào, họ nhờ bạn đọc giúp tờ thông báo của công ty. Cuối tháng, một người mang đến phần thịt nướng cho cả tổ."
+          effects: { relations: 3, happiness: 2 }
+          deeds: [service]
+    - id: distance
+      label: "Giữ khoảng cách, chỉ nói chuyện việc làm"
+      outcomes:
+        - weight: 1
+          text: "Cả hai bên đều tránh nhau trong giờ ăn. Bạn vẫn tự hỏi họ nghĩ gì về nơi đây, mà không ai hỏi."
+          effects: { happiness: -1 }
+
+- id: hist_jp_1975_brazilian_pupil
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Bạn mới từ Brazil"
+  text: "Lớp học nhận thêm một bạn từ Brazil, gốc Nhật nhưng chưa biết đọc tiếng Nhật. Giờ ra chơi, cả nhóm im lặng nhìn bạn ấy cầm hộp cơm lạ."
+  when: 'year >= 1992 && year <= 1999 && age >= 7 && age <= 15 && in_school && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: include
+      label: "Rủ bạn ấy chơi cùng, dạy bạn từng chữ"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ vào từng đồ vật và đọc tên. Đến cuối năm, bạn ấy kể cả câu chuyện bằng tiếng Nhật, lẫn tiếng Bồ Đào Nha, và bạn hiểu được cả hai."
+          effects: { relations: 3, knowledge: 1 }
+          deeds: [service]
+    - id: laugh
+      label: "Cười theo mấy đứa chọc cách nói chuyện"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Cả nhóm bắt chước giọng bạn ấy. Hôm sau bạn ấy nghỉ học, rồi trở lại, lặng lẽ hơn trước rất nhiều."
+          effects: { relations: -2, happiness: -2 }
+
+- id: hist_jp_1975_trainee_workshop
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Thực tập sinh người Việt"
+  text: "Từ năm 1993, chế độ thực tập kỹ năng cho phép người nước ngoài học một năm rồi làm thêm vài năm ở xưởng, nông trại, tàu cá hay công trường, danh nghĩa là để chuyển giao kỹ năng. Những thực tập sinh Việt Nam đầu tiên đến qua công ty môi giới, và xưởng của bạn nhận hai người."
+  when: 'year >= 1993 && year <= 2000 && age >= 20 && age <= 60 && occupation in ["line_worker", "welder", "mechanic", "mason", "fisher", "seamstress_workshop", "field_worker"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: teach
+      label: "Chỉ họ cách làm, nói chuyện đàng hoàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn giải thích từng thao tác, vẽ ra giấy khi họ chưa hiểu. Hai người ấy cười đáp lại, và ghi chép từng chữ vào cuốn sổ nhỏ."
+          effects: { relations: 3, happiness: 1, renown: 1 }
+          deeds: [service]
+    - id: use
+      label: "Để họ làm ca đêm và tăng ca, chẳng cần hỏi"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Họ không dám từ chối vì sợ bị đưa về nước. Bạn thấy sổ chấm công dày thêm, còn họ ngày càng im lặng."
+          effects: { money: 0.2, relations: -2, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_jp_1975_vietnam_aid
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Viện trợ cho Việt Nam"
+  text: "Tháng Mười Một 1992, Nhật nối lại viện trợ phát triển cho Việt Nam, sau nhiều năm đóng băng vì vụ Việt Nam vào Campuchia. Trong thập niên chín mươi, Nhật thành nhà tài trợ lớn nhất của Việt Nam: đường sá, cảng, nhà máy điện. Báo chí nói nhiều về thị trường mới và về những người đi làm ăn ở đó."
+  when: 'year >= 1992 && year <= 1996 && age >= 22 && age <= 65 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: curious
+      label: "Tìm hiểu về Việt Nam"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến thư viện mượn sách về đất nước ấy. Lần đầu bạn biết tên một con sông, một thành phố lớn, một món ăn bạn muốn thử."
+          effects: { knowledge: 2 }
+    - id: pass
+      label: "Không quan tâm lắm, chuyện còn xa"
+      outcomes:
+        - weight: 1
+          text: "Bạn lật sang trang khác. Nhiều năm sau, hàng xóm bạn sẽ có người làm việc với những người ấy."
+          effects: { happiness: 0 }
+
+- id: hist_jp_1975_buraku_marriage
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [village, day]
+  title: "Hỏi dò lai lịch"
+  text: "Nhà thông gia tương lai thuê người đi hỏi dò về gia đình bạn, và biết bạn thuộc dòng dõi buraku, những người bị coi là 'hạ đẳng' từ thời xưa. Họ gửi lời nhắn: chuyện cưới hỏi nên dừng lại."
+  when: 'year >= 1975 && year <= 1999 && age >= 20 && age <= 35 && standing == "caste" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: fight
+      label: "Nhờ hội đấu tranh chống kỳ thị buraku lên tiếng"
+      outcomes:
+        - weight: 1
+          text: "Hội cử người đến nói chuyện với nhà kia. Họ không thay đổi ý kiến, nhưng bạn thấy mình không còn đơn độc."
+          effects: { relations: 2, happiness: -1, renown: 1 }
+    - id: move_on
+      label: "Chấp nhận, tìm người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt chuyện ấy đi mà lòng vẫn ê ẩm. Một năm sau, bạn gặp người không hỏi dòng dõi mình, và điều đó có vẻ như là một món quà."
+          effects: { happiness: -2, relations: 1 }
+
+- id: hist_jp_1975_zainichi_name
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Tên Nhật hay tên Triều Tiên"
+  text: "Từ khi đi học, bạn dùng 'tên Nhật' ở trường để khỏi bị chọc. Nay xin việc, nhà tuyển dụng hỏi bạn muốn ghi tên nào trong hồ sơ. Có người trong cộng đồng bạn đã công khai tên Triều Tiên của mình, và chịu những lời ra tiếng vào."
+  when: 'year >= 1985 && year <= 1999 && age >= 16 && age <= 30 && standing == "persecuted" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: real
+      label: "Ghi tên thật của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết từng chữ chậm rãi. Có chỗ từ chối ngay, nhưng có chỗ vẫn nhận bạn, và bạn thấy lòng nhẹ đi."
+          effects: { renown: 1, happiness: 1, heat: 1 }
+        - weight: 1
+          bad: true
+          text: "Hồ sơ bị trả lại không giải thích. Bạn hiểu lý do, dù không ai nói ra."
+          effects: { happiness: -3, money: -0.1 }
+    - id: japanese
+      label: "Giữ tên Nhật như lâu nay"
+      outcomes:
+        - weight: 1
+          text: "Hồ sơ được nhận, nhưng cuối ngày bạn thấy mình như đang mang một chiếc mặt nạ, mà không ai biết."
+          effects: { happiness: -2, money: 0.1 }
+
+# Everyday life
+
+- id: hist_jp_1975_convenience_store
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, night]
+  title: "Cửa hàng mở suốt đêm"
+  text: "Cửa hàng tiện lợi mở khắp phố, đến năm 2000 đã gần bốn mươi nghìn cửa hàng. Ánh đèn trắng sáng suốt đêm, bán cơm nắm, truyện tranh, thậm chí nhận cả hóa đơn tiền điện. Chủ cửa hàng gần nhà đang tìm người làm ca khuya."
+  when: 'year >= 1980 && year <= 1999 && age >= 16 && age <= 40 && residence == "urban" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: night_shift
+      label: "Nhận ca đêm, lương cao hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm từ mười giờ tối đến sáng, thấy nhiều khuôn mặt mệt mỏi dừng chân. Tiền công không nhiều nhưng ổn định."
+          effects: { money: 0.15, health: -1 }
+          skills: { commerce: 1 }
+    - id: shop
+      label: "Chỉ ghé mua cơm nắm sau giờ học thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng ăn cơm nắm ở cửa hàng, tay còn cầm tờ bài tập. Đó là bữa tối quen thuộc của nhiều người cùng tuổi."
+          effects: { happiness: 1, money: -0.02 }
+
+- id: hist_jp_1975_karaoke_box
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, night]
+  title: "Phòng karaoke nhỏ"
+  text: "Từ khi những phòng karaoke riêng xuất hiện ở Okayama năm 1985, chúng mọc lên khắp nơi. Nhóm bạn kéo nhau vào một gian nhỏ, gọi nước ngọt, chuyền tay cầm micro, hát từ bài cũ đến bài mới."
+  when: 'year >= 1986 && year <= 1999 && age >= 15 && age <= 45 && residence == "urban" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: sing
+      label: "Hát hết mình cùng cả nhóm"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn lạc nhịp, nhưng tiếng cười lấp hết. Về nhà, cổ họng khàn mà lòng nhẹ hẳn."
+          effects: { happiness: 3, relations: 2, money: -0.05 }
+    - id: listen
+      label: "Ngồi nghe, chỉ gõ nhịp"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi cuối ghế, nghe từng người hát và nhận ra bạn bè mình có những giọng hát chưa từng thấy."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_jp_1975_jump_magazine
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Tuần báo truyện tranh"
+  text: "Mỗi thứ Hai, tuần báo truyện tranh Shonen Jump bán hơn sáu triệu bản, nhất là vào những năm 1994 và 1995. Trong tàu, trong lớp, trong cửa hàng, đâu đâu cũng có người cúi đầu đọc nó."
+  when: 'year >= 1990 && year <= 1999 && age >= 8 && age <= 28 && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: buy
+      label: "Mua một cuốn mỗi tuần"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc từng trang ngay trên đường về, rồi cho bạn mượn. Truyện cũ chất thành chồng cao đến nửa kệ sách."
+          effects: { happiness: 2, money: -0.05, relations: 1 }
+    - id: lend
+      label: "Mượn của bạn đọc ké"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc hết tập mới nhất ngay tại cửa hàng, chỉ lén một quyển. Chủ cửa hàng nhìn bạn rồi mỉm cười."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_jp_1975_obon_return
+  status: draft
+  brief: japan/1975-2000
+  scene: [village, altar]
+  title: "Về quê dịp Obon"
+  text: "Giữa tháng Tám là lễ Obon, mùa các linh hồn tổ tiên về thăm nhà. Hàng triệu người từ thành phố nhồi nhét lên tàu về quê, dọn mộ, thắp đèn lồng và ngồi quanh bàn thờ. Đường cao tốc tắc nghẽn hàng chục cây số."
+  when: 'year >= 1975 && year <= 1999 && age >= 20 && age <= 80 && faith == "buddhist" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: return
+      label: "Chen lên tàu về quê"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng suốt chuyến, nhưng về đến nơi, mùi hương và tiếng trống làng đón bạn như chưa từng xa. Bạn thắp hương ở mộ tổ tiên, rồi ngồi uống trà với người già trong xóm."
+          effects: { devotion: 1, relations: 3, happiness: 2, health: -1 }
+    - id: stay
+      label: "Ở lại thành phố, chỉ thắp hương ở nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn thắp một nén hương trước ảnh tổ tiên, rồi ngồi yên rất lâu. Phố vắng đến lạ, và bạn thấy mình xa quê hơn thường lệ."
+          effects: { devotion: 1, happiness: -1 }

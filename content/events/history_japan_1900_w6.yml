@@ -1,0 +1,1155 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Japan, 1900-1945 (brief japan/1900-1945), second half: the Showa depression and the northern famines, Manchuria, the
+# coup attempts, the war with China, total mobilisation, the Koreans in wartime Japan, evacuation, the air raids,
+# Okinawa, Hiroshima and Nagasaki, and the defining card of the period.
+#
+# Major card: hist_jp_1900_surrender_broadcast (15 August 1945). It is chosen over the war with China from 1937
+# because it is the one event every Life alive in 1945 lives through, whatever its region, class, sex or Standing: the
+# whole country gathers at a radio to hear the Emperor's voice for the first time. The war years that lead up to it
+# (rationing, mobilisation, evacuation, the air raids) come as ordinary cards, and the Territory's later cards read
+# the same year. Nanjing and the comfort women are stated as the brief states them (what happened, who records it,
+# that numbers and names are disputed), never as a choice of the player to commit them. All cards are drafts.
+
+- id: hist_jp_1900_gold_standard_slump
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, famine]
+  title: "Nghèo giữa mùa bội thu"
+  text: "Năm 1930, Nhật trở lại chế độ bản vị vàng đúng lúc khủng hoảng thế giới bùng ra. Kén tơ bán sang Mỹ mất giá, thóc được mùa mà giá tụt, ai nấy đều nghèo hơn."
+  when: 'year >= 1930 && year <= 1931 && age >= 14 && territory == "japan" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: sell_cocoons_cheap
+      label: "Bán kén tơ với giá rẻ để có tiền ngay"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận số tiền ít ỏi nhưng đủ trả khoản vay đến hạn. Cả nhà ăn cháo qua mùa đông."
+          effects: { money: -0.08, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Người mua ép giá lần nữa vào phút chót. Bạn mang về còn không đủ trả nợ."
+          effects: { money: -0.2, happiness: -3 }
+    - id: side_labour
+      label: "Đi làm thuê ở thành phố qua mùa"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm phu bốc vác ở bến, chen chúc trong khu trọ rẻ. Tiền không nhiều nhưng đủ gửi về quê."
+          effects: { money: 0.03, health: -1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Thành phố cũng đang sa thải, bạn không kiếm được việc nào. Bạn quay về làng với túi rỗng."
+          effects: { money: -0.12, happiness: -3 }
+
+- id: hist_jp_1900_urban_unemployed
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Tốt nghiệp mà không có việc"
+  text: "Những năm đầu thập niên 1930, nhiều người học xong đại học hay trường nghề vẫn không tìm được việc. Xưởng cắt giảm lương, người thất nghiệp từ quê lên cũng ngày một đông."
+  when: 'year >= 1930 && year <= 1933 && age >= 18 && age <= 45 && territory == "japan" && residence == "urban"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi hết xưởng này đến xưởng khác nộp đơn, nhận về toàn lời hẹn đợi. Cuối cùng bạn nhận việc tạm với lương nửa trước kia."
+      effects: { money: -0.1, happiness: -3 }
+
+- id: hist_jp_1900_tohoku_hunger
+  status: draft
+  sensitive: true
+  heavy: [abuse]
+  brief: japan/1900-1945
+  scene: [village, famine]
+  title: "Mùa mất ở vùng Đông Bắc"
+  text: "Năm 1931 rồi năm 1934, vùng Đông Bắc mất mùa liên tiếp. Trẻ em đến trường không có cơm trưa, người ta ăn vỏ cây, và có nhà phải đem con gái đi làm công cho người lạ ở thành phố để trả nợ."
+  when: 'year >= 1931 && year <= 1935 && age >= 6 && territory == "japan" && residence == "rural" && wealth < 55'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Nhà bạn ăn cháo loãng độn rau dại cả mùa đông. Bạn nhìn nhà bên có đứa con gái lên xe đi thành phố, mắt người lớn không dám nhìn nhau."
+      effects: { health: -3, happiness: -4, money: -0.1 }
+    - weight: 1
+      text: "Làng bạn nhận được ít gạo cứu trợ từ nơi khác, và hàng xóm chia nhau từng nắm. Mùa đông qua đi, ít người ngã gục."
+      effects: { health: -1, happiness: -2, relations: 2 }
+
+- id: hist_jp_1900_daughter_contract
+  status: draft
+  sensitive: true
+  heavy: [abuse]
+  brief: japan/1900-1945
+  scene: [village, famine]
+  title: "Tờ giao kèo"
+  text: "Người mối đến nhà vào lúc nhà hết gạo, đặt lên chiếu một tờ giao kèo kèm tiền ứng trước. Họ nói con gái chỉ đi làm công vài năm, còn nơi làm là nơi nào thì nói mập mờ."
+  when: 'year >= 1931 && year <= 1935 && sex == "female" && age >= 13 && age <= 20 && territory == "japan" && residence == "rural" && wealth < 40'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Nhà bạn giữ tờ giao kèo cả đêm, người lớn không nói gì. Sáng ra, họ trả lại tờ giấy cho người mối và nhờ người quen tìm cho bạn việc làm thuê gần nhà."
+      effects: { money: -0.1, happiness: -3, health: -1 }
+    - weight: 1
+      text: "Bạn được xếp vào làm ở xưởng dệt ngoài thành phố với khoản ứng trước. Bạn gửi tiền về, đêm đêm nghĩ về làng."
+      effects: { money: 0.06, happiness: -4, health: -2 }
+
+- id: hist_jp_1900_empty_lunchbox
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, desk]
+  title: "Hộp cơm trống"
+  text: "Ở nhiều làng nghèo, có trẻ đến trường mà không có cơm trưa, đành ra ngoài sân ngồi nhìn bạn ăn. Cô giáo lặng lẽ chia phần của mình cho vài em."
+  when: 'year >= 1931 && year <= 1936 && age >= 6 && age <= 13 && territory == "japan" && residence == "rural" && wealth < 45'
+  weight: 6
+  once: true
+  choices:
+    - id: share
+      label: "Chia phần cơm của mình cho bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chia nửa nắm cơm. Bạn đói hơn một chút, nhưng người bạn ấy không bao giờ quên lần đó."
+          effects: { relations: 3, health: -1 }
+          deeds: [charity]
+    - id: pretend_ate
+      label: "Nói đã ăn rồi, nhịn đến chiều"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi cùng bạn ngoài sân, hai đứa cố nói chuyện thật vui để quên bụng đói."
+          effects: { happiness: -1, health: -1, relations: 1 }
+
+- id: hist_jp_1900_recovery_orders
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, market_stall]
+  title: "Đơn hàng quay lại"
+  text: "Từ năm 1932, nhà nước chi tiêu mạnh và đồng yên rẻ đi, xưởng thép và đóng tàu nhận lại đơn hàng. Ở các khu công nghiệp, có chỗ cho thợ tìm việc đã nhiều tháng."
+  when: 'year >= 1933 && year <= 1936 && age >= 16 && age <= 50 && territory == "japan" && residence == "urban"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn xin được việc ở một xưởng đang tuyển. Lương không cao nhưng đều, bạn bắt đầu thở ra."
+      effects: { money: 0.1, happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Xưởng nhận thêm người nhưng chủ ép làm thêm ca không thêm lương. Bạn mừng có việc mà mệt rã."
+      effects: { money: 0.04, health: -2 }
+
+- id: hist_jp_1900_mukden_news
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Tin từ Phụng Thiên"
+  text: "Ngày 18 tháng Chín năm 1931, đường sắt Nam Mãn Châu bị nổ gần Phụng Thiên. Báo đăng rằng quân Trung Hoa gây ra, rồi Quân đội Quan Đông chiếm cả vùng Mãn Châu mà không chờ lệnh từ Tokyo."
+  when: 'year >= 1931 && year <= 1932 && age >= 10 && territory == "japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cả phố bàn tán về Mãn Châu như một miền đất của Nhật. Đến sau này người ta mới đọc báo cáo của Hội Quốc Liên không tin lời giải thích ấy."
+      effects: { knowledge: 1, happiness: 1 }
+
+- id: hist_jp_1900_manchukuo_settlers
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, day]
+  title: "Đi khai khẩn ở Mãn Châu"
+  text: "Từ năm 1932, làng quê nhận chỉ tiêu đưa các gia đình đi khai khẩn ở Mãn Châu Quốc, nơi chính quyền hứa cấp đất rộng. Nhiều người nghèo ở các vùng mất mùa nghe cũng thấy động lòng."
+  when: 'year >= 1932 && year <= 1940 && age >= 20 && age <= 45 && territory == "japan" && residence == "rural" && wealth < 45'
+  weight: 7
+  once: true
+  choices:
+    - id: sign_up
+      label: "Ghi tên đi Mãn Châu"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận đất mới, đồng bằng đen rộng đến chân trời, nhưng người dân bản xứ bị đuổi khỏi nơi này và nhìn bạn bằng cặp mắt khó hiểu."
+          effects: { money: 0.12, happiness: -1, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Mùa đông ở đó lạnh đến tê tái và đất xa khó trồng. Bạn nhớ làng, nhưng hết đường quay lại."
+          effects: { health: -2, happiness: -3 }
+    - id: stay
+      label: "Ở lại, không tin lời hứa"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối. Cuộc sống ở làng vẫn khó, nhưng ít ra bạn còn quen từng thửa ruộng."
+          effects: { happiness: 0, relations: 1 }
+
+- id: hist_jp_1900_youth_corps
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, day]
+  title: "Đội thanh niên đi Mãn Châu"
+  text: "Từ năm 1938, trường học nhận chỉ tiêu tuyển thanh niên mười lăm đến mười chín tuổi vào đội đi khai khẩn ở Mãn Châu. Thầy giáo vào từng lớp nói về vinh dự, nhà có con đi được tặng thêm phần cung cấp."
+  when: 'year >= 1938 && year <= 1944 && sex == "male" && age >= 15 && age <= 19 && territory == "japan" && residence == "rural"'
+  weight: 7
+  once: true
+  choices:
+    - id: volunteer
+      label: "Ghi tên theo lời thầy"
+      outcomes:
+        - weight: 2
+          text: "Bạn xuống tàu ở cảng với hàng trăm đứa trẻ cùng tuổi, cờ phấp phới trên bến. Khi đến nơi, bạn mới thấy cuộc sống ở đó khắc nghiệt hơn lời giới thiệu."
+          effects: { health: -2, happiness: -2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Đội bị gọi huấn luyện quân sự ngay từ mùa đầu, bạn phải bỏ cuốc cầm súng giữa những cánh đồng lạ."
+          effects: { health: -3, happiness: -4 }
+          skills: { combat: 1 }
+    - id: decline
+      label: "Xin ở lại phụ nhà"
+      outcomes:
+        - weight: 1
+          text: "Nhà viện cớ không có người làm ruộng. Thầy giáo nhớ cái tên bạn lâu hơn bạn nghĩ."
+          effects: { relations: -1, happiness: 0 }
+
+- id: hist_jp_1900_inukai
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Tiếng súng ngày 15 tháng Năm"
+  text: "Ngày 15 tháng Năm năm 1932, một nhóm sĩ quan hải quân trẻ ám sát Thủ tướng Inukai. Họ nhận được nhiều thư xin giảm án từ dân thường, và những nội các chính đảng về sau gần như không quay lại."
+  when: 'year >= 1932 && year <= 1933 && age >= 16 && territory == "japan"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc bản tin trong tiệm cắt tóc, nghe thợ và khách tranh cãi. Nhiều người thương hại kẻ ra tay hơn là người bị bắn."
+      effects: { knowledge: 1, happiness: -2 }
+
+- id: hist_jp_1900_snow_coup
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, snow]
+  title: "Sáng tuyết ở Tokyo"
+  text: "Sáng ngày 26 tháng Hai năm 1936, tuyết rơi dày ở Tokyo thì các toán lính trẻ nổi dậy chiếm các cơ quan trung tâm và ám sát một số quan chức. Tàu điện đình lại, người ta ngồi nghe radio với vẻ hoang mang."
+  when: 'year == 1936 && age >= 14 && territory == "japan" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: go_to_work
+      label: "Cố đi bộ đến chỗ làm"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi qua những chốt lính đứng im trong tuyết, ai cũng cúi đầu im lặng. Chỗ làm gần như trống."
+          effects: { happiness: -2, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Một chốt chặn không cho qua và giữ bạn mấy tiếng. Ra khỏi đó, bạn thấy chân tay lạnh cứng."
+          effects: { health: -2, heat: 1 }
+    - id: stay_home
+      label: "Ở nhà nghe radio chờ tin"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà quây quanh radio suốt ba ngày, đến khi nghe lệnh đưa các toán lính về doanh trại. Từ đó người ta nói nhỏ hơn khi bàn chuyện quân đội."
+          effects: { happiness: -2 }
+
+- id: hist_jp_1900_boy_soldier_dream
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, rifle]
+  title: "Giấc mơ khoác quân phục"
+  text: "Báo và sách thiếu nhi đầy hình những chiến sĩ trẻ ngoài mặt trận. Nhiều cậu bé vùng quê nói với nhau về chuyện đỗ trường sĩ quan, vì đó là con đường duy nhất cho đứa con nhà nghèo lên được chỗ cao."
+  when: 'year >= 1932 && year <= 1943 && sex == "male" && age >= 11 && age <= 15 && territory == "japan"'
+  weight: 6
+  once: true
+  choices:
+    - id: apply_cadet
+      label: "Nộp đơn vào trường thiếu sinh quân"
+      outcomes:
+        - weight: 2
+          text: "Bạn học chăm cả năm để qua kỳ thi. Khi đỗ, thầy hiệu trưởng và cả làng đứng đầu ngõ đưa tiễn."
+          effects: { knowledge: 2, renown: 1, happiness: 1 }
+          skills: { combat: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi thể lực. Người trong làng nhắc chuyện ấy hơi lâu."
+          effects: { happiness: -2, renown: -1 }
+    - id: stay_studying
+      label: "Ở lại học tiếp, hợp với nhà hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ nếp học trong làng. Các bạn đi trường quân đội về nghỉ phép khoe quân phục, bạn nhìn mà không tiếc."
+          effects: { knowledge: 1 }
+
+- id: hist_jp_1900_portrait_bow
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, desk]
+  title: "Cúi chào bức ảnh"
+  text: "Trường học nào cũng cất ảnh Thiên hoàng trong một gian riêng, ngày lễ lớn cả trường đứng nghiêm cúi chào. Sách đạo đức dạy trung quân và hiếu thảo như một đạo lý duy nhất."
+  when: 'year >= 1930 && year <= 1944 && age >= 7 && age <= 13 && territory == "japan"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nín thở cúi đầu thật sâu, sợ cười phải cái liếc mắt của thầy. Buổi lễ xong, cả lớp ùa ra như đàn chim."
+      effects: { knowledge: 1, happiness: 0 }
+
+- id: hist_jp_1900_teacher_textbook
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, desk]
+  title: "Bài giảng theo sách"
+  text: "Sách giáo khoa mới thêm nhiều bài về nghĩa vụ của thần dân, về xứ sở thần thánh và các chiến thắng của quân đội. Thanh tra thỉnh thoảng đến dự giờ xem thầy có giảng đúng nội dung không."
+  when: 'year >= 1933 && year <= 1944 && age >= 22 && age <= 60 && territory == "japan" && occupation == "school_teacher"'
+  weight: 7
+  once: true
+  choices:
+    - id: follow_book
+      label: "Giảng đúng như sách"
+      outcomes:
+        - weight: 3
+          text: "Bạn giảng đúng từng bài và được thanh tra khen. Học trò đọc thuộc bài rất đều."
+          effects: { renown: 1, happiness: -1, money: 0.02 }
+        - weight: 1
+          bad: true
+          text: "Một học trò hỏi điều không có trong sách, bạn lúng túng và đành gạt đi. Câu hỏi ấy cứ ám theo bạn."
+          effects: { happiness: -2 }
+    - id: add_quietly
+      label: "Giảng đúng sách, nhưng dành chút giờ kể chuyện đời thường"
+      outcomes:
+        - weight: 2
+          text: "Bạn kể cho lũ trẻ nghe về việc đồng áng và mùa màng. Chúng nhớ bài của bạn lâu hơn bài đọc thuộc."
+          effects: { relations: 2, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Một người trong ban phụ huynh báo thanh tra rằng bạn lạc đề. Bạn bị gọi lên giải trình."
+          effects: { heat: 3, happiness: -2 }
+
+- id: hist_jp_1900_korean_name
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, desk]
+  title: "Cái tên theo kiểu Nhật"
+  text: "Từ năm 1940, người Triều Tiên bị thúc ép đổi sang tên theo kiểu Nhật. Chủ xưởng, trưởng khu và cảnh sát đều nhắc, và nhà nào chưa đổi thì khó xin việc, khó xin gạo."
+  when: 'year >= 1939 && year <= 1943 && age >= 8 && territory == "japan" && standing == "persecuted"'
+  weight: 8
+  once: true
+  choices:
+    - id: change_name
+      label: "Đăng ký tên mới để yên thân"
+      outcomes:
+        - weight: 3
+          text: "Bạn ký vào giấy, người viên chức gọi bạn bằng cái tên mới. Từ đó đi đâu cũng ít bị hỏi han, nhưng bạn nghe tên ấy vẫn thấy lạ như tên người khác."
+          effects: { heat: -2, happiness: -3 }
+        - weight: 1
+          bad: true
+          text: "Cái tên mới làm họ hàng bên quê trách bạn bỏ gốc, bạn bị xa lánh trong chính cộng đồng mình."
+          effects: { relations: -3, happiness: -3 }
+    - id: refuse_name
+      label: "Giữ tên gốc, chịu gian nan"
+      outcomes:
+        - weight: 2
+          text: "Bạn giữ tên cha ông đặt. Cảnh sát và trưởng khu nhiều lần gây khó, phiếu gạo của nhà bạn đến chậm hơn người khác."
+          effects: { happiness: 1, money: -0.06, heat: 2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị đuổi khỏi chỗ làm vì không chịu đổi tên."
+          effects: { money: -0.15, happiness: -2, heat: 3 }
+
+- id: hist_jp_1900_marco_polo
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, night]
+  title: "Chiến tranh với Trung Hoa"
+  text: "Đêm 7 tháng Bảy năm 1937, quân Nhật và quân Trung Hoa nổ súng ở cầu Lư Cầu, gần Bắc Kinh. Báo gọi đó là một 'sự biến', nhưng chỉ vài tháng sau, hàng chục vạn quân Nhật đã tràn sang Trung Hoa."
+  when: 'year >= 1937 && year <= 1938 && age >= 10 && territory == "japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: send_off
+      label: "Ra ga vẫy cờ tiễn người nhập ngũ"
+      outcomes:
+        - weight: 3
+          text: "Cả khu kéo ra ga, hô vang từng đợt. Có người đi khuất rồi bà mẹ trẻ mới nấc lên."
+          effects: { relations: 1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Người bạn thân của bạn lên tàu và vẫy tay lần cuối. Từ ngày ấy, không có thư nào từ bạn ấy gửi về."
+          effects: { happiness: -4 }
+    - id: stay_away
+      label: "Không đi, ở nhà lo việc của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tiếng hô vọng từ xa và không nói gì. Người hàng xóm nhìn bạn có vẻ không thân thiện."
+          effects: { relations: -1 }
+
+- id: hist_jp_1900_nanjing_lanterns
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, night]
+  title: "Đèn lồng mừng Nam Kinh"
+  text: "Giữa tháng Mười Hai năm 1937, tin Nam Kinh thất thủ đến Nhật. Phố thắp đèn lồng, trẻ em ca hát, cửa hiệu giảm giá mừng chiến thắng. Những điều xảy ra ở đó sau khi quân Nhật vào thành thì báo chí trong nước không đăng."
+  when: 'year == 1937 && age >= 8 && territory == "japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: join_parade
+      label: "Cầm đèn diễu hành cùng mọi người"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi trong dòng người, tay cầm chiếc đèn, hát bài hát cả khu thuộc. Trong lòng bạn chưa biết còn có chuyện gì khác."
+          effects: { happiness: 1, relations: 1 }
+    - id: stay_in
+      label: "Ở nhà, thấy quá ồn ào"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng bên cửa sổ nhìn dòng đèn đi qua. Bạn không biết vì sao mình thấy không yên."
+          effects: { happiness: -1 }
+
+- id: hist_jp_1900_silence_after_china
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: japan/1900-1945
+  scene: [village, night]
+  title: "Điều người về phép không kể"
+  text: "Một người trong xóm về phép từ Trung Hoa, ngồi uống rượu mà không nói gì về chuyện ở Nam Kinh. Ở Nhật về sau, nhật ký của lính và người nước ngoài ở thành phố, hồ sơ tòa án đều ghi lại những vụ giết tù binh và dân thường, nhưng số người chết và cả tên gọi của vụ ấy vẫn còn tranh cãi, từ vài chục nghìn đến hơn hai trăm nghìn tùy cách tính."
+  when: 'year >= 1938 && year <= 1942 && age >= 16 && territory == "japan"'
+  weight: 6
+  once: true
+  choices:
+    - id: ask_him
+      label: "Hỏi anh ấy về chuyện ngoài mặt trận"
+      outcomes:
+        - weight: 2
+          text: "Anh ngồi lặng hồi lâu rồi chỉ nói ở đó 'mọi thứ đều mệt'. Bạn hiểu có điều anh không muốn kể."
+          effects: { knowledge: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Anh gạt phắt câu hỏi, bắt bạn thôi, nói chuyện đó không phải chuyện để bàn ở xóm. Bầu không khí lạnh hẳn."
+          effects: { relations: -2, happiness: -2 }
+    - id: let_it_be
+      label: "Không hỏi, rót thêm rượu cho anh"
+      outcomes:
+        - weight: 1
+          text: "Cả hai ngồi im lặng cho đến khuya. Bạn mang theo cảm giác có điều gì đó chưa nói ra."
+          effects: { happiness: -1 }
+
+- id: hist_jp_1900_conscription_exam
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, rifle]
+  title: "Khám tuyển ở trụ sở xã"
+  text: "Năm hai mươi tuổi, bạn cởi áo đứng trước hội đồng khám tuyển. Kết quả xếp loại giáp, ất hay bính quyết định bạn ra mặt trận ngay hay về làm ruộng thêm một thời gian."
+  when: 'year >= 1937 && year <= 1944 && sex == "male" && age >= 20 && age <= 21 && territory == "japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: serve
+      label: "Nhập ngũ theo lệnh"
+      outcomes:
+        - weight: 3
+          text: "Bạn vào doanh trại ở một tỉnh xa, học tập, tập bắn, bị đánh vì những lỗi nhỏ nhất. Mùa đông ấy bạn gầy đi trông thấy."
+          effects: { health: -2, happiness: -3 }
+          skills: { combat: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn đổ bệnh giữa đợt huấn luyện, nằm bệnh xá hai tháng rồi vẫn bị ra tuyến sau."
+          effects: { health: -4, happiness: -3 }
+          deeds: [service]
+    - id: factory_defer
+      label: "Làm ở nhà máy quân dụng để được hoãn"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận việc ở xưởng chế tạo đạn. Chủ xưởng khai ở sổ rằng bạn là thợ lành nghề cần thiết, và bạn được hoãn một thời gian."
+          effects: { money: 0.06, health: -1, happiness: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Giấy hoãn bị rút giữa chừng khi cần thêm quân. Bạn nhận lệnh ngay hôm sau."
+          effects: { happiness: -3 }
+          deeds: [service]
+
+- id: hist_jp_1900_march_in_china
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, rifle]
+  title: "Hành quân trên đất Trung Hoa"
+  text: "Đơn vị bạn hành quân qua những làng đã vắng người. Bạn đi hàng chục dặm mỗi ngày, ăn gạo khô trong túi, ngủ ngoài trời, và những trận đánh nhỏ cứ kéo dài mà không thấy hồi kết."
+  when: 'year >= 1938 && year <= 1943 && sex == "male" && age >= 20 && age <= 38 && territory == "japan" && (occupation == "army_service" || age <= 30)'
+  weight: 5
+  once: true
+  choices:
+    - id: write_home
+      label: "Viết thư về nhà mỗi dịp được nghỉ"
+      outcomes:
+        - weight: 2
+          text: "Bạn viết những dòng ngắn, bị kiểm duyệt cắt bớt. Thư nhà gửi lại làm bạn nhớ rằng mình còn một nơi để về."
+          effects: { happiness: 1, relations: 1, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Bạn nhận tin một người thân ở nhà qua đời mà không được về. Cả tuần bạn đi như người mất hồn."
+          effects: { happiness: -5, health: -1 }
+    - id: medic_unit
+      label: "Xin chuyển sang đội tải thương"
+      outcomes:
+        - weight: 2
+          text: "Bạn khiêng người bị thương qua những lối mòn lầy lội. Công việc mệt nhưng bạn thấy mình có ích."
+          effects: { health: -2, renown: 1, relations: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn bị sốt rét cùng nhiều người trong đội và nằm liệt mấy tuần."
+          effects: { health: -5 }
+          deeds: [service]
+
+- id: hist_jp_1900_general_mobilization
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, ledger]
+  title: "Luật Tổng động viên"
+  text: "Tháng Ba năm 1938, Luật Tổng động viên quốc gia cho chính phủ quyền điều người, vật liệu và giá cả mà không cần Quốc hội bàn. Giá và lương bị khống chế, người ta bị ghi tên đi làm ở nơi cần."
+  when: 'year >= 1938 && year <= 1940 && age >= 16 && age <= 55 && territory == "japan"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc lệnh dán ở cổng xưởng, tên mình nằm trong danh sách người phải đi làm ở một nhà máy khác. Không ai hỏi ý bạn."
+      effects: { happiness: -2, money: -0.02 }
+
+- id: hist_jp_1900_munitions_work
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, night]
+  title: "Ca đêm ở xưởng quân dụng"
+  text: "Những xưởng cơ khí và dệt chuyển hẳn sang làm hàng cho quân đội. Ca kéo dài, người đi lính nhiều nên xưởng thiếu tay, và công nhân phải làm thêm không công."
+  when: 'year >= 1938 && year <= 1944 && age >= 14 && age <= 50 && territory == "japan" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: work_extra
+      label: "Làm thêm giờ theo lời quản lý"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm thêm ngày đêm. Lương đều, nhưng bữa cơm nhỏ dần theo phiếu cung cấp."
+          effects: { money: 0.06, health: -3, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Mệt quá, bạn lỡ tay vào máy và bị thương nặng. Xưởng bồi thường rất ít."
+          effects: { health: -6, money: -0.05 }
+    - id: ask_rest
+      label: "Xin được nghỉ một ngày mỗi tuần"
+      outcomes:
+        - weight: 1
+          text: "Quản lý bảo đó là việc nước, và bạn bị nhắc là thiếu tinh thần. Bạn rút đơn mà vẫn mang cảm giác bị ghi sổ."
+          effects: { happiness: -2, heat: 1 }
+
+- id: hist_jp_1900_parties_end
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Các đảng tự giải tán"
+  text: "Tháng Mười năm 1940, các đảng chính trị tự giải tán để gia nhập Hội Phụ tá Thể chế Thiên hoàng. Báo chí nói đó là chấm dứt cảnh chia rẽ, nhưng thực ra hội trở thành nơi duy nhất còn lại."
+  when: 'year >= 1940 && year <= 1941 && age >= 18 && territory == "japan"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc tin ở sạp báo. Từ nay những cuộc bàn cãi quen thuộc ở quán trà sẽ im đi nhiều."
+      effects: { knowledge: 1, happiness: -1 }
+
+- id: hist_jp_1900_tonarigumi
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, hearth]
+  title: "Hội láng giềng"
+  text: "Từ năm 1940, mười nhà một lập thành một hội láng giềng, gọi là tonarigumi. Hội phát phiếu gạo, đường, tập diễn tập phòng không, và cũng ghi ai không dự họp, ai không treo cờ ngày lễ."
+  when: 'year >= 1940 && year <= 1944 && age >= 14 && territory == "japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: join_drills
+      label: "Tham gia họp và diễn tập đầy đủ"
+      outcomes:
+        - weight: 3
+          text: "Bạn tập chuyền xô nước, hô khẩu hiệu cùng hàng xóm. Phiếu gạo của nhà đến đều, và chị trưởng hội có cái nhìn thiện chí."
+          effects: { relations: 2, happiness: -1, money: -0.01 }
+        - weight: 1
+          bad: true
+          text: "Bạn vắng một buổi vì ốm, và trong họp sau bị nhắc cả trước mặt hàng xóm."
+          effects: { relations: -1, happiness: -2 }
+    - id: skip_when_possible
+      label: "Tìm cớ vắng mặt khi có thể"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Một người láng giềng ghi tên bạn vào sổ. Từ đó phần gạo nhà bạn thường đến sau cùng."
+          effects: { relations: -2, heat: 2, money: -0.03 }
+        - weight: 1
+          text: "Bạn xoay xở để ít bị để ý. Người cầm sổ chỉ nhăn mặt mà không nói gì."
+          effects: { happiness: 1, relations: -1 }
+
+- id: hist_jp_1900_rice_ration
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, hearth]
+  title: "Phiếu gạo"
+  text: "Từ năm 1941, gạo ở các thành phố lớn bán theo phiếu. Mỗi người nhận một phần nhỏ, và bữa cơm trộn dần khoai, đậu tương, bột mì. Năm 1942, hầu hết thực phẩm và quần áo cũng cần phiếu."
+  when: 'year >= 1941 && year <= 1944 && age >= 6 && territory == "japan" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: follow_ration
+      label: "Sống đúng phần phiếu"
+      outcomes:
+        - weight: 2
+          text: "Bạn chia nhỏ từng bát cơm. Bụng luôn lưng lửng, nhưng nhà tránh được tai tiếng."
+          effects: { health: -2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Phần phiếu không đủ cho cả nhà đông người. Bạn gầy đi thấy rõ, hay ngất vì đói."
+          effects: { health: -4, happiness: -2 }
+    - id: black_market
+      label: "Đổi đồ lấy gạo ở chợ đen"
+      outcomes:
+        - weight: 2
+          text: "Bạn mang cái áo cũ ra ngoại ô đổi lấy bao gạo nhỏ. Nhà ăn no thêm vài bữa."
+          effects: { money: -0.08, health: 1, heat: 2 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Cảnh sát kinh tế chặn bạn trên đường và tịch thu hết, còn phạt thêm."
+          effects: { money: -0.15, heat: 4, happiness: -2 }
+
+- id: hist_jp_1900_farm_delivery
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, ledger]
+  title: "Thóc nộp theo chỉ tiêu"
+  text: "Từ năm 1942, mọi nhà làm ruộng phải bán thóc cho nhà nước theo chỉ tiêu định sẵn, phần còn lại chỉ vừa đủ ăn. Người đi lính nhiều, trâu và phân bón thiếu, nhưng chỉ tiêu cứ tăng."
+  when: 'year >= 1942 && year <= 1945 && age >= 16 && age <= 70 && territory == "japan" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: deliver_all
+      label: "Nộp đủ chỉ tiêu"
+      outcomes:
+        - weight: 2
+          text: "Bạn nộp đủ, cả nhà ăn độn khoai cả năm. Cán bộ xã gật đầu ghi tên nhà bạn vào sổ khen."
+          effects: { money: 0.02, health: -2, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Chỉ tiêu tăng thêm vào phút chót. Bạn bán nốt phần thóc giữ lại để khỏi bị phạt và cả nhà đói đến mùa sau."
+          effects: { health: -4, happiness: -3 }
+    - id: hide_some
+      label: "Giấu lại một phần cho nhà"
+      outcomes:
+        - weight: 2
+          text: "Bạn chôn vài bao thóc dưới sàn kho. Cả nhà no hơn hàng xóm, và mỗi lần có người lạ đến bạn thấp thỏm."
+          effects: { health: 1, heat: 3, happiness: -1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người hàng xóm bực mình đi báo. Cảnh sát về tịch thu hết thóc giấu và phạt tiền."
+          effects: { money: -0.2, heat: 6, relations: -3 }
+          deeds: [fraud]
+
+- id: hist_jp_1900_monpe
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Quần monpe và dây đeo trắng"
+  text: "Phụ nữ trong thành phố bị khuyên bỏ áo kimono tay dài, mặc quần monpe để dễ làm việc và chạy ra hầm. Hội phụ nữ quốc phòng đứng ở ga đưa dây đeo trắng cho người đi qua, đồng thời nhắc nhở những ai ăn mặc lòe loẹt."
+  when: 'year >= 1940 && year <= 1944 && sex == "female" && age >= 14 && age <= 60 && territory == "japan" && residence == "urban"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cắt chiếc kimono cũ may thành quần. Nó vừa thoải mái cho công việc, vừa gợi nhớ những ngày không phải lo ai nhìn."
+      effects: { happiness: -1, money: -0.01 }
+
+- id: hist_jp_1900_thousand_stitch
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, altar]
+  title: "Dải khăn nghìn mũi chỉ"
+  text: "Phụ nữ đứng ở đầu phố, mỗi người nhờ khách qua đường khâu một mũi vào dải vải trắng để cầu cho người thân ra trận được bình an. Người ta tin dải khăn đủ một nghìn mũi sẽ che chở người đeo."
+  when: 'year >= 1937 && year <= 1944 && sex == "female" && age >= 12 && age <= 60 && territory == "japan" && residence == "urban"'
+  weight: 6
+  once: true
+  choices:
+    - id: stand_street
+      label: "Đứng cả buổi ngoài phố xin từng mũi chỉ"
+      outcomes:
+        - weight: 2
+          text: "Bạn đứng từ sáng đến chiều, nhiều người lạ dừng lại khâu cho bạn một mũi và chúc bình an. Cuối ngày bạn cầm dải khăn mà nghe lòng ấm lên."
+          effects: { relations: 2, devotion: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Gió rét, ít người dừng lại, và bạn về với dải khăn mới đầy được nửa."
+          effects: { happiness: -2, health: -1 }
+    - id: sew_alone
+      label: "Tự khâu ở nhà, từng mũi một"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi bên đèn cả tuần khâu hết dải khăn, vừa khâu vừa nghĩ đến người xa."
+          effects: { devotion: 1, happiness: -1 }
+
+- id: hist_jp_1900_metal_drive
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, altar]
+  title: "Đồng sắt cho chiến tranh"
+  text: "Từ năm 1941, nhà nào cũng phải nộp nồi niêu, xích sắt, tay nắm cửa để nấu thành vũ khí. Đến cả chuông chùa và đồ đồng trong đền cũng bị thu."
+  when: 'year >= 1941 && year <= 1944 && age >= 12 && territory == "japan"'
+  weight: 6
+  once: true
+  choices:
+    - id: give
+      label: "Nộp cả nồi sắt và đồ đồng nhà đang giữ"
+      outcomes:
+        - weight: 2
+          text: "Bạn tháo những thứ ấy ra và thấy căn nhà trống hơn. Cán bộ ghi tên nhà bạn rồi sang nhà bên."
+          effects: { money: -0.04, happiness: -1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn nộp xong thì nhà không còn gì để nấu. Mãi sau mới mượn được cái nồi cũ của hàng xóm."
+          effects: { money: -0.08, happiness: -2 }
+    - id: hide_heirloom
+      label: "Cất giấu một món đồ đồng gia truyền"
+      outcomes:
+        - weight: 2
+          text: "Bạn chôn món đồ dưới gốc cây sau nhà. Từ đó mỗi lần có người đến nhà, bạn lại lo."
+          effects: { heat: 2, happiness: 0 }
+        - weight: 1
+          bad: true
+          text: "Cán bộ lục soát cũng thấy. Bạn bị nhắc là không có lòng yêu nước và phải nộp thêm."
+          effects: { heat: 4, money: -0.06, relations: -1 }
+
+- id: hist_jp_1900_temple_bell
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, altar]
+  title: "Tiếng chuông cuối cùng"
+  text: "Chùa trong làng nhận lệnh nộp chuông đồng. Trước ngày chuông bị hạ xuống, sư thầy mời cả làng đến nghe một hồi chuông cuối, rồi người ta lặng lẽ nhìn nó được kéo lên xe."
+  when: 'year >= 1942 && year <= 1944 && age >= 10 && territory == "japan" && faith == "buddhist" && residence == "rural"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng trong sân chùa nghe tiếng chuông lan khắp làng. Bạn chắp tay khấn, rồi cúi đầu trong im lặng."
+      effects: { devotion: 2, happiness: -2, relations: 1 }
+
+- id: hist_jp_1900_shrine_prayers
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, altar]
+  title: "Lễ cầu chiến thắng ở đền"
+  text: "Đền làng tổ chức lễ cầu cho quân Nhật thắng trận, và mỗi nhà phải cử người đến dự. Ngày ngày người ta rửa tay, vỗ tay hai cái trước bàn thờ và cúi đầu cầu cho con em bình an."
+  when: 'year >= 1937 && year <= 1944 && age >= 10 && territory == "japan" && faith == "shinto"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vỗ tay, cúi đầu thật sâu, nghĩ đến những người đã ra đi. Tiếng trống đền vang lên ở sân."
+      effects: { devotion: 2, happiness: -1, relations: 1 }
+
+- id: hist_jp_1900_korean_labour
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, night]
+  title: "Lệnh đi làm mỏ"
+  text: "Từ năm 1944, người Triều Tiên ở Nhật bị gọi đi làm theo lệnh ở mỏ và nhà máy, không còn tuyển theo hợp đồng nữa. Cảnh sát đến tận nhà phát giấy gọi, nói ai không đi sẽ bị phạt."
+  when: 'year >= 1939 && year <= 1945 && sex == "male" && age >= 16 && age <= 45 && territory == "japan" && standing == "persecuted"'
+  weight: 9
+  once: true
+  choices:
+    - id: obey
+      label: "Lên đường theo giấy gọi"
+      outcomes:
+        - weight: 2
+          text: "Bạn xuống hầm mỏ ở xa, làm mười hai tiếng với cơm độn, ngủ chung trong lán. Không có thư từ nhà và tiền công bị trừ hết vào tiền ăn."
+          effects: { health: -4, happiness: -4, money: 0.01 }
+        - weight: 1
+          bad: true
+          text: "Một vụ sập hầm giết mấy người trong lán, bạn sống sót nhưng què một chân. Công ty không bồi thường."
+          effects: { health: -7, happiness: -5 }
+    - id: hide_away
+      label: "Trốn vào làng quen biết"
+      outcomes:
+        - weight: 1
+          text: "Một gia đình Nhật bạn quen cho bạn ở nhờ chuồng gà nhiều tháng, đến khi lệnh tạm chùng. Bạn sống thấp thỏm từng ngày."
+          effects: { happiness: -3, relations: 1, heat: 3 }
+        - weight: 1
+          bad: true
+          text: "Cảnh sát tìm ra chỗ bạn trốn và đưa thẳng đến lán mỏ cùng một khoản phạt."
+          effects: { health: -3, happiness: -4, heat: 4 }
+
+- id: hist_jp_1900_kin_taken
+  status: draft
+  sensitive: true
+  heavy: [sexual_violence]
+  brief: japan/1900-1945
+  scene: [village, night]
+  title: "Cô gái được 'tuyển làm việc'"
+  text: "Người mối đi qua các khu người Triều Tiên, hứa việc ở nhà máy hay làm y tá cho quân đội với lương cao, và dẫn đi nhiều cô gái trẻ. Nhiều người trong số đó thực ra bị đưa vào các nhà thổ của quân đội ở nhiều nơi, nhưng gia đình chỉ nhận được vài dòng thư rồi hết tin."
+  when: 'year >= 1938 && year <= 1945 && age >= 14 && territory == "japan" && standing == "persecuted"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe một gia đình cùng khu khóc đêm vì đứa con gái đi rồi không về. Cả khu im lặng, chẳng ai dám hỏi ai."
+      effects: { happiness: -4, relations: -1 }
+
+- id: hist_jp_1900_pearl_harbor
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Bản tin ngày 8 tháng Mười Hai"
+  text: "Sáng ngày 8 tháng Mười Hai năm 1941, radio báo hải quân Nhật tấn công Trân Châu Cảng và quân đội đổ bộ lên Malaya. Cả nước biết rằng mình đã bước vào một cuộc chiến mới, lớn hơn mọi cuộc chiến trước."
+  when: 'year == 1941 && age >= 10 && territory == "japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Mọi người quanh bạn mừng rỡ vì những chiến thắng đầu tiên. Bạn cũng mừng, dù một góc trong lòng lo cho những người ra đi."
+      effects: { happiness: 1, relations: 1 }
+    - weight: 1
+      text: "Bạn nghe tin và nhớ lại những lời người lớn nói về sức mạnh của nước Mỹ. Bạn không dám nói to điều mình nghĩ."
+      effects: { happiness: -2, knowledge: 1 }
+
+- id: hist_jp_1900_early_victories
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Cờ mừng thắng trận"
+  text: "Đầu năm 1942, quân Nhật chiếm Singapore, Philippines và Java. Trường học phát kẹo, phố treo cờ và người ta diễu hành. Sang giữa năm, sau trận hải chiến Midway, những tin như thế thưa dần, còn báo chí thì không nói gì về thất bại."
+  when: 'year >= 1942 && year <= 1943 && age >= 6 && territory == "japan"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận kẹo ở sân trường và hát to theo cả khu. Mãi sau này bạn mới biết rằng bản tin không nói hết sự thật."
+      effects: { happiness: 2, knowledge: -1 }
+
+- id: hist_jp_1900_fisher_boats
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, day]
+  title: "Thuyền bị trưng dụng"
+  text: "Dầu, lưới và người đi biển đều thiếu vì chiến tranh. Nhiều thuyền cá bị trưng dụng làm tàu tải, ngư dân bị gọi đi, và cá đánh được phải giao theo chỉ tiêu."
+  when: 'year >= 1942 && year <= 1945 && age >= 16 && age <= 60 && territory == "japan" && occupation == "fisher"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Thuyền bạn bị lấy đi, trả một khoản bồi thường nhỏ. Bạn đi làm thuê trên thuyền người khác và học cách bắt từng con cá trong bờ."
+      effects: { money: -0.12, happiness: -3 }
+
+- id: hist_jp_1900_student_draft
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, rifle]
+  title: "Sinh viên ra trận"
+  text: "Tháng Mười năm 1943, nhà nước bỏ lệnh hoãn dành cho sinh viên đại học ở các ngành không phải khoa học và kỹ thuật. Trong những buổi lễ ở sân vận động, mưa tầm tã, hàng chục nghìn thanh niên diễu hành trước khi nhập ngũ."
+  when: 'year >= 1943 && year <= 1944 && sex == "male" && age >= 20 && age <= 24 && territory == "japan" && knowledge >= 40'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cất bộ sách xuống đáy hòm, xếp từng cuốn một. Khi sách đóng lại, bạn không biết bao giờ mới được mở lại."
+      effects: { happiness: -4, knowledge: -1 }
+      deeds: [service]
+
+- id: hist_jp_1900_factory_students
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, night]
+  title: "Học trò vào xưởng"
+  text: "Từ năm 1944, học sinh khoảng mười hai tuổi trở lên bị huy động vào làm trong nhà máy chiến tranh. Cặp sách đổi thành bộ đồ lao động, giờ học thành ca làm."
+  when: 'year >= 1944 && year <= 1945 && age >= 12 && age <= 16 && territory == "japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng máy cả ngày với đám bạn cùng lớp, buổi trưa chia nhau nắm cơm độn khoai. Lâu rồi bạn chưa mở sách."
+      effects: { health: -2, knowledge: -2, happiness: -2 }
+    - weight: 1
+      bad: true
+      text: "Trong một ca đêm, bạn mệt quá và bị máy cuốn mất mấy ngón tay. Bạn nằm ở trạm xá vài tuần."
+      effects: { health: -5, happiness: -3 }
+
+- id: hist_jp_1900_school_evacuation
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, day]
+  title: "Đoàn học trò về quê"
+  text: "Từ tháng Tám năm 1944, học sinh lớp ba đến lớp sáu ở các thành phố lớn được đưa về nông thôn theo từng đoàn của trường, ở trong chùa, nhà trọ và nhà nông. Trẻ nhỏ hơn thì đi riêng với họ hàng ở quê."
+  when: 'year >= 1944 && year <= 1945 && age >= 8 && age <= 12 && territory == "japan" && residence == "urban"'
+  weight: 9
+  once: true
+  choices:
+    - id: go_with_school
+      label: "Đi cùng cả trường về vùng quê"
+      outcomes:
+        - weight: 2
+          text: "Bạn ở trong chùa với mấy chục bạn cùng lớp. Cơm ít, rệp nhiều, đêm nào bạn cũng nhớ nhà, nhưng ban ngày có bạn bè và sư thầy dạy chữ."
+          effects: { happiness: -3, health: -2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Mùa đông ở quê lạnh, đói, bạn bị chấy rận, ghẻ lở và gầy sọp. Thư nhà đến thưa dần."
+          effects: { health: -5, happiness: -4 }
+    - id: go_to_relatives
+      label: "Về ở nhờ họ hàng ở quê"
+      outcomes:
+        - weight: 2
+          text: "Bạn ở nhà một người bà con, làm việc nhà và nhặt củi. Họ không giàu nhưng đối xử tạm tốt với bạn."
+          effects: { happiness: -2, health: -1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Gạo quê cũng thiếu và nhà bà con coi bạn là miệng ăn thêm. Bạn lặng lẽ nhịn phần mình."
+          effects: { happiness: -4, health: -3 }
+
+- id: hist_jp_1900_pine_roots
+  status: draft
+  brief: japan/1900-1945
+  scene: [village, day]
+  title: "Đào rễ thông"
+  text: "Xăng cạn kiệt nên người ta đào rễ thông về chưng lấy dầu cho máy bay. Học sinh, người già và phụ nữ trong làng được giao chỉ tiêu, ngày ngày lên đồi bới đất."
+  when: 'year >= 1944 && year <= 1945 && age >= 10 && territory == "japan" && residence == "rural"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vác cuốc lên đồi cả tuần, bới được vài gốc rễ, tay phồng rộp. Không ai trong làng tin việc này giúp được gì, nhưng chẳng ai nói ra."
+      effects: { health: -1, happiness: -1 }
+
+- id: hist_jp_1900_air_raid_drill
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, night]
+  title: "Diễn tập phòng không"
+  text: "Đêm đến, phố tắt đèn, cửa sổ dán giấy đen. Hội láng giềng tập chuyền xô nước, đập lửa bằng chổi ướt, và dạy nhau cách chui xuống hầm đào dưới sàn nhà."
+  when: 'year >= 1941 && year <= 1944 && age >= 8 && territory == "japan" && residence == "urban"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xếp hàng chuyền xô nước cùng cả khu. Ai cũng thấy việc này khó giúp gì nếu bom thật rơi xuống, nhưng không ai nói ra."
+      effects: { happiness: -1, relations: 1 }
+
+- id: hist_jp_1900_b29_sirens
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, night]
+  title: "Tiếng còi đầu tiên của B-29"
+  text: "Cuối tháng Mười Một năm 1944, máy bay B-29 của Mỹ bay lên bầu trời Tokyo, và còi báo động rú dài. Từ đó, những đêm có còi trở thành chuyện thường ngày."
+  when: 'year >= 1944 && year <= 1945 && age >= 6 && territory == "japan" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: shelter
+      label: "Chui xuống hầm cùng cả nhà"
+      outcomes:
+        - weight: 3
+          text: "Bạn ngồi trong hầm đất nghe tiếng máy bay rền rĩ trên đầu, ôm chặt nhau mà không ai nói. Khi còi báo yên, bạn bước ra đã thấy trời hửng sáng."
+          effects: { happiness: -3, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Hầm bị sập một góc khi bom rơi gần. Bạn thoát ra bầm dập, còn nhà hàng xóm thì cháy."
+          effects: { health: -4, happiness: -4 }
+    - id: stay_up
+      label: "Chạy lên mái nhà trông lửa"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn thấy lửa bén nhanh quá và hốt hoảng chạy xuống. Cả nhà ra ngoài nhưng một góc nhà đã cháy."
+          effects: { health: -2, money: -0.15, happiness: -3 }
+        - weight: 1
+          text: "Bạn dập được đám lửa nhỏ bằng bao tải ướt. Cả khu khen bạn nhanh trí."
+          effects: { relations: 2, renown: 1, health: -1 }
+
+- id: hist_jp_1900_tokyo_raid
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, fire]
+  title: "Đêm 10 tháng Ba"
+  text: "Đêm 9 rạng 10 tháng Ba năm 1945, máy bay Mỹ thả bom cháy xuống các quận phía đông Tokyo đông dân. Nhà gỗ bắt lửa liền một mảng, gió thổi đẩy lửa chạy khắp phố. Chính quyền thành phố ghi nhận khoảng một trăm nghìn người chết và gần một triệu người mất nhà."
+  when: 'year == 1945 && age >= 6 && territory == "japan" && residence == "urban"'
+  weight: 9
+  once: true
+  choices:
+    - id: run_riverside
+      label: "Dắt cả nhà chạy ra sông"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhúng ướt chăn, trùm lên đầu cả nhà và ngồi sát bờ sông suốt đêm. Sáng ra phố chỉ còn tro và những cột khói."
+          effects: { health: -3, happiness: -6, money: -0.4 }
+        - weight: 1
+          bad: true
+          text: "Đường đến sông chật kín người và lửa lan nhanh hơn bước chân. Bạn thoát ra nhưng lạc người nhà và phải nhiều ngày sau mới tìm được ai còn sống."
+          effects: { health: -5, happiness: -8, money: -0.4 }
+    - id: shelter_hole
+      label: "Ở lại hầm của khu phố"
+      outcomes:
+        - weight: 1
+          text: "Hầm của khu sâu và bạn thoát được cơn nóng đầu tiên. Khi lên khỏi mặt đất, cả khu chỉ còn bãi tro đen."
+          effects: { health: -4, happiness: -6, money: -0.4 }
+        - weight: 2
+          bad: true
+          text: "Khói và hơi nóng len xuống hầm, bạn ngạt thở và phải bò ra, kéo theo mấy người hàng xóm. Nhà bạn không còn gì."
+          effects: { health: -6, happiness: -7, money: -0.4 }
+
+- id: hist_jp_1900_burned_cities
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, fire]
+  title: "Thành phố này đến thành phố khác"
+  text: "Sau Tokyo, bom cháy rơi xuống Osaka, Nagoya, Kobe rồi những thành phố nhỏ hơn. Đến tháng Tám năm 1945, hơn sáu mươi thành phố của Nhật đã bị ném bom, nhà gỗ cháy rất nhanh."
+  when: 'year == 1945 && age >= 6 && territory == "japan" && residence == "urban"'
+  weight: 7
+  once: true
+  choices:
+    - id: leave_city
+      label: "Đưa nhà về quê ở nhờ họ hàng"
+      outcomes:
+        - weight: 2
+          text: "Bạn mang theo vài bọc đồ lên chuyến tàu chật cứng. Ở quê thiếu thốn, nhưng không có tiếng còi báo động."
+          effects: { happiness: -2, health: -1, money: -0.1 }
+        - weight: 1
+          bad: true
+          text: "Họ hàng ở quê cũng đang chật vật, và bạn bị coi là người ăn bám. Chẳng bao lâu bạn lại phải đi nơi khác."
+          effects: { happiness: -4, health: -2 }
+    - id: stay_put
+      label: "Ở lại, không còn nơi nào để đi"
+      outcomes:
+        - weight: 2
+          text: "Bạn ở lại khu nhà quen, sống từng đêm một. Có đêm còi báo mà bom rơi chỗ khác, và buổi sáng ai cũng thở ra nhẹ nhõm."
+          effects: { happiness: -4, health: -2 }
+        - weight: 1
+          bad: true
+          text: "Một đêm bom rơi trúng khu bạn, bạn mất nhà và cả gia sản."
+          effects: { health: -4, happiness: -6, money: -0.4 }
+
+- id: hist_jp_1900_okinawa_news
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Tin từ Okinawa"
+  text: "Từ ngày 1 tháng Tư năm 1945, quân Mỹ đổ bộ lên Okinawa. Trận đánh kéo dài đến cuối tháng Sáu ngay giữa nơi dân thường sinh sống, trong đó có những nữ sinh làm y tá ở bệnh viện dã chiến. Báo đăng ít, người ta nghe qua lời kể và thư tay."
+  when: 'year == 1945 && age >= 12 && territory == "japan"'
+  weight: 7
+  once: true
+  choices:
+    - id: donate
+      label: "Góp quần áo, thuốc gửi cứu trợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gom vài thứ cho đoàn quyên góp ở khu. Không ai chắc món đồ có đến được nơi cần, nhưng làm vậy bạn thấy đỡ bất lực."
+          effects: { money: -0.03, happiness: -1, relations: 1 }
+          deeds: [charity]
+    - id: listen_quietly
+      label: "Lắng nghe người từ đó trở về kể"
+      outcomes:
+        - weight: 1
+          text: "Một người quen chạy được ra khỏi đảo kể cho bạn nghe, giọng khàn khàn. Bạn nghe mà không biết nói gì."
+          effects: { knowledge: 1, happiness: -3 }
+
+- id: hist_jp_1900_hiroshima_kin
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Đi tìm người thân ở Hiroshima"
+  text: "Sáng ngày 6 tháng Tám năm 1945, một quả bom duy nhất rơi xuống Hiroshima. Các thành phố ước tính đến cuối năm có khoảng một trăm bốn mươi nghìn người chết. Tin tức đến chậm, và bạn có người thân ở đó."
+  when: 'year == 1945 && age >= 14 && territory == "japan"'
+  weight: 7
+  once: true
+  choices:
+    - id: go_search
+      label: "Lên đường tìm người thân"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi qua những khu phố chỉ còn bãi gạch đen và hàng người xếp nhau nằm bên đường. Bạn tìm ra người thân đang sống sót, nhưng cả hai đều hốc hác và mang bệnh nhẹ."
+          effects: { health: -4, happiness: -5, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Bạn đến muộn, chỉ tìm được tên người ấy trên tờ danh sách mất tích. Về sau bạn thường mệt mỏi và rụng tóc."
+          effects: { health: -6, happiness: -7 }
+    - id: wait_news
+      label: "Chờ tin ở nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi chờ tin một tuần, rồi hai tuần. Đến khi có thư thì bạn đã học cách chấp nhận điều mình sợ."
+          effects: { happiness: -4 }
+
+- id: hist_jp_1900_nagasaki_news
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [city, day]
+  title: "Quả bom thứ hai"
+  text: "Ngày 9 tháng Tám năm 1945, một quả bom nguyên tử nữa rơi xuống Nagasaki, và cùng ngày Liên Xô tiến vào Mãn Châu. Các thành phố ước tính đến cuối năm có khoảng bảy mươi bốn nghìn người chết ở Nagasaki, nhiều người chết vì bỏng và bệnh phóng xạ trong những tuần sau."
+  when: 'year == 1945 && age >= 10 && territory == "japan"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe tin trong im lặng, không biết nên sợ điều gì trước. Mấy hôm sau trên đường, người ta bàn nhau về chữ 'đầu hàng' bằng giọng thật khẽ."
+      effects: { happiness: -4, knowledge: 1 }
+
+- id: hist_jp_1900_surrender_broadcast
+  status: draft
+  salience: major
+  once: true
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, day]
+  title: "Giọng nói của Thiên hoàng"
+  text: "Giữa trưa ngày 15 tháng Tám năm 1945, cả nước tụ tập quanh chiếc radio, ở sân ga, nhà máy, sân trường và quanh bàn ăn. Giọng Thiên hoàng Chiêu Hòa, mà đa số chưa từng nghe, đọc bằng lối nói cổ, khó hiểu: Nhật chấp nhận các điều kiện của Đồng minh. Nhiều người phải nghe người bên cạnh giải thích mới biết chiến tranh đã hết."
+  when: 'year == 1945 && age >= 6 && territory == "japan"'
+  weight: 1
+  choices:
+    - id: listen_crowd
+      label: "Đứng nghe cùng đám đông ở nơi làm việc hoặc ngoài sân"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng nghiêm nghe suốt buổi, nhiều người bên cạnh bật khóc. Khi tiếng radio tắt, không ai nói được gì trong chốc lát, rồi mọi người lặng lẽ trở về."
+          effects: { happiness: -2, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Bạn nghe mà không hiểu hết, rồi lo cho người đang ở ngoài mặt trận. Nhiều tuần sau vẫn chưa có tin về ai."
+          effects: { happiness: -4, health: -1 }
+    - id: listen_home
+      label: "Về nhà nghe cùng người nhà"
+      outcomes:
+        - weight: 3
+          text: "Cả nhà ngồi quanh chiếc radio, người lớn cúi đầu. Bạn nhìn khuôn mặt họ, nhận ra rằng buổi tối nay sẽ không còn tiếng còi báo động."
+          effects: { happiness: -1, relations: 2, health: 1 }
+        - weight: 1
+          bad: true
+          text: "Chiếc radio của nhà bạn nhiễu quá, bạn chỉ nghe loáng thoáng. Phải đợi hàng xóm sang kể bạn mới hiểu chuyện gì xảy ra."
+          effects: { happiness: -2 }
+    - id: go_find_kin
+      label: "Đi tìm người thân còn ở xa"
+      when: "age >= 16"
+      outcomes:
+        - weight: 2
+          text: "Bạn lên tàu chật cứng, đi nhiều ngày. Người thân bạn tìm được, gầy sọp nhưng còn sống, và cả hai khóc không nói được gì."
+          effects: { happiness: 2, health: -2, relations: 3 }
+        - weight: 1
+          bad: true
+          text: "Bạn đến nơi thì người ấy đã không còn, chỉ có người ở lại trao cho bạn một vật nhỏ. Bạn mang nó về trong im lặng."
+          effects: { happiness: -6, health: -2 }

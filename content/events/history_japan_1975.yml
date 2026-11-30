@@ -1,0 +1,583 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Draft cards for the Japan fact brief japan/1975-2000, with its defining card (the bank failures of 1997-98).
+#
+# Why the bank failures and not the Kobe earthquake or the sarin attack: the quake and the attack struck one region or
+# one morning, while the failures of Hokkaido Takushoku Bank and Yamaichi Securities (November 1997) and the Long-Term
+# Credit Bank (1998) closed the story the whole period tells (the land and share boom, the burst of 1990-92, the lost
+# decade) and reached every Life, in wages, loans, savings and first jobs. The quake and the attack stay as ordinary
+# cards. This file: politics, industry, work and the bubble. The rest of the period is in history_japan_1975_w6.yml.
+
+# Politics and industry before the bubble
+
+- id: hist_jp_1975_lockheed
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Tiền hối lộ từ hãng máy bay"
+  text: "Mùa xuân 1976, báo chí đồng loạt đưa tin: điều trần ở Thượng viện Mỹ cho thấy hãng chế tạo máy bay Lockheed đã đưa hối lộ cho quan chức và chính trị gia Nhật. Tháng Bảy, cựu thủ tướng Tanaka Kakuei bị bắt. Ở quán rượu đầu ngõ, người ta tranh cãi đến khuya."
+  when: 'year >= 1976 && year <= 1977 && age >= 16 && age <= 80 && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: argue
+      label: "Lên tiếng cùng mọi người trong quán"
+      outcomes:
+        - weight: 1
+          text: "Bạn góp vài câu giận dữ, rồi nghe ông chủ quán thở dài rằng bầu cử xong đâu lại vào đấy. Về nhà, bạn vẫn thấy bứt rứt."
+          effects: { relations: 2, happiness: -1 }
+    - id: quiet
+      label: "Uống xong ly rượu, lặng lẽ ra về"
+      outcomes:
+        - weight: 1
+          text: "Bạn không muốn bàn chuyện chính trị. Đêm đó ngủ yên, mà sáng hôm sau trang nhất vẫn chưa hết tên người này đến tên người khác."
+          effects: { happiness: 1 }
+
+- id: hist_jp_1975_tanaka_verdict
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Bản án bốn năm"
+  text: "Tháng Mười 1983, tòa án quận Tokyo tuyên Tanaka Kakuei bốn năm tù trong vụ Lockheed. Ông kháng cáo ngay và vẫn ngồi trong Quốc hội, vẫn là người có tiếng nói nặng nhất trong đảng cầm quyền."
+  when: 'year == 1983 && age >= 18 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cả xóm bàn tán nhưng chẳng ai ngạc nhiên. Một cụ già nói: ở nước mình, tòa kết án rồi mà ghế vẫn còn nguyên."
+      effects: { knowledge: 1, happiness: -1 }
+
+- id: hist_jp_1975_narita_farm
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [village, day]
+  title: "Ruộng ở Sanrizuka"
+  text: "Sân bay mới của Tokyo ở Narita khai trương tháng Năm 1978, nhưng chỉ có một đường băng, vì nhiều chủ ruộng ở Sanrizuka nhất quyết không bán đất. Máy bay gầm trên đầu, cảnh sát vẫn đứng gác ở bờ ruộng. Một người ở xóm bên đến hỏi bạn muốn đứng về phía nào."
+  when: 'year >= 1976 && year <= 1980 && age >= 22 && age <= 70 && residence == "rural" && occupation in ["rice_farmer", "field_worker", "farmhand", "market_gardener"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: hold
+      label: "Giữ ruộng, ký tên vào đơn phản đối"
+      outcomes:
+        - weight: 1
+          text: "Bạn ký tên, rồi ra ruộng như mọi ngày. Tiếng máy bay làm bầy gà giật mình, nhưng thửa đất vẫn là của bạn."
+          effects: { relations: 2, renown: 1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Cảnh sát ghi tên bạn vào sổ. Mấy tháng liền, người lạ qua lại hỏi han khiến cả nhà bất an."
+          effects: { heat: 2, happiness: -2 }
+    - id: sell
+      label: "Nhận tiền bồi thường, bán bớt đất"
+      outcomes:
+        - weight: 1
+          text: "Món tiền không nhỏ, đủ sửa nhà và mua máy cấy mới. Có người trong xóm không còn chào bạn."
+          effects: { money: 0.5, relations: -2 }
+
+- id: hist_jp_1975_trade_friction
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, market_stall]
+  title: "Xe hơi xuất sang Mỹ"
+  text: "Xe, thép và đồ điện của Nhật bán chạy khắp nơi, đến mức Mỹ và châu Âu kêu ca về cán cân thương mại. Từ năm 1981, Nhật chấp nhận hạn chế 'tự nguyện' số xe xuất sang Mỹ. Ở xưởng, tổ trưởng báo sẽ giảm giờ tăng ca."
+  when: 'year >= 1981 && year <= 1984 && age >= 18 && age <= 60 && occupation in ["line_worker", "mechanic", "welder", "mill_worker"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: sidejob
+      label: "Kiếm thêm việc làm đêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận thêm ca đêm ở xưởng sửa xe gần nhà. Tiền đủ bù, nhưng sáng nào đứng ở dây chuyền cũng ngáp dài."
+          effects: { money: 0.2, health: -1 }
+          skills: { craft: 1 }
+    - id: accept
+      label: "Chịu lương giảm, cắt bớt chi tiêu"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà thắt lưng buộc bụng một mùa. Công ty vẫn giữ nguyên chỗ làm cho bạn, và điều ấy đáng giá hơn mấy đồng tăng ca."
+          effects: { money: -0.1, relations: 1 }
+
+- id: hist_jp_1975_walkman
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Máy nghe nhạc nhỏ xíu"
+  text: "Từ năm 1979, đám bạn đã đeo máy nghe nhạc Walkman đi khắp phố, tai nghe cắm chặt. Giá nó bằng cả tháng tiền tiêu vặt, nhưng ai có rồi đều khoe không ngớt."
+  when: 'year >= 1979 && year <= 1985 && age >= 12 && age <= 30 && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: buy
+      label: "Dành dụm mua một chiếc"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhịn quà vặt mấy tháng mới đủ tiền. Chiều đi về, nhạc chảy vào tai, con đường quen bỗng đẹp lạ."
+          effects: { money: -0.2, happiness: 3 }
+    - id: borrow
+      label: "Mượn của bạn nghe thử"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe được nửa bài thì bạn đòi lại. Từ đó bạn còn thèm nhiều hơn trước."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_jp_1975_famicom
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Máy chơi điện tử Famicom"
+  text: "Tháng Bảy 1983, hãng Nintendo bán chiếc máy chơi điện tử Famicom. Chẳng mấy chốc, nhà nào có trẻ con cũng đòi mua, và mỗi chiều cả đám kéo sang nhà đứa nào có máy."
+  when: 'year >= 1983 && year <= 1990 && age >= 6 && age <= 17 && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: share
+      label: "Rủ cả đám sang chơi chung"
+      outcomes:
+        - weight: 1
+          text: "Cả đám xếp hàng chờ lượt, la hét mỗi lần có người qua ải. Bạn thấy buổi chiều bỗng đông vui hẳn."
+          effects: { relations: 3, happiness: 2 }
+    - id: homework
+      label: "Chơi một lượt rồi về làm bài"
+      outcomes:
+        - weight: 1
+          text: "Bạn chơi hết một lượt rồi ra về. Bài vở xong sớm, người lớn trong nhà khen bạn biết điều."
+          effects: { knowledge: 1, happiness: 1 }
+
+- id: hist_jp_1975_boat_refugees
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [village, rain]
+  title: "Người vượt biển lên bờ"
+  text: "Từ sau tháng Tư 1975, có những chiếc thuyền nhỏ chở người Việt vượt biển tấp vào bờ Nhật. Tháng Tư 1978, chính phủ quyết định cho một số người tị nạn Đông Dương định cư. Trong vùng bạn, một nhóm tình nguyện đang tìm người dạy tiếng Nhật cho họ."
+  when: 'year >= 1978 && year <= 1985 && age >= 18 && age <= 70 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: teach
+      label: "Đến dạy tiếng Nhật buổi tối"
+      outcomes:
+        - weight: 1
+          text: "Mỗi tuần hai buổi, bạn dạy họ đọc bảng giá ở chợ và tên các món ăn. Cuối khóa, một người tặng bạn gói trà họ mang theo từ quê."
+          effects: { relations: 3, happiness: 2 }
+          deeds: [service]
+    - id: donate
+      label: "Chỉ gửi quần áo và chăn cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gom chăn áo gửi cho nhóm tình nguyện. Chuyện xong rồi bạn cũng chẳng gặp ai trong số họ."
+          effects: { money: -0.05, relations: 1 }
+          deeds: [charity]
+    - id: ignore
+      label: "Không dính vào, vì chuyện không phải của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay đi. Hàng xóm bàn tán vài hôm rồi cũng quên."
+          effects: { happiness: -1 }
+
+- id: hist_jp_1975_fingerprint
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Lăn dấu vân tay ở văn phòng phường"
+  text: "Người gốc Triều Tiên sinh ra và lớn lên ở Nhật vẫn phải lăn dấu vân tay ở văn phòng phường mỗi lần làm thẻ cư trú, như thể bạn là kẻ lạ. Nhiều người đã phản đối từ lâu, và phong trào ấy ngày càng đông."
+  when: 'year >= 1980 && year <= 1992 && age >= 14 && age <= 70 && standing == "persecuted" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: refuse
+      label: "Từ chối, đứng cùng những người phản đối"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng chung hàng với những người cùng cảnh. Văn phòng phường làm khó nhiều lần, nhưng bạn nhận ra mình không đơn độc."
+          effects: { relations: 2, renown: 1, heat: 2 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị gọi lên nhiều lần, giấy tờ cũng chậm hàng tháng. Cả nhà lo lắng mãi."
+          effects: { heat: 3, happiness: -2 }
+    - id: comply
+      label: "Lăn tay cho xong, tránh rắc rối"
+      outcomes:
+        - weight: 1
+          text: "Chuyện qua nhanh, mà mực đen trên đầu ngón tay như vẫn dính suốt ngày hôm ấy."
+          effects: { happiness: -2 }
+
+- id: hist_jp_1975_nationality_act
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Luật quốc tịch sửa đổi"
+  text: "Từ tháng Giêng 1985, luật quốc tịch mới cho phép đứa trẻ có mẹ là người Nhật cũng mang quốc tịch Nhật, không chỉ khi cha là người Nhật. Trong xóm có nhà mừng thầm, vì con họ không còn bị coi là người ngoài."
+  when: 'year >= 1984 && year <= 1986 && age >= 18 && age <= 60 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe chuyện ấy trong bữa cơm của hàng xóm và hiểu rằng một dòng luật cũng đổi được cả tương lai một đứa trẻ."
+      effects: { knowledge: 1 }
+
+- id: hist_jp_1975_eeo_law
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Đạo luật bình đẳng việc làm"
+  text: "Luật bình đẳng cơ hội việc làm có hiệu lực từ tháng Tư 1986, nhưng chế tài rất nhẹ. Các công ty chia nhân viên thành hai ngạch: ngạch 'sự nghiệp' đi công tác, luân chuyển và thăng chức, ngạch 'tổng hợp' làm việc văn phòng cố định. Đợt tuyển năm nay, phần lớn phụ nữ được xếp vào ngạch thứ hai."
+  when: 'year >= 1986 && year <= 1990 && age >= 20 && age <= 28 && sex == "female" && !in_school && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: career
+      label: "Xin vào ngạch sự nghiệp"
+      outcomes:
+        - weight: 1
+          text: "Bạn được nhận, nhưng ngày nào cũng phải sánh vai đồng nghiệp nam về giờ giấc và đi công tác. Mọi ánh mắt đều dõi theo bạn."
+          effects: { renown: 1, health: -1, money: 0.2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Họ đưa bạn vào ngạch sự nghiệp, nhưng tiệc tùng ngoài giờ, đi tiếp khách và những lời bóng gió làm bạn kiệt sức."
+          effects: { happiness: -3, health: -1 }
+    - id: general
+      label: "Nhận ngạch tổng hợp cho yên ổn"
+      outcomes:
+        - weight: 1
+          text: "Giờ giấc đều đặn, chiều nào cũng về đúng giờ. Lương và đường lên chức thì chậm hơn những người vào cùng một đợt."
+          effects: { happiness: 1, money: 0.05 }
+
+- id: hist_jp_1975_tea_serving
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Tách trà cho cả phòng"
+  text: "Mỗi sáng, các nữ nhân viên ngạch văn phòng được giao pha trà cho cả phòng, chiều lại dọn tách. Việc nhỏ, nhưng không ai ghi nó vào bản mô tả công việc, cũng chẳng ai tính nó vào giờ làm."
+  when: 'year >= 1987 && year <= 1996 && age >= 20 && age <= 35 && sex == "female" && occupation in ["civil_office", "bookkeeper", "administrator", "postal_clerk"] && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: ask
+      label: "Đề nghị luân phiên cả nam lẫn nữ"
+      outcomes:
+        - weight: 1
+          text: "Vài người nam ngượng ngùng pha thử, trà đắng chát. Sếp cười xòa, nhưng từ đó lịch luân phiên cũng được dán lên tường."
+          effects: { renown: 1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Trưởng phòng nhướng mày, nhận xét bạn 'khó tính'. Mấy tháng sau, bạn thấy tên mình thường bị bỏ ngoài danh sách đi tập huấn."
+          effects: { happiness: -2, renown: -1 }
+    - id: continue
+      label: "Cứ pha như mọi người vẫn làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn pha trà, mỉm cười, giữ hòa khí. Cũng có người biết ơn thật lòng, chỉ là chẳng ai nói ra."
+          effects: { relations: 1 }
+
+- id: hist_jp_1975_jnr_split
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Đường sắt quốc gia chia nhỏ"
+  text: "Ngày 1 tháng Tư 1987, công ty đường sắt quốc gia JNR, nợ chồng chất, bị chia thành sáu công ty vận tải hành khách JR theo vùng và một công ty chuyên chở hàng. Khoảng hai mươi nghìn nhân viên không được nhận sang công ty mới và bị chuyển vào một cơ quan tạm thời."
+  when: 'year == 1987 && age >= 22 && age <= 58 && occupation in ["rail_worker", "mechanic", "electrician"] && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: transfer
+      label: "Nộp đơn sang công ty JR mới"
+      outcomes:
+        - weight: 1
+          text: "Bạn được nhận vào công ty mới, mặc đồng phục khác và dự những cuộc họp nói nhiều về 'khách hàng'. Một số đồng nghiệp cũ đã không có chỗ."
+          effects: { money: 0.1, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Đơn của bạn không được chọn, bạn bị chuyển vào cơ quan tạm thời, hưởng lương cũ mà chẳng có việc gì làm cả ngày."
+          effects: { money: -0.2, happiness: -3 }
+    - id: other_job
+      label: "Tự tìm việc ở nơi khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp đơn vào một xưởng bảo trì máy ở thành phố bên. Tiền ít hơn, bù lại bạn không còn lo bị điều đi khắp nơi."
+          effects: { money: -0.1, happiness: 1 }
+          skills: { craft: 1 }
+
+- id: hist_jp_1975_plaza_accord
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Đồng yên tăng giá"
+  text: "Sau hiệp ước Plaza tháng Chín 1985, đồng yên tăng từ khoảng 240 lên 120 yên đổi một đô la trong ba năm. Hàng xuất khẩu đắt vọt lên, đơn đặt hàng sụt, và xưởng nhỏ nơi bạn làm bắt đầu bàn chuyện cắt giờ."
+  when: 'year >= 1986 && year <= 1988 && age >= 20 && age <= 60 && occupation in ["line_worker", "welder", "mill_worker", "mechanic", "seamstress_workshop"] && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: stay
+      label: "Ở lại, chịu giảm giờ làm"
+      outcomes:
+        - weight: 1
+          text: "Chủ xưởng giữ cả bạn lẫn đồng nghiệp, chỉ giảm giờ. Đầu năm sau, đơn hàng trong nước bắt đầu đông trở lại."
+          effects: { money: -0.15, relations: 1 }
+    - id: leave
+      label: "Sang làm cho một xưởng bán hàng trong nước"
+      outcomes:
+        - weight: 1
+          text: "Nơi mới ít đơn xuất khẩu nên đỡ lo hơn. Lương thấp hơn mức cũ một chút, bù lại bạn yên tâm."
+          effects: { money: -0.05, happiness: 1 }
+
+- id: hist_jp_1975_cheap_credit
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, ledger]
+  title: "Ngân hàng tự tìm đến nhà"
+  text: "Lãi suất thấp kỷ lục suốt từ năm 1987, và ngân hàng chủ động đến tận nhà những người có đất để mời vay. Đất ở đâu cũng lên giá, ai cũng tin rằng đất không bao giờ xuống."
+  when: 'year >= 1987 && year <= 1990 && age >= 30 && age <= 65 && wealth >= 40 && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: borrow
+      label: "Vay thế chấp để mua thêm đất"
+      outcomes:
+        - weight: 3
+          text: "Chỉ nửa năm sau, giá đất đã tăng gần một nửa. Bạn tự nhủ mình khôn khéo, tiệc cuối năm ai cũng nâng ly chúc bạn."
+          effects: { money: 0.8, happiness: 2 }
+        - weight: 2
+          bad: true
+          text: "Bạn mua đúng đỉnh, ngay trước khi giá quay đầu. Khoản nợ vẫn còn đó, mảnh đất mỗi năm một rẻ đi."
+          effects: { money: -0.8, happiness: -4 }
+    - id: decline
+      label: "Từ chối, giữ tiền gửi như cũ"
+      outcomes:
+        - weight: 1
+          text: "Anh nhân viên ngân hàng cười gượng rồi đi. Hàng xóm sắm nhà lớn, còn bạn thì ngủ ngon."
+          effects: { money: 0.1, happiness: 1 }
+
+- id: hist_jp_1975_golf_membership
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, ledger]
+  title: "Thẻ hội viên sân golf"
+  text: "Thẻ hội viên sân golf đổi chủ như cổ phiếu, giá tăng theo từng tháng. Một người quen mời bạn góp vốn mua chung một thẻ, bảo rằng chỉ cần giữ nửa năm là bán lãi gấp đôi."
+  when: 'year >= 1988 && year <= 1990 && age >= 30 && age <= 65 && wealth >= 40 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: buy
+      label: "Góp tiền mua chung"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn góp vốn đúng lúc giá lên đỉnh. Chỉ hai năm sau, tấm thẻ chỉ còn giá bằng một phần ba."
+          effects: { money: -0.5, happiness: -3 }
+        - weight: 1
+          text: "Bạn kịp bán thẻ lại trước đợt xuống giá, lời đủ mua cái máy giặt mới."
+          effects: { money: 0.3 }
+    - id: pass
+      label: "Từ chối, không đụng đến"
+      outcomes:
+        - weight: 1
+          text: "Người quen ấy bĩu môi, bảo bạn nhát. Về sau chính anh ta cũng lặng lẽ bán lỗ."
+          effects: { relations: -1, happiness: 1 }
+
+- id: hist_jp_1975_disco_night
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, night]
+  title: "Đêm vũ trường"
+  text: "Cuối thập niên tám mươi, vũ trường ở các thành phố lớn đông nghẹt, taxi thì khó gọi vì ai cũng rộng tay trả gấp đôi, gấp ba. Nhóm bạn rủ bạn đi tiệc thâu đêm."
+  when: 'year >= 1988 && year <= 1991 && age >= 19 && age <= 32 && residence == "urban" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: go
+      label: "Đi cùng nhóm đến sáng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhảy đến rã chân, tiêu tiền dễ như cho đi. Sáng ra, ví nhẹ hẳn mà nụ cười vẫn còn trên môi."
+          effects: { money: -0.2, happiness: 3, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Đêm vui kéo dài, sáng ra bạn lỡ mất buổi họp đầu tuần ở công ty. Trưởng nhóm nhìn bạn rất lâu."
+          effects: { money: -0.2, happiness: 1, renown: -1 }
+    - id: home
+      label: "Về nhà ngủ sớm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nằm nghe tiếng nhạc vọng xa. Sáng mai bạn dậy sớm làm việc, trong ví vẫn còn đủ tiền."
+          effects: { money: 0.05 }
+
+- id: hist_jp_1975_new_hire_perks
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, desk]
+  title: "Công ty đi săn tân cử nhân"
+  text: "Năm nay, công ty nào cũng tranh nhau tuyển người mới tốt nghiệp. Họ mời cơm, đưa đi suối nước nóng, thậm chí giữ chân ứng viên cả tháng để đối thủ không kịp gặp. Bạn nhận cùng lúc ba lời mời."
+  when: 'year >= 1988 && year <= 1991 && age >= 21 && age <= 24 && !in_school && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: big
+      label: "Chọn công ty lớn, lương cao"
+      outcomes:
+        - weight: 1
+          text: "Bạn ký hợp đồng, nhận khoản thưởng đầu tiên trong đời. Giấy tờ ghi giờ làm ngắn gọn, nhưng thực tế chẳng ai về trước chín giờ tối."
+          effects: { money: 0.4, happiness: 1, health: -1 }
+    - id: small
+      label: "Chọn xưởng nhỏ gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Lương thấp hơn nhiều, nhưng bạn tan làm lúc sáu giờ và biết tên từng người trong xưởng."
+          effects: { money: 0.1, happiness: 2, relations: 2 }
+
+- id: hist_jp_1975_showa_end
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Thời đại Chiêu Hòa khép lại"
+  text: "Thiên hoàng Chiêu Hòa mất ngày 7 tháng Giêng 1989, sau một thời gian dài bệnh nặng. Hôm sau, niên hiệu mới Bình Thành bắt đầu. Nhiều lễ hội bị hủy, biển quảng cáo tắt đèn, cả nước lặng đi vì 'tự kiềm chế'."
+  when: 'year == 1989 && age >= 8 && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: mourn
+      label: "Đến cổng cung điện ký sổ tang"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp hàng cùng hàng nghìn người trong gió lạnh. Có cụ già đứng trước bạn chắp tay thật lâu, lẩm bẩm một câu mà bạn không nghe rõ."
+          effects: { devotion: 1, happiness: -1, renown: 1 }
+    - id: normal
+      label: "Làm việc như thường ngày"
+      outcomes:
+        - weight: 1
+          text: "Cửa hàng tắt bớt đèn trang trí, bạn vẫn đi làm, trong lòng thấy một thời đã qua mà chưa biết nói với ai."
+          effects: { knowledge: 1 }
+
+- id: hist_jp_1975_consumption_tax
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, market_stall]
+  title: "Thuế tiêu thụ ba phần trăm"
+  text: "Ngày 1 tháng Tư 1989, thuế tiêu thụ lần đầu có hiệu lực, 3 phần trăm trên mọi món hàng. Sau vụ bê bối Recruit, người dân giận dữ vì chính phủ vừa bị chê tham nhũng lại vừa đòi thêm tiền. Cửa hàng của bạn phải quyết định ghi giá thế nào."
+  when: 'year == 1989 && age >= 22 && age <= 70 && occupation in ["shop_assistant", "innkeeper", "cook", "tailor", "market_gardener", "wholesale_trade"] && polity == "state_of_japan"'
+  weight: 11
+  once: true
+  choices:
+    - id: pass_on
+      label: "Cộng thuế vào giá, ghi rõ trên hóa đơn"
+      outcomes:
+        - weight: 1
+          text: "Khách càu nhàu một tuần rồi quen. Bạn học cách tách thuế trên sổ sách, một việc chưa ai từng bắt bạn phải làm."
+          effects: { money: 0.1, knowledge: 1 }
+    - id: absorb
+      label: "Tự chịu, giữ nguyên giá"
+      outcomes:
+        - weight: 1
+          text: "Khách quen mừng ra mặt, còn bạn cuối tháng ngồi tính sổ lại thấy lời mỏng hẳn đi."
+          effects: { money: -0.2, relations: 2 }
+
+- id: hist_jp_1975_recruit_scandal
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, envelope]
+  title: "Cổ phiếu cho chính trị gia"
+  text: "Từ năm 1988 sang 1989, báo chí vạch ra việc công ty Recruit đã chia cổ phiếu chưa niêm yết cho chính trị gia và quan chức. Đường phố có biểu tình nhỏ, và người ta gọi thẳng tên những ghế sắp phải bỏ."
+  when: 'year >= 1988 && year <= 1989 && age >= 20 && age <= 75 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc đi đọc lại cột báo trên tàu điện. Lần này bạn thấy giận hơn là chán, và nhớ lâu hơn cả những vụ năm trước."
+      effects: { knowledge: 1, happiness: -1 }
+
+- id: hist_jp_1975_nikkei_peak
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, ledger]
+  title: "Cổ phiếu xuống dốc"
+  text: "Chỉ số Nikkei chạm đỉnh 38.915 điểm ngày 29 tháng Chạp 1989. Đầu năm 1990, giá bắt đầu tụt, tháng này nối tháng khác. Bạn đang giữ số cổ phiếu mua lúc giá còn đang lên."
+  when: 'year >= 1990 && year <= 1992 && age >= 25 && age <= 75 && wealth >= 30 && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: sell
+      label: "Bán ngay, chịu lỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán khi giá còn cao hơn đáy một chút. Mất tiền, nhưng may còn giữ được phần lớn vốn."
+          effects: { money: -0.3, happiness: -1 }
+    - id: hold
+      label: "Giữ lại, chờ giá lên"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Giá còn xuống nữa, rồi xuống nữa. Hai năm sau, Nikkei mất hơn nửa giá trị, và bạn mới hiểu chữ 'chờ' dài đến đâu."
+          effects: { money: -0.7, happiness: -4 }
+
+- id: hist_jp_1975_land_underwater
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, ledger]
+  title: "Căn nhà nặng hơn giá của nó"
+  text: "Giá đất ở các thành phố lớn tụt liên tục từ đầu thập niên chín mươi. Khoản vay mua nhà của bạn bây giờ lớn hơn cả giá căn nhà. Ngân hàng vẫn gửi giấy nhắc nợ đều đặn mỗi tháng."
+  when: 'year >= 1992 && year <= 1998 && age >= 30 && age <= 65 && wealth >= 40 && residence == "urban" && polity == "state_of_japan"'
+  weight: 10
+  once: true
+  choices:
+    - id: keep_paying
+      label: "Cắn răng trả nợ đều"
+      outcomes:
+        - weight: 1
+          text: "Mỗi tháng, tiền lương đi thẳng sang ngân hàng. Cả nhà bỏ hẳn những chuyến du lịch năm xưa."
+          effects: { money: -0.2, happiness: -2 }
+    - id: sell
+      label: "Bán căn nhà, chịu lỗ và thuê chỗ khác"
+      outcomes:
+        - weight: 1
+          text: "Phần còn nợ vẫn theo bạn nhiều năm, nhưng tiếng ngân hàng nhắc nợ hằng tháng cuối cùng cũng thưa dần."
+          effects: { money: -0.4, happiness: 1 }
+
+# The defining card
+
+- id: major_jp_1975_bank_failures
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  salience: major
+  once: true
+  scene: [city, ledger]
+  title: "Ngân hàng đóng cửa"
+  text: "Tháng Mười Một 1997, Ngân hàng Hokkaido Takushoku rồi công ty chứng khoán Yamaichi lần lượt sụp đổ, kéo theo nhiều ngân hàng khác. Những khoản vay xấu từ thời bong bóng đất đai đã đè lên sổ sách suốt gần mười năm. Trước quầy giao dịch, người ta xếp hàng rút tiền; ở xưởng nhỏ, chủ xưởng không biết tháng sau còn vay được không."
+  when: 'year == 1997 && age >= 16 && polity == "state_of_japan"'
+  weight: 1
+  choices:
+    - id: withdraw
+      label: "Rút tiền tiết kiệm, cất ở nhà"
+      outcomes:
+        - weight: 3
+          text: "Bạn xếp hàng nửa buổi để rút tiền, tay ôm xấp tiền mà không dám đi xa. Tiền không mất, nhưng cả nhà mất ngủ mấy đêm vì sợ trộm."
+          effects: { happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Bạn rút xong mới biết ngân hàng mình gửi vẫn vững. Mất nửa ngày công, mất cả khoản lãi, mà nỗi lo cũng chẳng nguôi."
+          effects: { money: -0.2, happiness: -3 }
+    - id: wait
+      label: "Giữ nguyên, tin vào bảo hiểm tiền gửi"
+      outcomes:
+        - weight: 3
+          text: "Chính phủ bơm tiền cứu các ngân hàng lớn nên khoản gửi của bạn không mất. Nhưng năm sau việc làm hiếm đi và lương không tăng."
+          effects: { money: -0.1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Bạn gửi tiền ở một ngân hàng nhỏ đang lung lay. Lúc ngân hàng ấy đóng cửa, bạn mất một phần khoản tiết kiệm."
+          effects: { money: -0.5, happiness: -4 }
+    - id: help_shop
+      label: "Giúp tiệm quen xoay xở sau khi bị cắt khoản vay"
+      when: "age >= 22"
+      outcomes:
+        - weight: 3
+          text: "Bạn gom hóa đơn, tìm khách mới giúp tiệm quen xoay vòng. Cả hai cùng thở phào khi hết quý khó khăn."
+          effects: { relations: 3, money: -0.1, renown: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Dù cố gắng đến đâu, tiệm vẫn đóng cửa trước Tết. Bạn đứng nhìn tấm rèm cửa hạ xuống mà không biết làm gì hơn."
+          effects: { happiness: -3, relations: 1 }

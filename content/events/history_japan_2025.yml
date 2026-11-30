@@ -1,0 +1,1097 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Japan, 2025–2075: everyday lives in a plausible future, grounded in today's official projections and plans
+# (content/briefs/japan/2025-2075.yml). The cards neither decide nor contradict a World Line scenario
+# (content/future/scenarios.yml): a heat card is one hot summer, not a verdict on the climate; no card says an
+# earthquake, a war or a crash has happened.
+# The defining card (hist_jp_2025_major_under_100m, in history_japan_2025_w6.yml) is the population falling below
+# 100 million, which the IPSS medium projection puts around 2056. It is picked over the great Nankai Trough
+# earthquake because the earthquake is a probability (about 80 percent in 30 years), not a date: a defining card
+# every Life meets once would turn a risk into a certainty and clash with the mortality of the World Line scenarios.
+# The quake appears only as preparation (advisory, drill, emergency bag, wooden districts), never as a disaster
+# that has struck.
+# All drafts.
+
+- id: hist_jp_2025_truong_sap_nhap
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, spring]
+  title: "Trường sáp nhập"
+  text: "Cả huyện chỉ còn lại một trường tiểu học. Sáng đầu năm học, xe buýt của trường đón bạn từ đầu làng, đi gần nửa tiếng mới tới cổng."
+  when: 'year >= 2026 && year <= 2050 && age >= 6 && age <= 12 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Trên xe bạn ngồi cạnh một bạn nhỏ ở làng bên. Hai đứa chia nhau cái bánh gạo, đến cuối kỳ thành bạn thân."
+      effects: { relations: 2, happiness: 1 }
+
+- id: hist_jp_2025_le_tot_nghiep_cuoi
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, spring]
+  title: "Lễ tốt nghiệp cuối cùng"
+  text: "Trường làng sắp đóng cửa vì chẳng còn học sinh nhập học. Lễ tốt nghiệp năm nay có cả dân làng đến dự, các cụ ngồi kín dãy ghế phía sau."
+  when: 'year >= 2026 && year <= 2055 && age >= 10 && age <= 80 && polity == "state_of_japan" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: help
+      label: "Ở lại dọn dẹp, giúp tháo bảng tên trường"
+      outcomes:
+        - weight: 1
+          text: "Bạn cùng mọi người gỡ tấm biển gỗ cũ, các cụ lau từng chữ rồi mới cất đi. Ai cũng lặng đi một lúc."
+          effects: { relations: 2, happiness: -1 }
+          deeds: [service]
+    - id: keep
+      label: "Xin giữ lại một cái ghế học trò làm kỷ niệm"
+      outcomes:
+        - weight: 1
+          text: "Cô hiệu trưởng gật đầu. Chiếc ghế nhỏ nằm trong góc nhà bạn, bụi phủ mỏng mà không ai nỡ vứt."
+          effects: { happiness: 1 }
+
+- id: hist_jp_2025_sap_nhap_thi_tran
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, day]
+  title: "Hai thị trấn thành một"
+  text: "Thị trấn bạn sắp nhập với thị trấn bên cạnh vì dân số teo dần, không đủ người đóng thuế để giữ hai ủy ban. Tờ thông báo dán ngoài hội quán, ai đi qua cũng dừng lại đọc."
+  when: 'year >= 2026 && year <= 2055 && age >= 20 && age <= 85 && polity == "state_of_japan" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: meeting
+      label: "Đến buổi họp lấy ý kiến dân"
+      outcomes:
+        - weight: 2
+          text: "Bạn xin giữ lại quầy tiếp dân ở chỗ cũ. Cuộc họp dài nhưng cuối cùng quầy ấy vẫn mở hai ngày mỗi tuần."
+          effects: { relations: 2, renown: 1, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Buổi họp ồn ào, chẳng ai nghe ai. Bạn ra về mệt lả mà chuyện chẳng đổi."
+          effects: { happiness: -2 }
+    - id: shrug
+      label: "Mặc kệ, tên thị trấn có đổi cũng vậy"
+      outcomes:
+        - weight: 1
+          text: "Vài tháng sau bạn phải đi xe xa hơn mới tới ủy ban làm giấy tờ. Bạn chỉ thở dài."
+          effects: { happiness: -1 }
+
+- id: hist_jp_2025_nha_trong_ben_canh
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, day]
+  title: "Căn nhà bỏ trống bên cạnh"
+  text: "Nhà bên cạnh không còn ai ở từ khi cụ chủ vào viện dưỡng lão. Cỏ mọc ngập tới thềm, mái ngói sụt dần mà người thừa kế ở tận Tokyo chẳng về."
+  when: 'year >= 2026 && year <= 2070 && age >= 16 && age <= 85 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: mow
+      label: "Thỉnh thoảng sang phát cỏ giúp"
+      outcomes:
+        - weight: 1
+          text: "Bạn phát cỏ mỗi đầu mùa. Người thừa kế gửi quà cảm ơn, hai bên quen nhau dần qua thư."
+          effects: { relations: 2 }
+          deeds: [service]
+    - id: tell
+      label: "Báo với ủy ban để họ liên lạc chủ nhà"
+      outcomes:
+        - weight: 1
+          text: "Ủy ban gửi thư nhắc chủ nhà dọn dẹp. Vài tháng sau mái nhà được che lại, cỏ cũng bớt um tùm."
+          effects: { knowledge: 1 }
+
+- id: hist_jp_2025_mua_akiya
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, spring]
+  title: "Căn nhà cổ giá rẻ"
+  text: "Địa phương rao bán những căn nhà bỏ trống với giá chỉ bằng một chiếc xe cũ, kèm tiền hỗ trợ sửa chữa cho người từ nơi khác chuyển đến."
+  when: 'year >= 2026 && year <= 2065 && age >= 22 && age <= 60 && polity == "state_of_japan" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: buy
+      label: "Mua một căn, dọn về sống"
+      outcomes:
+        - weight: 2
+          text: "Căn nhà dột và ọp ẹp, bạn tự sửa dần từng gian. Hàng xóm cao tuổi mang rau sang chào, mùa đông có người nhóm lò cùng."
+          effects: { money: -0.15, happiness: 2, relations: 2, health: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Mái nhà mục hơn dự tính, tiền sửa vượt xa số hỗ trợ. Mùa đông đầu tiên bạn lạnh run."
+          effects: { money: -0.3, happiness: -2, health: -1 }
+    - id: look
+      label: "Đi xem thử nhưng giữ nguyên cuộc sống ở phố"
+      outcomes:
+        - weight: 1
+          text: "Bạn chụp ảnh gian bếp cũ rồi ra về. Mùi gỗ ẩm vẫn lẩn quẩn trong trí nhớ."
+          effects: { knowledge: 1 }
+
+- id: hist_jp_2025_nha_thua_ke
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, autumn]
+  title: "Căn nhà thừa kế"
+  text: "Ông bà để lại căn nhà ở quê. Giấy tờ thừa kế vẫn đứng tên người đã khuất, mái nhà xuống cấp, còn bạn thì sống xa."
+  when: 'year >= 2026 && year <= 2070 && age >= 35 && age <= 75 && polity == "state_of_japan" && residence == "urban"'
+  weight: 9
+  once: true
+  choices:
+    - id: sell
+      label: "Rao bán hoặc tặng lại cho địa phương"
+      outcomes:
+        - weight: 2
+          text: "Chẳng ai mua, cuối cùng địa phương nhận lại với giá rất thấp. Bạn nhẹ người dù lòng thoáng chạnh buồn."
+          effects: { money: 0.05, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Giấy tờ rắc rối, phí làm thủ tục ngốn hết số tiền bán được."
+          effects: { money: -0.05, happiness: -1 }
+    - id: keep
+      label: "Giữ lại làm nơi nghỉ cuối tuần"
+      outcomes:
+        - weight: 1
+          text: "Mỗi cuối tháng bạn về quét dọn, thắp nén hương. Thuế và tiền sửa chữa cứ lặng lẽ cộng dần."
+          effects: { money: -0.1, happiness: 1, relations: 1 }
+    - id: tear
+      label: "Phá dỡ cho đỡ phiền hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Máy xúc làm trong một ngày. Khoảnh đất trống đầy cỏ dại, bạn đứng nhìn rất lâu."
+          effects: { money: -0.2, happiness: -1 }
+
+- id: hist_jp_2025_tuyen_tau_dong_cua
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, day]
+  title: "Tuyến tàu sắp đóng cửa"
+  text: "Công ty đường sắt thông báo tuyến tàu địa phương mỗi ngày chỉ còn vài chuyến, lượng khách nhiều năm liền không đủ bù chi phí. Dân quanh ga họp nhau bàn chuyện giữ lại."
+  when: 'year >= 2026 && year <= 2055 && age >= 14 && age <= 85 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: ride
+      label: "Cùng cả khu đi tàu nhiều hơn để cứu tuyến"
+      outcomes:
+        - weight: 1
+          text: "Cả khu rủ nhau đi chợ bằng tàu mỗi cuối tuần. Tuyến chưa chắc giữ được, nhưng toa tàu rộn ràng hẳn lên."
+          effects: { relations: 2, happiness: 1, money: -0.03 }
+    - id: sign
+      label: "Ký đơn kiến nghị gửi chính quyền"
+      outcomes:
+        - weight: 1
+          text: "Bạn ký tên bên cạnh mấy trăm người. Câu trả lời đến chậm, chỉ hứa xem xét lại."
+          effects: { relations: 1, knowledge: 1 }
+    - id: accept
+      label: "Chấp nhận, đằng nào bạn cũng ít đi tàu"
+      outcomes:
+        - weight: 1
+          text: "Bạn quen đi xe riêng từ lâu nên chẳng thấy gì. Chỉ những người không biết lái xe mới lo."
+          effects: { happiness: -1 }
+
+- id: hist_jp_2025_chuyen_tau_cuoi
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, day, autumn]
+  title: "Chuyến tàu cuối của tuyến"
+  text: "Hôm nay tuyến tàu nhỏ chạy chuyến cuối trước khi đóng cửa. Nhân viên ga phát tấm vé kỷ niệm, mấy cụ già mặc áo đẹp đến chụp ảnh bên đầu máy."
+  when: 'year >= 2028 && year <= 2060 && age >= 8 && age <= 90 && polity == "state_of_japan" && residence == "rural"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn giữ tấm vé trong ví. Tiếng còi dài vang qua thung lũng, rồi sân ga im hẳn."
+      effects: { happiness: -1, relations: 1 }
+    - weight: 1
+      text: "Bạn đi trọn chuyến cuối cùng với một cụ già lần đầu đi tàu hồi còn nhỏ. Cụ kể đến tận ga cuối."
+      effects: { relations: 2, knowledge: 1 }
+
+- id: hist_jp_2025_xe_buyt_theo_goi
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, day]
+  title: "Xe buýt chỉ chạy khi có người gọi"
+  text: "Tuyến xe buýt cũ được thay bằng một chiếc xe nhỏ chỉ đến khi có người đặt trước. Các cụ ở làng lần đầu học cách đặt xe."
+  when: 'year >= 2026 && year <= 2060 && age >= 14 && age <= 90 && polity == "state_of_japan" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: teach
+      label: "Chỉ các cụ cách đặt xe"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi với từng cụ, viết số lên giấy dán cạnh cửa. Mấy hôm sau các cụ đi chợ đều đặn."
+          effects: { relations: 3, happiness: 1 }
+          deeds: [service]
+    - id: own
+      label: "Tự lo, đạp xe đi chợ cho tiện"
+      outcomes:
+        - weight: 1
+          text: "Bạn đạp xe qua con dốc dài. Về đến nhà mồ hôi ướt áo nhưng chân khỏe ra."
+          effects: { health: 1 }
+
+- id: hist_jp_2025_matsuri_thieu_nguoi
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, summer]
+  title: "Lễ hội thiếu người khiêng kiệu"
+  text: "Lễ hội mùa hè của đền làng thiếu người khiêng kiệu thần. Hội trưởng đứng ngoài sân đền, mắt đảo quanh đám đông tìm người trẻ."
+  when: 'year >= 2026 && year <= 2065 && age >= 16 && age <= 55 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: carry
+      label: "Xung phong khiêng kiệu"
+      outcomes:
+        - weight: 2
+          text: "Chiếc kiệu nặng trĩu vai, tiếng hò vang lên cả con đường. Xong lễ bạn ê ẩm nhưng được cả làng mời rượu."
+          effects: { relations: 3, happiness: 2, renown: 1, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bước hụt trên dốc, bạn trẹo chân phải nghỉ nhiều ngày."
+          effects: { health: -2, relations: 2 }
+    - id: watch
+      label: "Đứng xem, đi cổ vũ"
+      outcomes:
+        - weight: 1
+          text: "Kiệu được khiêng bởi một nhóm khách thành phố đến góp sức. Bạn cười nhìn họ đổ mồ hôi."
+          effects: { happiness: 1 }
+
+- id: hist_jp_2025_than_chu_hai_den
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, spring]
+  title: "Một thầy lo bảy ngôi đền"
+  text: "Vị thần chủ của ngôi đền làng nay phải trông thêm sáu ngôi đền khác cùng huyện, vì các nơi kia không còn ai nối nghiệp. Ông chỉ ghé mỗi dịp lễ lớn."
+  when: 'year >= 2026 && year <= 2060 && age >= 18 && age <= 85 && polity == "state_of_japan" && residence == "rural"'
+  weight: 7
+  once: true
+  choices:
+    - id: clean
+      label: "Cùng hàng xóm lo quét dọn sân đền ngày thường"
+      outcomes:
+        - weight: 1
+          text: "Mỗi sáng sớm vài người thay phiên quét lá. Ngôi đền vẫn sạch và còn thơm mùi nhang."
+          effects: { relations: 2, happiness: 1 }
+          deeds: [service]
+    - id: leave
+      label: "Để ông thầy lo, việc mình còn nhiều"
+      outcomes:
+        - weight: 1
+          text: "Đền vắng hơn, rêu bám bậc đá. Ít ai nhắc, chỉ thỉnh thoảng có người thở dài."
+          effects: { happiness: -1 }
+
+- id: hist_jp_2025_nguoi_cham_soc_nuoc_ngoai
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Người điều dưỡng đến từ xa"
+  text: "Viện dưỡng lão gần nhà bạn đón thêm mấy điều dưỡng người nước ngoài. Họ học tiếng Nhật ban đêm, ban ngày thay tã, đỡ các cụ và lắng nghe từng câu kể."
+  when: 'year >= 2026 && year <= 2065 && age >= 16 && age <= 90 && polity == "state_of_japan" && residence == "urban"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Một cụ bà bạn quen khen cô điều dưỡng người Việt nhẹ tay, nói cười đủ đầy. Bạn thấy người ấy cũng đang nhớ nhà."
+      effects: { relations: 1, knowledge: 1 }
+    - weight: 1
+      text: "Ngày đầu, một cụ ông cau mày vì không hiểu giọng lạ. Vài tuần sau cụ gọi cô bằng biệt danh thân mật."
+      effects: { relations: 2, happiness: 1 }
+
+- id: hist_jp_2025_hoc_tieng_nguoi_viet
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Vài câu tiếng Việt cho người đồng nghiệp"
+  text: "Đồng nghiệp mới của bạn là người Việt, làm việc ở dãy kệ bên cạnh. Chị kể nhớ bữa cơm nhà và tết của quê."
+  when: 'year >= 2027 && year <= 2070 && age >= 18 && age <= 65 && polity == "state_of_japan" && occupation != ""'
+  weight: 9
+  once: true
+  choices:
+    - id: learn
+      label: "Xin chị dạy vài câu tiếng Việt"
+      outcomes:
+        - weight: 2
+          text: "Bạn nói hỏng mấy dấu, chị cười nghiêng ngả. Từ đó hai người có chuyện để cười mỗi giờ nghỉ."
+          effects: { relations: 3, happiness: 2, knowledge: 1 }
+        - weight: 1
+          text: "Chị khen bạn phát âm tròn vành. Bạn mừng như đỗ kỳ thi."
+          effects: { relations: 2, happiness: 2 }
+    - id: formal
+      label: "Chỉ giao tiếp việc công cho gọn"
+      outcomes:
+        - weight: 1
+          text: "Hai người làm việc suôn sẻ. Chị vẫn lặng lẽ ăn cơm một mình ở góc phòng nghỉ."
+          effects: { happiness: -1 }
+
+- id: hist_jp_2025_thi_dieu_duong
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Kỳ thi điều dưỡng quốc gia"
+  text: "Kỳ thi điều dưỡng viên có chứng chỉ quốc gia diễn ra vào cuối mùa đông. Đề thi toàn chữ Hán chuyên ngành, ngay người Nhật cũng thấy khó."
+  when: 'year >= 2026 && year <= 2065 && age >= 20 && age <= 60 && polity == "state_of_japan" && occupation == "care_worker"'
+  weight: 9
+  once: true
+  choices:
+    - id: study
+      label: "Học thêm buổi tối, lập nhóm ôn cùng đồng nghiệp"
+      outcomes:
+        - weight: 2
+          text: "Bạn đỗ. Bậc lương nhích lên, trên tay áo cũng có thêm huy hiệu nhỏ."
+          effects: { knowledge: 2, money: 0.1, happiness: 2 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+        - weight: 1
+          bad: true
+          text: "Bạn trượt vài điểm. Đồng nghiệp động viên đợt sau thi lại."
+          effects: { happiness: -2, knowledge: 1 }
+    - id: skip
+      label: "Để năm sau, năm nay ca trực dày quá"
+      outcomes:
+        - weight: 1
+          text: "Bạn trực thêm vài đêm cho khoa, tiền công khá hơn nhưng lưng đau nhiều."
+          effects: { money: 0.05, health: -1 }
+
+- id: hist_jp_2025_robot_nang_nguoi
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Cánh tay máy nâng người bệnh"
+  text: "Viện dưỡng lão lắp thử bộ khung đeo ở lưng và chiếc xe nâng nhẹ để đỡ người già lên giường. Nhân viên bảo đã bớt đau lưng."
+  when: 'year >= 2028 && year <= 2070 && age >= 18 && age <= 65 && polity == "state_of_japan" && occupation == "care_worker"'
+  weight: 9
+  once: true
+  choices:
+    - id: use
+      label: "Dùng thử thiết bị mới"
+      outcomes:
+        - weight: 2
+          text: "Lúc đầu bạn vụng về, sau vài tuần thành quen. Cuối ca lưng bạn đỡ ê ẩm hẳn."
+          effects: { health: 2, knowledge: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: "Máy bị lỗi giữa chừng, bạn phải đỡ cụ bằng tay. Từ đó bạn dùng máy cẩn thận hơn."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: hand
+      label: "Vẫn làm bằng tay quen thuộc"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy tay mình chạm vào người cụ thân thiết hơn, nhưng mỗi đêm về lưng nhức nhối."
+          effects: { health: -2, relations: 1 }
+
+- id: hist_jp_2025_robot_tro_chuyen
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Chú robot nhỏ ở phòng sinh hoạt"
+  text: "Phòng sinh hoạt của viện dưỡng lão có thêm một chú robot nhỏ biết hát, nhắc uống thuốc và rủ các cụ tập thể dục."
+  when: 'year >= 2026 && year <= 2070 && age >= 16 && age <= 90 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: sit
+      label: "Ngồi cùng các cụ chơi với robot"
+      outcomes:
+        - weight: 2
+          text: "Một cụ bà đặt cho robot cái tên của đứa cháu đã mất. Bạn lặng lẽ nghe cụ kể chuyện cũ."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          text: "Các cụ cười vì robot hát lạc giọng. Cả phòng rôm rả hơn thường lệ."
+          effects: { happiness: 2, relations: 1 }
+    - id: doubt
+      label: "Nghi ngờ, cho rằng máy chẳng thay được người"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể ý đó với điều dưỡng. Cô gật đầu: robot giúp việc vặt, người vẫn cần người."
+          effects: { knowledge: 1 }
+
+- id: hist_jp_2025_nghi_viec_cham_soc
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Nghỉ việc để chăm người già"
+  text: "Người thân đã già yếu, không thể ở một mình. Viện dưỡng lão kín chỗ, người chăm tận nhà thì thiếu. Bạn đứng trước quyết định nghỉ làm."
+  when: 'year >= 2026 && year <= 2070 && age >= 40 && age <= 62 && polity == "state_of_japan" && occupation != ""'
+  weight: 9
+  once: true
+  choices:
+    - id: leave
+      label: "Xin nghỉ hẳn để chăm"
+      outcomes:
+        - weight: 1
+          text: "Thu nhập mất đi nhưng bạn có thời gian bên người thân. Những ngày dài và mệt, song có những buổi chiều rất bình yên."
+          effects: { money: -0.2, relations: 3, happiness: 1, health: -1 }
+          deeds: [service]
+    - id: leave_part
+      label: "Xin nghỉ phép dài, làm giờ ngắn"
+      outcomes:
+        - weight: 2
+          text: "Công ty cho giảm giờ. Bạn xoay xở giữa cơ quan và nhà, lương thấp đi một chút."
+          effects: { money: -0.07, relations: 2, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Đồng nghiệp bắt đầu than việc chất lên vai họ. Bạn thấy áy náy và mất sức."
+          effects: { relations: -1, health: -2, happiness: -1 }
+    - id: service
+      label: "Thuê dịch vụ chăm sóc tại nhà và vẫn đi làm"
+      outcomes:
+        - weight: 1
+          text: "Một nhân viên ghé nhà vài buổi mỗi tuần. Bạn đỡ lo nhưng mỗi tháng thêm một khoản chi."
+          effects: { money: -0.1, happiness: 1 }
+
+- id: hist_jp_2025_thang_tham_nguoi_song_mot_minh
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, night]
+  sensitive: true
+  title: "Cụ ông sống một mình"
+  text: "Căn hộ phía cuối hành lang có cụ ông sống một mình. Mấy hôm nay đèn không sáng, báo sữa chất trước cửa."
+  when: 'year >= 2026 && year <= 2070 && age >= 18 && age <= 85 && polity == "state_of_japan" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: knock
+      label: "Gõ cửa hỏi thăm"
+      outcomes:
+        - weight: 2
+          text: "Cụ mở cửa, bảo mình chỉ ngủ say vì cảm. Bạn mua giúp thuốc và cháo. Từ đó hai bên chào nhau mỗi sáng."
+          effects: { relations: 3, happiness: 2 }
+          deeds: [service]
+        - weight: 1
+          text: "Cụ không đáp. Bạn báo người quản lý, họ gọi người đến kiểm tra rồi đưa cụ đi viện kịp lúc."
+          effects: { relations: 2, happiness: 1, knowledge: 1 }
+          deeds: [service]
+    - id: report
+      label: "Báo cho người quản lý tòa nhà"
+      outcomes:
+        - weight: 1
+          text: "Người quản lý cảm ơn và lo liệu. Bạn không biết chuyện sau đó, chỉ thấy đèn sáng trở lại."
+          effects: { knowledge: 1 }
+
+- id: hist_jp_2025_chu_xuong_nguoi_thuc_tap
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Chế độ mới thay thế thực tập"
+  text: "Chế độ thực tập kỹ năng được thay bằng chế độ Việc làm Phát triển Nhân lực. Chủ xưởng hỏi bạn có nên giữ các bạn trẻ nước ngoài sau ba năm, khi họ được đổi chỗ làm."
+  when: 'year >= 2027 && year <= 2045 && age >= 24 && age <= 65 && polity == "state_of_japan" && occupation != ""'
+  weight: 9
+  once: true
+  choices:
+    - id: raise
+      label: "Đề nghị tăng lương để giữ họ"
+      outcomes:
+        - weight: 2
+          text: "Chủ xưởng đồng ý nâng một bậc lương và dạy thêm tay nghề. Người thợ trẻ ở lại, bạn thêm một cánh tay vững."
+          effects: { relations: 2, knowledge: 1, money: -0.03 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Chủ xưởng gạt đi vì tiền. Vài người giỏi nhất đổi sang xưởng khác lương cao hơn."
+          effects: { relations: -1, happiness: -1 }
+    - id: silent
+      label: "Không nói gì, việc của chủ"
+      outcomes:
+        - weight: 1
+          text: "Mọi chuyện diễn ra theo ý chủ. Bạn thấy người thợ trẻ lặng lẽ gói đồ trong ngày cuối."
+          effects: { happiness: -1 }
+
+- id: hist_jp_2025_doi_cho_lam
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Được phép đổi chỗ làm"
+  text: "Một người Việt làm cùng xưởng, đã qua năm đầu, nói đang cân nhắc chuyển sang xưởng khác cùng ngành. Chế độ mới cho phép, miễn đạt đủ trình độ tiếng Nhật."
+  when: 'year >= 2027 && year <= 2050 && age >= 18 && age <= 60 && polity == "state_of_japan" && occupation != ""'
+  weight: 9
+  once: true
+  choices:
+    - id: help
+      label: "Giúp ôn tiếng để đủ điều kiện"
+      outcomes:
+        - weight: 2
+          text: "Hai người học với nhau mỗi tối, bạn học thêm vài câu tiếng Việt. Anh ấy qua kỳ thi, chuyển sang nơi lương cao hơn, vẫn ghé thăm bạn."
+          effects: { relations: 3, knowledge: 1, happiness: 1 }
+          deeds: [service]
+    - id: warn
+      label: "Khuyên ở lại vì chỗ cũ đã quen"
+      outcomes:
+        - weight: 1
+          text: "Anh ấy chần chừ rồi ở lại thêm một năm. Không ai biết đó có phải lựa chọn đúng."
+          effects: { relations: 1 }
+
+- id: hist_jp_2025_lop_tieng_nhat_buoi_toi
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, night]
+  title: "Lớp tiếng Nhật buổi tối"
+  text: "Hội quán khu phố mở lớp tiếng Nhật cho công nhân nước ngoài, thiếu tình nguyện viên. Mỗi tuần hai buổi, từ bảy đến chín giờ."
+  when: 'year >= 2026 && year <= 2070 && age >= 18 && age <= 75 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: volunteer
+      label: "Xin làm tình nguyện viên"
+      outcomes:
+        - weight: 2
+          text: "Học viên đến đủ cả đêm, người từ Việt Nam, Nepal, Indonesia. Bạn học ngược lại cách họ nấu ăn và đón tết."
+          effects: { relations: 3, knowledge: 2, happiness: 2 }
+          deeds: [service]
+        - weight: 1
+          text: "Tuần đầu bạn lúng túng vì không biết giải thích ngữ pháp. Dần dần bạn học được cách dạy bằng tranh và điệu bộ."
+          effects: { knowledge: 2 }
+    - id: pass
+      label: "Gửi ít đồ dùng học rồi thôi"
+      outcomes:
+        - weight: 1
+          text: "Bạn quyên một thùng sách cũ cho lớp. Người phụ trách cảm ơn bằng một tấm thiệp tay."
+          effects: { relations: 1, money: -0.02 }
+          deeds: [charity]
+
+- id: hist_jp_2025_lao_dong_ky_nang_dac_dinh
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, summer]
+  title: "Người làm nông từ nước ngoài"
+  text: "Vườn bên cạnh nhận thêm lao động nước ngoài theo chế độ kỹ năng đặc định. Họ dậy từ bốn giờ sáng hái rau và không ngại nắng."
+  when: 'year >= 2026 && year <= 2065 && age >= 12 && age <= 80 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Ông chủ vườn khen họ chăm hơn cả mấy người trẻ làng. Mùa vụ nhờ vậy kịp, giá rau trong chợ cũng đỡ."
+      effects: { knowledge: 1, relations: 1 }
+    - weight: 1
+      text: "Có lời xì xào trong xóm vì họ ở chung một căn nhà cũ. Bạn đứng nghe mà lòng không yên."
+      effects: { happiness: -1 }
+
+- id: hist_jp_2025_robot_hai_dau
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, summer]
+  title: "Robot hái dâu"
+  text: "Nhà vườn bên cạnh thử chiếc robot nhỏ chạy dọc luống dâu, nhận ra quả chín và hái nhẹ. Mùa này thiếu người làm, ai cũng trầm trồ."
+  when: 'year >= 2026 && year <= 2065 && age >= 14 && age <= 80 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: help
+      label: "Xin làm phụ cho người vận hành"
+      outcomes:
+        - weight: 2
+          text: "Bạn học cách thay pin, lau mắt cảm biến, nhặt quả bị bỏ sót. Tiền công không nhiều nhưng được học nghề."
+          effects: { money: 0.07, knowledge: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Robot hái dập một luống, bạn bị trách. Chủ vườn ngồi lặng, sau cũng nhận do máy mới."
+          effects: { happiness: -1, relations: -1 }
+    - id: watch
+      label: "Đứng xem rồi về"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy chiếc máy làm nhanh mà chậm rãi. Hái bằng tay vẫn dịu hơn."
+          effects: { knowledge: 1 }
+
+- id: hist_jp_2025_may_bay_phun_thuoc
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, summer]
+  title: "Máy bay nhỏ phun thuốc cho lúa"
+  text: "Thay vì cõng bình đi dọc bờ ruộng, nhà nông thuê chiếc máy bay không người lái bay thấp phun thuốc. Cả ruộng xong chỉ trong nửa buổi."
+  when: 'year >= 2026 && year <= 2060 && age >= 16 && age <= 80 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: hire
+      label: "Thuê người điều khiển, đỡ lưng cho mình"
+      outcomes:
+        - weight: 2
+          text: "Thợ trẻ đến điều khiển máy. Bạn ngồi bờ ruộng uống trà, thấy mình nhẹ nhõm lạ."
+          effects: { money: -0.05, health: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Gió đổi hướng, thuốc bay sang ruộng bên. Hai nhà phải ngồi nói chuyện đến chiều mới êm."
+          effects: { relations: -1, money: -0.03 }
+    - id: manual
+      label: "Vẫn cõng bình, quen tay rồi"
+      outcomes:
+        - weight: 1
+          text: "Bạn phun từng luống. Nắng chiếu lưng nóng rát, nhưng bạn thấy ruộng vẫn là của mình."
+          effects: { health: -1, happiness: 1 }
+
+- id: hist_jp_2025_ruong_khong_nguoi_ke_nghiep
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, autumn]
+  title: "Thửa ruộng không người nối nghiệp"
+  text: "Chủ ruộng đã ngoài tám mươi, con cháu làm việc ở thành phố. Ông hỏi bạn có muốn thuê lại thửa ruộng đang bỏ hoang hay không."
+  when: 'year >= 2026 && year <= 2065 && age >= 20 && age <= 65 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: rent
+      label: "Thuê và trồng lúa"
+      outcomes:
+        - weight: 2
+          text: "Bạn học từng bước từ ông, ông đứng bờ ruộng chỉ dẫn. Mùa gặt đầu ít lúa nhưng hạt rất thơm."
+          effects: { money: 0.07, knowledge: 2, happiness: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Mưa dầm làm đổ lúa, vụ đầu của bạn gần như hỏng. Ông vẫn bảo năm sau sẽ khá hơn."
+          effects: { money: -0.1, happiness: -2 }
+    - id: decline
+      label: "Từ chối nhẹ nhàng"
+      outcomes:
+        - weight: 1
+          text: "Ông gật đầu, mắt nhìn ra thửa ruộng. Vài tháng sau một công ty nông nghiệp đến thuê."
+          effects: { happiness: -1 }
+
+- id: hist_jp_2025_nang_gat_trua
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, summer]
+  title: "Nắng gắt giữa trưa ngoài ruộng"
+  text: "Đài báo cảnh báo đặc biệt về say nắng suốt ba ngày. Ngoài ruộng, mấy cụ vẫn ra làm vì sợ lỡ vụ."
+  when: 'year >= 2026 && year <= 2060 && age >= 14 && age <= 85 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: urge
+      label: "Gọi các cụ vào nghỉ, nhận làm thay"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm thay buổi trưa, các cụ ngồi nhấp trà đá. Tối về bạn đỏ rát vai, nhưng các cụ bình an."
+          effects: { health: -1, relations: 3 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn làm quá sức, choáng váng phải ngồi dưới bóng cây thật lâu."
+          effects: { health: -3, relations: 2 }
+    - id: early
+      label: "Hẹn mọi người ra ruộng từ bốn giờ sáng"
+      outcomes:
+        - weight: 1
+          text: "Cả xóm làm xong trước chín giờ, trưa nằm nghỉ. Thói quen mới ấy sau thành lệ."
+          effects: { health: 1, relations: 1 }
+
+- id: hist_jp_2025_canh_bao_dac_biet
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, summer, day]
+  title: "Cảnh báo đặc biệt về say nắng"
+  text: "Đài phát đi cảnh báo đặc biệt về say nắng cho cả vùng. Loa phường nhắc người dân hạn chế ra ngoài, uống nước, bật quạt hoặc máy làm mát."
+  when: 'year >= 2026 && year <= 2065 && age >= 8 && age <= 90 && polity == "state_of_japan" && residence == "urban"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn dành cả ngày trong căn phòng đóng kín, đá lạnh cạnh bên. Mệt mỏi nhưng vẫn khỏe."
+      effects: { happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Phòng bạn nóng như lò, bạn lả đi lúc xế chiều phải nhờ hàng xóm đưa đến phòng khám."
+      effects: { health: -3, money: -0.03 }
+
+- id: hist_jp_2025_buoi_the_duc_ngay_nong
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, summer]
+  title: "Giờ thể dục ngày nóng"
+  text: "Nhiệt kế ngoài sân trường chỉ hơn ba mươi lăm độ. Thầy giáo cho cả lớp học thể dục trong nhà, hủy luôn buổi chạy bơi ngoài trời."
+  when: 'year >= 2026 && year <= 2060 && age >= 6 && age <= 17 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cả lớp chơi bóng chuyền trong nhà thể thao mát lạnh. Bạn tiếc buổi bơi nhưng chẳng ai than."
+      effects: { happiness: 1, health: 1 }
+
+- id: hist_jp_2025_cho_tranh_nong
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, summer]
+  title: "Chỗ tránh nóng của phường"
+  text: "Thư viện và hội quán phường được chỉ định làm chỗ tránh nóng. Cả ngày từng nhóm cụ già đến ngồi đọc báo, uống trà, trò chuyện."
+  when: 'year >= 2026 && year <= 2070 && age >= 14 && age <= 90 && polity == "state_of_japan" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: chat
+      label: "Ghé ngồi cùng các cụ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe những câu chuyện đã cũ của thành phố. Bạn ra về với chai trà lạnh và nụ cười."
+          effects: { relations: 2, happiness: 2, knowledge: 1 }
+    - id: bring
+      label: "Mang sang vài chai nước và quạt tay"
+      outcomes:
+        - weight: 1
+          text: "Quản lý hội quán nhận và ghi tên bạn. Mấy cụ khen bạn chu đáo."
+          effects: { relations: 2, renown: 1, money: -0.02 }
+          deeds: [charity]
+
+- id: hist_jp_2025_cong_truong_nghi_giai_lao
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, summer]
+  title: "Công trường nghỉ giải lao bắt buộc"
+  text: "Từ khi luật mới siết việc phòng say nắng, công trường phải bố trí chỗ nghỉ mát, nước muối và đo nhiệt độ cơ thể. Cai thầu giữ đồng hồ, cứ ít giờ lại thổi còi."
+  when: 'year >= 2026 && year <= 2060 && age >= 18 && age <= 65 && polity == "state_of_japan" && occupation != ""'
+  weight: 8
+  once: true
+  choices:
+    - id: rest
+      label: "Nghỉ đúng giờ, uống đủ nước"
+      outcomes:
+        - weight: 2
+          text: "Cuối ngày bạn mệt nhưng không chóng mặt. Đồng nghiệp lớn tuổi gật gù, bảo thời mình chẳng có mấy thứ ấy."
+          effects: { health: 1, relations: 1 }
+        - weight: 1
+          text: "Tiến độ chậm mấy hôm, cai thầu cằn nhằn nhưng không dám bỏ giờ nghỉ."
+          effects: { happiness: -1 }
+    - id: push
+      label: "Làm cho xong, nghỉ sau"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn làm liền ba giờ, đầu quay cuồng phải đưa vào bóng râm. Cai thầu cho nghỉ nửa ngày."
+          effects: { health: -2, money: -0.03 }
+        - weight: 1
+          text: "Bạn xong sớm, được khen. Tối về thấy người rã rời."
+          effects: { health: -1, money: 0.03 }
+
+- id: hist_jp_2025_len_luong_huu
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Làm thêm vài năm trước khi nhận lương hưu"
+  text: "Sắp đến tuổi nhận lương hưu mà khoản dự kiến mỗi năm một ít đi. Công ty cho phép làm tiếp với lương thấp hơn, còn bạn phải chọn."
+  when: 'year >= 2026 && year <= 2070 && age >= 60 && age <= 70 && polity == "state_of_japan" && occupation != ""'
+  weight: 10
+  once: true
+  choices:
+    - id: stay
+      label: "Ở lại làm thêm vài năm"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi làm đều như trước, lương mỗi năm thêm ổn. Đồng nghiệp trẻ nhờ bạn chỉ việc."
+          effects: { money: 0.1, relations: 1, health: -1 }
+        - weight: 1
+          text: "Công việc nhẹ hơn mà người nhàn nhã. Bạn thấy mình vẫn có ích."
+          effects: { money: 0.07, happiness: 2 }
+    - id: retire
+      label: "Nghỉ hẳn rồi sống bằng tiền dành dụm"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thời gian đi bộ, tưới cây, trò chuyện. Chi tiêu tính kỹ từng tháng."
+          effects: { happiness: 2, health: 1, money: -0.1 }
+        - weight: 1
+          bad: true
+          text: "Vật giá tăng nhanh hơn dự tính, tiền tiết kiệm cạn hơn bạn nghĩ."
+          effects: { money: -0.15, happiness: -1 }
+
+- id: hist_jp_2025_hoan_nhan_luong_huu
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Hoãn nhận lương hưu"
+  text: "Nhân viên văn phòng hưu trí giải thích: nếu chờ đến tuổi muộn hơn mới nhận, mỗi tháng sẽ nhận nhiều hơn. Cô đưa bạn bảng tính để so sánh."
+  when: 'year >= 2026 && year <= 2070 && age >= 60 && age <= 72 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: defer
+      label: "Hoãn nhận để được nhiều hơn"
+      outcomes:
+        - weight: 2
+          text: "Bạn tiếp tục làm vài việc lặt vặt để đủ sống. Mấy năm sau mỗi tháng nhận một khoản đầy đặn hơn."
+          effects: { money: 0.08, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Sức khỏe sa sút giữa chừng, bạn chưa kịp hưởng đầy đủ khoản đã chờ."
+          effects: { health: -2, money: -0.02 }
+    - id: now
+      label: "Nhận ngay khi đủ tuổi"
+      outcomes:
+        - weight: 1
+          text: "Số tiền mỗi tháng khiêm tốn nhưng chắc chắn. Bạn dùng nó trả các hóa đơn quen thuộc."
+          effects: { money: 0.03, happiness: 1 }
+
+- id: hist_jp_2025_trung_tam_viec_lam_nguoi_gia
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Hội việc làm của người cao tuổi"
+  text: "Hội việc làm của người cao tuổi nhận cắt cỏ công viên, trông xe đạp, hướng dẫn trẻ qua đường, đổi lại một khoản tiền nhỏ mỗi tháng."
+  when: 'year >= 2026 && year <= 2075 && age >= 60 && age <= 85 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: join
+      label: "Đăng ký tham gia"
+      outcomes:
+        - weight: 2
+          text: "Mỗi sáng bạn mặc áo vàng đứng ở ngã tư, các em nhỏ chào bạn. Người bạn khỏe ra và tiền nhỏ cũng đủ trà bánh."
+          effects: { money: 0.04, health: 1, relations: 2, happiness: 2 }
+          deeds: [service]
+        - weight: 1
+          text: "Việc hơi vất nhưng được gặp nhiều bạn cũ. Bạn quen thêm vài người trong khu."
+          effects: { relations: 2, happiness: 1 }
+    - id: home
+      label: "Ở nhà làm vườn, nghỉ ngơi"
+      outcomes:
+        - weight: 1
+          text: "Bạn trồng cà chua ngoài hiên, hái được ít nào ăn ít nấy. Ngày trôi chậm mà êm."
+          effects: { happiness: 1 }
+
+- id: hist_jp_2025_lam_viec_o_que
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, spring]
+  title: "Làm việc từ xa ở nơi non nước"
+  text: "Công ty cho nhân viên làm việc từ xa gần như cả tuần, chỉ lên văn phòng mỗi tháng một lần. Một người quen rủ bạn chuyển về quê sống."
+  when: 'year >= 2026 && year <= 2065 && age >= 24 && age <= 55 && polity == "state_of_japan" && occupation != "" && residence == "urban"'
+  weight: 9
+  once: true
+  choices:
+    - id: move
+      label: "Chuyển về quê, họp qua màn hình"
+      outcomes:
+        - weight: 2
+          text: "Nhà thuê rẻ, buổi sáng nghe chim hót. Thỉnh thoảng đường truyền chập chờn nhưng bạn thấy nhẹ lòng."
+          effects: { happiness: 3, health: 1, money: 0.03 }
+        - weight: 1
+          bad: true
+          text: "Mùa đông tuyết dày, đường truyền đứt liên tục, bạn nhiều lần lỡ cuộc họp."
+          effects: { money: -0.05, happiness: -2 }
+    - id: stay
+      label: "Ở lại thành phố, gần đồng nghiệp"
+      outcomes:
+        - weight: 1
+          text: "Bạn thích tiếng người và đèn phố. Cuối tuần bạn vẫn lên núi chơi vài hôm."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_jp_2025_khong_gian_lam_viec_chung
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, day]
+  title: "Trường cũ thành chỗ làm việc chung"
+  text: "Ngôi trường đã đóng cửa được sửa thành không gian làm việc chung. Phòng thí nghiệm cũ nay là phòng họp, sân thể dục có chợ cuối tuần."
+  when: 'year >= 2028 && year <= 2065 && age >= 18 && age <= 70 && polity == "state_of_japan" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: rent
+      label: "Thuê một bàn ở đó"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm việc cạnh người làm thiết kế, người dịch sách. Giờ nghỉ cả đám ra sân ăn cơm nắm."
+          effects: { knowledge: 2, relations: 2, money: -0.03 }
+          skills: { commerce: 1 }
+        - weight: 1
+          text: "Chỗ vắng hơn dự tính, nhiều bàn bỏ không. Bạn vẫn thích sự yên tĩnh."
+          effects: { happiness: 1, money: -0.03 }
+    - id: visit
+      label: "Chỉ đến chợ cuối tuần"
+      outcomes:
+        - weight: 1
+          text: "Bạn mua rau và mứt bà bán trên sân trường cũ, nghe mọi người kể chuyện thầy cô xưa."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_jp_2025_ngay_len_van_phong
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Ngày lên văn phòng"
+  text: "Công ty quy định mỗi tuần hai ngày lên văn phòng, còn lại làm tại nhà. Đoàn tàu sáng vẫn đông nhưng đỡ chật hơn trước."
+  when: 'year >= 2026 && year <= 2065 && age >= 22 && age <= 60 && polity == "state_of_japan" && occupation != "" && residence == "urban"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Các ngày ở nhà bạn nấu cơm trưa, dọn dẹp, có thời gian cho bản thân. Tuy vậy nhiều lúc bạn thấy mình ít gặp ai."
+      effects: { happiness: 1, health: 1, relations: -1 }
+    - weight: 1
+      text: "Hai ngày ở văn phòng bạn tranh thủ tán gẫu với đồng nghiệp, hiểu thêm chuyện công ty."
+      effects: { relations: 2, knowledge: 1 }
+
+- id: hist_jp_2025_tuan_lam_bon_ngay
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Tuần làm bốn ngày"
+  text: "Cơ quan thành phố thử cho nhân viên làm bốn ngày một tuần. Bạn có thêm một ngày để làm việc nhà, đi học thêm hoặc đơn giản là nghỉ."
+  when: 'year >= 2026 && year <= 2060 && age >= 22 && age <= 60 && polity == "state_of_japan" && occupation != ""'
+  weight: 8
+  once: true
+  choices:
+    - id: learn
+      label: "Dùng ngày nghỉ để học thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi tên vào lớp buổi sáng. Nửa năm sau bạn có thêm một chứng chỉ."
+          effects: { knowledge: 3, happiness: 1 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+    - id: rest
+      label: "Dành cho người thân và sở thích"
+      outcomes:
+        - weight: 1
+          text: "Bạn nấu bữa trưa dài, đi dạo công viên, ngồi nghe mưa. Ai cũng thấy bạn tươi hơn."
+          effects: { happiness: 3, relations: 2, health: 1 }
+
+- id: hist_jp_2025_roi_que_len_tokyo
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, spring]
+  title: "Lên Tokyo kiếm việc"
+  text: "Bạn vừa tốt nghiệp phổ thông. Trong vùng ít việc và trường đại học gần nhất đã đóng, người cùng lứa lần lượt lên Tokyo."
+  when: 'year >= 2026 && year <= 2055 && age >= 17 && age <= 20 && polity == "state_of_japan" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: go
+      label: "Lên Tokyo học và làm"
+      outcomes:
+        - weight: 2
+          text: "Nhà trọ nhỏ, tàu sáng chật ních, nhưng việc làm và cơ hội thì nhiều. Bạn nhớ bữa cơm quê mỗi tối."
+          effects: { knowledge: 2, money: 0.05, happiness: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Giá thuê nhà quá cao, bạn ngày làm đêm học đến kiệt sức."
+          effects: { health: -2, money: -0.05 }
+    - id: stay
+      label: "Ở lại quê làm việc gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận việc ở hợp tác xã. Lương thấp nhưng ngày nào cũng ăn cơm nhà."
+          effects: { happiness: 2, relations: 2, money: -0.03 }
+
+- id: hist_jp_2025_con_mot_ve_que
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, autumn]
+  title: "Về quê nhà trống"
+  text: "Mỗi kỳ nghỉ lễ bạn lại về quê. Ngõ vắng hơn, tiệm tạp hóa đầu làng đóng cửa, mấy người bạn cũ nay đều làm ăn xa."
+  when: 'year >= 2026 && year <= 2070 && age >= 25 && age <= 70 && polity == "state_of_japan" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: help
+      label: "Ở lại thêm vài hôm giúp các cụ trong xóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn quét sân, sửa mái hiên, chở các cụ đi chợ. Lúc đi, mấy cụ nhét cả túi rau vào tay bạn."
+          effects: { relations: 3, happiness: 2 }
+          deeds: [service]
+    - id: back
+      label: "Về lại thành phố đúng lịch"
+      outcomes:
+        - weight: 1
+          text: "Trên tàu bạn nhìn mãi qua cửa sổ. Quê đã ngày càng xa theo năm tháng."
+          effects: { happiness: -1 }
+
+- id: hist_jp_2025_thong_bao_dong_dat_lon
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  sensitive: true
+  title: "Khuyến cáo về động đất lớn"
+  text: "Cơ quan khí tượng phát khuyến cáo: sau một trận rung chuyển ở rãnh Nankai, khả năng xảy ra động đất lớn cao hơn bình thường. Siêu thị hết nước đóng chai, nhiều người dọn lại túi khẩn cấp."
+  when: 'year >= 2026 && year <= 2060 && age >= 10 && age <= 85 && polity == "state_of_japan"'
+  weight: 9
+  once: true
+  choices:
+    - id: prepare
+      label: "Kiểm tra túi khẩn cấp, cố định đồ đạc"
+      outcomes:
+        - weight: 2
+          text: "Bạn thay pin đèn, nước và thức ăn, chằng tủ sách vào tường. Nhà an tâm hơn dù một tuần sau mọi chuyện vẫn bình yên."
+          effects: { knowledge: 1, money: -0.03, happiness: 1 }
+        - weight: 1
+          text: "Bạn đọc kỹ bản đồ nơi sơ tán của phường. Hóa ra con đường quen thuộc lại là đường thấp nhất."
+          effects: { knowledge: 2 }
+    - id: calm
+      label: "Giữ nếp sinh hoạt như cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn vẫn đi làm, đi chợ. Mọi chuyện qua đi, nhưng đêm nào bạn cũng nghe tiếng bát đĩa khẽ rung."
+          effects: { happiness: -1 }
+
+- id: hist_jp_2025_tap_so_tan
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  sensitive: true
+  title: "Buổi tập sơ tán ven biển"
+  text: "Thành phố ven biển tổ chức tập sơ tán sóng thần. Còi hú, loa gọi từng khu, mọi người chạy lên tòa nhà cao hoặc đồi cao nhất."
+  when: 'year >= 2026 && year <= 2065 && age >= 7 && age <= 85 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  choices:
+    - id: run
+      label: "Chạy nhanh lên tháp sơ tán"
+      outcomes:
+        - weight: 2
+          text: "Bạn đếm từng bậc, xem mình mất bao lâu. Bạn còn dắt một cụ già đi chậm lên cùng."
+          effects: { health: 1, knowledge: 1, relations: 1 }
+          deeds: [service]
+        - weight: 1
+          text: "Bạn thở dốc vì lâu không vận động. Từ sau buổi ấy bạn bắt đầu đi bộ mỗi sáng."
+          effects: { health: 1, knowledge: 1 }
+    - id: skip
+      label: "Bỏ qua, cho rằng chuyện đó khó xảy ra"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe loa từ trong nhà. Một người hàng xóm bảo lần sau nên đi, cho quen đường."
+          effects: { knowledge: 1, relations: -1 }
+
+- id: hist_jp_2025_tui_khan_cap
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  sensitive: true
+  title: "Chiếc túi để cạnh cửa"
+  text: "Ở trường, cô giáo phát tờ hướng dẫn chuẩn bị túi khẩn cấp: nước, đèn pin, thức ăn khô, còi báo. Bài tập về nhà là cùng cả nhà chuẩn bị."
+  when: 'year >= 2026 && year <= 2060 && age >= 6 && age <= 14 && polity == "state_of_japan"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tự chọn bánh quy và kẹo bỏ vào túi, cả nhà cười vì món nào cũng của bạn. Chiếc túi nằm cạnh cửa ra vào nhiều năm."
+      effects: { knowledge: 1, happiness: 1 }
+
+- id: hist_jp_2025_nha_go_cu_o_tokyo
+  status: draft
+  brief: japan/2025-2075
+  scene: [city, day]
+  sensitive: true
+  title: "Khu nhà gỗ san sát"
+  text: "Phường bạn ở đầy những dãy nhà gỗ cũ, ngõ hẹp xe cứu hỏa khó vào. Ủy ban hỏi có ai muốn gia cố hoặc phá dỡ để mở đường không."
+  when: 'year >= 2026 && year <= 2060 && age >= 25 && age <= 80 && polity == "state_of_japan" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: reinforce
+      label: "Nhận tiền hỗ trợ và gia cố nhà"
+      outcomes:
+        - weight: 2
+          text: "Thợ đến nẹp khung, thay mái nhẹ hơn. Nhà vẫn kiểu cũ nhưng bạn thấy vững lòng."
+          effects: { money: -0.1, happiness: 1, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Hóa ra nền móng yếu hơn tưởng, tiền sửa gấp đôi. Bạn bỏ cả mùa ăn tiêu để trả."
+          effects: { money: -0.25, happiness: -2 }
+    - id: neighbors
+      label: "Cùng hàng xóm họp bàn mở rộng ngõ"
+      outcomes:
+        - weight: 1
+          text: "Nhà này nhường chút đất, nhà kia dời hàng rào. Cuộc họp kéo dài nhưng ngõ được mở thêm một mét."
+          effects: { relations: 2, renown: 1, knowledge: 1 }
+          deeds: [service]
