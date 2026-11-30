@@ -165,7 +165,9 @@ judgment:
       - when: "deeds.violence >= 1"
         realm: valhalla
         text: Bạn sống bằng gươm giáo, chưa từng lùi bước. Một Valkyrie cưỡi ngựa tới bên gọi tên, rồi đưa bạn lên đại sảnh của Odin.
-      - when: "devotion >= 70 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 4"
+      # Devotion 60 and three good Deeds (was 70 and four): the Ásatrú are few and Valhalla hung on one Soul in the
+      # balance run, so it fell to none after the 2026-12-01 playtest fixes moved the draw.
+      - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 3"
         realm: valhalla
         text: Bạn giữ trọn lời thề, hào phóng với dân làng. Các Valkyrie nhìn xuống, thấy bạn xứng đáng ngồi trong đại sảnh.
       - realm: hel
