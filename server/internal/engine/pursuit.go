@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -103,7 +104,7 @@ func (l *Life) yearly() (entries []Entry, childBorn bool) {
 	var out []Entry
 	// A Pursuit the Life has aged or moved out of is dropped back to the default.
 	env := l.env()
-	if p := l.c.Pursuit(l.main); p == nil || !p.Available(env) {
+	if p := l.c.Pursuit(l.main); p == nil || !p.Available(env) && !l.officeKeeps(p, env) {
 		l.main = l.c.DefaultPursuit().ID
 		if p != nil { // say so: the player chose that way and should know it has closed
 			out = append(out, Entry{EventID: "pursuit_lapsed", Kind: KindSystem, Tone: content.TonePlain,
@@ -121,6 +122,17 @@ func (l *Life) yearly() (entries []Entry, childBorn bool) {
 	l.apply(content.StatHeat, -l.c.Life.HeatCooling)
 	figures, childBorn := l.ageFigures()
 	return append(out, figures...), childBorn
+}
+
+// officeKeeps reports whether an Office the Life holds keeps its aspirant Pursuit open past the Pursuit's age: a
+// Politburo member of 66 or a colonel of 56 is still on that road (2026-11-30 playtest: "Đường công danh đã khép
+// lại" under a sitting Politburo member).
+func (l *Life) officeKeeps(p *content.Pursuit, env content.Env) bool {
+	if !l.office.held() || l.c.Offices == nil || !slices.Contains(l.c.Offices.Rules.Aspirants, p.ID) || env.Age <= p.MaxAge {
+		return false
+	}
+	env.Age = p.MaxAge
+	return p.Available(env)
 }
 
 // pursue applies one year of a Pursuit: stats, Skills and chance meetings.

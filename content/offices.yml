@@ -9,7 +9,7 @@ rules:
     id: quan_lo
     title: Quan lộ
     text: Bỏ tiền và công sức để leo lên một chức vụ cao hơn. Mỗi năm chỉ thử được một lần, và có thể mất tiền mà không được gì.
-  odds: { base: 0.32, power: 0.001, renown: 0.001, relations: 0.0005, patron: 0.03, years: 0.015, heat: -0.004, rank: -0.01, army: -0.5, min: 0.003, max: 0.6 }
+  odds: { base: 0.32, power: 0.001, renown: 0.001, relations: 0.0005, patron: 0.03, years: 0.015, heat: -0.004, rank: -0.01, army: -0.35, min: 0.003, max: 0.6 }
   reelect: { base: 0.45, power: 0.002, renown: 0.004, relations: 0.001, heat: -0.004, min: 0.1, max: 0.85 }
   labels:
     - { below: 0.12, text: rất khó }
@@ -64,7 +64,9 @@ gates:
   - { track: army, occupations: [military_officer, army_service] }
 
 polities:
-  # Vietnam (srv, drv): playtest 2026-11-30 found the tops out of reach (23 years held without a failed bid from
+  # Vietnam (srv, drv): the fourth playtest of 2026-11-30 found a colonel's bids for general at 3–12% a year and a
+  # Thiếu tướng retired at 65, before the Trung tướng above it (68): a general's first star now serves to 68 and the
+  # army step costs 0.35 (was 0.5). Playtest 2026-11-30 found the tops out of reach (23 years held without a failed bid from
   # Chủ tịch huyện, retiring at 65). The ladders are shorter now and the top rungs carry their own `retire`: the
   # Politburo and the high command serve past the age at which the cadres below them go (Đỗ Mười became General
   # Secretary at 74, Nguyễn Phú Trọng served to 80), so a cadre who reaches the province by about 50 can still climb.
@@ -84,7 +86,7 @@ polities:
       - { id: general_secretary, title: Tổng Bí thư, pay: 4.0, min_years: 2, retire: 80, was: [party_head] }
     army:
       - { id: colonel, title: Đại tá, pay: 1.6, min_years: 0, price: 1.0 }
-      - { id: major_general, title: Thiếu tướng, pay: 2.0, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 2.0, min_years: 3, retire: 68 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.4, min_years: 3, retire: 68 }
       - { id: chief_of_staff, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.8, min_years: 3, retire: 70, was: [senior_general] }
       - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.2, min_years: 2, retire: 75 }
@@ -185,7 +187,7 @@ polities:
       - { id: party_head, title: Tổng Bí thư, pay: 3.8, min_years: 2, retire: 80 }
     army: &drv_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
-      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3, retire: 68 }
       - { id: senior_general, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.7, min_years: 3, retire: 70 }
       - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.1, min_years: 2, retire: 75 }
@@ -285,7 +287,7 @@ polities:
       - { id: party_head, title: Tổng Bí thư, pay: 3.8, min_years: 3 }
     army: &ussr_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
-      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
       - { id: colonel_general, title: Thượng tướng, pay: 2.6, min_years: 3 }
       - { id: army_general, title: Đại tướng, pay: 2.9, min_years: 3 }
@@ -526,7 +528,7 @@ polities:
       - { id: chair, title: Chủ tịch Ủy ban Bộ trưởng, pay: 3.4, min_years: 4 }
     army: &tsar_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
-      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
       - { id: full_general, title: Đại tướng, pay: 2.7, min_years: 3 }
       - { id: war_minister, title: Bộ trưởng Bộ Chiến tranh, pay: 3.1, min_years: 3 }
@@ -555,7 +557,7 @@ polities:
       - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 4, terms: 2 }
     army: &rf_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 1.0 }
-      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
       - { id: colonel_general, title: Thượng tướng, pay: 2.7, min_years: 3 }
       - { id: chief_of_staff, title: Đại tướng · Tổng Tham mưu trưởng, pay: 3.1, min_years: 3 }
@@ -734,7 +736,7 @@ polities:
       - { id: chancellor, title: Thái chính đại thần, pay: 3.6, min_years: 2 }
     army: &japan_imperial_army
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
-      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3, retire: 68 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
       - { id: general, title: Đại tướng, pay: 2.7, min_years: 3 }
       - { id: chief_of_staff, title: Tổng Tham mưu trưởng, pay: 3.0, min_years: 3 }

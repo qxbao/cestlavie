@@ -155,7 +155,7 @@
   locked: Chưa có chùa chiền nào đón nhận ở nơi và thời này
   min_age: 16
   max_age: 120
-  when: year < 2025 && (territory in ["vietnam_north", "vietnam_south", "china"] || (territory == "usa" && year >= 1950))
+  when: year < 2025 && (territory startsWith "vietnam" || territory in ["china", "japan", "korea_south"] || (territory == "korea_north" && year < 1948) || (territory == "usa" && year >= 1950))
   growth:
     stats: { devotion: 2 }
     skills: { spirituality: 2, persuasion: 1 }
@@ -171,7 +171,7 @@
   locked: Chưa có nghề này ở nơi và thời của bạn
   min_age: 18
   max_age: 72
-  when: year >= 1900 && territory in ["uk", "usa", "russia", "china", "vietnam_north", "vietnam_south", "france", "japan"]
+  when: year >= 1900 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["uk", "usa", "russia", "china", "france", "japan"])
   growth:
     stats: { heat: 3, underworld: 1 }
     skills: { stealth: 2, deception: 1 }
@@ -187,7 +187,7 @@
   locked: Chưa có đường dây này ở nơi và thời của bạn
   min_age: 18
   max_age: 72
-  when: year >= 1900 && territory in ["vietnam_north", "vietnam_south", "uk", "usa", "india", "china", "france", "japan"]
+  when: year >= 1900 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["uk", "usa", "india", "china", "france", "japan"])
   growth:
     stats: { heat: 3, underworld: 2 }
     skills: { deception: 2, commerce: 1 }
@@ -203,7 +203,7 @@
   locked: Chưa có nghề này ở nơi và thời của bạn
   min_age: 16
   max_age: 95
-  when: year >= 1880 && territory in ["vietnam_north", "vietnam_south", "china", "india", "russia", "uk", "usa", "france", "japan"]
+  when: year >= 1880 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["china", "india", "russia", "uk", "usa", "france", "japan"])
   growth:
     stats: { knowledge: 1 }
     skills: { craft: 2, persuasion: 1 }
@@ -219,7 +219,7 @@
   locked: Chưa có phong trào này ở nơi và thời của bạn
   min_age: 17
   max_age: 75
-  when: year >= 1880 && year < 2025 && (territory startsWith "vietnam" || territory in ["china", "russia", "india", "usa", "france", "japan"])
+  when: year >= 1880 && year < 2025 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["china", "russia", "india", "usa", "france", "japan"])
   growth:
     stats: { heat: 2 }
     skills: { persuasion: 2, scholarship: 1 }
@@ -236,7 +236,7 @@
   locked: Chưa có nghề này ở nơi và thời của bạn
   min_age: 16
   max_age: 85
-  when: year >= 1880 && territory in ["vietnam_north", "vietnam_south", "india", "uk", "usa", "france", "japan"]
+  when: year >= 1880 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["india", "uk", "usa", "france", "japan"])
   growth:
     stats: { knowledge: 1 }
     skills: { craft: 2, scholarship: 1 }
