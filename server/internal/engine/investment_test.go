@@ -98,7 +98,7 @@ func TestLifeInvestmentReplay(t *testing.T) {
 // the golden file recorded (with -update, the lowest seed that shows them).
 func goldenMortalInvestments(t *testing.T, c *content.Bundle, recorded uint64) map[string]any {
 	t.Helper()
-	seed := goldenSeed(t, recorded, 1, 2000, "investments", func(seed uint64) bool {
+	seed := goldenSeed(t, recorded, 1, 6000, "investments", func(seed uint64) bool {
 		_, why := mortalInvestments(t, c, seed)
 		return why == ""
 	})

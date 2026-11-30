@@ -1,7 +1,8 @@
 /** What the landing's Tùy chọn block can ask of a new Soul. Both fields go straight into StartLifeRequest; an
  *  empty one lets the server draw it (year uniformly, Territory by real births of that year). The player picks a
  *  country; within one the server draws the Territory by real births (docs/reference/1in8b-deviations.md, row 21). */
-export interface StartOptions { birthYear?: number; country?: string; imprint?: string }
+/** dailyLot: the daily Fate Lot fixes the seed, year and place (the server refuses it with any of the others). */
+export interface StartOptions { birthYear?: number; country?: string; imprint?: string; dailyLot?: boolean }
 
 export type Era = "random" | "past" | "present";
 export const eras: readonly Era[] = ["random", "past", "present"];

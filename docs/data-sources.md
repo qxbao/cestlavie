@@ -243,6 +243,25 @@ The `flows` of `content/routes.yml` (ADR 0016) are a rough relative index (0–1
 
 The Japan rows (Japan wave, T7) rest on these sources. Into Japan: the Đông Du movement of 1905–1909 (Vĩnh Sính, *Phan Bội Châu and the Đông-Du Movement*, 1988); the Meiji hired foreign experts and the open ports until the treaty revision of 1899 (Hazel Jones, *Live Machines*, 1980); Chinese students in Japan from 1896, peaking in 1905–1906 (Douglas Reynolds, *China, 1898–1912: The Xinzheng Revolution and Japan*, 1993) and again from the Japan–China Peace and Friendship Treaty of 1978; the Allied occupation of 1945–1952 (Eiji Takemae, *Inside GHQ*, 2002); the Plan to Host 100,000 International Students (1983) and the Vietnamese student boom after 2012 (JASSO, annual survey of international students); the JET Programme from 1987; the Immigration Control Act revision of 1990 and the points system of 2012; the Japan–India IT Initiative of 2000; the Technical Intern Training Program of 1993 (replaced by the Employment for Skill Development system from 2027) and the Specified Skilled Worker status of April 2019 (Immigration Services Agency of Japan, statistics on foreign residents); Indochinese refugees accepted from 1978 to 2005; marriage migrants from China (1980s) and Vietnam (1990s) (Ministry of Health, Labour and Welfare, vital statistics). Out of Japan: labourers to Hawaii and the United States from 1885 and the picture brides to 1920 (Yuji Ichioka, *The Issei*, 1988; Roger Daniels, *Asian America*, 1988), the 1900 passport ban, the Gentlemen's Agreement of 1907–1908 and the Immigration Act of 1924, then the war brides after Public Law 213 of 1947 (Miki Ward Crawford and others, *Japanese War Brides in America*, 2010); Meiji students in Britain, the United States and France; the Manchurian settlement programme of 1932–1945 (Louise Young, *Japan's Total Empire*, 1998); Japanese expatriates in Vietnam from the 1990s (Ministry of Foreign Affairs of Japan, *Annual Report of Statistics on Japanese Nationals Overseas*); traders in Vladivostok from the consulate of 1876 to the withdrawal of 1922. Dropped as too small or without a Territory: Russian émigrés in Japan after 1917, Korean and Brazilian flows (no Territory), Japanese in Indochina in 1940–1945 (a military presence, not a route).
 
+## World births (`content/world_births.yml`)
+
+The world's births per year for the birth page's odds line. From 1950: UN World Population Prospects 2024, births,
+both sexes, rounded to the million at the anchor years. Before 1950: world population (Gapminder, HYDE) times a crude
+birth rate of 36–38 per thousand, a project estimate. Linear between anchors, held after the last.
+
+## Disasters and seasons (`content/disasters.yml`, ADR 0027)
+
+Each sourced disaster carries its own citation in the file (books on the famines: Edgerton-Tarpley 2008, Davis 2001,
+Sen 1981, Robbins 1975, Patenaude 2002, Davies and Wheatcroft 2004, Ellman 2000, Yang Jisheng 2012, Haggard and Noland
+2007, Bui Minh Dung 1995; on floods and droughts: Courtney 2018, Barry 1997, Worster 1979, Jackson 2010; the EM-DAT
+database of CRED/UCLouvain, the Met Office, the Japan and Korea Meteorological Agencies and the Mekong River
+Commission). The years and Territories follow those sources. The income losses (`farm_loss`, `town_loss`) are
+project estimates of one bad year for a household, not measured figures, and the season chances are rough return
+periods for the Territory as a whole (typhoons landing on the central coast of Vietnam, monsoon floods and failed
+monsoons in India, droughts in the Russian grain belt), chosen to keep a hard year rarer than one in eight even in
+the most exposed Territory. Large Territories (China, India, Russia, the USA) list only disasters felt across the
+country.
+
 ## Names
 
 Korean surnames use [Statistics Korea's 2015 Population and Housing Census](https://kosis.kr/eng/) as a guide to the most common names. Given-name pools are project-authored estimates with historical and modern styles, displayed surname first. The northern book uses local spellings for prominent surnames such as Ri and Rim. The project has no comprehensive historical or North Korean given-name rankings.

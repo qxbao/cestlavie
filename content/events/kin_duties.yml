@@ -1,0 +1,885 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Kin duties (ADR 0029, Rites): the keeping and dropping of the yearly rites (giỗ, grave visits), Tết and the other
+# family festivals, the clan (head, register, ancestral land and hall, feuds between branches) and the village
+# (festival, communal house, elders' table, weddings and funerals). Cards that stop the rites set the Life fact
+# `neglects_rites`; cards that bring a neglecting Life back clear it. East Asian Territories only; political cards
+# are guarded to the years of the real campaigns. Every card is a draft: only a human approves.
+
+# ---------- Keeping or dropping the rites ----------
+
+- id: kd_city_lapse
+  status: draft
+  scene: [city, altar]
+  title: "Xa quê, lâu không về giỗ"
+  text: "Cuộc sống nơi phố xá cuốn bạn đi. Ngày giỗ người đã khuất đến gần mà việc làm không cho nghỉ, đường về quê lại xa và tốn kém."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 20 && age <= 55 && residence == "urban" && year >= 1950 && (alive.mother == 0 || alive.father == 0) && !facts.neglects_rites && !in_prison && !in_service'
+  weight: 4
+  choices:
+    - id: send_home
+      label: "Gửi tiền về nhờ người nhà lo mâm cúng"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi tiền về quê nhờ người nhà lo giúp. Mâm cúng vẫn được bày, chỉ thiếu mỗi bạn trước bàn thờ."
+          effects: { money: -0.03, relations: 1 }
+    - id: let_go
+      label: "Để năm nay trôi qua, rồi cũng thôi"
+      outcomes:
+        - weight: 1
+          text: "Bạn tự nhủ lòng có là đủ. Ngày giỗ qua đi không một nén hương, và từ đó bạn thôi nhớ đến nó."
+          effects: { relations: -2 }
+          facts: { set: [neglects_rites] }
+
+- id: kd_abroad_lapse
+  status: draft
+  scene: [city, altar]
+  title: "Giỗ ở nơi đất khách"
+  text: "Ngày giỗ lại đến khi bạn đang sống nơi xứ người. Ở đây không có bàn thờ, không có họ hàng, và ngày ấy chỉ là một ngày làm việc bình thường."
+  when: 'origin in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && abroad && age >= 22 && (alive.mother == 0 || alive.father == 0) && !facts.neglects_rites'
+  weight: 4
+  choices:
+    - id: small_altar
+      label: "Dọn một góc nhỏ, thắp nén hương"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt tấm ảnh lên kệ, bày chén nước, quả chín và thắp một nén hương. Giữa căn phòng thuê xa lạ, bạn thấy gần nhà hơn một chút."
+          effects: { happiness: 1, money: -0.01 }
+    - id: skip_it
+      label: "Không còn sức mà nghĩ đến chuyện ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi làm như mọi ngày. Tối về mới sực nhớ ra ngày giỗ đã qua, và chẳng ai ở đây nhắc bạn."
+          effects: { relations: -1 }
+          facts: { set: [neglects_rites] }
+
+- id: kd_protestant_jesa
+  status: draft
+  scene: [village, altar]
+  sensitive: true
+  title: "Mục sư và bàn thờ tổ tiên"
+  text: "Bạn bắt đầu đi lễ ở nhà thờ Tin Lành đầu xóm. Mục sư giảng rằng đức tin của bạn không dung cho việc cúng tế tổ tiên. Nhà có việc cúng giỗ tới nơi, và họ hàng đang nhìn."
+  when: '(territory == "korea_north" || territory == "korea_south") && year >= 1900 && year <= 2100 && age >= 16 && age <= 65 && faith != "christian" && !facts.neglects_rites'
+  weight: 3
+  once: true
+  choices:
+    - id: convert_drop
+      label: "Theo đạo và thôi cúng giỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn chịu phép rửa và dẹp mâm cúng. Họ hàng giận dữ, có người nói bạn quên cội nguồn; trong lòng bạn lại thấy nhẹ nhõm và vững vàng."
+          effects: { devotion: 5, relations: -4, happiness: 1 }
+          faith: christian
+          branch: protestant
+          facts: { set: [neglects_rites] }
+    - id: quiet_bow
+      label: "Đi lễ nhà thờ nhưng vẫn lặng lẽ cúi lạy ngày giỗ"
+      outcomes:
+        - weight: 1
+          text: "Chủ nhật bạn đến nhà thờ, ngày giỗ bạn vẫn cúi lạy trước di ảnh. Bạn sống giữa hai điều mình tin, chưa biết sẽ nghiêng về đâu."
+          effects: { devotion: -2 }
+    - id: refuse
+      label: "Từ chối, giữ nếp nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn thôi đến nhà thờ. Ngày giỗ vẫn đủ mâm cúng, và họ hàng thở phào."
+          effects: { relations: 2 }
+
+- id: kd_poor_year_tray
+  status: draft
+  scene: [village, altar]
+  title: "Năm mất mùa, mâm giỗ trống trơn"
+  text: "Năm nay thu nhập của nhà sụt hẳn. Ngày giỗ đến mà gạo trong nhà đếm từng nắm; cả mâm cúng tươm tất cũng thành một khoản khó gánh."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 20 && (recession || disaster_hit) && (alive.mother == 0 || alive.father == 0) && !facts.neglects_rites && !in_prison && !in_service'
+  weight: 4
+  choices:
+    - id: small_tray
+      label: "Cúng giản dị, có bao nhiêu bày bấy nhiêu"
+      outcomes:
+        - weight: 1
+          text: "Bạn bày bát cơm, đĩa muối, chén nước và nén hương. Bạn tin người đã khuất hiểu cho cảnh nhà."
+          effects: { money: -0.02, happiness: 1 }
+    - id: skip_year
+      label: "Bỏ mâm cúng năm nay, để dành tiền lo cái ăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt một nén hương rồi thôi. Tiếng ai đó nói khẽ rằng giỗ mà không có mâm thì thà đừng giỗ, và bạn không muốn nghe lại câu ấy nữa."
+          effects: { relations: -2 }
+          facts: { set: [neglects_rites] }
+
+- id: kd_campaign_four_olds
+  status: draft
+  scene: [village, altar]
+  sensitive: true
+  title: "Phá bốn cũ"
+  text: "Đội tuyên truyền về làng, hô hào xóa sạch cái cũ. Bàn thờ, bài vị và gia phả bị coi là mê tín. Cả xóm ngó xem nhà bạn sẽ làm gì."
+  when: 'territory == "china" && year >= 1966 && year <= 1976 && age >= 14 && !in_prison'
+  weight: 5
+  once: true
+  choices:
+    - id: give_up
+      label: "Đem bài vị đi, thôi cúng giỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đem bài vị giao cho đội tuyên truyền và nhìn nó bị ném vào đống lửa. Từ năm đó nhà không còn khói hương ngày giỗ."
+          effects: { happiness: -4, relations: -2 }
+          facts: { set: [neglects_rites] }
+    - id: hide
+      label: "Giấu bài vị, cúng lén trong đêm"
+      outcomes:
+        - weight: 3
+          text: "Bạn chôn bài vị dưới nền bếp và lặng lẽ thắp hương trong bóng tối. Không ai biết, và bạn giữ được điều quý nhất của nhà."
+          effects: { heat: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Có người trong xóm tố giác. Nhà bạn bị lục soát, bài vị bị tịch thu, bạn bị đưa ra phê bình trước cả làng."
+          effects: { heat: 8, happiness: -6, relations: -3 }
+          facts: { set: [neglects_rites] }
+
+- id: kd_campaign_land_reform
+  status: draft
+  scene: [village, ledger]
+  sensitive: true
+  title: "Cải cách ruộng đất và bàn thờ họ"
+  text: "Đoàn cán bộ về xã làm cải cách ruộng đất. Ruộng hương hỏa của họ bị chia lại, nhà thờ họ bị trưng dụng; cán bộ còn khuyên bà con bỏ bớt cỗ bàn cúng bái cho đỡ tốn."
+  when: 'territory == "vietnam_north" && year >= 1953 && year <= 1957 && age >= 16 && residence == "rural" && !in_prison'
+  weight: 5
+  once: true
+  choices:
+    - id: comply
+      label: "Nghe theo, không bày cỗ giỗ nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ mâm cỗ giỗ để khỏi bị để ý. Bàn thờ chỉ còn bát hương lạnh, và người già trong xóm nhìn bạn buồn buồn."
+          effects: { relations: -1, happiness: -2 }
+          facts: { set: [neglects_rites] }
+    - id: keep_low
+      label: "Cúng đơn sơ, kín đáo trong nhà"
+      outcomes:
+        - weight: 3
+          text: "Bạn chỉ thắp hương và đặt vài thứ đơn sơ, cửa đóng then cài. Năm đó nhà bạn không bị để ý."
+          effects: { heat: 1 }
+        - weight: 1
+          bad: true
+          text: "Có người báo lên rằng nhà bạn vẫn cúng bái linh đình. Bạn bị gọi lên kiểm điểm và phải viết lời hứa sửa."
+          effects: { heat: 5, happiness: -4 }
+
+- id: kd_campaign_north_korea
+  status: draft
+  scene: [village, altar]
+  sensitive: true
+  title: "Bàn thờ và bức ảnh lãnh tụ"
+  text: "Trong buổi sinh hoạt, cán bộ nhắc rằng việc cúng tế tổ tiên là tàn dư phong kiến, và nhà văn hóa mới chỉ treo ảnh lãnh tụ. Họ ghi tên những nhà còn lập bàn thờ."
+  when: 'territory == "korea_north" && year >= 1958 && age >= 16 && !in_prison'
+  weight: 5
+  once: true
+  choices:
+    - id: comply
+      label: "Dẹp bàn thờ cho yên chuyện"
+      outcomes:
+        - weight: 1
+          text: "Bạn gỡ bàn thờ và cất bài vị vào đáy hòm. Ngày giỗ chỉ còn là một ngày lặng lẽ không ai nhắc."
+          effects: { happiness: -3, relations: -1 }
+          facts: { set: [neglects_rites] }
+    - id: hide
+      label: "Cất bài vị, thắp hương khi nhà vắng người"
+      outcomes:
+        - weight: 3
+          text: "Bạn chỉ thắp hương khi chắc chắn không ai nhìn thấy. Nỗi sợ không lúc nào rời bạn, nhưng lòng bạn tròn đầy."
+          effects: { heat: 2 }
+        - weight: 1
+          bad: true
+          text: "Một người trong tổ dân phố nghi ngờ và báo lên. Bạn bị kiểm điểm trước cả tổ và bị theo dõi hàng tháng."
+          effects: { heat: 8, happiness: -5 }
+          facts: { set: [neglects_rites] }
+
+- id: kd_dream_parent
+  status: draft
+  scene: [village, altar]
+  title: "Giấc mơ về người đã khuất"
+  text: "Đêm qua bạn mơ thấy người đã khuất ngồi bên hiên nhà, nhìn bạn mà không nói. Sáng dậy, bạn nhớ ra đã bao năm không có mâm cúng nào."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 25 && (alive.mother == 0 || alive.father == 0) && facts.neglects_rites && !in_prison && !in_service'
+  weight: 5
+  once: true
+  choices:
+    - id: resume
+      label: "Bày lại mâm cúng, thắp hương"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi chợ mua hoa quả, nấu những món người xưa hay thích. Khi khói hương lên, lòng bạn dịu lại như vừa gỡ được một nút thắt."
+          effects: { happiness: 3, money: -0.02, relations: 1 }
+          facts: { clear: [neglects_rites] }
+    - id: shrug
+      label: "Coi đó chỉ là giấc mơ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt đi và quay về với việc của mình. Giấc mơ ấy ở lại trong bạn lâu hơn bạn tưởng."
+          effects: { happiness: -1 }
+
+- id: kd_child_asks_ancestors
+  status: draft
+  scene: [village, altar]
+  title: "Con hỏi về tổ tiên"
+  text: "Một đứa trẻ trong nhà hỏi bạn ông bà đã mất ở đâu, vì sao nhà bạn không có bàn thờ như nhà bạn học. Bạn không biết trả lời thế nào cho phải."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 28 && age <= 70 && home.children_here > 0 && facts.neglects_rites && !in_prison && !in_service'
+  weight: 5
+  once: true
+  choices:
+    - id: restart
+      label: "Cùng con lập lại bàn thờ, kể chuyện người xưa"
+      outcomes:
+        - weight: 1
+          text: "Bạn lau bài vị, đặt lại bát hương và kể cho đứa trẻ nghe về những người đã sinh ra mình. Đứa trẻ chăm chú nghe, rồi tự tay thắp nén hương đầu tiên."
+          effects: { happiness: 3, relations: 2, money: -0.01 }
+          facts: { clear: [neglects_rites] }
+    - id: evade
+      label: "Nói đó là chuyện người lớn"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt đi cho qua chuyện. Đứa trẻ im lặng, nhưng ánh mắt nhìn bạn thì đọng lại mãi."
+          effects: { relations: -1 }
+
+- id: kd_old_age_return
+  status: draft
+  scene: [village, altar]
+  title: "Tuổi già nghĩ đến cội nguồn"
+  text: "Tóc bạc dần, bạn thường nghĩ đến những người đã đi trước và thấy mình còn nợ họ nhiều nén hương. Người già bao giờ cũng nghĩ về chỗ mình sẽ về."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 60 && facts.neglects_rites && !in_prison'
+  weight: 5
+  once: true
+  choices:
+    - id: take_up
+      label: "Lập lại việc cúng giỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn lau bàn thờ, thắp hương và nói thầm với người đã khuất. Họ hàng thấy bạn như trở về, và nhà lại có khói hương mỗi ngày giỗ."
+          effects: { happiness: 3, relations: 2, money: -0.02 }
+          facts: { clear: [neglects_rites] }
+    - id: too_late
+      label: "Nghĩ rằng đã quá muộn"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi lặng trước bàn thờ trống, tự bảo mình đã muộn. Bạn vẫn nghĩ đến họ, chỉ không còn làm được gì."
+          effects: { happiness: -1 }
+
+# ---------- Giỗ and festivals in practice ----------
+
+- id: kd_gio_host
+  status: draft
+  scene: [village, altar]
+  title: "Chủ giỗ ngồi ở đâu"
+  text: "Ngày giỗ sắp tới, cả họ về dự. Việc sắp chỗ ngồi, ai thắp hương trước, ai ngồi mâm trên đều thành chuyện nhạy cảm trong nhà."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 30 && age <= 75 && (alive.mother == 0 || alive.father == 0) && !facts.neglects_rites && !in_prison && !in_service'
+  weight: 4
+  choices:
+    - id: by_age
+      label: "Xếp theo vai vế và tuổi tác"
+      outcomes:
+        - weight: 3
+          text: "Bạn xếp chỗ theo thứ bậc, người lớn lên trên. Ai cũng yên vị, mâm cơm ấm cúng, tiếng cười nói quen thuộc."
+          effects: { relations: 2, money: -0.03 }
+        - weight: 1
+          bad: true
+          text: "Có người thấy mình bị xếp thấp hơn mong đợi, bỏ cơm ra về giữa chừng. Cả mâm im bặt, bạn ngượng chín mặt."
+          effects: { relations: -3, money: -0.03 }
+    - id: eldest_hosts
+      label: "Mời người anh chị lớn nhất làm chủ giỗ"
+      when: 'alive.sibling > 0'
+      outcomes:
+        - weight: 1
+          text: "Bạn nhường vai chủ giỗ cho người anh chị lớn nhất. Họ cảm động ra mặt, còn bạn nhẹ vai và bớt phần chi tiêu."
+          effects: { relations: 2, money: -0.01 }
+
+- id: kd_gio_sibling_absent
+  status: draft
+  scene: [village, altar]
+  title: "Người anh chị em không về giỗ"
+  text: "Tới ngày giỗ mà người anh chị em ruột vẫn chưa thấy mặt. Mọi người chờ thêm một lúc rồi xì xào, sắp bát đũa cho đủ."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 25 && alive.sibling > 0 && (alive.mother == 0 || alive.father == 0) && !facts.neglects_rites && !in_prison'
+  weight: 4
+  choices:
+    - id: wait_and_invite
+      label: "Cử người đến mời, chờ thêm chút nữa"
+      outcomes:
+        - weight: 2
+          text: "Người ấy đến muộn, mặt hơi ngượng. Chẳng ai nói gì, cả nhà cùng ngồi vào mâm; ai cũng hiểu mà không cần nói."
+          effects: { relations: 2 }
+          kin: [{ role: sibling, bond: 4 }]
+        - weight: 1
+          bad: true
+          text: "Người ấy đáp cộc lốc rằng không về. Mâm cúng vẫn bày, chỗ ngồi để trống."
+          effects: { relations: -1 }
+          kin: [{ role: sibling, bond: -6 }]
+    - id: start
+      label: "Cứ làm lễ, ai không về thì thôi"
+      outcomes:
+        - weight: 1
+          text: "Bạn cho thắp hương đúng giờ, không chờ ai. Cuối bữa, bạn dành phần cơm cho người vắng mặt, vẫn mong họ biết cái tình trong đó."
+          effects: { relations: -1 }
+          kin: [{ role: sibling, bond: -3 }]
+
+- id: kd_gio_big_feast
+  status: draft
+  scene: [village, altar]
+  title: "Mâm giỗ có nên linh đình"
+  text: "Họ hàng nhắc rằng giỗ năm nay phải làm cho ra dáng, vì nhà bên kia vừa tổ chức một bữa rất lớn. Nhà bạn thì đang phải tính từng đồng."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 28 && (alive.mother == 0 || alive.father == 0) && !facts.neglects_rites && !in_prison && !in_service'
+  weight: 4
+  choices:
+    - id: lavish
+      label: "Bày cỗ lớn cho khỏi mất mặt"
+      outcomes:
+        - weight: 1
+          text: "Bạn mời đủ họ hàng, bày hai mâm đầy. Khách khen nức nở, còn ví tiền của bạn xẹp đi trông thấy."
+          effects: { money: -0.08, relations: 3, happiness: 1 }
+    - id: modest
+      label: "Làm vừa sức, nói thật với họ hàng"
+      outcomes:
+        - weight: 3
+          text: "Bạn nói rõ nhà chỉ lo được chừng ấy. Người lớn tuổi gật gù, bảo cúng là ở tấm lòng chứ đâu phải ở mâm cao cỗ đầy."
+          effects: { money: -0.03, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Có người nói mát rằng nhà này giỗ mà làm qua loa. Câu nói lan khắp họ trước khi bạn kịp dọn xong mâm."
+          effects: { money: -0.03, relations: -2 }
+
+- id: kd_tet_visits_vn
+  status: draft
+  scene: [village, altar]
+  title: "Đi chúc Tết"
+  text: "Mùng Một Tết, bạn phải đi chúc Tết họ hàng và những nhà có ơn với mình. Lễ vật tối thiểu đã đành, nhưng đi tay không thì khó coi."
+  when: 'territory startsWith "vietnam" && age >= 18 && age <= 75 && year >= 1900 && !abroad && !in_prison && !in_service'
+  weight: 5
+  small: true
+  choices:
+    - id: gifts
+      label: "Mang quà biếu cho từng nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi hết nhà này đến nhà khác, tay xách bánh mứt, miệng chúc những câu quen thuộc. Về đến nhà thì chân mỏi nhưng ai cũng vui."
+          effects: { money: -0.05, relations: 3, happiness: 1 }
+    - id: only_close
+      label: "Chỉ ghé nhà người ruột thịt"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ chúc Tết vài nhà gần nhất, bữa cơm nhẹ nhàng, ai cũng thoải mái. Một vài họ hàng xa để ý chuyện bạn không đến."
+          effects: { money: -0.02, relations: 1 }
+
+- id: kd_thanh_minh_vn
+  status: draft
+  scene: [village, altar]
+  title: "Tảo mộ tiết Thanh Minh"
+  text: "Vào tiết Thanh Minh, cả họ rủ nhau ra nghĩa địa phát cỏ, đắp lại mộ và thắp hương. Cây cỏ mọc chằng chịt, nhưng ai cũng quen việc từ nhỏ."
+  when: 'territory startsWith "vietnam" && age >= 12 && year >= 1900 && year <= 2100 && !abroad && !in_prison && !in_service'
+  weight: 4
+  small: true
+  choices:
+    - id: join
+      label: "Đi tảo mộ cùng họ hàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn cầm dao phát cỏ, đắp lại nấm mộ, sửa lại bát hương. Giữa buổi sáng đầy nắng, bạn nghe lại chuyện cũ của họ nhà mình."
+          effects: { relations: 2, happiness: 1, money: -0.01 }
+    - id: busy
+      label: "Bận việc, nhờ người khác đi thay"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi người nhà ra mộ thay. Chiều đến nghe kể lại, bạn thấy hơi áy náy."
+          effects: { relations: -1 }
+
+- id: kd_qingming_china
+  status: draft
+  scene: [village, altar]
+  title: "Tiết Thanh Minh trên núi"
+  text: "Đến tiết Thanh Minh, cả nhà gánh hoa quả và giấy tiền lên núi thăm mộ tổ tiên. Gió xuân đưa khói hương bay lẫn với sương mù."
+  when: 'territory == "china" && age >= 12 && !(year >= 1966 && year <= 1976) && !abroad && !in_prison && !in_service'
+  weight: 4
+  small: true
+  choices:
+    - id: climb
+      label: "Cùng cả nhà lên núi tảo mộ"
+      outcomes:
+        - weight: 1
+          text: "Bạn quét lá, dọn mộ, bày lễ và đốt giấy tiền. Trên đường xuống núi cả nhà dừng nghỉ bên suối, nói chuyện về người xưa."
+          effects: { relations: 2, happiness: 1, money: -0.01 }
+    - id: work_instead
+      label: "Ở lại làm cho kịp việc"
+      outcomes:
+        - weight: 1
+          text: "Việc đồng áng không chờ ai, bạn ở lại làm cho xong. Bữa cơm chiều thiếu bạn, và bạn nghe tiếc nuối trong lòng."
+          effects: { relations: -1, money: 0.01 }
+
+- id: kd_chuseok_korea
+  status: draft
+  scene: [village, altar]
+  title: "Chuseok: về quê và tảo mộ"
+  text: "Rằm tháng Tám, đường về quê chật cứng người. Bạn mang bánh songpyeon về cho người nhà, cùng nhau cúng tổ tiên và ra mộ phát cỏ."
+  when: '(territory == "korea_north" || territory == "korea_south") && age >= 10 && year >= 1900 && !abroad && !in_prison && !in_service && !(territory == "korea_north" && year >= 1958 && year <= 1975)'
+  weight: 4
+  small: true
+  choices:
+    - id: go_home
+      label: "Về quê dự cỗ và tảo mộ"
+      outcomes:
+        - weight: 1
+          text: "Bạn chịu cảnh kẹt xe cả ngày để về đến nhà. Mâm cỗ đủ đầy, tiếng cười rộn rã, và bạn thấy chuyến đi đáng công."
+          effects: { relations: 2, happiness: 2, money: -0.03 }
+    - id: stay_put
+      label: "Ở lại, gửi quà về"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi quà và ít tiền về quê. Đêm rằm, bạn ăn một mình và nhớ da diết tiếng ồn ào của cả nhà."
+          effects: { money: -0.02, relations: 1, happiness: -1 }
+
+- id: kd_obon_japan
+  status: draft
+  scene: [village, altar]
+  title: "Obon: đón hồn tổ tiên"
+  text: "Giữa tháng Tám, nhà nhà treo đèn lồng đón hồn tổ tiên về. Bạn dọn bàn thờ, bày dưa leo ngựa và cà tím bò, rồi ra nghĩa trang thăm mộ."
+  when: 'territory == "japan" && age >= 10 && !abroad && !in_prison && !in_service'
+  weight: 4
+  small: true
+  choices:
+    - id: observe
+      label: "Dọn bàn thờ, đón tổ tiên và về quê thăm mộ"
+      outcomes:
+        - weight: 1
+          text: "Bạn thắp đèn, bày lễ, múa bon odori cùng mọi người trong xóm. Đêm cuối, bạn tiễn tổ tiên bằng ngọn đèn thả trôi theo dòng nước."
+          effects: { relations: 2, happiness: 2, money: -0.02 }
+    - id: skip
+      label: "Tranh thủ kỳ nghỉ để nghỉ ngơi"
+      outcomes:
+        - weight: 1
+          text: "Bạn dành mấy ngày nghỉ cho mình. Lòng bạn có chút áy náy khi nghĩ đến bàn thờ không ai thắp đèn."
+          effects: { happiness: 1, relations: -1 }
+
+- id: kd_new_life_campaign
+  status: draft
+  scene: [village, altar]
+  sensitive: true
+  title: "Nếp sống mới: bớt cỗ bàn"
+  text: "Đoàn thể trong xã vận động nếp sống mới: đám cưới, đám ma và ngày giỗ phải giản tiện, tránh cỗ bàn lãng phí. Có nhà làm theo ngay, có nhà thì còn ngại."
+  when: 'territory in ["vietnam_north", "vietnam_north_central"] && year >= 1960 && year <= 1980 && age >= 20 && (alive.mother == 0 || alive.father == 0) && !facts.neglects_rites && !in_prison'
+  weight: 4
+  once: true
+  choices:
+    - id: simple
+      label: "Giỗ giản tiện, chỉ ít món"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ dọn mâm cơm vừa đủ gia đình ăn, hương hoa là chính. Cán bộ khen nhà bạn gương mẫu, còn người già nhìn mâm cúng đơn sơ mà thở dài."
+          effects: { money: -0.01, relations: 1 }
+    - id: keep_custom
+      label: "Vẫn giữ nếp cũ, cỗ bàn như mọi năm"
+      outcomes:
+        - weight: 3
+          text: "Bạn vẫn bày cỗ như mọi năm, mời họ hàng sang ăn giỗ. Chẳng ai nói gì, chỉ có người trong xóm gật gù."
+          effects: { money: -0.04, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Có người trong đoàn thể nêu tên nhà bạn trong buổi họp xóm về chuyện giỗ linh đình. Bạn phải đứng lên giải thích."
+          effects: { money: -0.04, heat: 3, happiness: -2 }
+
+# ---------- Clan and lineage ----------
+
+- id: kd_clan_head_asked
+  status: draft
+  scene: [village, altar]
+  title: "Được cử làm trưởng họ"
+  text: "Người đứng đầu họ qua đời. Trong buổi họp, các cụ nhắc tên bạn: bạn học hành, sống đứng đắn, lại ở gần nhà thờ họ. Làm trưởng họ là vinh dự, nhưng cũng là gánh nặng."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 40 && age <= 70 && relations >= 40 && !in_prison && !in_service'
+  weight: 4
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận trọng trách"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng trước bàn thờ họ thề giữ gìn nề nếp. Từ nay con cháu có việc gì cũng tìm bạn xin ý kiến, và bạn phải dành nhiều ngày lo chuyện chung."
+          effects: { renown: 3, relations: 3, money: -0.04 }
+          deeds: [service]
+    - id: decline
+      label: "Từ chối, nhường người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn viện cớ tuổi tác và bận việc. Các cụ cử người khác, nhưng ánh mắt thất vọng của vài người làm bạn áy náy."
+          effects: { relations: -1 }
+
+- id: kd_family_register
+  status: draft
+  scene: [village, ledger]
+  title: "Biên gia phả"
+  text: "Họ quyết định biên lại gia phả, vì tờ cũ rách nát và nhiều người chẳng biết mình đứng ở đời thứ mấy. Người ta giao cho bạn việc chép và đối chiếu các nhánh."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 30 && age <= 75 && knowledge >= 35 && year <= 2100 && !in_prison && !in_service'
+  weight: 4
+  once: true
+  choices:
+    - id: accurate
+      label: "Chép cẩn thận, đúng theo những gì còn lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi từng nhà, hỏi từng cụ, đối chiếu từng tờ. Cuốn gia phả mới ra đời, và bạn thấy mình hiểu thêm về cội nguồn."
+          effects: { knowledge: 2, relations: 2, renown: 1, money: -0.02 }
+          deeds: [study]
+    - id: embellish
+      label: "Tô vẽ thêm vài đời quan chức cho nhà mình"
+      outcomes:
+        - weight: 2
+          text: "Bạn thêm vào vài ông tổ làm quan và ít chữ mỹ miều. Ai đọc cũng nở mặt, và chẳng ai kiểm tra."
+          effects: { renown: 1, relations: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một nhánh khác của họ vạch ra chỗ bạn sửa và làm ầm lên. Cuốn gia phả bị đình lại, tiếng bạn bị tổn hại."
+          effects: { renown: -2, relations: -3 }
+          deeds: [fraud]
+
+- id: kd_ancestral_land_sale
+  status: draft
+  scene: [village, ledger]
+  title: "Ruộng hương hỏa và lời đề nghị mua"
+  text: "Mảnh ruộng hương hỏa của họ nằm ngay cạnh con đường mới, và có người trả giá rất cao. Tiền thu về có thể sửa nhà thờ họ, nhưng bán là bán đi thứ ông bà đã dành cho việc cúng tế."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 35 && age <= 75 && residence == "rural" && !in_prison && !in_service'
+  weight: 4
+  once: true
+  choices:
+    - id: refuse_sale
+      label: "Giữ ruộng, không bán"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối lời mua và họp họ nói rõ vì sao. Có người tiếc tiền, nhưng ai cũng hiểu vì sao bạn không bán."
+          effects: { relations: 2, renown: 1 }
+    - id: sell_openly
+      label: "Họp họ bàn, bán công khai rồi chia theo lệ"
+      outcomes:
+        - weight: 1
+          text: "Cả họ biểu quyết, lấy tiền sửa nhà thờ và chia phần cho các nhánh. Có người buồn vì mất mảnh đất cũ, nhưng không ai trách bạn."
+          effects: { money: 0.06, relations: 1 }
+    - id: sell_behind
+      label: "Bán kín, để tiền cho riêng mình"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm giấy tờ nhanh gọn và cất tiền về túi mình. Mãi một năm sau họ mới biết, và lúc ấy chuyện đã rồi."
+          effects: { money: 0.25, relations: -4, renown: -2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Chưa kịp nhận hết tiền thì cả họ đã biết. Các cụ nhiếc bạn trước bàn thờ, bạn không dám ngẩng mặt."
+          effects: { relations: -8, renown: -4, heat: 4 }
+          deeds: [fraud]
+
+- id: kd_ancestral_hall_repair
+  status: draft
+  scene: [village, altar]
+  title: "Nhà thờ họ dột nát"
+  text: "Mùa mưa đến, mái nhà thờ họ dột từng chỗ, mối mọt ăn chân cột. Họ hàng bàn nhau góp tiền sửa, nhưng mỗi người một ý và nhiều nhà đang chật vật."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 28 && age <= 75 && !in_prison && !in_service'
+  weight: 4
+  choices:
+    - id: give_generously
+      label: "Góp nhiều hơn mức đã bàn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa phần mình trước mọi người. Mái ngói mới lợp xong, các cụ nhìn bạn bằng ánh mắt kính trọng."
+          effects: { money: -0.1, relations: 3, renown: 2 }
+          deeds: [charity]
+    - id: give_share
+      label: "Góp đúng phần của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn góp đủ phần đã chia. Việc sửa kéo dài mấy tháng, nhưng cuối cùng nhà thờ cũng ra dáng như xưa."
+          effects: { money: -0.04, relations: 1 }
+    - id: delay
+      label: "Hẹn khi khác, nhà đang thiếu"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin khất. Cả họ lặng lẽ gánh phần của bạn, và bạn nghe tiếng thở dài sau lưng."
+          effects: { relations: -3 }
+
+- id: kd_clan_fund_temptation
+  status: draft
+  scene: [village, ledger]
+  title: "Quỹ họ nằm trong tay bạn"
+  text: "Bạn được giao giữ sổ quỹ họ: tiền góp hằng năm, tiền cho thuê ao, tiền công đức. Sổ chỉ do một mình bạn ghi, và nhà bạn đang túng bấn."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 30 && age <= 70 && residence == "rural" && wealth < 45 && !in_prison && !in_service'
+  weight: 4
+  once: true
+  choices:
+    - id: honest
+      label: "Ghi chép minh bạch, không đụng đến"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc to từng khoản trong buổi họp họ. Cả họ tin bạn, và nhà bạn vẫn túng nhưng bạn ngủ ngon."
+          effects: { relations: 2, renown: 1 }
+          deeds: [honest_service]
+    - id: borrow
+      label: "Lấy một phần, tính sẽ hoàn lại"
+      outcomes:
+        - weight: 2
+          text: "Bạn rút một khoản để lo việc nhà, ghi nợ vào sổ riêng. Cuối năm bạn gom đủ trả, chưa ai nhận ra."
+          effects: { money: 0.08, relations: -1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Đến kỳ đối chiếu quỹ, khoản thiếu lộ ra. Bạn bị gọi ra trước bàn thờ họ để giải thích."
+          effects: { money: -0.02, relations: -6, renown: -4, heat: 4 }
+          deeds: [fraud]
+
+- id: kd_branch_feud
+  status: draft
+  scene: [village, altar]
+  title: "Hai nhánh họ cãi nhau"
+  text: "Hai nhánh trong họ cãi nhau chuyện ai được thắp hương trước, ai giữ chìa khóa nhà thờ. Nhánh nào cũng đòi bạn đứng về phía mình."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 25 && age <= 75 && !in_prison && !in_service'
+  weight: 4
+  choices:
+    - id: mediate
+      label: "Đứng ra hòa giải"
+      outcomes:
+        - weight: 2
+          text: "Bạn gặp từng bên, nghe hết ngọn ngành và đề nghị cách thức luân phiên. Hai nhánh miễn cưỡng đồng ý, và cả họ nhẹ cả người."
+          effects: { relations: 3, renown: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Lời hòa giải của bạn khiến cả hai bên cho rằng bạn nghiêng về phía kia. Bạn bị nói ra nói vào."
+          effects: { relations: -3, happiness: -2 }
+    - id: take_side
+      label: "Đứng về phía nhánh nhà mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng về nhánh nhà mình. Nhánh bên kia không còn sang nhà bạn chúc Tết, và ngày giỗ họ cũng chia làm hai mâm."
+          effects: { relations: -3, renown: 1 }
+    - id: stay_out
+      label: "Tránh xa, không nhúng tay"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi vắng đúng buổi họp. Việc nhà thờ đành để các cụ giải quyết, còn bạn thì được yên."
+          effects: { relations: -1 }
+
+- id: kd_clan_quarrel_leave
+  status: draft
+  scene: [village, altar]
+  title: "Cãi nhau với họ, bỏ nhà thờ"
+  text: "Sau một trận cãi nhau trong buổi họp họ vì chuyện chia phần, người ta nói những lời khiến bạn tức đến run người. Bạn bước ra khỏi nhà thờ họ và tự hỏi liệu có nên quay lại."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 28 && age <= 70 && (alive.mother == 0 || alive.father == 0) && !facts.neglects_rites && !in_prison && !in_service'
+  weight: 3
+  once: true
+  choices:
+    - id: swallow
+      label: "Nuốt giận, vẫn về dự lễ giỗ họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nén giận, vẫn đến nhà thờ họ ngày giỗ và thắp hương. Chuyện cũ không ai nhắc, nhưng mọi người thôi nhìn bạn bằng ánh mắt dè chừng."
+          effects: { relations: 1, happiness: -1 }
+    - id: cut_off
+      label: "Từ nay không bước chân vào nhà thờ họ nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn thề không bước vào nhà thờ họ nữa, và giữ lời. Bàn thờ nhà bạn cũng nguội dần, vì mỗi lần thắp hương bạn lại nhớ đến buổi họp ấy."
+          effects: { relations: -4, happiness: -2 }
+          facts: { set: [neglects_rites] }
+
+# ---------- Village ----------
+
+- id: kd_village_festival
+  status: draft
+  scene: [village, market]
+  title: "Hội làng"
+  text: "Đến ngày hội làng, cờ phướn rợp lối, trống chiêng vang cả xóm. Người ở xa cũng tìm về, còn trẻ con chạy nhảy từ sáng đến tối."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 8 && residence == "rural" && !abroad && !in_prison && !in_service && !(territory == "china" && year >= 1966 && year <= 1976) && !(territory == "korea_north" && year >= 1958)'
+  weight: 5
+  small: true
+  choices:
+    - id: join_in
+      label: "Dự hội, góp vui cùng cả làng"
+      outcomes:
+        - weight: 1
+          text: "Bạn xem rước, ăn bánh, nghe hát từ trưa đến tối. Về nhà trời đã khuya mà chân vẫn muốn nhảy theo tiếng trống."
+          effects: { happiness: 3, relations: 1, money: -0.01 }
+    - id: stall
+      label: "Bày quán nhỏ bán hàng trong hội"
+      outcomes:
+        - weight: 2
+          text: "Khách đông, hàng hết sớm, bạn thu về một khoản kha khá và chẳng kịp xem rước."
+          effects: { money: 0.03, happiness: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Mưa bất chợt đổ xuống, hàng ướt sạch, hội cũng tan sớm. Bạn thu dọn trong cảnh nhếch nhác."
+          effects: { money: -0.02, happiness: -1 }
+
+- id: kd_lead_rite
+  status: draft
+  scene: [village]
+  title: "Chọn người chủ tế"
+  text: "Các cụ trong làng họp chọn người đứng chủ tế trong lễ cúng thần. Phải chọn người nhà êm ấm, con cháu đủ đầy, không tiếng xấu, và bạn nằm trong danh sách."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 40 && age <= 75 && residence == "rural" && relations >= 40 && !abroad && !in_prison && !in_service'
+  weight: 4
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận làm chủ tế"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng đầu đoàn tế, mặc áo thụng, dâng hương và đọc văn khấn. Cả làng yên lặng, và bạn thấy mình như một mắt xích nối đời trước với đời sau."
+          effects: { renown: 3, relations: 3, happiness: 2, money: -0.04 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn quên một lời trong bài văn tế, có người nhắc khẽ. Lễ vẫn xong, nhưng bạn đỏ mặt cả buổi."
+          effects: { renown: 1, happiness: -2, money: -0.04 }
+    - id: decline
+      label: "Nhường cho người khác xứng hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn cười, bảo mình chưa đủ đức độ. Các cụ gật gù và chọn người khác."
+          effects: { renown: 1 }
+
+- id: kd_communal_house
+  status: draft
+  scene: [village]
+  title: "Góp tiền sửa đình"
+  text: "Mái đình xuống cấp, kiệu rước hỏng, tượng thần phai sơn. Hội đồng làng đi từng nhà đề nghị góp tiền tu bổ; ai góp bao nhiêu sẽ được khắc tên."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 25 && age <= 75 && residence == "rural" && !abroad && !in_prison && !in_service'
+  weight: 4
+  choices:
+    - id: big_gift
+      label: "Góp một khoản lớn"
+      outcomes:
+        - weight: 1
+          text: "Tên bạn được khắc lên bia công đức. Cả làng nể phục, còn bạn thấy mình để lại một dấu ấn nhỏ."
+          effects: { money: -0.09, renown: 3, relations: 2 }
+          deeds: [charity]
+    - id: small_gift
+      label: "Góp theo sức, một ít thôi"
+      outcomes:
+        - weight: 1
+          text: "Bạn góp đúng mức mà nhà có thể. Không ai chê, cũng chẳng ai nhớ tên."
+          effects: { money: -0.03, relations: 1 }
+    - id: labor
+      label: "Không có tiền, xin góp công"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến đình mấy buổi, khuân gạch, trộn vữa và lợp ngói cùng mọi người. Mệt nhưng vui, người làng mến bạn hơn."
+          effects: { relations: 2, health: -1 }
+          deeds: [service]
+
+- id: kd_elders_feast
+  status: draft
+  scene: [village]
+  title: "Chỗ ngồi ở tiệc các cụ"
+  text: "Làng mở tiệc khao các cụ, và thứ tự chỗ ngồi theo tuổi, chức tước và đóng góp. Bạn vừa đủ điều kiện để được ngồi ở chiếu giữa, nhưng người ta bàn tán chuyện đó."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 45 && age <= 80 && residence == "rural" && !abroad && !in_prison && !in_service'
+  weight: 4
+  once: true
+  choices:
+    - id: take_place
+      label: "Ngồi đúng chỗ được xếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi đúng chỗ, nâng chén cùng các cụ. Không ai thắc mắc, và bạn nhớ mãi bữa cơm ấy."
+          effects: { relations: 2, happiness: 2 }
+    - id: bribe_seat
+      label: "Biếu riêng người sắp chỗ để được ngồi cao hơn"
+      outcomes:
+        - weight: 2
+          text: "Một phong bì kín đưa tay người sắp chỗ, và bạn được dời lên chiếu trên. Ai cũng giả vờ như không thấy."
+          effects: { money: -0.05, renown: 1 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: "Người ngồi chiếu dưới biết chuyện và nói lớn giữa tiệc. Các cụ nhìn bạn lạnh lùng, và bạn phải rời bàn."
+          effects: { money: -0.05, renown: -3, relations: -3, heat: 3 }
+          deeds: [bribery]
+    - id: give_seat
+      label: "Nhường chỗ cho người lớn tuổi hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng dậy nhường chỗ cho một cụ già. Cả chiếu khen bạn biết điều, và bạn được mời ngồi ngay cạnh các cụ."
+          effects: { relations: 3, renown: 1 }
+
+- id: kd_village_wedding
+  status: draft
+  scene: [village]
+  title: "Đám cưới cả làng góp tay"
+  text: "Nhà hàng xóm có đám cưới. Cả xóm được mời, ai cũng góp công góp của: người dựng rạp, người nấu cỗ, người mượn bát đũa."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 16 && age <= 75 && residence == "rural" && !abroad && !in_prison && !in_service'
+  weight: 4
+  small: true
+  choices:
+    - id: help
+      label: "Đến giúp từ sáng sớm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhóm lửa, thái thịt, bưng mâm từ sáng đến tối. Mệt rã rời, nhưng khi pháo nổ, bạn thấy mình là một phần của xóm."
+          effects: { relations: 3, happiness: 2, health: -1 }
+    - id: envelope
+      label: "Chỉ mừng phong bì rồi đến ăn cỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa phong bì, ăn một bữa cỗ ngon rồi ra về. Chủ nhà cảm ơn, nhưng người ở lại phụ bếp nhìn bạn đi."
+          effects: { money: -0.02, relations: 1 }
+
+- id: kd_village_funeral
+  status: draft
+  scene: [village]
+  title: "Đám tang trong xóm"
+  text: "Một người lớn tuổi trong xóm qua đời. Cả xóm mang gạo, mang củi đến phụ giúp, còn nhà tang chủ thì chật kín người ra vào."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 14 && age <= 80 && residence == "rural" && !abroad && !in_prison && !in_service'
+  weight: 4
+  small: true
+  choices:
+    - id: stay_night
+      label: "Ở lại thức đêm cùng gia đình tang chủ"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi đến sáng bên linh cữu, rót nước cho khách và nhóm lại bếp lửa. Nhà tang chủ nhớ ơn bạn, và bạn nghĩ nhiều về đời người."
+          effects: { relations: 3, happiness: -1, health: -1 }
+          deeds: [service]
+    - id: send_gift
+      label: "Đến thắp hương, gửi phong bì rồi về"
+      outcomes:
+        - weight: 1
+          text: "Bạn thắp hương, cúi chào và để lại phong bì phúng viếng. Việc nhà bạn đang chờ, và bạn ra về với chút áy náy."
+          effects: { money: -0.02, relations: 1 }
+
+- id: kd_child_tells_ancestors
+  status: draft
+  scene: [village, altar]
+  title: "Chuyện kể bên bàn thờ"
+  text: "Chiều nay bạn ngồi bên bàn thờ nhìn những tấm ảnh cũ. Người lớn trong nhà kể cho bạn nghe chuyện những người đã khuất: ai làm nghề gì, ai hiền, ai nóng tính."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 6 && age <= 13 && len(home.with) > 0 && !in_prison'
+  weight: 4
+  small: true
+  choices:
+    - id: listen
+      label: "Ngồi nghe đến hết chuyện"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe say sưa, và những cái tên xa lạ dần có khuôn mặt trong đầu bạn. Bạn thấy mình thuộc về một dòng chảy lớn hơn."
+          effects: { happiness: 2, knowledge: 1 }
+    - id: run_off
+      label: "Chạy ra sân chơi với bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe được vài câu rồi chạy ra sân. Người lớn cười, bảo rồi lớn sẽ hiểu."
+          effects: { happiness: 1 }
+
+- id: kd_child_festival_job
+  status: draft
+  scene: [village, market]
+  title: "Được giao việc trong ngày hội"
+  text: "Trong ngày hội của xóm, người lớn giao cho bạn giữ đèn lồng đi đầu đoàn rước. Việc nhỏ thôi, nhưng bạn thấy mình quan trọng hẳn."
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && age >= 8 && age <= 15 && residence == "rural" && !in_prison && !(territory == "china" && year >= 1966 && year <= 1976) && !(territory == "korea_north" && year >= 1958)'
+  weight: 4
+  small: true
+  choices:
+    - id: proud
+      label: "Cầm đèn đi thật nghiêm trang"
+      outcomes:
+        - weight: 3
+          text: "Bạn bước từng bước đều, mắt nhìn thẳng. Người lớn bên đường mỉm cười, và bạn nhớ mãi cảm giác ấy."
+          effects: { happiness: 3, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn vấp chân giữa đường, đèn rơi xuống đất. Cả đoàn bật cười, mặt bạn nóng bừng nhưng rồi cũng cười theo."
+          effects: { happiness: -1 }

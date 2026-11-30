@@ -1,0 +1,367 @@
+# yaml-language-server: $schema=schema/disasters.schema.json
+# Hard years by Territory (ADR 0027). Each year the Territory a Life lives in may have a sourced historical disaster
+# (`events`, checked first) or a bad season drawn from its hazard table (`seasons`). The engine cuts that year's
+# income of a farming household (in the countryside, with a farm job or none) by the kind's `farm_loss`, everyone
+# else's by `town_loss`, and writes the kind's line (the sourced disaster's name is the line's title). Every card can
+# read `disaster` (the kind), `disaster_event` (a sourced disaster's id) and `disaster_hit`.
+#
+# Losses are shares of one year's income, project estimates of a bad harvest, not measured figures. Season chances
+# are rough return periods per year for the Territory as a whole (docs/data-sources.md, "Disasters and seasons").
+# Large Territories (China, India, Russia, the USA) list only disasters felt across the country, never a local one.
+
+kinds:
+  flood:
+    name: lũ lụt
+    farm_loss: 0.35
+    town_loss: 0
+    farm_text: "Nước lũ tràn qua đồng, cuốn đi một phần lớn mùa màng. Cả nhà phải thắt lưng buộc bụng."
+  typhoon:
+    name: bão lớn
+    farm_loss: 0.3
+    town_loss: 0.05
+    farm_text: "Một trận bão lớn quật đổ hoa màu, tốc mái nhà. Năm nay thu hoạch chẳng được bao nhiêu."
+    town_text: "Bão quật đổ cây, tốc mái, phố xá ngổn ngang nhiều ngày. Việc làm ăn đình trệ một thời gian."
+  drought:
+    name: hạn hán
+    farm_loss: 0.4
+    town_loss: 0
+    farm_text: "Trời không mưa suốt mùa. Ruộng nứt nẻ, cây cối héo rũ, mùa màng năm nay thất bát."
+  famine:
+    name: nạn đói
+    farm_loss: 0.55
+    town_loss: 0.25
+    farm_text: "Đói kém lan khắp vùng. Nhà nào cũng phải dè sẻn từng bữa, ăn cầm hơi qua ngày."
+    town_text: "Lương thực khan hiếm, giá cả leo thang từng ngày. Đồng tiền kiếm được chẳng mua nổi bao nhiêu."
+  earthquake:
+    name: động đất
+    farm_loss: 0.2
+    town_loss: 0.2
+    farm_text: "Đất rung chuyển dữ dội. Nhà cửa, chuồng trại hư hại, phải mất cả năm mới gượng dậy được."
+    town_text: "Đất rung chuyển dữ dội. Nhà cửa, phố xá đổ nát; nhiều nơi phải đóng cửa làm ăn cả năm."
+
+# Bad seasons: in each year, the hazards that hold are laid end to end in this order and one draw decides.
+seasons:
+  vietnam_north:
+    - { kind: flood, chance: 0.06 }
+    - { kind: typhoon, chance: 0.04 }
+  vietnam_north_central:
+    - { kind: typhoon, chance: 0.1 }
+    - { kind: flood, chance: 0.06 }
+    - { kind: drought, chance: 0.04 }
+  vietnam_south_central:
+    - { kind: typhoon, chance: 0.07 }
+    - { kind: flood, chance: 0.06 }
+    - { kind: drought, chance: 0.05 }
+  vietnam_south:
+    - { kind: flood, chance: 0.05 }
+    - { kind: drought, chance: 0.03 }
+  china:
+    - { kind: flood, chance: 0.05 }
+    - { kind: drought, chance: 0.04 }
+  india:
+    - { kind: drought, chance: 0.06 }
+    - { kind: flood, chance: 0.05 }
+    - { kind: typhoon, chance: 0.02 }
+  russia:
+    - { kind: drought, chance: 0.05 }
+  usa:
+    - { kind: drought, chance: 0.03 }
+    - { kind: flood, chance: 0.02 }
+    - { kind: typhoon, chance: 0.02 }
+  uk:
+    - { kind: flood, chance: 0.02 }
+  france:
+    - { kind: flood, chance: 0.02 }
+    - { kind: drought, chance: 0.02 }
+  japan:
+    - { kind: typhoon, chance: 0.06 }
+    - { kind: flood, chance: 0.02 }
+    - { kind: earthquake, chance: 0.015 }
+  korea_north:
+    - { kind: flood, chance: 0.05 }
+    - { kind: drought, chance: 0.03 }
+  korea_south:
+    - { kind: typhoon, chance: 0.05 }
+    - { kind: flood, chance: 0.04 }
+
+# Sourced disasters, checked before the seasons. The first listed wins when two overlap.
+events:
+  # Vietnam
+  - id: typhoon_1904_south
+    kind: typhoon
+    territories: [vietnam_south]
+    from: 1904
+    to: 1904
+    name: Bão năm Thìn
+    source: "Bulletin économique de l'Indochine (1904), report on the typhoon of May 1904 in Cochinchina"
+  - id: famine_1945
+    kind: famine
+    territories: [vietnam_north, vietnam_north_central]
+    from: 1944
+    to: 1945
+    name: Nạn đói năm Ất Dậu
+    farm_loss: 0.65
+    town_loss: 0.35
+    source: "Bui Minh Dung (1995), Japan's role in the Vietnamese starvation of 1944–45, Modern Asian Studies 29(3)"
+  - id: flood_1971_north
+    kind: flood
+    territories: [vietnam_north]
+    from: 1971
+    to: 1971
+    name: Lũ lớn năm Tân Hợi
+    farm_loss: 0.45
+    source: "EM-DAT, CRED/UCLouvain: Viet Nam flood of August 1971 (Red River)"
+  - id: typhoon_linda_1997
+    kind: typhoon
+    territories: [vietnam_south]
+    from: 1997
+    to: 1997
+    name: Bão Linda
+    source: "EM-DAT, CRED/UCLouvain: Tropical storm Linda, November 1997"
+  - id: flood_1999_central
+    kind: flood
+    territories: [vietnam_north_central, vietnam_south_central]
+    from: 1999
+    to: 1999
+    name: Đại hồng thủy miền Trung
+    farm_loss: 0.45
+    source: "EM-DAT, CRED/UCLouvain: Viet Nam floods of November 1999; IFRC appeal 30/99"
+  - id: flood_mekong_2000
+    kind: flood
+    territories: [vietnam_south]
+    from: 2000
+    to: 2000
+    name: Lũ lớn đồng bằng sông Cửu Long
+    source: "Mekong River Commission (2001), The 2000 flood in the Mekong basin"
+  - id: drought_2016_mekong
+    kind: drought
+    territories: [vietnam_south, vietnam_south_central]
+    from: 2016
+    to: 2016
+    name: Hạn mặn năm 2016
+    source: "UNDP and Government of Viet Nam (2016), Viet Nam drought and saltwater intrusion: transitioning from emergency to recovery"
+  # China (felt across the country)
+  - id: famine_1876_north_china
+    kind: famine
+    territories: [china]
+    from: 1876
+    to: 1879
+    name: Nạn đói lớn miền Hoa Bắc
+    source: "Edgerton-Tarpley, K. (2008), Tears from Iron: Cultural Responses to Famine in Nineteenth-Century China"
+  - id: flood_1931_china
+    kind: flood
+    territories: [china]
+    from: 1931
+    to: 1931
+    name: Đại hồng thủy năm 1931
+    source: "Courtney, C. (2018), The Nature of Disaster in China: The 1931 Yangzi River Flood"
+  - id: famine_1959_china
+    kind: famine
+    territories: [china]
+    from: 1959
+    to: 1961
+    name: Nạn đói lớn 1959–1961
+    source: "Yang Jisheng (2012), Tombstone: The Great Chinese Famine, 1958–1962"
+  # India
+  - id: famine_1876_india
+    kind: famine
+    territories: [india]
+    from: 1876
+    to: 1878
+    name: Nạn đói lớn 1876–1878
+    source: "Davis, M. (2001), Late Victorian Holocausts, ch. 1"
+  - id: famine_1896_india
+    kind: famine
+    territories: [india]
+    from: 1896
+    to: 1897
+    name: Nạn đói 1896–1897
+    source: "Davis, M. (2001), Late Victorian Holocausts, ch. 5"
+  - id: famine_1899_india
+    kind: famine
+    territories: [india]
+    from: 1899
+    to: 1900
+    name: Nạn đói 1899–1900
+    source: "Davis, M. (2001), Late Victorian Holocausts, ch. 5"
+  - id: famine_1943_bengal
+    kind: famine
+    territories: [india]
+    from: 1943
+    to: 1943
+    name: Nạn đói Bengal
+    source: "Sen, A. (1981), Poverty and Famines, ch. 6"
+  # Russia
+  - id: famine_1891_russia
+    kind: famine
+    territories: [russia]
+    from: 1891
+    to: 1892
+    name: Nạn đói 1891–1892
+    source: "Robbins, R. (1975), Famine in Russia, 1891–1892"
+  - id: famine_1921_russia
+    kind: famine
+    territories: [russia]
+    from: 1921
+    to: 1922
+    name: Nạn đói vùng sông Volga
+    source: "Patenaude, B. (2002), The Big Show in Bololand: The American Relief Expedition to Soviet Russia in the Famine of 1921"
+  - id: famine_1932_soviet
+    kind: famine
+    territories: [russia]
+    from: 1932
+    to: 1933
+    name: Nạn đói 1932–1933
+    source: "Davies, R. W. and Wheatcroft, S. (2004), The Years of Hunger: Soviet Agriculture, 1931–1933"
+  - id: famine_1946_soviet
+    kind: famine
+    territories: [russia]
+    from: 1946
+    to: 1947
+    name: Nạn đói 1946–1947
+    source: "Ellman, M. (2000), The 1947 Soviet famine and the entitlement approach to famines, Cambridge Journal of Economics 24(5)"
+  - id: drought_2010_russia
+    kind: drought
+    territories: [russia]
+    from: 2010
+    to: 2010
+    name: Hạn hán và nắng nóng năm 2010
+    farm_loss: 0.25
+    source: "EM-DAT, CRED/UCLouvain: Russian Federation heat wave and drought, summer 2010"
+  # United States
+  - id: flood_1927_mississippi
+    kind: flood
+    territories: [usa]
+    from: 1927
+    to: 1927
+    name: Đại lũ sông Mississippi
+    farm_loss: 0.2
+    source: "Barry, J. (1997), Rising Tide: The Great Mississippi Flood of 1927"
+  - id: drought_1934_dust_bowl
+    kind: drought
+    territories: [usa]
+    from: 1934
+    to: 1936
+    name: Những năm bão bụi
+    source: "Worster, D. (1979), Dust Bowl: The Southern Plains in the 1930s"
+  # United Kingdom
+  - id: flood_1953_north_sea
+    kind: flood
+    territories: [uk]
+    from: 1953
+    to: 1953
+    name: Lũ Biển Bắc năm 1953
+    farm_loss: 0.15
+    source: "Met Office, The great flood of 1953 (storm surge of 31 January 1953)"
+  - id: drought_1976_uk
+    kind: drought
+    territories: [uk]
+    from: 1976
+    to: 1976
+    name: Đại hạn năm 1976
+    farm_loss: 0.2
+    source: "Met Office, The 1976 drought and heatwave"
+  # France
+  - id: flood_1910_paris
+    kind: flood
+    territories: [france]
+    from: 1910
+    to: 1910
+    name: Trận lụt Paris năm 1910
+    farm_loss: 0.15
+    town_loss: 0.08
+    text: "Sông Seine dâng tràn, nước ngập phố xá suốt nhiều tuần. Không ít nơi làm ăn phải đóng cửa chờ nước rút."
+    source: "Jackson, J. (2010), Paris Under Water: How the City of Light Survived the Great Flood of 1910"
+  - id: drought_2003_france
+    kind: drought
+    territories: [france]
+    from: 2003
+    to: 2003
+    name: Nắng nóng và hạn hán năm 2003
+    farm_loss: 0.2
+    source: "EM-DAT, CRED/UCLouvain: France heat wave, August 2003"
+  # Japan
+  - id: earthquake_1923_kanto
+    kind: earthquake
+    territories: [japan]
+    from: 1923
+    to: 1923
+    name: Đại động đất Kantō
+    farm_loss: 0.1
+    town_loss: 0.2
+    source: "Schencking, J. C. (2013), The Great Kantō Earthquake and the Chimera of National Reconstruction in Japan"
+  - id: famine_1934_tohoku
+    kind: famine
+    territories: [japan]
+    from: 1934
+    to: 1934
+    name: Nạn đói vùng Tōhoku
+    farm_loss: 0.4
+    town_loss: 0.05
+    source: "Smith, K. (2001), A Time of Crisis: Japan, the Great Depression, and Rural Revitalization"
+  - id: famine_1945_japan
+    kind: famine
+    territories: [japan]
+    from: 1945
+    to: 1946
+    name: Nạn thiếu ăn sau chiến tranh
+    farm_loss: 0.25
+    town_loss: 0.3
+    source: "Dower, J. (1999), Embracing Defeat: Japan in the Wake of World War II, ch. 2"
+  - id: typhoon_1959_isewan
+    kind: typhoon
+    territories: [japan]
+    from: 1959
+    to: 1959
+    name: Bão Isewan
+    source: "Japan Meteorological Agency, Typhoon Vera (Isewan typhoon), September 1959"
+  - id: earthquake_1995_hanshin
+    kind: earthquake
+    territories: [japan]
+    from: 1995
+    to: 1995
+    name: Động đất Hanshin
+    farm_loss: 0.05
+    town_loss: 0.1
+    source: "EM-DAT, CRED/UCLouvain: Great Hanshin (Kobe) earthquake, January 1995"
+  - id: earthquake_2011_tohoku
+    kind: earthquake
+    territories: [japan]
+    from: 2011
+    to: 2011
+    name: Động đất và sóng thần Tōhoku
+    farm_loss: 0.15
+    town_loss: 0.1
+    text: "Đất rung chuyển rồi sóng thần ập vào bờ. Cả nước chìm trong tang tóc; việc làm ăn đình trệ nhiều tháng."
+    source: "EM-DAT, CRED/UCLouvain: Tohoku earthquake and tsunami, March 2011"
+  # Korea
+  - id: flood_1925_eulchuk
+    kind: flood
+    territories: [korea_south]
+    from: 1925
+    to: 1925
+    name: Đại hồng thủy năm Ất Sửu
+    source: "Korea Meteorological Administration, Records of the 1925 (Eulchuk) great flood of the Han River"
+  - id: famine_1995_north_korea
+    kind: famine
+    territories: [korea_north]
+    from: 1995
+    to: 1998
+    name: Nạn đói những năm 1990
+    farm_loss: 0.6
+    town_loss: 0.4
+    source: "Haggard, S. and Noland, M. (2007), Famine in North Korea: Markets, Aid, and Reform"
+  - id: typhoon_rusa_2002
+    kind: typhoon
+    territories: [korea_south]
+    from: 2002
+    to: 2002
+    name: Bão Rusa
+    source: "Korea Meteorological Administration, Typhoon Rusa, August–September 2002"
+  - id: typhoon_maemi_2003
+    kind: typhoon
+    territories: [korea_south]
+    from: 2003
+    to: 2003
+    name: Bão Maemi
+    source: "Korea Meteorological Administration, Typhoon Maemi, September 2003"

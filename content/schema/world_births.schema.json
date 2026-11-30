@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "World births per year in millions, anchor years (the birth page's odds line)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["anchors"],
+  "properties": {
+    "anchors": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9]{4}$" },
+      "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }
+    }
+  }
+}

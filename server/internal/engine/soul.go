@@ -90,6 +90,7 @@ type Soul struct {
 	trace         []Year
 	cardsSeen     map[string]bool // card ids met in finished Lives: drawn less often in later Lives (repetition control)
 	taken         []TakenChoice   // the cards answered in the current Life and its Afterlife (replays only)
+	replayAt      int             // the index in the action log of the action being replayed (replays only)
 }
 
 // TakenChoice is a card the player answered, with where it sits among the PlayedYears: it follows
@@ -103,6 +104,11 @@ type TakenChoice struct {
 	Label     string
 	Outcome   []Entry
 	Kind      string // "" for a card, a work action or a purchase; "pursuit" for a change of Pursuit
+	// Action is the answer's index in the action log, Card the card it answered and Others the card's other choices:
+	// what a "what if" branch needs to cut the log there and answer otherwise (turning.go).
+	Action int
+	Card   string
+	Others []ChoiceOption
 }
 
 // TakenChoices returns the answers given in the current Life and its Afterlife so far, in order. Only
@@ -111,11 +117,11 @@ func (s *Soul) TakenChoices() []TakenChoice { return slices.Clone(s.taken) }
 
 // record keeps an answered card when the Soul traces its years. A choice that started a new Life
 // (and so cleared the trace) belongs to the old one and is left out.
-func (s *Soul) record(lives int, title, label string, entries []Entry) {
+func (s *Soul) record(lives int, title, label string, entries []Entry, card string, others []ChoiceOption) {
 	if !s.tracing || s.lives != lives || (title == "" && len(entries) == 0) {
 		return
 	}
-	t := TakenChoice{After: len(s.trace), Title: title, Label: label, Outcome: entries}
+	t := TakenChoice{After: len(s.trace), Title: title, Label: label, Outcome: entries, Action: s.replayAt, Card: card, Others: others}
 	if n := len(s.trace); n > 0 {
 		t.Age, t.HasAge, t.Afterlife = s.trace[n-1].Age, true, s.trace[n-1].RealmID != ""
 	}
@@ -375,6 +381,7 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 			}
 			annotate[i] = id + cardSep + card
 		}
+		s.replayAt = i
 		if _, err := s.Choose(id); err != nil {
 			return nil, fmt.Errorf("replay action #%d: %w", i, err)
 		}
@@ -593,20 +600,23 @@ func (s *Soul) Pending() *Decision {
 // Choose answers Pending: an event card of the Life or Afterlife, the Judgment scene, a Rebirth Gate
 // option (or ChoiceStay) or the Imprint to drop.
 func (s *Soul) Choose(id string) ([]Entry, error) {
-	var title, label string
+	var title, label, card string
+	var others []ChoiceOption
 	// A purchase is answered in a dialog, not on the pending card.
 	if p := s.Pending(); s.tracing && p != nil && !isInvestmentAction(id) && !strings.HasPrefix(id, afterlifeSpendPrefix) {
-		title = p.Title
+		title, card = p.Title, p.EventID
 		for _, c := range p.Choices {
 			if c.ID == id {
 				label = c.Label
+			} else {
+				others = append(others, c)
 			}
 		}
 	}
 	lives := s.lives
 	entries, err := s.choose(id)
 	if err == nil {
-		s.record(lives, title, label, entries)
+		s.record(lives, title, label, entries, card, others)
 		for _, e := range entries {
 			if main, second, ok := strings.Cut(e.Pursuit, "|"); ok && s.lives == lives {
 				s.recordPursuit(main, second)
@@ -668,7 +678,7 @@ func (s *Soul) ApplyWorkAction(action string) ([]Entry, error) {
 		s.endLife()
 	}
 	if err == nil {
-		s.record(lives, "", "", entries)
+		s.record(lives, "", "", entries, "", nil)
 	}
 	return entries, err
 }
@@ -724,7 +734,7 @@ func (s *Soul) endLife() {
 		s.cardsSeen = map[string]bool{}
 	}
 	l.markSeen(s.cardsSeen)
-	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause)
+	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause, l.factEnv())
 	s.stage = StageJudgment
 	faith, _, _ := strings.Cut(s.verdict.Faith, ":")
 	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Origin().Territory, Faith: faith, Age: l.Age(),
@@ -1002,6 +1012,7 @@ func (s *Soul) reborn() {
 	m.seen = maps.Clone(s.cardsSeen)
 	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
 	m.Gentle = s.gentle
+	m.Karma, m.LifeNo = carriedKarma(s.c, s.life.karma, s.lives+1), s.lives+1
 
 	l, err := StartWith(s.c, LifeSeed(s.seed, s.lives+1), b, m)
 	if err != nil { // the content linter guarantees a valid era and Territories

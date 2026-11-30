@@ -1,3 +1,4 @@
+import { BirthMap } from "./BirthMap";
 import { useMemo, useState, type CSSProperties } from "react";
 import type { LifeView } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
@@ -5,6 +6,7 @@ import { landingText } from "../landing/strings";
 import { canChi } from "./canChi";
 import { birthText } from "./strings";
 import "./birth.css";
+import { prefersReducedMotion } from "../readingPreferences";
 
 const placeNames = Object.values(landingText.options.territories);
 
@@ -50,9 +52,6 @@ function Seal({ year }: { year: number }) {
   );
 }
 
-function prefersReducedMotion(): boolean {
-  return !window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches;
-}
 
 interface Fact { name: string; value: string }
 
@@ -85,7 +84,7 @@ function factsOf(life: LifeView): Fact[] {
 export function BirthSequence({ life, onBegin }: { life: LifeView; onBegin: () => void }) {
   const [skipped, setSkipped] = useState(false);
   const [turning, setTurning] = useState(false);
-  const [reduced] = useState(prefersReducedMotion);
+  const [reduced] = useState(() => prefersReducedMotion(true));
   const fast = skipped || reduced;
   const places = useMemo(() => reelOf(placeNames, life.territoryName, life.birthYear), [life.territoryName, life.birthYear]);
   const years = useMemo(() => {
@@ -129,6 +128,12 @@ export function BirthSequence({ life, onBegin }: { life: LifeView; onBegin: () =
               <Seal year={life.birthYear} />
             </header>
             <p className="birth-scribe">{birthText.scribe}</p>
+            {life.birthOneIn > 0 && (
+              <div className="birth-odds">
+                <BirthMap territory={life.territory} label={birthText.mapLabel(life.territoryName)} />
+                <p>{birthText.odds(life.birthOneIn, life.territoryName, life.birthYear)}</p>
+              </div>
+            )}
             <dl className="birth-facts">
               {facts.map((fact, i) => (
                 <div key={fact.name} style={{ "--i": i } as CSSProperties}>

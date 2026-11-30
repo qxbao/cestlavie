@@ -41,6 +41,8 @@ type Life struct {
 	ClosedAt       pgtype.Timestamptz
 	FirstLifeName  string
 	Moments        json.RawMessage
+	LotDay         pgtype.Text
+	BranchOf       pgtype.UUID
 }
 
 type LifeShare struct {
@@ -73,9 +75,10 @@ type OauthIdentity struct {
 }
 
 type Soul struct {
-	ID           uuid.UUID
-	TokenHash    string
-	CreatedAt    pgtype.Timestamptz
-	GuestRetired bool
-	MergedInto   pgtype.UUID
+	ID            uuid.UUID
+	TokenHash     string
+	CreatedAt     pgtype.Timestamptz
+	GuestRetired  bool
+	MergedInto    pgtype.UUID
+	CohortPrivate bool
 }

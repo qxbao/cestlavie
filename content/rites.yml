@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=schema/rites.schema.json
+# Rites (ADR 0029): the yearly duties of kin where ancestors are honoured. Each year a rite whose `when` holds in one
+# of its Territories costs `cost` years of the Territory-year's median income (the household pays while the Life
+# lives at home), and writes its line the first year it is kept and every `every` years after. A Life whose
+# `neglect` holds pays nothing and takes the neglect effects and line instead (cards set and clear the fact
+# `neglects_rites`). Costs are project estimates: a modest offering, not a feast.
+
+rites:
+  - id: gio_parents
+    territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south, china, korea_north, korea_south, japan]
+    when: 'age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !in_service'
+    cost: 0.02
+    every: 10
+    text: "Đến ngày giỗ cha mẹ, bạn sửa soạn mâm cúng, thắp nén hương mời người đã khuất về với con cháu."
+    neglect: 'facts.neglects_rites'
+    neglect_text: "Ngày giỗ trôi qua mà nhà không có mâm cúng nào. Họ hàng xì xào sau lưng bạn."
+    neglect_effects: { relations: -2 }
+  - id: gio_spouse
+    territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south, china, korea_north, korea_south, japan]
+    when: 'facts.widowed && !in_prison && !in_service'
+    cost: 0.01
+    every: 10
+    text: "Ngày giỗ người bạn đời, bạn bày mâm cơm và ngồi lặng hồi lâu trước di ảnh."
+    neglect: 'facts.neglects_rites'
+    neglect_text: "Ngày giỗ người bạn đời qua đi lặng lẽ, không khói hương. Con cháu nhìn bạn mà không nói gì."
+    neglect_effects: { relations: -1 }
+  - id: clan_fund
+    territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south, china, korea_north, korea_south]
+    when: 'age >= 25 && residence == "rural" && !abroad && !in_prison && !in_service && !(territory == "china" && year >= 1966 && year <= 1976) && !(territory == "korea_north" && year >= 1958)'
+    cost: 0.01
+    every: 10
+    text: "Bạn góp phần tiền vào quỹ họ để sửa sang nhà thờ họ và lo việc tế tự đầu năm."
+    neglect: 'facts.neglects_rites'
+    neglect_text: "Năm nay bạn không góp quỹ họ. Trong buổi họp họ, có người nhắc tên bạn chẳng mấy thiện cảm."
+    neglect_effects: { relations: -1 }

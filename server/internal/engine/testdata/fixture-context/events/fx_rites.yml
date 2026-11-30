@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014, ADR 0029), not game content: an adult of southern Vietnam who has lost a parent is asked
+# whether to keep the death anniversaries; stopping sets the fact the rites read as neglect.
+- id: fx_ctx_rites_stop
+  status: draft
+  title: "Giỗ chạp"
+  text: "Bạn nghĩ đến chuyện thôi làm giỗ."
+  when: 'territory == "vietnam_south" && age >= 19 && (alive.mother == 0 || alive.father == 0) && !facts.neglects_rites'
+  weight: 100000
+  once: true
+  choices:
+    - id: fx_rites_stop
+      label: "Thôi làm giỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn thôi làm giỗ."
+          facts: { set: [neglects_rites] }

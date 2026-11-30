@@ -3,6 +3,7 @@ import { blit } from "./blit";
 import { composeScene } from "./composeScene";
 import { sceneDescription } from "./description";
 import type { ScenePicture } from "./picture";
+import { onMotionChange, prefersReducedMotion } from "../readingPreferences";
 
 export type { ScenePicture } from "./picture";
 
@@ -28,8 +29,7 @@ export function SceneView({ picture, className, turn, realmName, worldScene }: {
     if (!target) return;
     if (key !== renderedPicture.current && blit(target, composeScene(picture))) renderedPicture.current = key;
     // The scene lives only while motion is welcome and the page is visible; a still frame otherwise.
-    const motion = window.matchMedia?.("(prefers-reduced-motion: no-preference)");
-    if (!motion?.matches || typeof requestAnimationFrame === "undefined") return;
+    if (prefersReducedMotion(true) || typeof requestAnimationFrame === "undefined") return;
     let frame = 0;
     let last = 0;
     const start = performance.now();
@@ -40,13 +40,14 @@ export function SceneView({ picture, className, turn, realmName, worldScene }: {
       blit(target, composeScene(picture, (now - start) / 1000));
     };
     const stop = () => {
+      if (!prefersReducedMotion(true)) return;
       cancelAnimationFrame(frame);
       blit(target, composeScene(picture));
     };
     frame = requestAnimationFrame(tick);
-    motion.addEventListener("change", stop);
+    const unsubscribe = onMotionChange(stop);
     return () => {
-      motion.removeEventListener("change", stop);
+      unsubscribe();
       cancelAnimationFrame(frame);
     };
     // The picture is compared by value: a new object with the same content keeps the running scene.
@@ -57,13 +58,12 @@ export function SceneView({ picture, className, turn, realmName, worldScene }: {
     const last = previousTurn.current;
     previousTurn.current = turn;
     if (last === undefined || turn === undefined || last === turn) return;
-    const motion = window.matchMedia?.("(prefers-reduced-motion: no-preference)");
-    if (!motion?.matches) return;
+    if (prefersReducedMotion(true)) return;
     const fade = canvas.current?.animate?.([{ opacity: 0.55 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
     const cancel = () => fade?.cancel();
-    motion.addEventListener("change", cancel);
+    const unsubscribe = onMotionChange(cancel);
     return () => {
-      motion.removeEventListener("change", cancel);
+      unsubscribe();
       cancel();
     };
   }, [turn]);

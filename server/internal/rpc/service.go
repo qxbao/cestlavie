@@ -13,6 +13,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"math"
 	"net/http"
 	"slices"
 	"sort"
@@ -129,7 +130,8 @@ func (s *Service) auth() connect.Interceptor {
 	return connect.UnaryInterceptorFunc(func(next connect.UnaryFunc) connect.UnaryFunc {
 		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
 			procedure := req.Spec().Procedure
-			if procedure == cestlaviev1connect.LifeServiceGetSharedLifeProcedure || procedure == cestlaviev1connect.LifeServiceGetHelpLinesProcedure {
+			if procedure == cestlaviev1connect.LifeServiceGetSharedLifeProcedure || procedure == cestlaviev1connect.LifeServiceGetHelpLinesProcedure ||
+				procedure == cestlaviev1connect.LifeServiceGetDailyLotProcedure {
 				return next(ctx, req)
 			}
 			if s.accounts != nil {
@@ -169,7 +171,8 @@ func (s *Service) auth() connect.Interceptor {
 func readOnlyRPC(procedure string) bool {
 	switch procedure {
 	case cestlaviev1connect.LifeServiceGetLifeProcedure, cestlaviev1connect.LifeServiceListSoulsProcedure,
-		cestlaviev1connect.LifeServiceGetChronicleProcedure:
+		cestlaviev1connect.LifeServiceGetChronicleProcedure, cestlaviev1connect.LifeServiceGetCycleMapProcedure,
+		cestlaviev1connect.LifeServiceGetCohortProcedure, cestlaviev1connect.LifeServiceGetCohortPrivacyProcedure:
 		return true
 	default:
 		return false
@@ -214,6 +217,9 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 	kin, err := s.kinOf(ctx, store.Life{})
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	if req.DailyLot {
+		return s.startLot(ctx, req, kin)
 	}
 	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Country: req.Country, Name: strings.TrimSpace(req.Name)}, req.Gentle, req.Imprint, kin...)
 }
@@ -686,6 +692,7 @@ func snapshot(sl *engine.Soul) []byte {
 		"stage": sl.Stage(), "life_status": l.Status(), "lives": sl.Lives(), "lineage": sl.Lineage(), "name": l.Identity().Name,
 		"birth_year": o.Year, "territory_name": l.Territory().NameAt(o.Year),
 		"year": l.Year(), "age": l.Age(), "stats": l.Stats(), "skills": l.Skills(), "facts": l.Facts(),
+		"cycle": soulVisits(sl), // the Cycle map reads it (cyclemap.go)
 	})
 	return b
 }
@@ -719,6 +726,15 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Money:       moneyPB(l.Money()),
 		Facts:       factsPB(l.Facts()),
 		KeptMoments: keptMomentsPB(row.Moments), FocusYears: focusYearsPB(l.FocusYears()),
+	}
+	v.LotDay = row.LotDay.String
+	if births := t.At(o.Year).Births; births > 0 {
+		v.BirthOneIn = int32(math.Round(sl.Content().WorldBirths.At(o.Year) / births))
+	}
+	karma, forgotten := l.KarmaLines()
+	v.KarmaForgotten = int32(forgotten)
+	for _, k := range karma {
+		v.Karma = append(v.Karma, &pb.KarmaLine{Kind: k.Kind, Text: k.Text, Past: k.Past})
 	}
 	if sl.Stage() == engine.StageLife {
 		v.Residence = residencePB(sl.Content(), l.Residence(), l.Money().Year)

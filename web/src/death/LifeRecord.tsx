@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { GameApi } from "../api";
 import type { FocusShare, Figure, LifeView } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
@@ -6,6 +6,9 @@ import { compactMoney, compactNumber, nominalMoney } from "../money";
 import { StatBars } from "../play/bars";
 import { ShareLifeButton } from "../ShareLifeButton";
 import { LifeMap, SurvivalCurve } from "../SidePanels";
+import type { LifePortraitAppearance } from "../scene/composePortrait";
+import { EpitaphButton } from "./EpitaphButton";
+import { TurningPoints } from "./TurningPoints";
 import { LegacyRadar } from "./LegacyRadar";
 import type { Moment } from "./highlights";
 import { strings } from "./strings";
@@ -48,7 +51,13 @@ function adultYearsLine(shares: readonly FocusShare[]): string {
 }
 
 /** The life record page: facts, Legacy, the life map and survival curve, the people, the moments and sharing. */
-export function LifeRecord({ life, moments, features }: { life: LifeView; moments: Moment[]; features?: GameApi }) {
+export function LifeRecord({ life, moments, features, portrait, onBranch }: {
+  life: LifeView; moments: Moment[]; features?: GameApi; portrait?: LifePortraitAppearance;
+  /** Opens a "what if" branch made from this Life's turning points. */
+  onBranch?: (lifeId: string) => void;
+}) {
+  const [shareUrl, setShareUrl] = useState<string>();
+  const kept = moments.find((m) => m.kind === "kept") ?? moments.find((m) => m.kind === "milestone" || m.kind === "choice");
   const residence = life.residence;
   const money = life.money;
   const unit = money?.currencyUnit || money?.currencySymbol || "";
@@ -141,15 +150,22 @@ export function LifeRecord({ life, moments, features }: { life: LifeView; moment
         </Section>
       )}
 
+      {features && onBranch && <TurningPoints api={features} lifeId={life.lifeId} onBranch={onBranch} />}
+
       <Section title={strings.record.endStats}>
         <StatBars stats={life.stats} />
       </Section>
 
       {features && (
         <Section title={strings.record.share}>
-          <ShareLifeButton api={features} lifeId={life.lifeId} lifeNo={life.livesLived} displayedYear={life.year} />
+          <ShareLifeButton api={features} lifeId={life.lifeId} lifeNo={life.livesLived} displayedYear={life.year} onLink={setShareUrl} />
         </Section>
       )}
+      <EpitaphButton data={{
+        name: life.identity?.name ?? "", sex: life.identity?.sex ?? "", birthYear: life.birthYear, deathYear: life.year,
+        age: life.age, place: life.territoryName, legacy: life.legacy, lotDay: life.lotDay || undefined, url: shareUrl,
+        moment: kept && { year: kept.year, line: kept.line }, portrait,
+      }} />
     </div>
   );
 }

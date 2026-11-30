@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014, ADR 0028), not game content: a French Life writes a debt into the Karma Ledger; the card
+# that reads it comes only in a later Life, and its answer settles it.
+- id: fx_ctx_karma_make
+  status: draft
+  title: "Bán đứng"
+  text: "Bạn có dịp bán đứng một người bạn."
+  when: 'territory == "france" && age >= 18 && !karma.betrayed_friend'
+  weight: 100000
+  once: true
+  choices:
+    - id: fx_karma_betray
+      label: "Bán đứng"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán đứng người bạn ấy."
+          karma: { add: betrayed_friend }
+- id: fx_ctx_karma_due
+  status: draft
+  title: "Người quen lạ"
+  text: "Một người lạ mà bạn thấy quen lắm."
+  when: 'karma.betrayed_friend && age >= 18'
+  weight: 100000
+  once: true
+  choices:
+    - id: fx_karma_amend
+      label: "Giúp người ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp người ấy."
+          karma: { settle: betrayed_friend }

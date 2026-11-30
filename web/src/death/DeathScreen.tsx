@@ -80,7 +80,8 @@ function MomentScene({ moment, position, total }: { moment: Moment; position: nu
  * A Life has ended, before Judgment (docs/ui-design.md §7): its last moments, the funeral, the epitaph, the life
  * record, then Bắc Đẩu's seal and the vàng-mã burn. The way to Judgment is always one tap away.
  */
-export function DeathScreen({ run, features }: { run: LifeRun; features?: GameApi }) {
+/** onBranch opens a "what if" branch as a Soul already begun (no birth page). */
+export function DeathScreen({ run, features, onBranch }: { run: LifeRun; features?: GameApi; onBranch?: (lifeId: string) => void }) {
   const life = run.life!;
   const { acknowledgeDeath } = run;
   const territory = run.shown?.residence?.territory ?? life.residence?.territory ?? run.snapshot?.residence?.territory ?? life.territory;
@@ -159,7 +160,8 @@ export function DeathScreen({ run, features }: { run: LifeRun; features?: GameAp
         )}
         {step.kind === "record" && (
           <div className="paper-sheet w-full max-w-4xl overflow-hidden rounded-2xl shadow-2xl">
-            <LifeRecord life={life} moments={moments} features={features} />
+            <LifeRecord life={life} moments={moments} features={features} onBranch={onBranch}
+              portrait={{ age: life.age, work: run.shown?.work ?? life.work, ...costume }} />
           </div>
         )}
       </section>

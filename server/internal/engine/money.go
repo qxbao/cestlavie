@@ -158,6 +158,7 @@ func (l *Life) openMoneyYear() {
 		l.money.PartnerIncome = l.spousePay()
 		l.money.YearlyIncome += l.money.PartnerIncome
 	}
+	l.openDisaster()
 	l.money.LastYearChange, l.money.Budget, l.money.BelowSubsistence = 0, Budget{}, false
 }
 

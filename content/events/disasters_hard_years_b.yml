@@ -1,0 +1,720 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Hard years (ADR 0027), the sourced disasters of content/disasters.yml, one to three cards each, gated on
+# `disaster_event` and the Territory. The cards describe what a household lived through and leave the choice to the
+# player: no death tolls, no political verdicts, no named living people. Painful or contested histories carry
+# `sensitive: true`, and the one scene of a child's death carries `heavy: [death_of_child]`. All cards are drafts.
+
+# ---------------------------------------------------------------- Vietnam
+
+- id: hy_src_famine1945_hunger
+  status: draft
+  sensitive: true
+  scene: [village, famine, day]
+  title: "Mùa giáp hạt năm Ất Dậu"
+  text: "Đầu năm, gạo trong làng gần như hết. Người ta ăn cháo rau má, củ chuối, khoai lang xắt nhỏ trộn cám. Mỗi buổi sáng, trên đường làng lại thấy thêm những người lạ từ nơi khác đến xin ăn."
+  when: 'disaster_event == "famine_1945" && (territory == "vietnam_north" || territory == "vietnam_north_central") && age >= 16 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: share
+      label: "Múc bớt nồi cháo của nhà cho người xin ăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chia nồi cháo vốn đã loãng cho những người đứng trước cổng. Tối đến bụng bạn cồn cào, nhưng bạn nhớ mãi những cái gật đầu của họ."
+          effects: { relations: 3, health: -3, happiness: 1, renown: 1 }
+          deeds: [charity]
+    - id: keep
+      label: "Khép cửa, giữ phần cho người trong nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn khép cổng, đếm từng bát cho người nhà. Tiếng gõ cửa vẫn vọng vào mấy đêm liền."
+          effects: { health: -1, happiness: -3, relations: -1 }
+    - id: to_town
+      label: "Lên thành phố tìm việc, may ra có ăn"
+      when: 'residence == "rural" && age <= 55'
+      outcomes:
+        - weight: 1
+          text: "Bạn theo dòng người ra phố. Việc làm khó kiếm, nhưng ở đó còn có nơi phát cháo và có chỗ ngả lưng dưới mái hiên."
+          effects: { health: -2, happiness: -2, relations: -1 }
+          residence: urban
+
+- id: hy_src_famine1945_bowl
+  status: draft
+  sensitive: true
+  heavy: [death_of_child]
+  scene: [village, famine, day]
+  title: "Bát cháo bên nhà hàng xóm"
+  text: "Năm đói, nhà bên cạnh vắng tiếng nói chuyện. Hôm nay có tiếng khóc rất khẽ vọng sang. Người lớn trong nhà bảo bạn đừng sang, nhưng bạn biết trong nhà ấy có một đứa trẻ bằng tuổi bạn."
+  when: 'disaster_event == "famine_1945" && (territory == "vietnam_north" || territory == "vietnam_north_central") && age >= 7 && age <= 15 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: bring_bowl
+      label: "Bưng sang phần cháo của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt bát cháo vào tay bạn mình rồi chạy về. Ít lâu sau, bạn mới biết nhà bên đã mất người, và đứa trẻ ấy giờ ít nói hẳn. Bạn vẫn nhớ cái nhìn của nó."
+          effects: { relations: 2, happiness: -3, health: -1 }
+          deeds: [charity]
+    - id: stay_home
+      label: "Ở nhà, nghe lời người lớn"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi yên trong nhà, nghe tiếng khóc nhỏ dần rồi tắt hẳn. Rất lâu sau bạn vẫn nghĩ về điều đó."
+          effects: { happiness: -3 }
+
+- id: hy_src_flood1971_dike
+  status: draft
+  scene: [village, flood, night]
+  title: "Nước sông Hồng đứng đỉnh"
+  text: "Nước sông Hồng lên đến mức cao nhất trong nhiều năm. Cả xóm thức trắng ở chân đê, người vác tre, người chuyền bao đất, người cầm đèn dọc theo thân đê nghe ngóng chỗ rỉ nước."
+  when: 'disaster_event == "flood_1971_north" && territory == "vietnam_north" && age >= 15 && age <= 60 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: hold_dike
+      label: "Ở lại chân đê cùng xóm đến sáng"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm việc đến khi hai tay không còn cảm giác. Đến lúc nước bắt đầu hạ, cả xóm ngồi bệt xuống bờ đê và chẳng ai nói nổi một câu."
+          effects: { health: -3, relations: 4, renown: 2, happiness: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một đoạn đê gần xóm bạn sụt xuống. Bạn bị xô ngã trong lúc chạy, may được người kéo lên. Cánh đồng sau lưng đê đã ngập."
+          effects: { health: -5, money: -0.05, happiness: -3 }
+          deeds: [service]
+          odds:
+            - { when: "health >= 70", mult: 0.6, why: "bạn khỏe nên giữ được thăng bằng trên mặt đê trơn" }
+    - id: move_stock
+      label: "Chuyển gia súc và thóc lên chỗ cao"
+      outcomes:
+        - weight: 1
+          text: "Bạn dắt từng con lên gò cao, khiêng thóc cất vào gác. Nhà bạn giữ được nhiều hơn nhà khác, dù trong lòng bạn vẫn áy náy."
+          effects: { money: 0.02, relations: -1, health: -1 }
+
+- id: hy_src_flood1999_central
+  status: draft
+  scene: [village, flood, night]
+  title: "Nước lên giữa đêm tháng Mười Một"
+  text: "Mưa dầm nhiều ngày rồi nước ào về lúc nửa đêm. Chỉ trong vài giờ, nước đã tràn qua bậc cửa, lên đến mép giường. Người ta bắc ghế lên bàn, chuyền trẻ nhỏ và người già lên gác, chờ xuồng đến."
+  when: 'disaster_event == "flood_1999_central" && (territory == "vietnam_north_central" || territory == "vietnam_south_central") && age >= 10 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: help_neighbours
+      label: "Chèo thúng, khiêng bè đi đón hàng xóm"
+      when: 'age >= 16 && age <= 55'
+      outcomes:
+        - weight: 2
+          text: "Bạn đi hết xóm trong đêm đen, đón người già và trẻ nhỏ về chỗ cao. Trời sáng, nhìn xuống mái nhà lô nhô giữa biển nước, bạn không nói được gì."
+          effects: { health: -3, relations: 4, renown: 2, happiness: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Thúng lật giữa dòng chảy xiết. Bạn được kéo lên kịp, nhưng mất sạch dụng cụ và ốm liền mấy ngày."
+          effects: { health: -5, money: -0.04, relations: 1 }
+          deeds: [charity]
+    - id: protect_own
+      label: "Lo đưa người nhà và lương thực lên gác"
+      outcomes:
+        - weight: 2
+          text: "Bạn kê bàn ghế, buộc đồ lên xà và ngồi canh nước suốt đêm. Sáng ra, cả nhà ướt lạnh nhưng đủ mặt."
+          effects: { health: -1, money: -0.02, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Nước lên cao hơn mọi người nghĩ, tràn lên cả gác. Bạn mất phần lớn đồ đạc và phải chuyển sang nhà người quen."
+          effects: { money: -0.08, happiness: -3, health: -2 }
+    - id: move_to_high
+      label: "Đưa cả nhà đến nhà kiên cố ở chỗ cao của xã"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà lội nước đến nơi trú. Ở đó đã chật người, chia nhau từng tấm chiếu, nhưng ai cũng an toàn."
+          effects: { relations: 2, happiness: -1, money: -0.02 }
+
+- id: hy_src_drought2016_salt
+  status: draft
+  scene: [village, clear, day]
+  title: "Nước mặn vào sớm"
+  text: "Năm nay nước mặn theo sông vào sâu hơn mọi năm. Giếng nhiễm mặn, ruộng vườn cháy lá, mùa khô như dài thêm vài tháng. Người ta chở nước ngọt từng thùng từ xa về."
+  when: 'disaster_event == "drought_2016_mekong" && (territory == "vietnam_south" || territory == "vietnam_south_central") && age >= 16 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: buy_water
+      label: "Mua nước ngọt, cố giữ vườn ruộng"
+      outcomes:
+        - weight: 1
+          text: "Bạn chi tiền mua từng thùng nước, tưới cho những gốc cây quý nhất. Vườn bạn sống được một nửa, còn túi tiền thì mỏng hẳn."
+          effects: { money: -0.07, happiness: -1 }
+    - id: switch_crop
+      label: "Đổi sang giống chịu mặn, làm lại từ đầu"
+      when: 'residence == "rural"'
+      outcomes:
+        - weight: 2
+          text: "Bạn nhờ người chỉ cách chọn giống chịu mặn, xới lại đất, làm lại cả vụ. Mùa đầu chưa được bao nhiêu, nhưng bạn thấy hướng đi."
+          effects: { money: -0.03, knowledge: 2, happiness: 0 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Giống mới cũng không chịu nổi nước mặn năm nay. Bạn mất cả vốn lẫn công."
+          effects: { money: -0.08, happiness: -3 }
+    - id: leave_town
+      label: "Bỏ đất đi, lên thành phố kiếm việc"
+      when: 'residence == "rural" && age <= 50'
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi lại vườn cho họ hàng và lên thành phố. Việc làm ở đó nặng nhọc, nhưng lương không phụ thuộc vào mực nước mặn."
+          effects: { money: 0.03, happiness: -2, relations: -1 }
+          residence: urban
+
+# ---------------------------------------------------------------- China
+
+- id: hy_src_flood1931_yangzi
+  status: draft
+  sensitive: true
+  scene: [village, flood, rain]
+  title: "Mùa mưa năm 1931"
+  text: "Mưa suốt mấy tháng, sông lớn và các nhánh đều dâng. Đê nơi này nơi kia vỡ, nước tràn thành biển trên đồng. Từng đoàn người gánh đồ lên vùng đất cao, nhiều người ở lại trên mái nhà và thuyền."
+  when: 'disaster_event == "flood_1931_china" && territory == "china" && age >= 14 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: high_ground
+      label: "Dắt cả nhà lên vùng đất cao, chờ nước rút"
+      outcomes:
+        - weight: 2
+          text: "Bạn dựng chòi tạm, chia nhau từng nắm cơm nguội. Nước rút chậm, đến khi trở về, nhà chỉ còn bùn và những mảng tường đổ."
+          effects: { health: -2, money: -0.06, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Chòi tạm cũng bị nước đẩy lên, bạn phải dắt cả nhà đi tiếp, ngủ ngoài trời dưới mưa."
+          effects: { health: -5, money: -0.08, happiness: -3 }
+    - id: help_rescue
+      label: "Dùng thuyền đón những nhà mắc kẹt"
+      when: 'age >= 16 && age <= 55'
+      outcomes:
+        - weight: 2
+          text: "Bạn chèo đi đón từng nhóm người từ mái nhà, ngày này qua ngày khác. Người được cứu nắm tay bạn, nói những lời bạn khó quên."
+          effects: { health: -3, relations: 4, renown: 2, happiness: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Thuyền quá tải giữa dòng xiết, bạn phải bỏ lại một nhóm để cứu những người còn lại. Chuyện ấy đè nặng tâm trí bạn sau này."
+          effects: { health: -3, happiness: -4, renown: 1 }
+          deeds: [charity]
+    - id: to_city
+      label: "Theo dòng người đi nương nhờ nơi có cứu trợ"
+      when: 'residence == "rural" && age <= 55'
+      outcomes:
+        - weight: 1
+          text: "Bạn đi theo đoàn người đến nơi có trại cứu trợ. Ở đó đông đúc và thiếu thốn, nhưng không còn nước ngập quanh gối."
+          effects: { health: -1, happiness: -2, relations: -1 }
+          residence: urban
+
+- id: hy_src_famine1959_kitchen
+  status: draft
+  sensitive: true
+  scene: [village, famine, day]
+  title: "Nồi cơm chung ngày một loãng"
+  text: "Bếp ăn chung của làng mỗi ngày múc ra ít đi. Nồi cháo hôm nay trong đến mức nhìn thấy đáy bát. Người ta kháo nhau nơi này nơi kia có nhà hết sạch, và hỏi nhau còn gì để ăn."
+  when: 'disaster_event == "famine_1959_china" && territory == "china" && residence == "rural" && age >= 16 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: eat_given
+      label: "Nhận phần chia, cố cầm cự"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận phần của mình và để dành một ít cho người yếu trong nhà. Ngày qua ngày, bạn gầy đi, nhưng bạn vẫn đứng được."
+          effects: { health: -4, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Mấy tuần liền, bạn sưng phù chân tay và mệt đến mức không đi nổi ra đồng. Phải nằm nhà đến khi có thêm thức ăn."
+          effects: { health: -8, happiness: -3 }
+          odds:
+            - { when: "health >= 70", mult: 0.5, why: "thể trạng bạn tốt nên chống chọi được lâu hơn" }
+    - id: forage
+      label: "Đi tìm củ, rau và vỏ cây ngoài đồi"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi từ tờ mờ sáng, về với một bó rau dại và mấy củ khô. Không nhiều, nhưng đủ cho mấy bữa cháo đặc hơn."
+          effects: { health: -2, knowledge: 1, money: 0.01 }
+        - weight: 1
+          bad: true
+          text: "Cả vùng quanh làng đã bị người ta vét sạch. Bạn đi xa cả ngày mà trở về tay không."
+          effects: { health: -4, happiness: -3 }
+    - id: hide_some
+      label: "Giấu lại một ít lương thực cho riêng nhà mình"
+      outcomes:
+        - weight: 2
+          text: "Bạn chôn một ít ngũ cốc dưới nền bếp. Nhà bạn có thêm vài bữa, và bạn sống với nỗi lo bị phát hiện."
+          effects: { health: -1, heat: 3, happiness: -1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Có người trong làng ngửi ra mùi và nói với cán bộ. Chỗ giấu bị lục tung, bạn bị gọi lên kiểm điểm trước mọi người."
+          effects: { heat: 9, relations: -4, happiness: -4 }
+          deeds: [fraud]
+          odds:
+            - { when: "relations >= 60", mult: 0.6, why: "bà con thân thiết với bạn nên chẳng ai muốn tố giác" }
+
+- id: hy_src_famine1959_child
+  status: draft
+  sensitive: true
+  heavy: [death_of_child]
+  scene: [village, famine, day]
+  title: "Chỗ trống trên chiếu"
+  text: "Năm đói, đám trẻ trong xóm ít hẳn đi. Có đứa bạn từng chơi cùng bạn không còn ra đầu ngõ nữa, và chiếu nhà nó giờ có một chỗ trống mà người lớn không nhắc đến."
+  when: 'disaster_event == "famine_1959_china" && territory == "china" && age >= 7 && age <= 15 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: stay_with_little
+      label: "Ở bên đứa nhỏ nhà bên, kể chuyện cho nó nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn ôm đứa nhỏ ngồi bên bếp lạnh và kể chuyện cho nó quên cái đói. Cả hai ngủ thiếp đi, còn người lớn nhìn hai đứa rất lâu."
+          effects: { relations: 3, happiness: -2, health: -1 }
+    - id: go_look
+      label: "Sang nhà bạn hỏi thăm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng ở cửa nhà bạn mình, không dám bước vào. Người trong nhà chỉ lắc đầu, và bạn hiểu mà không cần ai nói ra."
+          effects: { happiness: -4, knowledge: 1 }
+
+# ---------------------------------------------------------------- Russia
+
+- id: hy_src_famine1932_inventory
+  status: draft
+  sensitive: true
+  scene: [village, famine, day]
+  title: "Người đến kiểm kê kho lương"
+  text: "Những người từ ngoài làng đến, mang theo sổ sách, đi từng nhà kiểm kê kho lương và hạt giống. Vụ thu hoạch năm nay vốn đã kém. Chẳng ai trong xóm biết sau cuộc kiểm kê này còn lại bao nhiêu."
+  when: 'disaster_event == "famine_1932_soviet" && territory == "russia" && residence == "rural" && age >= 16 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: hand_over
+      label: "Khai đủ, giao nộp theo yêu cầu"
+      outcomes:
+        - weight: 2
+          text: "Bạn mở kho cho họ đếm. Nhà bạn không bị làm khó, nhưng bát canh những tháng sau chỉ có vỏ củ và nước."
+          effects: { health: -4, happiness: -3, heat: -1 }
+        - weight: 1
+          bad: true
+          text: "Họ cho rằng số bạn khai vẫn còn thiếu và quay lại lần nữa. Lần này bạn chẳng còn gì để đưa."
+          effects: { health: -5, money: -0.06, happiness: -4 }
+    - id: hide_some
+      label: "Giấu lại một phần hạt giống và lương thực"
+      outcomes:
+        - weight: 2
+          text: "Bạn chia số lương thực ra nhiều chỗ, chôn một phần ngoài vườn. Nhà bạn có thêm mấy tháng, và bạn sống với nỗi sợ."
+          effects: { health: -2, heat: 4, happiness: -2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một người hàng xóm vì sợ mà khai ra chỗ giấu của bạn. Họ lấy sạch và ghi tên bạn vào sổ."
+          effects: { heat: 10, relations: -4, health: -4, happiness: -4 }
+          deeds: [fraud]
+          odds:
+            - { when: "relations >= 60", mult: 0.6, why: "xóm giềng thân thiết, không ai muốn khai chuyện của bạn" }
+    - id: share_neighbour
+      label: "Chia phần ít ỏi cho nhà hàng xóm không còn gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn lặng lẽ để một nắm ngũ cốc trước cửa nhà bên. Họ không bao giờ nhắc chuyện ấy, nhưng từ nay, cánh cửa nhà họ luôn mở với bạn."
+          effects: { relations: 4, health: -3, happiness: 1 }
+          deeds: [charity]
+
+- id: hy_src_famine1932_rations
+  status: draft
+  sensitive: true
+  scene: [city, famine, day]
+  title: "Tem khẩu phần"
+  text: "Ở thành phố, bánh mì chỉ bán theo tem khẩu phần, mỗi người một phần mỗi ngày. Người từ làng kéo lên, ngồi dọc các lối đi, bán cái này đổi cái kia, hy vọng được một mẩu bánh."
+  when: 'disaster_event == "famine_1932_soviet" && territory == "russia" && residence == "urban" && age >= 16 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: share_ration
+      label: "Chia một phần bánh của mình cho người từ quê lên"
+      outcomes:
+        - weight: 1
+          text: "Bạn bẻ đôi phần bánh ngày ấy và đặt vào tay một người gầy rộc. Cả ngày bụng bạn réo, nhưng bạn thấy đỡ day dứt."
+          effects: { relations: 2, health: -2, happiness: 1 }
+          deeds: [charity]
+    - id: trade_goods
+      label: "Đem đồ trong nhà đổi lấy thêm lương thực"
+      outcomes:
+        - weight: 2
+          text: "Bạn đổi chiếc áo ấm và vài món còn tốt lấy mấy ổ bánh. Nhà bạn thiếu đi nhiều thứ, nhưng qua được mùa đông."
+          effects: { money: -0.03, health: 1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Người đổi lừa bạn, đưa ổ bánh mốc rồi biến mất vào đám đông. Bạn mất cả đồ lẫn bữa ăn."
+          effects: { money: -0.05, happiness: -3 }
+    - id: sell_stamps
+      label: "Bán lại tem khẩu phần cho người trả cao"
+      outcomes:
+        - weight: 3
+          text: "Bạn bán tem cho người trả giá cao, rồi tự xoay xở cái ăn. Có tiền trong túi, nhưng cũng có những ánh mắt bạn phải tránh."
+          effects: { money: 0.06, heat: 4, relations: -2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người mua hóa ra là người đi kiểm tra. Bạn bị giữ lại, mất cả tem lẫn tiền."
+          effects: { money: -0.05, heat: 9, happiness: -3 }
+          deeds: [fraud]
+
+# ---------------------------------------------------------------- North Korea
+
+- id: hy_src_famine1995_ration
+  status: draft
+  sensitive: true
+  scene: [village, famine, day]
+  title: "Phần phân phối ngày một ít"
+  text: "Phần lương thực được chia theo kỳ ngày càng thưa, rồi có tháng chẳng thấy đến. Người ta bắt đầu đổi đồ trong nhà lấy bắp, và nhìn nhau với ánh mắt đề phòng."
+  when: 'disaster_event == "famine_1995_north_korea" && territory == "korea_north" && age >= 16 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: sell_things
+      label: "Mang đồ dùng trong nhà ra chợ đổi lấy thức ăn"
+      outcomes:
+        - weight: 2
+          text: "Bạn đổi dần từng món: chiếc đồng hồ, tấm chăn, bộ bát đẹp. Nhà bạn thiếu thốn đi nhiều, nhưng còn có thứ bỏ vào nồi."
+          effects: { money: -0.03, health: -1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Chợ ngoài đã bị siết, và bạn bị người đi kiểm tra tịch thu cả số hàng lẫn số bắp vừa đổi được."
+          effects: { money: -0.05, heat: 6, happiness: -3 }
+    - id: forage_hills
+      label: "Lên núi tìm rễ, rau dại, nấm"
+      outcomes:
+        - weight: 2
+          text: "Bạn lên núi từ tinh mơ và quay về với một gùi rau rừng. Bụng vẫn đói, nhưng cả nhà có thêm vài bữa."
+          effects: { health: -3, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn kiệt sức trên đường xuống núi, phải ngồi nghỉ nhiều lần mới về được tới nhà. Mất nhiều ngày bạn mới hồi sức."
+          effects: { health: -6, happiness: -3 }
+          odds:
+            - { when: "health >= 70", mult: 0.5, why: "bạn còn khỏe nên đi được xa trên đường dốc" }
+    - id: share_neighbour
+      label: "Chia phần bắp ít ỏi cho nhà hàng xóm có con nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa nửa gùi bắp sang nhà bên. Cả hai nhà lặng lẽ nhìn nhau, đều hiểu rằng ai cũng đang chịu đựng."
+          effects: { relations: 4, health: -3, happiness: 1 }
+          deeds: [charity]
+
+- id: hy_src_famine1995_leaving
+  status: draft
+  sensitive: true
+  scene: [village, famine, day]
+  title: "Những căn nhà bỏ trống"
+  text: "Nhiều nhà trong xóm đã bỏ đi, kẻ lên vùng núi, người xuống thị trấn tìm cơ hội. Hôm nay có người hỏi bạn có định đi cùng không."
+  when: 'disaster_event == "famine_1995_north_korea" && territory == "korea_north" && residence == "rural" && age >= 18 && age <= 55 && !in_prison && !in_service'
+  weight: 6
+  once: true
+  choices:
+    - id: stay
+      label: "Ở lại làng, giữ nhà và những người còn lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại với những người không đi được. Xóm vắng đi, nhưng còn bạn là chỗ nương tựa cho người ở lại."
+          effects: { health: -3, relations: 2, happiness: -2 }
+    - id: to_town
+      label: "Xuống thị trấn tìm việc và chỗ ở mới"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi bộ cả ngày đến thị trấn lớn hơn. Chỗ ngủ chật, việc làm khan hiếm, nhưng ở đó chợ còn bán được thứ gì đó."
+          effects: { health: -2, happiness: -2, relations: -2 }
+          residence: urban
+
+# ---------------------------------------------------------------- India
+
+- id: hy_src_famine1943_rice
+  status: draft
+  sensitive: true
+  scene: [village, famine, day]
+  title: "Giá gạo mỗi ngày một khác"
+  text: "Giá gạo ngoài chợ nhảy vọt qua từng tuần. Chỉ trong ít tháng, một nhà từng có đủ ăn bỗng phải bán dần trang sức, nồi đồng, rồi cả mảnh ruộng nhỏ để mua một ít gạo."
+  when: 'disaster_event == "famine_1943_bengal" && territory == "india" && residence == "rural" && age >= 16 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: sell_goods
+      label: "Bán trang sức và đồ trong nhà đổi lấy gạo"
+      outcomes:
+        - weight: 2
+          text: "Bạn đổi dần từng món để mua gạo, mỗi lần trả giá lại thấp hơn lần trước. Cả nhà qua được mùa đói, nhưng trống trải hẳn."
+          effects: { money: -0.05, health: -1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Giá gạo lại nhảy vọt sau khi bạn bán xong đồ. Bạn mua được ít hơn dự tính nhiều."
+          effects: { money: -0.08, health: -3, happiness: -3 }
+    - id: community_kitchen
+      label: "Cùng làng lập bếp cháo chung"
+      outcomes:
+        - weight: 2
+          text: "Mỗi nhà đóng góp một nắm gạo, cả xóm cùng nấu một nồi cháo lớn. Không đủ cho mọi người, nhưng không ai phải tự mình chịu đói."
+          effects: { relations: 4, health: -2, happiness: 1, renown: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Người đến bếp nhiều quá. Nồi cháo hết sớm, bạn phải đứng nhìn những người đến sau quay đi tay trắng."
+          effects: { relations: 1, happiness: -3, health: -2 }
+          deeds: [charity]
+    - id: hold_grain
+      label: "Giữ kín số gạo còn lại, không cho ai biết"
+      outcomes:
+        - weight: 3
+          text: "Bạn khóa cửa kho, bảo với ai cũng rằng nhà mình hết. Nhà bạn có đủ ăn, nhưng mỗi lần có người xin, bạn nhìn đi chỗ khác."
+          effects: { health: 0, relations: -4, happiness: -2, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Chuyện bạn còn gạo lộ ra. Một đám người đói kéo đến, và bạn mất phần lớn mà không ai đứng về phía bạn."
+          effects: { money: -0.06, relations: -5, heat: 4, health: -2 }
+          deeds: [fraud]
+
+- id: hy_src_famine1943_road
+  status: draft
+  sensitive: true
+  scene: [village, famine, day]
+  title: "Con đường ra thành phố"
+  text: "Từng toán người đói rời làng, đi bộ nhiều ngày về phía thành phố lớn, nơi nghe nói có bếp cháo. Họ ngồi ven đường nghỉ, và chỉ có thể đứng dậy khi có ai kéo giúp."
+  when: 'disaster_event == "famine_1943_bengal" && territory == "india" && residence == "rural" && age >= 16 && age <= 55 && !in_prison && !in_service'
+  weight: 6
+  once: true
+  choices:
+    - id: go_city
+      label: "Cùng đoàn người đi đến thành phố tìm bếp cháo"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi bộ nhiều ngày, nhường nhau từng ngụm nước. Đến thành phố, bạn xếp hàng hàng giờ cho một bát cháo và tìm được chỗ ngủ dưới mái hiên."
+          effects: { health: -4, happiness: -3, relations: 1 }
+          residence: urban
+    - id: stay_village
+      label: "Ở lại, nhường thức ăn cho người yếu trong nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại với những người không đi nổi. Mùa vụ sau, ruộng còn đó, và bạn là người đã giữ lấy nó."
+          effects: { health: -3, relations: 2, happiness: -1 }
+    - id: lend_hand
+      label: "Phát nước và ít lương khô cho đoàn người đi qua làng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt một chum nước và vài nắm lương khô ở đầu làng. Đoàn người dừng chân, cúi đầu, rồi lại đi. Bạn không bao giờ biết họ có đến nơi hay không."
+          effects: { relations: 2, happiness: -1, money: -0.02, renown: 1 }
+          deeds: [charity]
+
+# ---------------------------------------------------------------- USA
+
+- id: hy_src_dustbowl_storm
+  status: draft
+  scene: [village, clear, day]
+  title: "Đám mây đen từ phía tây"
+  text: "Chiều nay, phía chân trời kéo lên một bức tường đen cao ngất. Bụi từ những cánh đồng khô nẻ bị gió cuốn lên, đổ xuống nhà cửa như một đêm giữa ban ngày."
+  when: 'disaster_event == "drought_1934_dust_bowl" && territory == "usa" && age >= 8 && !in_prison && !in_service'
+  weight: 8
+  choices:
+    - id: shut_in
+      label: "Bịt khe cửa bằng giẻ ướt, ngồi chờ bão qua"
+      outcomes:
+        - weight: 2
+          text: "Cả nhà ngồi sát nhau trong bóng tối, khăn ướt che mặt. Bụi vẫn lọt vào từng kẽ, phủ lên bàn ghế một lớp mịn như bột."
+          effects: { health: -2, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Ho dai dẳng nhiều tuần sau trận bão. Bạn khạc ra bụi đen mỗi sáng, và người cứ mệt mỏi."
+          effects: { health: -5, happiness: -2 }
+          odds:
+            - { when: "health >= 70", mult: 0.6, why: "phổi bạn còn khỏe nên đỡ chịu hậu quả" }
+    - id: bring_in_stock
+      label: "Chạy ra dồn gia súc vào chuồng trước khi bão ập tới"
+      when: 'age >= 14'
+      outcomes:
+        - weight: 2
+          text: "Bạn kịp dồn đàn vào chuồng, rồi ngồi giữa bầy vật đang sợ hãi. Cả đàn qua được trận bão này."
+          effects: { health: -1, money: 0.01 }
+        - weight: 1
+          bad: true
+          text: "Bụi ập đến nhanh hơn bạn nghĩ. Bạn lạc hướng giữa sân, mất hơn một giờ mới tìm được đường về nhà."
+          effects: { health: -4, money: -0.03, happiness: -3 }
+
+- id: hy_src_dustbowl_leave
+  status: draft
+  scene: [village, clear, day]
+  title: "Ruộng không còn đất tốt"
+  text: "Lớp đất mặt đã bị gió cuốn đi hết. Ngân hàng gửi thư nhắc nợ, và nhiều nhà trong vùng chất đồ lên xe, đi về nơi người ta nói còn việc làm."
+  when: 'disaster_event == "drought_1934_dust_bowl" && territory == "usa" && residence == "rural" && age >= 18 && age <= 55 && !in_prison && !in_service'
+  weight: 6
+  once: true
+  choices:
+    - id: stay
+      label: "Ở lại, tìm cách cứu mảnh đất"
+      outcomes:
+        - weight: 2
+          text: "Bạn cày theo đường đồng mức, trồng thêm hàng cây chắn gió. Công sức không thấy ngay kết quả, nhưng đất bắt đầu giữ lại."
+          effects: { money: -0.03, knowledge: 2, health: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn gồng gánh thêm một năm nữa nhưng ngân hàng vẫn đến lấy một phần đất để trừ nợ."
+          effects: { money: -0.1, happiness: -4 }
+    - id: move_on
+      label: "Bán gia súc, theo đoàn người đi tìm việc ở thành phố"
+      outcomes:
+        - weight: 1
+          text: "Bạn chất những gì còn lại lên xe và ra đi. Ở thành phố, việc làm ít hơn người ta kể, nhưng có chỗ ngủ và tiền công trả đều."
+          effects: { money: 0.02, happiness: -3, relations: -2 }
+          residence: urban
+
+# ---------------------------------------------------------------- UK
+
+- id: hy_src_flood1953_surge
+  status: draft
+  sensitive: true
+  scene: [western_street, flood, night]
+  title: "Đêm nước biển tràn vào"
+  text: "Bão trên biển đẩy nước vào bờ giữa đêm cuối tháng Một. Con đê thấp bị vượt qua, nước biển lạnh buốt ập vào những dãy nhà thấp ven bờ. Nhiều người đang ngủ."
+  when: 'disaster_event == "flood_1953_north_sea" && territory == "uk" && age >= 10 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: roof
+      label: "Leo lên gác, lên mái, chờ trời sáng"
+      outcomes:
+        - weight: 2
+          text: "Bạn bám trên mái nhà trong gió rét đến khi trời sáng, nghe tiếng gọi nhau khắp nơi. Cuối cùng một chiếc thuyền đến đón cả nhà."
+          effects: { health: -3, happiness: -2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Nước lạnh làm bạn tê cứng người, bạn phải nằm viện nhiều ngày sau khi được cứu."
+          effects: { health: -6, happiness: -3 }
+    - id: help_neighbours
+      label: "Gõ cửa từng nhà, giúp người già và trẻ nhỏ lên cao"
+      when: 'age >= 16 && age <= 60'
+      outcomes:
+        - weight: 2
+          text: "Bạn lội trong nước lạnh, gõ cửa từng nhà và đỡ từng người lên gác. Người được cứu nhớ ơn bạn rất lâu."
+          effects: { health: -3, relations: 4, renown: 2, happiness: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Nước lên nhanh hơn dự tính, bạn mắc kẹt cùng những người vừa đỡ lên, phải chờ thuyền cứu hộ nhiều giờ trong giá rét."
+          effects: { health: -5, relations: 3, happiness: -1 }
+          deeds: [charity]
+
+# ---------------------------------------------------------------- Japan
+
+- id: hy_src_kanto_noon
+  status: draft
+  sensitive: true
+  scene: [city, night]
+  title: "Trưa ngày mồng Một tháng Chín"
+  text: "Đúng giờ người ta nấu cơm trưa, mặt đất rung dữ dội. Nhà gỗ nghiêng đổ, lửa từ những bếp than bùng lên rồi lan nhanh theo gió. Khắp nơi, người chạy về phía sông và các khoảng đất trống."
+  when: 'disaster_event == "earthquake_1923_kanto" && territory == "japan" && age >= 8 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: open_ground
+      label: "Chạy về khoảng đất trống gần nhất"
+      outcomes:
+        - weight: 2
+          text: "Bạn chạy cùng đám đông, bịt khăn ướt lên mặt. Đêm ấy, bạn ngồi giữa bãi trống nhìn cả bầu trời đỏ rực phía thành phố."
+          effects: { health: -3, happiness: -4 }
+        - weight: 1
+          bad: true
+          text: "Gió đổi hướng, lửa tràn đến sát chỗ bạn. Bạn bị bỏng và mất phần lớn đồ đạc mang theo."
+          effects: { health: -7, money: -0.06, happiness: -4 }
+    - id: find_family
+      label: "Quay lại tìm người thân trong đám đông"
+      when: 'age >= 16'
+      outcomes:
+        - weight: 2
+          text: "Bạn đi ngược dòng người suốt nhiều giờ, gọi tên từng người. Cuối cùng, trong một trại tạm, bạn nhìn thấy gương mặt quen thuộc."
+          effects: { health: -3, happiness: 2, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Bạn tìm khắp nơi mà không gặp. Nhiều ngày sau bạn vẫn đi dọc các bảng niêm yết, đọc từng cái tên."
+          effects: { health: -3, happiness: -5 }
+    - id: help_wounded
+      label: "Giúp khiêng người bị thương ra chỗ an toàn"
+      when: 'age >= 16 && age <= 55'
+      outcomes:
+        - weight: 1
+          text: "Bạn cùng mấy người lạ khiêng cửa làm cáng, đưa người bị thương đến nơi có người chăm sóc. Đến tối, hai tay bạn tê dại."
+          effects: { health: -3, relations: 3, renown: 1, happiness: -1 }
+          deeds: [charity]
+
+- id: hy_src_kanto_camp
+  status: draft
+  sensitive: true
+  scene: [city, day]
+  title: "Dựng lại từ đống tro"
+  text: "Mấy tuần sau trận động đất, người ta sống trong lán tạm. Thành phố cần thợ dọn đống đổ nát, dựng nhà và mở lại những tuyến đường. Ai có sức đều tìm được việc, dù công xá không hậu."
+  when: 'disaster_event == "earthquake_1923_kanto" && territory == "japan" && age >= 16 && age <= 60 && !in_prison && !in_service'
+  weight: 6
+  once: true
+  choices:
+    - id: reconstruction_work
+      label: "Nhận việc dọn đống đổ nát và dựng nhà thuê"
+      outcomes:
+        - weight: 1
+          text: "Cả ngày bạn khuân gạch, đóng cột, ăn cơm trong lán. Tiền công tuy ít nhưng đều, và bạn học thêm được nghề."
+          effects: { money: 0.04, health: -2, happiness: -1 }
+          skills: { craft: 1 }
+    - id: sell_stall
+      label: "Dựng sạp bán đồ ăn và đồ dùng cho người trong lán"
+      outcomes:
+        - weight: 2
+          text: "Bạn bày vài thứ trên tấm ván, bán cho người trong trại. Lời không nhiều, nhưng tay nghề buôn bán của bạn được thử sức."
+          effects: { money: 0.05, happiness: 0 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Hàng nhập về bị ẩm, bạn lỗ cả vốn lẫn công lấy hàng."
+          effects: { money: -0.04, happiness: -2 }
+    - id: go_countryside
+      label: "Rời thành phố, về quê nương tựa họ hàng"
+      when: 'residence == "urban"'
+      outcomes:
+        - weight: 1
+          text: "Bạn gói những thứ còn lại, lên chuyến tàu về quê. Quê không giàu có, nhưng có chỗ ăn ngủ và người thân bên cạnh."
+          effects: { happiness: -1, relations: 2, money: -0.02 }
+          residence: rural
+
+- id: hy_src_tohoku_mud
+  status: draft
+  sensitive: true
+  scene: [village, day]
+  title: "Sau con sóng"
+  text: "Mấy ngày sau trận sóng thần, bờ biển chỉ còn những nền nhà và đống đổ nát ngổn ngang. Người ta lặng lẽ tìm lại từng món đồ trong bùn: một bức ảnh, một chiếc cặp nhỏ, một chiếc chén còn nguyên."
+  when: 'disaster_event == "earthquake_2011_tohoku" && territory == "japan" && age >= 16 && !in_prison && !in_service'
+  weight: 8
+  once: true
+  choices:
+    - id: volunteer
+      label: "Đến vùng bị nạn, góp sức dọn bùn đất"
+      outcomes:
+        - weight: 1
+          text: "Bạn đeo găng, xúc từng xẻng bùn cùng những người xa lạ. Có những ngày bạn không nói nổi lời nào, chỉ nhẹ nhàng đặt từng món đồ tìm được lên chiếu."
+          effects: { health: -2, relations: 3, happiness: 1, renown: 1 }
+          deeds: [charity]
+    - id: donate
+      label: "Quyên một khoản tiền cho những gia đình mất nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi một phần tiền dành dụm cho quỹ cứu trợ. Việc làm ấy nhỏ, nhưng bạn thấy đỡ cảm giác bất lực."
+          effects: { money: -0.03, happiness: 1, relations: 1 }
+          deeds: [charity]
+    - id: own_work
+      label: "Giữ sức, tiếp tục lo công việc và gia đình mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn tiếp tục công việc quen thuộc, nhưng tin tức mỗi ngày làm bạn mất ngủ. Bạn tự hứa sẽ giúp theo cách bạn có thể."
+          effects: { happiness: -2 }

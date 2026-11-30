@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useEffect } from "react";
 import { vi } from "../i18n";
 import { strings } from "./strings";
+import { prefersReducedMotion } from "../readingPreferences";
 
 const EMBERS = Array.from({ length: 16 }, (_, i) => ({
   left: 8 + ((i * 37) % 84),
@@ -9,7 +10,6 @@ const EMBERS = Array.from({ length: 16 }, (_, i) => ({
   drift: ((i * 53) % 70) - 35,
 }));
 
-const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
 /**
  * Bắc Đẩu's seal closes the book, then the page burns away from its edges like vàng mã and the Soul

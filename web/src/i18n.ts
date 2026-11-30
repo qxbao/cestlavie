@@ -62,7 +62,29 @@ export const vi = {
       text: "Ở Hậu kiếp, thời gian tính theo tổng số năm bạn lưu lại, kể cả khi chuyển sang Cõi giới khác. Bạn có thể chọn Hướng đi tại đây.",
       dismiss: "Đã hiểu gợi ý về Hậu kiếp",
     },
+    // The guided first Life: each comes once, the first time its part of the screen is met.
+    firstLife: {
+      text: "Mỗi năm trôi qua sau vài giây. Kiếp đầu tiên trôi chậm hơn một chút trong mười năm đầu để bạn kịp làm quen. Bấm tạm dừng bất cứ lúc nào để đọc cho kỹ.",
+      dismiss: "Đã hiểu gợi ý về nhịp năm",
+    },
+    pursuit: {
+      text: "Định hướng là con đường bạn theo đuổi trong đời. Nó quyết định những chuyện bạn hay gặp và những kỹ năng lớn dần lên. Đổi lúc nào cũng được.",
+      dismiss: "Đã hiểu gợi ý về Định hướng",
+    },
+    focus: {
+      text: "Mỗi năm, bạn dồn sức vào một việc: học hành, gia đình, làm ăn… Chỗ bạn dồn sức sẽ nuôi lớn chỉ số và kỹ năng đi kèm.",
+      dismiss: "Đã hiểu gợi ý về Trọng tâm",
+    },
+    spend: {
+      text: "Chi tiêu và đầu tư mở ra những việc cần tiền: học thêm, mua đất, dọn nhà, mở cửa hàng… Mỗi khoản đều ghi rõ giá.",
+      dismiss: "Đã hiểu gợi ý về Chi tiêu",
+    },
+    risk: {
+      text: "Nhãn bên cạnh một lựa chọn cho biết độ liều của nó. Lựa chọn càng liều, kết quả càng khó đoán.",
+      dismiss: "Đã hiểu gợi ý về độ rủi ro",
+    },
   },
+  hintsAllOff: "Tắt hết gợi ý",
   controls: {
     nextDecision: "Đến quyết định tiếp theo",
     auto: "Tự động",
@@ -101,6 +123,13 @@ export const vi = {
     why: "Đăng nhập để giữ các Linh hồn của bạn trên mọi thiết bị.",
   },
   menu: { settings: "Cài đặt", account: "Tài khoản" },
+  // Reading settings of this device (readingPreferences.tsx): never part of a Soul.
+  reading: {
+    textSize: "Cỡ chữ",
+    sizes: { normal: "Cỡ chữ vừa", large: "Cỡ chữ lớn", larger: "Cỡ chữ rất lớn" },
+    legibleFont: "Chữ dễ đọc",
+    reduceMotion: "Giảm chuyển động",
+  },
   share: {
     title: "Kiếp được chia sẻ",
     create: "Chia sẻ Kiếp này",
@@ -428,7 +457,52 @@ export const vi = {
     newSoul: "Bắt đầu Linh hồn mới",
     toList: "Về danh sách Linh hồn",
   },
+  // "Xem lại ngã rẽ" (death/TurningPoints.tsx): a branch is a new Soul replayed from one answer of this Life.
+  turning: {
+    title: "Xem lại ngã rẽ",
+    intro: "Ba lựa chọn đã đổi Kiếp này nhiều nhất. Chọn khác đi ở một ngã rẽ để mở một Linh hồn mới đi từ đó; Kiếp này vẫn giữ nguyên.",
+    point: (age: number, title: string, label: string) => `${age} tuổi · ${title}: bạn đã chọn “${label}”.`,
+    instead: (label: string) => `Nếu chọn “${label}”`,
+    failed: "Chưa mở được nhánh rẽ này. Bạn thử lại sau nhé.",
+  },
+  // The epitaph card (death/epitaph.ts): an image of a finished Life to save and share.
+  epitaph: {
+    save: "Lưu văn bia (ảnh)",
+    failed: "Chưa tạo được ảnh văn bia. Bạn thử lại nhé.",
+    lot: (day: string) => `Quẻ ngày ${day.split("-").reverse().join("/")}`,
+    fileName: (name: string, year: number) => `van-bia-${name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^A-Za-z0-9]+/g, "-").toLowerCase()}-${year}.png`,
+  },
+  // The Cohort Chronicle (Cohort.tsx): anonymous figures of other players' Lives; never names anyone.
+  cohort: {
+    line: (n: number, place: string, decade: number, median: number, realms: string[]) =>
+      `Người chơi khác có ${n} Kiếp sinh ở ${place} những năm ${decade}: tuổi thọ giữa ${median}` +
+      (realms.length ? `, phần đông về ${realms.join(", ")}.` : "."),
+    counted: "Tính Linh hồn của tôi vào thống kê đồng lứa",
+  },
+  // The Karma Ledger (play/panels.tsx KarmaList, ADR 0028). Never says when a debt comes due.
+  karma: {
+    title: "Nợ ân oán",
+    past: "từ kiếp trước",
+    forgotten: (n: number) => `Còn ${n} món nợ từ kiếp trước mà bạn không còn nhớ, sau bát canh của Mạnh Bà.`,
+  },
+  // The Cycle map (CycleMap.tsx): where the Soul, or every Soul of the account, has been. Never a score.
+  cycleMap: {
+    title: "Dấu chân luân hồi",
+    accountTitle: "Dấu chân của mọi Linh hồn",
+    summary: (lives: number, met: number, cells: number) => `${lives} Kiếp · đã chào đời ở ${met}/${cells} nơi và thời`,
+    places: "Nơi và thời chào đời",
+    territory: "Lãnh thổ",
+    shortPeriod: (label: string) => (label.includes("về sau") ? `${label.slice(0, 4)}+` : label.slice(0, 4)),
+    livesHere: (n: number) => `${n} Kiếp chào đời ở đây`,
+    notYet: "chưa từng đến",
+    rarestCell: "nơi hiếm có nhất chưa từng đến",
+    faiths: "Tôn giáo đã sống",
+    realms: "Cõi giới đã qua",
+    unmetRealms: (n: number) => `${n} Cõi chưa đến`,
+    loadFailed: "Chưa tải được dấu chân luân hồi. Bạn thử lại sau.",
+  },
   chronicle: {
+    marks: "Dấu ấn của Linh hồn",
     title: "Biên niên sử",
     loadFailed: "Chưa tải được Biên niên sử. Bạn thử lại nhé.",
     empty: "Chưa có Linh hồn nào khép lại hành trình.",

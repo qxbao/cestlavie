@@ -1,0 +1,727 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# The Karma Ledger comes due (ADR 0028). Each card is drawn only while its debt (`karma.<kind>`, written by an outcome of
+# an earlier Life) is open, and ties the debt to a person of this Life: the one wronged, or the one who once saved the
+# Soul, returns as a child, a friend, a colleague or a stranger. The player only feels a familiarity, never a certainty
+# about a past Life. An outcome that repays the debt carries `karma: { settle: <kind> }`; one that repeats the wrong
+# keeps it open (and may add it again); a neutral outcome leaves it open. Every card is a draft: only a human approves.
+
+# --- betrayed_friend ---------------------------------------------------------------------------------------------------
+
+- id: karma_betrayed_friend_child
+  status: draft
+  title: "Đứa trẻ hỏi về lòng tin"
+  text: "{child} về nhà lặng lẽ, mắt đỏ hoe: người bạn thân nhất vừa đem chuyện riêng của con kể cho người khác. Con ngước nhìn bạn, và bạn bỗng thấy một cảm giác quen thuộc kỳ lạ, như đôi mắt ấy đã từng nhìn bạn như thế ở đâu đó rất lâu rồi."
+  when: 'karma.betrayed_friend && "child" in home.with && age >= 22 && age <= 65 && !in_prison && !in_service'
+  scene: [hearth]
+  weight: 40
+  once: true
+  choices:
+    - id: confess
+      label: "Kể thật chuyện bạn từng phụ một người bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể hết, không chữa lại câu nào: từng có người tin bạn, và bạn đã làm người ấy thất vọng. {child} im lặng rất lâu rồi tựa đầu vào vai bạn. Bạn thấy một gánh nặng cũ bỗng nhẹ đi."
+          effects: { happiness: 2, relations: 1 }
+          kin: [{ role: child, bond: 8 }]
+          karma: { settle: betrayed_friend }
+    - id: payback
+      label: "Bảo con đem chuyện của bạn kia ra trả đũa"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn dạy con cách làm bạn kia mất mặt trước mọi người. Con làm theo, và nhìn con đắc thắng, bạn thấy lòng lạnh đi vì nhận ra mình vừa truyền lại đúng điều mình không nên làm."
+          effects: { happiness: -2, relations: -1 }
+          kin: [{ role: child, bond: -3 }]
+          karma: { add: betrayed_friend }
+    - id: brush_off
+      label: "Bảo con tự xoay xở"
+      outcomes:
+        - weight: 1
+          text: "Bạn vỗ vai con, nói rồi mọi chuyện sẽ qua, rồi quay lại việc của mình. Con đứng ở cửa thêm một lúc rồi lặng lẽ đi."
+          effects: { relations: -1 }
+          kin: [{ role: child, bond: -2 }]
+
+- id: karma_betrayed_friend_secret
+  status: draft
+  title: "Điều người ấy thì thầm"
+  text: "Người mới vào làm cùng chỗ với bạn ngồi xuống cạnh bạn ngay ngày đầu, như hai người đã quen nhau từ lâu. Cuối tuần, người ấy thì thầm kể một chuyện riêng rất nặng, chỉ vì tin rằng bạn sẽ giữ kín. Cũng ngày đó, một người bên trên đến hỏi dò, hứa thưởng cho ai mang tin về."
+  when: 'karma.betrayed_friend && age >= 20 && age <= 65 && occupation != "" && !in_prison && !in_service'
+  scene: [desk]
+  weight: 40
+  once: true
+  choices:
+    - id: keep_secret
+      label: "Giữ kín, nói mình không biết gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn thẳng người bên trên và nói mình không biết gì. Tối đó người mới đứng đợi bạn ở cổng, không nói lời cảm ơn nào, chỉ đi cạnh bạn một đoạn dài. Từ đấy hai người thành bạn thật."
+          effects: { relations: 3, happiness: 2 }
+          figures: [{ role: friend, attachment: 55, loyalty: 70 }]
+          karma: { settle: betrayed_friend }
+    - id: sell_secret
+      label: "Đem chuyện ấy đổi lấy phần thưởng"
+      outcomes:
+        - weight: 1
+          text: "Phần thưởng đến ngay trong tuần. Người mới bị gọi lên, rồi lặng lẽ chuyển đi nơi khác, không nhìn bạn lấy một lần. Bạn có thêm ít tiền và một chỗ trống ở lòng mà tiền không lấp được."
+          effects: { money: 0.05, relations: -3, happiness: -2 }
+          karma: { add: betrayed_friend }
+    - id: stay_out
+      label: "Nói mình không muốn nghe chuyện của ai"
+      outcomes:
+        - weight: 1
+          text: "Bạn giơ tay ngắt lời, nói mình không muốn nghe chuyện của ai cả. Người mới gật đầu, hơi buồn, và từ đó hai người chỉ chào nhau cho phải phép."
+
+- id: karma_betrayed_friend_door
+  status: draft
+  title: "Tiếng gõ cửa lúc chiều muộn"
+  text: "Chiều muộn, có người lạ gõ cửa, quần áo ướt sũng, xin một chỗ ngủ nhờ qua đêm. Người ấy nhìn bạn một thoáng như chờ đợi điều gì, và tim bạn hẫng đi: như thể đã từng có một lần, một người cũng đứng ngoài cửa như thế mà bạn không mở."
+  when: 'karma.betrayed_friend && age >= 18 && age <= 75 && !in_prison && !in_service'
+  scene: [hearth, night]
+  weight: 40
+  once: true
+  choices:
+    - id: open_door
+      label: "Mở cửa, mời vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhóm lại bếp, chia nửa bữa cơm. Sáng ra người lạ cúi đầu cảm ơn rất lâu, rồi ở lại thêm vài hôm. Khi đi, người ấy để lại một lời hứa sẽ ghé thăm, và bạn tin điều đó."
+          effects: { money: -0.02, relations: 2, happiness: 2 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 50, loyalty: 60 }]
+          karma: { settle: betrayed_friend }
+    - id: give_coin
+      label: "Cho ít tiền, chỉ người ấy sang chỗ khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt vào tay người lạ vài đồng và chỉ đường sang xóm bên. Người ấy cảm ơn, hơi cúi đầu, rồi đi vào bóng tối. Bạn đứng ở ngưỡng cửa lâu hơn cần thiết."
+          effects: { money: -0.01 }
+    - id: shut_door
+      label: "Đóng cửa, nói nhà không còn chỗ"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn cài then cửa và nói vọng ra rằng nhà không còn chỗ. Tiếng bước chân xa dần dưới mưa. Cả đêm bạn trằn trọc mà không hiểu vì sao lòng mình nặng đến vậy."
+          effects: { happiness: -2, relations: -1 }
+          karma: { add: betrayed_friend }
+
+# --- abandoned_family --------------------------------------------------------------------------------------------------
+
+- id: karma_abandoned_family_child
+  status: draft
+  title: "Bóng nhỏ ở cửa phòng"
+  text: "Một lời mời đi xa đến đúng lúc bạn đã mệt với nếp nhà: nơi mới, việc mới, không ai biết bạn là ai. Tối ấy, {child} đứng ở cửa phòng nhìn bạn xếp đồ, không hỏi gì, chỉ nắm chặt vạt áo bạn. Bạn có cảm giác lạ lùng rằng mình đã từng quay lưng đi trước một cái nhìn như thế."
+  when: 'karma.abandoned_family && "child" in home.with && age >= 22 && age <= 60 && !in_prison && !in_service'
+  scene: [hearth, night]
+  weight: 40
+  once: true
+  choices:
+    - id: stay
+      label: "Dỡ đồ ra, ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt chiếc bọc xuống, rồi bế con ngồi lên đùi nghe con kể chuyện suốt buổi tối. Cơ hội kia trôi qua, bạn tiếc một chút, nhưng đêm ấy ngủ rất yên."
+          effects: { money: -0.03, happiness: 2 }
+          kin: [{ role: child, bond: 10 }]
+          karma: { settle: abandoned_family }
+    - id: send_money
+      label: "Đi, hứa gửi tiền về đều đặn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi, và tiền gửi về đều như đã hứa. Nhưng mỗi lần nghe tin nhà, bạn lại nhớ bàn tay nhỏ đã nắm chặt vạt áo mình."
+          effects: { money: 0.04, happiness: -1 }
+          kin: [{ role: child, bond: -6 }]
+    - id: leave_for_good
+      label: "Đi hẳn, không ngoái lại"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn gỡ bàn tay nhỏ khỏi vạt áo và bước đi, không ngoái lại. Con đứng ở cửa nhìn theo rất lâu. Bạn thoát được, nhưng có một thứ ở lại sau lưng mà bạn không gỡ ra được."
+          effects: { happiness: -3, relations: -3 }
+          kin: [{ role: child, bond: -15 }]
+          karma: { add: abandoned_family }
+
+- id: karma_abandoned_family_parent
+  status: draft
+  title: "Người đứng đợi ở cổng"
+  text: "Cha hoặc mẹ gửi lời nhắn: nhà vắng quá, mong bạn ghé về một ngày. Lời nhắn ngắn và không trách móc, và chính vì thế bạn thấy nó nặng. Bạn có cảm giác mình đã bắt người ấy đứng đợi ở cổng từ rất lâu rồi."
+  when: 'karma.abandoned_family && (alive.mother > 0 || alive.father > 0) && age >= 22 && age <= 70 && !in_prison && !in_service'
+  scene: [hearth]
+  weight: 40
+  once: true
+  choices:
+    - id: go_home
+      label: "Gác việc, về ở cùng vài ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn về, ngồi nhặt rau bên người thân như hồi còn nhỏ. Không ai nhắc chuyện cũ, nhưng lúc tiễn bạn ra cổng, bàn tay cầm tay bạn lâu hơn mọi lần."
+          effects: { money: -0.02, happiness: 2, relations: 1 }
+          kin: [{ role: parent, bond: 10 }]
+          karma: { settle: abandoned_family }
+    - id: send_money
+      label: "Gửi tiền về, hẹn dịp khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi một khoản về kèm lời hẹn sớm ghé thăm. Thư trả lời đến sau ít ngày, chỉ có vài chữ cảm ơn và một câu hỏi bao giờ bạn về."
+          effects: { money: -0.02 }
+          kin: [{ role: parent, bond: -2 }]
+    - id: let_it_slide
+      label: "Để đó, lúc nào rảnh sẽ tính"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn để lời nhắn nằm trong ngăn kéo, rồi lại bận hết mùa này sang mùa khác. Khi nhớ ra thì người ở nhà đã thôi nhắn nữa."
+          effects: { happiness: -2 }
+          kin: [{ role: parent, bond: -8 }]
+          karma: { add: abandoned_family }
+
+- id: karma_abandoned_family_spouse
+  status: draft
+  title: "Ngọn đèn ở cổng"
+  text: "Người bạn đời đứng chờ bạn ở cổng từ chiều, tay cầm chiếc đèn nhỏ, không nói gì thêm khi thấy bạn lại về muộn. Có một khoảnh khắc bạn thấy lạ lùng: như đây không phải lần đầu bạn bắt người ấy đứng đợi một mình trong bóng tối."
+  when: 'karma.abandoned_family && alive.spouse > 0 && age >= 22 && age <= 75 && !in_prison && !in_service'
+  scene: [hearth, night]
+  weight: 40
+  once: true
+  choices:
+    - id: come_home_early
+      label: "Từ nay về sớm, ngồi ăn cùng nhau"
+      outcomes:
+        - weight: 1
+          text: "Bạn đỡ lấy chiếc đèn, nói rằng từ nay sẽ về sớm. Những tuần sau bạn giữ lời, và bữa cơm chung dần ấm lại. Người ấy không nhắc gì, chỉ ngồi gần bạn hơn."
+          effects: { happiness: 2, relations: 1 }
+          partner: { bond: 10 }
+          karma: { settle: abandoned_family }
+    - id: empty_promise
+      label: "Hứa suông rồi lại đi"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn hứa cho xong chuyện, rồi vài hôm sau lại về muộn như cũ. Ngọn đèn ở cổng vẫn sáng, nhưng người cầm đèn đã bớt nói."
+          effects: { happiness: -2 }
+          partner: { bond: -5 }
+    - id: leave_again
+      label: "Nói bận rồi đi tiếp"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nói còn việc phải làm rồi quay đi, để người ấy đứng lại với chiếc đèn. Nhiều ngày sau bạn mới nhận ra căn nhà đã quen với việc thiếu bạn."
+          effects: { happiness: -3, relations: -2 }
+          partner: { bond: -10 }
+          karma: { add: abandoned_family }
+
+# --- broken_vow --------------------------------------------------------------------------------------------------------
+
+- id: karma_broken_vow_bedside
+  status: draft
+  title: "Lời nhờ bên giường bệnh"
+  text: "Một cụ già trong xóm hay chuyện trò với bạn nay nằm liệt giường. Cụ nắm tay bạn, nhờ bạn một việc nhỏ mà nặng: trông nom một người thân côi cút của cụ và giữ gìn món đồ cũ cho đến khi có người xứng đáng nhận. Lạ thay, bạn không muốn hứa chút nào, như thể đã từng hứa một lần và không giữ nổi."
+  when: 'karma.broken_vow && age >= 25 && age <= 75 && !in_prison && !in_service'
+  scene: [hearth]
+  weight: 40
+  once: true
+  choices:
+    - id: swear_and_keep
+      label: "Hứa, và sẽ giữ lời đến cùng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói lời hứa thật chậm, như chưa từng nói điều gì nghiêm túc đến thế. Những tháng sau, bạn đến thăm người thân côi cút đều đặn và cất món đồ cũ cẩn thận. Khi mọi việc xong, bạn thấy lòng nhẹ lạ."
+          effects: { money: -0.03, happiness: 2, relations: 1 }
+          deeds: [honest_service]
+          karma: { settle: broken_vow }
+    - id: nod_to_comfort
+      label: "Gật đầu cho cụ yên lòng, bụng nghĩ để sau"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn gật cho cụ yên lòng. Ít hôm sau cụ đi, và lời hứa nằm lại trong bạn như một viên sỏi nhỏ, mỗi lần đi qua nhà cụ lại thấy cộm lên."
+          effects: { happiness: -2 }
+          karma: { add: broken_vow }
+    - id: decline_openly
+      label: "Nói thẳng mình không hứa được"
+      outcomes:
+        - weight: 1
+          text: "Cụ mỉm cười buồn, không trách. Bạn bước ra ngoài, thấy nhẹ vì đã không nói dối, và cũng thấy thiếu đi một điều gì đó."
+          effects: { happiness: -1 }
+
+- id: karma_broken_vow_pact
+  status: draft
+  title: "Lời hẹn thuở nhỏ"
+  text: "{friend} nhắc lại một lời hẹn từ hồi hai người còn nhỏ: dù đi xa đến đâu, mỗi năm cũng phải gặp nhau một lần. Bạn đã quên từ lâu, nhưng nghe nhắc, trong lòng bạn có điều gì đó quen thuộc, như một lời thề nặng hơn nhiều so với lời hẹn trẻ con."
+  when: 'karma.broken_vow && alive.friend > 0 && age >= 18 && age <= 75 && !in_prison && !in_service'
+  scene: [day]
+  weight: 40
+  once: true
+  choices:
+    - id: keep_pact
+      label: "Sắp xếp lại việc, đến gặp đúng hẹn"
+      outcomes:
+        - weight: 1
+          text: "Bạn dời hết việc và đến đúng ngày. Hai người ngồi ăn bữa cơm giản dị, nhắc chuyện cũ đến khuya. Lúc chia tay, cả hai đều nói năm sau lại gặp, và lần này bạn biết mình sẽ giữ."
+          effects: { money: -0.02, relations: 2, happiness: 2 }
+          kin: [{ role: friend, bond: 10 }]
+          karma: { settle: broken_vow }
+    - id: postpone
+      label: "Xin hẹn lại sang năm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói năm nay quá bận và xin hẹn sang năm. Người bạn gật đầu, nụ cười hơi gượng."
+          effects: { relations: -1 }
+          kin: [{ role: friend, bond: -3 }]
+    - id: laugh_off
+      label: "Bảo đó chỉ là chuyện trẻ con"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn cười, bảo đó chỉ là chuyện trẻ con. Người bạn không cãi, chỉ im lặng rất lâu rồi đổi sang chuyện khác. Bạn biết mình vừa làm vỡ một thứ nhỏ mà quý."
+          effects: { relations: -2, happiness: -1 }
+          kin: [{ role: friend, bond: -8 }]
+          karma: { add: broken_vow }
+
+- id: karma_broken_vow_child
+  status: draft
+  title: "Cái ngoắc tay"
+  text: "{child} chìa ngón tay ra, đòi bạn hứa rằng lần này bạn sẽ đến xem con, dù bận đến đâu. Cái ngoắc tay ấy khiến bạn chợt nhói lên, như đã từng ngoắc tay một lần mà không giữ."
+  when: 'karma.broken_vow && "child" in home.with && age >= 22 && age <= 65 && !in_prison && !in_service'
+  scene: [hearth]
+  weight: 40
+  once: true
+  choices:
+    - id: show_up
+      label: "Hứa, và gác hết mọi việc để đến"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngoắc tay với con, rồi đến đúng giờ, ngồi ở hàng đầu. Lúc con tìm thấy bạn giữa đám đông, gương mặt con sáng lên mà bạn nhớ mãi."
+          effects: { happiness: 2, relations: 1 }
+          kin: [{ role: child, bond: 10 }]
+          karma: { settle: broken_vow }
+    - id: no_promise
+      label: "Nói sẽ cố hết sức, nhưng không hứa"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói thật rằng mình không dám hứa, chỉ hứa cố hết sức. Con gật đầu, rút ngón tay về, vẻ mặt hơi tiếc."
+          kin: [{ role: child, bond: -1 }]
+    - id: promise_then_skip
+      label: "Hứa cho con vui, rồi lại bận"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn ngoắc tay cho xong, rồi hôm đó việc kéo bạn đi mất. Về đến nhà, con đã ngủ, lời hứa bỏ lại trên bàn như một tờ giấy chưa ai đọc."
+          effects: { happiness: -2 }
+          kin: [{ role: child, bond: -10 }]
+          karma: { add: broken_vow }
+
+# --- wronged_partner ---------------------------------------------------------------------------------------------------
+
+- id: karma_wronged_partner_current
+  status: draft
+  title: "Điều người ấy giữ lại"
+  text: "{partner} đặt trước mặt bạn một món đồ nhỏ mà bạn tưởng đã mất từ lâu. Người ấy không đòi gì, chỉ nói rằng mình vẫn ở đây. Bạn thấy một lời xin lỗi cũ kỹ dâng lên trong ngực, dù chẳng nhớ nó từ đâu đến."
+  when: 'karma.wronged_partner && (alive.spouse > 0 || alive.partner > 0) && age >= 20 && age <= 80 && !in_prison && !in_service'
+  scene: [hearth]
+  weight: 40
+  once: true
+  choices:
+    - id: apologise
+      label: "Xin lỗi thật lòng và ở lại bên người ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói xin lỗi, không viện cớ nào, rồi ngồi xuống cạnh người ấy. {partner} nhìn bạn rất lâu, rồi gật đầu. Hai người ngồi như thế đến khi ngọn đèn cạn dầu."
+          effects: { happiness: 3, relations: 1 }
+          partner: { bond: 12 }
+          karma: { settle: wronged_partner }
+    - id: deflect
+      label: "Cười xòa, đổi sang chuyện khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn cười xòa, hỏi sang chuyện bữa tối. {partner} nhìn bạn một thoáng, cất món đồ đi và không nhắc nữa."
+          effects: { happiness: -1 }
+          partner: { bond: -3 }
+    - id: dismiss_past
+      label: "Bảo đó là chuyện cũ, không đáng nhắc"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nói đó là chuyện cũ, nhắc làm gì. Người ấy im lặng, rồi nói rất khẽ rằng với mình nó chưa bao giờ là chuyện cũ. Căn nhà sau đó yên hơn, nhưng là thứ yên lạnh."
+          effects: { happiness: -2, relations: -1 }
+          partner: { bond: -8 }
+          karma: { add: wronged_partner }
+
+- id: karma_wronged_partner_stranger
+  status: draft
+  title: "Người để ý đến bạn"
+  text: "Một người quen ở chỗ làm hay chỗ học bắt đầu để ý đến bạn một cách dịu dàng, nhớ cả những điều bạn nói qua loa. Bạn thấy yên tâm lạ lùng, và cũng thấy mắc nợ, như thể đã từng nhận của người này rất nhiều mà chưa hề trả."
+  when: 'karma.wronged_partner && alive.spouse == 0 && alive.partner == 0 && age >= 18 && age <= 65 && !in_prison && !in_service'
+  scene: [day]
+  weight: 40
+  once: true
+  choices:
+    - id: be_honest
+      label: "Nói thật điều bạn cảm thấy, dù có thể làm người ấy buồn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói rõ điều mình cảm thấy, không hứa quá điều mình có. Người ấy buồn một lúc rồi mỉm cười, bảo thà vậy còn hơn bị hứa suông. Từ đó hai người thành bạn thật sự."
+          effects: { happiness: 1, relations: 2 }
+          figures: [{ role: friend, attachment: 50, loyalty: 60 }]
+          karma: { settle: wronged_partner }
+    - id: string_along
+      label: "Để người ấy hy vọng, chưa nói rõ"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn để mọi chuyện lửng lơ vì thấy dễ chịu khi được quan tâm. Ít lâu sau người ấy nhận ra mình chỉ là chỗ dựa tạm, và rời đi không một lời trách."
+          effects: { happiness: -2, relations: -2 }
+          karma: { add: wronged_partner }
+    - id: keep_distance
+      label: "Giữ khoảng cách lịch sự"
+      outcomes:
+        - weight: 1
+          text: "Bạn đáp lại bằng những câu lịch sự, đúng mực. Người ấy hiểu ý, lùi lại một bước, và hai người chỉ còn là người quen."
+
+# --- owed_a_life -------------------------------------------------------------------------------------------------------
+
+- id: karma_owed_a_life_river
+  status: draft
+  title: "Nước dâng sau mưa"
+  text: "Mưa lớn mấy ngày, nước dâng nhanh. Trên đường qua cầu, bạn thấy một người lạ bị cuốn ra giữa dòng, một tay còn bấu vào cành cây gãy. Nhìn gương mặt ấy, bạn bỗng thấy mình mang ơn người này từ lâu lắm, một món ơn chưa bao giờ được trả."
+  when: 'karma.owed_a_life && age >= 16 && age <= 60 && !in_prison && !in_service'
+  scene: [rain]
+  weight: 40
+  once: true
+  choices:
+    - id: dive
+      label: "Lao xuống kéo người ấy vào bờ"
+      outcomes:
+        - weight: 1
+          text: "Nước lạnh buốt, dòng cuốn bạn đi một đoạn, nhưng bạn túm được tay người lạ và cả hai bám vào bờ trong hơi thở đứt quãng. Người ấy ho sặc sụa rồi nắm tay bạn không buông. Bạn mệt rã rời mà thấy mình nhẹ như vừa trả xong một món nợ."
+          effects: { health: -2, renown: 2, happiness: 2 }
+          deeds: [charity]
+          karma: { settle: owed_a_life }
+    - id: shout_for_help
+      label: "Kêu cứu rồi đứng đợi người đến"
+      outcomes:
+        - weight: 1
+          text: "Bạn gào lên gọi người, tim đập loạn, không dám lao xuống. Người lạ bám được đến khi có người ném dây tới. Bạn đứng nhìn, thấy mình thiếu một điều gì không rõ."
+          effects: { happiness: -2 }
+    - id: walk_on
+      label: "Đi tiếp, cho là việc của người khác"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn kéo áo che mưa và đi tiếp, tự nhủ sẽ có người khác lo. Đến cuối cầu bạn vẫn nghe tiếng nước, và cả ngày hôm ấy tiếng ấy không chịu tắt."
+          effects: { happiness: -3 }
+
+- id: karma_owed_a_life_friend
+  status: draft
+  title: "Đêm người bạn gõ cửa"
+  text: "{friend} đến tìm bạn lúc nửa đêm, kiệt sức: một món nợ lớn dồn người ấy vào đường cùng, và người ấy đang sốt. Nhìn gương mặt tái đi ấy, bạn thấy một điều lạ: như người này từng thức trắng bên bạn, một lần mà bạn không nhớ nổi."
+  when: 'karma.owed_a_life && alive.friend > 0 && age >= 20 && age <= 75 && !in_prison && !in_service'
+  scene: [hearth, night]
+  weight: 40
+  once: true
+  choices:
+    - id: nurse_and_pay
+      label: "Đưa người ấy về chăm và gánh giúp một phần nợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đỡ người bạn vào nhà, đắp chăn, thức cạnh đến sáng. Vài hôm sau bạn đem tiền tiết kiệm đến chỗ chủ nợ xin nới hạn. Khi người ấy khỏe lại, cả hai chẳng ai nhắc đến ơn nghĩa, chỉ ngồi uống chung chén trà."
+          effects: { money: -0.15, happiness: 2, relations: 2 }
+          deeds: [charity]
+          kin: [{ role: friend, bond: 12 }]
+          karma: { settle: owed_a_life }
+    - id: give_medicine
+      label: "Cho ít thuốc, không dính vào chuyện nợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa thuốc và một bữa cháo, rồi nói chuyện nợ nần bạn không giúp được. Người bạn cảm ơn, gượng đứng dậy đi, bước chân loạng choạng."
+          effects: { money: -0.01, happiness: -1 }
+          kin: [{ role: friend, bond: -4 }]
+    - id: turn_away
+      label: "Bảo người ấy tự lo, đừng kéo bạn vào"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nói mình cũng đang khó khăn và đóng cửa lại. Tiếng bước chân ngoài ngõ xa dần. Cả đêm bạn không ngủ nổi vì nỗi thấp thỏm không rõ tên."
+          effects: { happiness: -3, relations: -2 }
+          kin: [{ role: friend, bond: -10 }]
+
+- id: karma_owed_a_life_child
+  status: draft
+  title: "Cơn sốt của con"
+  text: "{child} sốt cao nhiều đêm, thầy thuốc bảo cần thuốc tốt và phải có người túc trực. Nhìn con thở khó nhọc, bạn bỗng thấy một ký ức không phải của mình: một đêm dài, có người thức bên bạn, và bạn chưa kịp nói lời cảm ơn."
+  when: 'karma.owed_a_life && "child" in home.with && age >= 22 && age <= 65 && !in_prison && !in_service'
+  scene: [hearth, night]
+  weight: 40
+  once: true
+  choices:
+    - id: all_in
+      label: "Dốc tiền mua thuốc, thức trắng bên con"
+      outcomes:
+        - weight: 1
+          text: "Bạn mua thuốc tốt nhất có thể và ngồi cạnh con suốt mấy đêm, thay khăn từng giờ. Sáng thứ tư con hạ sốt, mở mắt nhìn bạn rồi cười yếu ớt. Bạn thấy mình vừa trả được một điều rất cũ."
+          effects: { money: -0.12, health: -2, happiness: 1 }
+          kin: [{ role: child, bond: 12 }]
+          karma: { settle: owed_a_life }
+    - id: hire_help
+      label: "Thuê người trông, thỉnh thoảng ghé xem"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người trông con còn mình vẫn đi làm, tối mới ghé. Cơn sốt rồi cũng qua, nhưng con ít nhìn bạn hơn trước."
+          effects: { money: -0.05 }
+          kin: [{ role: child, bond: -4 }]
+    - id: wait_it_out
+      label: "Hy vọng con tự khỏi"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nghĩ cơn sốt trẻ con rồi cũng hết, và để mặc con tự chịu. Con khỏi chậm hơn dự tính, và bạn thấy mình có lỗi mà không biết nói với ai."
+          effects: { happiness: -3 }
+          kin: [{ role: child, bond: -8 }]
+
+# --- saved_a_life ------------------------------------------------------------------------------------------------------
+
+- id: karma_saved_a_life_nurse
+  status: draft
+  title: "Bát cháo của người lạ"
+  text: "Bạn nằm bệnh đã mấy ngày thì có người lạ đến gõ cửa, mang theo cháo nóng và thuốc. Người ấy không nói tên, chỉ bảo cứ nghỉ đi. Bạn không hiểu vì sao người này lo cho mình đến vậy, nhưng lại thấy mình xứng được lo, như một món ơn cũ nay được trả."
+  when: 'karma.saved_a_life && health <= 55 && age >= 18 && !in_prison && !in_service'
+  scene: [hearth]
+  weight: 40
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận lòng tốt, để người ấy chăm"
+      outcomes:
+        - weight: 1
+          text: "Bạn để người lạ chăm mình. Ngày thứ ba bạn ngồi dậy được, và người ấy cười như vừa trút được một mối lo. Từ đó hai người thành người quen thân."
+          effects: { health: 4, happiness: 2, relations: 1 }
+          figures: [{ role: friend, attachment: 50, loyalty: 60 }]
+          karma: { settle: saved_a_life }
+    - id: decline
+      label: "Cảm ơn rồi từ chối, bảo tự lo được"
+      outcomes:
+        - weight: 1
+          text: "Bạn cảm ơn và nói mình tự lo được. Người lạ để lại nồi cháo, cúi đầu rồi đi. Bạn nhìn nồi cháo nguội dần mà không biết mình vừa từ chối điều gì."
+          effects: { health: 1 }
+    - id: demand_more
+      label: "Nhận, rồi nhờ người ấy làm thêm việc nhà"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nhờ người ấy lo luôn việc nhà, nhận mọi thứ như điều hiển nhiên. Người lạ làm hết, không trách, nhưng ngày bạn khỏi thì không thấy ghé lại nữa."
+          effects: { health: 3, relations: -2 }
+
+- id: karma_saved_a_life_offer
+  status: draft
+  title: "Người nhớ đến bạn đầu tiên"
+  text: "Một người gặp bạn ở chợ, nhìn bạn rất lâu rồi nói mình đang cần người làm, và bạn là người đầu tiên họ nghĩ đến. Người ấy không giải thích vì sao. Bạn có cảm giác họ đang trả một món nợ nào đó, mà chính họ cũng không biết là gì."
+  when: 'karma.saved_a_life && occupation == "" && age >= 18 && age <= 60 && !in_prison && !in_service'
+  scene: [market]
+  weight: 40
+  once: true
+  choices:
+    - id: accept_offer
+      label: "Nhận lời"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lời. Việc không dễ, nhưng người ấy đứng ra bảo đảm cho bạn trước mọi người, và bạn thấy mình được đón nhận như người đã quen từ lâu."
+          effects: { relations: 2, happiness: 2 }
+          employment: search
+          figures: [{ role: patron, attachment: 45, loyalty: 55 }]
+          karma: { settle: saved_a_life }
+    - id: decline_offer
+      label: "Cảm ơn, nói mình đã có đường đi riêng"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối khéo. Người ấy gật đầu, nụ cười thoáng buồn, và dặn nếu đổi ý thì cứ tìm. Bạn đi một đoạn mới thấy mình vừa để mất cái gì đó."
+          effects: { happiness: -1 }
+
+- id: karma_saved_a_life_child
+  status: draft
+  title: "Khoản con dành dụm"
+  text: "Bạn đang lúng túng chuyện tiền nong. {child} lặng lẽ đặt trước mặt bạn khoản dành dụm của mình, bảo không cần hoàn lại, rằng bạn đã từng cứu con, dù con không nhớ lúc nào. Bạn không biết con nói vậy vì thương, hay vì điều gì cũ hơn thế."
+  when: 'karma.saved_a_life && "child" in home.with && age >= 22 && age <= 70 && !in_prison && !in_service'
+  scene: [hearth]
+  weight: 40
+  once: true
+  choices:
+    - id: accept_gift
+      label: "Nhận, cảm ơn con thật lòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lấy, cảm ơn con thật lòng, không từ chối làm con ngượng. Khó khăn qua đi, và bạn nhận ra lòng con là món quà lớn hơn mọi khoản tiền."
+          effects: { money: 0.04, happiness: 2, relations: 1 }
+          kin: [{ role: child, bond: 8 }]
+          karma: { settle: saved_a_life }
+    - id: refuse_gift
+      label: "Từ chối, bảo con giữ lấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn đẩy khoản tiền về phía con, bảo con giữ lấy mà lo cho mình. Con gật đầu, nhưng ánh mắt buồn đi một chút."
+          effects: { happiness: -1 }
+          kin: [{ role: child, bond: 1 }]
+
+# --- took_a_life -------------------------------------------------------------------------------------------------------
+
+- id: karma_took_a_life_child
+  status: draft
+  title: "Giấc mơ không kể được"
+  text: "{child} giật mình khóc giữa đêm vì một giấc mơ mà con không kể ra được. Nhìn con run, bạn thấy một nỗi nặng nề không tên: như thể bạn mắc nợ đứa trẻ này một điều rất lớn, lớn hơn bất cứ thứ gì bạn từng cho con."
+  when: 'karma.took_a_life && "child" in home.with && age >= 22 && age <= 70 && !in_prison && !in_service'
+  scene: [hearth, night]
+  weight: 40
+  once: true
+  choices:
+    - id: stay_by_child
+      label: "Ngồi bên con đến sáng, hứa che chở con"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi cạnh giường, nắm bàn tay nhỏ cho đến khi con ngủ lại. Suốt đêm bạn thì thầm rằng sẽ không để ai làm hại con. Sáng ra con ôm bạn lâu hơn thường lệ, và nỗi nặng trong lòng bạn dịu đi."
+          effects: { health: -1, happiness: 2 }
+          kin: [{ role: child, bond: 12 }]
+          karma: { settle: took_a_life }
+    - id: let_others_soothe
+      label: "Nhờ người khác dỗ con"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người trong nhà sang dỗ con rồi quay về giấc ngủ dở. Sáng ra con ít nói, và bạn thấy mình đã bỏ lỡ một điều quan trọng."
+          kin: [{ role: child, bond: -3 }]
+    - id: harsh_words
+      label: "Bảo con đừng khóc nhè nữa"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nói con lớn rồi, đừng khóc vì mấy giấc mơ nhảm. Con nín ngay, nhưng bạn thấy rõ đứa trẻ vừa học cách giấu nỗi sợ của mình đi."
+          effects: { happiness: -2 }
+          kin: [{ role: child, bond: -8 }]
+
+- id: karma_took_a_life_rival
+  status: draft
+  title: "Kẻ đối đầu ngã bệnh"
+  heavy: [violence]
+  text: "Người đối đầu lâu nay với bạn ngã bệnh nặng giữa lúc nhà vắng, và chỉ mình bạn nghe thấy tiếng gọi. Bạn chợt nhận ra gương mặt tái nhợt ấy khiến bạn sợ hơn là ghét, như bạn đã từng đứng đúng ở chỗ này một lần."
+  when: 'karma.took_a_life && age >= 20 && age <= 75 && !in_prison && !in_service'
+  scene: [hearth]
+  weight: 40
+  once: true
+  choices:
+    - id: help_rival
+      label: "Chạy đi gọi người, ở lại đến khi thầy thuốc tới"
+      outcomes:
+        - weight: 1
+          text: "Bạn chạy đi gọi người, rồi ở lại cạnh người ấy cho đến khi thầy thuốc tới. Người ấy qua cơn nguy, nhìn bạn như không tin vào mắt mình. Mối thù lâu nay bỗng trở nên nhỏ bé."
+          effects: { relations: 2, happiness: 2, renown: 1 }
+          deeds: [charity]
+          karma: { settle: took_a_life }
+    - id: call_and_leave
+      label: "Gọi người khác đến rồi quay đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn gọi người sang rồi quay về, không ở lại xem kết quả. Về sau bạn nghe tin người ấy qua khỏi, và cả hai tránh nhìn nhau từ đó."
+          effects: { happiness: -1 }
+    - id: stand_still
+      label: "Đứng yên, mong chuyện tự qua"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn đứng yên, không làm gì. Khi người khác đến thì đã muộn. Từ đó bạn mang theo một sự im lặng mà không ai dám hỏi."
+          effects: { happiness: -4, relations: -2 }
+          karma: { add: took_a_life }
+
+- id: karma_took_a_life_vigil
+  status: draft
+  title: "Đêm canh người lạ"
+  text: "Một người xa lạ sắp mãn đời, nằm ở gian cuối của nhà trọ, không có ai bên cạnh. Có người nhờ bạn trông giúp một đêm. Bạn không hiểu vì sao mình lại ngần ngừ ở ngưỡng cửa, cũng không hiểu vì sao lòng lại nặng đến vậy."
+  when: 'karma.took_a_life && age >= 30 && age <= 80 && !in_prison && !in_service'
+  scene: [night]
+  weight: 40
+  once: true
+  choices:
+    - id: sit_vigil
+      label: "Ngồi cạnh đến sáng, giữ tay người ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi bên cạnh suốt đêm, giữ bàn tay gầy guộc ấy cho đến khi hơi thở lặng đi. Lúc trời sáng, bạn thấy mình mệt, nhưng trong lòng có một nơi vừa được tha thứ."
+          effects: { health: -1, happiness: 1, relations: 1 }
+          deeds: [charity]
+          karma: { settle: took_a_life }
+    - id: stay_a_while
+      label: "Ở một lát rồi về"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi một lúc, thấy mình không chịu nổi sự im lặng của căn phòng và ra về. Sáng ra bạn nghe tin người ấy đã đi, và bạn không rõ nên thấy gì."
+          effects: { happiness: -1 }
+    - id: refuse_vigil
+      label: "Từ chối, nói không phải việc của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói không phải việc của mình rồi bước đi, cố nghĩ sang chuyện khác. Nhưng suốt đêm hình ảnh gian phòng cuối cứ trở lại."
+          effects: { happiness: -2 }
+
+# --- unpaid_debt -------------------------------------------------------------------------------------------------------
+
+- id: karma_unpaid_debt_market
+  status: draft
+  title: "Người bán hàng nhận ra bạn"
+  text: "Một người lớn tuổi ngồi bán hàng lặt vặt ngoài chợ nhận ra bạn và nói đùa rằng bạn chưa trả họ đồng nào. Bạn chắc chắn chưa từng gặp người này, vậy mà trong lòng bạn nhoi nhói như vừa bị đòi một món nợ cũ."
+  when: 'karma.unpaid_debt && age >= 20 && age <= 80 && !in_prison && !in_service'
+  scene: [market]
+  weight: 40
+  once: true
+  choices:
+    - id: pay_double
+      label: "Mua hết chỗ hàng, trả gấp đôi"
+      outcomes:
+        - weight: 1
+          text: "Bạn mua hết chỗ hàng và đưa gấp đôi số tiền người ấy đòi. Người bán ngạc nhiên rồi bật cười, bảo bạn thật lạ. Bạn đi khỏi chợ mà thấy túi nhẹ, bụng cũng nhẹ."
+          effects: { money: -0.05, relations: 1, happiness: 2 }
+          deeds: [charity]
+          karma: { settle: unpaid_debt }
+    - id: pay_normal
+      label: "Trả giá bình thường, cười cho qua"
+      outcomes:
+        - weight: 1
+          text: "Bạn mua một ít rau với giá đúng, cười cho qua chuyện đùa. Người bán cũng cười, nhưng trong ánh mắt có điều gì đó như chờ thêm."
+          effects: { money: -0.005 }
+    - id: deny_it
+      label: "Bảo người ấy nhớ nhầm rồi bỏ đi"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nói người ấy nhớ nhầm và bước đi thật nhanh. Tiếng cười sau lưng nhỏ dần, nhưng cảm giác nhoi nhói thì đi theo bạn suốt buổi."
+          effects: { happiness: -1 }
+          karma: { add: unpaid_debt }
+
+- id: karma_unpaid_debt_friend
+  status: draft
+  title: "Khoản vay nhỏ"
+  text: "{friend} ngỏ ý mượn một khoản tiền nhỏ, ngượng ngùng như người ít khi xin ai điều gì. Bạn bỗng nhớ ra cảm giác từng nhận tiền của ai đó, hứa trả, rồi để năm này qua năm khác."
+  when: 'karma.unpaid_debt && alive.friend > 0 && age >= 20 && age <= 75 && !in_prison && !in_service'
+  scene: [desk]
+  weight: 40
+  once: true
+  choices:
+    - id: lend_freely
+      label: "Cho vay ngay, không đòi lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa tiền ngay, bảo khi nào khá thì trả, không thì thôi. Người bạn đỏ mặt, nắm tay bạn thật chặt. Bạn nhận ra mình chưa bao giờ thấy tiền đi qua tay nhẹ như vậy."
+          effects: { money: -0.08, relations: 2, happiness: 2 }
+          deeds: [charity]
+          kin: [{ role: friend, bond: 10 }]
+          karma: { settle: unpaid_debt }
+    - id: lend_with_interest
+      label: "Cho vay, ghi sổ và tính lãi"
+      outcomes:
+        - weight: 1
+          text: "Bạn cho vay nhưng ghi sổ cẩn thận, kèm tiền lãi nhỏ. Người bạn đồng ý, gương mặt thoáng khựng lại, và từ đó cả hai ít nói chuyện tự nhiên hơn."
+          effects: { money: -0.02 }
+          kin: [{ role: friend, bond: -3 }]
+    - id: plead_poor
+      label: "Nói hết tiền, hẹn dịp khác"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nói mình cũng đang hết tiền và hẹn dịp khác, dù trong ngăn kéo vẫn còn đủ. Người bạn hiểu ra, không nói gì. Sau đó hai người tránh nhắc đến tiền bạc."
+          effects: { happiness: -2, relations: -2 }
+          kin: [{ role: friend, bond: -8 }]
+          karma: { add: unpaid_debt }

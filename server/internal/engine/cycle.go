@@ -130,7 +130,11 @@ func (s *Soul) Chronicle() []LifeRecord {
 		records[i].AfterlifeDeeds = slices.Clone(records[i].AfterlifeDeeds)
 	}
 	if s.after != nil && len(records) > 0 {
-		records[len(records)-1].AfterlifeDeeds = s.after.Deeds()
+		last := &records[len(records)-1]
+		last.AfterlifeDeeds = s.after.Deeds()
+		if last.Ending == "" { // the Afterlife in progress: the Realms reached so far
+			last.Realms = slices.Clone(s.after.visited)
+		}
 	}
 	return records
 }

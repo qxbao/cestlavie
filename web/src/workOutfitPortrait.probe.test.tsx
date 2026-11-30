@@ -87,7 +87,7 @@ async function picture(
       .mockResolvedValue(create(AdvanceResponseSchema, { life }))
       .mockResolvedValueOnce(create(AdvanceResponseSchema, { life, years: [shown] })),
     createGuestSoul: unexpected, startLife: unexpected, choose: unexpected, setPursuit: unexpected,
-    actOnWork: unexpected, listSouls: unexpected, getChronicle: unexpected, starMoment: unexpected, deleteSoul: unexpected, restartSoul: unexpected,
+    actOnWork: unexpected, listSouls: unexpected, getChronicle: unexpected, getCycleMap: unexpected, getDailyLot: unexpected, getTurningPoints: unexpected, branchSoul: unexpected, getCohort: unexpected, getCohortPrivacy: unexpected, setCohortPrivacy: unexpected, starMoment: unexpected, deleteSoul: unexpected, restartSoul: unexpected,
     getImprintBook: unexpected,
   } satisfies Api;
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

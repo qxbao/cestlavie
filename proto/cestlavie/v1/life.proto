@@ -43,6 +43,20 @@ service LifeService {
   rpc GetHelpLines(GetHelpLinesRequest) returns (GetHelpLinesResponse);
   // The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
   rpc GetImprintBook(GetImprintBookRequest) returns (GetImprintBookResponse);
+  // The Cycle map: where one Soul (life_id) or every Soul of the account (empty life_id) has been born, which Faiths
+  // it lived and which Realms it reached, and the rarest birthplace not yet met. Read from saved rows, no replay.
+  rpc GetCycleMap(GetCycleMapRequest) returns (GetCycleMapResponse);
+  // GetDailyLot previews today's Fate Lot (UTC day): the birth every player who draws it gets. Public: no account.
+  rpc GetDailyLot(GetDailyLotRequest) returns (GetDailyLotResponse);
+  // "What if": the three answers of the Life in progress (or just ended) that moved it most, each with the card's
+  // other choices; BranchSoul replays the Soul up to one of them, answers it otherwise and saves that as a new Soul.
+  rpc GetTurningPoints(GetTurningPointsRequest) returns (GetTurningPointsResponse);
+  rpc BranchSoul(BranchSoulRequest) returns (StartLifeResponse);
+  // The Cohort Chronicle: anonymous figures of other players' finished Lives born in the same Territory and decade.
+  rpc GetCohort(GetCohortRequest) returns (GetCohortResponse);
+  // Whether this account's closed Souls count in other players' cohorts (counted by default).
+  rpc GetCohortPrivacy(GetCohortPrivacyRequest) returns (CohortPrivacy);
+  rpc SetCohortPrivacy(CohortPrivacy) returns (CohortPrivacy);
 }
 
 enum LifeStatus {
@@ -679,6 +693,82 @@ message ImprintEffect {
   int32 value = 3;
 }
 
+message GetCohortRequest {
+  string territory = 1;
+  int32 birth_year = 2; // its decade is the cohort
+}
+message GetCohortResponse {
+  int32 lives = 1;        // finished Lives of other players in the cohort (0: too few to show, see min_lives)
+  int32 median_age = 2;   // their median age at death
+  repeated CycleCount realms = 3; // the Realms their Judgments chose most, at most three
+  int32 decade = 4;       // the cohort's first year (1930 for 1930–1939)
+}
+message GetCohortPrivacyRequest {}
+message CohortPrivacy {
+  bool private = 1;
+}
+
+message GetTurningPointsRequest {
+  string life_id = 1;
+}
+message GetTurningPointsResponse {
+  repeated TurningPoint points = 1; // at most three, in the order they happened
+}
+message TurningPoint {
+  int32 action = 1;  // the answer's index in the action log (BranchSoul's cut)
+  int32 age = 2;
+  string title = 3;  // the card
+  string label = 4;  // the answer given
+  repeated ChoiceOption others = 5; // the other choices of the card
+}
+message BranchSoulRequest {
+  string life_id = 1;
+  int32 action = 2;
+  string choice_id = 3; // one of the card's other choices
+}
+
+message GetDailyLotRequest {}
+message GetDailyLotResponse {
+  string day = 1; // YYYY-MM-DD, UTC
+  int32 birth_year = 2;
+  string territory_name = 3;
+}
+
+message KarmaLine {
+  string kind = 1;
+  string text = 2;
+  bool past = 3; // made in an earlier Life
+}
+
+message GetCycleMapRequest {
+  string life_id = 1; // one Soul; empty: every Soul of the account
+}
+message GetCycleMapResponse {
+  int32 lives = 1;                          // Lives counted
+  repeated string periods = 2;              // the period labels, the columns of every Territory row
+  repeated CycleTerritory territories = 3;  // every Territory, in world order
+  repeated CycleCount faiths = 4;           // Faith ids (the client names them) with the Lives of each (the Faith a Life ended with)
+  repeated CycleCosmology cosmologies = 5;  // every Cosmology with every Realm, reached or not
+  string rarest = 6;                        // one Vietnamese line naming the rarest unmet birthplace ("" when none is left)
+  string rarest_territory = 7;              // the Territory id and period index of that cell, to mark it
+  int32 rarest_period = 8;
+}
+message CycleTerritory {
+  string id = 1;
+  string name = 2;
+  repeated int32 lives = 3; // Lives born here in each period (same order as periods)
+}
+message CycleCount {
+  string id = 1;
+  string name = 2;
+  int32 count = 3;
+}
+message CycleCosmology {
+  string id = 1;
+  string name = 2;
+  repeated CycleCount realms = 3; // count: the Lives whose Afterlife reached the Realm
+}
+
 message GetImprintBookRequest {}
 message GetImprintBookResponse {
   repeated ImprintBookEntry imprints = 1;
@@ -740,6 +830,15 @@ message LifeView {
   RealmView realm = 25;   // set in the afterlife and gate stages
   GateView gate = 26;     // set in the gate stage
   repeated ImprintView imprints = 27; // the Imprints held (at most 3)
+  // The Karma Ledger (ADR 0028): the open debts the player remembers, and how many of earlier Lives were forgotten
+  // (Meng Po's soup); a forgotten debt still comes due.
+  repeated KarmaLine karma = 63;
+  int32 karma_forgotten = 64;
+  // The UTC day (YYYY-MM-DD) of the daily Fate Lot that started the Soul; empty for any other Soul.
+  string lot_day = 65;
+  // The birth page's rarity line: in the birth year, about one in birth_one_in of the world's newborns was born in the Life's
+  // Territory of birth (world_births.yml over the Territory's births); 0 when unknown.
+  int32 birth_one_in = 66;
   ImprintView arriving_imprint = 28; // the fourth Imprint, awaiting the drop-one choice
   int32 lives_lived = 29; // Lives started so far, the current one included
   int32 memory = 30;      // the shared past-life memory the Soul carries
@@ -821,6 +920,9 @@ message StartLifeRequest {
   bool gentle = 20;
   // An Imprint the new Soul starts with: one the account has met and that can be picked (the Imprint Book, ADR 0022).
   string imprint = 21;
+  // The daily Fate Lot: the seed, birth year and Territory of today's lot (UTC day), the same for every player.
+  // birth_year, territory, country and imprint must be empty; the name and gentle still apply.
+  bool daily_lot = 22;
 }
 message StartLifeResponse {
   LifeView life = 1;
@@ -918,6 +1020,7 @@ message SoulSummary {
   // A running Soul made with older content: it cannot be played on; it can be restarted or deleted.
   bool outdated = 8;
   string name = 9; // the character the Soul is living now, or lived last
+  bool branch = 10; // a "what if" branch of another Soul
 }
 message ListSoulsRequest {}
 message ListSoulsResponse {
@@ -950,6 +1053,7 @@ message ChronicleLife {
   repeated string scenarios = 13; // names of the World Line scenarios the Life lived through
   Identity identity = 14;
   repeated Deed afterlife_deeds = 15;
+  string territory = 16; // the Territory id of birth (the cohort reads it)
 }
 message ChronicleSoul {
   string life_id = 1;
@@ -958,6 +1062,9 @@ message ChronicleSoul {
   repeated ChronicleLife lives = 4;
   int32 kalpa = 5; // the Kalpa the Soul was in when it closed
   repeated KeptMoment kept_moments = 6; // starred Moments of every Life, leading each Life's record
+  // The Soul's Marks ("Dấu ấn"): lines about the whole Cycle (born in many lands, crossed a Kalpa, reached both a
+  // heaven and a hell…), in Vietnamese. A record, never a score: nothing counts towards anything.
+  repeated string marks = 7;
 }
 message GetChronicleRequest {}
 message GetChronicleResponse {

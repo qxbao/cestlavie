@@ -10,6 +10,7 @@ import { decisionStrings as s } from "./decisionStrings";
 import { compactMoney, nominalMoney } from "../money";
 import { effectHint } from "./effects";
 import "./decision.css";
+import { prefersReducedMotion } from "../readingPreferences";
 
 /** Where and when a crossing happens: the mortal world on the mortal clock, apart from the Realm. */
 function MortalPlace({ m }: { m: MortalView }) {
@@ -195,7 +196,7 @@ function ModalBody({ label: name, lacquer, onKeyDown, onAside, children }: {
     return () => {
       observer?.disconnect();
       window.removeEventListener("resize", fit);
-      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      if (prefersReducedMotion()) return;
       const ghost = node.cloneNode(true) as HTMLElement;
       ghost.classList.add("modal-leaving");
       ghost.setAttribute("aria-hidden", "true");
@@ -272,6 +273,7 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
         </dl>
       )}
       {/* The fact box (cham, with source) has no slot yet: Decision carries no brief, fact or source field. */}
+      {!auto && choices.some((c) => c.risk) && <ContextHint topic="risk" />}
       <div className="decision-options">
         {choices.map((c, i) => (
           <Option key={c.id} choice={c} index={i} busy={busy} auto={auto} picked={auto && autoPick === c.id} previous={c.id === decision.previous} unit={unit} onChoose={onChoose} />

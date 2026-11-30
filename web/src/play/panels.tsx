@@ -1,4 +1,4 @@
-import type { Figure, ImprintEffect, ImprintView, LifeView, WorkView } from "../gen/cestlavie/v1/life_pb";
+import type { Figure, ImprintEffect, ImprintView, LifeView, WorkView, KarmaLine } from "../gen/cestlavie/v1/life_pb";
 import { imprintEffectLines } from "./imprintEffects";
 import { label, vi } from "../i18n";
 import type { Roster } from "../useLifeRun";
@@ -90,6 +90,26 @@ export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** The Karma Ledger ("Nợ ân oán", ADR 0028): the open debts the player remembers, each marked when it came from an
+ *  earlier Life, and one line for those Meng Po's soup made the Soul forget (they still come due). Never says when. */
+export function KarmaList({ lines, forgotten }: { lines: readonly KarmaLine[]; forgotten: number }) {
+  if (lines.length === 0 && forgotten === 0) return null;
+  const labels = vi.karma;
+  return (
+    <section aria-label={labels.title} className="panel space-y-2 p-4">
+      <h2 className="panel-title"><Icon name="karma" className="panel-icon" />{labels.title}</h2>
+      <ul className="space-y-1 text-sm">
+        {lines.map((k) => (
+          <li key={`${k.kind}/${k.past}`}>
+            {k.text}{k.past && <span className="text-xs text-fg-2"> · {labels.past}</span>}
+          </li>
+        ))}
+      </ul>
+      {forgotten > 0 && <p className="text-sm italic text-fg-2">{labels.forgotten(forgotten)}</p>}
     </section>
   );
 }

@@ -107,6 +107,39 @@ All three families are free on Google Fonts (OFL) with full Vietnamese support. 
 - Feed and narrative lines are at most about 70 characters wide.
 - Labels are sentence case. Do not add uppercase eyebrows above every heading.
 
+### Guided first Life (settled 2026-11-30)
+
+The first ten years of the first Life on a device run 1.5 times slower (`useLifeRun`, `cestlavie.guidedDone` once a
+first Life passes ten), and one-time hints appear in place the first time each part is met (`ContextHint`): the year
+clock (first Life only), "Định hướng" and the Focus chips (from age 6, when the player first chooses), the Spend
+button and the risk chip of a decision. Each has "Đóng" and "Tắt hết gợi ý", which turns every hint off on the
+device.
+
+### Birth page odds and map (settled 2026-11-30)
+
+Under "Nam Tào ghi tên bạn vào sổ sinh", one line says how rare the birthplace was that year ("Năm 1970, cứ khoảng 6
+trẻ chào đời trên thế giới thì có 1 trẻ sinh ra ở Ấn Độ.": `LifeView.birth_one_in`, the world's births of
+`content/world_births.yml` over the Territory's births), beside a 192×88 pixel map of the world's land (Natural Earth
+1:110m, rasterized once into `birth/BirthMap.tsx`) with a red pin on the Territory.
+
+### Daily Fate Lot and epitaph card (settled 2026-11-30)
+
+- The landing has "Quẻ hôm nay · <nơi>, <năm>" beside "Chơi tiếp" and "Tùy chọn": today's lot (UTC day) is the same
+  seed for every player, so the same birth, the same name and the same first draws (`StartLife.daily_lot`,
+  `GetDailyLot`). The lot is the first seed of the day whose Life lives past its first year. A Soul from a lot keeps
+  its day (`lives.lot_day`).
+- The life record has "Lưu văn bia (ảnh)": a 1080×1350 PNG drawn in the browser (`death/epitaph.ts`): sơn mài ground
+  and gold rim, the portrait drained of colour, the name, years, place and age, the Legacy radar, one kept Moment,
+  and the lot day and the share link when there are.
+
+### Reading settings (settled 2026-11-30)
+
+Three rows in the settings group of the "⋯" menu, after "Bớt cảnh nặng" (`web/src/readingPreferences.tsx`). They are device preferences in localStorage like the theme, never sent to the server and never part of a Soul's action log.
+
+- **Cỡ chữ**: three steps, *vừa / lớn / rất lớn*, shown as three growing "A"s. Only the text that is read grows (`--reading-scale` 1, 1.12, 1.25): the life record, the scene caption, decision text and choices, their effects line and the Spend rows. The HUD, buttons, tabs, headings and panels keep their size, so the 375 px layout holds (a first try that scaled the whole root to 130% made every control huge and was dropped).
+- **Chữ dễ đọc**: every face (Alegreya, VT323, Be Vietnam Pro) becomes **Lexend** (OFL, Vietnamese subset, self-hosted with `@fontsource/lexend`), upright (no italics), with a little more letter and word spacing and line-height 1.6. The font files load only once the setting is first turned on.
+- **Giảm chuyển động**: follows the system's `prefers-reduced-motion` until the player flips it; then the choice wins both ways (`data-motion="reduce|full"` on `<html>`). It stills the same things the system setting does (section 8) and never changes the year clock's pace.
+
 ## 5. Layout
 
 ### Hard rules
@@ -273,7 +306,7 @@ A shelf of Souls. Each opens to its Lives as ledger pages with portraits, Realms
 
 ## 8. Motion catalogue
 
-All motion is off under `prefers-reduced-motion`, which falls back to instant swaps or fades of 150 ms or less.
+All motion is off under `prefers-reduced-motion` or the "Giảm chuyển động" setting (section 4, "Reading settings"), which fall back to instant swaps or fades of 150 ms or less. Scripts ask `prefersReducedMotion()` (`web/src/readingPreferences.tsx`), never `matchMedia` directly.
 
 Motion must be **smooth**: use ease-out or spring-like cubic-bézier curves, 60 fps transforms and opacity, and cross-fades between scenes. Do not use `steps()` timing to fake a pixel look; the pixel look comes from the sprites, not from choppy motion.
 

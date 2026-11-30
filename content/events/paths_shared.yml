@@ -347,7 +347,7 @@
 # --- Arrest and its continuations ----------------------------------------------------------
 
 - id: arrest
-  status: reviewed
+  status: draft
   title: Lệnh bắt giữ
   text: Người của chính quyền ập tới tận nơi, giải bạn về hỏi cung.
   when: "false"
@@ -397,6 +397,7 @@
             - { role: enemy, attachment: 10, loyalty: 0 }
           odds:
             - { when: "alive.accomplice >= 1", mult: 1.6, why: bạn có nhiều tin để đổi }
+          karma: { add: betrayed_friend }
         - weight: 1
           bad: true
           text: Họ chê lời khai chẳng đáng giá, vẫn tống bạn vào trại.

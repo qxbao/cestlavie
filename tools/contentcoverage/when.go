@@ -211,8 +211,8 @@ func stringValues(n ast.Node) []string {
 
 // Household and material guards: single flags, and the maps/structs read as `<family>.<key>`.
 var (
-	envFlags    = []string{"abroad", "in_school", "in_service", "in_prison", "in_care", "bank", "stock_market", "state_housing"}
-	envFamilies = []string{"home", "home_has", "kin"}
+	envFlags    = []string{"abroad", "in_school", "in_service", "in_prison", "in_care", "bank", "stock_market", "state_housing", "disaster", "disaster_event"}
+	envFamilies = []string{"home", "home_has", "kin", "karma"}
 )
 
 // collectEnv records every env guard the expression reads, whatever its polarity.

@@ -74,6 +74,34 @@ _Avoid_: world, pantheon
 Worship and prayers by living descendants for the deceased, which become a resource for the Soul in the Afterlife.
 _Avoid_: descendant buff
 
+**Mark** (Dấu ấn):
+A plain line about a closed Soul's whole Cycle in the Chronicle ("Đã chào đời ở 4 vùng đất khác nhau"); a record, never a score or an unlock.
+_Avoid_: achievement, badge, trophy
+
+**Cohort** (Đồng lứa):
+Other players' finished Lives born in the same Territory and decade, shown only as anonymous figures (five Lives at least; an account may opt out).
+_Avoid_: leaderboard, ranking
+
+**Rite** (Lễ giỗ, bổn phận họ hàng):
+A yearly duty of kin where ancestors are honoured (a death anniversary, the clan fund): a small cost and a line each year, or Relations lost while neglected (ADR 0029).
+_Avoid_: tax, subscription
+
+**Branch** (Nhánh rẽ):
+A Soul made from another Soul's log, cut at one answered card and answered otherwise ("what if"); the original is untouched.
+_Avoid_: undo, rewind save, fork
+
+**Fate Lot** (Quẻ ngày):
+The one seed a UTC day shares among all players: every Soul started from it begins as the same person, in the same year and place.
+_Avoid_: daily challenge, seed of the day
+
+**Karma Ledger** (Nợ ân oán):
+The debts and favours a Soul carries between Lives, each tied to a person (a betrayed friend, a saviour, a life taken); one comes due in a later Life as a card about someone of that Life, and its answer settles it (ADR 0028).
+_Avoid_: karma points, morality score
+
+**Cycle map** (Dấu chân luân hồi):
+Where a Soul, or every Soul of an account, has been born (Territory × period), which Faiths it lived and which Realms it reached. A record to look at, never a score.
+_Avoid_: achievements, completion, progress
+
 **Chronicle** (Biên niên sử):
 The archive of Souls that have Dissolved or Abided, together with their whole Cycle.
 _Avoid_: history, hall of fame
@@ -147,6 +175,10 @@ A pastime a Life takes up and levels (at most three), raising Happiness and some
 **Habit** (Thói quen):
 A recurring indulgence (tobacco, alcohol, opium, gambling) that may turn into addiction, costing Health and Money; it can be quit.
 _Avoid_: vice, addiction (as the general term)
+
+**Hard year** (Năm thiên tai):
+A year in which a Territory has a sourced disaster or a bad season (flood, typhoon, drought, famine, earthquake): a farming household loses part of the year's income and the year's own cards open (ADR 0027).
+_Avoid_: event, catastrophe mode
 
 **Residence** (Nơi ở):
 Where a Life lives now: rural or urban, within a Territory that may differ from its birth Territory after migrating.

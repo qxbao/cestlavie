@@ -191,8 +191,14 @@ type Life struct {
 	identity        Identity
 	terr            *content.Territory
 	residenceKind   string
-	focusYears      map[string]int // adult years by the Focus that shaped them (looking back at death)
-	kindChosen      bool           // the player moved between town and country: job offers then lean to the new setting
+	disaster        *content.Disaster // the hard year where the Life lives (disaster.go), nil in a normal year
+	disasterYear    int               // the year disaster was found for
+	disasterHit     bool              // the hard year cut this Life's income
+	karma           []KarmaDebt       // the open debts of the Soul's Karma Ledger (karma.go)
+	lifeNo          int               // the number of this Life in its Soul (1 = the first)
+	riteYears       map[string]int    // the years each rite has been kept (rites.go)
+	focusYears      map[string]int    // adult years by the Focus that shaped them (looking back at death)
+	kindChosen      bool              // the player moved between town and country: job offers then lean to the new setting
 	departures      []residenceDeparture
 	faith           string  // the Faith the Life holds now (the birth Faith until a Conversion)
 	branch          string  // the denomination within it (the birth one until a Conversion)
@@ -306,8 +312,12 @@ type Mods struct {
 	// Imprints are the ids of the Imprints the Soul carries into the Life: their lasting effects act through it
 	// (ADR 0022) and cards read them as `imprint.<id>`.
 	Imprints []string
-	family   BirthFamily
-	seen     map[string]bool // card ids the Soul met in earlier Lives
+	// Karma is the Soul's open Karma Ledger carried into the Life, and LifeNo the Life's number in its Soul
+	// (0 = a Life on its own, the first).
+	Karma  []KarmaDebt
+	LifeNo int
+	family BirthFamily
+	seen   map[string]bool // card ids the Soul met in earlier Lives
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
@@ -354,6 +364,8 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		familiar:      max(0, m.Familiar),
 		familiarAge:   m.FamiliarAge,
 		gentle:        m.Gentle,
+		karma:         slices.Clone(m.Karma),
+		lifeNo:        max(1, m.LifeNo),
 	}
 	kalpa, wseed := m.Kalpa, m.WorldSeed
 	if kalpa == 0 {
@@ -630,6 +642,9 @@ func (l *Life) stepYearRaw() Year {
 		}
 		y.Entries = append(y.Entries, arc...) // a long illness plays this death out instead of a sudden one
 	}
+	if e, ok := l.disasterEntry(); ok && age > 0 {
+		y.Entries = append(y.Entries, e)
+	}
 	if age == 0 { // a newborn has no events
 		l.seal(&y)
 		l.year++
@@ -647,6 +662,7 @@ func (l *Life) stepYearRaw() Year {
 	if e, short := l.settleBudget(); short {
 		y.Entries = append(y.Entries, e)
 	}
+	y.Entries = append(y.Entries, l.keepRites()...)
 	y.Entries = append(y.Entries, l.advanceDistress()...)
 	entries, childBorn := l.yearly()
 	y.Entries = append(y.Entries, entries...)
@@ -1043,6 +1059,8 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	e.Text = l.fillFamilyNames(e.Text)
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
+	l.moveWithin(pick.Residence, &e)
+	l.hookKarma(pick.Karma)
 	return e
 }
 

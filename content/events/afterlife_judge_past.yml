@@ -1,0 +1,908 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events for a Soul that sits as a judge of the Ten Courts (Role underworld_service, ranks Phán quan, Vua một điện and Chuyển Luân Vương): cases that mirror the Soul's own last Life, and the politics among the Courts.
+# The mirror reads only what the Afterlife env holds about the Life just ended: death_cause, death_age, origin, territory (where it ended), memory and kalpa. All cards are draft. Hells are told without gore.
+
+# ---- Mirror cases: the accused's story echoes the Life the Soul has just lived ----
+
+- id: al_judge_mirror_plague
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Vụ án người chết vì dịch"
+  text: "Một linh hồn gầy guộc được dẫn lên án. Người ấy mất trong một mùa dịch, và trước khi mất đã giấu bệnh để khỏi bị cách ly, khiến cả xóm lây theo. Bạn nhớ rất rõ cảm giác sốt run người trong những ngày cuối đời mình."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_cause in ['cholera', 'tuberculosis', 'infection', 'influenza']"
+  weight: 4
+  once: true
+  choices:
+    - id: harsh
+      label: "Tuyên nặng, vì cả xóm đã phải chịu"
+      outcomes:
+        - weight: 1
+          text: "Bạn phán theo đúng sổ, không nương tay. Người ấy cúi đầu nhận, còn bạn thấy tay mình lạnh đi khi đặt bút xuống."
+          effects: { merit: 1, essence: -1 }
+    - id: mercy
+      label: "Tuyên nhẹ, vì ai sợ bệnh cũng có lúc dại dột"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc bản án nhẹ hơn mức sổ ghi. Người ấy òa khóc, và nhiều thư lại chợt ngừng bút nhìn sang."
+          effects: { merit: 2, essence: -1 }
+    - id: recuse
+      label: "Xin đổi người xét, vì quá giống chuyện của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng dậy nhường án cho phán quan bên cạnh. Ra tới hành lang, bạn mới thở được một hơi dài."
+          effects: { essence: 1, memory: 1 }
+    - id: bribe
+      label: "Nhận gói tiền âm của thân quyến để xử qua loa"
+      outcomes:
+        - weight: 2
+          text: "Gói tiền biến mất dưới án thư. Bản án được ghi nhẹ tênh, chẳng ai hỏi thêm."
+          effects: { karma: 3, essence: 1, merit: -2 }
+        - weight: 1
+          text: "Một thư lại nhìn thấy gói tiền và lặng lẽ ghi vào sổ riêng của mình. Bạn biết chuyện này sẽ không dừng ở đây."
+          effects: { karma: 3, merit: -3, essence: -1 }
+
+- id: al_judge_mirror_famine
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Vụ án mất vì đói"
+  text: "Người bị đưa ra xử chết trong năm đói kém, sau khi lấy trộm nửa bồ gạo của hàng xóm. Lời khai ngắn ngủn: chỉ vì đói. Bạn từng biết cái đói ấy ở chính kiếp vừa rồi."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_cause == 'famine'"
+  weight: 5
+  once: true
+  choices:
+    - id: harsh
+      label: "Tuyên theo luật, trộm là trộm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc án đúng từng chữ. Người ấy gật đầu như đã đoán trước, còn bạn không dám nhìn lên."
+          effects: { merit: 1, essence: -2 }
+    - id: mercy
+      label: "Xét giảm, vì cái đói không ai chọn"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi hoàn cảnh vào phần lý do. Bản án nhẹ đi, và nửa bồ gạo được tính là món nợ cần trả chứ không phải tội nặng."
+          effects: { merit: 3, essence: -1 }
+    - id: recuse
+      label: "Nhường án, vì không đủ khách quan"
+      outcomes:
+        - weight: 1
+          text: "Bạn lui xuống ghế dự thính. Từ đó nhìn lên, bạn thấy phán quan kia xét án cũng chần chừ chẳng kém gì mình."
+          effects: { essence: 1, memory: 1 }
+    - id: bribe
+      label: "Nhận lễ của người ấy để bỏ qua vụ trộm"
+      outcomes:
+        - weight: 1
+          text: "Người ấy chẳng có gì để biếu, nhưng thư lại mang đến một phong bì của kẻ khác đứng sau. Bạn nhận, và hiểu mình vừa đổi nghiệp lấy một gói giấy."
+          effects: { karma: 3, merit: -2, essence: 1 }
+
+- id: al_judge_mirror_war
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Người lính trước án"
+  text: "Một linh hồn mặc quân phục cũ đứng nghiêm trước án. Người ấy mất nơi chiến trường, đã làm những việc khiến người khác phải chịu tang. Cách đứng, cách nói của người ấy làm bạn nhớ đến những năm tháng cuối cùng của kiếp trước."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_cause in ['battle', 'war']"
+  weight: 5
+  once: true
+  choices:
+    - id: harsh
+      label: "Tuyên nặng, mệnh lệnh không xóa được trách nhiệm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc ra từng việc đã làm. Người lính không cãi một lời, chỉ hỏi liệu bản án có nhắc đến tên những người đã cùng ngã xuống không."
+          effects: { merit: 2, essence: -2 }
+    - id: mercy
+      label: "Tuyên nhẹ, vì họ cũng là kẻ bị đẩy đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi rõ phần trách nhiệm của người ra lệnh. Người lính cúi đầu thật sâu rồi lặng lẽ lui ra."
+          effects: { merit: 1, memory: 1, essence: -1 }
+    - id: recuse
+      label: "Xin chuyển án cho điện khác"
+      outcomes:
+        - weight: 1
+          text: "Án được chuyển đi. Bạn ngồi lại một mình rất lâu, nghe tiếng bước chân nặng nề xa dần ngoài hành lang."
+          effects: { essence: 1 }
+    - id: bribe
+      label: "Nhận lễ của hội cựu binh cõi âm để nới án"
+      outcomes:
+        - weight: 1
+          text: "Một xấp tiền âm được đẩy qua án thư cùng lời cảm ơn kín đáo. Bạn nhận lấy, và bản án được ghi lại bằng nét bút nhẹ hơn."
+          effects: { karma: 3, merit: -2, essence: 1 }
+
+- id: al_judge_mirror_homicide
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Hai bên cùng nói là nạn nhân"
+  text: "Hai linh hồn cùng bước lên án, mỗi người nhận mình là kẻ bị hại trong một vụ ẩu đả đã cướp đi mạng sống của họ. Bạn đã chết trong hoàn cảnh na ná thế, và cũng chưa bao giờ biết trọn vẹn ai đúng ai sai."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_cause == 'homicide'"
+  weight: 5
+  once: true
+  choices:
+    - id: harsh
+      label: "Xét cả hai cùng có lỗi"
+      outcomes:
+        - weight: 1
+          text: "Bạn chia trách nhiệm đều cho hai bên. Không ai hài lòng, nhưng cả hai đều không còn cãi được."
+          effects: { merit: 1, essence: -1 }
+    - id: mercy
+      label: "Tìm cho ra người bắt đầu trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn gọi thêm người làm chứng và lần lại từng bước. Mất cả buổi, nhưng cuối cùng sổ ghi được một sự thật không ai chối."
+          effects: { merit: 3, essence: -2 }
+    - id: recuse
+      label: "Từ chối xử vì mình từng chịu cảnh ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn thừa nhận trước điện rằng mình khó giữ lòng bình thản. Vua điện gật đầu và giao án cho người khác."
+          effects: { essence: 1, memory: 1 }
+    - id: bribe
+      label: "Nhận lễ của bên có thân quyến giàu"
+      outcomes:
+        - weight: 2
+          text: "Bên có lễ được xử nhẹ hơn hẳn. Bạn ngồi nhìn bên còn lại bước ra mà chẳng nói được lời nào."
+          effects: { karma: 4, merit: -3, essence: 1 }
+        - weight: 1
+          text: "Bên kia kịp dâng một xấp dày hơn. Bạn đã nhận cả hai, và bây giờ chẳng biết phải đứng về đâu."
+          effects: { karma: 4, merit: -3, essence: -1 }
+
+- id: al_judge_mirror_accident
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Phút sơ suất ngoài đường"
+  text: "Một linh hồn mất vì tai nạn, và trước khi mất đã gây ra một tai nạn khác cho người qua đường. Người ấy kể rằng chỉ lơ là đúng một giây. Bạn nhớ giây phút của chính mình, khi mọi thứ đổi khác chỉ trong chớp mắt."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_cause in ['road_accident', 'other_accident']"
+  weight: 4
+  once: true
+  choices:
+    - id: harsh
+      label: "Tuyên theo hậu quả đã gây ra"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc án theo đúng thiệt hại. Người ấy lặng đi, rồi hỏi nhỏ liệu mình có được gặp lại người đã bị ảnh hưởng không."
+          effects: { merit: 1, essence: -1 }
+    - id: mercy
+      label: "Tuyên theo tâm ý, vì không ai cố ý"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi rõ đó là sơ suất chứ không phải ác ý. Bản án nhẹ đi, kèm lời dặn người ấy hãy làm điều tốt cho người bị hại."
+          effects: { merit: 2, essence: -1 }
+    - id: recuse
+      label: "Nhờ người khác xét thay"
+      outcomes:
+        - weight: 1
+          text: "Bạn chuyển án đi, lòng nhẹ hơn một chút nhưng cũng thấy mình vừa né tránh điều cần đối diện."
+          effects: { essence: 1, memory: 1 }
+    - id: bribe
+      label: "Nhận lễ để xử qua cho nhanh"
+      outcomes:
+        - weight: 1
+          text: "Án xong chỉ trong nửa buổi. Bạn cất gói tiền vào tay áo mà thấy nó nặng hơn mọi lần."
+          effects: { karma: 3, merit: -2, essence: 1 }
+
+- id: al_judge_mirror_long_illness
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Người ốm bị bỏ rơi"
+  text: "Một linh hồn đứng chờ án, nhợt nhạt như vừa rời giường bệnh. Người ấy mất sau một thời gian dài ốm đau, và bị tố đã bỏ mặc người nhà trong những năm đó. Bạn biết thế nào là kéo dài cơn bệnh, và những người ở lại phải gánh gì."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_cause in ['lung_cancer', 'cancer', 'cardiovascular', 'liver_disease']"
+  weight: 4
+  once: true
+  choices:
+    - id: harsh
+      label: "Tuyên nặng, vì người nhà đã chịu nhiều"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc đủ những gì người nhà đã chịu. Người ấy nhận án, chỉ xin một điều là được nói lời xin lỗi."
+          effects: { merit: 1, essence: -1 }
+    - id: mercy
+      label: "Tuyên nhẹ, vì đau bệnh làm người ta khác đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi nhận cơn đau và nỗi sợ trong sổ. Người ấy được phép gặp lại người nhà một lần trước khi đi tiếp."
+          effects: { merit: 2, essence: -1 }
+    - id: recuse
+      label: "Nhường án vì lòng chưa yên"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin lui. Vị phán quan nhận án gật đầu thông cảm, như thể ông cũng từng nhường án như vậy."
+          effects: { essence: 1, memory: 1 }
+    - id: bribe
+      label: "Nhận lễ của người nhà để giữ kín chuyện"
+      outcomes:
+        - weight: 1
+          text: "Lễ được dâng kèm lời nhờ che đi những chuyện xấu hổ trong nhà. Bạn đồng ý, và sổ có thêm một trang bị gập lại."
+          effects: { karma: 3, merit: -2, essence: 1 }
+
+- id: al_judge_mirror_overdose
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Cơn nghiện không ai cứu"
+  text: "Một linh hồn run run bước lên án, mất vì lệ thuộc vào chất kích thích, và bị tố đã kéo theo nhiều người cùng sa chân. Người ấy chẳng cãi gì, chỉ nhìn bạn như tìm một ai hiểu được mình."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_cause in ['overdose', 'liver_disease']"
+  weight: 4
+  once: true
+  choices:
+    - id: harsh
+      label: "Tuyên nặng phần đã kéo người khác theo"
+      outcomes:
+        - weight: 1
+          text: "Bạn tách rõ phần lỗi của riêng người ấy ra khỏi phần bệnh. Bản án nặng, nhưng được viết bằng nét bút không hằn học."
+          effects: { merit: 1, essence: -1 }
+    - id: mercy
+      label: "Xét nhẹ, và đề nghị cho người ấy được chữa lành"
+      outcomes:
+        - weight: 1
+          text: "Bạn đề nghị cho người ấy vào nơi tĩnh dưỡng trước khi tái sinh. Một vị thư lại ghi chép lại, hơi ngạc nhiên vì chưa từng có tiền lệ này."
+          effects: { merit: 3, essence: -2 }
+    - id: recuse
+      label: "Xin nhường án"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhường lại và dặn người nhận án hãy xét kỹ phần bệnh. Người ấy đáp sẽ cố gắng."
+          effects: { essence: 1, memory: 1 }
+    - id: bribe
+      label: "Nhận lễ của kẻ đã cung cấp chất ấy ở dương gian"
+      outcomes:
+        - weight: 1
+          text: "Kẻ đưa lễ chỉ muốn bản án đừng nhắc tên mình. Bạn nhận, và viết sao cho cái tên ấy không xuất hiện."
+          effects: { karma: 4, merit: -3, essence: 1 }
+
+- id: al_judge_mirror_young
+  status: draft
+  sensitive: true
+  scene: [day, ledger]
+  title: "Đứa trẻ trước án"
+  text: "Một linh hồn rất trẻ bước lên án, chưa kịp sống trọn đời người. Người ấy bị tố đã làm một việc dại dột trước khi mất. Bạn cũng ra đi sớm, nên nhìn ra rất rõ vẻ hoảng sợ giấu sau dáng đứng kiêu ngạo ấy."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_age < 25"
+  weight: 5
+  once: true
+  choices:
+    - id: harsh
+      label: "Tuyên nghiêm để người ấy nhớ lấy bài học"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc án nghiêm nhưng ngắn gọn. Người ấy cắn môi, nước mắt chực trào và cố không để rơi."
+          effects: { merit: 1, essence: -1 }
+    - id: mercy
+      label: "Tuyên nhẹ và dặn dò như một người đi trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc án nhẹ rồi nói thêm vài lời ngoài sổ sách. Người ấy ngẩng lên nhìn bạn rất lâu."
+          effects: { merit: 3, essence: -1 }
+    - id: recuse
+      label: "Nhường án vì không muốn xử người trẻ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhường lại, dù biết nhường không phải lúc nào cũng là tử tế."
+          effects: { essence: 1, memory: 1 }
+    - id: bribe
+      label: "Nhận lễ của dòng họ người ấy"
+      outcomes:
+        - weight: 1
+          text: "Dòng họ gửi xuống một mâm lễ lớn, kèm lời nhờ xét kỹ cho đứa con cháu mất sớm. Bạn nhận lấy và cảm thấy khó nói đó là lòng tốt hay là tham."
+          effects: { karma: 2, merit: -1, essence: 1 }
+
+- id: al_judge_mirror_old
+  status: draft
+  sensitive: true
+  scene: [day, ledger]
+  title: "Người già mang tội cũ"
+  text: "Một linh hồn bạc tóc chống gậy bước lên, mất khi đã đủ tuổi như bạn. Người ấy sống lâu, giữ được tiếng tốt cả đời, nhưng sổ ghi một chuyện cũ chưa bao giờ nói ra. Bạn hiểu rằng sống thọ cũng không có nghĩa là chẳng còn điều gì để giấu."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_age >= 70"
+  weight: 4
+  once: true
+  choices:
+    - id: harsh
+      label: "Đọc to điều đã giấu, không bỏ sót"
+      outcomes:
+        - weight: 1
+          text: "Căn phòng lặng đi khi bạn đọc. Người già chỉ gật đầu như người trút được một gánh đã mang suốt đời."
+          effects: { merit: 2, essence: -1 }
+    - id: mercy
+      label: "Tha cho chuyện cũ, vì cả đời đã đền đủ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp trang ấy lại, ghi rằng người này đã đền bù bằng những năm tháng về sau. Người già cúi đầu cảm tạ rất lâu."
+          effects: { merit: 1, memory: 1 }
+    - id: recuse
+      label: "Nhường án cho người ít tuổi hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng dậy, nói mình đã quá giống người này để xét công bằng. Nghe vậy, người già mỉm cười nhẹ."
+          effects: { essence: 1 }
+    - id: bribe
+      label: "Nhận lễ của con cháu để giữ tiếng cho người già"
+      outcomes:
+        - weight: 1
+          text: "Con cháu dâng một mâm lễ lớn, chỉ xin đừng đọc điều cũ trước đông người. Bạn nhận, và án được đọc lướt qua."
+          effects: { karma: 3, merit: -2, essence: 1 }
+
+- id: al_judge_mirror_exile
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Người mất nơi đất khách"
+  text: "Một linh hồn bước lên án, mất ở xứ lạ, xa quê hương rất xa. Người ấy bị tố đã bỏ lại người nhà chờ đợi, không một lá thư. Bạn cũng ra đi xa nơi mình sinh ra, và biết những điều khó nói của người ở đất khách."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && territory != origin"
+  weight: 4
+  once: true
+  choices:
+    - id: harsh
+      label: "Tuyên nặng, vì người nhà đã chờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc đủ những mùa Tết người ấy vắng mặt. Người ấy gật đầu nhận, mắt nhìn xuống nền đá."
+          effects: { merit: 1, essence: -1 }
+    - id: mercy
+      label: "Tuyên nhẹ, vì đường về chẳng dễ"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi rõ những khó khăn nơi đất khách. Người ấy được cho phép nhìn về quê nhà một lần qua Vọng Hương Đài."
+          effects: { merit: 2, memory: 1, essence: -1 }
+    - id: recuse
+      label: "Nhường án vì nỗi nhớ quê của chính mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt bút xuống, nói mình không đủ vô tư. Người nhận án thở dài, bảo ai ở đây cũng thế cả."
+          effects: { essence: 1, memory: 1 }
+    - id: bribe
+      label: "Nhận lễ của hội đồng hương cõi âm"
+      outcomes:
+        - weight: 1
+          text: "Hội đồng hương gửi lễ kèm tấm thiệp viết tay. Bạn nhận, và án được giảm nhẹ hơn thường lệ."
+          effects: { karma: 3, merit: -2, essence: 1 }
+
+- id: al_judge_mirror_homeland
+  status: draft
+  sensitive: true
+  scene: [day, ledger]
+  title: "Người cùng quê"
+  text: "Một linh hồn bước lên án và bạn nhận ra giọng nói: cùng vùng đất bạn sinh ra, cùng một thứ phương ngữ. Người ấy ngoái lại, nhìn bạn như nhìn người làng, rồi cười nửa miệng."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && territory == origin"
+  weight: 3
+  once: true
+  choices:
+    - id: harsh
+      label: "Xử y như người lạ, không thiên vị"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc án đúng sổ, không nể tình quê. Người ấy thôi cười, nhưng nhìn bạn bằng ánh mắt kính trọng hơn."
+          effects: { merit: 2, essence: -1 }
+    - id: mercy
+      label: "Nghĩ đến tình đồng hương, xét nhẹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nương tay đôi chút, tự nhủ rằng ai cũng làm thế với người quen. Thư lại ngồi bên khẽ ho một tiếng."
+          effects: { merit: -1, essence: 1, karma: 1 }
+    - id: recuse
+      label: "Báo trước và xin đổi người xét"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói rõ quan hệ quê quán rồi lui xuống. Vua điện ghi nhận sự ngay thẳng của bạn vào sổ."
+          effects: { merit: 1, essence: 1 }
+    - id: bribe
+      label: "Nhận lễ của người làng gửi nhờ"
+      outcomes:
+        - weight: 1
+          text: "Một gói lễ từ quê cũ được chuyển xuống kèm câu nhờ vả. Bạn nhận, và cảm giác mang ơn đè nặng lên bàn tay cầm bút."
+          effects: { karma: 3, merit: -2, essence: 1 }
+
+- id: al_judge_mirror_remembered
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Người nhớ kiếp trước"
+  text: "Một linh hồn bước lên án và nói rằng mình còn nhớ nhiều điều từ những kiếp trước, giống như bạn. Người ấy xin được xét theo cả những kiếp ấy, chứ không chỉ kiếp vừa qua."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && memory >= 3"
+  weight: 4
+  once: true
+  choices:
+    - id: harsh
+      label: "Xét cả nhiều kiếp, không bỏ sót điều gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn lật những cuốn sổ cũ nhất. Nhiều nét mực đã mờ, nhưng cũng đủ để thấy sợi dây xuyên suốt qua các kiếp."
+          effects: { merit: 2, memory: 2, essence: -2 }
+    - id: mercy
+      label: "Chỉ xét kiếp vừa qua, kiếp trước để kiếp trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp các cuốn sổ cũ lại. Người ấy lặng người, rồi nói đó là điều mình mong nhất."
+          effects: { merit: 1, essence: 1 }
+    - id: recuse
+      label: "Xin đổi người xét, vì mình cũng mang ký ức ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhường án và ngồi lại ghế dự thính, tự hỏi liệu mình có phải đang nhìn vào một chiếc gương khác."
+          effects: { memory: 2, essence: 1 }
+    - id: bribe
+      label: "Nhận lễ để người ấy được giữ ký ức sang kiếp sau"
+      outcomes:
+        - weight: 1
+          text: "Phần lễ nặng tay hơn bạn nghĩ. Bạn nhận, rồi tự nhủ rằng giữ ký ức chưa chắc đã là phước."
+          effects: { karma: 3, memory: 1, merit: -2 }
+
+- id: al_judge_mirror_kalpa
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Người đã đi qua nhiều kiếp"
+  text: "Phán quan lục sổ báo rằng linh hồn trước án đã qua nhiều vòng Kiếp, giống bạn. Người ấy nói rất bình thản, như đã quen với việc bị xét xử, và hỏi liệu có lần nào mình thật sự được tha hay không."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && kalpa >= 2"
+  weight: 3
+  once: true
+  choices:
+    - id: harsh
+      label: "Nói thật: sổ vẫn còn nợ cũ chưa trả"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc những khoản nợ qua từng vòng, không giấu gì. Người ấy nghe, rồi hỏi cách trả sao cho xong."
+          effects: { merit: 2, essence: -1 }
+    - id: mercy
+      label: "Nói rằng mỗi vòng là một lần được làm lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi vào sổ một dòng mới, bỏ trống phần quá khứ. Người ấy nhìn dòng chữ ấy rất lâu."
+          effects: { merit: 2, memory: 1, essence: -1 }
+    - id: recuse
+      label: "Im lặng, vì bạn cũng chưa có câu trả lời"
+      outcomes:
+        - weight: 1
+          text: "Bạn không đáp, chỉ nhìn lại người ấy. Hai bên cùng hiểu điều không thể nói thành lời."
+          effects: { essence: 1, memory: 2 }
+    - id: bribe
+      label: "Nhận lễ đổi lấy một lời hứa khoan hồng"
+      outcomes:
+        - weight: 1
+          text: "Lời hứa được viết thành giấy, kèm lễ vật. Bạn nhận, và nhận ra mình vừa bán đi điều chính mình từng mong được nhận."
+          effects: { karma: 3, merit: -2, essence: 1 }
+
+- id: al_judge_mirror_unknown
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Vụ án không rõ nguyên do"
+  text: "Một linh hồn bước lên án với hồ sơ mỏng dính. Người ấy mất vì một nguyên do mà sổ không ghi rõ, giống như cái chết của bạn từng khiến người thân thắc mắc. Phía bên kia, người tố cáo chỉ có vài lời đồn."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king'] && death_cause == 'other'"
+  weight: 3
+  once: true
+  choices:
+    - id: harsh
+      label: "Xử theo lời tố cáo, vì đã có người đứng ra"
+      outcomes:
+        - weight: 1
+          text: "Bạn chấp nhận lời tố cáo là đủ. Về sau bạn mới thấy mình đã xử vội, và tự hỏi tại sao mình lại tin người đứng ra đó."
+          effects: { merit: -1, essence: -1 }
+    - id: mercy
+      label: "Hoãn án, cho tra thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn cho thư lại xuống dương gian tra lại. Mất nhiều ngày nhưng bản án cuối cùng ghi được điều gần với sự thật."
+          effects: { merit: 3, essence: -2 }
+    - id: recuse
+      label: "Xin chuyển hồ sơ cho điện trên"
+      outcomes:
+        - weight: 1
+          text: "Hồ sơ được chuyển lên, và bạn không còn nghe nói gì thêm về nó."
+          effects: { essence: 1 }
+    - id: bribe
+      label: "Nhận lễ của bên tố cáo để xử nhanh"
+      outcomes:
+        - weight: 1
+          text: "Bên tố cáo hài lòng ra về. Bạn nhìn bản án vừa xử mà lòng không yên, vì nó dựa trên một vài lời đồn."
+          effects: { karma: 4, merit: -3, essence: 1 }
+
+# ---- Politics among the Courts ----
+
+- id: al_judge_politics_factions
+  status: draft
+  sensitive: true
+  scene: [night, throne]
+  title: "Hai phe trong Thập Điện"
+  text: "Nhiều điện đã chia thành hai phe. Một bên muốn giữ nguyên lệ cũ, xét án chậm mà chắc. Bên kia đòi cải cách, rút ngắn thủ tục cho đỡ ùn việc. Cả hai đều mời bạn đứng về phía mình."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king']"
+  weight: 5
+  choices:
+    - id: old
+      label: "Đứng về phe giữ lệ cũ"
+      outcomes:
+        - weight: 1
+          text: "Phe lệ cũ mừng ra mặt và mời bạn dự bàn trong các phiên họp kín. Phe kia từ đó nhìn bạn bằng ánh mắt dè chừng."
+          effects: { merit: 1, essence: 1 }
+    - id: reform
+      label: "Đứng về phe cải cách"
+      outcomes:
+        - weight: 1
+          text: "Bạn góp tay soạn bản đề nghị rút gọn thủ tục. Nhiều thư lại cảm ơn, còn các vị vua điện lớn tuổi thì khó chịu."
+          effects: { merit: 2, essence: -1 }
+    - id: middle
+      label: "Đứng giữa, dàn xếp cho cả hai"
+      outcomes:
+        - weight: 2
+          text: "Bạn cùng hai phe ngồi lại bên chén trà. Không ai thắng hẳn, nhưng chẳng ai thua mất mặt."
+          effects: { merit: 1 }
+        - weight: 1
+          text: "Cả hai phe đều thấy bạn né việc, và rút lại lời mời kết giao."
+          effects: { essence: -1 }
+
+- id: al_judge_politics_rival
+  status: draft
+  sensitive: true
+  scene: [night, throne]
+  title: "Phán quan đối thủ"
+  text: "Một phán quan cùng bậc luôn xử án nghiêm hơn bạn, và gần đây còn đem chuyện ấy ra bàn tán trước các vua điện. Có tin đồn người ấy đang gom chứng cứ để chỉ ra những lần bạn xét nhẹ tay."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king']"
+  weight: 4
+  choices:
+    - id: confront
+      label: "Gặp thẳng người ấy để hỏi cho rõ"
+      outcomes:
+        - weight: 1
+          text: "Hai bên nói chuyện suốt buổi. Không thân thêm được, nhưng người ấy thôi bàn tán sau lưng bạn."
+          effects: { merit: 1, essence: -1 }
+    - id: answer
+      label: "Tự trình bày các án của mình trước vua điện"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang từng cuốn sổ ra giải thích lý do. Vua điện gật gù, và lời đồn lắng xuống."
+          effects: { merit: 2, essence: -1 }
+    - id: counter
+      label: "Tìm chuyện của người ấy để đáp trả"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được vài vết nhơ cũ và nhắc khéo trong buổi họp. Người ấy im bặt, nhưng cả hai bây giờ đã thành thù."
+          effects: { karma: 2, merit: -1, essence: 1 }
+    - id: ignore
+      label: "Mặc kệ, chỉ lo án của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn cắm đầu vào việc. Lời đồn trôi đi như nước, để lại một vệt khó chịu trong lòng."
+          effects: { essence: 1, merit: 1 }
+
+- id: al_judge_politics_audit
+  status: draft
+  sensitive: true
+  scene: [day, throne]
+  title: "Thiên Đình đến kiểm tra"
+  text: "Một sứ giả của Thiên Đình mang chiếu chỉ xuống Thập Điện để kiểm sổ. Cả điện xôn xao, thư lại chạy tới chạy lui sửa nốt những trang cẩu thả. Sứ giả hỏi thẳng bạn về những bản án đã xử gần đây."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king']"
+  weight: 4
+  choices:
+    - id: open
+      label: "Mở hết sổ cho sứ giả xem"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa tất cả, kể cả những trang không đẹp. Sứ giả ghi chép lâu, rồi ghi vào báo cáo rằng điện của bạn minh bạch."
+          effects: { merit: 3, essence: -1 }
+    - id: tidy
+      label: "Nhờ thư lại chỉnh trước vài trang"
+      outcomes:
+        - weight: 2
+          text: "Sứ giả không phát hiện gì và rời đi. Bạn nhẹ người, nhưng thư lại nhìn bạn như biết có chuyện."
+          effects: { karma: 2, essence: 1 }
+        - weight: 1
+          text: "Sứ giả nhìn ra chỗ vá. Báo cáo gửi lên Ngọc Hoàng có ghi tên bạn kèm một dòng nhận xét lạnh lùng."
+          effects: { karma: 2, merit: -3, essence: -2 }
+    - id: gift
+      label: "Mời sứ giả dùng trà và biếu một món quà"
+      outcomes:
+        - weight: 1
+          text: "Sứ giả khéo từ chối, nhưng nhìn bạn lâu hơn thường lệ. Món quà được trả lại trong yên lặng."
+          effects: { karma: 1, merit: -1 }
+    - id: blame
+      label: "Đổ lỗi cho thư lại cấp dưới"
+      outcomes:
+        - weight: 1
+          text: "Thư lại bị sứ giả gọi đi hỏi. Về sau không ai chịu làm việc chung với bạn nữa."
+          effects: { karma: 3, merit: -2, essence: 1 }
+
+- id: al_judge_politics_family_offering
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Lễ cúng của một dòng họ giàu"
+  text: "Một dòng họ có thế lực ở dương gian đốt cho Thập Điện cả núi vàng mã mỗi năm. Năm nay họ gửi kèm thư nhờ bạn lưu ý đến người thân của họ đang chờ án. Thư lại mừng ra mặt vì kho điện đầy lên."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king']"
+  weight: 5
+  choices:
+    - id: refuse
+      label: "Trả thư, từ chối nhận lời"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi lại thư kèm lời cảm ơn. Dòng họ im lặng, còn kho điện năm nay vơi bớt."
+          effects: { merit: 2, essence: -1 }
+    - id: fair
+      label: "Nhận lễ nhưng hứa chỉ xử theo sổ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lễ cho công quỹ và nói rõ mình không hứa gì thêm. Lời ấy lan khắp điện, nhiều người nể bạn nửa phần, nghi bạn nửa phần."
+          effects: { merit: 1, karma: 1 }
+    - id: favor
+      label: "Xem xét kỹ hơn cho người thân của họ"
+      outcomes:
+        - weight: 1
+          text: "Án của người ấy được đọc thật chậm, từng chữ một. Không ai bảo bạn sai, nhưng cũng không ai quên."
+          effects: { karma: 3, merit: -2, essence: 1 }
+    - id: share
+      label: "Chia lễ cho các điện nghèo hơn"
+      outcomes:
+        - weight: 1
+          text: "Phần lễ được chia cho các điện thiếu giấy mực. Dòng họ không hay biết, nhưng nhiều thư lại ghi nhớ."
+          effects: { merit: 3, essence: -1 }
+
+- id: al_judge_politics_retrial
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Lời xin tái thẩm từ Uổng Tử Thành"
+  text: "Từ Uổng Tử Thành, một linh hồn gửi lên đơn xin xét lại cái chết của mình. Người ấy khẳng định bị bắt lầm vì một lời vu cáo. Vua điện đã xử rồi, nên xét lại sẽ làm mất mặt người từng phán án."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king']"
+  weight: 5
+  choices:
+    - id: reopen
+      label: "Ký đơn, đòi mở lại án"
+      outcomes:
+        - weight: 2
+          text: "Bạn ký tên bên dưới và mang đơn lên điện trên. Sau nhiều ngày giằng co, hồ sơ được mở lại, và người oan được ghi tên vào danh sách chờ tái sinh sớm."
+          effects: { merit: 3, essence: -2 }
+        - weight: 1
+          text: "Đơn bị bác. Bạn chịu thêm vài lời nhắc nhở nhưng lòng nhẹ hơn vì đã thử."
+          effects: { merit: 1, essence: -1 }
+    - id: quiet
+      label: "Nhờ thư lại tra riêng, chưa đưa ra công khai"
+      outcomes:
+        - weight: 1
+          text: "Thư lại âm thầm tra lại. Kết quả chưa đủ để lật án, nhưng bạn đã có trong tay vài chứng cứ cho lần sau."
+          effects: { merit: 1, memory: 1 }
+    - id: shelve
+      label: "Cất đơn vào ngăn kéo, đợi dịp tốt"
+      outcomes:
+        - weight: 1
+          text: "Đơn nằm đó, mỗi đêm bạn lại nhớ ra nó một lần. Người oan vẫn chờ ở Uổng Tử Thành."
+          effects: { essence: 1, merit: -2 }
+    - id: reject
+      label: "Từ chối, vì án đã xử là án đã xong"
+      outcomes:
+        - weight: 1
+          text: "Bạn ký chữ bác đơn. Vua điện hài lòng vì giữ được thể diện, còn bạn ghi nhớ đôi mắt người oan lúc đọc tin."
+          effects: { karma: 2, merit: -2, essence: 1 }
+
+- id: al_judge_politics_backlog
+  status: draft
+  sensitive: true
+  scene: [day, ledger]
+  title: "Núi hồ sơ chất cao"
+  text: "Sau một mùa chết nhiều ở dương gian, hồ sơ chất cao đến tận xà nhà. Thư lại kiệt sức, người chờ án xếp hàng dài ngoài sân. Có người đề nghị xử gộp để kịp thời hạn."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king']"
+  weight: 4
+  choices:
+    - id: batch
+      label: "Xử gộp các án nhỏ cho kịp"
+      outcomes:
+        - weight: 1
+          text: "Hàng chờ ngắn dần. Có vài bản án gộp quá vội, và bạn ghi nhớ để xem lại khi có dịp."
+          effects: { merit: 1, essence: 1, karma: 1 }
+    - id: slow
+      label: "Giữ cách xử từng án, chấp nhận chậm"
+      outcomes:
+        - weight: 1
+          text: "Hàng chờ còn dài, nhưng từng bản án đều được đọc đủ. Một vài linh hồn than phiền, một vài linh hồn cảm kích."
+          effects: { merit: 2, essence: -1 }
+    - id: help
+      label: "Xin thêm người từ các điện khác"
+      outcomes:
+        - weight: 1
+          text: "Vài phán quan trẻ được điều sang giúp. Họ làm tốt, và cả điện bớt căng thẳng."
+          effects: { merit: 2 }
+    - id: sleep
+      label: "Ở lại cùng thư lại làm suốt đêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi bên ngọn đèn cùng họ đến sáng. Đống hồ sơ không biến mất, nhưng ai nấy đều thấy mình không phải làm một mình."
+          effects: { merit: 1, essence: -2, memory: 1 }
+
+- id: al_judge_politics_letter
+  status: draft
+  sensitive: true
+  scene: [night, desk]
+  title: "Lá thư không đề tên"
+  text: "Một lá thư không đề tên được luồn dưới cửa điện của bạn. Trong thư nói có một phán quan cùng bậc đang nhận lễ để đổi án, và hẹn bạn một nơi để xem chứng cứ."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king']"
+  weight: 4
+  once: true
+  choices:
+    - id: report
+      label: "Trình lá thư lên vua điện"
+      outcomes:
+        - weight: 1
+          text: "Vua điện nhận thư và cho điều tra. Chuyện chưa rõ thật hay giả, nhưng bạn làm đúng thủ tục."
+          effects: { merit: 2, essence: -1 }
+    - id: meet
+      label: "Đến chỗ hẹn xem chứng cứ"
+      outcomes:
+        - weight: 1
+          text: "Chứng cứ có thật. Bạn giữ nó trong tay áo, chưa biết nên dùng thế nào cho phải."
+          effects: { memory: 1, essence: -1, merit: 1 }
+        - weight: 1
+          text: "Chỗ hẹn chỉ có một tờ giấy trắng. Có người muốn thử xem bạn có đến không."
+          effects: { essence: -1 }
+    - id: burn
+      label: "Đốt lá thư, coi như chưa từng đọc"
+      outcomes:
+        - weight: 1
+          text: "Tro thư bay lên rồi tan. Bạn yên tâm được vài hôm, rồi lại nghĩ đến chuyện đó."
+          effects: { essence: 1, merit: -1 }
+    - id: use
+      label: "Giữ thư để dùng khi cần"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất thư vào ngăn kéo khóa kín. Từ nay bạn có thêm một lá bài, và cũng thêm một mối lo."
+          effects: { karma: 2, essence: 1 }
+
+- id: al_judge_politics_apprentice
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Phán quan trẻ nhờ chỉ bảo"
+  text: "Một phán quan mới nhận chức tìm đến bạn, xin được dạy cách xử án. Người ấy còn nhiều nhiệt huyết và dễ bị các phe lôi kéo. Dạy cho người ấy, tức là bạn cũng để lại một phần cách nhìn của mình."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king']"
+  weight: 3
+  choices:
+    - id: teach_law
+      label: "Dạy cho người ấy nắm vững luật lệ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ghi chép chăm chỉ. Vài tháng sau, các án của người ấy ít sai sót hơn hẳn."
+          effects: { merit: 2, essence: -1 }
+    - id: teach_heart
+      label: "Dạy cho người ấy biết nghe lời kể của người bị xét"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ngạc nhiên nhưng thử làm theo. Nhiều bản án về sau có thêm những dòng lý do mà trước đây chưa từng có."
+          effects: { merit: 3, memory: 1, essence: -1 }
+    - id: use
+      label: "Giao bớt việc nặng cho người ấy"
+      outcomes:
+        - weight: 1
+          text: "Người ấy làm việc quần quật mà không kêu một lời. Bạn rảnh tay hơn, nhưng đôi khi thấy áy náy."
+          effects: { essence: 2, merit: -1 }
+    - id: decline
+      label: "Từ chối, vì còn nhiều việc của mình"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cúi chào rồi lui ra. Về sau tìm đến người khác dạy dỗ."
+          effects: { essence: 1 }
+
+- id: al_judge_politics_king_summons
+  status: draft
+  sensitive: true
+  scene: [night, throne]
+  title: "Diêm Vương gọi vào điện riêng"
+  text: "Diêm Vương cho gọi bạn vào điện riêng, một việc hiếm thấy. Ngài hỏi bạn nghĩ gì về lệ xét án hiện nay và liệu có nên đổi hay không. Cả hai biết rằng câu trả lời sẽ được nhớ rất lâu."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['court_king', 'tenth_king']"
+  weight: 3
+  once: true
+  choices:
+    - id: honest
+      label: "Nói thẳng những điều bạn thấy chưa ổn"
+      outcomes:
+        - weight: 2
+          text: "Diêm Vương nghe hết, không ngắt lời. Sau đó ngài chỉ nói sẽ cân nhắc, nhưng ánh mắt thì khác hẳn."
+          effects: { merit: 3, essence: -1 }
+        - weight: 1
+          text: "Ngài nhíu mày, rồi khoát tay cho bạn lui. Tiếng nói thật của bạn không được lòng ai trong đêm ấy."
+          effects: { merit: 1, essence: -2 }
+    - id: praise
+      label: "Khen lệ cũ cho vừa lòng ngài"
+      outcomes:
+        - weight: 1
+          text: "Ngài gật đầu hài lòng. Bạn ra về an toàn nhưng chẳng thấy mình nói điều gì đáng nói."
+          effects: { essence: 1, karma: 1 }
+    - id: ask
+      label: "Hỏi lại ngài nghĩ gì trước"
+      outcomes:
+        - weight: 1
+          text: "Ngài cười khẽ, rồi kể về lần ngài từng thay đổi một bản án nhiều năm trước. Bạn ngồi nghe đến khuya."
+          effects: { memory: 2, merit: 1 }
+
+- id: al_judge_politics_clerk_strike
+  status: draft
+  sensitive: true
+  scene: [day, ledger]
+  title: "Thư lại đòi thêm giấy mực"
+  text: "Đám thư lại của điện ngừng bút, đòi thêm giấy mực, đòi được nghỉ vào ngày rằm. Các vua điện đang bận chuyện khác nên cho bạn tự giải quyết. Càng chậm, hàng linh hồn chờ án càng dài."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['judge', 'court_king', 'tenth_king']"
+  weight: 3
+  choices:
+    - id: grant
+      label: "Chấp nhận các yêu cầu, tự mình xin ngân quỹ"
+      outcomes:
+        - weight: 1
+          text: "Thư lại quay lại làm việc ngay. Ngân quỹ điện hao đi một ít, nhưng sổ sách đều đặn trở lại."
+          effects: { merit: 2, essence: -1 }
+    - id: bargain
+      label: "Thương lượng, mỗi bên nhượng một nửa"
+      outcomes:
+        - weight: 1
+          text: "Hai bên mặc cả nửa buổi rồi đi đến thỏa thuận. Không ai hoàn toàn hài lòng, nhưng việc lại chạy."
+          effects: { merit: 1 }
+    - id: threaten
+      label: "Dọa phạt những ai không quay lại làm việc"
+      outcomes:
+        - weight: 1
+          text: "Thư lại quay lại, nhưng ánh nhìn của họ lạnh đi. Sổ sách bắt đầu có những chỗ sai nhỏ khó hiểu."
+          effects: { karma: 2, merit: -1, essence: 1 }
+    - id: join
+      label: "Cùng họ chuyển lời lên các vua điện"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng cùng đám thư lại trước các vua điện. Một vài ngài khó chịu, nhưng yêu cầu được xem xét."
+          effects: { merit: 3, essence: -2 }
+
+- id: al_judge_politics_heaven_pardon
+  status: draft
+  sensitive: true
+  scene: [day, throne]
+  title: "Chiếu ân xá của Thiên Đình"
+  text: "Nhân một đại lễ trên Thiên Đình, Ngọc Hoàng ban chiếu ân xá cho một số linh hồn đang chịu án nhẹ. Nhưng danh sách do Thiên Đình gửi xuống lại thiếu vài người mà bạn thấy xứng đáng, và có thêm vài cái tên khiến bạn nghi ngờ."
+  realms: [ten_courts]
+  when: "role == 'underworld_service' && rank in ['court_king', 'tenth_king']"
+  weight: 3
+  once: true
+  choices:
+    - id: follow
+      label: "Thi hành đúng như danh sách"
+      outcomes:
+        - weight: 1
+          text: "Bạn đóng dấu từng tên một. Chiếu chỉ được thi hành đúng hạn, dù lòng vẫn lấn cấn về vài cái tên."
+          effects: { merit: 1, essence: 1 }
+    - id: petition
+      label: "Dâng thư xin thêm tên những người xứng đáng"
+      outcomes:
+        - weight: 1
+          text: "Thư được gửi lên. Vài ngày sau, hai cái tên được thêm vào danh sách, còn một thì không."
+          effects: { merit: 3, essence: -1 }
+    - id: question
+      label: "Hỏi rõ lý do vài cái tên đáng ngờ"
+      outcomes:
+        - weight: 1
+          text: "Thiên Đình gửi xuống lời đáp lạnh nhạt, nhưng bạn biết mình đã gõ đúng chỗ. Cả điện bắt đầu thì thầm."
+          effects: { merit: 1, memory: 1, essence: -1 }
+    - id: sell
+      label: "Bán suất ân xá cho người trả cao"
+      outcomes:
+        - weight: 1
+          text: "Một người giàu có thế lực chen vào danh sách nhờ gói lễ dày. Bạn nhận lễ và tự hỏi chuyện này sẽ lộ ra khi nào."
+          effects: { karma: 4, merit: -3, essence: 1 }

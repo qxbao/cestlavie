@@ -113,6 +113,6 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
     }} />;
   }
   if (stageOf(life) === "dissolved" || run.abided) return <EndScreen run={run} features={features} onChronicle={() => setPage("chronicle")} />;
-  if (run.dead) return <DeathScreen run={run} features={features} />;
+  if (run.dead) return <DeathScreen run={run} features={features} onBranch={(id) => { setResuming(true); run.resume(id); }} />;
   return <PlayScreen run={run} features={features} online={online} />;
 }

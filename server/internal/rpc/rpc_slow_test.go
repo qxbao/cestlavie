@@ -799,6 +799,28 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 		t.Fatalf("rebuilt Soul differs from before the restart:\n%v\n%v", v, after.Msg.Life)
 	}
 
+	// The Cycle map reads the two Lives from the saved row: the UK birth of 1900 and the Ten Courts reached.
+	cmap, err := client.GetCycleMap(ctx, connect.NewRequest(&pb.GetCycleMapRequest{LifeId: id}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cells := map[string][]int32{}
+	for _, row := range cmap.Msg.Territories {
+		cells[row.Id] = row.Lives
+	}
+	courtsReached := int32(0)
+	for _, c := range cmap.Msg.Cosmologies {
+		for _, r := range c.Realms {
+			if r.Id == "ten_courts" {
+				courtsReached = r.Count
+			}
+		}
+	}
+	if cmap.Msg.Lives != 2 || cells["uk"][1] < 1 || courtsReached != 1 || cmap.Msg.Rarest == "" ||
+		cells[cmap.Msg.RarestTerritory][cmap.Msg.RarestPeriod] != 0 {
+		t.Fatalf("the Cycle map must show both Lives, the 1900 UK birth, the Ten Courts and an unmet rarest cell: %v", cmap.Msg)
+	}
+
 	share, err := client.CreateLifeShare(ctx, connect.NewRequest(&pb.CreateLifeShareRequest{
 		LifeId: id, LifeNo: 2, DisplayedYear: &v.Year,
 	}))
@@ -876,4 +898,114 @@ func TestCountryBirthAndReopenedLedger(t *testing.T) {
 		return
 	}
 	t.Fatal("never reached a decision card")
+}
+
+// The daily Fate Lot: every player who draws today's lot is born in the same year and Territory, the one the public
+// preview names, and the Soul keeps the day; a lot that also names a year is refused.
+func TestDailyLotIsSharedBetweenPlayers(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	lot, err := client.GetDailyLot(ctx, connect.NewRequest(&pb.GetDailyLotRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var births []*pb.LifeView
+	for range 2 {
+		soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		setToken(soul.Msg.Token)
+		res, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{DailyLot: true}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		births = append(births, res.Msg.Life)
+	}
+	for _, b := range births {
+		if b.BirthYear != lot.Msg.BirthYear || b.TerritoryName != lot.Msg.TerritoryName || b.LotDay != lot.Msg.Day {
+			t.Fatalf("a lot birth %d %q (day %q) differs from the preview %v", b.BirthYear, b.TerritoryName, b.LotDay, lot.Msg)
+		}
+	}
+	if births[0].Identity.GetName() != births[1].Identity.GetName() {
+		t.Errorf("two players drew different people from the same lot: %q, %q", births[0].Identity.GetName(), births[1].Identity.GetName())
+	}
+	reopened, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: births[1].LifeId}))
+	if err != nil || reopened.Msg.Life.LotDay != lot.Msg.Day {
+		t.Fatalf("the reopened Soul lost its lot day: %v", err)
+	}
+	if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{DailyLot: true, BirthYear: 1900})); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Errorf("a lot with a chosen year must be refused, got %v", err)
+	}
+}
+
+// "What if": after a few answers, the turning points name answered cards with other choices, and a branch taken at one
+// is a new Soul (marked as a branch) that stands on the same card's other answer, while the original is untouched.
+func TestTurningPointBranchesIntoANewSoul(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(soul.Msg.Token)
+	var lifeID string
+	answered := 0
+	for tries := 0; answered < 4 && tries < 20; tries++ {
+		start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1950, Territory: "uk"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		lifeID, answered = start.Msg.Life.LifeId, 0
+		for range 40 {
+			adv, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			d := lastDecision(adv.Msg)
+			if d == nil || adv.Msg.Life.Stage != "life" {
+				break
+			}
+			if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+				LifeId: lifeID, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: d.Choices[0].Id,
+			})); err != nil {
+				t.Fatal(err)
+			}
+			if answered++; answered >= 4 {
+				break
+			}
+		}
+		if answered < 4 {
+			dropSoul(t, ctx, client, lifeID)
+		}
+	}
+	points, err := client.GetTurningPoints(ctx, connect.NewRequest(&pb.GetTurningPointsRequest{LifeId: lifeID}))
+	if err != nil || len(points.Msg.Points) == 0 || len(points.Msg.Points) > 3 {
+		t.Fatalf("want one to three turning points after four answers: %v %v", points, err)
+	}
+	p := points.Msg.Points[0]
+	branch, err := client.BranchSoul(ctx, connect.NewRequest(&pb.BranchSoulRequest{LifeId: lifeID, Action: p.Action, ChoiceId: p.Others[0].Id}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if branch.Msg.Life.LifeId == lifeID {
+		t.Fatal("the branch must be a new Soul")
+	}
+	list, err := client.ListSouls(ctx, connect.NewRequest(&pb.ListSoulsRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range list.Msg.Souls {
+		if (s.LifeId == branch.Msg.Life.LifeId) != s.Branch {
+			t.Errorf("only the branch is marked as one: %v", s)
+		}
+	}
+	if _, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: branch.Msg.Life.LifeId})); err != nil {
+		t.Errorf("the branch does not reopen: %v", err)
+	}
+	if _, err := client.BranchSoul(ctx, connect.NewRequest(&pb.BranchSoulRequest{LifeId: lifeID, Action: p.Action, ChoiceId: "not-a-choice"})); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Errorf("a choice the card does not have must be refused, got %v", err)
+	}
 }
