@@ -30,8 +30,10 @@ own cards, plus village, clan and ancestral-land cards.
 - Golden replay moves only for a Life in those Territories with a dead parent or spouse (the cost and lines).
 - Grandparents are not modelled as Figures, so the anniversaries of grandparents are not kept; nor does keeping or
   neglecting a rite reach the dead parent's own Soul (they are not player Souls).
-- Known limit: a Life abroad still keeps the rite of its Territory of residence only if that Territory has it; a
-  Vietnamese Life in France keeps none (the move cards can set the neglect fact or not).
+- ~~Known limit: a Life abroad still keeps the rite of its Territory of residence only if that Territory has it; a
+  Vietnamese Life in France keeps none.~~ Addendum 2026-12-01 (playtest): a Life abroad also keeps the rites of its
+  Territory of birth, since the family altar travels with an emigrant; a rite that belongs to the village (the clan
+  fund) says `!abroad` in its `when`. The move cards can still set the neglect fact.
 
 ## Considered options
 
