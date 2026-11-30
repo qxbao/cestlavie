@@ -20,7 +20,7 @@ func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *cont
 	files := shippedContent(t)
 	var drop []string
 	for name := range files {
-		if strings.HasPrefix(name, "events/future_") {
+		if strings.HasPrefix(name, "events/future_") || name == "events/world_shift.yml" { // cards of the shipped scenarios
 			drop = append(drop, name)
 		}
 	}

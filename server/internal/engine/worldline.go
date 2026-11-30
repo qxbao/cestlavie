@@ -109,9 +109,9 @@ func (l *Life) hookWorld(h *content.WorldHook, eventID string, e *Entry) {
 	if h == nil {
 		return
 	}
-	id, on, deed := h.Avert, false, content.DeedAvert
+	id, on := h.Avert, false
 	if h.Provoke != "" {
-		id, on, deed = h.Provoke, true, content.DeedProvoke
+		id, on = h.Provoke, true
 	}
 	s := l.c.Scenario(id)
 	if s == nil { // the loader refuses it; kept for a hand-built bundle
@@ -119,7 +119,9 @@ func (l *Life) hookWorld(h *content.WorldHook, eventID string, e *Entry) {
 	}
 	sh := WorldShift{Scenario: id, Territory: l.terr.ID, Year: l.year, On: on, Life: l.lifeNo}
 	l.worldLine.shifts = append(l.worldLine.shifts, worldShift{sh, s})
-	l.deeds = append(l.deeds, Deed{Year: l.year, Age: l.Age(), Kind: deed, EventID: eventID})
+	if deed := s.ShiftDeed(on); deed != "" {
+		l.deeds = append(l.deeds, Deed{Year: l.year, Age: l.Age(), Kind: deed, EventID: eventID})
+	}
 	lines := map[string]string{"avert": l.c.ShiftLines.Avert, "end": l.c.ShiftLines.End, "provoke": l.c.ShiftLines.Provoke, "begin": l.c.ShiftLines.Begin}
 	if line := lines[ShiftKind(s, sh)]; line != "" {
 		e.Text = joinLines(e.Text, fmt.Sprintf(line, s.Name, l.terr.NameAt(l.year)))
@@ -138,6 +140,28 @@ func ShiftKind(s *content.Scenario, sh WorldShift) string {
 		return "provoke"
 	}
 	return "begin"
+}
+
+// setWorldEnv fills `world_now` and `world_ahead` (ADR 0031): which scenarios bend the Life's Territory this year,
+// and which will in a later year of their window, Shifts included.
+func (l *Life) setWorldEnv(env *content.Env, year int) {
+	env.WorldNow = make(map[string]bool, len(l.c.Scenarios))
+	env.WorldAhead = make(map[string]bool, len(l.c.Scenarios))
+	for _, s := range l.c.Scenarios {
+		first := max(year+1, s.Years[0])
+		if !slices.ContainsFunc(l.worldLine.shifts, func(sh worldShift) bool { return sh.s == s && sh.Territory == l.terr.ID }) {
+			drawn := slices.Contains(l.worldLine.drawn, s) && s.Touches(l.terr.ID)
+			env.WorldNow[s.ID] = drawn && s.Active(year, l.terr.ID)
+			env.WorldAhead[s.ID] = drawn && first <= s.Years[1]
+			continue
+		}
+		env.WorldNow[s.ID] = l.worldLine.on(s, year, l.terr.ID)
+		ahead := false
+		for y := first; y <= s.Years[1] && !ahead; y++ {
+			ahead = l.worldLine.on(s, y, l.terr.ID)
+		}
+		env.WorldAhead[s.ID] = ahead
+	}
 }
 
 // Shifts returns the World Line Shifts the Life lives under, those carried in and those it made, oldest first.

@@ -213,7 +213,7 @@ Skill: `add-scenario` (W1); `add-engine-feature` for W2.
 | Rank | Unit | Size | What |
 |---|---|---|---|
 | 4.1 | W1 More scenarios | M | 12 scenarios today. Add 6, each with 12 cards: a demographic collapse, a sea route closure, a new space age, a world food price shock, a regional federation, a cyber blackout. |
-| 4.2 | W2 Player influence | L | Item 4 of "After MVP": a powerful enough Life shifts its Soul's World Line. Needs an ADR. |
+| 4.2 | W2 Player influence | L | **Done (draft, 2026-12-01)**: World Line Shift, ADR 0031. First wave: 20 cards in `content/events/world_shift.yml` (head of the Polity 11, researcher or physician 3, head of a business group 3, head of the army 3), each Shift choice priced and able to fail. Next: Shift cards for more scenarios and Offices below the top, and for Afterlife Roles (out of scope of ADR 0031). |
 
 ## Suggested order
 

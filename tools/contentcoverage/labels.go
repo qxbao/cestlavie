@@ -53,7 +53,7 @@ func labels(code string) lang {
 				"business": "Business (Cơ nghiệp)", "work": "Work and career", "illness": "Illness",
 				"late_life": "Late life and debt", "kin": "Friends and kin", "assisted_dying": "Assisted dying",
 				"milestones": "Milestones", "prison": "Prison", "service": "Military service",
-				"hard_years": "Hard years", "karma": "Karma Ledger", "kin_duties": "Kin and village duties", "courts": "Courts and trials", "women": "Women's lives",
+				"hard_years": "Hard years", "karma": "Karma Ledger", "world_shift": "World Line Shifts", "kin_duties": "Kin and village duties", "courts": "Courts and trials", "women": "Women's lives",
 			},
 			heavy: map[string]string{
 				"suicide": "Suicide", "sexual_violence": "Sexual violence", "violence": "Violence",
@@ -61,6 +61,7 @@ func labels(code string) lang {
 			},
 			env: map[string]string{
 				"home": "Household (home.*)", "home_has": "What the home has (home_has.*)", "kin": "Friends and kin (kin.*)", "karma": "Karma Ledger (karma.*)",
+				"world_now": "World Line now (world_now.*)", "world_ahead": "World Line ahead (world_ahead.*)",
 				"abroad": "Abroad", "in_school": "In school", "in_service": "In military service",
 				"in_prison": "In prison", "in_care": "In a care home", "bank": "Bank",
 				"stock_market": "Stock market", "state_housing": "State housing", "disaster": "Hard year (disaster)", "disaster_event": "Sourced disaster",
@@ -109,7 +110,7 @@ func labels(code string) lang {
 			"business": "Cơ nghiệp", "work": "Công việc và sự nghiệp", "illness": "Bệnh tật",
 			"late_life": "Tuổi già và nợ nần", "kin": "Bạn bè và họ hàng", "assisted_dying": "Lựa chọn cuối đời",
 			"milestones": "Cột mốc đời người", "prison": "Ở tù", "service": "Đi nghĩa vụ quân sự",
-			"hard_years": "Năm thiên tai", "karma": "Nợ ân oán", "kin_duties": "Bổn phận họ hàng, làng xóm", "courts": "Tòa án và xét xử", "women": "Đời người phụ nữ",
+			"hard_years": "Năm thiên tai", "karma": "Nợ ân oán", "world_shift": "Xoay thế tuyến", "kin_duties": "Bổn phận họ hàng, làng xóm", "courts": "Tòa án và xét xử", "women": "Đời người phụ nữ",
 		},
 		heavy: map[string]string{
 			"suicide": "Tự tử", "sexual_violence": "Bạo lực tình dục", "violence": "Bạo lực",
@@ -117,6 +118,7 @@ func labels(code string) lang {
 		},
 		env: map[string]string{
 			"home": "Hộ gia đình (home.*)", "home_has": "Đồ dùng trong nhà (home_has.*)", "kin": "Bạn bè và họ hàng (kin.*)", "karma": "Nợ ân oán (karma.*)",
+			"world_now": "Thế tuyến đang diễn ra (world_now.*)", "world_ahead": "Thế tuyến sắp tới (world_ahead.*)",
 			"abroad": "Sống ở nước ngoài", "in_school": "Đang đi học", "in_service": "Đang đi lính",
 			"in_prison": "Đang ở tù", "in_care": "Đang ở viện dưỡng lão", "bank": "Ngân hàng",
 			"stock_market": "Sàn chứng khoán", "state_housing": "Nhà nước cấp nhà", "disaster": "Năm thiên tai", "disaster_event": "Thiên tai có nguồn",

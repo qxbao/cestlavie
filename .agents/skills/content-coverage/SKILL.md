@@ -47,7 +47,7 @@ Read the JSON, not the HTML: the HTML holds the same data on one line. What it c
 Dimensions added for the ADR 0012 and 0013 systems (each is an ordinary entry of `dimensions[]`):
 - `arc`: cards and Moments per life arc: love_family, schooling, emigration, business (Cơ nghiệp), work,
   illness, late_life (with debt), kin, assisted_dying, milestones, prison and service (the confinement arcs
-  of ADR 0015), hard_years (`disasters_hard_years*`, ADR 0027), karma (`karma_due`, ADR 0028), kin_duties (`kin_duties`, ADR 0029), courts (`courts_trials`) and women (`women_arc`). The arc comes from the file the card lives in, through the `arcs` table in
+  of ADR 0015), hard_years (`disasters_hard_years*`, ADR 0027), karma (`karma_due`, ADR 0028), world_shift (`world_shift`, ADR 0031), kin_duties (`kin_duties`, ADR 0029), courts (`courts_trials`) and women (`women_arc`). The arc comes from the file the card lives in, through the `arcs` table in
   `tools/contentcoverage/collect.go` (base-name globs, events and moments alike); a new arc file must
   match a glob there, or the glob must be added (and its target in `assets/targets.yml`). `detail` splits events/decisions from Moments; the
   `_any` row is every card outside those files.
@@ -58,7 +58,7 @@ Dimensions added for the ADR 0012 and 0013 systems (each is an ordinary entry of
 - `heavy`: cards and Moments per heavy tag (`HeavyTags` in `server/content/safety.go`); `sensitive` on the
   row is how many also carry `sensitive: true`. No target.
 - `small`: `small: true` cards per life stage; the `_any` row has no age window.
-- `env`: cards whose `when` reads each household or material guard: `home.*`, `home_has.*`, `kin.*`, `karma.*` (the Karma Ledger, ADR 0028; one row
+- `env`: cards whose `when` reads each household or material guard: `home.*`, `home_has.*`, `kin.*`, `world_now.*` and `world_ahead.*` (the World Line, ADR 0031), `karma.*` (the Karma Ledger, ADR 0028; one row
   per family, `detail` lists the keys with counts) and `abroad`, `in_school`, `in_service`, `in_prison`,
   `in_care`, `bank`, `stock_market`, `state_housing`, `disaster`, `disaster_event` (ADR 0027, hard years). Any polarity counts (`!abroad` is a read). No target:
   it shows which guards have play and which are declared but unread (`empty`). `in_prison` and

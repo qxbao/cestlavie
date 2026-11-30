@@ -124,7 +124,12 @@ type Env struct {
 	// this Life's income (disasters.yml, ADR 0027). Every condition reads them.
 	Disaster string `expr:"disaster"`
 	// Karma holds the open debts of the Karma Ledger made in earlier Lives, by kind (ADR 0028): `karma.betrayed_friend`.
-	Karma         map[string]bool `expr:"karma"`
+	Karma map[string]bool `expr:"karma"`
+	// WorldNow and WorldAhead read the Soul's World Line, Shifts included, in the Life's Territory (ADR 0031), one key
+	// per scenario: `world_now.regional_war` while it bends the Territory this year, `world_ahead.regional_war` when
+	// it will in a later year of its window.
+	WorldNow      map[string]bool `expr:"world_now"`
+	WorldAhead    map[string]bool `expr:"world_ahead"`
 	DisasterEvent string          `expr:"disaster_event"`
 	DisasterHit   bool            `expr:"disaster_hit"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).

@@ -37,6 +37,17 @@ On 2026-12-01 the user settled the rules in a grill round (two rounds, every rec
 7. **What the player sees.** The outcome's line in the year, and in the Chronicle's "Thế tuyến đã sống qua" a mark on
    each shifted scenario (where and when). No separate panel and no notice to a later Life.
 
+## Addendum (2026-12-01, first content wave): boons and reading the World Line
+
+- **Boons.** A scenario the world is better for carries `boon: true` (`clean_energy_boom`, `machine_abundance`,
+  `medical_breakthrough`). Provoking a boon records the Deed `service` instead of `provoke_catastrophe`, and averting
+  one records no Deed: without it, the first wave's researcher who brings a medical breakthrough would have been
+  judged with the thieves.
+- **`world_now.<id>` and `world_ahead.<id>`** in every `when`: the scenario bends the Life's Territory this year, or
+  will in a later year of its window, Shifts included. A card offers a Shift only when it changes something (no free
+  `avert_catastrophe` for averting a war the World Line never drew); the head of a Polity hears of a coming war through
+  intelligence reports, which is the fiction of `world_ahead`.
+
 ## Consequences
 
 - The Soul's World Line is now "drawn scenarios + Shifts"; `Soul.WorldLine()` still lists the draw, and

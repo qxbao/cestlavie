@@ -45,6 +45,9 @@ type Scenario struct {
 	Years       [2]int             `yaml:"years"` // inclusive window
 	Territories []string           `yaml:"territories"`
 	Modifiers   map[string]float64 `yaml:"modifiers"`
+	// Boon marks a scenario the world is better for (an abundance, a breakthrough): provoking it is a service and
+	// averting it no crime, where provoking a bane is a dark Deed and averting it a good one (ADR 0031).
+	Boon bool `yaml:"boon"`
 }
 
 // Touches reports whether the scenario reaches a Territory.
@@ -177,7 +180,22 @@ type WorldHook struct {
 const (
 	DeedAvert   = "avert_catastrophe"
 	DeedProvoke = "provoke_catastrophe"
+	DeedService = "service"
 )
+
+// ShiftDeed is the Deed a Shift of the scenario records: averting a bane is avert_catastrophe and provoking it
+// provoke_catastrophe; provoking a boon is a service and averting it records nothing ("").
+func (s *Scenario) ShiftDeed(provoke bool) string {
+	switch {
+	case s.Boon && provoke:
+		return DeedService
+	case s.Boon:
+		return ""
+	case provoke:
+		return DeedProvoke
+	}
+	return DeedAvert
+}
 
 // checkWorldHook validates an outcome's world hook.
 func (b *Bundle) checkWorldHook(h *WorldHook, afterlife bool) error {
@@ -185,9 +203,9 @@ func (b *Bundle) checkWorldHook(h *WorldHook, afterlife bool) error {
 		return nil
 	}
 	id := h.Avert + h.Provoke
-	deed := DeedAvert
-	if h.Provoke != "" {
-		deed = DeedProvoke
+	var deed string
+	if s := b.Scenario(id); s != nil {
+		deed = s.ShiftDeed(h.Provoke != "")
 	}
 	switch {
 	case afterlife:
@@ -196,7 +214,7 @@ func (b *Bundle) checkWorldHook(h *WorldHook, afterlife bool) error {
 		return errors.New("world needs exactly one of avert or provoke")
 	case b.Scenario(id) == nil:
 		return fmt.Errorf("broken reference world scenario %q", id)
-	case !slices.Contains(b.Life.Deeds, deed):
+	case deed != "" && !slices.Contains(b.Life.Deeds, deed):
 		return fmt.Errorf("world needs the Deed %q in life.yml deeds", deed)
 	}
 	return nil

@@ -20,6 +20,7 @@ func (l *Life) setContextEnv(env *content.Env, year int) {
 	env.Recession = l.recession()
 	l.setDisasterEnv(env, year)
 	env.Karma = l.karmaEnv()
+	l.setWorldEnv(env, year)
 	env.StateJobs = l.c.Investment.PrivateBanned(l.terr.ID, year)
 	l.setOfficeEnv(env, year)
 	env.WorkYears = 0
