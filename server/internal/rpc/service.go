@@ -1079,9 +1079,10 @@ func picturePB(p *engine.Picture, afterlife *content.Afterlife) *pb.Picture {
 	out := &pb.Picture{
 		Kind: p.Kind, Setting: p.Setting, Era: p.Era, Time: p.Time, Season: p.Season, Weather: p.Weather,
 		Costume: p.Costume, Focal: p.Focal, Props: p.Props, Overlays: p.Overlays, Realm: p.Realm, Depth: int32(p.Depth), Ghostly: p.Ghostly,
+		Outfit: p.Outfit, Trade: p.Trade,
 	}
 	for _, f := range p.Figures {
-		out.Figures = append(out.Figures, &pb.ScenePerson{Role: f.Role, Age: int32(f.Age), Sex: f.Sex})
+		out.Figures = append(out.Figures, &pb.ScenePerson{Role: f.Role, Age: int32(f.Age), Sex: f.Sex, Outfit: f.Outfit})
 	}
 	if s := p.Soul; s != nil {
 		out.Soul = &pb.PictureSoul{Role: s.Role, Rank: s.Rank, RankNo: int32(s.RankNo), Ranks: int32(s.Ranks)}

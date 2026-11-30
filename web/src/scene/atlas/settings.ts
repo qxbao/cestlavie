@@ -1,5 +1,6 @@
 import { hash, Layer, type Material, type Paint } from "../paint";
 import { buffalo, flock, mortal, person } from "./figures";
+import { lookup } from "./pixels";
 import { letter, textWidth } from "./lettering";
 import { dragonTail, jar, lantern, orb, palm, roof, scrollCloud, smoke, tree } from "./ornament";
 
@@ -14,8 +15,17 @@ export interface Place {
   weather?: string;
   /** Shop signs spell Vietnamese words only in a Vietnamese costume; elsewhere they carry abstract glyphs. */
   lettering: boolean;
+  /** The household trade (a business id or the family_trade value): it names the shop in the middle of the street. */
+  trade?: string;
   t: number;
 }
+
+/** The sign over the household's own shop or workshop, by trade (Vietnamese lettering only). */
+const tradeWords: Readonly<Record<string, string>> = {
+  grocery: "TẠP HÓA", tailor_shop: "MAY ĐO", bakery: "BÁNH MÌ", bicycle_repair: "SỬA XE", auto_repair: "SỬA XE",
+  rice_mill: "XAY XÁT", brick_kiln: "LÒ GẠCH", print_shop: "NHÀ IN", vegetable_stall: "RAU",
+};
+
 
 export const horizon = 104;
 
@@ -237,7 +247,16 @@ function village(p: Paint, s: Place) {
     wires(p, [128, 290], 70);
   } else tileHouse(p, night);
   for (let k = 0; k < 3; k++) jar(p, 118 + k * 9, 137);
+  const workshop = s.trade === "rice_mill" || s.trade === "brick_kiln" ? s.trade : undefined;
   hut(p, modern, night);
+  if (workshop) {
+    // The household's workshop: a signboard on the shed, and the kiln's smoke.
+    const word = tradeWords[workshop]!;
+    const w = s.lettering ? textWidth(word) + 6 : 20;
+    p.rect(248 - w / 2, 100, w, 9, "red", "box");
+    if (s.lettering) letter(p, word, 251 - w / 2, 102, "gold", 2);
+    else p.rect(242, 103, 12, 1, "gold", 1);
+  }
   well(p);
   banana(p, 288, 136, t);
   banyan(p, season, t);
@@ -246,10 +265,11 @@ function village(p: Paint, s: Place) {
 
 const signWords = ["PHỞ", null, "CÀ PHÊ", "TẠP HÓA", null, "BÁNH MÌ", null, "PHỞ"] as const;
 
-function sign(p: Paint, s: Place, x: number, y: number, w: number, i: number) {
+function sign(p: Paint, s: Place, x: number, y: number, w: number, i: number, home = false) {
   p.rect(x, y, w, 9, "red", "box");
-  const word = s.lettering ? signWords[i % signWords.length] : null;
-  if (word) {
+  const own = home ? lookup(tradeWords, s.trade) : undefined;
+  const word = !s.lettering ? null : own ?? signWords[i % signWords.length];
+  if (word && textWidth(word) <= w - 4) {  // a word too wide for its board keeps the plain glyphs
     letter(p, word, x + Math.round((w - textWidth(word)) / 2), y + 2, "lamp", 2);
     if (s.night) p.light(x + w / 2, y + 4, 22, "lamp", 0.4);
   } else for (let k = x + 4; k < x + w - 5; k += 3) p.rect(k, y + 3, 2, 3, "gold", 1);
@@ -314,7 +334,7 @@ function shopfronts(p: Paint, s: Place) {
       for (let k = x + 5; k < x + w - 5; k += 3) p.dot(k, 120 + ((k * 7) % 4) * 4, "red", 1);
       p.rect(x + 5, 134, w - 10, 6, "wood", "box");
     } else for (let k = 120; k < 140; k += 2) p.rect(x + 2, k, w - 4, 1, "stone", 3);
-    sign(p, s, x + 2, 108, w - 4, i);
+    sign(p, s, x + 2, 108, w - 4, i, x <= 160 && 160 < x + w);
     if (s.modern && hash(i * 19) < 0.35) {
       p.rect(x + w - 5, top + 8, 5, 24, "cloth2", "box");
       for (let k = top + 11; k < top + 30; k += 4) p.rect(x + w - 4, k, 3, 2, "lamp", 1);
@@ -530,8 +550,8 @@ function westernStreet(p: Paint, s: Place) {
   } else wheelbarrow(p, 228, 162, "rickshaw");
 }
 
-function stall(p: Paint, x: number, y: number, s: Place, seed: number) {
-  const goods: Material[] = ["red", "gold", "leaf2", "pink", "thatch"];
+function stall(p: Paint, x: number, y: number, s: Place, seed: number, greens = false) {
+  const goods: Material[] = greens ? ["leaf2", "leaf"] : ["red", "gold", "leaf2", "pink", "thatch"];
   if (s.modern) {
     p.line(x, y - 30, x, y, "silver", 1);
     p.ell(x, y - 30, 18, 6, hash(seed) < 0.5 ? "red" : "blue", "sph", "top");
@@ -572,7 +592,7 @@ function market(p: Paint, s: Place) {
   }
   p.layer = Layer.back;
   groundPlane(p, s.modern ? "stone" : "ground", s.season, 120);
-  for (const [k, x] of [26, 92, 228, 294].entries()) stall(p, x, 142, s, k + 1);
+  for (const [k, x] of [26, 92, 228, 294].entries()) stall(p, x, 142, s, k + 1, s.trade === "vegetable_stall" && x === 92);
   if (!s.modern) for (let k = 0; k < 4; k++) p.with({ layer: Layer.weather }, () => smoke(p, 60 + k * 70, 104, 3, s.t + k, 16));
 }
 

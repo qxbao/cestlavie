@@ -1,4 +1,4 @@
-import { chicken, figureSex, mortal, silhouette, soul } from "./atlas/figures";
+import { carry, chicken, figureSex, kite, mortal, silhouette, soul, workGarb } from "./atlas/figures";
 import { lookup } from "./atlas/pixels";
 import { blessedRealm, courtThrone, realmFamily, shadowRealm, tormentRealm } from "./atlas/realms";
 import { drawSetting, frontLine, mortalSky, type Place } from "./atlas/settings";
@@ -21,12 +21,17 @@ function sceneLook(picture: ScenePicture, family: ReturnType<typeof realmFamily>
   return look(base, { fog, light: [r * dim, g * dim, b * dim] });
 }
 
+/** Where a child can fly a kite: outdoors, by day, in clear weather. */
+const kiteSettings = new Set(["village", "stilt_house", "market"]);
+
 /** The household in front (the Life second, a child between its parents), the people outside the home as small
- *  silhouettes behind; the line-up moves left when an event's focal object takes the right side. */
-function people(p: Paint, picture: ScenePicture, feet: number, centre: number) {
-  const all = (picture.figures ?? []).map(({ role, age, sex }) => ({ age, sex: sex || lookup(figureSex, role), far: !household.has(role) }));
+ *  silhouettes behind; the line-up moves left when an event's focal object takes the right side. Working people
+ *  wear their work and carry its tools; the first child out on a clear day flies a kite. */
+function people(p: Paint, picture: ScenePicture, feet: number, centre: number, t: number) {
+  const all = (picture.figures ?? []).map(({ role, age, sex, outfit }) =>
+    ({ age, sex: sex || lookup(figureSex, role), outfit, far: !household.has(role) }));
   const near = all.filter((f) => !f.far);
-  const self = picture.self ? [{ ...picture.self, far: false }] : [];
+  const self = picture.self ? [{ ...picture.self, outfit: picture.outfit, far: false }] : [];
   const line = [...near.slice(0, 1), ...self, ...near.slice(1)].slice(0, 6);
   const far = all.filter((f) => f.far).slice(0, Math.max(0, 8 - line.length));
 
@@ -38,12 +43,21 @@ function people(p: Paint, picture: ScenePicture, feet: number, centre: number) {
   });
 
   p.layer = Layer.actors;
+  const outdoors = picture.kind !== "afterlife" && kiteSettings.has(picture.setting ?? "village") && picture.time !== "night"
+    && (picture.weather ?? "clear") === "clear";
+  let kiteFlown = false;
   const spacing = Math.min(30, 180 / Math.max(1, line.length));
   const start = centre - ((line.length - 1) * spacing) / 2;
   line.forEach((figure, i) => {
     const x = Math.round(start + i * spacing);
+    const flies = outdoors && !kiteFlown && figure.age >= 5 && figure.age < 13;
+    kiteFlown ||= flies;
+    const dress = figure.outfit && figure.age >= 13 ? workGarb(figure.outfit, picture.era, picture.costume) : undefined;
     p.shadow(x + 2, feet, figure.age < 13 ? 5 : 8, 2);
-    mortal(p, x, feet, { ...figure, costume: picture.costume, face: x <= centre ? 1 : -1 });
+    const body = mortal(p, x, feet, { ...figure, costume: picture.costume, face: x <= centre ? 1 : -1 },
+      { ...dress, ...(flies ? { arm: "up" as const } : {}) });
+    if (flies) kite(p, body, t);
+    else if (dress) carry(p, x, body, figure.outfit, t);
   });
 }
 
@@ -65,7 +79,8 @@ export function composeScene(picture: ScenePicture, t = 0): IndexedFrame {
   } else {
     const place: Place = {
       setting: picture.setting, modern: picture.era === "modern", night: picture.time === "night",
-      season: picture.season, weather: picture.weather, lettering: picture.costume?.startsWith("viet") ?? false, t,
+      season: picture.season, weather: picture.weather, lettering: picture.costume?.startsWith("viet") ?? false,
+      trade: picture.trade, t,
     };
     mortalSky(p, place);
     drawSetting(p, place);
@@ -80,7 +95,7 @@ export function composeScene(picture: ScenePicture, t = 0): IndexedFrame {
   }
 
   const feet = afterlife ? 170 : frontLine(picture.setting);
-  people(p, picture, feet, focal && !throneCourt ? 118 : 160);
+  people(p, picture, feet, focal && !throneCourt ? 118 : 160, t);
 
   p.layer = Layer.actors;
   const slots = [64, 262, 212];

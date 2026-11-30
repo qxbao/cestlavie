@@ -6,7 +6,8 @@ import (
 	"cestlavie/server/internal/engine"
 )
 
-// A `join` hook puts the Life into the named Occupation at the named rank, as an accepted job offer would.
+// A `join` hook puts the Life into the named Occupation at the named rank, as an accepted job offer would, and the
+// scene then dresses the Life in that Occupation's outfit.
 func TestJoinHookTakesTheOccupationAtTheRank(t *testing.T) {
 	t.Parallel()
 	c := loadFixture(t)
@@ -36,6 +37,23 @@ func TestJoinHookTakesTheOccupationAtTheRank(t *testing.T) {
 		}
 		if w := l.Work(); w.Occupation != "army_service" || w.Rank != "established" {
 			t.Fatalf("seed %d: after join the Life works as %q at %q, want army_service at established", seed, w.Occupation, w.Rank)
+		}
+		// The next year's scene dresses the Life for that work (the fixture's army_service wears `soldier`).
+		for l.Status() != engine.Dead {
+			if p := l.Pending(); p != nil {
+				if _, err := l.Choose(p.Choices[0].ID); err != nil {
+					t.Fatal(err)
+				}
+				continue
+			}
+			ys := l.Advance()
+			if len(ys) == 0 {
+				continue
+			}
+			if p := ys[len(ys)-1].Picture; p == nil || p.Outfit != "soldier" {
+				t.Fatalf("seed %d: a soldier's year must picture the soldier outfit, got %+v", seed, p)
+			}
+			break
 		}
 		return
 	}

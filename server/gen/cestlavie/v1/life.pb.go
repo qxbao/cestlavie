@@ -2572,6 +2572,8 @@ type Picture struct {
 	Ghostly       bool                   `protobuf:"varint,13,opt,name=ghostly,proto3" json:"ghostly,omitempty"` // crossing: the mortal scene tinted ghostly, the Soul translucent
 	Costume       string                 `protobuf:"bytes,14,opt,name=costume,proto3" json:"costume,omitempty"`  // the dress of the Figures by Territory and era (a name of the web atlas)
 	Focal         string                 `protobuf:"bytes,15,opt,name=focal,proto3" json:"focal,omitempty"`      // a prop tag of the card shown at the centre of the diorama ("" = none)
+	Outfit        string                 `protobuf:"bytes,16,opt,name=outfit,proto3" json:"outfit,omitempty"`    // the Life's work outfit (a name of the web atlas), "student" at school, "" otherwise
+	Trade         string                 `protobuf:"bytes,17,opt,name=trade,proto3" json:"trade,omitempty"`      // the household trade: the Life's largest business id, else the family_trade fact value
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2711,11 +2713,26 @@ func (x *Picture) GetFocal() string {
 	return ""
 }
 
+func (x *Picture) GetOutfit() string {
+	if x != nil {
+		return x.Outfit
+	}
+	return ""
+}
+
+func (x *Picture) GetTrade() string {
+	if x != nil {
+		return x.Trade
+	}
+	return ""
+}
+
 type ScenePerson struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Role          string                 `protobuf:"bytes,1,opt,name=role,proto3" json:"role,omitempty"`
 	Age           int32                  `protobuf:"varint,2,opt,name=age,proto3" json:"age,omitempty"`
-	Sex           string                 `protobuf:"bytes,3,opt,name=sex,proto3" json:"sex,omitempty"` // "male" | "female"
+	Sex           string                 `protobuf:"bytes,3,opt,name=sex,proto3" json:"sex,omitempty"`       // "male" | "female"
+	Outfit        string                 `protobuf:"bytes,4,opt,name=outfit,proto3" json:"outfit,omitempty"` // the outfit of the Figure's work, "student" at school, "" at home or retired
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2767,6 +2784,13 @@ func (x *ScenePerson) GetAge() int32 {
 func (x *ScenePerson) GetSex() string {
 	if x != nil {
 		return x.Sex
+	}
+	return ""
+}
+
+func (x *ScenePerson) GetOutfit() string {
+	if x != nil {
+		return x.Outfit
 	}
 	return ""
 }
@@ -8545,7 +8569,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\apicture\x18\a \x01(\v2\x15.cestlavie.v1.PictureR\apicture\x126\n" +
 	"\afigures\x18\b \x03(\v2\x1c.cestlavie.v1.ComparedAmountR\afigures\x12\x1a\n" +
 	"\bprevious\x18\t \x01(\tR\bprevious\x12\x14\n" +
-	"\x05heavy\x18( \x03(\tR\x05heavy\"\x9b\x03\n" +
+	"\x05heavy\x18( \x03(\tR\x05heavy\"\xc9\x03\n" +
 	"\aPicture\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x18\n" +
 	"\asetting\x18\x02 \x01(\tR\asetting\x12\x10\n" +
@@ -8562,11 +8586,14 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04soul\x18\f \x01(\v2\x19.cestlavie.v1.PictureSoulR\x04soul\x12\x18\n" +
 	"\aghostly\x18\r \x01(\bR\aghostly\x12\x18\n" +
 	"\acostume\x18\x0e \x01(\tR\acostume\x12\x14\n" +
-	"\x05focal\x18\x0f \x01(\tR\x05focal\"E\n" +
+	"\x05focal\x18\x0f \x01(\tR\x05focal\x12\x16\n" +
+	"\x06outfit\x18\x10 \x01(\tR\x06outfit\x12\x14\n" +
+	"\x05trade\x18\x11 \x01(\tR\x05trade\"]\n" +
 	"\vScenePerson\x12\x12\n" +
 	"\x04role\x18\x01 \x01(\tR\x04role\x12\x10\n" +
 	"\x03age\x18\x02 \x01(\x05R\x03age\x12\x10\n" +
-	"\x03sex\x18\x03 \x01(\tR\x03sex\"\x9e\x01\n" +
+	"\x03sex\x18\x03 \x01(\tR\x03sex\x12\x16\n" +
+	"\x06outfit\x18\x04 \x01(\tR\x06outfit\"\x9e\x01\n" +
 	"\vPictureSoul\x12\x12\n" +
 	"\x04role\x18\x01 \x01(\tR\x04role\x12\x12\n" +
 	"\x04rank\x18\x02 \x01(\tR\x04rank\x12\x17\n" +

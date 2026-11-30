@@ -8,12 +8,14 @@ const glyphs: Readonly<Record<string, readonly string[]>> = {
   I: ["###", " # ", " # ", " # ", "###"], M: ["#   #", "## ##", "# # #", "#   #", "#   #"],
   N: ["#  #", "## #", "# ##", "#  #", "#  #"], O: [" # ", "# #", "# #", "# #", " # "], P: ["## ", "# #", "## ", "#  ", "#  "],
   S: [" ##", "#  ", " # ", "  #", "## "], T: ["###", " # ", " # ", " # ", " # "], U: ["# #", "# #", "# #", "# #", "###"],
-  G: [" ##", "#  ", "# #", "# #", " ##"], Y: ["# #", "# #", " # ", " # ", " # "], " ": ["  ", "  ", "  ", "  ", "  "],
+  G: [" ##", "#  ", "# #", "# #", " ##"], R: ["## ", "# #", "## ", "# #", "# #"], X: ["# #", "# #", " # ", "# #", "# #"],
+  L: ["#  ", "#  ", "#  ", "#  ", "###"], Y: ["# #", "# #", " # ", " # ", " # "], " ": ["  ", "  ", "  ", "  ", "  "],
 };
 type Mark = "grave" | "acute" | "hook" | "circumflex" | "dot" | "horn" | "bar";
 const accented: Readonly<Record<string, readonly [string, ...Mark[]]>> = {
   Ở: ["O", "horn", "hook"], Ơ: ["O", "horn"], À: ["A", "grave"], Á: ["A", "acute"], Ó: ["O", "acute"], Ê: ["E", "circumflex"],
   Ạ: ["A", "dot"], Đ: ["D", "bar"], Ì: ["I", "grave"], Ư: ["U", "horn"], Ố: ["O", "circumflex", "acute"], Ợ: ["O", "horn", "dot"],
+  Ò: ["O", "grave"], Ử: ["U", "horn", "hook"],
 };
 const marks: Readonly<Record<Mark, (w: number) => readonly (readonly [number, number])[]>> = {
   grave: () => [[0, -2], [1, -1]],

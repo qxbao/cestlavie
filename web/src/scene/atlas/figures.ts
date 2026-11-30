@@ -441,3 +441,74 @@ export function workGarb(outfit: string, era?: string, costume?: string): Partia
     belt: lookup(territoryDye, costume) ?? "wood",
   };
 }
+
+/** What a working Figure carries, by outfit: the hoe, the shoulder pole with its baskets, the rifle, the hammer,
+ *  the briefcase, the books, the medicine chest, the prayer beads, the brush, the cigarette. */
+export function carry(p: Paint, x: number, body: Body, outfit: string | undefined, t: number) {
+  const { top, hip, leftHand, rightHand, hcy, hr } = body;
+  switch (outfit) {
+    case "farmer":
+      p.line(leftHand, top + 6, leftHand - 6, top - 12, "wood", 1);
+      p.rect(leftHand - 10, top - 14, 6, 3, "silver", "box");
+      return;
+    case "trader": {
+      const y = top + 1;
+      p.line(x - 18, y + 1, x + 18, y - 1, "wood", 2);
+      for (const bx of [x - 16, x + 16]) {
+        const sway = Math.sin(t * 2.2 + bx) * 0.8;
+        p.line(bx - 3, y, bx - 4 + sway, y + 11, "wood", 0);
+        p.line(bx + 3, y, bx + 4 + sway, y + 11, "wood", 0);
+        p.ell(bx + sway, y + 15, 5.5, 4, "thatch", "sph", "bottom");
+        p.rect(bx - 5 + sway, y + 11, 11, 1, "thatch", 3);
+        p.ell(bx + sway, y + 11, 4.5, 1.6, bx < x ? "leaf2" : "gold", "sph", "top");
+      }
+      return;
+    }
+    case "soldier":
+      p.line(leftHand + 1, hip, rightHand + 2, top - 8, "wood", 1);
+      p.line(rightHand + 1, top - 4, rightHand + 3, top - 12, "silver", 2);
+      return;
+    case "worker":
+      p.line(rightHand + 1, hip - 2, rightHand + 1, hip + 6, "wood", 1);
+      p.rect(rightHand - 1, hip + 5, 5, 2, "silver", "box");
+      return;
+    case "office":
+      p.rect(rightHand - 2, hip + 3, 7, 5, "wood", "box");
+      p.rect(rightHand, hip + 2, 3, 1, "gold", 2);
+      return;
+    case "student":
+      p.rect(leftHand - 3, top + 7, 5, 6, "red", "box");
+      p.rect(leftHand - 2, top + 8, 3, 4, "cloth3", 2);
+      return;
+    case "healer":
+      p.rect(rightHand - 2, hip + 2, 7, 6, "wood", "box");
+      p.rect(rightHand + 1, hip + 4, 1, 2, "gold", 2);
+      return;
+    case "clergy":
+      for (let a = 0; a < 7; a++) p.dot(x + Math.cos(a * 0.45 + 0.3) * 3, top + 2 + Math.sin(a * 0.45 + 0.3) * 4, "gold", 2);
+      return;
+    case "artist":
+      p.line(rightHand + 1, hip, rightHand + 4, hip - 6, "wood", 1);
+      p.dot(rightHand + 4, hip - 7, "red", 2);
+      p.ell(leftHand - 1, hip + 2, 3.5, 2, "thatch", "sph");
+      for (const [dx, m] of [[-2, "red"], [0, "blue"], [2, "gold"]] as const) p.dot(leftHand - 1 + dx, hip + 1, m, 2);
+      return;
+    case "underworld":
+      p.dot(x + hr + 1, hcy + 2, "lamp", 2);
+      p.with({ density: 0.4, noEdge: true }, () => p.line(x + hr + 2, hcy + 1, x + hr + 3 + Math.sin(t * 2), hcy - 4, "cloud", 1));
+      return;
+  }
+}
+
+/** A child's kite on a string from its raised hand, flown in the sky above the scene. */
+export function kite(p: Paint, body: Body, t: number) {
+  const kx = body.rightHand + 46 + Math.sin(t * 0.8) * 5;
+  const ky = 62 + Math.sin(t * 1.3) * 3;
+  p.with({ layer: Layer.weather }, () => {
+    p.with({ density: 0.8, noEdge: true }, () => p.line(body.rightHand + 4, body.top - 7, kx, ky + 5, "cloth3", 0));
+    p.poly([[kx, ky - 6], [kx + 5, ky], [kx, ky + 6], [kx - 5, ky]], "red", "cyl");
+    p.line(kx, ky - 6, kx, ky + 6, "gold", 1);
+    p.line(kx - 5, ky, kx + 5, ky, "gold", 1);
+    for (let k = 1; k < 9; k++) p.dot(kx + Math.sin(t * 4 + k * 0.8) * 1.5, ky + 6 + k * 1.4, k % 2 ? "gold" : "red", 2);
+  });
+}

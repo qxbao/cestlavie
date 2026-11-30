@@ -8,7 +8,7 @@ export interface ScenePicture {
   time?: string;
   season?: string;
   weather?: string;
-  figures?: { role: string; age: number; sex?: string }[];
+  figures?: { role: string; age: number; sex?: string; outfit?: string }[];
   /** The Life itself, added by the client (the engine's Figures are the people around it). */
   self?: { age: number; sex?: string };
   props?: string[];
@@ -18,4 +18,7 @@ export interface ScenePicture {
   depth?: number;
   soul?: { role?: string; rank?: string; rankNo?: number; ranks?: number; roleName?: string; rankName?: string };
   ghostly?: boolean;
+  /** The Life's work outfit ("student" at school) and the household trade (a business id or the family_trade value). */
+  outfit?: string;
+  trade?: string;
 }
