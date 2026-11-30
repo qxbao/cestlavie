@@ -7,14 +7,17 @@ import (
 
 // Debt specifies the lenders and the consequences of debt choices in a Life.
 type Debt struct {
-	Why       string     `yaml:"why"`
-	Decline   DebtAnswer `yaml:"decline"`
-	Repay     DebtAnswer `yaml:"repay"`
-	Lenders   []Lender   `yaml:"lenders"`
-	Defaults  []Default  `yaml:"defaults"`
-	Term      int        `yaml:"term"`       // years until repayment
-	Principal float64    `yaml:"principal"`  // years of median income
-	WorkShare float64    `yaml:"work_share"` // share of income used to work off defaulted debt
+	Why     string     `yaml:"why"`
+	Decline DebtAnswer `yaml:"decline"`
+	Repay   DebtAnswer `yaml:"repay"`
+	// Extend (optional): pay what the Life has and ask for more time, once per loan (2026-12-01 playtest: a debt to
+	// one's own family offered only seizure, flight, work, the dark creditors or prison).
+	Extend    *DebtAnswer `yaml:"extend"`
+	Lenders   []Lender    `yaml:"lenders"`
+	Defaults  []Default   `yaml:"defaults"`
+	Term      int         `yaml:"term"`       // years until repayment
+	Principal float64     `yaml:"principal"`  // years of median income
+	WorkShare float64     `yaml:"work_share"` // share of income used to work off defaulted debt
 	// Credit caps what the Life can owe, Distress is what happens beyond the cap, Bankruptcy the way out where the
 	// law of the Territory and year allows it (ADR 0013 decision 6). All three or none.
 	Credit     *Credit     `yaml:"credit"`

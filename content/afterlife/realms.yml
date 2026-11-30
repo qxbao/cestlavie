@@ -449,7 +449,11 @@ realms:
     pursuits:
       - { id: "pure_listen", name: "Nghe pháp bên hồ sen", default: true, growth: { merit: 2, karma: -1, essence: 1 } }
       - { id: "pure_serve", name: "Giúp những linh hồn mới tới", growth: { merit: 1, karma: -1 }, meets: [{ role: friend, chance: 0.15 }] }
-    abide: { when: "soul.merit >= 90 && soul.karma <= 10", label: "Nhập Niết bàn" }
+    # The Pure Land asks after ten years, and offers the vow to go down and help in the courts (2026-12-01 playtest: the
+    # most devout Soul had the thinnest Afterlife, Abiding offered in its first years with nothing else to do).
+    abide: { when: "soul.merit >= 90 && soul.karma <= 10", label: "Nhập Niết bàn", after: 10 }
+    moves:
+      - { to: ten_courts, kind: offer, after: 3, every: 10, label: "Phát nguyện xuống Thập Điện cứu độ", text: "Từ hồ sen, bạn nghe vọng lên tiếng than khóc của những linh hồn đang chờ xét xử. Bạn có thể phát nguyện xuống Thập Điện, giúp họ qua cơn khổ." }
     gate_options:
       - *indonesia_underworld_home
       - *g_korean_north_home
