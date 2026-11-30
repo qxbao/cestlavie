@@ -370,7 +370,7 @@ func (l *Life) advanceOffice() []Entry {
 	}
 	switch {
 	case !o.held():
-	case l.work.retired || l.Age() >= l.c.Offices.RetireAge(o.row):
+	case l.work.retired || l.Age() >= l.c.Offices.RetireAge(o.row, o.office()):
 		l.leaveOffice(lines.Retired, &e)
 	}
 	if !o.held() {

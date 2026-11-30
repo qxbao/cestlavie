@@ -53,6 +53,8 @@ type Cosmology struct {
 	// past-life memory (Meng Po's soup in the Underworld – Six Paths).
 	Potion *Potion            `yaml:"potion"`
 	Money  *AfterlifeCurrency `yaml:"-"`
+	// shared holds the display names of the stats every Cosmology has (memory, Veneration), set at load.
+	shared map[string]string
 }
 
 // PotionChoice is one answer to the Potion scene.
@@ -626,6 +628,9 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 		add("afterlife/", errors.New("cycle: the Veneration, lineage, watching and rebirth content must be given"))
 	} else {
 		b.checkCycle(a, func(err error) { add("afterlife/", err) })
+	}
+	for _, c := range a.Cosmologies {
+		c.shared = map[string]string{StatMemory: a.Memory.Name, StatVeneration: a.Cycle.Veneration.Name}
 	}
 	for _, r := range a.Roles {
 		b.checkRole(a, r, func(err error) { add(file[r], err) })

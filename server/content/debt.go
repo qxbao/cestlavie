@@ -101,6 +101,11 @@ type Default struct {
 	PayShare   float64         `yaml:"pay_share"` // fraction of the debt collected immediately, from available funds
 	Collection *DebtCollection `yaml:"collection"`
 	Effects    map[string]int  `yaml:"effects"`
+	// Facts, Plan and Employment are the outcome hooks of a card (ADR 0012): the prison answer sets in_prison,
+	// plans the release card and dismisses the Life from its job, like a sentence passed in court.
+	Facts      *FactHook `yaml:"facts"`
+	Plan       *PlanHook `yaml:"plan"`
+	Employment string    `yaml:"employment"`
 }
 
 // DebtCollection sets the terms of the debt that changes hands.

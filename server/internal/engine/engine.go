@@ -990,6 +990,9 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 		l.addFigure(f.Role, f.Attachment, f.Loyalty)
 	}
 	if pick.Faith != "" {
+		if pick.Faith != l.faith {
+			e.Text += l.faithLine(pick.Faith)
+		}
 		l.faith = pick.Faith
 		l.branch = pick.Branch
 		if l.branch == "" {
@@ -1066,7 +1069,12 @@ func riskIn(env content.Env, outs []content.Outcome) string {
 			bad += w
 		}
 	}
-	switch p := bad / total; {
+	return failRisk(bad / total)
+}
+
+// failRisk is the qualitative label of a share p of failing outcomes.
+func failRisk(p float64) string {
+	switch {
 	case p < 0.2:
 		return RiskLow
 	case p < 0.4:

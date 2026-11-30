@@ -57,12 +57,16 @@ const (
 	MilestoneRankPrefix   = "milestone_rank_"    // + Role id + "_" + rank id: the Soul takes a new rank
 )
 
-// StatName is the display name of a Cosmology stat (its id when unknown).
+// StatName is the display name of a Cosmology stat or of a stat every Cosmology shares (memory, Veneration);
+// its id when unknown, which the loader refuses for a Realm Pursuit's growth.
 func (c *Cosmology) StatName(id string) string {
 	for _, s := range c.Stats {
 		if s.ID == id {
 			return s.Name
 		}
+	}
+	if n := c.shared[id]; n != "" {
+		return n
 	}
 	return id
 }

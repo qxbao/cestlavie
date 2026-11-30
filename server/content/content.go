@@ -635,6 +635,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		}
 	}
 	b.checkSpendHooks(add)
+	b.checkDebtHooks(add)
 	b.checkAssistedDyingConfig(add)
 	b.loadMoments(files, add)
 	b.loadAfterlifeMoments(files, add)

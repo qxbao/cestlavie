@@ -132,6 +132,15 @@ type SystemLines struct {
 	Occupation OccupationLine `yaml:"occupation"`
 	Figures    []FigureLine   `yaml:"figures"`
 	Money      MoneyLines     `yaml:"money"`
+	// Faith is the line a Conversion adds to its outcome, so a change of Faith never passes unseen (optional).
+	Faith FaithLine `yaml:"faith"`
+}
+
+// FaithLine closes the ledger line of an outcome that changes the Life's Faith. {dao} is replaced by the new
+// Faith's name from Names (a Faith without a name adds no line).
+type FaithLine struct {
+	Text  string            `yaml:"text"`
+	Names map[string]string `yaml:"names"`
 }
 
 // OccupationLine is shown when the Life has held its Occupation for one of Years years.

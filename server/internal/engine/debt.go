@@ -89,6 +89,9 @@ func (l *Life) debtCard() *Decision {
 		}
 		for _, option := range d.Defaults {
 			label := option.Label
+			if l.confinement() != "" && option.Facts != nil && len(option.Facts.Set) > 0 {
+				continue // a Life already held cannot be sent to prison for its debt
+			}
 			if option.Collection != nil {
 				if l.loan.collection != nil {
 					continue
@@ -205,6 +208,9 @@ func (l *Life) chooseDebt(id string) (Entry, error) {
 				l.apply(stat, option.Effects[stat])
 				e.Effects = append(e.Effects, Effect{Stat: stat, Delta: option.Effects[stat]})
 			}
+			l.changeEmployment(option.Employment, &e)
+			l.setFacts(option.Facts)
+			l.schedule(option.Plan, l.year, "")
 			return e, nil
 		}
 	}

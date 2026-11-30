@@ -3,6 +3,8 @@
 # the Life fact in_service and plans service_discharge; while in_service the Life draws only the cards and Moments whose
 # `when` names it (content/moments/service.yml). Evading may end in a trial (prison_trial, written with the prison
 # cards). Every card is a draft: only a human approves.
+# A call-up passes over a Life that chose the military Pursuit and has just finished upper school (to 19): the officer
+# school passage (schooling_officer_school.yml) comes first, else the major call-up always beat it (playtest 2026-11-30).
 #
 # Historical notes (well-known facts only; the terms are rounded to whole years):
 #   USSR: the Law on Universal Military Duty of 1 September 1939 made service compulsory for men; terms were 2-3 years
@@ -29,7 +31,7 @@
   salience: major
   title: "Giấy gọi nhập ngũ"
   text: "Tờ giấy gọi của ủy ban quân sự vừa đến tay. Đến tuổi, thanh niên đều phải nhập ngũ hai hay ba năm tùy binh chủng."
-  when: 'polity == "ussr" && year >= 1939 && sex == "male" && age >= 18 && age <= 20 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
+  when: 'polity == "ussr" && year >= 1939 && sex == "male" && age >= 18 && age <= 20 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10
   once: true
@@ -78,7 +80,7 @@
   salience: major
   title: "Giấy gọi nhập ngũ"
   text: "Giấy gọi của ủy ban quân sự khu vực gửi tới nhà. Trai từ mười tám đến hai mươi bảy phải đi nghĩa vụ hai năm."
-  when: 'polity == "russian_federation" && year <= 2007 && sex == "male" && age >= 18 && age <= 27 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
+  when: 'polity == "russian_federation" && year <= 2007 && sex == "male" && age >= 18 && age <= 27 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10
   once: true
@@ -142,7 +144,7 @@
   salience: major
   title: "Giấy gọi nhập ngũ"
   text: "Giấy gọi của ủy ban quân sự khu vực gửi tới nhà. Trai từ mười tám đến hai mươi bảy vẫn phải đi nghĩa vụ, nhưng thời hạn nay rút còn một năm."
-  when: 'polity == "russian_federation" && year >= 2008 && sex == "male" && age >= 18 && age <= 27 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
+  when: 'polity == "russian_federation" && year >= 2008 && sex == "male" && age >= 18 && age <= 27 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10
   once: true
@@ -205,7 +207,7 @@
   salience: major
   title: "Lệnh nhập ngũ"
   text: "Giấy gọi nhập ngũ về đến xã. Chiến sự ngày càng gắt, trai tráng trong làng lần lượt lên đường, chẳng ai hẹn trước ngày về."
-  when: 'polity == "drv" && year >= 1960 && year <= 1975 && sex == "male" && age >= 18 && age <= 25 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
+  when: 'polity == "drv" && year >= 1960 && year <= 1975 && sex == "male" && age >= 18 && age <= 25 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10
   once: true
@@ -254,7 +256,7 @@
   salience: major
   title: "Lệnh gọi nhập ngũ"
   text: "Lệnh gọi nhập ngũ từ ban chỉ huy quân sự huyện gửi về tận nhà. Đến tuổi, thanh niên phải đi nghĩa vụ hai năm."
-  when: 'polity == "srv" && sex == "male" && age >= 18 && age <= 25 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
+  when: 'polity == "srv" && sex == "male" && age >= 18 && age <= 25 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10
   once: true
@@ -303,7 +305,7 @@
   salience: major
   title: "Lệnh động viên"
   text: "Giấy gọi nhập ngũ gửi tới nhà giữa lúc chiến sự lan rộng. Quân đội thiếu người, tuổi động viên mỗi năm một nới ra."
-  when: 'polity == "rvn" && year >= 1964 && year <= 1975 && sex == "male" && age >= 18 && age <= 33 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
+  when: 'polity == "rvn" && year >= 1964 && year <= 1975 && sex == "male" && age >= 18 && age <= 33 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10
   once: true
@@ -352,7 +354,7 @@
   salience: major
   title: "Thư gọi nhập ngũ"
   text: "Thư của Cục Quân dịch nằm gọn trong hộp thư trước nhà. Thanh niên đến tuổi phải đăng ký để khi cần sẽ gọi đi hai năm; từ cuối 1969, thứ tự gọi còn rút thăm theo ngày sinh."
-  when: 'territory == "usa" && year >= 1940 && year <= 1973 && sex == "male" && age >= 18 && age <= 26 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
+  when: 'territory == "usa" && year >= 1940 && year <= 1973 && sex == "male" && age >= 18 && age <= 26 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10
   once: true
@@ -429,7 +431,7 @@
   salience: major
   title: "Giấy gọi nghĩa vụ quốc gia"
   text: "Giấy gọi nghĩa vụ quốc gia vừa gửi tới nhà. Trai trẻ đến tuổi phải vào lực lượng vũ trang phục vụ, thời hạn hai năm theo luật mới."
-  when: 'territory == "uk" && year >= 1939 && year <= 1960 && sex == "male" && age >= 18 && age <= 26 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
+  when: 'territory == "uk" && year >= 1939 && year <= 1960 && sex == "male" && age >= 18 && age <= 26 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10
   once: true

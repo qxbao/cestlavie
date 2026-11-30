@@ -176,3 +176,12 @@ func (l *Life) careCostAt(year int) map[string]float64 {
 	l.careCost = careCostCache{terr: l.terr.ID, year: year, cost: cost}
 	return cost
 }
+
+// faithLine is the sentence a Conversion adds to its outcome ("" when life.yml names no line for the Faith).
+func (l *Life) faithLine(faith string) string {
+	sl := l.c.Life.SystemLines
+	if sl == nil || sl.Faith.Text == "" || sl.Faith.Names[faith] == "" {
+		return ""
+	}
+	return " " + strings.ReplaceAll(sl.Faith.Text, "{dao}", sl.Faith.Names[faith])
+}

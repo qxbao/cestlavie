@@ -648,6 +648,23 @@ func (i Investment) hasSpendCoverage(env Env) bool {
 }
 
 // checkSpendHooks validates what a spending option reads and schedules; it runs once the events are loaded.
+// checkDebtHooks validates the outcome hooks of the debt card's default answers (content/life.yml debt.defaults).
+func (b *Bundle) checkDebtHooks(add func(file string, err error)) {
+	if b.Life.Debt == nil {
+		return
+	}
+	for _, o := range b.Life.Debt.Defaults {
+		at := fmt.Sprintf("debt default %q", o.ID)
+		errs := append(b.checkFactHook(at, o.Facts), b.checkPlanHook(at, o.Plan)...)
+		if o.Employment != "" && o.Employment != "dismiss" {
+			errs = append(errs, fmt.Errorf("%s: employment must be dismiss or empty", at))
+		}
+		for _, err := range errs {
+			add("life.yml", err)
+		}
+	}
+}
+
 func (b *Bundle) checkSpendHooks(add func(file string, err error)) {
 	for _, spend := range b.Investment.Spends {
 		for _, err := range b.checkFactRefs(fmt.Sprintf("spend %q when", spend.ID), spend.When) {

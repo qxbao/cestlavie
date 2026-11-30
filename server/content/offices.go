@@ -181,6 +181,9 @@ type Office struct {
 	Price    float64 `yaml:"price"`     // 0: the first rank's price plus rules.price_step per rank
 	Term     int     `yaml:"term"`      // an elected Office faces a vote every Term years (0: no vote)
 	Terms    int     `yaml:"terms"`     // the most terms in a row (0: no limit)
+	// Retire (0: the row's) is the age at which this Office is left; the top of a one-party ladder (the Politburo,
+	// the generals of the high command) serves past the age at which the cadres below it go.
+	Retire int `yaml:"retire"`
 }
 
 type OfficeCrossing struct {
@@ -233,8 +236,11 @@ func (b *OfficeBook) PriceOf(ladder []*Office, i int) float64 {
 	return ladder[0].Price + float64(i)*b.Rules.PriceStep
 }
 
-// RetireAge is the age at which an Office of the row is left.
-func (b *OfficeBook) RetireAge(r *OfficeRow) int {
+// RetireAge is the age at which the Office o (nil: any Office) of the row is left.
+func (b *OfficeBook) RetireAge(r *OfficeRow, o *Office) int {
+	if o != nil && o.Retire > 0 {
+		return o.Retire
+	}
 	if r.Retire > 0 {
 		return r.Retire
 	}

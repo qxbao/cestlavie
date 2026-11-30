@@ -97,6 +97,9 @@ debt:
       text: Bạn phải ngồi tù, số tiền đang có bị thu để trừ nợ.
       pay_share: 0.4
       effects: { health: -10, happiness: -15, relations: -12 }
+      facts: { set: [in_prison], set_values: { sentence: short } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 2 }
   # The end of debt (ADR 0013 decision 6; 1in8b v0.10.64, v0.5.64, v0.7.3). The cap on what a Life can owe is
   # income_years of its yearly income plus asset_share of what it owns, never below floor (years of the median
   # income); a loan offer is cut to what the cap leaves. A debt that stays past the cap and beyond the Life's cash
@@ -365,7 +368,7 @@ illness:
       death_mult: 0.6
       remission_mult: 1
       cost: 0.15
-      text: "Bạn đều đặn đến bệnh viện điều trị theo hướng dẫn của bác sĩ. Việc này tốn kém, nhưng bạn có người đồng hành."
+      text: "Bạn đều đặn đến bệnh viện điều trị theo hướng dẫn của bác sĩ. Việc này tốn kém, nhưng bạn thấy yên tâm hơn nhiều."
     - id: intensive
       modern: true
       death_mult: 0.4
@@ -652,6 +655,17 @@ system_lines:
     - { roles: [sibling], ages: [10, 15, 20, 30, 40, 50, 60, 70, 80], text: "{name}, anh chị em của bạn, bước sang tuổi {age}." }
     - { roles: [mother], ages: [40, 50, 60, 70, 80, 90], text: "Mẹ bạn, {name}, bước sang tuổi {age}." }
     - { roles: [father], ages: [40, 50, 60, 70, 80, 90], text: "Cha bạn, {name}, bước sang tuổi {age}." }
+  # Added to the outcome of a Conversion, so a change of Faith is always written in the ledger. {dao} is the new Faith.
+  faith:
+    text: "Từ nay bạn theo {dao}."
+    names:
+      christian: "Kitô giáo"
+      muslim: "Hồi giáo"
+      hindu: "Ấn Độ giáo"
+      buddhist: "Phật giáo"
+      folk: "tín ngưỡng dân gian"
+      jewish: "Do Thái giáo"
+      other: "một tín ngưỡng khác"
   # Money milestones, each once (the cleared debt every time). {n} is a multiple of the Territory-year's median yearly income.
   money:
     from_age: 15
