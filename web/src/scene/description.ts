@@ -14,7 +14,7 @@ export function sceneDescription(picture: ScenePicture, realmName: string | unde
   const atmosphere = [
     describeTag(text.eras, picture.era),
     describeTag(text.times, picture.time),
-    describeTag(text.seasons, picture.season),
+    picture.costume === "indonesian_batik" ? undefined : describeTag(text.seasons, picture.season),
     describeTag(text.weather, picture.weather),
   ];
   const props = [...new Set([picture.focal, ...(picture.props ?? [])])].map((id) => describeTag(text.props, id));
