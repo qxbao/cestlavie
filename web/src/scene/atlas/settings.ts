@@ -597,9 +597,48 @@ function market(p: Paint, s: Place) {
   if (!s.modern) for (let k = 0; k < 4; k++) p.with({ layer: Layer.weather }, () => smoke(p, 60 + k * 70, 104, 3, s.t + k, 16));
 }
 
+
+function koreanTown(p: Paint, s: Place) {
+  p.layer = Layer.far;
+  rolling(p, 79, 9, "far");
+  p.layer = Layer.mid;
+  if (s.modern) {
+    for (let i = 0; i < 7; i++) {
+      const x = 12 + i * 44;
+      const top = 55 + hash(i + 71) * 37;
+      p.rect(x, top, 35, 113 - top, "stone", "cyl");
+      p.rect(x - 1, top, 37, 2, "silver", 1);
+      for (let y = top + 5; y < 104; y += 7) {
+        for (let col = 0; col < 4; col++) {
+          windowGlass(p, s.night, x + 3 + col * 8, y, 4, 3, i * 37 + col * 11 + y);
+        }
+      }
+    }
+  } else {
+    for (let i = 0; i < 6; i++) tree(p, 10 + 59 * i, 117, 21 + i % 3 * 6, s.season, i + 18);
+  }
+  p.layer = Layer.back;
+  groundPlane(p, s.modern ? "stone" : "ground", s.season, 130);
+  for (const [x, w] of [[-8, 68], [63, 77], [183, 68], [248, 79]] as const) {
+    p.rect(x + 5, 104, w - 10, 30, "wall", "box");
+    roof(p, x, x + w, 106, 91, "roof", 9);
+    for (let beam = x + 9; beam < x + w - 6; beam += 15) p.rect(beam, 106, 2, 27, "wood", 1);
+    for (let bay = x + 14; bay < x + w - 14; bay += 23) {
+      const lit = s.night && hash(bay + 91) < 0.65;
+      p.rect(bay, 110, 12, 17, lit ? "lamp" : "cloth3", 1);
+      p.rect(bay + 5, 110, 1, 17, "wood", 2);
+      p.rect(bay, 117, 12, 1, "wood", 2);
+    }
+    jar(p, x + 8, 134);
+  }
+  brickYard(p, 137, 189, 132);
+  if (s.modern) streetLamp(p, 175, s.night, false);
+}
+
 export function drawSetting(p: Paint, s: Place) {
   switch (s.setting) {
     case "city": return city(p, s);
+    case "korean_town": return koreanTown(p, s);
     case "stilt_house": return riverland(p, s);
     case "western_street": return westernStreet(p, s);
     case "market": return market(p, s);

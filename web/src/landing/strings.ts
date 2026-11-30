@@ -67,6 +67,7 @@ export const landingText = {
       uk: "Anh",
       usa: "Hoa Kỳ",
       france: "Pháp",
+      korea: "Bán đảo Triều Tiên",
     } as Record<string, string>,
     territories: {
       vietnam_north: "Bắc Bộ",
@@ -79,6 +80,8 @@ export const landingText = {
       uk: "Anh",
       usa: "Hoa Kỳ",
       france: "Pháp",
+      korea_north: "Triều Tiên",
+      korea_south: "Hàn Quốc",
     } as Record<string, string>,
     length: "Thời gian chơi một Kiếp",
     lengths: { 15: "Khoảng 15 phút", 25: "Khoảng 25 phút", 40: "Khoảng 40 phút" } as Record<number, string>,
