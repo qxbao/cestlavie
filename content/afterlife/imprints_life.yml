@@ -18,29 +18,29 @@ imprints:
         hint: Người sống lâu sẽ thấy những người đã đi trước đang chờ ở một nơi nào đó.
         steps:
           - id: waiting
-            status: draft
+            status: reviewed
             scene: [day, hearth]
             title: Những người chờ đợi
-            text: Trước mặt bạn là một khoảng sân quen thuộc, có bóng người ngồi bên bậc thềm. Bạn chợt nhận ra họ là bạn bè, anh em, người thương đã lần lượt đi trước mình suốt quãng đời dài.
+            text: Trước mắt bạn là khoảng sân quen thuộc với mấy dáng người ngồi bên bậc thềm. Bạn chợt nhận ra bạn bè, anh em, người thương — những người đã lần lượt đi trước mình suốt quãng đời trăm năm.
             choices:
-              - { id: "approach", label: "Bước lại gần họ", text: "Mỗi bước đi, một gương mặt cũ lại hiện rõ hơn, và ai cũng nhìn bạn mỉm cười.", next: "table" }
-              - { id: "hesitate", label: "Đứng từ xa nhìn họ", text: "Bạn đứng rất lâu, sợ rằng bước lại gần thì tất cả sẽ tan đi như một giấc mơ.", effects: { memory: 1 } }
+              - { id: "approach", label: "Bước lại gần họ", text: "Mỗi bước chân lại hiện rõ thêm một gương mặt cũ; ai nấy đều ngước nhìn bạn mỉm cười.", next: "table" }
+              - { id: "hesitate", label: "Đứng từ xa nhìn họ", text: "Bạn đứng chôn chân rất lâu, sợ hễ bước tới gần, tất cả sẽ tan biến như mộng ảo.", effects: { memory: 1 } }
           - id: table
-            status: draft
+            status: reviewed
             scene: [day, hearth]
             title: Bữa cơm đoàn tụ
-            text: Họ kéo bạn ngồi xuống cạnh một mâm cơm giản dị. Có người trách bạn ở lại lâu quá, có người chỉ lặng lẽ gắp thức ăn cho bạn. Ai cũng có điều muốn nói.
+            text: Họ kéo bạn ngồi xuống bên mâm cơm đạm bạc. Người trách khéo sao đi lâu thế, người lặng lẽ gắp thức ăn vào bát, ai cũng chất chứa bao chuyện muốn kể.
             choices:
-              - { id: "talk", label: "Kể cho họ nghe những năm tháng đã qua", text: "Bạn kể từng chuyện, và họ nghe chăm chú như thể mới xa nhau hôm qua.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 2 }, next: "farewell" }
-              - { id: "listen", label: "Chỉ ngồi lặng, nghe họ nói", text: "Bạn nghe họ nhắc những chuyện cũ mà chính mình đã quên. Nước mắt bạn rơi vào bát cơm.", effects: { memory: 2 }, next: "farewell" }
+              - { id: "talk", label: "Kể cho họ nghe chuyện đã qua", text: "Bạn kể lại từng quãng đời, họ chăm chú lắng nghe như thể mới chia tay hôm qua.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 2 }, next: "farewell" }
+              - { id: "listen", label: "Ngồi lặng, nghe họ trò chuyện", text: "Bạn lặng lẽ nghe họ nhắc lại những chuyện cũ chính mình đã quên bẵng. Nước mắt nhỏ xuống bát cơm.", effects: { memory: 2 }, next: "farewell" }
           - id: farewell
-            status: draft
+            status: reviewed
             scene: [day, hearth]
             title: Lúc chia tay
-            text: Trời dần chiều, ai cũng biết đã đến lúc bạn phải đi tiếp. Người thương nhất của bạn nắm tay bạn, bảo rằng sợi dây này sẽ không đứt dù mỗi người một ngả.
+            text: Nắng ngả bóng chiều, ai cũng hiểu đã tới lúc bạn phải đi tiếp. Người bạn thương nhất nắm chặt tay bạn, dặn dù mỗi người một ngả, sợi dây này cũng chẳng đứt.
             choices:
-              - { id: "bind", label: "Hứa sẽ tìm lại nhau ở kiếp sau", text: "Bạn siết tay họ thật chặt. Một sợi chỉ mảnh quấn quanh cổ tay bạn, ấm và chắc.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: bond_renewed }
-              - { id: "let", label: "Nhẹ nhàng buông tay, để mỗi người một đường", text: "Bạn mỉm cười buông tay. Có những cuộc gặp chỉ cần được diễn ra một lần.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+              - { id: "bind", label: "Hẹn tìm lại nhau ở kiếp sau", text: "Bạn siết chặt tay họ. Một sợi chỉ mảnh bỗng quấn quanh cổ tay bạn, ấm áp mà bền chắc.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: bond_renewed }
+              - { id: "let", label: "Buông tay, mỗi người một đường", text: "Bạn mỉm cười buông tay. Có những cuộc tương phùng chỉ cần một lần là đủ.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
     lives: 2
     start: { health: 15, happiness: -8 }
   - id: fallen_soldier
@@ -162,29 +162,29 @@ imprints:
         hint: Tòa của người chết cho gọi một người từng ngồi ở ngôi cao nhất.
         steps:
           - id: summons
-            status: draft
+            status: reviewed
             scene: [night, throne]
             title: Lệnh triệu của tòa âm
-            text: Một sứ giả đứng trước bạn, tay cầm cuộn án. Tòa của người chết cần một vị từng nắm quyền cai trị để xét một vụ án, vì kẻ bị oan chỉ chịu nói với người từng ngồi trên cao.
+            text: Một sứ giả đứng trước mặt, tay ôm cuộn án. Tòa âm cần một người từng nắm quyền bính đứng ra xét xử, bởi kẻ hàm oan nhất quyết chỉ chịu mở lời với người từng ngồi ngôi cao.
             choices:
-              - { id: "go", label: "Đến hầu tòa", text: "Bạn theo sứ giả tới phòng xử. Gian phòng lạnh buốt, hai bên là những khuôn mặt chờ đợi.", next: "case" }
-              - { id: "decline", label: "Từ chối, bạn không còn là người cầm quyền", text: "Sứ giả cúi chào rồi lui. Chiếc ghế xử án ấy vẫn để trống.", effects: { memory: 1 } }
+              - { id: "go", label: "Đến hầu tòa", text: "Bạn theo chân sứ giả vào công đường. Gian phòng lạnh toát, hai bên chật kín những gương mặt lặng lẽ chờ đợi.", next: "case" }
+              - { id: "decline", label: "Từ chối, mình đã hết quyền", text: "Sứ giả cúi chào rồi lui. Chiếc ghế xử án ấy vẫn để trống.", effects: { memory: 1 } }
           - id: case
-            status: draft
+            status: reviewed
             scene: [night, ledger]
             title: Vụ án người bị phụ
-            text: Người bị oan là một dân thường, bị chính nhà cầm quyền thời bạn đổ tội rồi bỏ mặc. Hồ sơ cho thấy lệnh năm xưa mang chữ ký của bạn, hoặc của kẻ dưới quyền bạn. Phía đối lập lặng lẽ chờ bạn tuyên án.
+            text: Kẻ hàm oan là một người dân thường, bị chính bộ máy thời bạn gán tội rồi bỏ mặc. Cuộn hồ sơ chìa ra tờ lệnh năm xưa mang chữ ký của bạn, hoặc của thuộc cấp dưới trướng. Cả công đường nín thở chờ bạn phán.
             choices:
-              - { id: "fair", label: "Xét công bằng, kể cả khi lỗi thuộc về mình", text: "Bạn đọc lại từng trang hồ sơ rồi tuyên người dân ấy vô tội, nhận lấy phần trách nhiệm của mình. Cả phòng xử lặng đi.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, essence: -1, memory: 2 }, next: "verdict" }
-              - { id: "shield", label: "Che cho kẻ dưới quyền cũ của mình", text: "Bạn khéo léo đẩy lỗi sang một kẻ đã khuất. Vụ án khép lại, nhưng người dân ấy nhìn bạn rất lâu.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
+              - { id: "fair", label: "Xét công bằng, nhận phần lỗi mình", text: "Bạn lật kỹ từng trang án rồi tuyên người dân ấy vô tội, đứng ra nhận phần trách nhiệm về mình. Cả công đường lặng ngắt.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, essence: -1, memory: 2 }, next: "verdict" }
+              - { id: "shield", label: "Che cho thuộc cấp cũ của mình", text: "Bạn khéo léo đẩy hết tội sang một thuộc cấp đã khuất. Án khép lại, chỉ có ánh mắt người dân kia nhìn bạn trân trân hồi lâu.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
           - id: verdict
-            status: draft
+            status: reviewed
             scene: [night, throne]
             title: Lời cảm tạ của kẻ bị oan
-            text: Người dân ấy bước tới, không cúi đầu. Người ấy nói đã chờ rất lâu để có một vị quan chịu nhận lỗi cũ trước mặt mình.
+            text: Người dân ấy bước lên trước, lưng thẳng tắp không cúi đầu. Họ bảo đã đợi rất lâu để thấy một vị quan dám nhận lỗi xưa ngay trước mặt mình.
             choices:
-              - { id: "apologize", label: "Xin lỗi người ấy", text: "Bạn cúi người trước một linh hồn nhỏ bé hơn mình mọi bề. Người ấy khẽ gật đầu, và gánh nặng trên vai bạn nhẹ đi trông thấy.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 } }
-              - { id: "decree", label: "Ban lệnh bồi thường rồi rời đi", text: "Bạn ra lệnh bồi thường theo đúng thể thức. Việc xong, chẳng ai nói thêm lời nào.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+              - { id: "apologize", label: "Xin lỗi người ấy", text: "Bạn cúi đầu trước một linh hồn nhỏ bé. Người ấy khẽ gật, gánh nặng trên vai bạn bỗng nhẹ bẫng.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 } }
+              - { id: "decree", label: "Ban lệnh bồi thường rồi lui", text: "Bạn ra lệnh bồi thường theo đúng thể thức. Việc xong, chẳng ai nói thêm lời nào.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
     lives: 2
     start: { power: 15, relations: -6 }
     pickable: false
@@ -223,29 +223,29 @@ imprints:
         hint: Một tiếng chuông ngân đều đặn từ nơi rất xa, chỉ người có lòng đạo mới nghe thấy.
         steps:
           - id: bell_heard
-            status: draft
+            status: reviewed
             scene: [day, fog]
             title: Tiếng chuông xa
-            text: Giữa chốn mờ mịt, một tiếng chuông trầm vang lên từ phía chân trời. Người xung quanh chẳng ai ngoảnh lại, như thể chỉ riêng bạn nghe thấy nó.
+            text: Giữa chốn sương mù mịt mùng, tiếng chuông trầm ngân vang từ phía chân trời. Xung quanh chẳng ai ngoái lại, như thể chỉ một mình bạn nghe thấy.
             choices:
               - { id: "follow", label: "Lần theo tiếng chuông", text: "Bạn bước đi, tiếng chuông dẫn lối qua nhiều cõi lạ, lúc gần lúc xa.", next: "teacher" }
-              - { id: "rest", label: "Đứng lại lắng nghe, không đi", text: "Bạn nhắm mắt nghe cho tới khi tiếng chuông dứt. Lòng bạn lặng như mặt nước.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+              - { id: "rest", label: "Đứng lại lắng nghe, không đi", text: "Bạn nhắm mắt lắng nghe tới lúc dư âm tan hẳn. Tâm trí lặng như mặt hồ không gợn sóng.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
           - id: teacher
-            status: draft
+            status: reviewed
             scene: [day, altar]
             title: Người thầy bên chuông
-            text: Dưới một mái chùa nhỏ, một vị thầy già đang gõ chuông. Ông không hỏi bạn là ai, chỉ đưa bạn cây dùi chuông và bảo gõ thử một tiếng.
+            text: Dưới mái chùa nhỏ, một vị sư già đang thỉnh chuông. Ông chẳng hỏi danh tính, chỉ trao dùi chuông bảo bạn thỉnh thử một tiếng.
             choices:
-              - { id: "strike", label: "Gõ một tiếng chuông", text: "Tiếng chuông của bạn khàn và lạc nhịp. Vị thầy mỉm cười, bảo tiếng chuông nào cũng đang tìm đường về.", next: "lesson" }
+              - { id: "strike", label: "Gõ một tiếng chuông", text: "Tiếng chuông bạn đánh khàn đục và lạc nhịp. Vị sư mỉm cười, bảo tiếng chuông nào rồi cũng tìm được đường về.", next: "lesson" }
               - { id: "bow", label: "Cúi đầu xin học đạo", text: "Bạn quỳ xuống xin làm học trò. Ông đỡ bạn dậy, bảo trước hết hãy học cách lắng nghe.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1 }, next: "lesson" }
           - id: lesson
-            status: draft
+            status: reviewed
             scene: [day, altar]
             title: Bài học cuối
-            text: Ngày qua ngày, bạn quét sân, thắp hương, gõ chuông. Đến buổi chiều cuối, vị thầy hỏi bạn đã nghe thấy gì trong tiếng chuông.
+            text: Ngày qua ngày, bạn quét sân, dâng hương, thỉnh chuông. Tới buổi chiều cuối, vị sư hỏi bạn nghe được gì từ tiếng chuông ấy.
             choices:
-              - { id: "answer", label: "Đáp rằng chuông gọi mình về", text: "Ông gật đầu, đặt hạt giống sen trong lòng bàn tay bạn. Hạt giống ấm như vừa nở.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: lotus_seed }
-              - { id: "silent", label: "Im lặng, cúi đầu chào thầy", text: "Bạn không đáp, chỉ cúi chào. Ông cười hiền, và tiếng chuông cứ ngân mãi sau lưng bạn.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+              - { id: "answer", label: "Đáp rằng chuông gọi mình về", text: "Ông gật đầu, đặt hạt sen vào lòng bàn tay bạn. Hạt sen ấm nóng như vừa nảy mầm.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: lotus_seed }
+              - { id: "silent", label: "Im lặng, cúi đầu chào thầy", text: "Bạn không đáp lời, chỉ cúi đầu vái tạ. Ông cười hiền, tiếng chuông vẫn ngân nga mãi sau lưng.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
     lives: 2
     start: { devotion: 15 }
     skills: { spirituality: 10 }
@@ -265,31 +265,31 @@ imprints:
         hint: Những linh hồn từng chịu hại dưới tay một kẻ cầm đầu thế giới ngầm đang đi tìm người.
         steps:
           - id: they_come
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fog]
             title: Họ đến đòi nợ
-            text: Từ trong sương, từng bóng người bước ra. Có kẻ bị cướp sạch gia sản, có kẻ mất người thân vì một lệnh của bạn. Họ không cầm vũ khí, chỉ đứng vây quanh bạn trong im lặng.
+            text: Từ màn sương dày, từng bóng người lầm lũi bước ra. Người mất sạch gia sản, kẻ mất người thân chỉ vì một cái gật đầu của bạn. Tay không tấc sắt, họ đứng vây kín quanh bạn trong im lặng.
             choices:
-              - { id: "face", label: "Đứng yên, đối diện họ", text: "Bạn không lùi bước. Từng ánh mắt ấy đều có một cái tên, và bạn nhận ra gần hết.", next: "names" }
+              - { id: "face", label: "Đứng yên, đối diện họ", text: "Bạn đứng vững không lùi. Từng đôi mắt ấy đều gắn với một cái tên, và bạn nhận ra gần hết.", next: "names" }
               - { id: "flee", label: "Chạy trốn vào bóng tối", text: "Bạn lao đi giữa sương. Tiếng bước chân sau lưng không đuổi theo, chỉ lặng lẽ đợi.", effects: { karma: 1, sin: 1, papa: 1, stain: 1 } }
           - id: names
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, ledger]
             title: Cuốn sổ nợ
-            text: Một bà cụ đặt trước mặt bạn cuốn sổ ghi từng món nợ, mỗi dòng là một cuộc đời đã gãy. Bà không đòi trả lại mạng, chỉ đòi bạn đọc to từng cái tên.
+            text: Một bà lão đặt trước mặt bạn cuốn sổ ghi từng món nợ, mỗi dòng là một kiếp người gãy đổ. Bà không đòi mạng, chỉ bắt bạn đọc to từng cái tên.
             choices:
-              - { id: "read", label: "Đọc từng cái tên cho tới hết", text: "Giọng bạn run lên ở những dòng cuối. Đọc xong, bạn thấy mình trống rỗng mà nhẹ.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 2 }, next: "atone" }
-              - { id: "deny", label: "Chối bỏ, nói đó là chuyện làm ăn", text: "Bà cụ gấp sổ lại, lắc đầu. Cả đám bóng người cùng quay lưng đi.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
+              - { id: "read", label: "Đọc từng cái tên cho tới hết", text: "Giọng bạn lạc đi ở mấy dòng cuối. Đọc dứt tên cuối cùng, người trống rỗng mà nhẹ bẫng.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 2 }, next: "atone" }
+              - { id: "deny", label: "Chối bỏ, bảo chuyện làm ăn", text: "Bà lão gấp sổ lại, lắc đầu. Cả đám bóng người lặng lẽ quay lưng.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
           - id: atone
-            status: draft
+            status: reviewed
             scene: [night, altar]
             title: Lời chuộc lỗi
-            text: Bà cụ hỏi bạn sẽ làm gì với những món nợ không thể trả bằng tiền. Những bóng người khác đã lặng lẽ tản dần, chỉ còn đợi câu trả lời của bạn.
+            text: Bà lão hỏi bạn định tính sao với những món nợ chẳng thể trả bằng tiền. Đám bóng người tản dần vào sương, chỉ còn lại lời hỏi chờ câu đáp.
             choices:
-              - { id: "vow", label: "Nguyện dùng kiếp sau để chuộc lỗi", text: "Bạn quỳ xuống, nguyện mang món nợ này sang kiếp mới. Bà cụ chạm nhẹ vào trán bạn, và một dấu ấn mờ in lên đó.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: penance_mark }
-              - { id: "pay", label: "Trả bằng mọi thứ còn lại trong tay", text: "Bạn dốc cạn những gì mình còn giữ được. Họ nhận lấy, nhưng không ai nói lời tha thứ.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+              - { id: "vow", label: "Nguyện dùng kiếp sau chuộc lỗi", text: "Bạn quỳ xuống, nguyện mang món nợ này sang kiếp mới. Bà lão khẽ chạm tay lên trán bạn, để lại một dấu ấn mờ.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: penance_mark }
+              - { id: "pay", label: "Trả bằng mọi thứ còn lại", text: "Bạn vét sạch mọi thứ còn giữ trong tay. Họ nhận lấy, chẳng ai buông một lời tha thứ.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
     lives: 2
     start: { underworld: 15 }
     pickable: false

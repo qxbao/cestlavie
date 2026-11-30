@@ -9,132 +9,132 @@
 # ---------------------------------------------------------------------------------------------------------------------
 
 - id: line_verdict_dream
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [night, old]
-  title: "Giấc mơ về một phiên xử"
-  text: "Đêm nào bạn cũng mơ thấy cùng một căn phòng lạnh: người ta đọc to một bản án, còn bạn cố kêu lên rằng mình vô tội mà không ai nghe. Tỉnh dậy, người bạn ướt mồ hôi, và câu nói ấy vẫn còn nghẹn nơi cổ họng."
+  title: "Phiên xử trong mơ"
+  text: "Đêm nào bạn cũng mơ thấy căn phòng lạnh ngắt ấy: giọng ai đọc to bản án, bạn gào lên mình vô tội mà chẳng ai nghe. Tỉnh dậy, áo ướt đẫm mồ hôi, câu kêu oan vẫn mắc nghẹn nơi cổ họng."
   when: "imprint.false_verdict && age >= 16 && age <= 55 && !in_prison && !in_service"
   weight: 1.2
   once: true
   choices:
     - id: look_into
-      label: "Tìm hiểu xem giấc mơ này từ đâu mà ra"
+      label: "Lần tìm gốc tích giấc mơ"
       outcomes:
         - weight: 1
-          text: "Bạn bắt đầu hỏi han những người lớn tuổi và lật xem sổ sách cũ. Chưa biết kết quả ra sao, nhưng lần đầu sau nhiều năm bạn thấy mình có việc phải làm."
+          text: "Bạn hỏi han các bậc cao niên, lần giở từng tập sổ cũ. Chưa biết đi tới đâu, nhưng lần đầu sau nhiều năm, bạn có một việc thật sự phải làm."
           effects: { knowledge: 2, happiness: -1 }
           plan: { event: line_verdict_archive, in_years: 1 }
     - id: let_go
-      label: "Coi đó chỉ là giấc mơ, đừng nghĩ nữa"
+      label: "Gạt đi, coi như mộng mị"
       outcomes:
         - weight: 1
-          text: "Bạn uống một chén nước, tự nhủ đó chỉ là mộng mị. Lâu dần giấc mơ thưa đi, để lại một khoảng trống khó gọi tên."
+          text: "Bạn uống chén nước lạnh, tự nhủ chỉ là chiêm bao. Lâu dần giấc mơ thưa bớt, để lại khoảng trống khó gọi tên."
           effects: { happiness: -1 }
 
 - id: line_verdict_archive
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [desk, old]
-  title: "Hồ sơ cũ trong kho lưu trữ"
-  text: "Sau nhiều lần xin xỏ, bạn được vào một gian kho đầy bụi, nơi người ta cất những hồ sơ xử án đã ngả vàng. Giữa chồng giấy tờ, bạn thấy một tập mang tên không quen mà bàn tay bạn run lên khi chạm vào. Lời khai trong đó có chỗ mâu thuẫn rất rõ."
+  title: "Tập hồ sơ phủ bụi"
+  text: "Chạy vạy mãi, bạn mới được vào gian kho chất đầy hồ sơ án cũ ngả vàng. Giữa chồng giấy ố, một tập mang tên xa lạ khiến tay bạn bỗng run lên khi chạm vào. Lời khai bên trong lộ rõ chỗ vênh nhau."
   when: "imprint.false_verdict && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: copy
-      label: "Ngồi chép lại cẩn thận từng trang"
+      label: "Chép kỹ lại từng trang"
       outcomes:
         - weight: 3
-          text: "Mấy ngày liền bạn ngồi chép dưới ánh đèn. Tới trang cuối, bạn thấy một cái tên người làm chứng bị gạch đi, và một dòng chữ nhỏ ghi nơi ở của hậu duệ ông ấy."
+          text: "Mấy ngày liền bạn chong đèn ngồi chép. Tới trang cuối, một tên nhân chứng bị gạch mực, bên cạnh ghi dòng chữ nhỏ chỉ chỗ ở của con cháu họ."
           effects: { knowledge: 3, renown: 1 }
           skills: { scholarship: 2 }
           plan: { event: line_verdict_descendant, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Người giữ kho nghi ngờ và đuổi bạn ra trước khi chép xong. Bạn chỉ kịp nhớ lõm bõm vài dòng."
+          text: "Người giữ kho sinh nghi, đuổi bạn ra giữa chừng. Bạn chỉ kịp nhớ lõm bõm vài dòng."
           effects: { happiness: -2 }
           plan: { event: line_verdict_descendant, in_years: 3 }
     - id: ask_clerk
-      label: "Nhờ người giữ kho giúp, biếu chút quà mọn"
+      label: "Biếu chút quà, nhờ người giữ kho"
       outcomes:
         - weight: 1
-          text: "Người giữ kho nhận quà rồi chỉ cho bạn đúng chỗ cần tìm. Bạn đọc xong thì hiểu mọi chuyện, nhưng cũng nhận ra mình đã nợ ông ấy một ân huệ."
+          text: "Người giữ kho nhận gói quà, chỉ thẳng tập giấy cần tìm. Đọc xong bạn vỡ lẽ mọi chuyện, lòng cũng hiểu mình vừa mắc một món nợ ân tình."
           effects: { knowledge: 2, relations: 1, money: -0.05 }
           plan: { event: line_verdict_descendant, in_years: 2 }
     - id: close_it
-      label: "Đóng tập hồ sơ lại, không muốn mở vết thương cũ"
+      label: "Gấp hồ sơ lại, thôi không đào bới"
       outcomes:
         - weight: 1
-          text: "Bạn trả tập hồ sơ về chỗ cũ rồi bước ra. Ngoài sân nắng chói, bạn thấy lòng nhẹ đi mà cũng trống hơn."
+          text: "Bạn đặt tập hồ sơ về chỗ cũ rồi bước ra sân. Dưới nắng trưa chói gắt, ngực nhẹ bẫng mà cũng trống trải lạ."
           effects: { happiness: 1 }
 
 - id: line_verdict_descendant
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [day, village]
   title: "Hậu duệ của người cũ"
-  text: "Bạn tìm đến một gia đình nọ, nghe nói là con cháu của người từng ngồi ghế xử án năm xưa, hoặc của kẻ đã thật sự gây nên chuyện. Người chủ nhà tiếp bạn khách khí, rồi im lặng rất lâu khi bạn đặt những trang chép lên bàn."
+  text: "Bạn tìm đến nhà con cháu của người từng ngồi ghế xử án năm xưa, hoặc của kẻ thật sự gây nên chuyện. Chủ nhà tiếp đón khách khí, rồi lặng thinh rất lâu khi bạn đặt mấy trang chép lên bàn."
   when: "imprint.false_verdict && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: plead
-      label: "Nói thẳng nỗi oan, xin họ nói ra sự thật"
+      label: "Nói thẳng nỗi oan, xin lời thật"
       outcomes:
         - weight: 3
-          text: "Người ấy thở dài, rồi mang ra một bức thư cũ ông bà để lại, thú nhận điều mà cả họ giấu bao năm. Bạn cầm lá thư mà tay run lên."
+          text: "Người chủ nhà thở dài, lôi ra bức thư cũ ông bà để lại, thú nhận điều cả họ giấu kín bao năm. Cầm tờ giấy ngả màu, tay bạn run lên."
           effects: { relations: 2, knowledge: 2, renown: 2 }
           skills: { persuasion: 2 }
           plan: { event: line_verdict_clear, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Họ đóng cửa không tiếp, bảo bạn đừng đào lại chuyện đã qua. Nhưng lúc bạn quay đi, có một người trẻ trong nhà khẽ đuổi theo, hứa sẽ giúp."
+          text: "Họ khép cửa từ chối, bảo đừng khơi lại chuyện cũ. Lúc bạn quay gót, một người trẻ trong nhà khẽ chạy theo, hẹn sẽ giúp."
           effects: { happiness: -2, relations: 1 }
           plan: { event: line_verdict_clear, in_years: 2 }
     - id: gentle
-      label: "Chỉ xin được nghe họ kể, không đòi gì"
+      label: "Xin nghe họ kể, không đòi hỏi"
       outcomes:
         - weight: 1
-          text: "Họ kể cho bạn nghe điều mà gia phả không ghi. Hóa ra bao đời nay họ cũng mang nặng một nỗi áy náy, chỉ chưa có ai hỏi tới."
+          text: "Họ kể cho bạn nghe chuyện gia phả không chép. Hóa ra bao đời nay nhà ấy cũng mang nặng một món nợ lòng, chỉ chưa ai hỏi tới."
           effects: { relations: 3, happiness: 1 }
           plan: { event: line_verdict_clear, in_years: 1 }
     - id: leave
-      label: "Đứng dậy ra về, thôi không kiện tụng gì nữa"
+      label: "Cáo từ ra về, khép lại chuyện cũ"
       outcomes:
         - weight: 1
-          text: "Bạn cúi chào rồi ra về. Có những nỗi oan, bạn quyết định để nó ngủ yên cùng người đã khuất."
+          text: "Bạn cúi chào rồi bước ra ngõ. Có những nỗi oan, bạn đành để ngủ yên cùng người đã khuất."
           effects: { happiness: -1 }
 
 - id: line_verdict_clear
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [day, old]
   title: "Rửa sạch tiếng oan"
-  text: "Đã đến lúc đem tất cả ra ánh sáng: những trang hồ sơ, lá thư, lời của người còn sống. Bạn đứng trước những người có thể công nhận điều mà một kiếp xưa không ai chịu nghe."
+  text: "Đã đến lúc đưa mọi thứ ra ánh sáng: trang hồ sơ cũ, lá thư tay, lời người còn sống. Bạn đứng trước những người đủ sức trả lại công bằng cho điều một kiếp xưa chẳng ai chịu nghe."
   when: "imprint.false_verdict && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: open_air
-      label: "Công bố công khai, để mọi người cùng biết"
+      label: "Công bố trước bàn dân thiên hạ"
       outcomes:
         - weight: 3
-          text: "Người ta lắng nghe, rồi từng người một gật đầu. Cái tên bị bôi nhọ được đọc lên trong một buổi lễ nhỏ, kèm lời xin lỗi muộn màng. Bạn đứng đó, nước mắt chảy mà lòng nhẹ như vừa buông một gánh nặng nhiều đời."
+          text: "Mọi người lặng im nghe, rồi từng người một gật đầu. Cái tên bị bôi nhọ được xướng lên trong buổi lễ nhỏ cùng lời xin lỗi muộn màng. Nước mắt bạn trào ra, vai nhẹ bẫng như vừa trút gánh nặng nhiều đời."
           effects: { renown: 12, happiness: 10, relations: 4 }
           skills: { persuasion: 3 }
         - weight: 1
           bad: true
-          text: "Có người không muốn tin, phản đối ầm ĩ, nhưng bằng chứng quá rõ. Cuối cùng sự thật vẫn được công nhận, dù bạn mệt lả sau những ngày tranh cãi."
+          text: "Vài người không chịu tin, cãi vã ầm ĩ, nhưng chứng cứ rành rành. Cuối cùng sự thật cũng được thừa nhận, còn bạn rã rời sau những ngày tranh luận."
           effects: { renown: 8, happiness: 6, health: -3 }
     - id: quietly
-      label: "Lặng lẽ khắc tên lên bia, không cần ồn ào"
+      label: "Lặng lẽ khắc bia, không cần ồn ào"
       outcomes:
         - weight: 1
-          text: "Bạn dựng một tấm bia nhỏ, khắc lại cái tên đã bị oan. Không ai vỗ tay, nhưng bạn biết chuyện đã xong, và đêm đó bạn ngủ ngon nhất từ trước tới giờ."
+          text: "Bạn dựng tấm bia nhỏ, khắc lại cái tên hàm oan. Chẳng có tiếng vỗ tay nào, nhưng việc đã trọn; đêm ấy bạn ngủ một giấc ngon lành nhất từ trước tới nay."
           effects: { happiness: 12, devotion: 3, renown: 3 }
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -142,127 +142,127 @@
 # ---------------------------------------------------------------------------------------------------------------------
 
 - id: line_kin_1
-  status: draft
+  status: reviewed
   scene: [day, market]
   title: "Gương mặt như đã quen"
-  text: "Giữa đám đông, bạn bắt gặp một người lạ và đứng sững lại: dáng đi, cách nghiêng đầu, tiếng cười ấy, bạn đã thương yêu từ rất lâu, trong một kiếp chưa ai nhắc lại. Người kia lướt qua bạn mà không hề biết."
+  text: "Giữa dòng người, bạn đứng sững trước một người lạ: dáng đi, cái nghiêng đầu, tiếng cười ấy bạn đã thương từ bao giờ, trong một kiếp chưa từng nhắc lại. Người kia lướt qua, chẳng mảy may hay biết."
   when: "imprint.unquenched_memory && age >= 14 && age <= 60 && !in_prison && !in_service"
   weight: 1.2
   once: true
   choices:
     - id: follow
-      label: "Đi theo, xem người ấy là ai"
+      label: "Theo sau, dò xem là ai"
       outcomes:
         - weight: 1
-          text: "Bạn đi theo một quãng rồi biết được người ấy sống ở đâu, làm gì. Tim bạn đập mạnh như thể vừa tìm lại một thứ đã đánh rơi từ rất lâu."
+          text: "Bạn theo sau một quãng, dò ra chỗ ở và công việc của người ấy. Tim đập thình thịch như vừa nhặt lại món đồ đánh rơi từ kiếp nào."
           effects: { happiness: 2, knowledge: 1 }
           plan: { event: line_kin_2, in_years: 1 }
     - id: let_pass
-      label: "Đứng yên, để người ấy đi qua"
+      label: "Đứng yên, để họ đi qua"
       outcomes:
         - weight: 1
-          text: "Bạn nhìn theo bóng lưng đó tới khi khuất hẳn. Về sau thỉnh thoảng bạn vẫn nghĩ tới, như nghĩ về một bài hát chưa nhớ ra lời."
+          text: "Bạn dõi theo bóng lưng ấy đến lúc khuất hẳn. Về sau thỉnh thoảng bạn vẫn nhớ tới, như câu hát quen mà quên mất lời."
           effects: { happiness: -2 }
 
 - id: line_kin_2
-  status: draft
+  status: reviewed
   scene: [day, village]
   title: "Đi tìm người xưa"
-  text: "Gương mặt ấy cứ theo bạn mãi. Bạn bắt đầu hỏi thăm khắp nơi, nhờ người quen quen biết, tìm đúng chỗ người ấy hay lui tới."
+  text: "Gương mặt ấy cứ ám ảnh mãi. Bạn dò hỏi khắp nơi, nhờ người quen bắt mối, tìm đến đúng chốn người ấy hay lui tới."
   when: "imprint.unquenched_memory && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: ask_around
-      label: "Nhờ người quen dẫn mối làm quen"
+      label: "Nhờ người quen đứng ra dẫn mối"
       outcomes:
         - weight: 3
-          text: "Một người quen chịu giúp. Bạn nhận được lời mời gặp mặt vào dịp lễ sắp tới, và đêm trước đó bạn không ngủ được."
+          text: "Có người quen nhận lời giúp. Bạn nhận được hẹn gặp vào dịp lễ tới, đêm trước đó trằn trọc không chợp mắt nổi."
           effects: { relations: 2, happiness: 2 }
           plan: { event: line_kin_3, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Người dẫn mối hiểu lầm ý bạn và đồn ra những chuyện chẳng hay. Phải mất một thời gian bạn mới cải chính được."
+          text: "Người dẫn mối hiểu sai ý, đồn thổi thành chuyện chẳng hay. Mất cả một dạo bạn mới đính chính lại được."
           effects: { relations: -2, happiness: -2, renown: -1 }
           plan: { event: line_kin_3, in_years: 2 }
     - id: write_note
-      label: "Viết một lá thư ngắn tự giới thiệu"
+      label: "Gửi lá thư ngắn làm quen"
       outcomes:
         - weight: 1
-          text: "Bạn viết đi viết lại nhiều lần, cuối cùng chỉ gửi vài dòng giản dị. Mấy tuần sau có thư hồi âm, ngắn thôi nhưng ấm."
+          text: "Viết rồi xé bao nhiêu bản, cuối cùng bạn chỉ gửi vài dòng mộc mạc. Mấy tuần sau thư hồi âm tới, ngắn gọn mà ấm áp."
           effects: { happiness: 2, knowledge: 1 }
           plan: { event: line_kin_3, in_years: 1 }
     - id: give_up
-      label: "Thôi, có lẽ chỉ là nhầm lẫn"
+      label: "Thôi, chắc chỉ là nhìn nhầm"
       outcomes:
         - weight: 1
-          text: "Bạn tự nhủ trên đời nhiều người giống nhau, rồi quay lại với việc của mình. Lòng vẫn còn lấn cấn một thời gian."
+          text: "Bạn tự nhủ thiên hạ thiếu gì người giống nhau, rồi quay về với việc thường ngày. Dư âm ấy vẫn lấn cấn mãi một dạo."
           effects: { happiness: -1 }
 
 - id: line_kin_3
-  status: draft
+  status: reviewed
   scene: [day, hearth]
   title: "Cuộc gặp đầu tiên"
-  text: "Hai người ngồi đối diện nhau bên chén trà. Người ấy nói chuyện giản dị, nhưng cứ vài câu lại ngừng, nhìn bạn như đang cố nhớ ra điều gì. Bạn thì nhớ rất rõ, và không biết nên nói ra hay giữ lại."
+  text: "Hai người ngồi đối diện bên chén trà. Người ấy trò chuyện mộc mạc, nhưng cứ vài câu lại ngưng, nhìn bạn như cố lục tìm ký ức. Bạn nhớ rành rọt từng chút, phân vân không biết nên mở lời hay giữ kín."
   when: "imprint.unquenched_memory && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: tell
-      label: "Kể thật về giấc mộng và ký ức của mình"
+      label: "Kể thật chuyện giấc mộng và ký ức"
       outcomes:
         - weight: 2
-          text: "Người ấy im lặng hồi lâu, rồi nói khẽ rằng mình cũng thường mơ thấy một người như bạn. Hai người cùng cười, mắt rưng rưng."
+          text: "Người ấy lặng đi hồi lâu, rồi khẽ bảo mình cũng hay mơ thấy một người giống hệt bạn. Cả hai bật cười, mắt rưng rưng."
           effects: { relations: 4, happiness: 4 }
           plan: { event: line_kin_4, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Người ấy ngạc nhiên rồi lúng túng, cố giữ lịch sự mà rõ ràng thấy kỳ lạ. Bạn nhận ra mình đã nói quá sớm, nhưng họ vẫn hẹn gặp lại."
+          text: "Người ấy sửng sốt rồi lúng túng, cố giữ vẻ lịch sự mà ánh mắt rõ nét dè chừng. Bạn biết mình đã vội, may sao họ vẫn hẹn lần sau."
           effects: { happiness: -1, relations: 1 }
           plan: { event: line_kin_4, in_years: 2 }
     - id: befriend
-      label: "Không nói gì, chỉ làm bạn thật lòng"
+      label: "Giữ kín, kết bạn chân thành"
       outcomes:
         - weight: 1
-          text: "Bạn chọn cách chậm rãi: gặp nhau thường xuyên, giúp nhau những việc nhỏ. Tình thân nảy nở tự nhiên mà không cần lời giải thích."
+          text: "Bạn chọn đi đường dài: năng qua lại, đỡ đần nhau từng việc nhỏ. Tình thân bén rễ tự nhiên, chẳng cần một lời giải thích."
           effects: { relations: 3, happiness: 3 }
           plan: { event: line_kin_4, in_years: 2 }
     - id: part
-      label: "Cảm ơn rồi ra về, không hẹn gặp lại"
+      label: "Cáo từ ra về, không hẹn lại"
       outcomes:
         - weight: 1
           text: "Bạn đứng dậy, cúi chào. Trên đường về bạn tự hỏi mình sợ điều gì: sợ nhầm, hay sợ đúng."
           effects: { happiness: -2 }
 
 - id: line_kin_4
-  status: draft
+  status: reviewed
   scene: [day, hearth]
   title: "Nhân duyên nối lại"
-  text: "Nhiều năm đã qua kể từ lần gặp đầu. Giờ đây người ấy là một phần cuộc sống của bạn: hai người có thể ngồi lặng im mà không thấy ngại. Hôm nay có chuyện khó của người ấy, và bạn biết mình có thể giúp, hoặc đứng ngoài."
+  text: "Nhiều năm trôi qua từ buổi đầu gặp gỡ. Người ấy nay đã thành người thân thiết, có thể ngồi cạnh nhau im lặng hàng giờ chẳng ngại. Hôm nay bên ấy gặp chuyện ngặt nghèo; bạn có thể xắn tay vào, hoặc đứng ngoài."
   when: "imprint.unquenched_memory && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: stand_by
-      label: "Ở lại bên người ấy, giúp tới cùng"
+      label: "Ở lại kề vai, giúp tới cùng"
       outcomes:
         - weight: 3
-          text: "Bạn gác lại việc riêng, ở bên suốt những ngày khó. Khi mọi chuyện qua đi, người ấy nắm tay bạn và nói một câu mà bạn đã chờ nghe không biết bao nhiêu kiếp: rằng bạn ở lại, nên nhà này là nhà của bạn."
+          text: "Bạn gác hết việc riêng, sát cánh suốt những ngày khốn khó. Sóng gió qua đi, người ấy siết tay bạn, nói câu mà bạn chờ suốt bao nhiêu kiếp: có bạn ở lại, nơi này mới thành nhà."
           effects: { relations: 15, happiness: 12 }
           imprint: bond_renewed
         - weight: 1
           bad: true
-          text: "Chuyện khó kéo dài hơn dự tính, bạn kiệt sức và tốn kém nhiều. Nhưng người ấy không quên ơn, và sợi dây giữa hai người bền hơn bao giờ hết."
+          text: "Chuyện kéo dài hơn dự liệu, bạn hao tâm tổn sức lại tốn kém tiền của. Đổi lại, người ấy khắc cốt ghi tâm, sợi dây gắn bó bền chặt hơn bao giờ hết."
           effects: { relations: 10, happiness: 6, health: -4, money: -0.2 }
           imprint: bond_renewed
     - id: help_little
-      label: "Giúp một phần rồi lo việc của mình"
+      label: "Đỡ đần phần nào rồi lo việc riêng"
       outcomes:
         - weight: 1
-          text: "Bạn giúp được chút ít và người ấy cảm ơn chân thành. Tình thân vẫn còn đó, chỉ là chưa đầy như lẽ ra có thể."
+          text: "Bạn góp sức chút ít, người ấy cảm ơn chân tình. Nghĩa tình vẫn còn, chỉ hơi lưng lửng chưa trọn."
           effects: { relations: 4, happiness: 2 }
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -270,10 +270,10 @@
 # ---------------------------------------------------------------------------------------------------------------------
 
 - id: line_oath_1
-  status: draft
+  status: reviewed
   scene: [night, desk]
-  title: "Lời hứa chưa kịp nhớ ra"
-  text: "Bạn chợt nhớ mình đã hứa một điều gì đó, với ai, về việc gì thì không rõ, chỉ biết nó nặng và quan trọng. Đêm ấy, câu thề hiện lên trong đầu thành từng chữ rõ ràng: phải học cho thông một điều, rồi đem nó trao lại."
+  title: "Lời thề trong ký ức"
+  text: "Bạn chợt nhớ mình từng nặng lời hẹn ước — với ai, chuyện gì thì mờ mịt, chỉ thấy sức nặng đè ngang ngực. Đêm ấy, câu thề bỗng hiện rõ từng chữ: phải học cho thông một điều, rồi đem trao lại."
   when: "imprint.oath && age >= 14 && age <= 50 && !in_prison && !in_service"
   weight: 1.2
   once: true
@@ -282,114 +282,114 @@
       label: "Đi tìm người chỉ dạy"
       outcomes:
         - weight: 1
-          text: "Bạn hỏi thăm khắp nơi xem ai thông hiểu điều ấy. Một cái tên được nhắc tới nhiều lần, như đã chờ bạn từ lâu."
+          text: "Bạn lân la hỏi khắp vùng xem ai tinh thông điều ấy. Một cái tên được nhắc đi nhắc lại, như thể người đó đã chờ bạn từ lâu."
           effects: { knowledge: 2, happiness: 1 }
           plan: { event: line_oath_2, in_years: 1 }
     - id: forget
-      label: "Gạt đi, đời này còn bao việc phải lo"
+      label: "Gạt đi, lo chuyện đời này"
       outcomes:
         - weight: 1
-          text: "Bạn tự nhủ lời hứa của kiếp trước chẳng ràng buộc mình. Nhưng thỉnh thoảng giữa đêm, câu thề vẫn gõ cửa tâm trí."
+          text: "Bạn tự nhủ lời hứa kiếp trước chẳng buộc nổi mình. Thế nhưng giữa đêm khuya, câu thề ấy vẫn thỉnh thoảng dội về."
           effects: { happiness: -2 }
 
 - id: line_oath_2
-  status: draft
+  status: reviewed
   scene: [day, altar]
   title: "Người thầy, cuốn sách cũ"
-  text: "Bạn tìm tới một người thầy già, một ngôi chùa hay đền nhỏ, hoặc chỉ là một cuốn sách rách gáy trong tủ ai đó. Lạ thay, nội dung trong đó khớp với những điều bạn lơ mơ nhớ, như thể bạn đã đọc nó từ lâu rồi."
+  text: "Bạn tìm đến một ông thầy già, ngôi miếu nhỏ, hoặc chỉ là tập sách sờn gáy trong tủ nhà người quen. Lạ thay, từng trang chữ khớp khít với những mảnh ký ức lơ mơ, như thể bạn từng thuộc lòng từ thuở nào."
   when: "imprint.oath && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: study_hard
-      label: "Xin theo học, dốc hết thời gian"
+      label: "Bái sư theo học, dốc lòng"
       outcomes:
         - weight: 3
-          text: "Người thầy nhìn bạn lâu rồi nhận lời. Bạn miệt mài học, và nhận ra việc này đòi hỏi nhiều hơn bạn tưởng: cả sự bền bỉ lẫn một thử thách phải vượt qua."
+          text: "Người thầy nhìn bạn hồi lâu rồi gật đầu. Càng dùi mài, bạn càng thấy đường học đòi hỏi nhiều hơn mình tưởng: vừa cần bền gan, vừa phải qua một cửa ải."
           effects: { knowledge: 5, health: -2 }
           skills: { scholarship: 4 }
           plan: { event: line_oath_3, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Thầy nghiêm khắc, đòi hỏi nhiều, bạn nhiều lần muốn bỏ cuộc. Cuối cùng bạn vẫn ở lại, mang theo vài vết nặng trong lòng."
+          text: "Thầy nghiêm khắc đến nghiệt ngã, mấy phen bạn chực bỏ ngang. Cuối cùng bạn vẫn cắn răng ở lại, lòng trĩu nặng."
           effects: { knowledge: 3, happiness: -3 }
           skills: { scholarship: 2 }
           plan: { event: line_oath_3, in_years: 3 }
     - id: read_alone
-      label: "Mượn sách về tự đọc lấy"
+      label: "Mượn sách về tự nghiền ngẫm"
       outcomes:
         - weight: 1
-          text: "Bạn đọc một mình trong nhiều tháng, hiểu được một phần. Phần còn lại vẫn là câu hỏi lớn trước mặt."
+          text: "Bạn chong đèn tự đọc suốt mấy tháng, vỡ ra được một phần. Chỗ khúc mắc còn lại vẫn sừng sững như bức tường."
           effects: { knowledge: 3 }
           skills: { scholarship: 2 }
           plan: { event: line_oath_3, in_years: 3 }
     - id: put_down
-      label: "Gấp sách lại, thôi không theo nữa"
+      label: "Gấp sách lại, thôi không theo"
       outcomes:
         - weight: 1
-          text: "Bạn trả sách và từ biệt thầy. Lời thề vẫn còn đó, nhưng giờ bạn chọn không nhìn nó nữa."
+          text: "Bạn trả sách, cúi chào từ biệt thầy. Lời thề vẫn nằm đó, chỉ là bạn chọn quay lưng đi."
           effects: { happiness: -1 }
 
 - id: line_oath_3
-  status: draft
+  status: reviewed
   scene: [night, desk]
   title: "Thử thách của lời thề"
-  text: "Điều bạn đã học tới lúc phải đem ra thử. Một việc khó đặt trước mặt: làm được thì lời thề dần trọn, mà phải đánh đổi nhiều thời gian và sức lực, có khi cả một cơ hội tốt khác của đời mình."
+  text: "Sở học bấy lâu nay đã tới lúc đem ra thử lửa. Một việc khó bày ra trước mắt: vượt qua thì lời thề dần trọn, nhưng phải đánh đổi công sức, thời gian, có khi cả một cơ hội lớn của đời mình."
   when: "imprint.oath && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: take_it_on
-      label: "Nhận thử thách, dồn hết tâm sức"
+      label: "Nhận lời thử, dốc hết tâm sức"
       outcomes:
         - weight: 2
-          text: "Nhiều tháng trời bạn thức khuya dậy sớm. Khi mọi thứ hoàn tất, bạn kiệt sức nhưng thấy rõ mình chỉ còn một bước nữa là trọn lời thề."
+          text: "Ròng rã mấy tháng trời thức khuya dậy sớm, đến lúc xong việc bạn rã rời chân tay, nhưng biết rõ chỉ còn một bước nữa là trọn lời thề."
           effects: { knowledge: 6, health: -4, renown: 2 }
           skills: { scholarship: 4 }
           plan: { event: line_oath_4, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Lần thử đầu thất bại, bạn mất nhiều ngày chán nản. Nhưng bạn chịu đứng lên làm lại, và lần sau thì vững hơn hẳn."
+          text: "Lần đầu thất bại, bạn chán nản mất mấy ngày. Rồi bạn gượng dậy làm lại, lần sau vững vàng hơn hẳn."
           effects: { knowledge: 3, happiness: -3 }
           skills: { scholarship: 2 }
           plan: { event: line_oath_4, in_years: 2 }
     - id: take_other
-      label: "Chọn cơ hội khác đang đến với mình"
+      label: "Nắm lấy cơ hội khác trước mắt"
       outcomes:
         - weight: 1
-          text: "Bạn chọn con đường thực tế hơn. Cuộc sống khá lên, chỉ có câu thề cũ là thôi không còn tiếng nữa."
+          text: "Bạn rẽ sang ngả thực tế hơn. Đời sống khấm khá lên, chỉ có câu thề cũ là bặt hẳn tiếng."
           effects: { money: 0.2, happiness: -1 }
 
 - id: line_oath_4
-  status: draft
+  status: reviewed
   scene: [day, altar]
   title: "Trọn lời thề"
-  text: "Bạn đã tới nơi cần tới, mang theo điều đã học để trao lại cho người xứng đáng, như lời hứa năm xưa. Chỉ còn một việc: làm cho trọn, hay chỉ làm cho xong."
+  text: "Bạn đã tới đúng nơi, mang theo vốn liếng dùi mài bấy lâu để trao lại cho người xứng đáng. Chỉ còn một lựa chọn: làm cho trọn vẹn, hay làm cho xong chuyện."
   when: "imprint.oath && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: fulfil
-      label: "Trao lại trọn vẹn, không giữ riêng điều gì"
+      label: "Trao lại trọn vẹn, chẳng giữ riêng"
       outcomes:
         - weight: 3
-          text: "Người nhận cúi đầu thật sâu, còn bạn thấy một sợi dây vô hình tuột khỏi vai. Lời thề giờ đã thành sự thật, và trong lòng bạn yên tĩnh lạ thường."
+          text: "Người nhận cúi đầu thật sâu, còn bạn nghe như sợi dây vô hình vừa tuột khỏi vai. Lời thề đã trọn, lòng lặng xuống một sự bình yên lạ thường."
           effects: { knowledge: 12, happiness: 12, renown: 6, devotion: 4 }
           skills: { scholarship: 5 }
           imprint: oath_fulfilled
         - weight: 1
           bad: true
-          text: "Buổi trao gặp trắc trở, người nhận hiểu chưa đúng ý. Bạn kiên nhẫn giảng lại tới khi họ nắm được, tốn công hơn dự tính nhưng vẫn trọn."
+          text: "Buổi truyền trao gặp chút trục trặc, người nhận chưa nắm hết ý. Bạn kiên nhẫn giảng giải lại từng ly cho tới khi họ thông suốt, tốn thêm công sức nhưng việc vẫn vẹn tròn."
           effects: { knowledge: 8, happiness: 8, health: -2, devotion: 3 }
           imprint: oath_fulfilled
     - id: keep_for_self
-      label: "Giữ những điều ấy làm vốn riêng của mình"
+      label: "Giữ làm vốn riêng cho mình"
       outcomes:
         - weight: 1
-          text: "Bạn dùng sự hiểu biết ấy cho riêng mình và sống khá hơn trước. Còn lời thề thì nằm lại đâu đó, chưa trọn."
+          text: "Bạn giữ sở học ấy dùng riêng, đời sống khấm khá hẳn lên. Còn lời thề cũ vẫn nằm lại đâu đó, dở dang."
           effects: { money: 0.3, knowledge: 4, happiness: -2 }
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -397,10 +397,10 @@
 # ---------------------------------------------------------------------------------------------------------------------
 
 - id: line_fury_1
-  status: draft
+  status: reviewed
   scene: [day, market]
   title: "Cơn thịnh nộ"
-  text: "Chỉ vì một chuyện nhỏ mà trong bạn bùng lên một ngọn lửa không giải thích nổi. Mắt bạn đỏ lên, tay siết lại, và trước khi kịp nghĩ gì, đồ đạc xung quanh đã vỡ tan, người ta lùi lại sợ hãi."
+  text: "Chỉ vì chuyện cỏn con, một ngọn lửa vô cớ bỗng bùng lên trong ngực. Mắt vằn đỏ, nắm đấm siết chặt; chưa kịp định thần, đồ đạc quanh bạn đã vỡ nát, đám đông dạt ra kinh hãi."
   when: "imprint.asura_fury && age >= 14 && age <= 50 && !in_prison && !in_service"
   weight: 1.2
   once: true
@@ -409,14 +409,14 @@
       label: "Dừng lại, xin lỗi và bồi thường"
       outcomes:
         - weight: 1
-          text: "Cơn giận vụt tắt, bạn thấy xấu hổ vô cùng. Bạn cúi đầu xin lỗi, chịu bồi thường. Một người trong đám đông nhìn bạn rất lâu, như nhận ra điều gì."
+          text: "Cơn giận vụt tắt, bạn sững người nhìn đống đổ vỡ. Bạn cúi đầu xin lỗi, móc tiền đền bù. Giữa đám đông, một người lạ nhìn bạn chằm chằm hồi lâu như vừa nhận ra điều gì."
           effects: { money: -0.08, relations: 1, happiness: -2 }
           plan: { event: line_fury_2, in_years: 1 }
     - id: bluster
       label: "Quát lại, không chịu nhận lỗi"
       outcomes:
         - weight: 1
-          text: "Bạn gằn giọng bảo ai bảo họ chọc giận mình. Chẳng ai dám cãi, nhưng từ đó người ta tránh bạn ra mặt."
+          text: "Bạn gằn giọng quát, đổ tại họ tự chuốc lấy. Chẳng ai dám hé răng cãi, nhưng từ hôm đó người quanh vùng tránh mặt bạn như tránh tà."
           effects: { heat: 5, relations: -4, power: 1 }
           skills: { combat: 1 }
           plan: { event: line_fury_2, in_years: 2 }
@@ -424,14 +424,14 @@
       label: "Bỏ đi thật xa, không nhìn lại"
       outcomes:
         - weight: 1
-          text: "Bạn đi bộ hàng giờ cho tới khi tay thôi run. Cơn giận lùi lại nhưng không biến mất, vẫn nằm đó chờ lần sau."
+          text: "Bạn sải bước hàng giờ cho tới khi hai tay thôi run. Cơn giận lắng xuống chứ chưa tan, vẫn nằm im chờ dịp bùng lại."
           effects: { happiness: -2, health: 1 }
 
 - id: line_fury_2
-  status: draft
+  status: reviewed
   scene: [day, village]
   title: "Vị sư phụ"
-  text: "Người đã nhìn bạn hôm ấy tìm đến. Ông ta là một người luyện võ đã lớn tuổi, dáng thấp, bước nhẹ, nói rất ít. Ông bảo: sức mạnh của bạn không có lỗi, chỉ là chưa có ai dạy bạn cầm nó."
+  text: "Người đứng xem hôm ấy tự tìm đến. Đó là một võ sư cao tuổi, vóc thấp đậm, bước chân nhẹ bẫng, lời nói kiệm từ. Ông bảo: sức mạnh trong người bạn không có lỗi, chỉ là chưa ai dạy bạn cách ghìm cương."
   when: "imprint.asura_fury && !in_prison && !in_service"
   planned: true
   once: true
@@ -441,84 +441,84 @@
       label: "Xin nhận làm đệ tử"
       outcomes:
         - weight: 3
-          text: "Ông gật đầu, giao cho bạn việc đầu tiên: quét sân, gánh nước, chẳng động tới một miếng võ nào. Bạn bực bội nhưng vẫn làm."
+          text: "Ông gật đầu, giao việc đầu tiên: quét sân, gánh nước, tuyệt nhiên không dạy một thế võ nào. Bạn ấm ức trong bụng nhưng vẫn cắn răng làm."
           effects: { health: 3, happiness: 1 }
           skills: { combat: 2 }
           plan: { event: line_fury_3, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Người thầy thử bạn bằng một cú đỡ đòn khiến bạn ngã nhào. Tự ái nổi lên, nhưng bạn nén xuống và ở lại."
+          text: "Ông thử sức bằng một đòn gạt tay khiến bạn ngã sóng soài. Tự ái bốc lên, nhưng bạn nuốt cục tức xuống mà ở lại."
           effects: { health: -2, happiness: -1 }
           skills: { combat: 2 }
           plan: { event: line_fury_3, in_years: 1 }
     - id: refuse
-      label: "Từ chối, bạn không cần ai dạy"
+      label: "Từ chối, không cần ai dạy"
       outcomes:
         - weight: 1
-          text: "Ông không nài, chỉ nói rằng khi nào cần thì biết đường tìm. Bạn đi, lòng vẫn lăn tăn câu nói ấy."
+          text: "Ông chẳng nài ép, chỉ bảo khi nào cần thì biết đường mà tìm. Bạn quay lưng bước đi, câu nói ấy cứ lăn tăn mãi."
           effects: { power: 1, happiness: -1 }
 
 - id: line_fury_3
-  status: draft
+  status: reviewed
   scene: [day, fire]
   title: "Học cách giữ lửa"
-  text: "Mấy năm luyện tập, bạn dần hiểu võ không phải để thắng người mà để thắng mình. Nhưng có những ngày ngọn lửa cũ vẫn trồi lên, đúng lúc có một kẻ khiêu khích đến tận sân tập."
+  text: "Mấy năm rèn giũa, bạn dần ngộ ra học võ là để thắng mình trước khi thắng người. Thế nhưng có ngày ngọn lửa cũ vẫn bốc lên, đúng lúc một kẻ ngổ ngáo tìm tận sân tập khiêu khích."
   when: "imprint.asura_fury && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: breathe
-      label: "Thở sâu, đứng yên, để cơn giận đi qua"
+      label: "Hít sâu, đứng vững, nén giận"
       outcomes:
         - weight: 3
-          text: "Bạn đếm nhịp thở, đúng như thầy dạy. Cơn giận dâng lên rồi vỡ ra như sóng, để lại bạn đứng vững. Gã kia ngượng ngùng bỏ đi."
+          text: "Bạn đếm từng nhịp thở như lời thầy dặn. Cơn giận cuộn lên rồi tan như bọt sóng, bạn vẫn đứng trơ như đá. Gã kia chưng hửng bỏ đi."
           effects: { happiness: 3, relations: 2, health: 2 }
           skills: { combat: 4 }
           plan: { event: line_fury_4, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Bạn suýt không giữ nổi, cú đấm vung ra rồi dừng sát mặt gã. Cả hai cùng tái mặt, nhưng bạn đã tự dừng được, và thầy chỉ im lặng gật đầu."
+          text: "Suýt chút nữa bạn không ghìm nổi, nắm đấm vung ra rồi dừng khựng sát mặt gã. Cả hai cùng tái mét; bạn tự thu tay về, thầy đứng bên chỉ lặng lẽ gật đầu."
           effects: { happiness: -1, relations: -1 }
           skills: { combat: 3 }
           plan: { event: line_fury_4, in_years: 2 }
     - id: fight
-      label: "Nhận lời thách đấu cho bõ tức"
+      label: "Nhận lời tỉ thí cho bõ tức"
       outcomes:
         - weight: 1
-          text: "Bạn thắng, nhưng đánh đến khi gã gục hẳn. Thầy nhìn bạn rất lâu rồi lắc đầu, lần đầu tiên ông không nói một lời nào."
+          text: "Bạn thắng, nhưng ra tay tới mức gã gục hẳn xuống đất. Thầy nhìn bạn hồi lâu rồi lắc đầu, lần đầu tiên ông không nói nửa lời."
           effects: { power: 2, heat: 3, relations: -3, happiness: -2 }
           skills: { combat: 2 }
 
 - id: line_fury_4
-  status: draft
+  status: reviewed
   scene: [night, fire]
   title: "Phép thử cuối"
-  text: "Một biến cố lớn đến bất ngờ: có kẻ gây hấn thật sự, làm đau người bạn thương, ngay trước mặt bạn. Mọi thứ trong người bạn gào lên đòi đập tan hắn. Đây là chuyện mà mấy năm khổ luyện đã chuẩn bị cho bạn."
+  text: "Biến cố ập tới bất ngờ: một kẻ côn đồ ra tay làm đau người bạn thương ngay trước mắt. Máu trong người sôi sục đòi nghiền nát hắn. Mấy năm khổ luyện rốt cuộc chỉ chờ khoảnh khắc này."
   when: "imprint.asura_fury && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: stay_calm
-      label: "Giữ bình tĩnh, ngăn mọi việc bằng sự điềm tĩnh"
+      label: "Giữ điềm tĩnh, ra tay ngăn cản"
       outcomes:
         - weight: 3
-          text: "Bạn bước ra giữa hai bên, giọng thấp mà vững. Kẻ gây hấn khựng lại vì khí thế ấy rồi lùi dần. Không ai bị thương thêm, và bạn thấy trong người có một sự tĩnh lặng chưa từng có: sức mạnh vẫn còn, nhưng nay đã nghe lời bạn."
+          text: "Bạn bước chắn giữa hai bên, giọng trầm mà chắc nịch. Kẻ gây hấn chùn bước trước khí thế ấy rồi lùi dần. Không ai sứt mẻ thêm; trong ngực bạn bỗng lắng xuống một sự tĩnh tại lạ lùng: sức mạnh vẫn nguyên vẹn, nhưng nay đã chịu thuần phục."
           effects: { power: 6, renown: 8, happiness: 8, health: 4 }
           skills: { combat: 5 }
           imprint: tempered_will
         - weight: 1
           bad: true
-          text: "Bạn kìm được mình nhưng phải chịu một đòn đau để chặn cuộc xô xát. Máu rỉ nơi khóe miệng, bạn vẫn đứng đó, và mọi người đều thấy bạn không hề đánh trả."
+          text: "Bạn ghìm tay lại, đành hứng trọn một đòn đau để chặn cuộc ẩu đả. Máu rỉ nơi khóe miệng, bạn vẫn đứng sừng sững, cả đám đông đều thấy bạn không hề đáp trả."
           effects: { power: 4, renown: 6, happiness: 5, health: -5 }
           skills: { combat: 4 }
           imprint: tempered_will
     - id: let_rage
-      label: "Buông ngọn lửa ra, để hắn biết tay"
+      label: "Buông cơn giận, cho hắn biết tay"
       outcomes:
         - weight: 1
-          text: "Cơn thịnh nộ bùng lên và cuốn đi tất cả. Khi tỉnh lại, kẻ kia nằm đó, còn thầy đứng cuối sân, buồn bã quay đi."
+          text: "Cơn thịnh nộ vỡ òa cuốn phăng tất cả. Lúc định thần lại, kẻ kia nằm sóng soài dưới đất, còn thầy đứng cuối sân, lặng lẽ quay lưng bước đi."
           effects: { power: 3, heat: 6, relations: -5, happiness: -4 }
           skills: { combat: 2 }
 
@@ -527,70 +527,70 @@
 # ---------------------------------------------------------------------------------------------------------------------
 
 - id: line_kalpa_1
-  status: draft
+  status: reviewed
   scene: [night, fog]
   title: "Chuyện đã xảy ra rồi"
-  text: "Bạn đứng giữa một buổi sáng bình thường mà chợt thấy mọi thứ như đã diễn ra: lời người bên cạnh sắp nói, chiếc xe sắp rẽ qua góc phố. Cảm giác mơ hồ ấy mạnh tới mức bạn nổi da gà. Hình như bạn đã sống qua cả một thế giới khác, một thế giới đã không còn nữa."
+  text: "Giữa một buổi sáng bình thường, bạn bỗng thấy mọi thứ như đã diễn ra từ lâu: lời người bên cạnh sắp buông, bóng người sắp rẽ qua góc phố. Cảm giác ấy rõ tới mức sởn gai ốc, như thể bạn từng sống trọn một thế giới khác đã lụi tàn."
   when: "imprint.kalpa_crosser && age >= 16 && age <= 70 && !in_prison && !in_service"
   weight: 1.2
   once: true
   choices:
     - id: write_down
-      label: "Ghi lại những gì bạn thấy"
+      label: "Ghi lại những gì vừa thấy"
       outcomes:
         - weight: 1
-          text: "Bạn lấy một cuốn sổ, ghi vội những mảnh hình ảnh còn nhớ. Viết xong bạn thấy mình nhẹ hẳn, như vừa trút ra một thứ đè nặng bấy lâu."
+          text: "Bạn mở cuốn sổ, ghi vội từng mảnh hình ảnh còn đọng lại. Đặt bút xuống, ngực nhẹ hẳn như vừa trút ra món nợ đè bấy lâu."
           effects: { knowledge: 2, happiness: 1 }
           plan: { event: line_kalpa_2, in_years: 1 }
     - id: shake_off
-      label: "Lắc đầu, tự bảo mình chỉ mệt"
+      label: "Lắc đầu, tự bảo mình mệt"
       outcomes:
         - weight: 1
-          text: "Bạn uống nước, hít thở sâu rồi trở lại với công việc. Cảm giác lạ qua đi, để lại một dư vị lạnh sau gáy."
+          text: "Bạn hớp ngụm nước, hít sâu rồi quay lại công việc. Cảm giác lạ lùng tan đi, chỉ để lại vệt lạnh chạy dọc sống lưng."
           effects: { happiness: -1 }
 
 - id: line_kalpa_2
-  status: draft
+  status: reviewed
   scene: [night, desk]
-  title: "Cuốn sổ ghi những điều chưa tới"
-  text: "Cuốn sổ của bạn đã dày thêm nhiều trang. Lật lại, bạn thấy những dòng chữ nửa mơ nửa tỉnh: có chuyện nhỏ, có điều lớn, có cả những cái tên và những ngày. Bạn không biết mình đang ghi nhớ hay đang đoán."
+  title: "Cuốn sổ chuyện chưa tới"
+  text: "Cuốn sổ đã dày thêm nhiều trang. Lật lại, từng dòng chữ nửa mơ nửa tỉnh hiện ra: chuyện nhỏ có, biến cố lớn có, kèm cả tên người lẫn ngày tháng. Bạn không rõ mình đang nhớ lại hay đang đoán mò."
   when: "imprint.kalpa_crosser && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: keep_writing
-      label: "Kiên nhẫn ghi tiếp, đề rõ ngày tháng"
+      label: "Kiên nhẫn ghi tiếp, đề rõ ngày"
       outcomes:
         - weight: 3
-          text: "Bạn ghi cẩn thận, mỗi điều một dòng, ngày tháng đàng hoàng. Càng ghi bạn càng thấy rõ mình không bịa: chúng có đầu có đuôi, như ký ức của một người từng sống ở đó."
+          text: "Bạn nắn nót ghi từng dòng, ngày tháng rành mạch. Càng viết càng thấy mình chẳng hề bịa đặt: mọi thứ có đầu có đuôi như ký ức của người từng sống ở đó."
           effects: { knowledge: 4, happiness: -1 }
           skills: { scholarship: 2 }
           plan: { event: line_kalpa_3, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Ghi mãi bạn thấy đầu óc rối loạn, đêm ngủ chập chờn, ngày thì lơ mơ. Bạn mệt mỏi nhưng không dừng lại được."
+          text: "Ghi mãi đầu óc bạn rối bời, đêm ngủ chập chờn, ngày cứ lơ mơ. Mệt rã rời mà tay vẫn không dứt ra được."
           effects: { knowledge: 3, health: -3, happiness: -3 }
           plan: { event: line_kalpa_3, in_years: 2 }
     - id: tell_someone
-      label: "Kể cho một người bạn tin cậy nghe"
+      label: "Kể cho một người bạn tin cậy"
       outcomes:
         - weight: 1
-          text: "Người bạn nghe, hơi cau mày rồi hứa giữ kín. Nhờ có người chia sẻ, bạn bớt cô đơn hơn, dù họ chưa tin hẳn."
+          text: "Người bạn lắng nghe, hơi nhíu mày rồi hứa giữ kín. Có người sẻ chia, bạn đỡ cô độc hơn, dù họ chưa hẳn đã tin."
           effects: { relations: 2, happiness: 1 }
           plan: { event: line_kalpa_3, in_years: 2 }
     - id: burn
       label: "Đốt cuốn sổ đi cho nhẹ lòng"
       outcomes:
         - weight: 1
-          text: "Giấy cháy bùng rồi tàn thành tro. Bạn đứng nhìn ngọn lửa, thấy nhẹ nhõm mà cũng như vừa mất một người bạn đường."
+          text: "Lửa bén nhanh, giấy hóa tro tàn. Bạn nhìn đống tro, lòng nhẹ đi mà cũng hụt hẫng như vừa mất một người bạn đường."
           effects: { happiness: 1, knowledge: -1 }
 
 - id: line_kalpa_3
-  status: draft
+  status: reviewed
   scene: [day, clear]
-  title: "Điều đã ghi, nay thành thật"
-  text: "Một sáng nọ, người ta nói với bạn về một chuyện vừa xảy ra, và bạn khựng lại. Bạn giở cuốn sổ ra: dòng chữ ấy đã nằm đó từ nhiều tháng trước, nét mực đã sẫm. Không ai khác biết điều bạn từng ghi."
+  title: "Điều đã ghi thành thật"
+  text: "Một sáng nọ, có người kể với bạn chuyện vừa xảy ra, khiến bạn sững người. Mở cuốn sổ ra: dòng chữ ấy đã nằm đó từ mấy tháng trước, nét mực đã sẫm màu. Chẳng ai khác biết những gì bạn từng chép."
   when: "imprint.kalpa_crosser && !in_prison && !in_service"
   planned: true
   once: true
@@ -600,57 +600,57 @@
       label: "Giữ kín, lặng lẽ ghi thêm"
       outcomes:
         - weight: 3
-          text: "Bạn đóng sổ, không nói với ai. Đêm đó bạn thức rất khuya, nhìn lên trần nhà mà hiểu rằng ký ức này không phải mê sảng. Bạn chỉ chưa biết nó để làm gì."
+          text: "Bạn khép sổ lại, không hé lời với ai. Đêm ấy bạn thức trắng nhìn trần nhà, hiểu rằng đây chẳng phải mê sảng, chỉ là chưa biết dùng vào việc gì."
           effects: { knowledge: 3, happiness: -1 }
           plan: { event: line_kalpa_4, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Bạn lỡ buột miệng trước mặt vài người, họ nhìn bạn vừa tò mò vừa e ngại. May mà chuyện chưa đi xa."
+          text: "Bạn lỡ buột miệng trước mặt vài người, họ nhìn bạn vừa tò mò vừa dè chừng. May mà chuyện chưa đi quá xa."
           effects: { relations: -2, renown: -1 }
           plan: { event: line_kalpa_4, in_years: 2 }
     - id: show
       label: "Cho một người đáng tin xem sổ"
       outcomes:
         - weight: 1
-          text: "Người ấy đọc rất lâu, trán vã mồ hôi rồi nói khẽ rằng bạn nên cẩn thận với những gì mình biết. Họ nhận lời giữ kín, và bạn thấy bớt một mình."
+          text: "Người ấy đọc rất lâu, trán lấm tấm mồ hôi rồi dặn khẽ bạn phải giữ mồm giữ miệng. Họ hứa giữ kín giúp, bạn thấy đỡ đơn độc hơn hẳn."
           effects: { relations: 2, knowledge: 2 }
           plan: { event: line_kalpa_4, in_years: 2 }
     - id: stop
-      label: "Sợ quá, cất sổ vào đáy rương và quên đi"
+      label: "Cất sổ vào đáy rương, quên đi"
       outcomes:
         - weight: 1
-          text: "Bạn khóa chiếc rương lại. Những điều bạn nhớ vẫn còn, nhưng bạn tập không nhìn vào chúng nữa."
+          text: "Bạn khóa chặt chiếc rương gỗ. Ký ức vẫn còn nguyên, chỉ là bạn tập quay mặt đi."
           effects: { happiness: -2 }
 
 - id: line_kalpa_4
-  status: draft
+  status: reviewed
   scene: [night, old]
   title: "Con mắt nhìn trước"
-  text: "Năm tháng trôi qua, bạn đã hiểu: ký ức về thế giới đã mất không phải gánh nặng, mà là một cách nhìn. Có những dấu hiệu nhỏ mà người khác bỏ qua, bạn thì đọc được. Giờ có một lựa chọn: dùng điều đó để làm gì."
+  text: "Năm tháng trôi qua, bạn dần hiểu: ký ức về thế giới đã mất không phải gánh nặng, mà là một con mắt khác. Những dấu hiệu nhỏ người đời bỏ qua, bạn lại đọc được. Giờ chỉ còn xem bạn dùng nó vào việc gì."
   when: "imprint.kalpa_crosser && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: accept
-      label: "Chấp nhận món quà ấy và học cách dùng nó"
+      label: "Đón lấy, học cách làm chủ nó"
       outcomes:
         - weight: 3
-          text: "Bạn thôi chống cự. Từ đó, những linh cảm tới đều đặn và rõ ràng hơn: bạn biết lúc nào nên tiến, lúc nào nên lùi. Người ta bắt đầu bảo bạn có con mắt nhìn người nhìn việc hơn người."
+          text: "Bạn thôi chống cự. Từ đó linh cảm đến đều đặn và sáng rõ hơn: biết lúc nào nên tiến, lúc nào cần lùi. Người quanh vùng bắt đầu truyền tai nhau bạn có con mắt nhìn thấu sự đời."
           effects: { knowledge: 12, renown: 6, happiness: 8, power: 3 }
           skills: { spirituality: 5 }
           imprint: seer_eye
         - weight: 1
           bad: true
-          text: "Món quà ấy không dễ dùng: bạn thấy nhiều điều mà không ai tin, và có lúc phải im lặng nhìn chuyện đến. Nhưng cuối cùng bạn học được cách chung sống với nó."
+          text: "Thứ khả năng ấy chẳng dễ mang: bạn thấy nhiều điều chẳng ai tin, lắm lúc đành câm lặng nhìn chuyện ập tới. Rồi cuối cùng bạn cũng học được cách sống chung với nó."
           effects: { knowledge: 9, happiness: 4, relations: -2 }
           skills: { spirituality: 4 }
           imprint: seer_eye
     - id: refuse
-      label: "Từ chối, bạn chỉ muốn sống như mọi người"
+      label: "Từ chối, sống như bao người"
       outcomes:
         - weight: 1
-          text: "Bạn gập hẳn trang sách cuối cùng. Cuộc sống bình lặng trở lại, nhưng thỉnh thoảng bạn vẫn ngẩng nhìn trời, như chờ một điều không thành tên."
+          text: "Bạn khép hẳn trang sách cuối cùng. Đời sống bình lặng trở lại, chỉ thỉnh thoảng bạn vẫn ngước nhìn trời, như ngóng một điều không thành tên."
           effects: { happiness: 2 }
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -658,124 +658,124 @@
 # ---------------------------------------------------------------------------------------------------------------------
 
 - id: line_comrade_1
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [night, rain]
   title: "Cơn ác mộng chiến trường"
-  text: "Đêm nay bạn lại mơ thấy mình nằm giữa bùn đất lạnh, bên cạnh những người cùng mặc một màu áo, tiếng gọi nhau khản đặc. Tỉnh giấc, bạn thấy tim đập dồn, và trong đầu còn vọng một cái tên chưa kịp thốt thành lời."
+  text: "Đêm nay bạn lại mơ thấy mình nằm giữa bùn đất lạnh buốt, quanh mình là những người cùng màu áo, tiếng gọi nhau khản đặc. Choàng tỉnh, tim đập dồn dập, đầu óc còn vương một cái tên chưa kịp gọi thành tiếng."
   when: "imprint.fallen_soldier && age >= 16 && age <= 65 && !in_prison && !in_service"
   weight: 1.2
   once: true
   choices:
     - id: seek_name
-      label: "Ngồi dậy, cố nhớ cho ra cái tên ấy"
+      label: "Ngồi dậy, cố nhớ cho ra tên"
       outcomes:
         - weight: 1
-          text: "Bạn ngồi bên cửa sổ tới sáng, nhắc đi nhắc lại. Khi trời hửng, cái tên bỗng hiện lên trọn vẹn, cùng một gương mặt trẻ đang cười."
+          text: "Bạn ngồi tựa cửa sổ tới sáng, nhẩm đi nhẩm lại. Lúc trời hửng, cái tên bỗng hiện lên rành rọt cùng gương mặt trẻ măng đang cười."
           effects: { happiness: -1, knowledge: 1 }
           plan: { event: line_comrade_2, in_years: 1 }
     - id: bury
-      label: "Uống chén nước, cố ngủ lại và quên đi"
+      label: "Uống ngụm nước, cố dỗ giấc lại"
       outcomes:
         - weight: 1
-          text: "Bạn nằm xuống, mở mắt thao láo tới sáng. Cơn mơ ấy lặp lại vài đêm rồi thưa dần, nhưng không hẳn biến mất."
+          text: "Bạn nằm xuống, mắt mở trừng trừng tới sáng. Cơn mơ ấy lặp lại thêm vài đêm rồi thưa dần, nhưng chẳng hẳn biến mất."
           effects: { happiness: -2, health: -1 }
 
 - id: line_comrade_2
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [day, old]
   title: "Cái tên hiện lên"
-  text: "Cái tên ấy bám lấy bạn. Bạn hỏi dò những người cao tuổi, lật các danh sách cũ, nghe ngóng những ai còn nhớ chuyện một trận đánh xa xôi. Cuối cùng có người nhận ra cái tên ấy, và chỉ cho bạn một hướng."
+  text: "Cái tên ấy cứ đeo bám mãi. Bạn dò hỏi các bậc cao niên, lần giở danh sách cũ, ngóng tìm những ai còn nhớ trận đánh xa xôi năm nào. Rốt cuộc có người nhận ra cái tên ấy và chỉ cho bạn một manh mối."
   when: "imprint.fallen_soldier && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: go_find
-      label: "Lên đường tìm tới nơi người ta chỉ"
+      label: "Lên đường tìm tới tận nơi"
       outcomes:
         - weight: 3
-          text: "Bạn đi nhiều ngày đường, hỏi từng nhà. Tới nơi, một cụ già nhìn bạn rất lâu rồi bảo rằng gia đình ấy vẫn chờ tin từ bao năm nay."
+          text: "Bạn lặn lội nhiều ngày đường, hỏi thăm từng nhà. Tới nơi, một cụ già nhìn bạn hồi lâu rồi bảo gia đình ấy vẫn ngóng tin suốt bao năm."
           effects: { knowledge: 2, relations: 2, health: -1 }
           plan: { event: line_comrade_3, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Đường xa, tin tức nhiều chỗ lệch nhau, bạn đi nhầm mấy lượt. Mất nhiều thời gian và tiền của, cuối cùng bạn mới tìm được đúng nơi."
+          text: "Đường xa ngái, tin tức lại tam sao thất bản, bạn đi lạc mất mấy bận. Hao công tốn của mãi mới tìm đúng chỗ."
           effects: { knowledge: 1, money: -0.1, health: -2 }
           plan: { event: line_comrade_3, in_years: 2 }
     - id: send_word
-      label: "Nhờ người quen hỏi thăm giúp"
+      label: "Nhờ người quen dò hỏi giúp"
       outcomes:
         - weight: 1
-          text: "Người quen mất mấy tháng mới hồi âm, nhưng tin nhận được đủ để bạn biết nên tìm ở đâu."
+          text: "Người quen mất mấy tháng mới gửi tin về, nhưng bấy nhiêu cũng đủ để bạn biết chỗ tìm."
           effects: { relations: 1, knowledge: 1 }
           plan: { event: line_comrade_3, in_years: 2 }
     - id: drop
       label: "Thôi, cũng chỉ là giấc mơ"
       outcomes:
         - weight: 1
-          text: "Bạn gấp tờ giấy ghi tên lại và cất đi. Có những chuyện, bạn chọn không đi tiếp."
+          text: "Bạn gấp mẩu giấy ghi tên, cất vào góc tủ. Có những chuyện, bạn chọn dừng lại."
           effects: { happiness: -1 }
 
 - id: line_comrade_3
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [day, village]
   title: "Nấm mộ không tên"
-  text: "Bạn đứng trước một khoảng đất nhỏ có cỏ mọc, không bia, không tên. Gia đình người lính cũ chỉ nhớ chuyện họ đã nghe kể: có lần người ta chôn vội đồng đội dưới gốc cây. Bạn lại thấy mình ở đây, đứng đúng chỗ này, từ một kiếp trước."
+  text: "Bạn đứng trước mô đất nhỏ cỏ mọc um tùm, không bia, không tên tuổi. Gia đình người lính chỉ nghe kể lại đồng đội từng chôn vội dưới gốc cây này. Còn bạn bỗng thấy mình đã đứng đúng chỗ này từ một kiếp trước."
   when: "imprint.fallen_soldier && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: arrange
-      label: "Cùng gia đình bàn việc đưa người về yên nghỉ"
+      label: "Bàn với gia đình đưa người về"
       outcomes:
         - weight: 3
-          text: "Bạn và những người thân của người lính ngồi bàn với nhau tới khuya. Ai cũng khóc, nhưng tới sáng thì đã có một kế hoạch rõ ràng: làm một lễ tử tế, đưa người về quê."
+          text: "Bạn và người thân của người lính ngồi bàn bạc tới khuya. Nước mắt chan hòa, nhưng tới sáng mọi việc đã định: làm lễ tử tế, đưa người về quê cũ."
           effects: { relations: 3, devotion: 2, money: -0.1 }
           plan: { event: line_comrade_4, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Nhà chức trách khó khăn, giấy tờ rườm rà, việc đưa người về bị trì hoãn nhiều tháng. Nhưng gia đình vẫn kiên nhẫn đi cùng bạn."
+          text: "Giấy tờ rườm rà, cửa quan làm khó nên việc đưa người về bị giữ lại mấy tháng. May sao gia đình vẫn kiên nhẫn đồng hành cùng bạn."
           effects: { happiness: -2, relations: 1, money: -0.15 }
           plan: { event: line_comrade_4, in_years: 2 }
     - id: pray_here
-      label: "Thắp nén hương ở đây rồi trở về"
+      label: "Thắp nén hương rồi quay về"
       outcomes:
         - weight: 1
-          text: "Bạn đứng rất lâu trước nấm đất không tên, thắp hương và đọc khẽ lời cầu siêu. Lòng bạn dịu đi, dù biết việc chưa trọn."
+          text: "Bạn đứng lặng rất lâu trước nấm đất không tên, thắp nén hương, khẽ khấn lời cầu siêu. Lòng dịu xuống đôi phần, dù biết việc chưa trọn."
           effects: { devotion: 2, happiness: 1 }
 
 - id: line_comrade_4
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [day, altar]
   title: "Đưa đồng đội về"
-  text: "Ngày làm lễ đã tới. Hài cốt được cải táng cẩn thận, đặt trong chiếc hòm nhỏ phủ vải. Gia đình, hàng xóm, vài người từng ở cùng thời đứng thành vòng quanh, và mọi người nhìn bạn, như chờ bạn nói lời đưa tiễn."
+  text: "Ngày làm lễ đã tới. Hài cốt được cất bốc cẩn thận, đặt trong chiếc quách nhỏ phủ vải. Gia đình, xóm giềng và vài người cùng thời đứng thành vòng quanh; mọi ánh mắt đều hướng về phía bạn, chờ lời tiễn biệt."
   when: "imprint.fallen_soldier && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: speak
-      label: "Nói lời tiễn biệt thay người đã khuất"
+      label: "Nói lời tiễn biệt thay người khuất"
       outcomes:
         - weight: 3
-          text: "Bạn nói giản dị, chỉ vài câu: về một người trẻ đã không kịp trở về, và về lời hẹn ở lại bên nhau tới cuối. Khi lấp xong mộ, gió bỗng lặng, và bạn chợt thấy những người lính trong giấc mơ đứng đằng xa, gật đầu một lần rồi tan đi."
+          text: "Bạn nói vài câu mộc mạc: về người lính trẻ chưa kịp về nhà, về lời hẹn ở bên nhau tới cuối. Khi đất vừa lấp kín mộ, gió bỗng lặng hẳn; đằng xa như có bóng những người lính trong mơ gật đầu một cái rồi tan."
           effects: { happiness: 12, devotion: 8, relations: 6, renown: 4 }
           imprint: comrades_rest
         - weight: 1
           bad: true
-          text: "Giọng bạn nghẹn lại giữa chừng, mãi mới nói trọn câu. Nhưng chính sự nghẹn ngào ấy làm ai nấy lặng đi, và buổi lễ vẫn trang nghiêm, vẹn tròn."
+          text: "Giọng bạn nghẹn lại giữa chừng, mãi mới nói hết câu. Chính sự nghẹn ngào ấy khiến ai nấy lặng người, buổi lễ vẫn trang nghiêm vẹn tròn."
           effects: { happiness: 8, devotion: 6, relations: 4, health: -2 }
           imprint: comrades_rest
     - id: stay_silent
-      label: "Đứng lặng lẽ phía sau, nhường lời cho gia đình"
+      label: "Đứng lặng phía sau, nhường gia đình"
       outcomes:
         - weight: 1
-          text: "Bạn cúi đầu cùng mọi người. Lễ xong, gia đình cảm ơn bạn và bạn ra về. Trong lòng còn một điều chưa nói, nhưng cũng đã nhẹ đi nhiều."
+          text: "Bạn cúi đầu tiễn biệt cùng mọi người. Xong lễ, gia đình cảm ơn rồi bạn lặng lẽ ra về; trong ngực còn một câu chưa thốt, nhưng cũng đã nhẹ đi nhiều."
           effects: { happiness: 4, devotion: 3, relations: 2 }
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -783,69 +783,69 @@
 # ---------------------------------------------------------------------------------------------------------------------
 
 - id: line_treasure_1
-  status: draft
+  status: reviewed
   scene: [night, hearth]
   title: "Giấc mơ về chiếc hũ"
-  text: "Mấy đêm liền bạn mơ thấy một chiếc hũ sành miệng bịt kín, chôn dưới một gốc cây cạnh bức tường đá. Trong mơ, bạn là người đã tự tay đào hố, lấp đất, rồi nhìn quanh xem có ai thấy không."
+  text: "Mấy đêm liền bạn mơ thấy chiếc hũ sành bịt kín miệng, chôn dưới gốc cây cạnh bức tường đá. Trong mơ, chính tay bạn đào hố, lấp đất, rồi ngoái nhìn quanh xem có ai trông thấy không."
   when: "imprint.fortune_star && age >= 16 && age <= 65 && !in_prison && !in_service"
   weight: 1.2
   once: true
   choices:
     - id: search
-      label: "Đi tìm xem có chỗ nào giống trong mơ không"
+      label: "Đi tìm chỗ giống trong mơ"
       outcomes:
         - weight: 1
-          text: "Bạn đi dọc những đường cũ, hỏi thăm các gốc cây, bức tường xưa. Rồi bạn thấy một chỗ khiến chân mình tự dừng lại: đúng là nó."
+          text: "Bạn men theo những lối cũ, hỏi thăm từng gốc cây, bức tường xưa. Rồi bước chân bỗng khựng lại trước một khoảnh đất: đúng y hệt trong mơ."
           effects: { knowledge: 1, happiness: 1 }
           plan: { event: line_treasure_2, in_years: 1 }
     - id: laugh
-      label: "Bật cười, mơ mộng chuyện giàu có"
+      label: "Bật cười, mộng mị chuyện giàu sang"
       outcomes:
         - weight: 1
-          text: "Bạn kể cho mọi người nghe như một chuyện vui, ai nấy cười vang. Nhưng đêm đến, chiếc hũ vẫn nằm đó trong đầu bạn."
+          text: "Bạn đem kể như chuyện tiếu lâm, ai nấy cười ồ. Thế nhưng đêm về, chiếc hũ sành vẫn nằm chình ình trong đầu bạn."
           effects: { happiness: 1 }
 
 - id: line_treasure_2
-  status: draft
+  status: reviewed
   scene: [day, old]
   title: "Gốc cây bên bức tường"
-  text: "Mảnh đất ấy giờ thuộc về người khác. Gốc cây vẫn còn, đã to gấp mấy lần, rễ ôm lấy chân tường cũ. Bạn đứng nhìn, lòng đầy ngờ vực: nếu thật có hũ, nó đang nằm ngay dưới chân người khác."
+  text: "Mảnh đất ấy nay đã thuộc về chủ khác. Gốc cây vẫn còn, tán to gấp mấy, rễ chằng chịt ôm chân tường cũ. Bạn đứng nhìn mà nửa tin nửa ngờ: nếu chiếc hũ có thật, nó đang nằm ngay dưới đất nhà người ta."
   when: "imprint.fortune_star && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: ask_owner
-      label: "Nói thẳng với chủ đất, xin phép đào"
+      label: "Nói thẳng chủ đất, xin phép đào"
       outcomes:
         - weight: 2
-          text: "Chủ đất nghe rồi cười, nhưng vẫn gật đầu, với điều kiện chia đôi nếu tìm thấy. Bạn đồng ý, và hai bên viết giấy tờ rõ ràng."
+          text: "Chủ đất nghe xong bật cười, nhưng vẫn gật đầu với điều kiện chia đôi nếu thấy của. Bạn ưng thuận, hai bên viết giấy giao kèo rành mạch."
           effects: { relations: 1, renown: 1 }
           plan: { event: line_treasure_3, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Chủ đất nghi bạn có ý đồ, đuổi thẳng. Bạn phải hạ giọng nhiều lần, cuối cùng mới được hẹn vào mùa sau."
+          text: "Chủ đất nghi bạn bày trò, xua tay đuổi thẳng. Bạn phải xuống nước năn nỉ mấy bận, cuối cùng mới được hẹn tới mùa sau."
           effects: { happiness: -2, relations: -1 }
           plan: { event: line_treasure_3, in_years: 2 }
     - id: dig_secret
-      label: "Đêm đến lẻn vào đào lén"
+      label: "Đợi đêm xuống lẻn vào đào trộm"
       outcomes:
         - weight: 1
-          text: "Bạn đào dưới ánh trăng, tay chân run vì sợ bị bắt gặp. Chưa chạm tới đâu thì có tiếng chó sủa, bạn phải rút lui, nhưng đã đánh dấu được chỗ."
+          text: "Bạn hì hục đào dưới ánh trăng, tay run bắn vì sợ lộ. Chưa chạm đáy thì tiếng chó sủa rộ lên, bạn đành rút lui nhưng đã kịp đánh dấu chỗ."
           effects: { heat: 3, happiness: -1 }
           plan: { event: line_treasure_3, in_years: 1 }
     - id: forget
-      label: "Thôi, quay về, của ai thì của người ấy"
+      label: "Thôi quay về, của ai nấy giữ"
       outcomes:
         - weight: 1
-          text: "Bạn nhìn gốc cây lần cuối rồi bước đi. Có thể có hũ, có thể không, bạn chọn không biết."
+          text: "Bạn ngoái nhìn gốc cây lần cuối rồi bước đi. Có hũ hay không, bạn chọn không cần biết."
           effects: { happiness: 1 }
 
 - id: line_treasure_3
-  status: draft
+  status: reviewed
   scene: [day, village]
   title: "Nhát cuốc cuối cùng"
-  text: "Bạn và những người phụ giúp đào sâu xuống dưới rễ cây. Lưỡi cuốc chạm vào một vật cứng, nghe một tiếng keng khẽ. Mọi người ngừng tay, nín thở nhìn xuống hố."
+  text: "Bạn cùng mấy người phụ giúp đào sâu xuống dưới tầng rễ cây. Lưỡi cuốc bỗng chạm phải vật cứng, vang lên tiếng keng khẽ. Mọi người dừng tay, nín thở cúi xuống nhìn."
   when: "imprint.fortune_star && !in_prison && !in_service"
   planned: true
   once: true
@@ -855,15 +855,15 @@
       label: "Cẩn thận nạy nắp hũ lên"
       outcomes:
         - weight: 3
-          text: "Dưới lớp rơm mục là cả một hũ đầy tiền xưa và vài món đồ quý còn nguyên. Mọi người xôn xao. Bạn chia phần theo thỏa thuận, và phần của bạn đủ sống thoải mái nhiều năm."
+          text: "Dưới lớp rơm mục là cả hũ đầy tiền cổ và mấy món đồ quý còn nguyên vẹn. Xung quanh xôn xao; bạn chia phần đúng giao kèo, phần của bạn đủ sống dư dả nhiều năm."
           effects: { money: 1.5, happiness: 8, renown: 2 }
         - weight: 1
           bad: true
-          text: "Chiếc hũ vỡ từ lâu, của cải đã mục nát hoặc bị ai lấy mất. Bạn chỉ nhặt được ít đồng tiền cũ. Dẫu vậy, bạn bật cười: ít nhất giấc mơ cũng không dối."
+          text: "Chiếc hũ vỡ toang từ bao giờ, của cải mục nát hoặc đã bị ai khoắng mất. Bạn chỉ nhặt được ít đồng tiền cũ, dẫu vậy vẫn bật cười: ít ra giấc mơ không nói dối."
           effects: { money: 0.1, happiness: 2 }
     - id: share_all
-      label: "Chia hết cho người làng, giữ lại ít thôi"
+      label: "Chia cho người làng, giữ lại ít"
       outcomes:
         - weight: 1
-          text: "Bạn đem phần lớn chia cho những nhà khó quanh vùng, chỉ giữ chút ít. Người ta nhắc tên bạn trong lời khen mấy năm liền."
+          text: "Bạn đem phần lớn chia cho các nhà túng thiếu quanh vùng, chỉ giữ chút ít. Tiếng thơm của bạn được người ta nhắc mãi mấy năm liền."
           effects: { money: 0.4, renown: 8, relations: 6, happiness: 6 }

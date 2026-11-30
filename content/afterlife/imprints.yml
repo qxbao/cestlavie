@@ -80,32 +80,32 @@ imprints:
         when: "realm in ['hungry_ghosts', 'pretaloka']"
         steps:
           - id: forgotten_table
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, altar, famine]
             title: Mâm cúng bị bỏ quên
-            text: Trong góc tối của cõi ngạ quỷ có một mâm cúng còn nguyên, bát cơm vẫn bốc khói mỏng. Cả đám quỷ đói quanh đó chưa ai dám lại gần, vì nó là của một người đã khuất.
+            text: Góc tối cõi ngạ quỷ có mâm cúng còn nguyên, bát cơm vẫn nghi ngút khói mỏng. Đám quỷ đói quanh đấy chưa ai dám bén mảng, vì đó là phần của một người đã khuất.
             choices:
-              - { id: "look", label: "Lại gần xem mâm cúng", text: "Bạn bước tới. Bụng bạn quặn lên, nhưng bên chén cơm có đặt một tấm bài vị nhỏ.", next: "decide" }
-              - { id: "leave", label: "Quay đi, không nỡ lại gần", text: "Bạn nhắm mắt bỏ đi. Cơn đói vẫn gặm nhấm, nhưng lòng bạn còn yên.", effects: { essence: 1, memory: 1 } }
+              - { id: "look", label: "Lại gần xem mâm cúng", text: "Bạn bước tới, bụng quặn cồn cào; bên cạnh bát cơm có đặt một tấm bài vị nhỏ.", next: "decide" }
+              - { id: "leave", label: "Quay đi, không nỡ lại gần", text: "Bạn nhắm mắt quay gót. Cơn đói vẫn cào xé ruột gan, nhưng ngực bạn bình yên.", effects: { essence: 1, memory: 1 } }
           - id: decide
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, altar]
             title: Phần của ai
-            text: Mâm cơm chỉ đủ cho một người ăn, mà quanh bạn có hàng chục đôi mắt trũng sâu đang nhìn. Người ngồi cạnh bạn đã chẳng được ăn từ rất lâu.
+            text: Mâm cơm chỉ đủ một người ăn, mà hàng chục đôi mắt hốc hác đang dán chặt vào đó. Kẻ ngồi cạnh bạn chắc đã nhịn đói từ lâu lắm rồi.
             choices:
-              - { id: "share", label: "Chia cơm cho mọi người", text: "Bạn bẻ cơm ra từng nắm nhỏ, chuyền đi khắp lượt. Chẳng ai no, nhưng chẳng ai còn nhìn bạn bằng ánh mắt thù hằn.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, next: "afterglow" }
-              - { id: "eat", label: "Ăn một mình cho thỏa cơn đói", text: "Bạn ăn ngấu nghiến. Cơm vào miệng mà chẳng thấy vị gì, chỉ nghe tiếng nuốt nước bọt quanh mình.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
+              - { id: "share", label: "Chia cơm cho mọi người", text: "Bạn vắt cơm thành từng nắm nhỏ, chia đi khắp lượt. Chẳng ai no bụng, nhưng ánh mắt gườm gườm quanh bạn đã dịu xuống.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, next: "afterglow" }
+              - { id: "eat", label: "Vơ lấy ăn một mình", text: "Bạn vục mặt ăn ngấu nghiến. Cơm vào miệng nhạt thếch chẳng ra vị gì, chỉ nghe tiếng nuốt nước bọt rào rạo xung quanh.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
           - id: afterglow
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, hearth]
             title: Hơi ấm sau bữa cơm
-            text: Khi bát cơm đã cạn, tấm bài vị khẽ sáng lên. Một giọng nói xa xăm cảm ơn bạn đã thay người ấy cho những kẻ đói ăn.
+            text: Bát cơm vừa cạn, tấm bài vị khẽ tỏa sáng. Một giọng nói xa xăm vọng lại, cảm ơn bạn đã thay họ bố thí cho đám linh hồn đói khát.
             choices:
-              - { id: "bow", label: "Cúi đầu đáp lễ", text: "Bạn chắp tay, lòng nhẹ đi một chút. Cơn đói vẫn còn đó, nhưng giờ bạn biết nó có thể chia sẻ.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 1 } }
-              - { id: "keep", label: "Giữ lại tấm bài vị làm kỷ niệm", text: "Bạn nâng niu tấm gỗ nhỏ trong lòng bàn tay, cho tới khi nó tan vào hư không.", effects: { memory: 3 } }
+              - { id: "bow", label: "Cúi đầu đáp lễ", text: "Bạn chắp tay cúi đầu. Cơn đói vẫn âm ỉ, nhưng giờ bạn biết nó có thể san sẻ cho nhau.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 1 } }
+              - { id: "keep", label: "Giữ tấm bài vị làm kỷ niệm", text: "Bạn ấp tấm gỗ nhỏ trong lòng bàn tay, cho tới khi nó tan biến vào hư không.", effects: { memory: 3 } }
     lives: 2
     start: { money: -1, happiness: -8 }
   - id: asura_fury
