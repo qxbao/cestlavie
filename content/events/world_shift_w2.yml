@@ -12,7 +12,7 @@
   text: "Máy móc biết suy luận đang thay người làm việc văn phòng nhanh hơn mọi dự đoán. Các công đoàn xin một đạo luật buộc hãng nào thay người bằng máy phải đóng thuế cho người mất việc."
   when: 'office.top && office.track == "politics" && (world_now.machine_upheaval || world_ahead.machine_upheaval) && !in_prison && year >= 2026'
   scene: [city, modern, desk]
-  weight: 5
+  weight: 30
   once: true
   choices:
     - id: law
@@ -41,7 +41,7 @@
   text: "Máy móc làm ra của cải nhiều hơn bao giờ hết. Một nhóm kinh tế gia đề xuất chia một phần lợi nhuận ấy cho mọi người dân, đều tay mỗi tháng."
   when: 'office.top && office.track == "politics" && !world_now.machine_abundance && !world_ahead.machine_abundance && !in_prison && year >= 2040 && year <= 2068'
   scene: [city, modern, ledger]
-  weight: 5
+  weight: 30
   once: true
   choices:
     - id: share
@@ -68,7 +68,7 @@
   text: "Các viện nghiên cứu y học trong nước xin một quỹ lớn, đủ để giữ chân những nhà khoa học giỏi nhất đang định ra nước ngoài."
   when: 'office.top && office.track == "politics" && !world_now.medical_breakthrough && !world_ahead.medical_breakthrough && !in_prison && year >= 2030 && year <= 2063'
   scene: [city, modern, desk]
-  weight: 4
+  weight: 30
   once: true
   choices:
     - id: fund
@@ -95,7 +95,7 @@
   text: "Các bác sĩ cảnh báo vi khuẩn đang nhờn thuốc vì kháng sinh bị trộn vào thức ăn gia súc. Cấm hẳn thì người chăn nuôi điêu đứng."
   when: 'office.top && office.track == "politics" && (world_now.antibiotic_crisis || world_ahead.antibiotic_crisis) && !in_prison && year >= 2026'
   scene: [village, modern, desk]
-  weight: 5
+  weight: 30
   once: true
   choices:
     - id: ban
@@ -124,7 +124,7 @@
   text: "Khủng hoảng đã nổ ra. Mỗi sáng lại có thêm một ngân hàng đóng cửa, người gửi tiền xếp hàng dài từ lúc trời chưa sáng."
   when: 'office.top && office.track == "politics" && world_now.financial_crash && !in_prison && year >= 2026'
   scene: [city, modern, ledger]
-  weight: 6
+  weight: 30
   once: true
   choices:
     - id: guarantee
@@ -153,7 +153,7 @@
   text: "Ba mùa liền không có mưa. Các tỉnh khô hạn gửi về những bức điện khẩn, người đói bắt đầu kéo về thành phố."
   when: 'office.top && office.track == "politics" && world_now.great_drought && !in_prison && year >= 2026'
   scene: [village, modern, famine]
-  weight: 6
+  weight: 30
   once: true
   choices:
     - id: import
@@ -182,7 +182,7 @@
   text: "Bạn đã ba lần trình phương án phòng dịch, cả ba lần bị gạt đi vì tốn kém. Các chuyên gia vẫn nói một chủng vi-rút lạ sắp đến."
   when: 'office.track == "politics" && office.rank >= 5 && !office.top && world_ahead.new_pandemic && !world_now.new_pandemic && !in_prison && year >= 2026'
   scene: [city, modern, desk]
-  weight: 5
+  weight: 30
   once: true
   choices:
     - id: alone
@@ -209,7 +209,7 @@
   text: "Cấp dưới mang tới một bản báo cáo: mấy ngân hàng lớn đang giấu những khoản nợ xấu khổng lồ. Công bố nó thì thị trường chao đảo, mà giấu đi thì vỡ to hơn về sau."
   when: 'office.track == "politics" && office.rank >= 5 && !office.top && world_ahead.financial_crash && !world_now.financial_crash && !in_prison && year >= 2026'
   scene: [city, modern, ledger]
-  weight: 5
+  weight: 30
   once: true
   choices:
     - id: publish
@@ -237,7 +237,7 @@
   text: "Dự án đê biển nằm trên bàn đã nhiều năm, chưa ai dám ký. Nước mặn năm nay đã vào tới những cánh đồng chưa từng bị nhiễm mặn."
   when: 'office.track == "politics" && office.rank >= 5 && !office.top && (world_now.rising_seas || world_ahead.rising_seas) && !in_prison && year >= 2026'
   scene: [village, modern, flood]
-  weight: 5
+  weight: 30
   once: true
   choices:
     - id: push
@@ -269,7 +269,7 @@
   when: 'world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
   pursuits: [spy]
   scene: [city, modern, envelope, night]
-  weight: 5
+  weight: 12
   once: true
   choices:
     - id: leak
@@ -300,7 +300,7 @@
   when: 'territory in ["usa", "uk", "france", "china", "russia", "japan", "korea_north", "korea_south"] && !world_now.great_power_standoff && !world_ahead.great_power_standoff && !in_prison && year >= 2026 && year <= 2048'
   pursuits: [spy]
   scene: [city, modern, envelope, night]
-  weight: 4
+  weight: 12
   once: true
   choices:
     - id: plant
@@ -330,7 +330,7 @@
   text: "Một kế toán ngân hàng hẹn gặp bạn ở quán cà phê vắng, đưa cho bạn một ổ cứng: sổ sách thật của ba ngân hàng lớn, khác hẳn những gì họ công bố."
   when: 'occupation == "reporter" && occupation_years >= 4 && world_ahead.financial_crash && !world_now.financial_crash && !in_prison && year >= 2026'
   scene: [city, modern, desk]
-  weight: 5
+  weight: 12
   once: true
   choices:
     - id: publish
@@ -360,7 +360,7 @@
   text: "Một người lính giải ngũ kể với bạn rằng vụ đụng độ ở biên giới tuần trước là do chính phe mình dựng lên. Chiến tranh chưa nổ ra, nhưng ai cũng nói về nó."
   when: 'occupation == "reporter" && occupation_years >= 4 && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
   scene: [city, modern, desk, night]
-  weight: 5
+  weight: 12
   once: true
   choices:
     - id: publish
@@ -389,7 +389,7 @@
   text: "Cấp trên muốn bạn đẩy thật nhiều khoản vay mua nhà, không cần hỏi người vay có trả nổi không. Tiền thưởng cuối năm sẽ gấp mười lương."
   when: 'occupation == "finance_officer" && occupation_years >= 5 && territory in ["usa", "uk", "france", "china", "vietnam_north", "vietnam_south", "japan", "korea_south"] && !world_now.financial_crash && !world_ahead.financial_crash && !in_prison && year >= 2026 && year <= 2035'
   scene: [city, modern, ledger]
-  weight: 4
+  weight: 12
   once: true
   choices:
     - id: push
@@ -421,7 +421,7 @@
   text: "Các kỹ sư của tập đoàn trình bạn bản vẽ một chuỗi nhà máy lọc nước biển và hồ chứa ngầm. Nếu hạn lớn đến, chúng sẽ là nguồn nước của cả vùng."
   when: 'biz_scale >= 40 && age >= 30 && !state_jobs && world_ahead.great_drought && !world_now.great_drought && !in_prison && year >= 2026'
   scene: [city, modern, ledger]
-  weight: 5
+  weight: 12
   once: true
   choices:
     - id: build
@@ -448,7 +448,7 @@
   text: "Dịch đang lan, cả nước thiếu khẩu trang, máy thở và vắc-xin. Các nhà máy của tập đoàn bạn có thể chuyển sang làm những thứ ấy trong vài tuần, nhưng sẽ lỗ nặng."
   when: 'biz_scale >= 40 && age >= 30 && world_now.new_pandemic && !in_prison && year >= 2026'
   scene: [city, modern, ledger]
-  weight: 5
+  weight: 12
   once: true
   choices:
     - id: convert
@@ -477,7 +477,7 @@
   text: "Bạn là người cả nước biết mặt. Những người mẹ có con ngoài mặt trận xin bạn đứng ra kêu gọi một cuộc bãi công toàn quốc cho tới khi chiến tranh dừng lại."
   when: 'renown >= 70 && age >= 25 && world_now.regional_war && !in_prison && year >= 2026'
   scene: [city, modern]
-  weight: 4
+  weight: 12
   once: true
   choices:
     - id: call
@@ -506,7 +506,7 @@
   text: "Chiến sự vẫn chưa dứt. Bạn nghĩ tới việc dẫn một đoàn người tu hành đi bộ qua vùng biên, tay không, chỉ mang theo chuông mõ."
   when: 'faith == "buddhist" && devotion >= 85 && age >= 30 && world_now.regional_war && !in_prison && year >= 2026'
   scene: [village, modern, altar]
-  weight: 4
+  weight: 12
   once: true
   choices:
     - id: walk
@@ -533,7 +533,7 @@
   text: "Bạn đếm được, chỉ riêng bệnh viện mình, mỗi tháng có hàng nghìn đơn kháng sinh không cần thiết. Vi khuẩn nhờn thuốc đang lan từ khoa này sang khoa khác."
   when: 'occupation == "physician" && occupation_years >= 8 && (world_now.antibiotic_crisis || world_ahead.antibiotic_crisis) && !in_prison && year >= 2026'
   scene: [city, modern, desk]
-  weight: 4
+  weight: 12
   once: true
   choices:
     - id: campaign
@@ -555,3 +555,86 @@
         - weight: 1
           text: "Khoa của bạn kê đơn cẩn thận hơn hẳn. Bên ngoài, mọi thứ vẫn như cũ."
           effects: { happiness: 1 }
+
+# --- Heads of the army: the army in a disaster ----------------------------------------------------------------------------
+
+- id: ws_general_quarantine
+  status: draft
+  title: "Quân đội giữ trạm"
+  text: "Dịch đang lan nhanh hơn sức chính quyền dân sự. Chính phủ hỏi bạn: quân đội có thể dựng trạm kiểm dịch, chở thuốc men và lương thực tới từng khu bị phong tỏa không?"
+  when: 'office.top && office.track == "army" && world_now.new_pandemic && !in_prison && year >= 2026'
+  scene: [city, modern, rifle]
+  weight: 30
+  once: true
+  choices:
+    - id: deploy
+      label: "Điều quân đi khắp nước"
+      outcomes:
+        - weight: 2
+          text: "Lính dựng trạm ở mọi cửa ngõ, xe quân sự chở gạo và thuốc tới từng con hẻm. Chỉ vài tháng sau, số ca mới về không."
+          effects: { power: 2, renown: 4, health: -1 }
+          world: { avert: new_pandemic }
+        - weight: 1
+          bad: true
+          text: "Dịch lan ngay trong doanh trại. Cả một sư đoàn phải cách ly, và các trạm kiểm dịch bỏ trống."
+          effects: { power: -3, health: -2 }
+    - id: barracks
+      label: "Giữ quân trong doanh trại, việc ấy là của dân sự"
+      outcomes:
+        - weight: 1
+          text: "Quân đội đứng ngoài. Các bệnh viện dân sự xoay xở một mình."
+          effects: {}
+
+- id: ws_general_relief
+  status: draft
+  title: "Đoàn xe cứu đói"
+  text: "Hạn lớn đã bước sang năm thứ hai. Ở các tỉnh khô cháy, kho lương bị cướp, đường sá không còn ai giữ. Chỉ quân đội còn đủ xe và người."
+  when: 'office.top && office.track == "army" && world_now.great_drought && !in_prison && year >= 2026'
+  scene: [village, modern, famine, rifle]
+  weight: 30
+  once: true
+  choices:
+    - id: convoy
+      label: "Mở kho quân lương, điều xe chở nước và gạo"
+      outcomes:
+        - weight: 2
+          text: "Những đoàn xe nhà binh chở nước và gạo lăn bánh ngày đêm. Đói không còn lan, và mùa mưa năm sau đến đúng hẹn."
+          effects: { power: 1, renown: 5 }
+          world: { avert: great_drought }
+        - weight: 1
+          bad: true
+          text: "Đoàn xe bị cướp giữa đường, lính và dân đối đầu nhau. Tiếng súng nổ ở một ngôi làng đói."
+          effects: { power: -3, heat: 4, happiness: -3 }
+    - id: guard
+      label: "Chỉ canh giữ kho lương ở thành phố"
+      outcomes:
+        - weight: 1
+          text: "Thành phố yên ổn. Ở nông thôn, người đói tự tìm đường sống."
+          effects: { power: 1, happiness: -1 }
+
+- id: ws_general_dikes
+  status: draft
+  title: "Lính công binh ra biển"
+  text: "Nước mặn lấn vào đồng bằng mỗi năm một sâu. Các kỹ sư dân sự thiếu người, thiếu máy, còn các đơn vị công binh của bạn đang ngồi không trong doanh trại."
+  when: 'office.top && office.track == "army" && (world_now.rising_seas || world_ahead.rising_seas) && !in_prison && year >= 2026'
+  scene: [village, modern, flood]
+  weight: 30
+  once: true
+  choices:
+    - id: build
+      label: "Đưa cả binh đoàn công binh ra đắp đê"
+      outcomes:
+        - weight: 2
+          text: "Hàng nghìn người lính đắp đê suốt mấy mùa khô. Con đê mới giữ được ruộng đồng phía sau, và người ta gọi nó bằng tên đơn vị đã đắp nên."
+          effects: { power: 1, renown: 4, health: -1 }
+          world: { avert: rising_seas }
+        - weight: 1
+          bad: true
+          text: "Đê đắp vội, không theo thiết kế. Trận triều cường đầu tiên đã xé toạc nhiều đoạn."
+          effects: { power: -3, happiness: -2 }
+    - id: no
+      label: "Quân đội lo việc quân đội"
+      outcomes:
+        - weight: 1
+          text: "Các đơn vị công binh tiếp tục tập luyện trong doanh trại."
+          effects: {}
