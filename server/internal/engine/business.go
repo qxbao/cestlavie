@@ -720,6 +720,15 @@ func (l *Life) sellBusinessesLeftBehind(entry *Entry) {
 	}
 }
 
+// bizScale is the Scale of the largest business held (0 without one).
+func (l *Life) bizScale() float64 {
+	top := 0.0
+	for i := range l.investment.businesses {
+		top = max(top, l.investment.businesses[i].Scale)
+	}
+	return top
+}
+
 // bizMedian is the median income of the market a business works in this year.
 func (l *Life) bizMedian(b *ownedBusiness) float64 {
 	if b.terr == nil || b.terr == l.terr {

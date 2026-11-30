@@ -211,6 +211,9 @@ def cmd_adv(st, n):
         p = pending_of(life, years)
         if p and not any(y.get("decision") for y in years):
             print_decision(p, ">>> PENDING")
+        if p and p.get("eventId") == "gate":  # the cost and the place of each rebirth, as the web shows under it
+            for o in (life.get("gate") or {}).get("options") or []:
+                print(f"      gate {o.get('id')}: {o.get('costText', '')}")
         if p or not years or life.get("stage") not in ("life", "afterlife"):
             print("stage:", life.get("stage"), "| status:", life.get("status"))
             return life, p

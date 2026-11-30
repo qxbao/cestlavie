@@ -781,7 +781,7 @@ func (l *Life) envAt(year int) content.Env {
 	}
 	env := content.Env{
 		Imprint: l.imprintFx.held,
-		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses,
+		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses, BizScale: l.bizScale(),
 		Age: year - l.birthYear, Year: year,
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,

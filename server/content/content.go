@@ -55,8 +55,11 @@ func StatRange(s string) (lo, hi int) {
 
 // Env is the environment condition expressions are evaluated in.
 type Env struct {
-	Assets          map[string]bool `expr:"assets"`
-	Businesses      map[string]bool `expr:"businesses"`
+	Assets     map[string]bool `expr:"assets"`
+	Businesses map[string]bool `expr:"businesses"`
+	// BizScale is the Scale of the largest business the Life holds (0 without one): 12 a leading firm, 40 a group,
+	// 200 a multinational (investment.yml business_rules.stages).
+	BizScale        float64         `expr:"biz_scale"`
 	Age             int             `expr:"age"`
 	Year            int             `expr:"year"`
 	Health          int             `expr:"health"`
