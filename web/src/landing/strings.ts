@@ -1,7 +1,7 @@
 /** Player-facing Vietnamese text of the landing page (docs/ui-design.md §7). Game terms come from i18n.ts. */
 export const landingText = {
   title: "c'est la vie",
-  premise: "Bạn sống hết một Kiếp. Sang Kiếp sau, có những chuyện vẫn còn theo bạn.",
+  premise: "Từ kiếp này tới kiếp sau, có những lựa chọn sẽ mãi theo bạn.",
   start: "Bắt đầu",
   starting: "Đang đầu thai…",
   heroLabel: "Một vòng Luân hồi. Cảnh làng quê chuyển từ ban ngày sang đêm, qua cõi âm rồi đến bình minh, khi một đứa trẻ chào đời.",

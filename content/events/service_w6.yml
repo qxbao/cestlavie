@@ -19,11 +19,11 @@
 # --- Call-up cards -------------------------------------------------------------------------------------------
 
 - id: service_w6_callup_fr_pre
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi đi lính"
-  text: "Năm nay đến lượt lớp của bạn. Thanh niên trong vùng tụ về tòa thị chính để khám sức khỏe, rồi nhận giấy gọi vào trung đoàn. Thời hạn lúc dài lúc ngắn tùy từng đạo luật, từ hai đến năm năm, và có nơi còn bốc thăm xem ai phải đi."
+  text: "Năm nay đến lượt lớp của bạn. Thanh niên trong vùng tụ về tòa thị chính khám sức khỏe, rồi nhận giấy gọi vào trung đoàn. Thời hạn lúc dài lúc ngắn tùy từng đạo luật, từ hai đến năm năm; có nơi còn bốc thăm xem ai phải đi."
   when: 'polity == "french_third_republic" && year >= 1872 && year <= 1913 && sex == "male" && age >= 20 && age <= 22 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 10
@@ -57,18 +57,18 @@
       label: "Tìm cách né giấy gọi"
       outcomes:
         - weight: 2
-          text: "Bạn nhờ người quen lo một tờ giấy chứng nhận bệnh, thoát đợt gọi. Nhưng từ đó lúc nào cũng nơm nớp sợ bị lật lại."
+          text: "Bạn nhờ người quen chạy một tờ giấy chứng bệnh để thoát đợt gọi, nhưng từ đó lúc nào cũng nơm nớp sợ bị soi lại."
           effects: { heat: 8, money: -0.1, happiness: -1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Tờ giấy chứng nhận bệnh bị lật tẩy. Bạn bị coi là kẻ trốn nghĩa vụ và bị đưa ra tòa."
+          text: "Tờ giấy chứng bệnh bị lật tẩy. Bạn bị khép tội trốn nghĩa vụ và giải ra tòa."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_w6_callup_fr_inter
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi đi lính"
@@ -106,18 +106,18 @@
       label: "Tìm cách né giấy gọi"
       outcomes:
         - weight: 2
-          text: "Bạn nhờ người quen lo một tờ giấy chứng nhận bệnh, thoát đợt gọi. Nhưng từ đó lúc nào cũng nơm nớp sợ bị lật lại."
+          text: "Bạn nhờ người quen chạy một tờ giấy chứng bệnh để thoát đợt gọi, nhưng từ đó lúc nào cũng nơm nớp sợ bị soi lại."
           effects: { heat: 8, money: -0.1, happiness: -1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Tờ giấy chứng nhận bệnh bị lật tẩy. Bạn bị coi là kẻ trốn nghĩa vụ và bị đưa ra tòa."
+          text: "Tờ giấy chứng bệnh bị lật tẩy. Bạn bị khép tội trốn nghĩa vụ và giải ra tòa."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_w6_callup_fr_post
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi đi lính"
@@ -170,18 +170,18 @@
       label: "Tìm cách né giấy gọi"
       outcomes:
         - weight: 2
-          text: "Bạn nhờ thầy thuốc quen cấp cho tờ giấy chứng nhận bệnh để được miễn. Thoát đợt gọi, nhưng nỗi lo bị kiểm tra lại vẫn bám riết."
+          text: "Bạn nhờ thầy thuốc quen cấp cho tờ giấy chứng bệnh để được miễn. Thoát đợt gọi, nhưng nỗi lo bị kiểm tra lại vẫn bám riết."
           effects: { heat: 8, money: -0.1, happiness: -1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Tờ giấy chứng nhận bệnh bị kiểm tra và lộ là đồ giả. Bạn bị đưa ra tòa vì tội trốn nghĩa vụ."
+          text: "Tờ giấy chứng bệnh bị kiểm tra, lộ là đồ giả. Bạn bị giải ra tòa vì tội trốn nghĩa vụ."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_w6_callup_fr_late
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi đi lính"
@@ -233,18 +233,18 @@
       label: "Tìm cách né giấy gọi"
       outcomes:
         - weight: 2
-          text: "Bạn nhờ thầy thuốc quen cấp cho tờ giấy chứng nhận bệnh để được miễn. Thoát đợt gọi, nhưng nỗi lo bị kiểm tra lại vẫn bám riết."
+          text: "Bạn nhờ thầy thuốc quen cấp cho tờ giấy chứng bệnh để được miễn. Thoát đợt gọi, nhưng nỗi lo bị kiểm tra lại vẫn bám riết."
           effects: { heat: 8, money: -0.1, happiness: -1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Tờ giấy chứng nhận bệnh bị kiểm tra và lộ là đồ giả. Bạn bị đưa ra tòa vì tội trốn nghĩa vụ."
+          text: "Tờ giấy chứng bệnh bị kiểm tra, lộ là đồ giả. Bạn bị giải ra tòa vì tội trốn nghĩa vụ."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_w6_callup_ru_early
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Bốc thăm nhập ngũ"
@@ -258,7 +258,7 @@
       label: "Trình diện đúng hẹn"
       outcomes:
         - weight: 1
-          text: "Bạn bốc phải thăm xấu, bị cạo trọc đầu rồi nhận bộ quân phục thô nặng. Năm tháng quân ngũ nhìn mãi không thấy hết."
+          text: "Bạn bốc phải thăm đi lính, bị cạo trọc đầu rồi nhận bộ quân phục thô nặng. Quãng đời quân ngũ phía trước dài dằng dặc."
           effects: { happiness: -2, health: 1 }
           skills: { combat: 1 }
           employment: dismiss
@@ -282,7 +282,7 @@
       label: "Chạy chọt để khỏi bị bắt đi lính"
       outcomes:
         - weight: 2
-          text: "Bạn chi một khoản cho viên thư lại, tên bạn rớt khỏi danh sách đợt này. Nhưng nỗi lo bị kiểm tra lại vẫn bám riết."
+          text: "Bạn lót tay viên thư lại để tên mình rớt khỏi danh sách đợt này, nhưng nỗi lo bị kiểm tra lại vẫn bám riết."
           effects: { heat: 8, money: -0.1, happiness: -1 }
           deeds: [fraud]
         - weight: 1
@@ -293,7 +293,7 @@
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_w6_callup_ru_late
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Bốc thăm nhập ngũ"
@@ -331,7 +331,7 @@
       label: "Chạy chọt để khỏi bị bắt đi lính"
       outcomes:
         - weight: 2
-          text: "Bạn chi một khoản cho viên thư lại, tên bạn rớt khỏi danh sách đợt này. Nhưng nỗi lo bị kiểm tra lại vẫn bám riết."
+          text: "Bạn lót tay viên thư lại để tên mình rớt khỏi danh sách đợt này, nhưng nỗi lo bị kiểm tra lại vẫn bám riết."
           effects: { heat: 8, money: -0.1, happiness: -1 }
           deeds: [fraud]
         - weight: 1
@@ -342,7 +342,7 @@
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_w6_callup_uk_ww1
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi theo luật quân dịch"
@@ -380,7 +380,7 @@
       label: "Trình hội đồng phản đối chiến tranh vì lương tâm"
       outcomes:
         - weight: 2
-          text: "Hội đồng nghe bạn trình bày rồi miễn cho bạn cầm súng. Bạn được điều đi làm việc dân sự phục vụ chiến tranh, và bị nhiều người nhìn bằng con mắt khinh."
+          text: "Hội đồng nghe bạn trình bày rồi miễn cho bạn cầm súng. Bạn được điều đi làm việc dân sự phục vụ thời chiến; nhiều người ngoài phố nhìn bạn bằng con mắt khinh."
           effects: { relations: 1, renown: -1, money: -0.05 }
           deeds: [service]
         - weight: 1
@@ -405,7 +405,7 @@
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_w6_callup_usa_ww1
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Thư gọi nhập ngũ"
@@ -468,7 +468,7 @@
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_w6_callup_usa_civil
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Lệnh gọi quân dịch"
@@ -482,7 +482,7 @@
       label: "Trình diện đúng hẹn"
       outcomes:
         - weight: 1
-          text: "Bạn lên đường theo lệnh gọi, nhận bộ quân phục và khẩu súng cũ kỹ. Ba năm quân ngũ bắt đầu, và chẳng ai hẹn được ngày chiến tranh kết thúc."
+          text: "Bạn lên đường theo lệnh gọi, nhận bộ quân phục và khẩu súng cũ kỹ. Ba năm quân ngũ bắt đầu; chẳng ai hẹn được ngày chiến tranh kết thúc."
           effects: { happiness: -2, health: 1 }
           skills: { combat: 1 }
           employment: dismiss
@@ -519,11 +519,11 @@
 # --- Front cards ---------------------------------------------------------------------------------------------
 
 - id: service_w6_front_ww1_fr
-  status: draft
+  status: reviewed
   heavy: [violence]
   sensitive: true
   title: "Chiến hào năm ấy"
-  text: "Đơn vị bạn được đưa ra tuyến đầu ở phía đông bắc nước Pháp. Chiến hào ngập bùn, pháo nổ suốt đêm, và lệnh xung phong có thể đến bất cứ lúc nào."
+  text: "Đơn vị bạn được đưa ra tuyến đầu ở phía đông bắc nước Pháp. Chiến hào ngập bùn, pháo nổ suốt đêm; lệnh xung phong có thể đến bất cứ lúc nào."
   when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && polity == "french_third_republic" && year >= 1914 && year <= 1918'
   scene: [rifle, fire, night]
   weight: 6
@@ -546,7 +546,7 @@
       label: "Giữ chiến hào, ở lại bên đồng đội"
       outcomes:
         - weight: 3
-          text: "Bạn thay phiên đào lại chiến hào bị pháo san phẳng, chia từng mẩu bánh mì khô cho người bên cạnh. Qua đợt này, tình đồng đội trong đội bạn hằn sâu hơn mọi lời thề."
+          text: "Bạn thay phiên đào lại chiến hào bị pháo san phẳng, chia từng mẩu bánh mì khô cho người bên cạnh. Qua đợt này, tình đồng đội càng thêm bền chặt."
           effects: { health: -2, renown: 1, relations: 2 }
           skills: { craft: 1 }
           deeds: [service]
@@ -558,11 +558,11 @@
           facts: { set: [war_veteran] }
 
 - id: service_w6_front_ww1_uk
-  status: draft
+  status: reviewed
   heavy: [violence]
   sensitive: true
   title: "Chiến hào Flandres"
-  text: "Đơn vị bạn được đưa sang bên kia eo biển, tiến về chiến hào ở vùng Flandres. Đất sình nhão, chuột nhiều hơn người, và đêm nào cũng nghe tiếng pháo vọng lại."
+  text: "Đơn vị bạn được đưa sang bên kia eo biển, tiến về chiến hào ở vùng Flandres. Đất sình nhão, chuột nhiều hơn người; đêm nào cũng nghe tiếng pháo vọng lại."
   when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && polity == "uk_gb_ireland" && year >= 1915 && year <= 1918'
   scene: [rifle, fire, rain]
   weight: 6
@@ -597,11 +597,11 @@
           facts: { set: [war_veteran] }
 
 - id: service_w6_front_ww1_ru
-  status: draft
+  status: reviewed
   heavy: [violence]
   sensitive: true
   title: "Mặt trận phía Tây"
-  text: "Trung đoàn của bạn được điều ra mặt trận phía Tây. Đạn pháo hụt, giày rách, nhưng lệnh tiến vẫn không đổi, và quân ngũ kéo dài hơn mọi lời hứa lúc ra đi."
+  text: "Trung đoàn của bạn bị điều ra mặt trận phía Tây. Đạn pháo hụt, giày rách mà lệnh tiến vẫn không đổi; ngày về xa hơn mọi lời hứa lúc ra đi."
   when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && (polity == "russian_empire" || (polity == "revolution" && year == 1917)) && year >= 1914 && year <= 1917'
   scene: [rifle, fire, snow]
   weight: 6
@@ -617,7 +617,7 @@
           facts: { set: [war_veteran] }
         - weight: 2
           bad: true
-          text: "Bạn trúng đạn trong một trận đánh giữa tuyết lạnh, được khiêng về tuyến sau. Vết thương lâu lành, và bệnh xá nào cũng quá tải."
+          text: "Bạn trúng đạn trong một trận đánh giữa tuyết lạnh, được khiêng về tuyến sau. Vết thương lâu lành mà bệnh xá nào cũng quá tải."
           effects: { health: -10, happiness: -4 }
           facts: { set: [war_veteran] }
     - id: stay
@@ -636,11 +636,11 @@
           facts: { set: [war_veteran] }
 
 - id: service_w6_front_ww1_us
-  status: draft
+  status: reviewed
   heavy: [violence]
   sensitive: true
   title: "Sang bên kia đại dương"
-  text: "Đơn vị bạn xuống tàu vượt Đại Tây Dương, rồi tiến ra tuyến đầu ở Pháp. Chiến hào, mùi khói độc và những bước chân chậm chạp theo lệnh là những gì bạn làm quen nhanh nhất."
+  text: "Đơn vị bạn xuống tàu vượt Đại Tây Dương, rồi tiến ra tuyến đầu ở Pháp. Bạn làm quen rất nhanh với chiến hào, mùi khói độc và những bước hành quân nặng nhọc theo lệnh."
   when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && territory == "usa" && year >= 1917 && year <= 1918'
   scene: [rifle, fire, fog]
   weight: 6
@@ -675,7 +675,7 @@
           facts: { set: [war_veteran] }
 
 - id: service_w6_front_indochina
-  status: draft
+  status: reviewed
   heavy: [violence]
   sensitive: true
   title: "Sang Đông Dương"
@@ -714,7 +714,7 @@
           facts: { set: [war_veteran] }
 
 - id: service_w6_front_algeria
-  status: draft
+  status: reviewed
   heavy: [violence]
   sensitive: true
   title: "Sang Algérie"
@@ -727,7 +727,7 @@
       label: "Đi tuần tra theo lệnh"
       outcomes:
         - weight: 3
-          text: "Bạn đi tuần dọc các con đường đồi sỏi, canh gác ở các làng xa. Cuộc chiến này không có chiến tuyến rõ ràng, và bạn học cách đề phòng mọi bóng người."
+          text: "Bạn đi tuần dọc các con đường đồi sỏi, canh gác ở các làng xa. Cuộc chiến này không có chiến tuyến rõ ràng; bạn học cách đề phòng mọi bóng người."
           effects: { health: -2, renown: 1, happiness: -3 }
           skills: { combat: 2 }
           deeds: [service]
@@ -755,7 +755,7 @@
 # --- In-service cards (all read facts.in_service) ------------------------------------------------------------
 
 - id: service_w6_fr_chambree
-  status: draft
+  status: reviewed
   title: "Căn phòng tập thể"
   text: "Cả trung đội ngủ chung một căn phòng dài, giường sắt xếp thẳng hàng. Có người ngáy, có người nói mớ, có người lén đọc thư dưới chăn."
   when: 'facts.in_service && polity in ["french_third_republic", "french_provisional_govt", "french_fourth_republic", "french_fifth_republic"]'
@@ -782,7 +782,7 @@
           effects: { happiness: 1 }
 
 - id: service_w6_fr_quille
-  status: draft
+  status: reviewed
   title: "Đếm ngược tới ngày giải ngũ"
   text: "Những người lính sắp hết hạn đã vạch phấn trên cánh cửa tủ, mỗi ngày một vạch. Ai cũng nhắc ngày ra quân bằng một chữ lóng, như thể gọi tên nó thì nó sẽ đến nhanh hơn."
   when: 'facts.in_service && polity in ["french_third_republic", "french_provisional_govt", "french_fourth_republic", "french_fifth_republic"]'
@@ -793,7 +793,7 @@
       label: "Vạch phấn đếm ngày như mọi người"
       outcomes:
         - weight: 1
-          text: "Bạn nhẩm đếm từng ngày cùng cả đội, rồi cười phá lên khi thấy số vạch còn lại quá ngắn. Cảm giác ngày ra quân gần kề làm ai nấy nhẹ lòng hẳn."
+          text: "Bạn nhẩm đếm từng ngày cùng cả đội, rồi cười phá lên khi thấy số vạch còn lại ngắn tũn. Ngày ra quân gần kề làm ai nấy nhẹ hẳn lòng."
           effects: { happiness: 2, relations: 1 }
     - id: calm
       label: "Làm việc cho xong, không đếm"
@@ -808,7 +808,7 @@
           effects: { happiness: -1 }
 
 - id: service_w6_fr_medical
-  status: draft
+  status: reviewed
   title: "Khám sức khỏe ở trung đoàn"
   text: "Vừa tới đơn vị, bạn bị dồn vào hàng dài khám sức khỏe. Thầy thuốc quân y chỉ liếc qua rồi đóng dấu, nhưng ai cũng nhớ lần khám ở hội đồng quận trước khi nhận giấy gọi."
   when: 'facts.in_service && polity in ["french_third_republic", "french_provisional_govt", "french_fourth_republic", "french_fifth_republic"]'
@@ -837,7 +837,7 @@
           effects: { health: -3, renown: -1 }
 
 - id: service_w6_fr_permission
-  status: draft
+  status: reviewed
   title: "Giấy nghỉ phép cuối tuần"
   text: "Đến kỳ nghỉ phép, bạn có hai ngày về nhà. Chuyến tàu đêm nghẹt lính, ai cũng xách theo túi đồ giặt mang về."
   when: 'facts.in_service && polity in ["french_third_republic", "french_provisional_govt", "french_fourth_republic", "french_fifth_republic"]'
@@ -866,7 +866,7 @@
           effects: { happiness: -1, health: -1, renown: -1 }
 
 - id: service_w6_ru_barracks
-  status: draft
+  status: reviewed
   title: "Doanh trại thời Sa hoàng"
   text: "Cả đại đội ngủ chung trong một căn nhà gỗ dài. Bữa ăn là súp bắp cải và cháo kiều mạch, còn viên hạ sĩ quan thì cứ lặp đi lặp lại những điều lệnh cũ."
   when: 'facts.in_service && polity in ["russian_empire", "revolution"]'
@@ -896,7 +896,7 @@
           effects: { knowledge: 1 }
 
 - id: service_w6_ru_letter
-  status: draft
+  status: reviewed
   title: "Người viết thư hộ"
   text: "Trong đơn vị, nhiều người không biết chữ. Thư nhà tới thì phải nhờ người đọc, thư gửi đi thì phải nhờ người viết."
   when: 'facts.in_service && polity in ["russian_empire", "revolution"] && knowledge >= 45'
@@ -919,7 +919,7 @@
           effects: { relations: -1 }
 
 - id: service_w6_uk_training
-  status: draft
+  status: reviewed
   title: "Trại huấn luyện thời chiến"
   text: "Trong trại huấn luyện dựng vội, bạn tập đào hào, tập ném lựu đạn giả và tập chạy mang vác nặng. Mấy người cùng quê được xếp chung một đội."
   when: 'facts.in_service && polity == "uk_gb_ireland" && year >= 1916 && year <= 1919'
@@ -930,7 +930,7 @@
       label: "Dốc sức luyện cho nhuần"
       outcomes:
         - weight: 3
-          text: "Mưa lạnh tạt vào mặt, bạn vẫn đào hết đoạn hào được giao. Người huấn luyện viên gật đầu, và bạn nhận ra mình khỏe hơn trước."
+          text: "Mưa lạnh tạt vào mặt, bạn vẫn đào hết đoạn hào được giao. Người huấn luyện gật đầu; bạn cũng thấy người mình rắn rỏi hơn trước."
           effects: { health: 1, renown: 1 }
           skills: { combat: 2 }
         - weight: 1
@@ -947,7 +947,7 @@
             - { role: friend, attachment: 55, loyalty: 65 }
 
 - id: service_w6_us_flu_camp
-  status: draft
+  status: reviewed
   title: "Mùa cúm trong trại"
   text: "Cơn cúm lan rất nhanh trong trại lính. Giường bệnh xá chật cứng, và ai ho một tiếng cũng khiến cả phòng lặng đi."
   when: 'facts.in_service && territory == "usa" && year >= 1918 && year <= 1919'
@@ -977,7 +977,7 @@
           effects: { health: -7, happiness: -3 }
 
 - id: service_w6_us_civil_camp
-  status: draft
+  status: reviewed
   title: "Doanh trại thời nội chiến"
   text: "Trong doanh trại tạm, bệnh còn giết nhiều lính hơn đạn. Kiết lỵ, thương hàn và sốt rét khiến cả đội thưa dần đi trước khi chạm trán quân địch."
   when: 'facts.in_service && territory == "usa" && year >= 1863 && year <= 1865'

@@ -236,9 +236,10 @@ business_rules:
   # A Venture (growth: venture) can leap in Scale and take Funding rounds; see capital_markets.
   venture:
     leaps:
-      - {odds: 0.006, factor: 20}
-      - {odds: 0.03, factor: 5}
-      - {odds: 0.12, factor: 2}
+      # 2026-11-30: a billion-dollar Venture came to 1 founder in 36 (gate: 1 in 100-400); the leaps were cut.
+      - {odds: 0.002, factor: 20}
+      - {odds: 0.012, factor: 5}
+      - {odds: 0.06, factor: 2}
     no_market_depth: 0.2
     recession_leap: 0.3
     recession_multiple: 0.4
@@ -247,7 +248,7 @@ business_rules:
     min_share: 0.1
     round_share: 0.2
     round_premium: 1.3
-    round_growth: 1.5
+    round_growth: 1.3
     round_decay: 0.15
     runway_closure: 0.5
     leaped:
@@ -415,7 +416,7 @@ businesses:
   - id: online_marketplace
     title: "Sàn bán hàng trực tuyến"
     text: "Vài người bán quen nhờ bạn làm một trang web để rao hàng. Nếu đủ người bán và người mua cùng vào, trang ấy có thể thành một cái chợ."
-    status: draft
+    status: reviewed
     scene: [ledger]
     price: 0.3
     profit: [-0.4, 2]
@@ -649,7 +650,7 @@ spends:
     title: "Thu tiền bảo kê"
     text: "Đàn em đi một vòng các sạp hàng, quán xá trong vùng. Không ai dám không đưa, nhưng ai cũng nhớ mặt."
     hint: "Có tiền ngay, Mạng lưới ngầm và Hiềm nghi cùng tăng."
-    status: draft
+    status: reviewed
     scene: [market, night]
     when: '(pursuit == "gang" || secondary == "gang" || underworld >= 20) && age >= 16 && underworld < 50 && !in_prison && !in_service'
     price: 0
@@ -664,7 +665,7 @@ spends:
     title: "Thu tiền bảo kê cả khu chợ"
     text: "Cả khu chợ nộp tiền cho người của bạn mỗi tháng. Chủ sạp mới đến cũng được dặn trước phải nộp cho ai."
     hint: "Tiền nhiều hơn, Hiềm nghi cũng nặng hơn."
-    status: draft
+    status: reviewed
     scene: [market, night]
     when: '(pursuit == "gang" || secondary == "gang" || underworld >= 20) && age >= 16 && underworld >= 50 && !in_prison && !in_service'
     price: 0
@@ -679,7 +680,7 @@ spends:
     title: "Nuôi thêm đàn em"
     text: "Bạn cho người dò la quanh bến xe, quán bi-a, tìm mấy tay trẻ đang cần tiền và không ngại việc."
     hint: "Năm sau sẽ có người tìm đến xin theo bạn."
-    status: draft
+    status: reviewed
     scene: [night]
     when: '(pursuit == "gang" || secondary == "gang" || underworld >= 20) && age >= 18 && !in_prison && !in_service'
     price: 0.1
@@ -693,7 +694,7 @@ spends:
     title: "Giành địa bàn"
     text: "Bạn cho người dò xem băng bên kia mạnh yếu ra sao, ai giữ mối nào, đêm nào họ lơi tay."
     hint: "Năm sau sẽ phải ra tay: được thì có thêm thế lực, thua thì mất cả chì lẫn chài."
-    status: draft
+    status: reviewed
     scene: [night, fire]
     when: '(pursuit == "gang" || secondary == "gang") && underworld >= 25 && age >= 18 && !in_prison && !in_service'
     price: 0.05
@@ -708,7 +709,7 @@ spends:
     title: "Lên chùa làm công quả"
     text: "Bạn lên chùa quét sân, gánh nước, ngồi nghe giảng những buổi rảnh việc."
     hint: "Năm sau, nhà chùa có thể nhận bạn ở lại học việc."
-    status: draft
+    status: reviewed
     scene: [altar, day]
     when: '(pursuit == "monk" || secondary == "monk") && !facts.temple_novice && age >= 16 && !in_prison && !in_service'
     price: 0.01
@@ -719,7 +720,7 @@ spends:
     title: "Xin quy y Tam bảo"
     text: "Bạn tìm đến một vị sư trong vùng, xin được nghe giảng và hỏi về lễ quy y."
     hint: "Năm sau sẽ có dịp làm lễ quy y."
-    status: draft
+    status: reviewed
     scene: [altar]
     when: 'faith != "buddhist" && age >= 16 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "india"] && !in_prison && !in_service'
     price: 0.01
@@ -730,7 +731,7 @@ spends:
     title: "Viết đơn xin vào Đảng"
     text: "Bạn xin gặp bí thư chi bộ, nói rõ nguyện vọng và hỏi xem cần chuẩn bị những gì."
     hint: "Năm sau chi bộ sẽ xét. Ở đây, muốn chạy chức thì trước hết phải là đảng viên."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: 'polity in ["drv", "srv", "prc", "ussr"] && age >= 18 && age <= 44 && !facts.party_member && !in_prison && !in_service'
     price: 0
@@ -741,7 +742,7 @@ spends:
     title: "Lót tay người có chức trách trong vùng"
     text: "Một phong bì dày đến tay đúng người. Mấy tháng sau đó, các cuộc kiểm tra cứ đi lướt qua cửa nhà bạn."
     hint: "Hiềm nghi giảm mạnh, nhưng đây cũng là một lần đưa hối lộ."
-    status: draft
+    status: reviewed
     scene: [night, envelope]
     when: 'heat >= 10 && age >= 18 && !in_prison && !in_service'
     price: 0.08
@@ -756,7 +757,7 @@ spends:
     title: "Lánh mặt một thời gian"
     text: "Bạn dừng mọi việc mờ ám, về ở nhờ một nơi xa, sống như người bình thường cho đến khi mọi chuyện lắng xuống."
     hint: "Hiềm nghi giảm, nhưng anh em bên ngoài cũng nhạt dần với bạn."
-    status: draft
+    status: reviewed
     scene: [village, night]
     when: 'heat >= 10 && age >= 18 && !in_prison && !in_service'
     price: 0.03
@@ -810,7 +811,7 @@ spends:
     title: "Nhờ bạn bè giới thiệu"
     text: "Bạn năng ra ngoài hơn và ngỏ ý với vài người bạn: có ai hợp thì giới thiệu giúp."
     hint: "Năm sau dễ gặp được một người hợp ý hơn."
-    status: draft
+    status: reviewed
     scene: [hearth]
     # Mirrors love_meet_friends one year on (the card it plans): up to 40, outside an arranged-marriage setting unless the
     # Life refused a match, and not on the gang, corrupt or con paths.
@@ -824,7 +825,7 @@ spends:
     title: "Nhờ người mai mối"
     text: "Bạn nhờ một người chuyên mai mối có tiếng trong vùng tìm giúp một mối phù hợp."
     hint: "Tốn kém hơn, nhưng năm sau gần như chắc chắn có người được giới thiệu."
-    status: draft
+    status: reviewed
     scene: [hearth]
     # Mirrors love_arranged_matchmaker one year on (the card it plans): up to 32 and only where matches were still
     # arranged, so the fee never buys nothing.

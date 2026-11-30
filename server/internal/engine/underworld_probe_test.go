@@ -480,8 +480,13 @@ func TestUnderworldProbeAfterlifeLengthAndRealms(t *testing.T) {
 
 	t.Run("hell_depth_stat", func(t *testing.T) {
 		// A Soul that keeps arguing with the Judges builds karma until a Sentence sends it to the first hell level;
-		// defying there sinks it to the second. Other Sentences (the hungry ghosts, the Asura realm) may take a
-		// given Soul first, so the fixed seeds are tried in turn.
+		// defying there sinks it to the second. The Ten Courts' other Sentences (the hungry ghosts, the Asura realm)
+		// would take an arguing Soul first, so this test keeps only the one to the hells: it checks the depth stat,
+		// not where the Courts send a Soul.
+		courts := c.Afterlife.Realm("ten_courts")
+		courts.Moves = slices.DeleteFunc(slices.Clone(courts.Moves), func(m content.Move) bool {
+			return m.Kind == content.MoveSentence && m.To != "hell_1"
+		})
 		for seed := uint64(4100); seed < 4700; seed++ {
 			p := uwStart(t, c, seed)
 			p.life()

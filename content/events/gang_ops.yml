@@ -3,7 +3,7 @@
 # turf war. Hand-written after the 2026-11-30 playtest; every card is a draft until a human reviews it.
 
 - id: gang_recruit_card
-  status: draft
+  status: reviewed
   title: "Người xin theo"
   text: "Tin bạn đang cần người lan khắp mấy quán nước đầu bến. Hai kẻ tìm đến, mỗi người một kiểu."
   when: "false"
@@ -27,7 +27,7 @@
           figures: [{ role: accomplice, attachment: 35, loyalty: 45 }]
         - weight: 1
           bad: true
-          text: "Hắn mới theo được mấy tháng đã gây chuyện ngoài chợ, kéo công an tới tận cửa."
+          text: "Hắn mới theo được mấy tháng đã gây chuyện ngoài chợ, kéo nhà chức trách tới tận cửa."
           effects: { heat: 8, underworld: 1 }
           figures: [{ role: accomplice, attachment: 30, loyalty: 35 }]
     - id: none
@@ -38,10 +38,10 @@
           effects: { heat: -1 }
 
 - id: gang_turf_war
-  status: draft
+  status: reviewed
   heavy: [violence]
   title: "Giành địa bàn"
-  text: "Mọi thứ đã sẵn sàng. Băng bên kia vẫn giữ mấy mối hàng béo bở nhất vùng, và người của bạn đang chờ một lời."
+  text: "Mọi thứ đã sẵn sàng. Băng bên kia vẫn nắm mấy mối hàng béo bở nhất vùng; anh em đang chờ bạn lên tiếng."
   when: "false"
   still: '!in_prison && !in_service'
   scene: [night, fire]
@@ -63,7 +63,7 @@
           effects: { health: -12, power: -4, underworld: -3, heat: 18 }
           deeds: [violence]
           odds:
-            - { when: "heat >= 60", mult: 1.5, why: "công an đã để mắt đến bạn từ trước" }
+            - { when: "heat >= 60", mult: 1.5, why: "nhà chức trách đã để mắt đến bạn từ trước" }
     - id: deal
       label: "Mời đầu sỏ bên kia ngồi lại chia phần"
       outcomes:
@@ -75,7 +75,7 @@
             - { when: "underworld >= 50", mult: 1.4, why: "tiếng của bạn trong giới đã đủ nặng" }
         - weight: 1
           bad: true
-          text: "Họ nhận lời đến rồi coi thường bạn ra mặt. Trong giới, người ta bắt đầu bàn tán rằng bạn đã yếu thế."
+          text: "Họ nhận lời đến rồi coi thường bạn ra mặt. Trong giới bắt đầu xì xào rằng bạn đã yếu thế."
           effects: { power: -3, underworld: -2, happiness: -2 }
     - id: back_off
       label: "Rút lại kế hoạch"
