@@ -121,3 +121,236 @@
         - weight: 1
           text: "Bạn lùi ra ngoài. Họ quay lại cảm ơn, rồi kéo một người nữa vào cho cùng nghe."
           effects: { knowledge: 1 }
+
+# --- Defining events added after the fourth playtest of 2026-11-30 (the 1955-1995 decades had none) -----------------
+# Sources: well-known dates only. 16 May 1961 military coup (Park Chung-hee); 17 October 1972 martial law and the
+# Yushin Constitution, approved by referendum on 21 November 1972; 26 October 1979 Park assassinated, martial law and
+# curfew; 18-27 May 1980 Gwangju uprising and its suppression; 17 Sep - 2 Oct 1988 Seoul Olympics; November 1997 the
+# IMF rescue, mass layoffs and the 1998 gold-collection campaign.
+
+- id: hist_korea_south_may16
+  status: draft
+  brief: korea_south/1945-1975
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town, day]
+  title: "Sáng ngày 16 tháng Năm"
+  text: "Đài phát thanh đọc đi đọc lại một bản tuyên bố: quân đội đã nắm chính quyền. Ngoài phố có xe lính đậu ở các ngã tư, còn chợ vẫn mở như mọi ngày."
+  when: "year == 1961 && age >= 8"
+  weight: 1
+  choices:
+    - id: listen
+      label: "Ngồi nghe hết bản tin cùng hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Người lớn trong xóm bàn nhau đến tối. Có người bảo thế nào cũng phải yên ổn hơn, có người chỉ lắc đầu."
+          effects: { knowledge: 1, relations: 1 }
+    - id: keep_quiet
+      label: "Đi làm như thường, không bàn chuyện gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi qua chốt lính, cúi đầu chào rồi đi tiếp. Cả ngày không ai nhắc tới chuyện ấy."
+          effects: { happiness: -1 }
+    - id: speak_out
+      label: "Nói thẳng điều mình nghĩ ở quán nước"
+      when: "age >= 18 && !in_prison && !in_service"
+      outcomes:
+        - weight: 2
+          text: "Vài người gật gù, vài người lảng đi. Không có chuyện gì xảy ra, nhưng từ đó bạn nói nhỏ hơn."
+          effects: { relations: 1, heat: 3 }
+        - weight: 1
+          bad: true
+          text: "Hôm sau có người đến tận nhà hỏi tên bạn. Họ chỉ ghi chép rồi đi, mà mấy tháng sau bạn vẫn chưa hết lo."
+          effects: { heat: 8, happiness: -2 }
+
+- id: hist_korea_south_yushin
+  status: draft
+  brief: korea_south/1945-1975
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town, desk]
+  title: "Hiến pháp Yushin"
+  text: "Thiết quân luật được ban bố, quốc hội bị giải tán. Một tháng sau, cả nước đi bỏ phiếu cho bản hiến pháp mới trao thêm quyền cho tổng thống."
+  when: "year == 1972 && age >= 8"
+  weight: 1
+  choices:
+    - id: vote_yes
+      label: "Đi bỏ phiếu thuận như mọi người"
+      when: "age >= 20"
+      outcomes:
+        - weight: 1
+          text: "Hàng người xếp dài trước điểm bỏ phiếu. Ai cũng làm nhanh rồi về, ít người nhìn nhau."
+          effects: { power: 1 }
+    - id: stay_away
+      label: "Lo việc nhà, tránh xa chuyện chính trị"
+      outcomes:
+        - weight: 1
+          text: "Bạn bận với việc làm ăn và bữa cơm. Báo chí từ đó chỉ còn đăng những tin được phép."
+          effects: { knowledge: -1 }
+    - id: read_banned
+      label: "Đọc lén những tờ bình luận bị cấm"
+      when: "age >= 16 && !in_prison && !in_service"
+      outcomes:
+        - weight: 2
+          text: "Tờ giấy chuyền tay qua mấy người rồi đến bạn. Bạn đọc xong thì đốt đi, nhưng những dòng ấy còn ở lại trong đầu."
+          effects: { knowledge: 2, heat: 3 }
+        - weight: 1
+          bad: true
+          text: "Một người trong nhóm bị bắt, và tên bạn nằm trong sổ của người ấy. Bạn bị gọi lên hỏi mấy buổi liền."
+          effects: { heat: 10, happiness: -3 }
+
+- id: hist_korea_south_oct26
+  status: draft
+  brief: korea_south/1975-2000
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town, night]
+  title: "Đêm 26 tháng Mười"
+  text: "Sáng ra, đài báo tổng thống đã qua đời trong đêm. Lệnh giới nghiêm được ban bố, xe quân sự lại về đậu trước những tòa nhà lớn."
+  when: "year == 1979 && age >= 8"
+  weight: 1
+  choices:
+    - id: curfew
+      label: "Về nhà trước giờ giới nghiêm, đóng cửa sớm"
+      outcomes:
+        - weight: 1
+          text: "Phố xá vắng từ chập tối. Cả nhà ngồi nghe radio, chờ xem ai sẽ lên thay."
+          effects: { relations: 1 }
+    - id: mourn
+      label: "Ra quảng trường cùng đoàn người đặt hoa"
+      when: "age >= 12"
+      outcomes:
+        - weight: 1
+          text: "Hàng người đứng dài dưới trời lạnh. Có người khóc, có người chỉ đứng yên, không ai nói nhiều."
+          effects: { happiness: -1, relations: 1 }
+    - id: hope
+      label: "Bàn với bạn bè chuyện một thời mới"
+      when: "age >= 18 && !in_prison && !in_service"
+      outcomes:
+        - weight: 2
+          text: "Mấy người bạn hẹn nhau ở quán quen, nói về những điều trước đây không dám nói. Mùa đông năm ấy có chút gì như hy vọng."
+          effects: { happiness: 1, heat: 2 }
+        - weight: 1
+          bad: true
+          text: "Chưa đầy hai tháng sau, một nhóm tướng lĩnh khác lại nắm quyền. Những lời bàn ở quán nước có người ghi nhớ."
+          effects: { heat: 6, happiness: -2 }
+
+- id: hist_korea_south_gwangju
+  status: draft
+  brief: korea_south/1975-2000
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town]
+  title: "Tháng Năm ở Gwangju"
+  text: "Tin từ Gwangju đến chậm và rời rạc: người dân xuống đường, quân đội được điều tới, đường vào thành phố bị chặn. Báo chí không viết, nên người ta truyền tai nhau."
+  when: "year == 1980 && age >= 8"
+  weight: 1
+  choices:
+    - id: listen
+      label: "Lắng nghe người vừa từ Gwangju ra"
+      outcomes:
+        - weight: 1
+          text: "Người ấy kể chậm, nhiều chỗ dừng lại rất lâu. Bạn nhớ những điều đã nghe suốt nhiều năm sau."
+          effects: { knowledge: 1, happiness: -2 }
+    - id: silence
+      label: "Không hỏi, không nhắc đến chuyện ấy"
+      outcomes:
+        - weight: 1
+          text: "Cả xóm như có một điều chung mà không ai nói ra. Mãi về sau, người ta mới gọi đúng tên những ngày ấy."
+          effects: { happiness: -1 }
+    - id: carry_word
+      label: "Chép lại lời kể, chuyền cho người khác đọc"
+      when: "age >= 16 && !in_prison && !in_service"
+      outcomes:
+        - weight: 2
+          text: "Bản chép tay đi qua nhiều người hơn bạn tưởng. Bạn không biết nó dừng ở đâu."
+          effects: { relations: 1, heat: 5 }
+        - weight: 1
+          bad: true
+          text: "Một bản chép rơi vào tay cảnh sát. Bạn bị gọi lên thẩm vấn, rồi được thả với một lời cảnh cáo."
+          effects: { heat: 12, happiness: -3, health: -1 }
+
+- id: hist_korea_south_olympics
+  status: draft
+  brief: korea_south/1975-2000
+  once: true
+  salience: major
+  scene: [korean_town, day]
+  title: "Thế vận hội Seoul"
+  text: "Mùa thu năm 1988, Seoul đón Thế vận hội. Phố xá được sửa sang, cờ các nước treo dọc đường, ai cũng bàn về các trận đấu."
+  when: "year == 1988 && age >= 6"
+  weight: 1
+  choices:
+    - id: watch
+      label: "Theo dõi từng trận đấu cùng cả nhà"
+      outcomes:
+        - weight: 1
+          text: "Mỗi lần đội nhà đoạt huy chương, cả xóm reo lên. Bạn thấy đất nước như vừa bước ra trước mặt thế giới."
+          effects: { happiness: 2, relations: 1 }
+    - id: volunteer
+      label: "Đăng ký làm tình nguyện viên"
+      when: "age >= 16 && age <= 60 && !in_prison && !in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ đường cho khách nước ngoài bằng vài câu học vội. Cuối mùa, bạn giữ lại chiếc áo đồng phục làm kỷ vật."
+          effects: { relations: 2, renown: 1, knowledge: 1 }
+          deeds: [service]
+    - id: sell
+      label: "Bày thêm hàng bán cho khách đến xem"
+      when: "age >= 18 && !in_prison && !in_service"
+      outcomes:
+        - weight: 2
+          text: "Khách đông hơn mọi năm. Mấy tuần ấy bạn kiếm được một khoản kha khá."
+          effects: { money: 0.15, happiness: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Khu bạn bày hàng bị dọn để làm đẹp đường phố. Bạn phải dời đi chỗ khác, hàng ế mất mấy hôm."
+          effects: { money: -0.05, happiness: -1 }
+
+- id: hist_korea_south_imf
+  status: draft
+  brief: korea_south/1975-2000
+  once: true
+  salience: major
+  scene: [market]
+  title: "Những ngày IMF"
+  text: "Cuối năm 1997, đồng won rơi mạnh, chính phủ phải vay cứu trợ của Quỹ Tiền tệ Quốc tế. Hãng lớn hãng nhỏ cắt người, người ta gọi đó là những ngày IMF."
+  when: "year >= 1997 && year <= 1999 && age >= 8"
+  weight: 1
+  choices:
+    - id: tighten
+      label: "Thắt lưng buộc bụng, giữ lấy việc đang có"
+      outcomes:
+        - weight: 2
+          text: "Nhà bạn bớt từng khoản chi. Nhiều nơi cắt bớt người, may mà nhà bạn vẫn trụ được."
+          effects: { money: -0.1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Danh sách cắt giảm có tên bạn. Bạn mất việc giữa mùa đông, phải tìm lại từ đầu."
+          effects: { money: -0.3, happiness: -3 }
+          employment: dismiss
+    - id: gold
+      label: "Mang nhẫn vàng trong nhà đi góp trả nợ cho nước"
+      when: "age >= 16"
+      outcomes:
+        - weight: 1
+          text: "Hàng người xếp trước điểm thu gom, ai cũng cầm chút vàng của nhà mình. Bạn đặt chiếc nhẫn lên cân và thấy nhẹ lòng lạ thường."
+          effects: { money: -0.1, relations: 2, happiness: 1 }
+          deeds: [charity]
+    - id: buy_cheap
+      label: "Gom mua tài sản đang rẻ"
+      when: "age >= 20 && wealth >= 60"
+      outcomes:
+        - weight: 2
+          text: "Bạn mua lại mấy món người ta phải bán gấp. Vài năm sau, giá trị của chúng tăng lên rõ rệt."
+          effects: { money: 0.4 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Giá còn rơi thêm một đợt nữa sau khi bạn mua. Bạn phải bán lỗ để giữ tiền mặt."
+          effects: { money: -0.3, happiness: -1 }
