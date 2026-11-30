@@ -7,7 +7,6 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
 )
 
@@ -215,7 +214,7 @@ func compileWorkWhen(where, when string, bad func(error)) *vm.Program {
 	if when == "" {
 		return nil
 	}
-	p, err := expr.Compile(when, expr.Env(Env{}), expr.AsBool())
+	p, err := compileCond(when)
 	if err != nil {
 		bad(fmt.Errorf("%s when expression: %w", where, err))
 	}

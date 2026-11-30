@@ -178,7 +178,7 @@ func (b *Bundle) loadPursuits(raw []byte, ok bool, add func(error)) {
 			bad("age window [%d,%d] is invalid", p.MinAge, p.MaxAge)
 		}
 		if p.When != "" {
-			prog, err := expr.Compile(p.When, expr.Env(Env{}), expr.AsBool())
+			prog, err := compileCond(p.When)
 			if err != nil {
 				bad("when expression %q is invalid: %v", p.When, err)
 			}
@@ -228,7 +228,7 @@ func (b *Bundle) checkOdds(eventID, where string, o *Outcome) []error {
 			errs = append(errs, fmt.Errorf("event %q %s: odds[%d] needs a why", eventID, where, i))
 		}
 		if od.When != "" {
-			p, err := expr.Compile(od.When, expr.Env(Env{}), expr.AsBool())
+			p, err := compileCond(od.When)
 			if err != nil {
 				errs = append(errs, fmt.Errorf("event %q %s: odds[%d] expression %q is invalid: %v", eventID, where, i, od.When, err))
 			}

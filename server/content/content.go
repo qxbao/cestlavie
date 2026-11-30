@@ -20,7 +20,6 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
 	"gopkg.in/yaml.v3"
 )
@@ -686,7 +685,7 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		}
 	}
 	if e.When != "" {
-		p, err := expr.Compile(e.When, expr.Env(Env{}), expr.AsBool())
+		p, err := compileCond(e.When)
 		if err != nil {
 			bad("when expression %q is invalid: %v", e.When, err)
 		}

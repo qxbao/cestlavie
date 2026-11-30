@@ -605,10 +605,11 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 		if len(territory.years) == 0 || len(territory.Polities) == 0 {
 			continue // loadWorld already reported the invalid Territory
 		}
+		hint := [2]int{-1, -1} // the bright and dark spends that covered the year before: usually still open
 		for year := b.World.From; year <= b.World.To; year++ {
 			y := territory.At(year)
 			env := Env{Age: 30, Year: year, Territory: territory.ID, Polity: territory.PolityAt(year).ID, GDP: y.GDP / 1000, Gini: y.Gini}
-			if !b.Investment.hasSpendCoverage(env) {
+			if !b.Investment.hasSpendCoverage(env, &hint) {
 				bad(fmt.Errorf("both bright and dark spending options are required in %s in %d", territory.ID, year))
 				return
 			}
@@ -633,13 +634,24 @@ func investmentCondition(kind, id, when string, bad func(error)) *vm.Program {
 	return compileEnv(when, func(err error) { bad(fmt.Errorf("%s %q when expression: %w", kind, id, err)) })
 }
 
-func (i Investment) hasSpendCoverage(env Env) bool {
-	var bright, dark bool
-	for _, spend := range i.Spends {
-		if spend.Available(env) {
-			bright = bright || !spend.Dark
-			dark = dark || spend.Dark
-			if bright && dark {
+// hasSpendCoverage reports whether some bright and some dark spend are open in env. hint holds the indices of the
+// bright and dark spends that covered the previous check (-1: none); they are tried first and updated.
+func (i Investment) hasSpendCoverage(env Env, hint *[2]int) bool {
+	var found [2]bool // bright, dark
+	for k, at := range hint {
+		found[k] = at >= 0 && i.Spends[at].Available(env)
+	}
+	if found[0] && found[1] {
+		return true
+	}
+	for at, spend := range i.Spends {
+		k := 0
+		if spend.Dark {
+			k = 1
+		}
+		if !found[k] && spend.Available(env) {
+			found[k], hint[k] = true, at
+			if found[0] && found[1] {
 				return true
 			}
 		}

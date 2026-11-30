@@ -9,7 +9,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
 )
 
@@ -281,7 +280,7 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 		bad("effect money %v is outside ±%v", x, MomentMoneyLimit)
 	}
 	if m.When != "" {
-		p, err := expr.Compile(m.When, expr.Env(Env{}), expr.AsBool())
+		p, err := compileCond(m.When)
 		if err != nil {
 			bad("when expression %q is invalid: %v", m.When, err)
 		}
