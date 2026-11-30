@@ -764,6 +764,9 @@ spends:
     price: 0.01
     max_per_year: 1
     effects: {devotion: 1}
+    # A year of temple work is a good Deed, read at Judgment (a playtest monk of Devotion 77 had none and was judged
+    # "right in the middle").
+    deed: devotion
     plan: {event: path_monk_1_threshold, in_years: 1}
   - id: take_refuge
     title: "Xin quy y Tam bảo"
@@ -1355,7 +1358,9 @@ spends:
     text: "Bạn tiêu một phần tiền dành dụm vào thuốc phiện."
     status: reviewed
     scene: [night]
-    when: 'age >= 18 && year < 1980 && (territory startsWith "vietnam" || territory in ["china", "india"])'
+    # Not where the state stamped opium out: the DRV from the 1950s campaigns, the PRC from 1953 (a playtest met it in
+    # the DRV of 1968).
+    when: 'age >= 18 && year < 1980 && ((territory startsWith "vietnam" && !(polity in ["drv", "srv"])) || (territory == "china" && year < 1953) || territory == "india")'
     price: 0.013
     max_per_year: 1
     habit: opium

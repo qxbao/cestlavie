@@ -409,6 +409,9 @@ func (l *Life) advanceOffice() []Entry {
 	}
 	switch {
 	case !o.held():
+	case l.confinement() == content.FactInPrison:
+		// A sentence ends the Office (2026-11-30 playtest: a director convicted in 2025 kept the post to 2030).
+		l.leaveOffice(lines.Lost, &e)
 	case l.work.retired || l.Age() >= l.c.Offices.RetireAge(o.row, o.office()):
 		l.leaveOffice(lines.Retired, &e)
 	}

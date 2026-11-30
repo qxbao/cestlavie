@@ -1,6 +1,8 @@
 package engine
 
 import (
+	"strings"
+
 	"cestlavie/server/content"
 )
 
@@ -30,8 +32,12 @@ func judgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, d
 	if atheist {
 		return &Verdict{Faith: "none", Dissolution: true, Text: a.Texts.Dissolution}
 	}
+	note := ""
 	if faith == "none" {
 		faith = c.World.Territory(territory).DefaultFaith
+		if sl := c.Life.SystemLines; sl != nil && sl.Faith.JudgedAs != "" && sl.Faith.Names[faith] != "" {
+			note = strings.ReplaceAll(sl.Faith.JudgedAs, "{dao}", sl.Faith.Names[faith]) + " "
+		}
 	}
 	if branch == "" { // "no religion" judged as the Territory's default Faith joins its main denomination
 		branch = c.World.Territory(territory).MainBranch(faith)
@@ -50,7 +56,7 @@ func judgeAs(c *content.Bundle, territory, faith, branch string, atheist bool, d
 	if branch != "" {
 		label = faith + ":" + branch
 	}
-	v := &Verdict{Faith: label, Cosmology: j.Cosmology, Realm: r.Realm, Text: r.Text}
+	v := &Verdict{Faith: label, Cosmology: j.Cosmology, Realm: r.Realm, Text: note + r.Text}
 	env.Realm = r.Realm
 	if role := a.RoleFor(j.Cosmology, env); role != nil {
 		v.Role = role.ID

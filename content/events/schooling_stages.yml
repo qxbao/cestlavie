@@ -258,10 +258,10 @@
           facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_upper_vn_north
-  status: reviewed
+  status: draft
   sensitive: true
   title: "Thi vào cấp 3"
-  text: "Hết cấp 2, bạn phải thi lên cấp 3. Thời buổi chiến tranh thiếu thốn, lớp học dựng tạm trong làng nên chỗ học chẳng có bao nhiêu."
+  text: "Hết cấp 2, bạn phải thi lên cấp 3. Thời buổi còn thiếu thốn, lớp học dựng tạm trong làng nên chỗ học chẳng có bao nhiêu."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && (territory == \"vietnam_north\" || territory == \"vietnam_north_central\") && year - age >= 1931 && year - age < 1962"
   scene: [desk]
   weight: 10000

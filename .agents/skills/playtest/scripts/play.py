@@ -208,7 +208,8 @@ def cmd_choose(st, choice):
     r = call("Choose", {"lifeId": st["lifeId"], "decisionNo": decision_no(life), "choiceId": choice}, st["token"])
     for e in r.get("outcome") or []:
         why = f" ({e['explanation']})" if e.get("explanation") else ""
-        print(f" -> [{e.get('kind', '')}] {e.get('title', '')}: {e.get('text', '')}{why} {effects_line(e.get('effects'))}")
+        money = f" money{e['moneyChange']:+.1f}" if e.get("moneyChange") else ""
+        print(f" -> [{e.get('kind', '')}] {e.get('title', '')}: {e.get('text', '')}{why}{money} {effects_line(e.get('effects'))}")
     print("stage:", r["life"].get("stage"))
 
 

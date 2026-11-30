@@ -246,6 +246,9 @@ occupations:
     sector: industry
     kind: bright
     skill: craft
+    # The village forge outlives the factory only where incomes stay low (a playtest found a rich factory owner's
+    # wife turned master smith in the South Korea of 1992).
+    when: 'year < 1950 || gdp < 10000'
     ranks:
       - {id: entry, name: Thợ phụ lò rèn, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_shop_first_task, work_smith_cracked_blade]}
       - {id: established, name: Thợ rèn, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_shop_flawed_batch, work_smith_overnight_order]}
