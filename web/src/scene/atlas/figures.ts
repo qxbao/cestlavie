@@ -436,8 +436,10 @@ export function workGarb(outfit: string, era?: string, costume?: string): Partia
   const dress = lookup(workDress, outfit);
   if (!dress) return undefined;
   const g = era === "modern" ? dress.modern : dress.old;
+  // The conical hat (nón) is Vietnamese: elsewhere the Territory's own headwear (or none) replaces it.
+  const hat = g.hat === "non" && !costume?.startsWith("viet") ? lookup(costumes, costume)?.male.hat : g.hat;
   return {
-    top: g.top, bottom: g.bottom, long: !!g.long, hat: g.hat, hair: g.hair, feet: g.feet, drape: g.drape,
+    top: g.top, bottom: g.bottom, long: !!g.long, hat, hair: g.hair, feet: g.feet, drape: g.drape,
     belt: lookup(territoryDye, costume) ?? "wood",
   };
 }

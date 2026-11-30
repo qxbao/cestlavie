@@ -237,7 +237,7 @@ function village(p: Paint, s: Place) {
   fields(p, season, 106, 130);
   if (!night && season !== "winter") {
     buffalo(p, 226 + Math.sin(t * 0.25) * 5, 124, t, true);
-    person(p, 64, 121, { h: 14, top: "cloth2", bottom: "cloth1", hat: "non", hair: "short" });
+    person(p, 64, 121, { h: 14, top: "cloth2", bottom: "cloth1", hat: s.lettering ? "non" : "turban", hair: "short" });
   }
   p.layer = Layer.back;
   groundPlane(p, "ground", season);
@@ -278,7 +278,8 @@ function sign(p: Paint, s: Place, x: number, y: number, w: number, i: number, ho
 function shopfronts(p: Paint, s: Place) {
   let x = -6;
   for (let i = 0; x < 326; i++) {
-    const w = 34 + Math.floor(hash(i * 11) * 10);
+    // Narrow tube-house fronts are Vietnamese; elsewhere the street is wider blocks.
+    const w = (s.lettering ? 34 : 58) + Math.floor(hash(i * 11) * 10);
     const top = (s.modern ? 24 : 58) + Math.floor(hash(i * 7) * (s.modern ? 34 : 16));
     const face: Material = (["wall", "thatch", "cloth3", "stone", "red"] as const)[i % 5]!;
     p.rect(x, top, w, 118 - top, face, "box");
