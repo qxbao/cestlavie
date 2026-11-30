@@ -744,6 +744,9 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		v.PursuitMain, v.PursuitSecondary = a.Pursuit()
 		v.Figures = figuresPB(a.Figures())
 		v.Living, v.Starving, v.Heirs = figuresPB(a.Living()), a.Starving(), int32(a.Heirs())
+		if v.Starving {
+			v.StarvingText = a.StarvingText()
+		}
 		v.Year, v.Age = int32(a.Year()), int32(a.Year())
 		v.Realm = &pb.RealmView{Id: a.Realm().ID, Name: a.Realm().Name, Cosmology: a.Cosmology().ID}
 		for id, val := range a.Stats() {

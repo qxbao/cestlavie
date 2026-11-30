@@ -43,9 +43,33 @@ type Veneration struct {
 	StarveEvery int `yaml:"starve_every"`
 	// Texts: Extinct and Forgotten are shown once, when the lineage dies out or is forgotten; Starving
 	// when the Soul starts to starve.
+	// Panel is the line of the living panel while the Soul starves. Cosmologies overrides any of the four lines for
+	// the Souls of one Cosmology, whose rites are not the ancestor worship of the defaults (a Cosmology that is not
+	// loaded, as in a test sandbox, leaves its lines unused).
+	VenerationTexts `yaml:",inline"`
+	Cosmologies     map[string]VenerationTexts `yaml:"cosmologies"`
+}
+
+// VenerationTexts are the lines about a Soul's remembrance by the living.
+type VenerationTexts struct {
 	Extinct   string `yaml:"extinct"`
 	Forgotten string `yaml:"forgotten"`
 	Starving  string `yaml:"starving"`
+	Panel     string `yaml:"panel"`
+}
+
+// TextsFor gives the lines for a Soul of the Cosmology: its own where it has them, the defaults otherwise.
+func (v *Veneration) TextsFor(cosmology string) VenerationTexts {
+	t, o := v.VenerationTexts, v.Cosmologies[cosmology]
+	for _, p := range []struct {
+		to   *string
+		from string
+	}{{&t.Extinct, o.Extinct}, {&t.Forgotten, o.Forgotten}, {&t.Starving, o.Starving}, {&t.Panel, o.Panel}} {
+		if p.from != "" {
+			*p.to = p.from
+		}
+	}
+	return t
 }
 
 // LineageRule drives the background simulation of the descendants of an ended Life.
@@ -103,8 +127,8 @@ func (b *Bundle) checkCycle(a *Afterlife, bad func(error)) {
 	c := &a.Cycle
 	f := func(format string, args ...any) { bad(fmt.Errorf("cycle: "+format, args...)) }
 	v := c.Veneration
-	if v.Name == "" || v.Extinct == "" || v.Forgotten == "" || v.Starving == "" {
-		f("veneration needs a name and the extinct, forgotten and starving texts")
+	if v.Name == "" || v.Extinct == "" || v.Forgotten == "" || v.Starving == "" || v.Panel == "" {
+		f("veneration needs a name and the extinct, forgotten, starving and panel texts")
 	}
 	if len(v.Yield) == 0 || v.StarveDrain < 0 || v.StarveEvery < 1 {
 		f("veneration needs a yield per generation and a starve_every of at least 1")
