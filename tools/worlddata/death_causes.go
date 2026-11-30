@@ -55,7 +55,7 @@ func causeTotal(values map[string]float64) (float64, error) {
 
 func (a deathCauseAnchors) mixesFor(territory string, from, to int) (map[int]shr, error) {
 	nation := nationOf(territory)
-	timeline := a.Timelines[nation]
+	timeline := a.Timelines[seriesKey(territory, a.Timelines)]
 	starts := slices.Sorted(maps.Keys(timeline))
 	if len(starts) == 0 || starts[0] != from || starts[len(starts)-1] > to {
 		return nil, fmt.Errorf("death_causes.yml: %s timeline must cover %d–%d", nation, from, to)
@@ -107,7 +107,7 @@ func (a deathCauseAnchors) mixesFor(territory string, from, to int) (map[int]shr
 }
 
 func (a deathCauseAnchors) maternalFor(territory string, from, to int) (curve, error) {
-	points := a.Maternal[nationOf(territory)]
+	points := a.Maternal[seriesKey(territory, a.Maternal)]
 	if points[from] <= 0 {
 		return curve{}, fmt.Errorf("death_causes.yml: %s maternal mortality missing for %d", territory, from)
 	}

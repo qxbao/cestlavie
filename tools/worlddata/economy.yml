@@ -1,6 +1,17 @@
 # Rates are old units per one new unit. A rate marked estimated is a gameplay
 # convention for a change without a single applicable rate. See docs/data-sources.md.
 currencies:
+  joseon_mun: {unit: văn, symbol: văn}
+  korean_yang: {unit: lạng, symbol: lạng}
+  korean_empire_won: {unit: won, symbol: won}
+  colonial_korean_yen: {unit: yên, symbol: ¥}
+  soviet_korean_won: {unit: won, symbol: won}
+  north_korean_won_1947: {unit: won, symbol: won}
+  north_korean_won_1959: {unit: won, symbol: won}
+  north_korean_won: {unit: won, symbol: won}
+  south_korean_won_1945: {unit: won, symbol: won}
+  south_korean_hwan: {unit: hwan, symbol: hwan}
+  south_korean_won: {unit: won, symbol: ₩}
   vn_quan: {unit: 'quan tiền', symbol: 'quan'}
   indochinese_piastre: {unit: 'đồng bạc Đông Dương', symbol: 'p.'}
   drv_dong_1946: {unit: 'đồng Việt Nam Dân chủ Cộng hòa', symbol: 'đ'}
@@ -35,6 +46,23 @@ currencies:
   eur: {unit: 'euro', symbol: '€'}
 
 currency_timelines:
+  korea_north:
+    - {year: 1850, id: joseon_mun, source: korean_currency}
+    - {year: 1892, id: korean_yang, source: korean_currency, rate: 0.01}
+    - {year: 1902, id: korean_empire_won, source: korean_currency, rate: 0.2}
+    - {year: 1910, id: colonial_korean_yen, source: korean_currency, rate: 1}
+    - {year: 1945, id: soviet_korean_won, source: korean_currency, rate: 1, estimated: true, rate_estimated: true}
+    - {year: 1947, id: north_korean_won_1947, source: korean_currency, rate: 1}
+    - {year: 1959, id: north_korean_won_1959, source: korean_currency, rate: 0.01}
+    - {year: 2009, id: north_korean_won, source: korean_currency, rate: 0.01, rate_estimated: true}
+  korea_south:
+    - {year: 1850, id: joseon_mun, source: korean_currency}
+    - {year: 1892, id: korean_yang, source: korean_currency, rate: 0.01}
+    - {year: 1902, id: korean_empire_won, source: korean_currency, rate: 0.2}
+    - {year: 1910, id: colonial_korean_yen, source: korean_currency, rate: 1}
+    - {year: 1945, id: south_korean_won_1945, source: korean_currency, rate: 1}
+    - {year: 1953, id: south_korean_hwan, source: korean_currency, rate: 0.01}
+    - {year: 1962, id: south_korean_won, source: korean_currency, rate: 0.1}
   vietnam_north: &vn_north
     - {year: 1850, id: vn_quan, source: vn_currency, estimated: true}
     - {year: 1885, id: indochinese_piastre, source: vn_currency, rate: 1, rate_estimated: true}
@@ -92,6 +120,8 @@ currency_timelines:
 
 # Estimated price levels in a continuous index (2010 = 100). Interpolation is log-linear.
 price_estimates:
+  korea_north: {1850: 0.00000018, 1900: 0.00000022, 1920: 0.00000045, 1940: 0.00000098, 1945: 0.000003, 1953: 0.000035, 1959: 0.00006, 1970: 0.00008, 1990: 0.00019, 1996: 0.002, 2002: 0.8, 2008: 20, 2010: 100, 2025: 295, 2050: 685, 2075: 1590}
+  korea_south: {1850: 0.000002, 1900: 0.0000025, 1920: 0.000005, 1940: 0.000011, 1945: 0.000038, 1950: 0.003, 1953: 0.23, 1960: 0.66, 1970: 2.5, 1980: 12, 1990: 37, 2000: 67, 2010: 100, 2025: 140, 2050: 233, 2075: 387}
   vietnam_north: &vietnam_north_prices {
     1850: 1.0963204322e-09, 1884: 1.14191589128e-09, 1885: 9.55163646809e-10, 1900: 9.07036757274e-10,
     1913: 8.83413974745e-10, 1929: 1.10723654332e-09, 1938: 9.45178087386e-10, 1940: 1.08324052239e-09,
@@ -203,6 +233,8 @@ us_price_observations:
 
 # Estimated employment fractions in agriculture, industry and services, in that order.
 employment_estimates:
+  korea_north: {1850: [0.86, 0.06, 0.08], 1945: [0.70, 0.18, 0.12], 1970: [0.44, 0.34, 0.22], 2000: [0.42, 0.27, 0.31], 2025: [0.38, 0.26, 0.36], 2075: [0.3, 0.25, 0.45]}
+  korea_south: {1850: [0.86, 0.06, 0.08], 1945: [0.77, 0.10, 0.13], 1960: [0.63, 0.11, 0.26], 1980: [0.34, 0.29, 0.37], 2000: [0.11, 0.28, 0.61], 2025: [0.05, 0.25, 0.70], 2075: [0.02, 0.20, 0.78]}
   vietnam: {1850: [0.90, 0.04, 0.06], 1900: [0.87, 0.05, 0.08], 1950: [0.83, 0.07, 0.10], 1975: [0.76, 0.11, 0.13], 1991: [0.73, 0.12, 0.15], 2000: [0.65, 0.13, 0.22], 2010: [0.49, 0.21, 0.30], 2020: [0.33, 0.30, 0.37], 2025: [0.26, 0.33, 0.41], 2050: [0.12, 0.32, 0.56], 2075: [0.06, 0.28, 0.66]}
   china: {
     1850: [0.86, 0.06, 0.08], 1900: [0.85,

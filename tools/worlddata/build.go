@@ -66,7 +66,8 @@ type country struct{ iso3, geo string }
 var countries = map[string]country{
 	"vietnam": {"VNM", "vnm"}, "china": {"CHN", "chn"}, "usa": {"USA", "usa"},
 	"uk": {"GBR", "gbr"}, "russia": {"RUS", "rus"}, "india": {"IND", "ind"},
-	"france": {"FRA", "fra"},
+	"france":      {"FRA", "fra"},
+	"korea_north": {"PRK", "prk"}, "korea_south": {"KOR", "kor"},
 }
 
 // val is one sourced number.
@@ -129,7 +130,7 @@ func build(cache, out, lifePath string) error {
 	}
 	nations := map[string]map[int]*yearData{}
 	for _, id := range ids {
-		key := nationOf(id)
+		key := seriesKey(id, countries)
 		if _, done := nations[key]; done {
 			continue
 		}
@@ -145,7 +146,7 @@ func build(cache, out, lifePath string) error {
 	}
 	rendered := make(map[string]string, len(ids))
 	for _, id := range ids {
-		rows, err := territoryRows(id, nations[nationOf(id)], from, to, &a)
+		rows, err := territoryRows(id, nations[seriesKey(id, countries)], from, to, &a)
 		if err != nil {
 			return err
 		}
@@ -214,6 +215,14 @@ func readWorld(path string) (from, to int, ids []string, err error) {
 		ids = append(ids, t.ID)
 	}
 	return w.From, w.To, ids, nil
+}
+
+// seriesKey selects Territory-specific data before falling back to the Country.
+func seriesKey[T any](territory string, series map[string]T) string {
+	if _, ok := series[territory]; ok {
+		return territory
+	}
+	return nationOf(territory)
 }
 
 // --- raw sources ---------------------------------------------------------------------------
@@ -462,6 +471,14 @@ func buildNation(key string, c country, from, to int, a *anchors, s *sources) (m
 		}
 		d.gdp = gdp(y)
 		d.gini = gini(y)
+		// Gapminder's early Korean rows reconstruct today's borders. North Korean GDP is also reconstructed.
+		if strings.HasPrefix(key, "korea_") && y < firstWPPYear {
+			d.pop.est = true
+			d.gdp.est = true
+		}
+		if key == "korea_north" {
+			d.gdp.est = true
+		}
 		out[y] = d
 	}
 	return out, nil
@@ -633,8 +650,8 @@ func faithCurves(anch map[int]map[string]float64) func(int) map[string]float64 {
 	return func(y int) map[string]float64 {
 		out := map[string]float64{}
 		var sum float64
-		for id, c := range curves {
-			out[id] = c.at(y, false)
+		for _, id := range content.FaithIDs {
+			out[id] = curves[id].at(y, false)
 			sum += out[id]
 		}
 		for id := range out {

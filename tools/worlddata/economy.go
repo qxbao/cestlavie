@@ -53,12 +53,12 @@ type economyYear struct {
 }
 
 func (a *economyAnchors) economyFor(id string, from, to int) (map[int]economyYear, []content.CurrencyChange, error) {
-	nation := nationOf(id)
+	employment := seriesKey(id, a.EmploymentEstimates)
 	prices, observed, err := a.priceCurve(id, from, to)
 	if err != nil {
 		return nil, nil, err
 	}
-	sectors, err := a.sectorCurves(nation, from, to)
+	sectors, err := a.sectorCurves(employment, from, to)
 	if err != nil {
 		return nil, nil, err
 	}
