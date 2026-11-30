@@ -37,6 +37,13 @@ SET choices = sqlc.arg(choices)::text[], content_version = sqlc.arg(content_vers
     updated_at = now()
 WHERE id = sqlc.arg(id) AND content_version = sqlc.arg(old_version) AND status = 'running';
 
+-- Writes back a log whose answers now carry their cards (ADR 0024): same version, same length, nothing appended since.
+-- name: AnnotateChoices :execrows
+UPDATE lives
+SET choices = sqlc.arg(choices)::text[]
+WHERE id = sqlc.arg(id) AND content_version = sqlc.arg(content_version) AND cardinality(choices) = sqlc.arg(action_count)::int
+  AND status = 'running';
+
 -- name: ListSouls :many
 SELECT * FROM lives WHERE soul_id = $1 ORDER BY created_at, id;
 

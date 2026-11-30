@@ -40,7 +40,7 @@ content change. The golden replay itself records the content version alone.
 - When gameplay changes, a Soul can go on under a log whose later answers met different cards than they were given to
   (a logged option id that still exists on another card). The snapshot check makes this visible as a world change,
   but the log keeps those answers. Recording the card of every answer in the log would let the cut happen at the
-  first card that changed; old saves cannot carry it.
+  first card that changed; old saves cannot carry it. Done in ADR 0024 (answers logged as `<choice>@<card>`, older logs annotated on the content they play).
 - Listing Souls can replay up to eight Souls once after a content change (about ten replays each in the worst case).
 - Shared pages keep their own content-version handling.
 

@@ -183,7 +183,7 @@ func ReplaySoul(c *content.Bundle, seed uint64, b Birth, log []string) (*Soul, e
 // ReplaySoulBeforeChoice rebuilds the logged state for a proposed choice. An Afterlife spending
 // choice can stop the latest capped Advance at the year the player actually reached.
 func ReplaySoulBeforeChoice(c *content.Bundle, seed uint64, b Birth, log []string, choice string) (*Soul, error) {
-	return replaySoul(c, seed, b, log, choice, 0, nil, 0)
+	return replaySoul(c, seed, b, log, choice, 0, nil, 0, nil)
 }
 
 // LifePosition records the visible end of a Life replay, which can be ahead of the last logged choice.
@@ -203,7 +203,7 @@ func ReplaySoulLife(c *content.Bundle, seed uint64, b Birth, log []string, no in
 	if position.ThroughYear {
 		cutoff = position.Year
 	}
-	s, err := replaySoul(c, seed, b, log, "", no, &life, cutoff)
+	s, err := replaySoul(c, seed, b, log, "", no, &life, cutoff, nil)
 	if err != nil {
 		return nil, LifeRecord{}, err
 	}
@@ -275,7 +275,9 @@ func LifeSeed(soulSeed uint64, no int) uint64 {
 	return mix(soulSeed, no-1, 1)
 }
 
-func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice string, lifeNo int, selected **Life, cutoff int) (*Soul, error) {
+// replaySoul plays log. An answer logged with its card (ADR 0024) must meet that card, or the replay stops there; with
+// annotate (a copy of log) each bare answer is written back joined to the card it met.
+func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice string, lifeNo int, selected **Life, cutoff int, annotate []string) (*Soul, error) {
 	s, err := StartSoul(c, seed, b)
 	if err != nil {
 		return nil, err
@@ -359,7 +361,20 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 			}
 			continue
 		}
+		id, card, annotated := cutCard(id)
 		s.AdvanceForChoice(id)
+		if annotated && card != "" {
+			if p := s.Pending(); p == nil || p.EventID != card {
+				return nil, fmt.Errorf("replay action #%d: the answer was given to card %q, which is no longer drawn here", i, card)
+			}
+		}
+		if annotate != nil && !annotated && isAnswer(id) {
+			card := "" // "<choice>@" is an answer known to have no card to check
+			if p := s.Pending(); p != nil {
+				card = p.EventID
+			}
+			annotate[i] = id + cardSep + card
+		}
 		if _, err := s.Choose(id); err != nil {
 			return nil, fmt.Errorf("replay action #%d: %w", i, err)
 		}

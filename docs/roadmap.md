@@ -44,7 +44,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 - Retirement cards read `pension` instead of a hard-coded Polity list (bf646c23).
 
 **Tech debt** (noted 2026-11-30, gathered from every "open" line on this page; each item is one commit, small ones in-session; worked in this order)
-1. The action log does not record the card each answer was given to, so a Soul moved to new content (ADR 0018) can be cut later than the first changed card. Fix: record the card id with each answer (a log-format change, needs an ADR and a migration of saved logs); best done before many players have saves. Blocks the "What if" rewind.
+1. ✅ (ADR 0024) Answers are logged as `<choice>@<card>`; a replay stops at an answer whose card changed, so a moved Soul is cut there; older logs are annotated on the content they play when listed or opened.
 2. A Figure's last illness has no badge on the "Quan hệ" card (proto, web and a 1in8b deviation row) and is not followed after the Life's death; `make content-coverage` does not count `kin.ill` cards.
 3. The Ten Courts Sentences catch arguing Souls in the Asura realm before the hells (Afterlife reform phase 1).
 4. Kin work (ADR 0023): a cohabiting partner does not share the purse; Figures draw only bright Occupations.
@@ -157,7 +157,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 **Known gaps**
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
 - `make check` takes about 33–36 s on an idle machine (budget 60 s) after the engine and `contentlint` tests went parallel (`t.Parallel()`; the frozen probes stay serial). The proof-path balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s); with the phase 9 pacing, variety and coverage checks the whole `tools/balancesim` slow package takes ~5 min, and `make check-slow` ~8 min.
-- Saved Lives and content versions: solved by ADR 0018 (a Soul on older content replays on the current one; wording changes move it silently, gameplay changes keep the start of its log that still plays and tell the player). Its log does not record the card of each answer, so the cut can come later than the first changed card.
+- Saved Lives and content versions: solved by ADR 0018 (a Soul on older content replays on the current one; wording changes move it silently, gameplay changes keep the start of its log that still plays and tell the player). Since ADR 0024 each answer carries its card, so the cut lands at the first changed card.
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
 ## MVP
@@ -228,7 +228,7 @@ Not scheduled; each needs a grill round with the user and, where it changes how 
 1. **Karma Ledger: vows and debts across Lives (M).** A Soul makes a vow, takes a debt or earns a favour in one Life or Realm, and it comes due in a later Life as a planned card tied to a Figure ("the soul you wronged is reborn as your child", "you owe Mạnh Bà a memory"). The sharpest form of a Soul across Lives. Reuses `familiar` cards, Figures, Imprints, lineage rebirth (ADR 0019) and `plan` hooks; needs a Soul-scoped fact (engine feature, ADR).
 2. **Fate Lots and the epitaph card (S–M).** A "Lot of the day" in the rebirth draw: one shared seed and birth year, the same for every player. With it, a shareable epitaph card for each Life (portrait, years, Legacy radar, one starred Moment, a link to the replay). Reuses `ReplaySharedLife`, `ShareLifeButton`, `LegacyRadar`, `MemorialPortrait`.
 3. **Guided first Life and birth odds (S–M).** A first Life with a slower clock and in-place hints (what a Pursuit does, the first risk chip explained); the birth screen says "1 in N were born in … that year" with a map pin (deviation register row 15).
-4. **"What if" rewind (M).** After death, "Xem lại ngã rẽ": the three decisions that most shifted the outcome, and a replay from one of them with another choice, kept as a branch. **Blocked by** the tech-debt item "the action log does not record the card each answer was given to"; that fix becomes a prerequisite, best done before many saves exist.
+4. **"What if" rewind (M).** After death, "Xem lại ngã rẽ": the three decisions that most shifted the outcome, and a replay from one of them with another choice, kept as a branch. Its prerequisite, the card of each answer in the log, landed in ADR 0024.
 5. **Village and kin duties (M–L).** Death anniversaries (giỗ), clan elders and land, village festivals: money and Relations pressure through a Vietnamese Life, and a neglected rite starves the ancestor (Veneration). Needs a clan-level fact.
 
 **Others**

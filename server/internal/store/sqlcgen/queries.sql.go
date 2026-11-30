@@ -12,6 +12,34 @@ import (
 	"github.com/google/uuid"
 )
 
+const annotateChoices = `-- name: AnnotateChoices :execrows
+UPDATE lives
+SET choices = $1::text[]
+WHERE id = $2 AND content_version = $3 AND cardinality(choices) = $4::int
+  AND status = 'running'
+`
+
+type AnnotateChoicesParams struct {
+	Choices        []string
+	ID             uuid.UUID
+	ContentVersion string
+	ActionCount    int32
+}
+
+// Writes back a log whose answers now carry their cards (ADR 0024): same version, same length, nothing appended since.
+func (q *Queries) AnnotateChoices(ctx context.Context, arg AnnotateChoicesParams) (int64, error) {
+	result, err := q.db.Exec(ctx, annotateChoices,
+		arg.Choices,
+		arg.ID,
+		arg.ContentVersion,
+		arg.ActionCount,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const appendChoice = `-- name: AppendChoice :execrows
 UPDATE lives
 SET choices = array_append(choices, $2::text), snapshot = $4, updated_at = now()

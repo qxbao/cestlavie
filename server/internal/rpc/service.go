@@ -448,6 +448,7 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 		actions = append(actions, gateKin...)
 	}
 	residenceBefore := sl.Life().Residence().Territory
+	entry := sl.LogEntry(req.ChoiceId) // the answer with its card (ADR 0024)
 	entries, err := sl.Choose(req.ChoiceId)
 	if err != nil {
 		if len(gateKin) > 0 { // the lineage is gone: keep the refreshed Gate, so the next view no longer offers it
@@ -458,7 +459,7 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 		}
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
-	if err := s.appendChoices(ctx, &row, sl, append(actions, req.ChoiceId)); err != nil {
+	if err := s.appendChoices(ctx, &row, sl, append(actions, entry)); err != nil {
 		return nil, err
 	}
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil { // Dissolution ends the Soul into the Chronicle
@@ -568,13 +569,11 @@ func (s *Service) loadRow(ctx context.Context, id string) (store.Life, error) {
 	if err != nil {
 		return store.Life{}, err
 	}
+	if row, err = s.migrate(ctx, row); err != nil { // also writes the cards into an older log (ADR 0024)
+		return store.Life{}, err
+	}
 	if row.ContentVersion != s.version {
-		if row, err = s.migrate(ctx, row); err != nil {
-			return store.Life{}, err
-		}
-		if row.ContentVersion != s.version {
-			return store.Life{}, connect.NewError(connect.CodeFailedPrecondition, errUnreproducible)
-		}
+		return store.Life{}, connect.NewError(connect.CodeFailedPrecondition, errUnreproducible)
 	}
 	return row, nil
 }

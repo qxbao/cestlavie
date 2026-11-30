@@ -38,8 +38,11 @@ var failedActionRe = regexp.MustCompile(`replay action #(\d+)`)
 // is tried first; a binary search (every shorter start of a playable log plays too) is the fallback. A Soul whose
 // birth itself no longer plays stays outdated (RestartSoul).
 func (s *Service) migrate(ctx context.Context, row store.Life) (store.Life, error) {
-	if row.ContentVersion == s.version || row.Status != statusRunning {
+	if row.Status != statusRunning {
 		return row, nil
+	}
+	if row.ContentVersion == s.version {
+		return s.annotate(ctx, row), nil
 	}
 	memo := fmt.Sprintf("%s/%s/%s/%d", row.ID, row.ContentVersion, s.version, len(row.Choices))
 	if _, ok := unreproducible.Load(memo); ok {
@@ -140,4 +143,41 @@ func worldChangedYear(snapshot []byte) int32 {
 	var year int32
 	_ = json.Unmarshal(m[worldChangedKey], &year)
 	return year
+}
+
+// unannotatable remembers the logs whose card annotation failed, so a Soul is not replayed for it on every request.
+var unannotatable sync.Map
+
+// annotate writes the card of every answer into a log saved before ADR 0024, while the Soul is still on the content
+// it was played on, so the next content change can cut it at the first changed card. It changes nothing the player
+// sees; on any failure the log stays as it was.
+func (s *Service) annotate(ctx context.Context, row store.Life) store.Life {
+	if !engine.LogNeedsCards(row.Choices) {
+		return row
+	}
+	memo := fmt.Sprintf("%s/%s/%d", row.ID, row.ContentVersion, len(row.Choices))
+	if _, ok := unannotatable.Load(memo); ok {
+		return row
+	}
+	log, err := func() (log []string, err error) {
+		defer func() {
+			if p := recover(); p != nil {
+				log, err = nil, fmt.Errorf("annotation panicked: %v", p)
+			}
+		}()
+		return engine.AnnotateLog(s.c, uint64(row.Seed), engine.Birth{
+			Year: int(row.BirthYear), Territory: row.Territory, Name: row.FirstLifeName,
+		}, row.Choices)
+	}()
+	if err != nil {
+		unannotatable.Store(memo, true)
+		return row
+	}
+	n, err := s.q.AnnotateChoices(ctx, sqlcgen.AnnotateChoicesParams{
+		ID: row.ID, ContentVersion: row.ContentVersion, ActionCount: int32(len(row.Choices)), Choices: log,
+	})
+	if err == nil && n == 1 {
+		row.Choices = log
+	}
+	return row
 }
