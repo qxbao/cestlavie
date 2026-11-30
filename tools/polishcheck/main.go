@@ -305,6 +305,7 @@ var (
 		"Tuyên ngôn Độc lập", "Việt Nam Dân chủ Cộng hòa", "Điện Biên Phủ", "Genève", "Nhân Văn", "Giai Phẩm",
 		"Triều Tiên", "Hàn Quốc", "Bình Nhưỡng", "Đế quốc Đại Hàn", "Đông Học", "Giáp Ngọ",
 		"Indonesia", "Đông Ấn", "Aceh", "Krakatau", "Surabaya", "Bandung", "Jakarta", "Nusantara", "Kalimantan", "Nyepi",
+		"Kartini", "Ki Hadjar Dewantara", "Taman Siswa", "Yogyakarta", "Đông Timor", "Timor-Leste", "Lombok", "Palu",
 		"Paris", "Đông Đức", "Thái Bình", "Hà Tây", "Bắc Ninh", "Thái Nguyên",
 		"Tổ chức Thương mại Thế giới", "Thăng Long", "Cát Linh", "Hà Đông", "Bát Tràng", "Đông Hồ",
 		"Yagi", "Nghệ An", "Hà Tĩnh", "Văn Thân", "Công giáo", "Trung Kỳ",

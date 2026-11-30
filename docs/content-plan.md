@@ -155,6 +155,8 @@ Korea on main uses the agreed 1945 occupation-zone split and 1948 state formatio
 
 Indonesia uses one Territory with Dutch colonial rule, Japanese occupation and the Republic as its three Polities. The Territory uses Islam as its default Faith and represents Bali's Hindu tradition within the existing Hindu Cosmology. The six local briefs, 385 history and future cards (seven defining events), and 24 place Moments are draft. The 2025–2075 coverage cell also counts shared World Line cards. The route table adds eight routes and opens sixteen existing ones for Indonesian origins. Source and modeling limits are in [data sources](data-sources.md#indonesia-estimates).
 
+The Indonesia coverage follow-up adds 192 draft events and 30 place Moments. The six period counts are 119, 134, 108, 103, 114 and 159. Each reaches the lowest count of the other Territories in that period. The 163 new Decisions bring the Territory's choice-option count to 596. Nine draft notes document additional historical subjects.
+
 ### Standard units for one Territory (template)
 
 Every Territory wave is split into these units, in this order. Sizes are for one Territory.
