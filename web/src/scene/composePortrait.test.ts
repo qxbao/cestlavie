@@ -40,6 +40,7 @@ test("portraits preserve the Life's appearance and the Soul's Role, rank and lig
   const roles = [
     "underworld_service", "folk_deities", "heavenly_court", "heaven_host", "purgatory_penance",
     "hell_hierarchy", "jannah_garden", "jahannam_cleansing", "valkyrie_path", "draugr_barrow", "yama_service", "shinto_service",
+    "pure_land_vow",
   ];
   const uniforms = new Set(roles.map((role) => {
     const image = composePortrait({ kind: "soul", realm: "ten_courts", role });

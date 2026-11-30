@@ -319,6 +319,7 @@ const roleDress: Readonly<Record<string, RoleDress>> = {
   draugr_barrow: { robe: "ink", trim: "stone", hat: "crown", emblem: "pearl" },
   yama_service: { robe: "red", trim: "hair", hat: "official", emblem: "gold" },
   shinto_service: { robe: "cloth3", trim: "red", hat: "khan", emblem: "pearl" },
+  pure_land_vow: { robe: "cloth1", trim: "gold", hat: "veil", emblem: "pink" }, // a lotus on a plain robe
 };
 
 export interface SoulLook { role?: string; rankNo?: number; ranks?: number; reigning?: boolean }
