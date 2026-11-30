@@ -188,7 +188,7 @@ func (b *Bundle) loadNames(files map[string][]byte, add func(string, error)) {
 func (book *nameBook) compile(from, to int) error {
 	chinese := book.Culture == "chinese"
 	switch book.Culture {
-	case "chinese", "vietnamese", "russian", "indian", "english", "french", "japanese", "korean":
+	case "chinese", "vietnamese", "russian", "indian", "english", "french", "japanese", "korean", "indonesian":
 	default:
 		return fmt.Errorf("unknown culture %q", book.Culture)
 	}
@@ -318,7 +318,8 @@ func (b *Bundle) DrawName(rng *rand.Rand, territory string, year int, sex, faith
 		given = decade[index]
 	}
 	region, community := "", father.Community
-	if v := book.variant(rng, year, index, faith, standing, father); v != nil {
+	variant := book.variant(rng, year, index, faith, standing, father)
+	if v := variant; v != nil {
 		region = v.Region
 		if v.Community != "" {
 			community = v.Community
@@ -332,7 +333,9 @@ func (b *Bundle) DrawName(rng *rand.Rand, territory string, year int, sex, faith
 	}
 	first := given.pick(rng)
 	last := namePart{Text: father.Surname, Native: father.SurnameNative, Pinyin: father.SurnamePinyin, Female: father.SurnameFemale}
-	if last.Text == "" {
+	// An Indonesian personal name may already be complete, with no inherited family name.
+	// The variant table supplies clan surnames for communities that use them.
+	if last.Text == "" && (book.Culture != "indonesian" || variant != nil && len(variant.family.parts) > 0) {
 		last = family.pick(rng)
 	}
 	out := PersonName{Given: first.Text, Surname: last.Text, Region: region, Community: community,
@@ -342,6 +345,8 @@ func (b *Bundle) DrawName(rng *rand.Rand, territory string, year int, sex, faith
 		form = last.Female
 	}
 	switch book.Culture {
+	case "indonesian":
+		out.Display = strings.TrimSpace(first.Text + " " + form)
 	case "japanese": // family name first, as Vietnamese writes Japanese names
 		out.Display = form + " " + first.Text
 	case "chinese":
