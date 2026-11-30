@@ -38,6 +38,14 @@ const (
 
 const firstWPPYear = 1950
 
+// lastWPPYear is the last year of the WPP projection; later years hold its row (estimates).
+const lastWPPYear = 2100
+
+// anchorHorizon is the last year the hand-set anchors (GDP growth, prices, employment) are written to. The
+// timeline runs past it to the End of the Three Worlds (ADR 0026): GDP keeps the long-run growth, prices keep
+// the last anchored inflation rate, and every other anchor holds its last value.
+const anchorHorizon = 2075
+
 // Historical baseline in the absence of a national series: 105 boys per 100 girls.
 const historicalSexRatio = 105
 
@@ -273,7 +281,7 @@ func readWPP(path string) (map[string]map[int]wppRow, error) {
 		if err != nil {
 			return nil, err
 		}
-		if year > 2100 { // trailing rows of the file carry no data
+		if year > lastWPPYear { // trailing rows of the file carry no data
 			continue
 		}
 		var row wppRow
@@ -374,6 +382,18 @@ func (c curve) at(y int, logScale bool) float64 {
 	return a + t*(b-a)
 }
 
+// atOnTrend is the log-scale curve, continued past its last point at the annual rate of its last segment
+// (a price index keeps its last anchored inflation instead of freezing).
+func (c curve) atOnTrend(y int) float64 {
+	n := len(c.ys)
+	if n < 2 || y <= c.ys[n-1] {
+		return c.at(y, true)
+	}
+	prev, last := c.ys[n-2], c.ys[n-1]
+	rate := math.Log(c.vs[n-1]/c.vs[n-2]) / float64(last-prev)
+	return c.vs[n-1] * math.Exp(rate*float64(y-last))
+}
+
 // --- national series -----------------------------------------------------------------------
 
 func buildNation(key string, c country, from, to int, a *anchors, s *sources) (map[int]*yearData, error) {
@@ -382,8 +402,8 @@ func buildNation(key string, c country, from, to int, a *anchors, s *sources) (m
 		return nil, fmt.Errorf("no WPP data for %s", c.iso3)
 	}
 	w50, ok := w[firstWPPYear]
-	if !ok || w[to].pop == 0 {
-		return nil, fmt.Errorf("WPP data for %s does not cover %d–%d", c.iso3, firstWPPYear, to)
+	if !ok || w[min(to, lastWPPYear)].pop == 0 {
+		return nil, fmt.Errorf("WPP data for %s does not cover %d–%d", c.iso3, firstWPPYear, min(to, lastWPPYear))
 	}
 
 	popPts := map[int]float64{firstWPPYear: w50.pop * 1000}
@@ -402,19 +422,24 @@ func buildNation(key string, c country, from, to int, a *anchors, s *sources) (m
 	u5C := newCurve(withEnd(a.U5[key], firstWPPYear, w50.q5/1000))
 	srbC := newCurve(map[int]float64{1850: historicalSexRatio, firstWPPYear: w50.srb})
 
-	gdp := gdpSeries(s.income[c.geo], a.GDPGrowth[key], to)
+	gdp := gdpSeries(s.income[c.geo], a.GDPGrowth[key], anchorHorizon)
 	gini := giniSeries(s.gini[c.geo], a.Gini[key])
 
 	out := map[int]*yearData{}
 	for y := from; y <= to; y++ {
 		d := &yearData{}
-		if row, ok := w[y]; ok {
-			d.pop = val{row.pop * 1000, srcWPP, false}
-			d.births = val{row.births * 1000, srcWPP, false}
-			d.maleBirthShare = val{row.srb / (100 + row.srb), srcWPP, false}
-			d.e0 = val{row.lex, srcWPP, false}
-			d.u5 = val{row.q5 / 1000, srcWPP, false}
-			d.adult = val{row.q1560 / 1000, srcWPP, false}
+		row, ok := w[y]
+		src, held := srcWPP, false
+		if !ok && y > lastWPPYear { // past the projection: the last projected year holds
+			row, ok, src, held = w[lastWPPYear], true, srcEstimate, true
+		}
+		if ok {
+			d.pop = val{row.pop * 1000, src, held}
+			d.births = val{row.births * 1000, src, held}
+			d.maleBirthShare = val{row.srb / (100 + row.srb), src, held}
+			d.e0 = val{row.lex, src, held}
+			d.u5 = val{row.q5 / 1000, src, held}
+			d.adult = val{row.q1560 / 1000, src, held}
 			old, err := solveOld(d.u5.v, d.adult.v, d.e0.v)
 			if err != nil {
 				return nil, fmt.Errorf("%s %d: %w", key, y, err)
@@ -452,7 +477,9 @@ func withEnd(m map[int]float64, y int, v float64) map[int]float64 {
 	return out
 }
 
-func gdpSeries(pts map[int]float64, growth [2]float64, to int) func(int) val {
+// gdpSeries extrapolates GDP per capita after the last published year: growth declines linearly from
+// growth[0] to growth[1] by the horizon year and stays at growth[1] after it.
+func gdpSeries(pts map[int]float64, growth [2]float64, horizon int) func(int) val {
 	c := newCurve(pts)
 	last := c.ys[len(c.ys)-1]
 	return func(y int) val {
@@ -462,7 +489,7 @@ func gdpSeries(pts map[int]float64, growth [2]float64, to int) func(int) val {
 		}
 		v := pts[last]
 		for yy := last + 1; yy <= y; yy++ {
-			g := growth[0] + (growth[1]-growth[0])*float64(yy-(last+1))/float64(to-(last+1))
+			g := growth[0] + (growth[1]-growth[0])*min(1, float64(yy-(last+1))/float64(horizon-(last+1)))
 			v *= 1 + g
 		}
 		return val{v, srcEstimate, true}

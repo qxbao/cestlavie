@@ -56,7 +56,7 @@ export const landingText = {
     hint: "Bạn có thể đặt tên và chọn thời đại trước khi bắt đầu.",
     close: "Đóng",
     era: "Thời đại",
-    eras: { random: "Ngẫu nhiên", past: "Xưa (1850–1949)", present: "Hiện đại (1950–2025)", future: "Tương lai (2026–2045)" },
+    eras: { random: "Ngẫu nhiên", past: "Xưa (1850–1949)", present: "Hiện đại (1950–2026)" },
     territory: "Nơi sinh",
     territoryDrawn: "Ngẫu nhiên (theo số ca sinh)",
     countries: {
@@ -89,7 +89,7 @@ export const landingText = {
     title: "Luân hồi",
     hint: "Kiếp này khép lại, Linh hồn có thể đầu thai sang Kiếp khác.",
     steps: [
-      { name: "Kiếp", text: "Bạn sinh ra ở một nơi có thật, vào một năm trong khoảng 1850–2075. Lớn lên, bạn có thể đi học, kiếm việc hay rời quê." },
+      { name: "Kiếp", text: "Bạn sinh ra ở một nơi có thật, vào một năm trong khoảng 1850–2026. Lớn lên, bạn có thể đi học, kiếm việc hay rời quê." },
       { name: "Phán xét", text: "Khi bạn qua đời, những việc bạn từng làm sẽ được xét theo Tôn giáo của bạn lúc sinh thời." },
       { name: "Hậu kiếp", text: "Bạn đến một Cõi giới. Tùy nơi, bạn có thể nhận một Vai trò, lên chức hoặc chịu phạt." },
       { name: "Đầu thai", text: "Nếu uống canh Mạnh Bà, bạn sẽ quên gần hết Kiếp vừa qua. Dấu ấn vẫn có thể theo bạn sang Kiếp mới." },

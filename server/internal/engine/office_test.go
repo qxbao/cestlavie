@@ -65,6 +65,7 @@ func TestOfficeBidsClimbAndAHookDemotes(t *testing.T) {
 				if o.ID != bid || !o.Affordable {
 					continue
 				}
+				power := s.Life().Stats().Power
 				if _, err := s.Choose(o.ChoiceID); err != nil {
 					t.Fatal(err)
 				}
@@ -73,6 +74,10 @@ func TestOfficeBidsClimbAndAHookDemotes(t *testing.T) {
 					t.Fatal("a second bid in the same year was accepted")
 				}
 				won := s.Life().Work().Office.ID == "department_director"
+				// Taking the second Office grants offices.yml rules.enter at once, times its rung (2).
+				if want := min(100, power+2*c.Offices.Rules.Enter.Stats["power"]); won && s.Life().Stats().Power < want {
+					t.Fatalf("Power %d after taking the second Office, want at least %d", s.Life().Stats().Power, want)
+				}
 				return run{s, log}, won
 			}
 			log = append(log, p.Choices[0].ID)

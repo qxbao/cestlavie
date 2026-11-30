@@ -90,3 +90,10 @@ the World Line stays the roadmap item that needs its own ADR; Offices are its fi
 - **Keep the passive yearly roll for Offices.** Rejected by the user: 1in8b makes the player pay for every level,
   and the cost is the point.
 - **Let a coup or an election change the Polity.** Deferred: it is World Line influence, out of scope here.
+
+## Addendum (2026-11-30): an Office's standing grows with its rung
+
+A browser check found a new American mayor at Power 1, and every Office fed Power and Renown by the same +1 a year,
+a President no faster than a mayor. `rules.growth` is now applied times the rung (the first Office 1, the seventh 7),
+and `rules.enter` (Power 4, Renown 2) once on taking a higher Office, times its rung. Keeping the Occupation beside the
+Office stays as decided above (its pay is replaced). `make balance-gates` is due.

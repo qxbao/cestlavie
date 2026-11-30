@@ -248,7 +248,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               {pathPane}
               <div className={pane("quests")}><QuestLog life={life} /></div>
               <div className={pane("living")}>
-                <LivingList living={run.living} starving={life.starving} />
+                <LivingList living={run.living} starving={life.starving} text={life.starvingText} />
                 <FigureList roster={run.roster} year={year} ageless />
               </div>
             </>

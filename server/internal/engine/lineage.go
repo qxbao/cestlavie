@@ -297,12 +297,18 @@ func (a *Afterlife) Veneration() int { return a.stats[content.StatVeneration] }
 // Starving reports whether the Soul goes hungry: nobody remembers it and its stock is empty.
 func (a *Afterlife) Starving() bool { return a.starving }
 
+// StarvingText is the living panel's line for a starving Soul of this Cosmology (cycle.veneration).
+func (a *Afterlife) StarvingText() string {
+	return a.c.Afterlife.Cycle.Veneration.TextsFor(a.cosmo.ID).Panel
+}
+
 // lineageYear runs one year of the living world and of the offerings it makes.
 func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 	if a.ly == nil {
 		return nil
 	}
 	cfg := &a.c.Afterlife.Cycle.Veneration
+	texts := cfg.TextsFor(a.cosmo.ID)
 	a.ly.step(a.c, a.death.terr, a.death.year+a.year)
 	gain, remembered, wealth := a.ly.yield(cfg, a.death.faith)
 	if m := a.cosmo.Money; m != nil {
@@ -315,9 +321,9 @@ func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 	out := a.livingLines(gain)
 	if !remembered && !a.ly.said.gone {
 		a.ly.said.gone = true
-		text := cfg.Extinct
+		text := texts.Extinct
 		if heirs, _ := a.ly.alive(); len(heirs) > 0 {
-			text = cfg.Forgotten
+			text = texts.Forgotten
 		}
 		out = append(out, Entry{EventID: "lineage_gone", Text: text})
 	}
@@ -325,7 +331,7 @@ func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 	if a.starving {
 		if !a.ly.said.starving {
 			a.ly.said.starving = true
-			out = append(out, Entry{EventID: "starving", Text: cfg.Starving})
+			out = append(out, Entry{EventID: "starving", Text: texts.Starving})
 		}
 		if a.year%cfg.StarveEvery == 0 && cfg.StarveDrain > 0 {
 			a.apply(a.cosmo.Vital, -cfg.StarveDrain)

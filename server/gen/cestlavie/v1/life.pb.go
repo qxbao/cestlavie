@@ -5599,6 +5599,7 @@ type LifeView struct {
 	Quests              []*QuestLogEntry        `protobuf:"bytes,32,rep,name=quests,proto3" json:"quests,omitempty"`                                          // the quest log of the Afterlife
 	Living              []*Figure               `protobuf:"bytes,33,rep,name=living,proto3" json:"living,omitempty"`                                          // the descendants and old enemies of the dead Life, in the Afterlife
 	Starving            bool                    `protobuf:"varint,34,opt,name=starving,proto3" json:"starving,omitempty"`                                     // no living descendant remembers the Soul and its Veneration is gone
+	StarvingText        string                  `protobuf:"bytes,62,opt,name=starving_text,json=starvingText,proto3" json:"starving_text,omitempty"`          // the panel's line while starving, in the words of the Soul's Cosmology (Vietnamese)
 	Heirs               int32                   `protobuf:"varint,35,opt,name=heirs,proto3" json:"heirs,omitempty"`                                           // living descendants
 	Kalpa               int32                   `protobuf:"varint,36,opt,name=kalpa,proto3" json:"kalpa,omitempty"`                                           // the Kalpa the Soul lives in (1 = the first)
 	Scenarios           []string                `protobuf:"bytes,37,rep,name=scenarios,proto3" json:"scenarios,omitempty"`                                    // names of the World Line scenarios the Life lived through so far
@@ -5894,6 +5895,13 @@ func (x *LifeView) GetStarving() bool {
 		return x.Starving
 	}
 	return false
+}
+
+func (x *LifeView) GetStarvingText() string {
+	if x != nil {
+		return x.StarvingText
+	}
+	return ""
 }
 
 func (x *LifeView) GetHeirs() int32 {
@@ -6383,7 +6391,7 @@ func (x *CreateGuestSoulResponse) GetToken() string {
 
 type StartLifeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 0 = the engine draws the year uniformly over the World range (1850–2075).
+	// 0 = the engine draws the year uniformly from the first timeline year to world.yml last_birth (1850–2026); a later year is refused.
 	BirthYear int32 `protobuf:"varint,1,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"`
 	// Empty = the engine draws the Territory by the real births of the birth year.
 	Territory string `protobuf:"bytes,2,opt,name=territory,proto3" json:"territory,omitempty"`
@@ -8872,7 +8880,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05gifts\x18\x04 \x03(\tR\x05gifts\x12\x1f\n" +
 	"\vnative_name\x18\x05 \x01(\tR\n" +
 	"nativeName\x12\x16\n" +
-	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\xc5\x13\n" +
+	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\xea\x13\n" +
 	"\bLifeView\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x1d\n" +
 	"\n" +
@@ -8912,7 +8920,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04role\x18\x1f \x01(\v2\x16.cestlavie.v1.RoleViewR\x04role\x123\n" +
 	"\x06quests\x18  \x03(\v2\x1b.cestlavie.v1.QuestLogEntryR\x06quests\x12,\n" +
 	"\x06living\x18! \x03(\v2\x14.cestlavie.v1.FigureR\x06living\x12\x1a\n" +
-	"\bstarving\x18\" \x01(\bR\bstarving\x12\x14\n" +
+	"\bstarving\x18\" \x01(\bR\bstarving\x12#\n" +
+	"\rstarving_text\x18> \x01(\tR\fstarvingText\x12\x14\n" +
 	"\x05heirs\x18# \x01(\x05R\x05heirs\x12\x14\n" +
 	"\x05kalpa\x18$ \x01(\x05R\x05kalpa\x12\x1c\n" +
 	"\tscenarios\x18% \x03(\tR\tscenarios\x122\n" +

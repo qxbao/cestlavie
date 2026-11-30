@@ -59,7 +59,7 @@ A position a Soul holds in the Afterlife (hungry ghost, demon, soul-collector, J
 _Avoid_: class, job, afterlife career
 
 **End of the Three Worlds** (Diệt vong tam giới):
-The event at the last year of the timeline that ends the mortal world, the Afterlife and the heavens together; it moves when the timeline is extended.
+The event at the last year of the timeline (2150) that ends the mortal world, the Afterlife and the heavens together; it moves when the timeline is extended.
 _Avoid_: apocalypse, game over
 
 **Kalpa** (Đại kiếp):

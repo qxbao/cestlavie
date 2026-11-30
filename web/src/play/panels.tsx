@@ -145,12 +145,12 @@ export function QuestLog({ life }: { life: LifeView }) {
 }
 
 /** The descendants and old enemies of the dead Life the Afterlife watches: who still lives, blessed or haunted. */
-export function LivingList({ living, starving }: { living: Figure[]; starving: boolean }) {
+export function LivingList({ living, starving, text }: { living: Figure[]; starving: boolean; text?: string }) {
   if (living.length === 0 && !starving) return null;
   return (
     <section aria-label={vi.living.title} className="panel space-y-3 p-4">
       <h2 className="panel-title"><Icon name="living" className="panel-icon" />{vi.living.title}</h2>
-      {starving && <p className="text-sm tone-hardship">{vi.living.starving}</p>}
+      {starving && <p className="text-sm tone-hardship">{text || vi.living.starving}</p>}
       <ul className="space-y-1 text-sm">
         {living.map((f) => (
           <li key={f.id} className={f.alive ? "" : "text-fg-2 line-through"}>

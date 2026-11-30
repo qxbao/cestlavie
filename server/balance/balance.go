@@ -118,8 +118,9 @@ type life struct {
 }
 
 func birthRange(c *content.Bundle, cohort BirthCohort) (int, int, error) {
-	from, to := c.World.From, c.World.To
+	from, to := c.World.From, c.World.LastBirth // a random birth is never after the present (ADR 0026)
 	if cohort != (BirthCohort{}) {
+		to = c.World.To // an explicit cohort may still be born in any timeline year
 		if c.World.Territory(cohort.Territory) == nil {
 			return 0, 0, fmt.Errorf("unknown cohort Territory %q", cohort.Territory)
 		}

@@ -49,7 +49,8 @@ type OfficeRules struct {
 	Odds    OfficeOdds   `yaml:"odds"`
 	Reelect OfficeOdds   `yaml:"reelect"`
 	Labels  []OddsLabel  `yaml:"labels"` // the words for the odds of a bid, by rising upper bound
-	Growth  Growth       `yaml:"growth"` // applied each year in Office
+	Growth  Growth       `yaml:"growth"` // applied each year in Office, times the rung (1 for the first Office)
+	Enter   Growth       `yaml:"enter"`  // applied once on taking a higher Office, times its rung
 	Dark    OfficeDark   `yaml:"dark"`
 	Honest  OfficeHonest `yaml:"honest"`
 	Retire  int          `yaml:"retire"` // the default age at which an Office is left

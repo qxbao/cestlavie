@@ -1,10 +1,14 @@
 # yaml-language-server: $schema=../schema/world.schema.json
-# Territories (modern borders) and the Polity timeline of each, 1850–2075.
+# Territories (modern borders) and the Polity timeline of each, 1850–2150.
 # Polities are named neutrally by their historical names and described by facts only.
 # Every Territory needs one Polity for every year, with no gap and no overlap.
 # branches splits a Faith into denominations (rough shares among its followers, phase 4b-2: Catholic, Orthodox, Protestant incl. Anglican); default_faith is the Faith a Life recorded as "no religion" at birth is judged as (the Territory's folk or cultural religion).
 from: 1850
-to: 2075
+# The End of the Three Worlds comes in the last timeline year; years after the data's 2075 horizon are
+# extrapolated by tools/worlddata (ADR 0026).
+to: 2150
+# The latest year a new Life is born in, by choice or by a random draw: the present. Raise it each year.
+last_birth: 2026
 # Countries are what a player picks at birth; a country with several Territories draws one by its real births.
 countries:
   - { id: vietnam, name_vi: Việt Nam }
@@ -27,7 +31,7 @@ territories:
       - { id: dai_nam, name: Đại Nam (Nguyễn dynasty), name_vi: Đại Nam, from: 1850, to: 1883 }
       - { id: french_tonkin, name: French Tonkin, name_vi: Bắc Kỳ thuộc Pháp, from: 1884, to: 1944 }
       - { id: drv, name: Democratic Republic of Vietnam, name_vi: Việt Nam Dân chủ Cộng hòa, from: 1945, to: 1975 }
-      - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2075 }
+      - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2150 }
   - id: vietnam_north_central
     country: vietnam
     name: North-Central Vietnam (Thanh Hóa to Quảng Bình)
@@ -39,7 +43,7 @@ territories:
       - { id: dai_nam, name: Đại Nam (Nguyễn dynasty), name_vi: Đại Nam, from: 1850, to: 1883 }
       - { id: french_annam, name: Protectorate of Annam, name_vi: Trung Kỳ thuộc Pháp, from: 1884, to: 1944 }
       - { id: drv, name: Democratic Republic of Vietnam, name_vi: Việt Nam Dân chủ Cộng hòa, from: 1945, to: 1975 }
-      - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2075 }
+      - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2150 }
   - id: vietnam_south_central
     country: vietnam
     name: South-Central Vietnam (Quảng Trị to Bình Thuận, with the Central Highlands)
@@ -52,7 +56,7 @@ territories:
       - { id: french_annam, name: Protectorate of Annam, name_vi: Trung Kỳ thuộc Pháp, from: 1884, to: 1948 }
       - { id: state_of_vietnam, name: State of Vietnam, name_vi: Quốc gia Việt Nam, from: 1949, to: 1954 }
       - { id: rvn, name: Republic of Vietnam, name_vi: Việt Nam Cộng hòa, from: 1955, to: 1975 }
-      - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2075 }
+      - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2150 }
   - id: vietnam_south
     country: vietnam
     name: Southern Vietnam (Cochinchina)
@@ -66,7 +70,7 @@ territories:
       - { id: cochinchina_republic, name: Autonomous Republic of Cochinchina, name_vi: Cộng hòa Nam Kỳ tự trị, from: 1946, to: 1948 }
       - { id: state_of_vietnam, name: State of Vietnam, name_vi: Quốc gia Việt Nam, from: 1949, to: 1954 }
       - { id: rvn, name: Republic of Vietnam, name_vi: Việt Nam Cộng hòa, from: 1955, to: 1975 }
-      - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2075 }
+      - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2150 }
   - id: china
     country: china
     name: China
@@ -76,7 +80,7 @@ territories:
     polities:
       - { id: qing, name: Qing Empire, name_vi: Đế quốc Đại Thanh, from: 1850, to: 1911 }
       - { id: roc, name: Republic of China, name_vi: Trung Hoa Dân Quốc, from: 1912, to: 1948 }
-      - { id: prc, name: People's Republic of China, name_vi: Cộng hòa Nhân dân Trung Hoa, from: 1949, to: 2075 }
+      - { id: prc, name: People's Republic of China, name_vi: Cộng hòa Nhân dân Trung Hoa, from: 1949, to: 2150 }
   - id: usa
     country: usa
     name: United States
@@ -84,7 +88,7 @@ territories:
     default_faith: folk
     branches: { christian: { catholic: 0.27, orthodox: 0.03, protestant: 0.7 } }
     polities:
-      - { id: usa, name: United States of America, name_vi: Hợp chúng quốc Hoa Kỳ, from: 1850, to: 2075 }
+      - { id: usa, name: United States of America, name_vi: Hợp chúng quốc Hoa Kỳ, from: 1850, to: 2150 }
   - id: uk
     country: uk
     name: United Kingdom
@@ -93,7 +97,7 @@ territories:
     branches: { christian: { catholic: 0.18, orthodox: 0.02, protestant: 0.8 } }
     polities:
       - { id: uk_gb_ireland, name: United Kingdom of Great Britain and Ireland, name_vi: Vương quốc Liên hiệp Anh và Ireland, from: 1850, to: 1921 }
-      - { id: uk_gb_ni, name: United Kingdom of Great Britain and Northern Ireland, name_vi: Vương quốc Liên hiệp Anh và Bắc Ireland, from: 1922, to: 2075 }
+      - { id: uk_gb_ni, name: United Kingdom of Great Britain and Northern Ireland, name_vi: Vương quốc Liên hiệp Anh và Bắc Ireland, from: 1922, to: 2150 }
   - id: russia
     country: russia
     name: Russia
@@ -104,7 +108,7 @@ territories:
       - { id: russian_empire, name: Russian Empire, name_vi: Đế quốc Nga, from: 1850, to: 1916 }
       - { id: revolution, name: Provisional Government and Soviet Russia, name_vi: Chính phủ lâm thời và nước Nga Xô viết, from: 1917, to: 1921 }
       - { id: ussr, name: Union of Soviet Socialist Republics, name_vi: Liên bang Cộng hòa Xã hội Chủ nghĩa Xô viết, from: 1922, to: 1991 }
-      - { id: russian_federation, name: Russian Federation, name_vi: Liên bang Nga, from: 1992, to: 2075 }
+      - { id: russian_federation, name: Russian Federation, name_vi: Liên bang Nga, from: 1992, to: 2150 }
   - id: india
     country: india
     name: India
@@ -115,7 +119,7 @@ territories:
       - { id: east_india_company, name: East India Company rule, name_vi: Công ty Đông Ấn cai trị, from: 1850, to: 1857 }
       - { id: british_raj, name: British Raj, name_vi: Ấn Độ thuộc Anh, from: 1858, to: 1946 }
       - { id: dominion_of_india, name: Dominion of India, name_vi: Lãnh thổ tự trị Ấn Độ, from: 1947, to: 1949 }
-      - { id: republic_of_india, name: Republic of India, name_vi: Cộng hòa Ấn Độ, from: 1950, to: 2075 }
+      - { id: republic_of_india, name: Republic of India, name_vi: Cộng hòa Ấn Độ, from: 1950, to: 2150 }
   - id: france
     country: france
     name: France (metropolitan)
@@ -129,7 +133,7 @@ territories:
       - { id: vichy_france, name: French State (Vichy), name_vi: Nhà nước Pháp (Vichy), from: 1940, to: 1943 }
       - { id: french_provisional_govt, name: Provisional Government of the French Republic, name_vi: Chính phủ lâm thời Cộng hòa Pháp, from: 1944, to: 1946 }
       - { id: french_fourth_republic, name: French Fourth Republic, name_vi: Đệ Tứ Cộng hòa Pháp, from: 1947, to: 1957 }
-      - { id: french_fifth_republic, name: French Fifth Republic, name_vi: Đệ Ngũ Cộng hòa Pháp, from: 1958, to: 2075 }
+      - { id: french_fifth_republic, name: French Fifth Republic, name_vi: Đệ Ngũ Cộng hòa Pháp, from: 1958, to: 2150 }
   - id: japan
     country: japan
     name: Japan
@@ -140,4 +144,4 @@ territories:
       - { id: tokugawa_shogunate, name: Tokugawa shogunate, name_vi: Mạc phủ Tokugawa, from: 1850, to: 1867 }
       - { id: empire_of_japan, name: Empire of Japan, name_vi: Đế quốc Nhật Bản, from: 1868, to: 1944 }
       - { id: allied_occupation_of_japan, name: Allied occupation of Japan, name_vi: Nhật Bản dưới sự chiếm đóng của Đồng Minh, from: 1945, to: 1951 }
-      - { id: state_of_japan, name: Japan, name_vi: Nhà nước Nhật Bản, from: 1952, to: 2075 }
+      - { id: state_of_japan, name: Japan, name_vi: Nhà nước Nhật Bản, from: 1952, to: 2150 }

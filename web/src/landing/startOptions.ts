@@ -3,10 +3,11 @@
  *  country; within one the server draws the Territory by real births (docs/reference/1in8b-deviations.md, row 21). */
 export interface StartOptions { birthYear?: number; country?: string; imprint?: string }
 
-export type Era = "random" | "past" | "present" | "future";
-export const eras: readonly Era[] = ["random", "past", "present", "future"];
+export type Era = "random" | "past" | "present";
+export const eras: readonly Era[] = ["random", "past", "present"];
+// A new Life is never born after the present: content/world/world.yml last_birth (ADR 0026).
 const eraYears: Record<Exclude<Era, "random">, readonly [number, number]> = {
-  past: [1850, 1949], present: [1950, 2025], future: [2026, 2045], // a future birth keeps 30 years before 2075
+  past: [1850, 1949], present: [1950, 2026],
 };
 
 /** The country ids of content/world/world.yml, in the order the options list them. */
