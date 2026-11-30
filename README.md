@@ -55,7 +55,7 @@ Most life simulators hand you a random life and a score. C'est la vie keeps thre
   <tr>
     <td align="center" width="25%"><h3>8,091</h3>hand-curated cards<br>(7,488 human-reviewed)</td>
     <td align="center" width="25%"><h3>300 years</h3>of timeline, 1850–2150,<br>with 12 future scenarios</td>
-    <td align="center" width="25%"><h3>13</h3>Territories in 9 countries,<br>71 emigration routes</td>
+    <td align="center" width="25%"><h3>14</h3>Territories in 10 countries,<br>79 emigration routes</td>
     <td align="center" width="25%"><h3>7 · 59</h3>afterlife Cosmologies<br>and their Realms</td>
   </tr>
   <tr>

@@ -11,7 +11,11 @@ function pixelAt(frame: IndexedFrame, x: number, y: number): Rgba {
 function differs(a: IndexedFrame, b: IndexedFrame, rows: readonly [number, number] = [0, 360]): number {
   let count = 0;
   for (let i = rows[0] * 640; i < rows[1] * 640; i++) {
-    if (pixelAt(a, i % 640, Math.floor(i / 640)).join() !== pixelAt(b, i % 640, Math.floor(i / 640)).join()) count++;
+    const x = i % 640;
+    const y = Math.floor(i / 640);
+    const left = pixelAt(a, x, y);
+    const right = pixelAt(b, x, y);
+    if (left[0] !== right[0] || left[1] !== right[1] || left[2] !== right[2] || left[3] !== right[3]) count++;
   }
   return count;
 }
