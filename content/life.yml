@@ -40,6 +40,7 @@ nominal_units_2010:
   uk: 0.67
   usa: 1
   france: 0.86
+  japan: 111
 # Family money (ADR 0011). A child owns no money until work, a gift or an inheritance gives it some; the household's
 # wealth is kept apart and only shapes the child's Wealth. At leave_age the Life leaves home with a gift sized by the
 # income fifth (poorest first), in years of the Territory-year's median income; when a parent dies the Life gets its
@@ -133,6 +134,7 @@ debt:
       - { territories: [india], from: 1920, to: 2075, note: "Provincial Insolvency Act 1920 (individual insolvency, approximate)" }
       - { territories: [russia], from: 2015, to: 2075, note: "Federal law on the insolvency of individuals, in force 1 October 2015" }
       - { territories: [china], from: 2021, to: 2075, note: "Shenzhen personal insolvency regulations 2021, a pilot (approximate for the whole Territory)" }
+      - { territories: [japan], from: 1952, to: 2075, note: "Bankruptcy Act 1922; the 1952 amendment added the discharge that frees an honest debtor from the rest of the debt" }
       - { territories: [france], from: 2004, to: 2075, note: "Rétablissement personnel (law of 1 August 2003, in force 2004): household over-indebtedness ends in a debt write-off" }
 # Late life (ADR 0013 decision 6; content/events/late_life.yml). Retiring before the legal age (opens early_years before
 # it) costs early_cut of the pension per year, up to max_cut, and a forced retirement bears forced_cut_share of that;
@@ -389,6 +391,8 @@ illness:
     - { territories: [france], from_year: 1945, mult: 0.25 }
     - { territories: [france], from_year: 2000, mult: 0.1 }
     - { territories: [india], from_year: 2018, mult: 0.7 }
+    - { territories: [japan], from_year: 1927, to_year: 1960, mult: 0.6 }
+    - { territories: [japan], from_year: 1961, mult: 0.3 }
   # The "Khám sức khỏe" lifestyle option (content/investment.yml): finds hidden chronic conditions and catches a
   # screenable disease early.
   screening:

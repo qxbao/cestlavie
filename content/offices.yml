@@ -678,3 +678,86 @@ polities:
       - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 5, terms: 2 }
     army: *france_army
     crossings: *france_crossings
+
+  # Japan. The shogun and the emperor are hereditary and never an Office; the shogunate's senior councils were
+  # filled by appointment from the vassal houses. The Imperial Diet sat from 1890 (an elected lower house, the
+  # prime minister still named on the advice of the elder statesmen); generals and admirals often led cabinets, and
+  # young officers tried coups in 1932 and 1936. Women stood for the Diet from 1946. The Self-Defense Forces date
+  # from 1954 and stay under civilian control: no general has led a postwar cabinet.
+  - polity: tokugawa_shogunate
+    way: court
+    men_only: true
+    politics:
+      - { id: daikan, title: Đại quan, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: bugyo, title: Phụng hành, pay: 1.8, min_years: 3 }
+      - { id: wakadoshiyori, title: Nhược niên ký, pay: 2.3, min_years: 3 }
+      - { id: roju, title: Lão trung, pay: 2.9, min_years: 3 }
+      - { id: tairo, title: Đại lão, pay: 3.5, min_years: 3 }
+  - polity: empire_of_japan
+    to: 1884
+    way: appointment
+    men_only: true
+    politics:
+      - { id: governor, title: Tỉnh trưởng, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: vice_minister, title: Thứ trưởng, pay: 1.9, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: councillor, title: Tham nghị, pay: 3.0, min_years: 2 }
+      - { id: chancellor, title: Thái chính đại thần, pay: 3.6, min_years: 2 }
+    army: &japan_imperial_army
+      - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
+      - { id: general, title: Đại tướng, pay: 2.7, min_years: 3 }
+      - { id: chief_of_staff, title: Tổng Tham mưu trưởng, pay: 3.0, min_years: 3 }
+  - polity: empire_of_japan
+    from: 1885
+    to: 1889
+    way: appointment
+    men_only: true
+    politics:
+      - { id: governor, title: Tỉnh trưởng, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: vice_minister, title: Thứ trưởng, pay: 1.9, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 2 }
+    army: *japan_imperial_army
+    crossings: &japan_imperial_crossings
+      - { from: general, to: prime_minister }
+  - polity: empire_of_japan
+    from: 1890
+    way: election
+    men_only: true
+    coup: true
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: diet_member, title: Dân biểu Hạ viện, pay: 1.9, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 2 }
+    army: *japan_imperial_army
+    crossings: *japan_imperial_crossings
+  - polity: allied_occupation_of_japan
+    way: election
+    follows: [empire_of_japan]
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 0.8, term: 4 }
+      - { id: diet_member, title: Dân biểu Hạ viện, pay: 1.9, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 2 }
+  - polity: state_of_japan
+    to: 1953
+    way: election
+    follows: [allied_occupation_of_japan]
+    politics: &japan_civil
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 1.0, term: 4 }
+      - { id: governor, title: Thống đốc tỉnh, pay: 1.8, min_years: 2, term: 4 }
+      - { id: diet_member, title: Dân biểu Hạ viện, pay: 2.1, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.7, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.8, min_years: 2 }
+  - polity: state_of_japan
+    from: 1954
+    way: election
+    politics: *japan_civil
+    army:
+      - { id: colonel, title: Đại tá Lực lượng Phòng vệ, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: major_general, title: Thiếu tướng Lực lượng Phòng vệ, pay: 1.9, min_years: 3 }
+      - { id: lieutenant_general, title: Trung tướng Lực lượng Phòng vệ, pay: 2.3, min_years: 3 }
+      - { id: chief_of_joint_staff, title: Tham mưu trưởng Liên quân, pay: 2.8, min_years: 3 }

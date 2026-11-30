@@ -101,7 +101,7 @@ func (l *Life) bornInto(family BirthFamily) {
 	f.useBirthParent(family.Father, l.year)
 	father := f.BirthName
 	if westernMarriage(l.terr.ID, l.birthYear, mix(l.seed, 0, 15)) {
-		l.figures[0].takeSurname(father.Surname)
+		l.figures[0].takeSurname(father.Surname, l.terr.ID)
 	}
 	l.identity.BirthName = l.c.DrawName(newRand(mix(l.seed, 0, 11)), l.terr.ID, l.birthYear, l.origin.Sex, l.origin.Faith, l.origin.Standing, father)
 	for try := 1; try <= l.c.Life.Figures.Kin.Names.Retries && l.parentNameTaken(l.identity.BirthName.Given); try++ { // never a parent's name
@@ -142,12 +142,21 @@ func (f Figure) parentAt(year int) BirthParent {
 	return BirthParent{Name: f.BirthName, BirthYear: year - f.Age, Faith: f.Faith, Standing: f.Standing}
 }
 
+// westernMarriage says whether a wife takes her husband's surname: the Western custom in the UK, the USA and France
+// (less often after 1970), and the law in Japan from the Meiji Civil Code of 1898 (one surname per household).
 func westernMarriage(territory string, year int, seed uint64) bool {
+	if territory == "japan" {
+		return year >= 1898
+	}
 	return (territory == "uk" || territory == "usa" || territory == "france") && (year < 1970 || newRand(seed).IntN(4) != 0)
 }
 
-func (f *Figure) takeSurname(surname string) {
+// takeSurname gives the Figure a married surname, in the name order of the Territory (family name first in Japan).
+func (f *Figure) takeSurname(surname, territory string) {
 	f.MarriedSurname, f.Name = surname, f.BirthName.Given+" "+surname
+	if territory == "japan" {
+		f.Name = surname + " " + f.BirthName.Given
+	}
 }
 
 func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {

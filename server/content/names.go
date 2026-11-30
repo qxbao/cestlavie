@@ -188,7 +188,7 @@ func (b *Bundle) loadNames(files map[string][]byte, add func(string, error)) {
 func (book *nameBook) compile(from, to int) error {
 	chinese := book.Culture == "chinese"
 	switch book.Culture {
-	case "chinese", "vietnamese", "russian", "indian", "english", "french":
+	case "chinese", "vietnamese", "russian", "indian", "english", "french", "japanese":
 	default:
 		return fmt.Errorf("unknown culture %q", book.Culture)
 	}
@@ -342,6 +342,8 @@ func (b *Bundle) DrawName(rng *rand.Rand, territory string, year int, sex, faith
 		form = last.Female
 	}
 	switch book.Culture {
+	case "japanese": // family name first, as Vietnamese writes Japanese names
+		out.Display = form + " " + first.Text
 	case "chinese":
 		out.Display = last.Text + " " + first.Text
 		out.Native = last.Native + first.Native

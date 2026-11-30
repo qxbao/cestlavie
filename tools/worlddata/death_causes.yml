@@ -17,6 +17,7 @@ profiles:
   modern_russia: {tuberculosis: 1, infection: 5, homicide: 1.4, road_accident: 1.5, other_accident: 3.5, lung_cancer: 3, cancer: 11, cardiovascular: 48, liver_disease: 3, overdose: 0.6, other: 22}
   modern_china: {tuberculosis: 0.4, infection: 5, homicide: 0.2, road_accident: 2, other_accident: 3, lung_cancer: 6, cancer: 15, cardiovascular: 42, liver_disease: 2, overdose: 0.1, other: 24.3}
   modern_india: {cholera: 0.1, tuberculosis: 3, infection: 14, homicide: 0.5, road_accident: 2.5, other_accident: 3, lung_cancer: 1, cancer: 8, cardiovascular: 29, liver_disease: 2, overdose: 0.2, other: 36.7}
+  modern_japan: {tuberculosis: 0.1, infection: 10, homicide: 0.03, road_accident: 0.3, other_accident: 2.5, lung_cancer: 5.5, cancer: 21, cardiovascular: 22, liver_disease: 1, overdose: 0.02, other: 37.55}
   modern_vietnam: {cholera: 0.1, tuberculosis: 2, infection: 10, homicide: 0.4, road_accident: 3, other_accident: 3, lung_cancer: 4, cancer: 12, cardiovascular: 32, liver_disease: 4, overdose: 0.5, other: 29}
 
 # Each baseline holds until the next change. The latest profile also serves as
@@ -28,6 +29,7 @@ timelines:
   russia:  {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_russia}
   china:   {1850: early_asia, 1900: transition_asia, 1945: postwar_asia, 1975: late_asia, 2000: modern_china}
   india:   {1850: early_asia, 1900: transition_asia, 1945: postwar_asia, 1975: late_asia, 2000: modern_india}
+  japan:   {1850: early_asia, 1900: transition_asia, 1945: postwar_asia, 1960: late_west, 2000: modern_japan}
   vietnam: {1850: early_asia, 1900: transition_asia, 1945: postwar_asia, 1975: late_asia, 2000: modern_vietnam}
 
 # Shocks reserve a share of deaths during inclusive windows. Remaining deaths
@@ -60,6 +62,18 @@ shocks:
   india:
     - {from: 1943, to: 1944, shares: {famine: 8}}
     - {from: 1947, to: 1948, shares: {war: 2, homicide: 2}}
+  japan:
+    - {from: 1858, to: 1862, shares: {cholera: 8}}
+    - {from: 1868, to: 1869, shares: {battle: 1}}
+    - {from: 1877, to: 1877, shares: {battle: 1, cholera: 2}}
+    - {from: 1886, to: 1886, shares: {cholera: 7}}
+    - {from: 1894, to: 1895, shares: {battle: 0.5, cholera: 3}}
+    - {from: 1904, to: 1905, shares: {battle: 6}}
+    - {from: 1923, to: 1923, shares: {other_accident: 8, homicide: 0.5}}
+    - {from: 1937, to: 1941, shares: {battle: 4}}
+    - {from: 1942, to: 1943, shares: {battle: 12, war: 2}}
+    - {from: 1944, to: 1945, shares: {battle: 25, war: 15}}
+    - {from: 2011, to: 2011, shares: {other_accident: 1.4}}
   vietnam:
     - {from: 1946, to: 1954, shares: {battle: 3, war: 4}}
     - {from: 1965, to: 1975, shares: {battle: 5, war: 6}}
@@ -83,3 +97,4 @@ maternal_per_100000_births:
   china:   {1850: 1000, 1900: 900, 1950: 750, 2000: 60, 2023: 18}
   india:   {1850: 1100, 1900: 1000, 1950: 800, 2000: 380, 2023: 80}
   vietnam: {1850: 1000, 1900: 900, 1950: 650, 2000: 100, 2023: 50}
+  japan:   {1850: 800, 1900: 400, 1950: 160, 2000: 7, 2023: 3}

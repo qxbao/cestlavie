@@ -320,7 +320,7 @@ func (l *Life) marryNames(f *Figure) {
 		return
 	}
 	if f.Sex == "female" {
-		f.takeSurname(l.identity.BirthName.Surname)
+		f.takeSurname(l.identity.BirthName.Surname, l.terr.ID)
 		return
 	}
 	id := &l.identity

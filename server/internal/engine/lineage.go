@@ -101,7 +101,7 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 			if f.Sex == "female" {
 				father = ly.partner(c, terr, year, *f)
 				if westernMarriage(terr.ID, year, mix(ly.nameSeed, f.ID, 15)) {
-					f.takeSurname(father.Name.Surname)
+					f.takeSurname(father.Name.Surname, terr.ID)
 				}
 			}
 			ly.married[f.ID], ly.dirty, married = father, true, true

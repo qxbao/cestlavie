@@ -2,7 +2,7 @@
 # ESTIMATE ("true to the spirit of the era"), informed by published demographic and historical
 # literature but not copied from any dataset; every value derived from it is flagged estimated.
 #
-# National series are keyed by country (vietnam, china, usa, uk, russia, india, france). Vietnam is split
+# National series are keyed by country (vietnam, china, usa, uk, russia, india, france, japan). Vietnam is split
 # into North/Central/South Territories by the population shares at the bottom.
 # Pre-1950 life expectancy and under-5 mortality are interpolated between these anchors and the
 # UN WPP 2024 value of 1950; later years come straight from WPP.
@@ -16,6 +16,7 @@ e0:
   china: {1850: 32, 1860: 25, 1864: 24, 1870: 30, 1877: 24, 1880: 29, 1900: 31, 1920: 30, 1928: 29, 1931: 27, 1937: 27, 1943: 27, 1946: 33, 1949: 41}
   india: {1850: 26, 1865: 25, 1877: 21, 1880: 25, 1897: 22, 1900: 24, 1908: 23, 1911: 22, 1918: 18, 1919: 22, 1921: 24, 1931: 27, 1941: 30, 1943: 25, 1946: 32, 1949: 38}
   vietnam: {1850: 30, 1900: 31, 1930: 36, 1944: 29, 1945: 25, 1946: 36, 1949: 45}
+  japan: {1850: 34, 1858: 31, 1860: 34, 1880: 37, 1891: 43, 1900: 44, 1917: 43, 1918: 37, 1920: 42, 1926: 45, 1935: 47, 1940: 48, 1943: 45, 1944: 36, 1945: 24, 1946: 45, 1947: 52, 1949: 57}
 
 # Probability of dying before age 5, before 1950.
 u5:
@@ -26,6 +27,7 @@ u5:
   china: {1850: 0.40, 1900: 0.40, 1930: 0.38, 1946: 0.28, 1949: 0.23}
   india: {1850: 0.46, 1900: 0.45, 1918: 0.50, 1921: 0.46, 1946: 0.33, 1949: 0.30}
   vietnam: {1850: 0.40, 1900: 0.38, 1930: 0.28, 1945: 0.33, 1949: 0.17}
+  japan: {1850: 0.33, 1900: 0.25, 1918: 0.26, 1925: 0.22, 1940: 0.15, 1945: 0.20, 1947: 0.12, 1949: 0.09}
 
 # Income inequality (Gini, 0-1) before the first published point; published points take over.
 gini:
@@ -36,6 +38,7 @@ gini:
   china: {1850: 0.45, 1900: 0.46, 1950: 0.38, 1960: 0.30}
   india: {1850: 0.48, 1900: 0.48, 1950: 0.40, 1960: 0.37}
   vietnam: {1850: 0.42, 1900: 0.45, 1950: 0.45, 1975: 0.35}
+  japan: {1850: 0.45, 1900: 0.50, 1937: 0.55, 1945: 0.45, 1960: 0.36}
 
 # GDP-per-capita growth per year after the last published year: [first year, 2075], linear decline.
 # A neutral baseline extrapolation, not a forecast (authored futures belong to the World Line).
@@ -47,6 +50,7 @@ gdp_growth:
   france: [0.011, 0.01]
   russia: [0.02, 0.01]
   india: [0.05, 0.02]
+  japan: [0.008, 0.007]
 
 # Faith shares at anchor years (linear in between, held outside). Categories as in the engine.
 faith:
@@ -120,6 +124,16 @@ faith:
     2000: {folk: 0.2, buddhist: 0.25, christian: 0.1, none: 0.4, other: 0.05}
     2025: {folk: 0.2, buddhist: 0.25, christian: 0.1, none: 0.4, other: 0.05}
     2075: {folk: 0.18, buddhist: 0.22, christian: 0.1, none: 0.45, other: 0.05}
+  # Japan: most people take part in both Shinto and Buddhist rites; the share is the one a Life is judged by.
+  # Shinto is counted as folk until it has a Faith of its own. Hidden Christians before 1873, the new religions
+  # (Tenrikyo, Soka Gakkai...) under other.
+  japan:
+    1850: {folk: 0.45, buddhist: 0.53, christian: 0.002, other: 0.018}
+    1900: {folk: 0.45, buddhist: 0.5, christian: 0.004, other: 0.046}
+    1950: {folk: 0.35, buddhist: 0.45, christian: 0.005, none: 0.1, other: 0.095}
+    2000: {folk: 0.25, buddhist: 0.3, christian: 0.01, none: 0.35, other: 0.09}
+    2025: {folk: 0.22, buddhist: 0.25, christian: 0.01, none: 0.45, other: 0.07}
+    2075: {folk: 0.2, buddhist: 0.2, christian: 0.01, none: 0.52, other: 0.07}
 
 # Birth Standing: share of births per non-free category at anchor years (linear in between, held
 # by the end anchors); `free` is the remainder. Categories not listed for a Territory are 0.
@@ -130,6 +144,12 @@ standing:
     persecuted: {1850: 0.003, 1865: 0.003, 1866: 0.12, 1964: 0.12, 1965: 0.03, 1980: 0.005, 2000: 0.002, 2075: 0.002}
   france:
     persecuted: {1850: 0, 1939: 0, 1940: 0.008, 1944: 0.008, 1945: 0, 2075: 0}
+  # Japan: caste = the outcaste status groups (eta, hinin) until the 1871 emancipation edict, then the buraku
+  # communities that kept facing discrimination; persecuted = Koreans in Japan, colonial subjects from 1910 and
+  # foreigners without nationality from 1952 until the 1991 special permanent residence.
+  japan:
+    caste: {1850: 0.017, 1871: 0.017, 1900: 0.015, 1950: 0.012, 2000: 0.008, 2075: 0.005}
+    persecuted: {1850: 0, 1909: 0, 1910: 0.001, 1925: 0.006, 1940: 0.015, 1945: 0.015, 1946: 0.008, 1990: 0.006, 1991: 0.002, 2075: 0.001}
   russia:
     serf: {1850: 0.37, 1860: 0.37, 1861: 0.3, 1863: 0, 2075: 0}
     persecuted: {1850: 0.012, 1916: 0.012, 1917: 0.004, 1929: 0.004, 1930: 0.03, 1940: 0.04, 1953: 0.03, 1956: 0.005, 1990: 0.002, 2075: 0.002}
@@ -165,6 +185,7 @@ urban_share:
   uk: {1850: 0.50, 1900: 0.72, 1950: 0.79, 1960: 0.78, 1980: 0.79, 2000: 0.79, 2020: 0.84, 2075: 0.90}
   usa: {1850: 0.15, 1900: 0.40, 1950: 0.64, 1960: 0.70, 1980: 0.74, 2000: 0.79, 2020: 0.83, 2075: 0.92}
   france: {1850: 0.25, 1900: 0.41, 1950: 0.55, 1960: 0.62, 1980: 0.73, 2000: 0.76, 2020: 0.81, 2075: 0.89}
+  japan: {1850: 0.10, 1900: 0.16, 1920: 0.18, 1940: 0.38, 1950: 0.53, 1960: 0.63, 1980: 0.76, 2000: 0.79, 2020: 0.92, 2075: 0.95}
   vietnam_north: {1850: 0.05, 1900: 0.06, 1950: 0.10, 1975: 0.19, 2000: 0.26, 2020: 0.39, 2075: 0.65}
   vietnam_north_central: {1850: 0.03, 1900: 0.04, 1950: 0.06, 1975: 0.11, 2000: 0.18, 2020: 0.28, 2075: 0.53}
   vietnam_south_central: {1850: 0.04, 1900: 0.05, 1950: 0.08, 1975: 0.15, 2000: 0.23, 2020: 0.34, 2075: 0.59}

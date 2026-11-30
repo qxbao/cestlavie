@@ -435,7 +435,7 @@ occupations:
     ranks:
       - {id: entry, name: Người làm văn thư, income: 0.98, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_civil_office_lost_file, work_civil_office_tenure_exam]}
       # Tenure needs the civil-service exam where the state recruits by exam (or a state assignment).
-      - {id: established, name: Viên chức, income: 1.04, min_years: 2, when: 'facts.civil_pass || facts.assigned || !(territory == "france" || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || (territory == "china" && year >= 1994) || (territory startsWith "vietnam" && year >= 1991))', growth: {stats: {power: 1}, skills: {scholarship: 1}}, cards: [civil_promotion, work_service_taking_over, work_civil_office_stamp_queue, work_civil_office_w4_rival_for_post]}
+      - {id: established, name: Viên chức, income: 1.04, min_years: 2, when: 'facts.civil_pass || facts.assigned || !(territory == "france" || (territory == "japan" && year >= 1894) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || (territory == "china" && year >= 1994) || (territory startsWith "vietnam" && year >= 1991))', growth: {stats: {power: 1}, skills: {scholarship: 1}}, cards: [civil_promotion, work_service_taking_over, work_civil_office_stamp_queue, work_civil_office_w4_rival_for_post]}
       - {id: lead, name: Người đứng đầu công sở, income: 1.11, min_years: 4, when: '!(territory == "china" && year < 1906) && !(territory startsWith "vietnam" && year <= 1919 && !(territory == "vietnam_south" && year > 1867)) || credentials.imperial_degree', growth: {skills: {persuasion: 1}}, cards: [work_service_handover, work_civil_office_w4_inspection_visit]}
   - id: wholesale_trade
     outfit: trader
@@ -574,7 +574,7 @@ occupations:
     sector: services
     kind: bright
     skill: craft
-    when: '!(territory in ["uk", "usa", "france"] && year >= 1950)'
+    when: '!(territory in ["uk", "usa", "france"] && year >= 1950) && !(territory == "japan" && year >= 1965)'
     ranks:
       - {id: entry, name: Người phụ đò, income: 0.98, growth: {skills: {craft: 1}}, cards: [work_service_first_day, work_boat_operator_flooded_river]}
       - {id: established, name: Người lái đò, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_service_taking_over, work_boat_operator_fare_dispute, work_boat_operator_w4_storm_crossing]}
@@ -997,6 +997,15 @@ retirement:
   - {polity: french_fifth_republic, from: 1983, to: 2010, age: 60, pension: 0.55}
   - {polity: french_fifth_republic, from: 2011, to: 2022, age: 62, pension: 0.52}
   - {polity: french_fifth_republic, from: 2023, to: 2075, age: 64, pension: 0.5}
+  # Japan: the Workers' Pension of 1942 (Employees' Pension Insurance from 1944, its value lost to the postwar
+  # inflation), the 1954 reform (pension at 60 for men, phased in), the universal National Pension of 1961, the
+  # 1985 basic pension, and the move to 65 phased in from 2001 to 2025.
+  - {polity: empire_of_japan, from: 1942, to: 1944, age: 55, pension: 0.15}
+  - {polity: allied_occupation_of_japan, from: 1945, to: 1951, age: 55, pension: 0.05}
+  - {polity: state_of_japan, from: 1952, to: 1960, age: 55, pension: 0.2}
+  - {polity: state_of_japan, from: 1961, to: 1985, age: 60, pension: 0.4}
+  - {polity: state_of_japan, from: 1986, to: 2012, age: 60, pension: 0.5}
+  - {polity: state_of_japan, from: 2013, to: 2075, age: 65, pension: 0.45}
 
 # The job search (server/internal/engine/jobsearch.go): the "Tìm việc" button and the free row "Tìm việc khác"
 # (investment.yml) start the same search, once a year. The next year brings the job board or one line naming the
