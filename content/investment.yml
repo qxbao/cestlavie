@@ -378,7 +378,7 @@ businesses:
     closure: 0.07
     trades: [boat_operator, fisher]
     # A river ferry as a living: not in the rich West after 1950 (a playtest met one in the United States of 1995).
-    when: 'age >= 18 && (year < 1950 || !(territory in ["usa", "uk", "france"])) && !(territory == "japan" && year >= 1965)'
+    when: 'age >= 18 && (year < 1950 || !(territory in ["usa", "uk", "france"])) && !(territory == "japan" && year >= 1965) && !(territory == "korea_south" && year >= 1985)'
   - id: bakery
     title: "Lò bánh"
     text: "Chủ quán ngoài phố ngỏ ý lấy bánh đều đặn vào mỗi sáng."
@@ -448,7 +448,7 @@ businesses:
     profit: [-0.2, 1.8]
     closure: 0.1
     trades: [software_worker, laboratory_tech]
-    when: 'age >= 18 && year >= 1985'
+    when: 'age >= 18 && year >= 1985 && knowledge >= 40'
     growth: venture
     multiple: 12
     good_year:

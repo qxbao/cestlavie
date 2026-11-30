@@ -50,7 +50,7 @@
   sensitive: true
   title: "Mùa Chay và bữa tiệc"
   text: "Giữa Mùa Chay, đồng nghiệp mời bạn đến tiệc mừng thăng chức của họ, bàn ăn toàn món thịt."
-  when: 'faith == "christian" && age >= 16 && age <= 70'
+  when: 'faith == "christian" && age >= 16 && age <= 70 && occupation != ""'
   scene: [night, hearth]
   weight: 5
   once: true
@@ -172,7 +172,7 @@
   sensitive: true
   title: "Bữa tiệc cuối năm của công ty"
   text: "Công ty đặt tiệc cuối năm ở một nhà hàng không có món hợp phép đạo. Người quản lý nói ai vắng mặt sẽ bị coi là không hòa đồng."
-  when: 'faith == "muslim" && territory in ["uk", "usa", "russia", "china"] && age >= 20 && age <= 62'
+  when: 'faith == "muslim" && territory in ["uk", "usa", "russia", "china"] && age >= 20 && age <= 62 && occupation != ""'
   scene: [night]
   weight: 5
   once: true
@@ -294,7 +294,7 @@
   sensitive: true
   title: "Bữa ăn chung ở chỗ làm"
   text: "Ở xưởng, người quản lý mời tất cả mọi người ăn chung một bữa cơm vào ngày lễ. Có người trong nhóm mà gia đình bạn xưa nay không ngồi chung mâm."
-  when: 'faith == "hindu" && territory == "india" && year >= 1900 && age >= 16 && age <= 60'
+  when: 'faith == "hindu" && territory == "india" && year >= 1900 && age >= 16 && age <= 60 && occupation != ""'
   scene: [day]
   weight: 5
   once: true
@@ -314,7 +314,7 @@
   sensitive: true
   title: "Căng tin chỉ có món thịt"
   text: "Ở nơi làm việc mới, căng tin gần như chỉ bán món thịt. Bạn ăn chay từ nhỏ và đi tìm quán khác thì mất nửa giờ nghỉ trưa."
-  when: 'faith == "hindu" && territory in ["uk", "usa"] && year >= 1950 && age >= 18 && age <= 62'
+  when: 'faith == "hindu" && territory in ["uk", "usa"] && year >= 1950 && age >= 18 && age <= 62 && occupation != ""'
   scene: [day, desk]
   weight: 5
   once: true
@@ -436,7 +436,7 @@
   sensitive: true
   title: "Chuột trong kho"
   text: "Chuột phá hỏng cả mấy bao thóc trong kho bạn trông coi. Chủ kho giao cho bạn việc bẫy chuột, mà bạn đã thọ giới không sát sinh."
-  when: 'faith == "buddhist" && age >= 18 && age <= 62'
+  when: 'faith == "buddhist" && age >= 18 && age <= 62 && devotion >= 55 && office.rank == 0 && occupation in ["farmhand", "field_worker", "rice_farmer", "mill_worker", "dock_worker", "shop_assistant", "wholesale_trade", "estate_overseer"]'
   scene: [night]
   weight: 5
   once: true
@@ -700,7 +700,7 @@
   sensitive: true
   title: "Tiệc lễ chung của công ty"
   text: "Công ty tổ chức tiệc lễ cuối năm với cây thông và quà tặng, mọi người đều được mời, còn các ngày lễ của bạn thì không ai nhắc tới."
-  when: 'faith == "jewish" && territory in ["uk", "usa"] && year >= 1950 && age >= 20 && age <= 62'
+  when: 'faith == "jewish" && territory in ["uk", "usa"] && year >= 1950 && age >= 20 && age <= 62 && occupation != ""'
   scene: [night]
   weight: 5
   once: true

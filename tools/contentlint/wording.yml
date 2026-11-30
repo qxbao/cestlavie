@@ -46,3 +46,21 @@ rules:
     guards: ['home_has\.']
     allow: ['fact_payoff_route_pending_wait', 'faith_w4_buddhist_short_retreat', 'future_energy_cheap_power', 'future_major_antibiotic_crisis', 'future_major_new_pandemic', 'future_medical_clinic_arrives', 'hist_cn_grocery_drop', 'hist_cn_market_scan', 'hist_cn_shared_tv', 'hist_cn_w5_courier_shift', 'hist_cn_w5_games_2008', 'hist_cn_w5_parent_phone', 'hist_cn_w5_tv_money', 'hist_in_phone_payment', 'hist_in_village_number', 'hist_in_w5_code_call', 'hist_in_w5_gulf_slot', 'hist_in_w5_phone_meter', 'hist_in_w5_phone_waitlist', 'hist_n_empty_market', 'hist_n_extra_shared_lamp', 'hist_nc_electric_first', 'hist_nc_extra_battery_case', 'hist_nc_extra_lunch_supper_shift', 'hist_ru_closed_library', 'hist_ru_w5_corridor_child', 'hist_ru_w5_radio_corner', 'hist_uk_coronation_set', 'hist_uk_dark_shop', 'hist_us_early_electric_lamp', 'hist_us_early_fair_light_memory', 'hist_us_early_power_pole_line', 'hist_us_early_telephone_shop', 'hist_us_fair_lights', 'hist_vs_dec_elder_lost_route', 'hist_vsc_dec_blackout_generator', 'hist_vsc_dec_craft_class', 'hist_w2_s_returnee_goods', 'm_in_w5_tieng_dong_ho_o_bot_dien_thoai', 'm_india_ti_vi_ramayan', 'm_india_tram_dien_thoai_cong_cong', 'm_place_w4_india_xem_video_du_lieu_re', 'm_place_w4_vietnam_north_central_duong_be_tong_va_dien_ve_lang', 'm_russia_olympic_1980', 'm_service_phone_hour', 'm_uk_le_dang_quang_tren_ti_vi', 'm_vietnam_north_xem_ti_vi_nha_hang_xom', 'major_2000_uk_lockdown', 'major_2000_vn_sc_danang_outbreak', 'school_upper_ru_early', 'work_electrician_w4_blackout_night', 'work_software_engineer_outage']
     enforce: true
+  # Fourth playtest of 2026-11-30: a child of one went to school, a child of seven moved out, grandchildren played
+  # around a Life whose only child was twenty, and a jobless Life lunched with its workmates.
+  - id: child_age
+    note: "a line about a child's first school day, first tooth or moving out needs the child's age (kin.eldest) or grown children"
+    phrases: ['con (đi học|đến trường|vào lớp)( buổi| ngày)? đầu tiên', 'dắt (đứa )?con (đầu )?(đi học|đến trường)', 'con dọn ra', 'răng đầu tiên']
+    guards: ['kin\.eldest', 'grown_children']
+    enforce: true
+  - id: grandchildren
+    note: "grandchildren need a child old enough to have them (kin.eldest) or a grandchild fact"
+    phrases: ['lũ cháu', 'cháu (nội|ngoại)', 'nhà có thêm một đứa cháu', 'ngày cưới cháu']
+    guards: ['kin\.eldest', 'grown_children', 'facts\.']
+    enforce: true
+  - id: workmates
+    note: "workmates and a workshop boss need a job"
+    phrases: ['người làm chung', 'đồng nghiệp', 'chủ xưởng xếp']
+    guards: ['occupation', 'office\.', 'in_service', 'retired', 'work_years', 'pursuit', 'facts\.']
+    allow: ['work_*', 'path_*', 'market_*']
+    enforce: true

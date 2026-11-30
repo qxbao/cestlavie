@@ -45,7 +45,11 @@ func TestSceneDescriptors(t *testing.T) {
 			living = append(living, engine.PictureFigure{Role: f.Role, Age: f.Age, Sex: f.Sex})
 		}
 	}
-	if !slices.Equal(last.Picture.Figures, living) {
+	shown := slices.Clone(last.Picture.Figures)
+	for i := range shown {
+		shown[i].Outfit = "" // who is there, not what they wear (a Figure's work dresses it, ADR 0023)
+	}
+	if !slices.Equal(shown, living) {
 		t.Fatalf("the Figures in the scene must be the living household: %v vs %v", last.Picture.Figures, living)
 	}
 

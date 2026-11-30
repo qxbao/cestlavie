@@ -94,8 +94,9 @@ type Env struct {
 	Unrest          float64         `expr:"unrest"`     // unrest the World Line adds to the Territory–year (0 without a scenario)
 	Occupation      string          `expr:"occupation"`
 	OccupationYears int             `expr:"occupation_years"`
-	Credentials     map[string]bool `expr:"credentials"` // held Credentials, true where recognised in the Territory and year
-	Held            map[string]bool `expr:"held"`        // held Credentials, recognised or not (a licence to re-earn abroad)
+	OccupationKind  string          `expr:"occupation_kind"` // the Occupation's kind: "bright", "grey" or "dark" ("" without one)
+	Credentials     map[string]bool `expr:"credentials"`     // held Credentials, true where recognised in the Territory and year
+	Held            map[string]bool `expr:"held"`            // held Credentials, recognised or not (a licence to re-earn abroad)
 	// Facts holds every declared Life fact: a flag as a bool, a fact with values as its value ("" when unset).
 	Facts map[string]any `expr:"facts"`
 	// Origin is the Territory of birth; Residence is "urban" or "rural"; YearsHere counts the years since the Life

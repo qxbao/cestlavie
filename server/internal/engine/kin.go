@@ -244,10 +244,13 @@ func (l *Life) friendPartnerPick() int {
 // kinEnv counts who the Life is close to and estranged from, by role (mother and father also as "parent").
 func (l *Life) kinEnv() content.KinEnv {
 	k := &l.c.Life.Figures.Kin
-	env := content.KinEnv{Close: map[string]int{}, Estranged: map[string]int{}, Ill: map[string]int{}}
+	env := content.KinEnv{Close: map[string]int{}, Estranged: map[string]int{}, Ill: map[string]int{}, Eldest: -1}
 	for _, f := range l.figures {
 		if !f.Alive {
 			continue
+		}
+		if f.Role == content.RoleChild {
+			env.Eldest = max(env.Eldest, f.Age)
 		}
 		bump := func(m map[string]int) {
 			m[f.Role]++
