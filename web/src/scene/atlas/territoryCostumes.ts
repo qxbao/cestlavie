@@ -15,6 +15,7 @@ const territoryCostumes: Readonly<Record<string, CostumeEras>> = {
   uk: western,
   usa: western,
   france: western,
+  japan: [[1850, "japan_old", "old"], [1945, "western_modern", "old"], [1955, "western_modern", "modern"]],
 };
 
 export function costumeAt(territory: string, year: number): { costume?: string; era?: string } {

@@ -32,7 +32,7 @@ test("portraits preserve the Life's appearance and the Soul's Role, rank and lig
     expect(changed(portrait, composePortrait({ ...life, age })), String(age)).toBe(true);
   }
   expect(changed(portrait, composePortrait({ ...life, sex: "male" }))).toBe(true);
-  for (const costume of ["viet_modern", "qing", "china_modern", "indian", "russian", "western_old", "western_modern"]) {
+  for (const costume of ["viet_modern", "qing", "china_modern", "indian", "russian", "western_old", "western_modern", "japan_old"]) {
     expect(changed(portrait, composePortrait({ ...life, costume })), costume).toBe(true);
   }
 

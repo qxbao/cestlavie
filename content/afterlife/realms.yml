@@ -65,6 +65,13 @@ realms:
         years: [1950, 2000]
         territories: [usa]
         start: { happiness: -3 }
+      - id: jp_courts_tokyo
+        label: Một gia đình thợ thủ công ở khu phố cũ của Tokyo
+        cost_text: Cái giá là căn nhà gỗ chật và những đêm thức làm hàng.
+        when: origin == "japan"
+        years: [1880, 1990]
+        territories: [japan]
+        start: { money: -0.3 }
       - id: fr_courts_paris
         label: Một gia đình công nhân ở Paris
         cost_text: Cái giá là căn hộ chật và đồng lương ít ỏi.
@@ -152,6 +159,13 @@ realms:
     # A Soul from outside Vietnam is first offered a home like the one it lost (`origin`: the Territory its last
     # Life was born in), so the Gate never shows it only Vietnamese villages.
     gate_options:
+      - id: jp_wrongly_dead_war
+        label: Một gia đình ở một thành phố công nghiệp của Nhật Bản
+        cost_text: Cái giá là những năm chiến tranh, còi báo động và tem phiếu.
+        when: origin == "japan"
+        years: [1925, 1940]
+        territories: [japan]
+        start: { happiness: -6 }
       - id: fr_wrongly_dead_front
         label: Một gia đình ở vùng giáp chiến tuyến miền Đông Bắc nước Pháp
         cost_text: Cái giá là chiến tranh đi qua ngay trước cửa nhà.
@@ -196,6 +210,13 @@ realms:
       - { to: ten_courts, kind: sentence, when: "soul.merit >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
       - { to: hell_1, kind: sentence, when: "soul.karma >= 70", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
     gate_options:
+      - id: jp_ghosts_tenant
+        label: Một gia đình tá điền nghèo ở vùng Tohoku
+        cost_text: Cái giá là những mùa đói và món nợ với chủ ruộng.
+        when: origin == "japan"
+        years: [1850, 1946]
+        territories: [japan]
+        start: { money: -0.5, happiness: -3 }
       - id: fr_ghosts_estate
         label: Một gia đình nghèo ở một khu nhà tập thể vùng ven
         cost_text: Cái giá là thiếu thốn và những ánh nhìn nghi ngại.
@@ -232,6 +253,13 @@ realms:
       - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường về Thập Điện", text: "Tiếng trống tạm lắng. Một sứ giả Thập Điện đứng bên rìa chiến trường, chờ ai muốn buông giáo theo về." }
       - { to: heaven, kind: offer, when: "soul.merit >= 65", label: "Nhận lời chiêu hàng", text: "Thiên Đình gửi lời chiêu hàng tới các chiến binh A-tu-la, hứa cho một chỗ đứng nơi điện ngọc." }
     gate_options:
+      - id: jp_asura_garrison
+        label: Một gia đình nhà binh ở thành phố có đồn lính của Nhật Bản
+        cost_text: Cái giá là kỷ luật sắt và những lần chuyển nhà.
+        when: origin == "japan"
+        years: [1873, 1940]
+        territories: [japan]
+        start: { happiness: -2 }
       - id: fr_asura_garrison
         label: Một gia đình nhà binh ở một thành phố có đồn lính của Pháp
         cost_text: Cái giá là những lần chuyển nhà và tiếng kèn hiệu mỗi sáng.
@@ -289,6 +317,13 @@ realms:
     moves:
       - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Tiếng chuông từ phương Tây vọng đến: Tịnh Độ mở cửa đón những linh hồn đã sạch nghiệp." }
     gate_options:
+      - id: jp_heaven_kyoto
+        label: Một gia đình buôn bán khấm khá ở Kyoto
+        cost_text: Cái giá là những kỳ vọng nặng nề của cả dòng họ.
+        when: origin == "japan"
+        years: [1950, 2075]
+        territories: [japan]
+        start: { money: 0.5 }
       - id: fr_heaven_lyon
         grade: middle
         label: Một gia đình khá giả ở Lyon
@@ -328,6 +363,13 @@ realms:
       - *g_home_russia
       - *g_home_uk
       - *g_home_usa
+      - id: jp_ancestors_village
+        label: Một gia đình nông dân giữ nếp nhà ở một làng ven núi của Nhật Bản
+        cost_text: Cái giá là việc đồng áng và giỗ chạp quanh năm.
+        when: origin == "japan"
+        years: [1850, 2075]
+        territories: [japan]
+        start: { happiness: 2 }
       - id: fr_ancestors_viet
         label: Một gia đình người Việt ở quận 13 của Paris
         cost_text: Cái giá là nỗi nhớ một quê nhà chỉ biết qua lời kể.
@@ -356,6 +398,13 @@ realms:
       - *g_home_russia
       - *g_home_uk
       - *g_home_usa
+      - id: jp_pure_land_temple
+        label: Một gia đình giữ chùa ở một thị trấn nhỏ của Nhật Bản
+        cost_text: Cái giá là một đời gắn với ngôi chùa và các lễ cầu siêu của xóm giềng.
+        when: origin == "japan"
+        years: [1850, 2075]
+        territories: [japan]
+        start: { happiness: 2 }
       - id: fr_pure_land_pagoda
         label: Một gia đình Phật tử người Việt gần một ngôi chùa ở ngoại ô Paris
         cost_text: Cái giá là sống giữa hai nền văn hóa.

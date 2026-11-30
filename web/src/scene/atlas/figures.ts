@@ -213,6 +213,11 @@ const costumes: Readonly<Record<string, { male: Garb; female: Garb }>> = {
     male: { top: "red", bottom: "cloth2", belt: "hair", hat: "ushanka", hair: "short" },
     female: { top: "red", bottom: "cloth2", long: true, hat: "scarf", hair: "long" },
   },
+  // Japan before 1945: the kimono tied with an obi, wooden geta; the topknot was banned in 1871, so short hair.
+  japan_old: {
+    male: { top: "blue", bottom: "blue", long: true, belt: "ink", hair: "short", feet: "wood" },
+    female: { top: "pink", bottom: "pink", long: true, belt: "gold", hair: "bun", feet: "wood" },
+  },
   western_old: {
     male: { top: "cloth2", bottom: "cloth2", hat: "top", hair: "short" },
     female: { top: "wall", bottom: "wall", long: true, belt: "cloth3", hair: "bun" },
@@ -224,7 +229,7 @@ const costumes: Readonly<Record<string, { male: Garb; female: Garb }>> = {
 };
 const childTops: Readonly<Record<string, Material>> = {
   viet_old: "cloth1", viet_modern: "cloth3", qing: "blue", china_modern: "green", indian: "cloth3", russian: "red",
-  western_old: "wall", western_modern: "thatch",
+  western_old: "wall", western_modern: "thatch", japan_old: "blue",
 };
 const plain: { male: Garb; female: Garb } = {
   male: { top: "cloth1", bottom: "cloth2", hair: "short" },
@@ -429,7 +434,7 @@ const workDress: Readonly<Record<string, { old: Garb; modern: Garb }>> = {
 };
 const territoryDye: Readonly<Record<string, Material>> = {
   viet_old: "red", viet_modern: "red", qing: "gold", china_modern: "red", indian: "thatch", russian: "blue",
-  western_old: "wood", western_modern: "blue",
+  western_old: "wood", western_modern: "blue", japan_old: "ink",
 };
 
 export function workGarb(outfit: string, era?: string, costume?: string): Partial<Person> | undefined {
