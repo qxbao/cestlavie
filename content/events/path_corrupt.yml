@@ -6,8 +6,6 @@
 #   - 1920–1979: permits, ration coupons and housing allocations;
 #   - from 1980: licenses, tenders and project approvals.
 # Being caught leads to the `arrest` card (paths_shared.yml): bribe, flee, inform or stand trial.
-# Playtest 2026-11-30: a caught bribe cost Health -40 and 4.3 years of income, so the path played as "get caught";
-# the losses and the odds of being caught are lower now, and the arrest (with its own costs) still follows.
 
 - id: corrupt_petty_early
   status: reviewed
@@ -28,10 +26,10 @@
           odds:
             - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn biết kẽ hở của thủ tục" }
             - { when: "skills.deception >= 25", mult: 1.4, why: bạn khéo xóa dấu vết }
-        - weight: 1.7
+        - weight: 2.6
           bad: true
           text: Có kẻ trong cuộc trở mặt, mật báo thẳng lên cấp trên.
-          effects: { power: -18, happiness: -20, health: -12, heat: 18, money: -2.5 }
+          effects: { power: -28, happiness: -30, health: -40, heat: 18, money: -4.3 }
           deeds: [bribery]
           odds:
             - { when: "gdp >= 12", mult: 1.8, why: cấp trên đang soi rất kỹ người dưới quyền }
@@ -57,7 +55,7 @@
         - weight: 1.3
           bad: true
           text: Cấp trên nuốt gọn tiền nhưng vẫn chèn ép bạn dưới trướng.
-          effects: { money: -1.5, power: -12, happiness: -15, relations: -6 }
+          effects: { money: -2.9, power: -21, happiness: -25, relations: -6 }
 
 - id: corrupt_petty_mid
   status: reviewed
@@ -96,10 +94,10 @@
           odds:
             - { when: "facts.field == \"economics\"", mult: 1.5, why: "bạn nắm sổ sách như lòng bàn tay" }
             - { when: "skills.deception >= 30", mult: 1.5, why: sổ sách bạn làm kín không kẽ hở }
-        - weight: 1.8
+        - weight: 2.6
           bad: true
           text: Thanh tra phát hiện ngay chỗ vênh trong sổ sách.
-          effects: { money: -3.0, power: -25, happiness: -20, health: -10, heat: 22 }
+          effects: { money: -3.5, power: -35, happiness: -25, health: -25, heat: 22 }
           deeds: [fraud]
           odds:
             - { when: "heat >= 40", mult: 2.0, why: bạn đã lọt vào tầm ngắm từ lâu }
@@ -108,17 +106,17 @@
     - id: grab
       label: Vơ một mẻ lớn rồi thôi
       outcomes:
-        - weight: 1.6
+        - weight: 1.2
           text: Bạn đút túi một khoản tiền kếch xù.
           effects: { money: 7, heat: 20, renown: -2 }
           deeds: [fraud]
           odds:
             - { when: "facts.field == \"economics\"", mult: 1.5, why: "bạn nắm sổ sách như lòng bàn tay" }
             - { when: "alive.accomplice >= 1", mult: 1.4, why: bạn có tay trong tiếp sức che đậy }
-        - weight: 2.6
+        - weight: 3.25
           bad: true
           text: Vụ việc bại lộ tức thì, cái giá phải trả không hề nhẹ.
-          effects: { money: -6.0, power: -35, happiness: -25, health: -15, heat: 30 }
+          effects: { money: -7.2, power: -45, happiness: -30, health: -40, heat: 30 }
           deeds: [fraud]
           then: arrest
     - id: return

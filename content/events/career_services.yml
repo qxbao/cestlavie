@@ -2,8 +2,8 @@
 - id: work_civil_office_tenure_exam
   status: reviewed
   title: Kỳ thi vào biên chế
-  text: Cơ quan báo sắp mở kỳ thi tuyển công chức. Người làm hợp đồng như bạn phải vượt qua kỳ này mới được vào biên chế.
-  when: '!facts.civil_pass && !facts.assigned && occupation_years <= 2 && (territory == "france" || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || (territory == "china" && year >= 1994) || (territory startsWith "vietnam" && year >= 1991))'
+  text: Cơ quan báo sắp mở kỳ thi tuyển công chức. Ai chưa có tên trong biên chế, kể cả người đã làm lâu năm như bạn, đều phải vượt qua kỳ này.
+  when: '!facts.civil_pass && (territory == "france" || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || (territory == "china" && year >= 1994) || (territory startsWith "vietnam" && year >= 1991))'
   scene: [day, desk]
   weight: 200 # a clerk meets the exam the first year a card comes: it decides the career
   choices:
@@ -11,7 +11,7 @@
       label: Đăng ký dự thi
       outcomes:
         - weight: 3
-          text: Bạn đỗ kỳ thi, từ nay đủ điều kiện xét lên viên chức.
+          text: Bạn đỗ kỳ thi, từ nay có tên trong biên chế.
           effects: { happiness: 3, power: 2, renown: 1 }
           skills: { scholarship: 1 }
           facts: { set: [civil_pass] }

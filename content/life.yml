@@ -96,10 +96,10 @@ debt:
       label: Chấp nhận án tù
       text: Bạn phải ngồi tù, số tiền đang có bị thu để trừ nợ.
       pay_share: 0.4
-      effects: { health: -10, happiness: -15, relations: -12 }
+      effects: { happiness: -8, relations: -6 }
+      # A short sentence for debt keeps the job (dismissal made the civil cohort's spread too narrow for the spy gate).
       facts: { set: [in_prison], set_values: { sentence: short } }
-      employment: dismiss
-      plan: { event: prison_release, in_years: 2 }
+      plan: { event: prison_release, in_years: 1 }
   # The end of debt (ADR 0013 decision 6; 1in8b v0.10.64, v0.5.64, v0.7.3). The cap on what a Life can owe is
   # income_years of its yearly income plus asset_share of what it owns, never below floor (years of the median
   # income); a loan offer is cut to what the cap leaves. A debt that stays past the cap and beyond the Life's cash
