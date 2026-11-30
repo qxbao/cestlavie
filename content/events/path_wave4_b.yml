@@ -159,7 +159,7 @@
 - id: path_military_w4_fallen_family
   status: reviewed
   title: "Nhà của người đã mất"
-  text: "Một đồng đội hy sinh, để lại mẹ già và hai đứa em. Bạn là người cuối cùng nghe anh ấy dặn dò."
+  text: "Một đồng đội mất đi trong lúc làm nhiệm vụ, để lại mẹ già và hai đứa em. Bạn là người cuối cùng nghe anh ấy dặn dò."
   pursuits: [military]
   when: "age >= 22 && age <= 60 && skills.combat >= 20"
   scene: [hearth, day]
@@ -274,7 +274,7 @@
   title: "Hùn vốn đổ vỡ"
   text: "Người hùn vốn lâu năm muốn rút phần mình, còn hai bên chưa thống nhất được sổ sách tính thế nào."
   pursuits: [trade]
-  when: "age >= 28 && age <= 70 && wealth >= 10"
+  when: "age >= 28 && age <= 70 && wealth >= 10 && len(businesses) > 0"
   scene: [ledger, day]
   weight: 8
   once: true
@@ -403,9 +403,9 @@
 - id: path_trade_w4_branch_clerk
   status: reviewed
   title: "Người trông chi nhánh"
-  text: "Bạn giao chi nhánh thứ hai cho một người làm lâu năm. Sổ sách tháng này lệch một khoản không nhỏ."
+  text: "Bạn giao một chi nhánh cho người làm lâu năm trông coi. Sổ sách tháng này lệch một khoản không nhỏ."
   pursuits: [trade]
-  when: "age >= 30 && age <= 70 && wealth >= 20"
+  when: "age >= 30 && age <= 70 && wealth >= 20 && len(businesses) > 0"
   scene: [ledger, night]
   weight: 8
   once: true

@@ -3,7 +3,7 @@
   status: reviewed
   title: Kỳ thi vào biên chế
   text: Cơ quan báo sắp mở kỳ thi tuyển công chức. Người làm hợp đồng như bạn phải vượt qua kỳ này mới được vào biên chế.
-  when: '!facts.civil_pass && (territory == "france" || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || (territory == "china" && year >= 1994) || (territory startsWith "vietnam" && year >= 1991))'
+  when: '!facts.civil_pass && !facts.assigned && occupation_years <= 2 && (territory == "france" || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || (territory == "china" && year >= 1994) || (territory startsWith "vietnam" && year >= 1991))'
   scene: [day, desk]
   weight: 200 # a clerk meets the exam the first year a card comes: it decides the career
   choices:
