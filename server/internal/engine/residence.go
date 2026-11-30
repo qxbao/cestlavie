@@ -71,6 +71,7 @@ func (l *Life) moveTo(id string, year int, entry *Entry) {
 		return
 	}
 	l.departures = append(l.departures, residenceDeparture{territory: l.terr.ID, year: year})
+	l.sellBusinessesLeftBehind(entry)
 	l.terr = l.c.World.Territory(id)
 	l.residenceKind = residenceKind(l.seed, year, l.terr.At(year).UrbanShare)
 	l.kindChosen = false

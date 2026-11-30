@@ -597,7 +597,7 @@ func (a *Afterlife) grow(p *content.RealmPursuit) []Entry {
 			continue
 		}
 		if f := a.meet(m.Role, 0, 0); f != nil {
-			out = append(out, Entry{EventID: "figure_meet", Text: strings.ReplaceAll(a.c.Life.Figures.Texts.Meet, "{name}", f.Name)})
+			out = append(out, Entry{EventID: "figure_meet", Text: a.c.Life.Figures.Texts.MeetLine(f.Role, f.Name)})
 		}
 	}
 	return out

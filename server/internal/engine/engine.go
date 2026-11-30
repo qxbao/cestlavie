@@ -1097,7 +1097,7 @@ func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 		c := &e.Choices[i]
 		if c.Available(env) && l.offered(e, c, offers) {
 			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes),
-				Prospect: l.prospectOf(e.ID, c)})
+				Detail: c.Detail, Prospect: l.prospectOf(e.ID, c)})
 			if e.Remember && l.answers[e.ID] == c.ID {
 				d.Previous = c.ID
 			}

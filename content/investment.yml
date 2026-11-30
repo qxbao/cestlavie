@@ -733,7 +733,8 @@ spends:
     hint: "Năm sau chi bộ sẽ xét. Ở đây, muốn chạy chức thì trước hết phải là đảng viên."
     status: reviewed
     scene: [desk]
-    when: 'polity in ["drv", "srv", "prc", "ussr"] && age >= 18 && age <= 44 && !facts.party_member && !in_prison && !in_service'
+    # A career soldier (army_service) may apply; a conscript is confined and never sees the row (ADR 0015).
+    when: 'polity in ["drv", "srv", "prc", "ussr"] && age >= 18 && age <= 50 && !facts.party_member && !in_prison'
     price: 0
     max_per_year: 1
     plan: {event: party_admission, in_years: 1}
@@ -773,7 +774,10 @@ spends:
     hint: "Miễn phí. Năm sau sẽ có thẻ gợi ý những nghề làm ăn hợp với bạn."
     status: reviewed
     scene: [market, desk]
-    when: 'age >= 18 && !state_jobs && !(abroad && facts.status_abroad == "worker")' # a visa tied to an employer forbids starting a business; none while private business is banned
+    when: 'age >= 18 && !state_jobs' # none while private business is banned
+    locked:
+      - when: 'abroad && facts.status_abroad == "worker"'
+        why: "Thị thực lao động của bạn gắn với chủ thuê, nên chưa được tự mở cơ sở. Khi có quyền cư trú lâu dài thì mới làm được."
     price: 0
     max_per_year: 1
     plan: {event: business_offer, in_years: 1}

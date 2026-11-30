@@ -124,9 +124,16 @@ func (l *Life) officeTargets(year int) []officeTarget {
 	if l.partyBarred(year) {
 		return nil
 	}
+	// An Office the Life is already too old to hold is never offered (2026-11-30 playtest: a 76-year-old paid for a
+	// district chair that retires at 65 and was sent home the next year).
+	young := func(ts []officeTarget) []officeTarget {
+		return slices.DeleteFunc(ts, func(t officeTarget) bool {
+			return year-l.birthYear >= l.c.Offices.RetireAge(row, row.Track(t.track)[t.rank])
+		})
+	}
 	o := &l.office
 	if !o.held() {
-		return l.officeGates(row)
+		return young(l.officeGates(row))
 	}
 	var out []officeTarget
 	years := year - o.since + 1
@@ -136,11 +143,11 @@ func (l *Life) officeTargets(year int) []officeTarget {
 	for _, c := range row.Crossings {
 		ft, fi := row.Find(c.From)
 		tt, ti := row.Find(c.To)
-		if ft == o.track && o.rank >= fi && years >= row.Track(tt)[ti].MinYears {
+		if ft == o.track && o.rank >= fi && !(tt == o.track && o.rank >= ti) && years >= row.Track(tt)[ti].MinYears {
 			out = append(out, officeTarget{track: tt, rank: ti, dark: o.dark})
 		}
 	}
-	return out
+	return young(out)
 }
 
 // officeOdds is the chance a bid for t succeeds.
@@ -236,7 +243,7 @@ func (l *Life) officeRequirements(env content.Env) []SpendOption {
 			GroupText: book.Rules.Group.Text, Variant: "điều kiện"}
 	}
 	var out []SpendOption
-	if l.partyBarred(env.Year) {
+	if l.partyBarred(env.Year) && env.Age < book.RetireAge(row, nil) {
 		out = append(out, row2("party", book.Rules.Party.Text))
 	}
 	if o := &l.office; o.held() {
@@ -250,10 +257,26 @@ func (l *Life) officeRequirements(env content.Env) []SpendOption {
 		}
 		return out
 	}
-	for _, g := range book.Gates {
+	// The gate of the Life's own Occupation speaks first, so a corrupt cadre is told about its own ladder, not the
+	// civil servant's (2026-11-30 playtest).
+	gates := slices.Clone(book.Gates)
+	slices.SortStableFunc(gates, func(a, b content.OfficeGate) int {
+		in := func(g content.OfficeGate) bool {
+			return l.work.job != nil && slices.Contains(g.Occupations, l.work.job.ID)
+		}
+		switch {
+		case in(a) && !in(b):
+			return -1
+		case in(b) && !in(a):
+			return 1
+		}
+		return 0
+	})
+	for _, g := range gates {
 		ladder := row.Track(g.Track)
 		inGate := l.work.job != nil && slices.Contains(g.Occupations, l.work.job.ID)
-		if len(ladder) == 0 || g.Business || g.Dark && !inGate || len(g.Ways) > 0 && !slices.Contains(g.Ways, row.Way) {
+		if len(ladder) == 0 || g.Business || g.Dark && !inGate || len(g.Ways) > 0 && !slices.Contains(g.Ways, row.Way) ||
+			env.Age >= book.RetireAge(row, ladder[0]) {
 			continue
 		}
 		if slices.ContainsFunc(out, func(o SpendOption) bool { return o.ID == "require."+g.Track }) {

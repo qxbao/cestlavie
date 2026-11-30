@@ -34,6 +34,9 @@ type RouteBook struct {
 	Offers int      `yaml:"offers"` // most routes the board offers a year
 	Floor  float64  `yaml:"floor"`  // flow weight of a pair with no flow row
 	Routes []*Route `yaml:"routes"`
+	// Needs is the line under a route on the board, per kind: what the gates after it weigh, so the player knows
+	// what to build before applying (2026-11-30 playtest). A route's own `needs` replaces it.
+	Needs map[string]string `yaml:"needs"`
 	// Flows is a rough index of migrants from an origin (Country or Territory id) to a destination Territory, by the
 	// first year of each span: the weight a year takes is the one of the latest span that has begun.
 	Flows map[string]map[string]map[int]float64 `yaml:"flows"`
@@ -50,6 +53,7 @@ type Route struct {
 	Ages   []int   `yaml:"ages"`   // [min, max], both included
 	Weight float64 `yaml:"weight"` // relative weight among routes of the same pair (default 1)
 	When   string  `yaml:"when"`   // an extra condition on top of the origins
+	Needs  string  `yaml:"needs"`  // the line under the choice (default: the book's needs for its kind)
 	// From lists the origins (a Country or Territory id) the route was open to, each with its years and an optional
 	// condition (for example a Polity).
 	From map[string]RouteOrigin `yaml:"from"`
@@ -195,7 +199,14 @@ func (b *Bundle) attachRoutes(bad func(error)) {
 		if then == "" {
 			then = "abroad_exit_check"
 		}
-		choices = append(choices, Choice{ID: r.ID, Label: r.Label, When: b.routeWhen(r), Outcomes: []Outcome{{
+		needs := r.Needs
+		if needs == "" {
+			needs = b.Routes.Needs[r.Kind]
+		}
+		if needs == "" {
+			bad(fmt.Errorf("route %q: no needs line for its kind %q", r.ID, r.Kind))
+		}
+		choices = append(choices, Choice{ID: r.ID, Label: r.Label, Detail: needs, When: b.routeWhen(r), Outcomes: []Outcome{{
 			Weight: 1, Text: r.Text, Facts: &FactHook{SetValues: map[string]string{"abroad_route": r.ID}}, Then: then,
 		}}})
 		board.routes[r.ID] = true

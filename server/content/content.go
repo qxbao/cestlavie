@@ -269,6 +269,18 @@ type FigureTexts struct {
 	Child    string            `yaml:"child"`
 	Sibling  string            `yaml:"sibling"` // a younger brother or sister is born
 	Meet     string            `yaml:"meet"`
+	// MeetAs is the meeting line per role, so the ledger says who the newcomer is ("Bạn quen {name}, một người có
+	// thế lực."); a role without one uses Meet.
+	MeetAs map[string]string `yaml:"meet_as"`
+}
+
+// MeetLine is the ledger line for meeting a Figure of the role.
+func (t FigureTexts) MeetLine(role, name string) string {
+	line := t.Meet
+	if as := t.MeetAs[role]; as != "" {
+		line = as
+	}
+	return strings.ReplaceAll(line, "{name}", name)
 }
 
 // Explain builds the one-line explanation shown after a roll.
@@ -344,7 +356,9 @@ type Choice struct {
 	// Life. At least one choice of a card has no `when`.
 	When     string    `yaml:"when"`
 	Outcomes []Outcome `yaml:"outcomes"`
-	when     *vm.Program
+	// Detail is a line under the label, set by the loader only (an emigration route's needs).
+	Detail string `yaml:"-"`
+	when   *vm.Program
 }
 
 // Available reports whether the choice is offered to a Life in env.

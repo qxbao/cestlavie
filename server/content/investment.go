@@ -404,11 +404,31 @@ type Spend struct {
 	// the row is affordable only when the household's wealth covers the price, so what a child can have follows the
 	// family's means. After leaving home the Life pays it like any other spend.
 	Household bool `yaml:"household"`
-	when      *vm.Program
-	confine   confinement // the confinement conditions its `when` reads (ADR 0015)
+	// Locked keeps an available row on screen but closed, with the first matching reason: the player learns why it
+	// cannot be taken instead of seeing it vanish (a work visa forbids starting a business).
+	Locked  []SpendLock `yaml:"locked"`
+	when    *vm.Program
+	confine confinement // the confinement conditions its `when` reads (ADR 0015)
+}
+
+// SpendLock closes a spend row while When holds; Why is the line shown on it.
+type SpendLock struct {
+	When string `yaml:"when"`
+	Why  string `yaml:"why"`
+	when *vm.Program
 }
 
 func (s Spend) Available(env Env) bool { return matches(s.when, env) }
+
+// LockedBy is the reason the row is closed now, or "".
+func (s Spend) LockedBy(env Env) string {
+	for _, l := range s.Locked {
+		if matches(l.when, env) {
+			return l.Why
+		}
+	}
+	return ""
+}
 
 // OpenIn reports whether a Life confined to place ("" when free) may take the spend: like the draw, a confined Life
 // gets only the rows whose `when` names its place (ADR 0015).
@@ -582,6 +602,13 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 			bad(fmt.Errorf("spend %q: residence must be urban or rural", spend.ID))
 		}
 		spend.when = investmentCondition("spend", spend.ID, spend.When, bad)
+		for j := range spend.Locked {
+			lock := &spend.Locked[j]
+			if lock.When == "" || lock.Why == "" {
+				bad(fmt.Errorf("spend %q: a locked entry needs when and why", spend.ID))
+			}
+			lock.when = investmentCondition("spend", spend.ID+" locked", lock.When, bad)
+		}
 		spend.confine = confinementOf(spend.When)
 		if (spend.Group == "") != (spend.Variant == "") || spend.Group != "" && !ids["group:"+spend.Group] {
 			bad(fmt.Errorf("spend %q needs a group of spend_groups together with a variant", spend.ID))
