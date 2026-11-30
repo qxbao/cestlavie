@@ -1,20 +1,23 @@
 import { bayer, hash, Layer, type Material, type Paint, type Tone } from "../paint";
 import { flock, person } from "./figures";
-import { orb, scrollCloud, smoke, tree } from "./ornament";
+import { orb, roof, scrollCloud, smoke, tree } from "./ornament";
 
-/** The Afterlife backdrops of the Cosmologies outside the Underworld (Christianity, Islam, Norse, Judaism, Hindu):
+/** The Afterlife backdrops of the Cosmologies outside the Underworld (Christianity, Islam, Norse, Judaism, Hindu,
+ *  Shinto):
  *  each Realm has a style of its own, drawn in the same sơn mài materials. The Realm family (realms.ts) still sets
  *  the light and sky: cold blue for the shadow Realms, ember for the torment ones, gold for the blessed. */
 
 export type OtherStyle =
   | "radiant_city" | "eden" | "meadow" | "slabs" | "terrace" | "toll_houses" | "pit" | "chasm" | "paradise_garden"
-  | "veil" | "mead_hall" | "hel_gate" | "spires" | "spires_halo" | "spires_lamps" | "river_city" | "waste" | "jewel_halls";
+  | "veil" | "mead_hall" | "hel_gate" | "spires" | "spires_halo" | "spires_lamps" | "river_city" | "waste" | "jewel_halls"
+  | "far_shore" | "torii_mountain" | "yomi_slope" | "wisps";
 
 const styles: Readonly<Record<string, OtherStyle>> = {
   paradise: "radiant_city", gan_eden: "eden", limbo: "meadow", sheol: "slabs", purgatory: "terrace", toll_houses: "toll_houses",
   gehinnom: "pit", naraka: "pit", jahannam: "chasm", jannah: "paradise_garden", barzakh: "veil", valhalla: "mead_hall",
   hel: "hel_gate", svarga: "spires", brahmaloka: "spires_halo", pitrloka: "spires_lamps", yamapuri: "river_city",
-  pretaloka: "waste", patala: "jewel_halls",
+  pretaloka: "waste", patala: "jewel_halls", tokoyo: "far_shore", ancestral_mountain: "torii_mountain", yomi: "yomi_slope",
+  lost_spirits: "wisps",
 };
 
 /** The style of a Realm outside the Underworld, or undefined for an Underworld Realm (it keeps realms.ts). */
@@ -45,6 +48,10 @@ export function otherRealm(p: Paint, t: number, style: OtherStyle, depth = 0) {
     case "river_city": return riverCity(p, t);
     case "waste": return waste(p, t);
     case "jewel_halls": return jewelHalls(p, t);
+    case "far_shore": return farShore(p, t);
+    case "torii_mountain": return toriiMountain(p, t);
+    case "yomi_slope": return yomiSlope(p, t);
+    case "wisps": return wisps(p, t);
   }
 }
 
@@ -701,4 +708,175 @@ function jewelHalls(p: Paint, t: number) {
     p.light(x, y - 4, 28, gem[m]!, 0.7);
   }
   mist(p, t, 0.12, 150, 4);
+}
+
+/** A vermilion torii: two posts, the tie beam (nuki) and the upswept top beam (kasagi). */
+function torii(p: Paint, cx: number, base: number, w: number, h: number) {
+  const post = Math.max(1, Math.round(w * 0.09));
+  for (const x of [cx - w * 0.36, cx + w * 0.36 - post]) p.rect(x, base - h, post, h, "red", "cyl");
+  p.rect(cx - w * 0.44, base - h * 0.78, w * 0.88, Math.max(1, h * 0.06), "red", "box");
+  p.poly([[cx - w * 0.56, base - h - 1], [cx + w * 0.56, base - h - 1], [cx + w * 0.5, base - h + h * 0.1], [cx - w * 0.5, base - h + h * 0.1]], "red", "box");
+  p.rect(cx - w * 0.54, base - h - 2, w * 1.08, Math.max(1, h * 0.05), "ink", 1);
+  p.rect(cx - post / 2, base - h * 0.95, post, h * 0.17, "red", 1);
+}
+
+/** A tall cryptomeria, a dark cone of tiers. */
+function cedar(p: Paint, x: number, ground: number, h: number) {
+  p.rect(x - 1, ground - h * 0.25, 2, h * 0.25, "trunk", "cyl");
+  for (let k = 0; k < 4; k++) {
+    const y = ground - h * 0.2 - k * h * 0.2;
+    const half = h * (0.24 - k * 0.045);
+    p.poly([[x - half, y], [x + half, y], [x, y - h * 0.34]], "leaf2", "cyl");
+  }
+}
+
+/** Tokoyo: the eternal land beyond the sea, an island of pines under a low gold sun, a torii standing in the calm
+ *  water and the light laid across it. */
+function farShore(p: Paint, t: number) {
+  p.layer = Layer.sky;
+  orb(p, 160, 80, 14, "sun");
+  p.light(160, 80, 120, "gold", 0.8);
+  for (let i = 0; i < 4; i++) scrollCloud(p, ((i * 120 + t * 2) % 450) - 50, [26, 44, 18, 56][i]!, [1, 0.8, 0.7, 0.9][i]!);
+  flock(p, t, 50, 3, "stork");
+  p.layer = Layer.far;
+  p.ell(160, 98, 70, 9, "far", "cyl", "top");
+  for (const [x, h] of [[118, 16], [140, 22], [162, 26], [184, 20], [204, 14]] as const) cedar(p, x, 96, h);
+  p.layer = Layer.mid;
+  p.rect(0, 98, 320, 34, "water", 1);
+  p.with({ noEdge: true }, () => {
+    for (let y = 100; y < 132; y += 2) {
+      const off = Math.floor(t * (2 + (y % 3)));
+      for (let x = 0; x < 330; x += 15) if (hash(x + y * 23) < 0.35) p.rect(((x + off) % 340) - 6, y, 3 + ((y - 98) >> 2), 1, "pearl", 1);
+    }
+    for (let y = 100; y < 132; y += 2) p.rect(160 - (y - 96) * 0.5, y, y - 96, 1, "gold", 2);
+  });
+  torii(p, 160, 128, 56, 40);
+  p.layer = Layer.back;
+  p.rect(0, 132, 320, 48, "path", 1);
+  for (let y = 134, s = 3; y < 180; y += s, s += 1) p.rect(0, y, 320, 1, "path", 2);
+  for (let k = 0; k < 40; k++) p.ell(hash(k) * 320, 140 + hash(k + 17) * 38, 1.5 + hash(k + 5) * 2, 1, "pearl", "sph");
+  p.with({ noEdge: true }, () => {
+    for (let x = 0; x < 320; x++) p.dot(x, 132 + Math.round(1.5 * Math.sin(x * 0.1 + t * 1.5)), "pearl", 2);
+  });
+  mist(p, t, 0.14, 108, 5);
+}
+
+/** The ancestral mountain: a wooded peak where the dead become kami, a stair of torii climbing to a shrine roof, stone
+ *  lanterns at its foot. */
+function toriiMountain(p: Paint, t: number) {
+  p.layer = Layer.sky;
+  orb(p, 252, 34, 10, "sun");
+  for (let i = 0; i < 3; i++) scrollCloud(p, ((i * 140 + t * 2) % 470) - 60, [30, 50, 22][i]!, [0.9, 0.75, 0.6][i]!);
+  flock(p, t, 46, 3, "stork");
+  p.layer = Layer.far;
+  farHills(p, 86, 8);
+  p.layer = Layer.mid;
+  p.poly([[10, 132], [160, 34], [310, 132]], "leaf", "cyl");
+  for (let k = 0; k < 26; k++) {
+    const u = hash(k + 3);
+    const side = k % 2 ? 1 : -1;
+    const y = 56 + u * 72;
+    const spread = (y - 34) * 1.5;
+    const x = 160 + side * (14 + hash(k) * Math.max(0, spread - 20));
+    cedar(p, x, y, 10 + u * 12);
+  }
+  for (let k = 0; k < 9; k++) {
+    const d = k / 8;
+    const y = 130 - d * 82;
+    const x = 160 + Math.sin(d * 5) * 16 * (1 - d);
+    torii(p, x, y, 26 * (1 - d * 0.7), 18 * (1 - d * 0.7));
+  }
+  roof(p, 148, 172, 44, 34, "roof", 5);
+  p.rect(152, 44, 16, 6, "wood", "box");
+  p.light(160, 42, 40, "gold", 0.7);
+  p.layer = Layer.back;
+  p.rect(0, 131, 320, 49, "stone", 1);
+  for (let y = 132, s = 2; y < 180; y += s, s += 1) p.rect(0, y, 320, 1, "stone", 3);
+  p.poly([[148, 131], [172, 131], [226, 180], [94, 180]], "path", 1);
+  for (const x of [112, 208]) {
+    p.rect(x - 3, 146, 6, 16, "stone", "cyl");
+    p.rect(x - 6, 140, 12, 6, "stone", "box");
+    p.rect(x - 2, 141, 4, 4, "lamp", 2);
+    p.light(x, 143, 18, "lamp", 0.6);
+    p.poly([[x - 8, 140], [x + 8, 140], [x, 134]], "stone", "cyl");
+  }
+  cedar(p, 34, 172, 52);
+  cedar(p, 288, 174, 48);
+  mist(p, t, 0.18, 112, 6);
+}
+
+/** Yomi: a dark slope climbing to the mouth of the land of the dead, a great boulder rolled half across it, a peach
+ *  tree at the foot of the pass and a cold soul-fire burning by the stone. */
+function yomiSlope(p: Paint, t: number) {
+  p.layer = Layer.sky;
+  p.with({ density: 0.45, noEdge: true }, () => {
+    for (let i = 0; i < 6; i++) p.ell(((i * 70 + t * 1.5) % 440) - 60, 22 + (i % 3) * 14, 46, 7, "stone", 0);
+  });
+  p.layer = Layer.far;
+  farHills(p, 70, 12, "stone");
+  p.layer = Layer.mid;
+  p.poly([[0, 132], [0, 100], [120, 76], [250, 56], [320, 52], [320, 132]], "stone", "cyl");
+  p.ell(240, 80, 30, 26, "ink", 0);
+  p.ell(218, 86, 26, 24, "stone", "sph");
+  for (let k = 0; k < 6; k++) p.line(200 + k * 6, 74 + hash(k) * 8, 204 + k * 6, 94 + hash(k + 4) * 6, "stone", 3);
+  for (let k = 0; k < 40; k++) p.rect(hash(k) * 300, 90 + hash(k + 8) * 40, 3 + hash(k + 3) * 6, 1, "stone", 3);
+  const fx = 270;
+  p.rect(fx - 1, 92, 2, 14, "wood", 1);
+  for (let k = 0; k < 4; k++) p.line(fx, 92, fx + Math.sin(t * 6 + k) * 1.5, 86 - hash(k + Math.floor(t * 8)) * 4, "soul", k % 2 ? 1 : 2);
+  p.light(fx, 90, 26, "soul", 0.7);
+  p.layer = Layer.back;
+  p.rect(0, 131, 320, 49, "ground", 0);
+  for (let y = 132, s = 2; y < 180; y += s, s += 1) p.rect(0, y, 320, 1, "ground", 3);
+  p.poly([[150, 131], [176, 131], [232, 180], [96, 180]], "path", 0);
+  tree(p, 70, 162, 34, "spring", 33);
+  for (const [x, y] of [[62, 170], [80, 174], [92, 168]] as const) p.ell(x, y, 2, 2, "pink", "sph");
+  p.layer = Layer.actors;
+  for (let k = 0; k < 3; k++) {
+    const ph = (t * 0.04 + k / 3) % 1;
+    person(p, 130 + ph * 70, 128 - ph * 28, { h: 16 - ph * 5, ghost: true, top: "soul", bottom: "soul", skin: "soul", hairColour: "soul" });
+  }
+  mist(p, t, 0.28, 140, 8, "stone");
+}
+
+/** The wandering dead whom no one tends: a dusk marsh of reeds where pale soul-fires drift and souls walk without a
+ *  road. */
+function wisps(p: Paint, t: number) {
+  p.layer = Layer.sky;
+  orb(p, 70, 44, 10, "moon");
+  for (let i = 0; i < 3; i++) scrollCloud(p, ((i * 140 + t * 2) % 470) - 60, [30, 52, 22][i]!, [0.9, 0.75, 0.6][i]!);
+  p.layer = Layer.far;
+  farHills(p, 84, 6);
+  p.layer = Layer.mid;
+  p.rect(0, 102, 320, 30, "water", 0);
+  p.with({ noEdge: true }, () => {
+    for (let y = 104; y < 132; y += 3) for (let x = 0; x < 330; x += 19) if (hash(x + y * 17) < 0.3) p.rect(x, y, 4, 1, "silver", 1);
+  });
+  for (let k = 0; k < 6; k++) p.ell(20 + k * 56 + hash(k) * 20, 112 + (k % 2) * 8, 22, 4, "leaf2", "sph");
+  p.layer = Layer.back;
+  p.rect(0, 131, 320, 49, "field", 0);
+  for (let y = 132, s = 2; y < 180; y += s, s += 1) p.rect(0, y, 320, 1, "field", 3);
+  for (let k = 0; k < 120; k++) {
+    const gx = hash(k) * 318;
+    const gy = 134 + hash(k + 40) * 44;
+    const h = 6 + hash(k + 9) * 10;
+    const sway = Math.sin(t + k) * 1.2;
+    p.line(gx, gy, gx + sway, gy - h, "leaf2", k % 3 ? 1 : 2);
+    if (k % 5 === 0) p.ell(gx + sway, gy - h - 1, 1, 2, "thatch", "sph");
+  }
+  p.layer = Layer.actors;
+  for (let k = 0; k < 4; k++) {
+    const x = 50 + ((t * 3 + k * 80) % 240);
+    person(p, x, 130 + (k % 2) * 5, { h: 12, ghost: true, top: "soul", bottom: "soul", skin: "soul", hairColour: "soul" });
+  }
+  p.layer = Layer.weather;
+  p.with({ noEdge: true }, () => {
+    for (let k = 0; k < 9; k++) {
+      const x = 30 + hash(k) * 260 + Math.sin(t * 0.7 + k) * 10;
+      const y = 70 + hash(k + 5) * 60 + Math.sin(t * 1.3 + k * 2) * 4;
+      p.ell(x, y, 2.5, 3, "soul", 2);
+      for (let s = 1; s < 6; s++) p.dot(x - Math.sin(t + k) * s * 0.6, y + 2 + s, "soul", s < 3 ? 2 : 1);
+      p.light(x, y, 16, "soul", 0.6);
+    }
+  });
+  mist(p, t, 0.24, 138, 7);
 }

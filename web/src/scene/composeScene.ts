@@ -91,7 +91,8 @@ export function composeScene(picture: ScenePicture, t = 0): IndexedFrame {
     };
     mortalSky(p, place);
     drawSetting(p, place);
-    if (place.setting === undefined || place.setting === "village" || !lookup(settingsDrawn, place.setting)) {
+    const farmyard = place.setting === "korean_town" ? !place.modern : !lookup(settingsDrawn, place.setting ?? "village");
+    if (farmyard) {
       p.layer = Layer.actors;
       const peck = Math.floor(t * 1.3) % 3 === 0;
       chicken(p, 290, 172, -1, peck);
@@ -130,5 +131,6 @@ export function composeScene(picture: ScenePicture, t = 0): IndexedFrame {
   return finish(p, sceneLook(picture, family), t);
 }
 
-/** The named settings with their own scenery; any other name is drawn as a village. */
+/** The named settings with their own scenery and no farmyard; any other name is drawn as a village. The Korean town keeps
+ *  the farmyard among its old hanok and loses it among the modern blocks. */
 const settingsDrawn: Readonly<Record<string, true>> = { city: true, stilt_house: true, western_street: true, market: true };

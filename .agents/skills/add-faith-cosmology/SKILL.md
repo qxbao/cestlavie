@@ -35,7 +35,7 @@ When the Faith moves out of a shared rule set (as `jewish` left the folk rules i
 - Events: `realms: [..]`, `status: draft`, `sensitive: true`, `scene`, effects only on the Cosmology's stats (no `money`), Deeds from `life.yml`. Moments: `realms`, `tone`, `once`/`cooldown`, effects on Cosmology stats.
 - Target in the coverage report: 30 cards per Realm (`realm: each 30`), and a `cosmology` item in `.agents/skills/content-coverage/assets/targets.yml`.
 - Haunting and Veneration Moments for the new Realms: append a block per Cosmology to `content/moments/afterlife_haunt_w2.yml` / `afterlife_veneration_w2.yml` (Veneration ones carry `when: 'soul.veneration > 0'`; Shinto: 8 and 10). The watching scene itself is engine code.
-- Veneration lines in the Cosmology's own words: `cycle.veneration.cosmologies.<id>: {extinct, forgotten, starving, panel}` in `content/afterlife/cycle.yml` (8a44557b); without it the Soul reads the ancestor-worship defaults ("cúng giỗ"), which is wrong outside the Underworld (Shinto R5 left it out; add it).
+- Veneration lines in the Cosmology's own words: `cycle.veneration.cosmologies.<id>: {extinct, forgotten, starving, panel}` in `content/afterlife/cycle.yml` (8a44557b); without it the Soul reads the ancestor-worship defaults ("cúng giỗ"), which is wrong outside the Underworld.
 - One file per Realm keeps the sandbox rule: `afterlife_<name>_<realm>.yml` in `events/` and `moments/` (Shinto: 9 events and 18 Moments per Realm).
 - Respect: never depict God or a prophet, no mockery, no graphic torment; avoid concepts of other Cosmologies (Mạnh Bà, nghiệp, ngày giỗ outside the Underworld family).
 
@@ -49,7 +49,7 @@ When the Faith moves out of a shared rule set (as `jewish` left the folk rules i
 
 - `web/src/i18n.ts` `identity.cosmologies` (the Cosmology name on the identity page).
 - `web/src/scene/atlas/realms.ts` `families`: every Realm id → shadow, torment or blessed (it sets the light; an id not listed falls back to shadow).
-- `web/src/scene/atlas/otherRealms.ts` `styles` / `OtherStyle`: a backdrop per Realm outside the Underworld (04ade6e7). A Realm without an entry is drawn with the Underworld's court art of its family; Shinto R5a added none, so give each new Realm a style (look at the render) or record the debt in `docs/roadmap.md`.
+- `web/src/scene/atlas/otherRealms.ts` `styles` / `OtherStyle`: a backdrop per Realm outside the Underworld (04ade6e7). A Realm without an entry is drawn with the Underworld's court art of its family; give each new Realm a style (Shinto's are `far_shore`, `torii_mountain`, `yomi_slope`, `wisps`; render it and look) or record the debt in `docs/roadmap.md`.
 - `web/src/play/realmLight.ts`: the heaven and hell regexes (Realm ids; Shinto added `tokoyo|ancestral_mountain` and `yomi`).
 - `web/src/play/Feed.tsx` `BAD_WHEN_HIGHER`: every stat whose rise is bad (sin, burden, stain, kegare…), or a rise shows as a gain.
 
