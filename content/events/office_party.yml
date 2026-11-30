@@ -5,17 +5,18 @@
 # rules.party). The planning list (party_planned) does not gate a bid; it feeds the odds through Power, Renown,
 # Relations and a patron (content/offices.yml rules.odds).
 # Hand-written after the 2026-11-30 playtest, where a would-be party secretary met nothing of the party. Every card
-# is a draft until a human reviews it.
+# is a draft until a human reviews it. Weights raised after the second playtest of that day: a member of 41 years
+# had still met none of the cadre course, the planning list or a congress.
 
 - id: party_admission
   status: reviewed
   sensitive: true
   title: "Lá đơn vào Đảng"
-  text: "Bí thư chi bộ gọi bạn lên, bảo đã theo dõi bạn một thời gian. Nếu muốn, bạn có thể viết đơn, nhờ hai đảng viên giới thiệu và qua một năm dự bị."
-  when: 'polity in ["drv", "srv", "prc", "ussr"] && age >= 18 && age <= 45 && !facts.party_member && !in_prison && (occupation != "" || in_service || pursuit in ["civil", "military", "revolutionary", "corrupt"])'
+  text: "Bí thư chi bộ gọi bạn lên, bảo đã theo dõi bạn một thời gian. Muốn vào Đảng, bạn cần hai đảng viên giới thiệu và qua một năm dự bị."
+  when: 'polity in ["drv", "srv", "prc", "ussr"] && age >= 18 && age <= 51 && !facts.party_member && !in_prison && (occupation != "" || in_service || pursuit in ["civil", "military", "revolutionary", "corrupt"])'
   still: '!facts.party_member && !in_prison' # planned by the spend row "Viết đơn xin vào Đảng"
   scene: [desk, day]
-  weight: 4
+  weight: 8
   choices:
     - id: apply
       label: "Viết đơn và phấn đấu"
@@ -46,7 +47,7 @@
   text: "Cơ quan cử bạn đi học lớp lý luận chính trị tập trung. Tấm bằng này là điều kiện cho mọi bước lên sau này."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && age >= 25 && age <= 55 && !in_prison'
   scene: [desk]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: study_hard
@@ -73,7 +74,7 @@
   text: "Ban tổ chức đang lập danh sách cán bộ quy hoạch cho nhiệm kỳ tới. Ai có tên thì có đường lên; ai không thì đợi thêm năm năm."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && !facts.party_planned && age >= 28 && age <= 55 && (office.rank >= 1 || occupation != "") && !in_prison'
   scene: [desk, ledger]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: patron
@@ -118,7 +119,7 @@
   text: "Trên phát động một đợt chỉnh đốn. Ai nấy đều phải viết bản tự phê bình; cuộc họp nào cũng có người bị điểm tên."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.rank >= 1 && !in_prison'
   scene: [desk, night]
-  weight: 2
+  weight: 8
   choices:
     - id: self_criticism
       label: "Viết bản tự phê bình thật lòng"
@@ -210,7 +211,7 @@
   text: "Đại hội nhiệm kỳ sắp họp. Danh sách đề cử vào ban chấp hành đã có tên bạn, nhưng phiếu bầu thì không ai hứa trước được."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.rank >= 3 && !in_prison'
   scene: [city, day]
-  weight: 2
+  weight: 8
   choices:
     - id: canvass
       label: "Đi gặp từng đại biểu trước ngày bầu"

@@ -51,7 +51,7 @@
   scene: [city, desk]
   title: "Giấy báo trình diện"
   text: "Loa phường đọc danh sách những người từng làm trong bộ máy cũ phải trình diện. Giấy báo ghi mang theo quần áo và lương thực cho mười ngày."
-  when: 'year >= 1975 && year <= 1976 && age >= 20 && age <= 55 && (pursuit == "military" || pursuit == "civil" || secondary == "military" || secondary == "civil" || power >= 20)'
+  when: 'year >= 1975 && year <= 1976 && age >= 20 && age <= 55 && !facts.reeducation && (pursuit == "military" || pursuit == "civil" || secondary == "military" || secondary == "civil" || power >= 20)'
   weight: 12
   once: true
   choices:
@@ -62,6 +62,7 @@
           text: "Bạn nộp giấy tờ và lên xe với một túi nhỏ. Mười ngày kéo thành nhiều tháng, rồi nhiều năm."
           effects: { health: -3, happiness: -4, relations: -1 }
           facts: { set: [reeducation] }
+          employment: dismiss
           plan: { event: hist_w2_s_release, in_years: 3 }
           odds:
             - { when: 'pursuit == "military" && power >= 20', mult: 3, why: "cấp bậc cũ của bạn bị xem là nặng" }
@@ -69,6 +70,7 @@
           text: "Sau vài tuần học tập và viết kiểm điểm, người ta cho bạn về. Lý lịch của bạn có thêm một dòng."
           effects: { happiness: -2, heat: 2 }
           facts: { set: [reeducation] }
+          employment: dismiss
           plan: { event: hist_w2_s_release, in_years: 1 }
     - id: understate
       label: "Khai nhỏ chức vụ cũ"
@@ -77,6 +79,7 @@
           text: "Người ghi tên tin bạn chỉ là nhân viên nhỏ. Bạn học vài tuần rồi được về."
           effects: { heat: 3, happiness: -2 }
           facts: { set: [reeducation] }
+          employment: dismiss
           plan: { event: hist_w2_s_release, in_years: 1 }
           deeds: [fraud]
         - weight: 5
@@ -84,6 +87,7 @@
           text: "Có người trong xóm nhận ra bạn và khai lại chức vụ thật. Tên bạn bị ghi thêm một lần nữa."
           effects: { heat: 5, happiness: -4 }
           facts: { set: [reeducation] }
+          employment: dismiss
           plan: { event: hist_w2_s_release, in_years: 4 }
           deeds: [fraud]
     - id: hide
@@ -97,6 +101,7 @@
           text: "Công an khu vực tìm ra chỗ bạn ở và đưa bạn đi, lần này không còn lời thương lượng nào."
           effects: { heat: 8, happiness: -6, health: -3 }
           facts: { set: [reeducation] }
+          employment: dismiss
           plan: { event: hist_w2_s_release, in_years: 4 }
 
 - id: hist_w2_s_camp_parcel
@@ -146,6 +151,7 @@
         - weight: 5
           text: "Bạn nhận việc lao động chân tay ở hợp tác xã. Lương thấp nhưng có tem phiếu."
           effects: { money: 0.05, happiness: 1, heat: -1 }
+          join: { occupation: field_worker, rank: hand }
         - weight: 5
           bad: true
           text: "Hồ sơ lý lịch của bạn bị hỏi lại và bạn bị từ chối nhiều lần."

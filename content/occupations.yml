@@ -457,7 +457,7 @@ occupations:
     sector: services
     kind: bright
     skill: combat
-    when: 'sex == "male" || year >= 1940'
+    when: '(sex == "male" || year >= 1940) && !facts.reeducation' # a man marked by a re-education camp is never taken into the new army
     ranks:
       - {id: entry, name: Binh nhì, income: 0.98, growth: {skills: {combat: 1}}, cards: [work_service_first_day, work_army_service_drill]}
       - {id: established, name: Hạ sĩ quan, income: 1.04, min_years: 2, growth: {skills: {combat: 1}}, cards: [military_promotion, work_service_taking_over, work_army_service_hard_order, work_army_service_w4_short_rations, work_army_service_officer_course]}
@@ -963,7 +963,7 @@ occupations:
     sector: services
     kind: bright
     skill: combat
-    when: 'sex == "male" || year >= 1940'
+    when: '(sex == "male" || year >= 1940) && !facts.reeducation'
     credentials: [bachelor_military]
     ranks:
       - {id: entry, name: Thiếu úy, income: 1.1, growth: {skills: {combat: 1}}, cards: [work_service_first_day, work_military_officer_hard_order]}
