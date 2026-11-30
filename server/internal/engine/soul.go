@@ -1034,6 +1034,7 @@ func (s *Soul) reborn() {
 		m.Skills[k] += v
 	}
 	m.Standing, m.Temperament, m.Gifts = opt.Standing, opt.Temperament, opt.Gifts
+	m.Residence = opt.Residence
 	m.Memory, m.Familiar = s.memory, len(s.kin)
 	m.Kalpa, m.WorldSeed = s.kalpa, s.seed
 	if s.after != nil {

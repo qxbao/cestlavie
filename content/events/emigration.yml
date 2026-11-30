@@ -691,7 +691,18 @@
       facts: { set: [exile], set_values: { migrated: usa, status_abroad: irregular }, clear: [abroad_route] }
       then: abroad_first_year_usa
       odds:
-        - { when: 'facts.abroad_route == "irregular" && (territory == "china" || (territory startsWith "vietnam" && year <= 1995))', mult: 1000000, why: "đường dây bạn đi dẫn về phía Mỹ" }
+        - { when: 'facts.abroad_route == "irregular" && (territory == "china" || (territory startsWith "vietnam" && year < 1975))', mult: 1000000, why: "đường dây bạn đi dẫn về phía Mỹ" }
+    # The boat people (playtest 2026-12-01): from 1975 to the mid-1990s those who fled Vietnam by sea reached the USA
+    # through the camps of Southeast Asia and were admitted as refugees, with papers, not as undocumented migrants.
+    - weight: 1
+      text: "Chiếc ghe nhỏ lênh đênh nhiều ngày trên biển, nước uống chia từng ngụm. Bạn sống sót tới một trại tị nạn, chờ hơn một năm cho tới buổi phỏng vấn. Rồi một ngày, tên bạn có trong danh sách được nhận sang Mỹ."
+      effects: { money: -0.05, health: -6, happiness: -3 }
+      move_to: usa
+      facts: { set: [exile], set_values: { migrated: usa, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_usa
+      plan: { event: abroad_naturalisation, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "irregular" && territory startsWith "vietnam" && year >= 1975 && year <= 1995', mult: 1000000, why: "bạn vượt biển và được nhận theo diện tị nạn" }
     - weight: 1
       text: "Sau nhiều chặng, trong xe tải, trên thuyền và ngủ nhờ nhà người lạ, bạn đến được nước Anh. Bạn không có giấy tờ, chỉ có tên một người đồng hương và địa chỉ một khu trọ."
       effects: { money: -0.05, health: -3 }

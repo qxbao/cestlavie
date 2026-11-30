@@ -9,11 +9,13 @@
 # 2026-11-30 playtest: the path felt like "always caught". A patron (won by "Biếu xén cấp trên"), an accomplice and
 # Lừa lọc now lower the risk on the bad outcomes, each with its reason shown, so the player sees how to play it.
 
+# The petty, embezzlement, inspection and tender cards need a post a file or a budget passes through: an Office or a
+# desk Occupation (playtest 2026-12-01: a gang boss drew "Quỹ dự án").
 - id: corrupt_petty_early
   status: reviewed
   title: Tiền trà nước
   text: Dân đen tìm đến cửa quan, ai cũng ngầm hiểu không "lót tay" thì giấy tờ còn nằm im.
-  when: year < 1920 && age >= 18 && power < 25
+  when: 'year < 1920 && age >= 18 && power < 25 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
   weight: 25
   choices: &corrupt_petty_choices
@@ -65,7 +67,7 @@
   status: reviewed
   title: Giấy phép và tem phiếu
   text: Từ tờ giấy phép, cuốn tem phiếu đến suất nhà ở đều phải qua tay bạn; ai đến cửa cũng thuộc nằm lòng cái "lệ".
-  when: year >= 1920 && year < 1980 && age >= 18 && power < 25
+  when: 'year >= 1920 && year < 1980 && age >= 18 && power < 25 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
   weight: 25
   choices: *corrupt_petty_choices
@@ -74,7 +76,7 @@
   status: reviewed
   title: Hồ sơ nằm trên bàn
   text: Xấp hồ sơ xin phép nằm ngay trên bàn bạn; người nộp biết thừa cách để nó "chạy nhanh".
-  when: year >= 1980 && age >= 18 && power < 25
+  when: 'year >= 1980 && age >= 18 && power < 25 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
   weight: 25
   choices: *corrupt_petty_choices
@@ -83,7 +85,7 @@
   status: reviewed
   title: Sổ sách kho quỹ
   text: Một món tiền công chảy qua tay bạn; cuốn sổ thu chi chỉ dăm ba người được phép ngó tới.
-  when: year < 1980 && age >= 22 && power >= 15
+  when: 'year < 1980 && age >= 22 && power >= 15 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
   weight: 25
   choices: &corrupt_embezzle_choices
@@ -138,7 +140,7 @@
   status: reviewed
   title: Quỹ dự án
   text: Khoản ngân sách lớn chảy qua tay bạn; mấy tập báo cáo giải ngân chẳng mấy ai buồn đọc kỹ.
-  when: year >= 1980 && age >= 22 && power >= 15
+  when: 'year >= 1980 && age >= 22 && power >= 15 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
   weight: 25
   choices: *corrupt_embezzle_choices
@@ -147,7 +149,7 @@
   status: reviewed
   title: Đoàn thanh tra
   text: Đoàn thanh tra bất ngờ ập xuống, bắt đầu lật tung từng trang sổ sách.
-  when: age >= 25 && heat >= 20
+  when: 'age >= 25 && heat >= 20 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
   weight: 25
   recurring: true # the inspectors come back while Hiềm nghi stays up (fourth playtest of 2026-11-30: almost never at 93)
@@ -205,7 +207,7 @@
   status: reviewed
   title: Hợp đồng lớn
   text: Dự án lớn chuẩn bị chia thầu; các nhà thầu thi nhau tìm đường lót tay cho bạn.
-  when: age >= 30 && power >= 25
+  when: 'age >= 30 && power >= 25 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
   weight: 18
   choices:

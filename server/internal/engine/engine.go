@@ -314,6 +314,9 @@ type Mods struct {
 	Standing    string
 	Temperament string
 	Gifts       []string
+	// Residence ("rural" or "urban", "" to draw it) is the home a Rebirth Gate option names: "a village with an old
+	// temple" is not born in a city (playtest 2026-12-01).
+	Residence string
 	// Imprints are the ids of the Imprints the Soul carries into the Life: their lasting effects act through it
 	// (ADR 0022) and cards read them as `imprint.<id>`.
 	Imprints []string
@@ -350,6 +353,10 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		hazard = hazardModifier(c.Life.Modifiers, t.At(o.Year), o)
 	}
 	o.Sex = drawSex(newRand(mix(seed, 0, 10)), t.At(o.Year).MaleBirthShare)
+	kind := residenceKind(seed, o.Year, t.At(o.Year).UrbanShare)
+	if m.Residence == "rural" || m.Residence == "urban" {
+		kind = m.Residence
+	}
 	l := &Life{
 		c:             c,
 		seed:          seed,
@@ -357,7 +364,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		birthYear:     o.Year,
 		origin:        o,
 		terr:          t,
-		residenceKind: residenceKind(seed, o.Year, t.At(o.Year).UrbanShare),
+		residenceKind: kind,
 		faith:         o.Faith,
 		branch:        o.Branch,
 		hazard:        hazard,

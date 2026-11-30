@@ -218,7 +218,8 @@ func (l *Life) conversionEntry() (Entry, bool) {
 		From: change.From, To: change.To, Rate: change.Rate, RealNetWorth: l.moneyOpening,
 		OldNominal: newNominal * change.Rate, NewNominal: newNominal,
 	}
-	text := fmt.Sprintf("Tiền của bạn được đổi theo tỷ lệ %s %s cũ ăn 1 %s mới.",
+	// "0,8 đồng giải phóng cũ ăn 1 đồng Việt Nam mới" read awkwardly (playtest 2026-12-01).
+	text := fmt.Sprintf("Đợt đổi tiền: cứ %s %s cũ thì đổi được 1 %s mới.",
 		viNumber(change.Rate), oldCurrency.Unit, l.money.CurrencyUnit)
 	oldSavings := l.money.Savings * l.money.NominalFactor * change.Rate
 	for _, holding := range change.HoldingRates {

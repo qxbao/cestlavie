@@ -226,6 +226,11 @@ func (l *Life) investmentOptions() []SpendOption {
 			price := def.PriceAt(l.market.medianIncome)
 			o := add("asset", def.ID, def.Title, price, false, "", l.money.Savings >= price, def.Effects)
 			o.Hint = assetHint(def)
+			// Said before the purchase, not learned the next year (playtest 2026-12-01: a house and a car bought outright
+			// left a retired official below subsistence the year after).
+			if o.Affordable && l.money.Savings-price < essentialYear*l.market.medianIncome {
+				o.Hint += " " + leanAfterBuying
+			}
 			if def.Credit && lender != nil {
 				// "Buy outright" and "on credit" are variants of one row.
 				o.Group, o.GroupTitle, o.GroupText, o.Variant = "asset_"+def.ID, def.Title, "Mua đứt hoặc trả dần theo khoản vay.", "mua đứt"
@@ -752,6 +757,13 @@ func (l *Life) sellAsset(action string, i int) Entry {
 	return Entry{EventID: action, Title: strings.ReplaceAll(sale.Title, "{asset}", name),
 		Text: strings.ReplaceAll(sale.Text, "{asset}", name), MoneyChange: price - asset.value}
 }
+
+// essentialYear is a year of essential spending in median incomes (the subsistence floor of money.go), and
+// leanAfterBuying the warning on a purchase that leaves less than that in cash.
+const (
+	essentialYear   = 0.55
+	leanAfterBuying = "Mua đứt xong, tiền mặt còn lại không đủ cho một năm chi tiêu thiết yếu."
+)
 
 // assetHint is the line under an asset row: what it brings or costs a year against its price, and what it is for.
 func assetHint(def content.Asset) string {

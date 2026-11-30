@@ -3,6 +3,8 @@ package content
 import (
 	"slices"
 	"strings"
+
+	"github.com/expr-lang/expr/vm"
 )
 
 // Debt specifies the lenders and the consequences of debt choices in a Life.
@@ -99,7 +101,14 @@ type Lender struct {
 	// Secured marks a lender that finances against a pledge (an asset bought on credit, a business expanded on a
 	// loan): of those open in the year the cheapest lends; the first open lender only when none is.
 	Secured bool `yaml:"secured"`
+	// When, if set, must also hold for the lender to come offering a loan (playtest 2026-12-01: a finance company
+	// offered credit in the planned economy of 1970 North Vietnam).
+	When    string `yaml:"when"`
+	program *vm.Program
 }
+
+// Offers reports whether the lender comes offering a loan to a Life in env (its `when`; none means always).
+func (l Lender) Offers(env Env) bool { return l.program == nil || holds(l.program, env) }
 
 type Default struct {
 	DebtAnswer `yaml:",inline"`
@@ -129,6 +138,15 @@ func checkDebt(d *Debt, bad func(string, ...any)) {
 		bad("debt needs a term, principal, work share and complete explanation, decline and repayment text")
 	}
 	lenders := make(map[string]bool, len(d.Lenders))
+	for i := range d.Lenders {
+		if l := &d.Lenders[i]; l.When != "" {
+			p, err := compileCond(l.When)
+			if err != nil {
+				bad("debt lender %q: when: %v", l.ID, err)
+			}
+			l.program = p
+		}
+	}
 	for _, l := range d.Lenders {
 		if l.ID == "" || strings.Contains(l.ID, ":") || lenders[l.ID] || l.Name == "" || l.Text == "" ||
 			l.Years[0] > l.Years[1] || !(0 <= l.Rate && l.Rate <= 1) {

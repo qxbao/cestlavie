@@ -294,6 +294,9 @@ type GateOption struct {
 	Temperament string         `yaml:"temperament"`
 	Gifts       []string       `yaml:"gifts"`
 	Skills      map[string]int `yaml:"skills"`
+	// Residence, if set ("rural" or "urban"), is where in the Territory the next Life is born: "a village with an
+	// old temple" is not a city (playtest 2026-12-01).
+	Residence string `yaml:"residence"`
 
 	program *vm.Program
 }

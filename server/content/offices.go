@@ -62,6 +62,16 @@ type OfficeRules struct {
 	Coup      OfficeCoup  `yaml:"coup"`
 	// Party is the ruling party of one-party Polities: there, a bid needs the Life to hold Fact (membership).
 	Party OfficeParty `yaml:"party"`
+	// Citizen: a Life living outside its Territory of birth bids for no Office until its Fact holds Value
+	// (playtest 2026-12-01: a permanent resident became mayor of an American city).
+	Citizen OfficeCitizen `yaml:"citizen"`
+}
+
+// OfficeCitizen: abroad, no Office is bid for unless the Fact has the Value; Text is the note that says so.
+type OfficeCitizen struct {
+	Fact  string `yaml:"fact"`
+	Value string `yaml:"value"`
+	Text  string `yaml:"text"`
 }
 
 // OfficeParty: in Polities, no Office is bid for without the Fact; Text is the note that says so.
