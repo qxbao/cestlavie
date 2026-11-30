@@ -249,7 +249,7 @@ var gateUpgrade = afterlifePayment{name: "Rebirth Gate upgrade", choice: "rich",
 var afterlifePayments = []afterlifePayment{
 	guardBribe,
 	{name: "Judge bribe", choice: "rich", cosmology: "underworld", act: `brib|hối lộ|đút lót|lót tay`, subject: `judge|phán quan|diêm vương`, bribery: true},
-	{name: "Naihe Bridge passage", choice: "rich", cosmology: "underworld", act: `pay|toll|fee|trả|nộp|phí`, subject: `naihe|nại hà|cầu`, gate: true},
+	{name: "Naihe Bridge passage", choice: "rich", cosmology: "underworld", act: `pay|buy|toll|fee|trả|mua|nộp|phí`, subject: `naihe|nại hà|cầu`, gate: true},
 	gateUpgrade,
 	{name: "Meng Po payment", choice: "rich", cosmology: "underworld", act: `pay|buy|brib|trả|mua|hối lộ|đút lót`, subject: `meng[ _-]?po|mạnh bà`, gate: true, potion: true},
 	{name: "Realm guide", choice: "rich", cosmology: "underworld", act: `pay|hire|buy|trả|thuê|mua`, subject: `guide|dẫn đường|dẫn lối`, gate: false},
