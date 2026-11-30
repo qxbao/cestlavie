@@ -46,6 +46,10 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // The privacy and credits pages are their own entries so they load the game's self-hosted fonts.
+    rolldownOptions: { input: { main: "index.html", privacy: "privacy.html", credits: "credits.html" } },
+  },
   server: {
     // Dev: proxy RPC to the Go server so CORS is not needed.
     proxy: {
