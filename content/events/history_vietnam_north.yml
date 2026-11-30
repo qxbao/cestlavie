@@ -564,7 +564,7 @@
   scene: [market, ledger]
   title: "Tiền công dưới mỏ"
   text: "Thợ mỏ Cẩm Phả nhận tiền theo sổ chuyến. Một người làm chung đếm mãi vẫn thiếu một chuyến đã giao."
-  when: 'year >= 1900 && year <= 1944 && age >= 18 && polity == "french_tonkin"'
+  when: 'year >= 1900 && year <= 1944 && age >= 18 && polity == "french_tonkin" && occupation != ""'
   weight: 8
   once: true
   choices:
@@ -1070,7 +1070,7 @@
   scene: [village, hearth]
   title: "Lớp học sơ tán"
   text: "Lớp chuyển từ Hà Nội về làng. Chỗ kê bảng là một gian nhà cạnh bếp."
-  when: 'year >= 1965 && year <= 1968 && age >= 8 && polity == "drv"'
+  when: 'year >= 1965 && year <= 1968 && age >= 8 && age <= 17 && !in_service && polity == "drv"'
   weight: 4
   once: true
   outcomes:
@@ -1202,7 +1202,7 @@
   scene: [city, ledger]
   title: "Phần vật tư còn thiếu"
   text: "Xưởng được giao chỉ tiêu mà giấy cấp vật tư chưa đến. Quản đốc hỏi bạn có biết chỗ nào bán ngoài kế hoạch không."
-  when: 'year >= 1977 && year <= 1985 && age >= 18 && polity == "srv"'
+  when: 'year >= 1977 && year <= 1985 && age >= 18 && polity == "srv" && occupation != ""'
   weight: 8
   once: true
   choices:

@@ -70,7 +70,7 @@ export function SceneView({ picture, className, turn, realmName, worldScene }: {
 
   return (
     <div className={`scene-viewport ${className ?? ""}`}>
-      <canvas ref={canvas} width={320} height={180} className="scene-width pixel-image"
+      <canvas ref={canvas} width={640} height={360} className="scene-width pixel-image"
         data-scene={picture.kind} role="img" aria-label={title} aria-describedby={descriptionId} />
       <span id={descriptionId} className="sr-only">{description}</span>
     </div>

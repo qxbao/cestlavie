@@ -76,6 +76,8 @@ assets:
     when: 'age >= 18 && !state_jobs'
   - id: gold
     title: "Vàng để dành"
+    # One holding only: a playtest (2026-11-30) wanted to buy gold every year through a hyperinflation.
+    hint: "Giữ giá khi tiền mất giá. Muốn giữ cả khoản để dành bằng vàng, hãy chọn trong Lối sống, mục Giữ tiền ở."
     price: 0.08
     when: 'age >= 16'
   - id: shares
@@ -278,6 +280,7 @@ business_rules:
     pledged: "Cơ sở đang thế chấp để vay tiền."
     no_lender: "Lúc này không có nơi nào cho vay."
     stakes_full: "Bạn đang lo đủ số cơ nghiệp mình gánh nổi, không mở thêm được."
+    far_away: "Bạn đang ở xa, chỉ trông coi được qua người quản lý."
   # A Venture (growth: venture) can leap in Scale and take Funding rounds; see capital_markets.
   venture:
     leaps:
@@ -312,6 +315,7 @@ business_rules:
     quality_cut: 0.08
     hired: "Bạn thuê người quản lý trông coi {title}; bạn vẫn là chủ và nhận phần lãi."
     returned: "Bạn trở lại tự tay trông coi {title}."
+    abroad: "Bạn để {title} lại cho người quản lý trông coi; lãi vẫn gửi về cho bạn."
   first_year_failure:
     - "Mở cửa được vài tháng, {title} vắng khách đến mức bạn đành đóng cửa."
     - "Vài tháng sau ngày khai trương, tiền vốn cạn dần và {title} phải ngừng hoạt động."
@@ -378,7 +382,7 @@ businesses:
     closure: 0.07
     trades: [boat_operator, fisher]
     # A river ferry as a living: not in the rich West after 1950 (a playtest met one in the United States of 1995).
-    when: 'age >= 18 && (year < 1950 || !(territory in ["usa", "uk", "france"])) && !(territory == "japan" && year >= 1965)'
+    when: 'age >= 18 && (year < 1950 || !(territory in ["usa", "uk", "france"])) && !(territory == "japan" && year >= 1965) && !(territory == "korea_south" && year >= 1985)'
   - id: bakery
     title: "Lò bánh"
     text: "Chủ quán ngoài phố ngỏ ý lấy bánh đều đặn vào mỗi sáng."
@@ -448,12 +452,12 @@ businesses:
     profit: [-0.2, 1.8]
     closure: 0.1
     trades: [software_worker, laboratory_tech]
-    when: 'age >= 18 && year >= 1985'
+    when: 'age >= 18 && year >= 1985 && knowledge >= 40'
     growth: venture
     multiple: 12
     good_year:
       - "Năm nay {title} ký thêm mấy hợp đồng lớn, ai trong công ty cũng bận rộn."
-      - "Phần mềm của {title} được nhiều nơi dùng, đơn đặt hàng đến đều."
+      - "Sản phẩm của {title} được nhiều nơi dùng, đơn đặt hàng đến đều."
     hard_year:
       - "Năm nay {title} mất một hợp đồng lớn vào tay đối thủ."
       - "Một bản cập nhật lỗi khiến khách hàng của {title} bỏ đi hàng loạt."
@@ -760,6 +764,9 @@ spends:
     price: 0.01
     max_per_year: 1
     effects: {devotion: 1}
+    # A year of temple work is a good Deed, read at Judgment (a playtest monk of Devotion 77 had none and was judged
+    # "right in the middle").
+    deed: devotion
     plan: {event: path_monk_1_threshold, in_years: 1}
   - id: take_refuge
     title: "Xin quy y Tam bảo"
@@ -809,6 +816,8 @@ spends:
     price: 0.03
     max_per_year: 1
     effects: {heat: -6, underworld: -2, happiness: -2}
+    # Lying low stops the dark work of the year: no protection money, turf war or recruiting the same year.
+    excludes: [gang_protection, gang_protection_big, gang_recruit, gang_turf]
     dark: true
     risk: low
     group: cool_heat
@@ -1349,7 +1358,9 @@ spends:
     text: "Bạn tiêu một phần tiền dành dụm vào thuốc phiện."
     status: reviewed
     scene: [night]
-    when: 'age >= 18 && year < 1980 && (territory startsWith "vietnam" || territory in ["china", "india"])'
+    # Not where the state stamped opium out: the DRV from the 1950s campaigns, the PRC from 1953 (a playtest met it in
+    # the DRV of 1968).
+    when: 'age >= 18 && year < 1980 && ((territory startsWith "vietnam" && !(polity in ["drv", "srv"])) || (territory == "china" && year < 1953) || territory == "india")'
     price: 0.013
     max_per_year: 1
     habit: opium

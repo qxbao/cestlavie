@@ -87,6 +87,8 @@ const groupScore = (group: Group) => Math.max(...group.options.map(({ option }) 
  *  always leads the list instead of sinking under "Xem thêm". */
 const groupFree = (group: Group) => group.options.every(({ option }) => priceOf(option, "").free);
 const isPlan = (option: Option) => "plan" in option && option.plan;
+/** A Quan lộ row: a bid for an Office, or what an Office still asks. */
+const isOffice = (group: Group) => group.options.every(({ option }) => "kind" in option && option.kind === "office");
 
 /** Exact deltas of an option, then its own hint (a plan row's promise). */
 function describe(option: Option): string {
@@ -301,13 +303,15 @@ function summaryOf(groups: readonly LifestyleGroup[]): string {
 }
 
 export function SpendDialog({
-  children, unit, saved, income, options, lifestyle = [], autos = [], outcome, busy, error, onSpend, onClose,
+  children, unit, saved, debt = 0, income, options, lifestyle = [], autos = [], outcome, busy, error, onSpend, onClose,
 }: {
   /** The embedded financing card; when given it replaces the list. */
   children?: ReactNode;
   unit: string;
   /** The money in hand, in the place's currency. */
   saved: number;
+  /** What the Life owes, in the same currency (0: nothing): shown beside the cash, which reads 0 under a debt. */
+  debt?: number;
   /** This year's income in the same currency; unknown in the Afterlife. */
   income?: number;
   options: readonly Option[];
@@ -357,10 +361,13 @@ export function SpendDialog({
   // overflow past FEATURED go under "Xem thêm".
   const purchases = groupOptions(options.filter((option) => !WAYS_OF_LIVING.has(option.kind)));
   const ways = groupOptions(options.filter((option) => WAYS_OF_LIVING.has(option.kind)));
-  const leading = purchases.filter((group) => groupAffordable(group) && !HOLDING_KINDS.has(group.options[0]?.option.kind ?? ""));
+  // The Quan lộ rows lead even before they are affordable: they are the road of an official's or a general's Life
+  // and showed only under "Xem thêm (29)" (2026-11-30 playtest); their price line says what is missing.
+  const leading = purchases.filter((group) => isOffice(group) || (groupAffordable(group) && !HOLDING_KINDS.has(group.options[0]?.option.kind ?? "")));
+  const first = (group: Group) => groupFree(group) || isOffice(group);
   const featuredNow = [
-    ...leading.filter(groupFree),
-    ...leading.filter((group) => !groupFree(group)).sort((a, b) => groupScore(b) - groupScore(a)).slice(0, FEATURED),
+    ...leading.filter(first),
+    ...leading.filter((group) => !first(group)).sort((a, b) => groupScore(b) - groupScore(a)).slice(0, FEATURED),
   ];
   // The order is fixed while the dialog is open: a purchase changes what the player can afford, and a list that
   // reshuffles under the pointer made players press the wrong row. A row keeps its place and its section (it only
@@ -400,6 +407,7 @@ export function SpendDialog({
       <div className="spend-body">
         <h2 className="decision-title spend-title" title={nominalMoney(saved, unit)}>
           {vi.money.savedTitle(compactMoney(saved, unit))}
+          {debt > 0 && <span className="text-son"> · {vi.money.savedDebt(compactMoney(debt, unit))}</span>}
         </h2>
         <p className="mt-2 text-sm text-fg-2">
           {income === undefined ? vi.money.spendIntroAfterlife : vi.money.spendIntro}

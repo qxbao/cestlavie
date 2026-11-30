@@ -11,7 +11,7 @@ import (
 
 // The sample Role (content/afterlife/roles.yml) is entered from the Realm of the shadows. These helpers walk a
 // Soul up its ladder through the public API only.
-const roleSeed = 5
+const roleSeed = 3
 
 var roleBirth = engine.Birth{Year: 1900, Territory: "uk"}
 

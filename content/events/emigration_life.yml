@@ -207,7 +207,7 @@
             - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ nên dễ bị ép giá" }
 
 - id: abroad_first_year_japan
-  status: draft
+  status: reviewed
   title: "Những tháng đầu ở Nhật Bản"
   text: "Nhật Bản đón bạn bằng sự lịch sự đến lạnh lùng: ai cũng cúi chào, mọi thứ đều có quy củ, còn bạn là người lạ phải học từng quy củ ấy. Việc đầu tiên là tìm chỗ ở, giấy tờ và đủ tiếng để hỏi đường."
   when: "false"
@@ -232,7 +232,7 @@
       label: "Tìm đến những người đồng hương đã sang trước"
       outcomes:
         - weight: 2
-          text: "Người đồng hương chỉ cho bạn chỗ thuê nhà, chỗ mua đồ quê và cách ăn nói với chủ nhà. Bạn đỡ thấy mình lạc lõng."
+          text: "Người đồng hương chỉ cho bạn chỗ thuê nhà, chỗ mua đồ quê và cách ăn nói với chủ nhà. Bạn bớt thấy lạc lõng."
           effects: { relations: 2, money: 0.02 }
         - weight: 1
           bad: true
@@ -467,7 +467,7 @@
           then: abroad_return_home
 
 - id: abroad_first_year_investor
-  status: draft
+  status: reviewed
   title: "Năm đầu của một nhà đầu tư nơi đất khách"
   text: "Bạn không đến tay trắng, nên năm đầu không bắt đầu từ việc tìm chỗ ngủ. Nhưng tiền đã gửi vào đâu đó thì cũng phải có người trông, và bạn vẫn là người lạ ở một xứ mà ai cũng nói nhanh hơn mình."
   when: "false"
@@ -479,7 +479,7 @@
       label: "Tự mình theo dõi khoản đầu tư"
       outcomes:
         - weight: 3
-          text: "Bạn đến công trường, đến văn phòng, hỏi từng khoản chi. Người ta thôi coi bạn là một ví tiền xa lạ, và bắt đầu coi bạn là người trong nghề."
+          text: "Bạn tới công trường, ghé văn phòng, hỏi cặn kẽ từng khoản chi. Người ta thôi coi bạn là cái ví tiền xa lạ, bắt đầu nhìn bạn như người trong nghề."
           effects: { money: 0.15, knowledge: 1, relations: 1 }
         - weight: 1
           bad: true
@@ -496,7 +496,7 @@
           effects: { relations: 2, happiness: 2 }
         - weight: 1
           bad: true
-          text: "Người quản lý thu phí cao hơn bạn hình dung, còn những báo cáo thì cố tình khó đọc. Bạn chỉ phát hiện ra khi tiền đã mất đi một khoản."
+          text: "Người quản lý thu phí cao hơn bạn tưởng, còn sổ sách báo cáo lại cố tình viết rối rắm. Khi phát hiện ra thì tiền đã hụt mất một khoản."
           effects: { money: -0.1, happiness: -2 }
           odds:
             - { when: 'skills.scholarship < 25', mult: 2, why: "bạn chưa đủ tiếng để tự đọc các báo cáo" }
@@ -985,6 +985,7 @@
   title: "Năm đầu ở thành phố"
   text: "Thành phố đông hơn và nhanh hơn quê. Mọi thứ đều phải trả bằng tiền, và chỗ ở cũng không còn rộng như trước."
   when: "false"
+  still: "wealth < 60 && len(businesses) == 0"
   scene: [city, day]
   weight: 1
   outcomes:
@@ -1021,7 +1022,7 @@
       text: "Mùa đó thời tiết xấu, vụ thu hoạch thiếu. Cả xóm chia nhau từng bữa cơm."
       effects: { money: -0.03, happiness: -2 }
 - id: abroad_first_year_korea_north
-  status: draft
+  status: reviewed
   title: "Chỗ ở dưới chân đồi"
   text: "Những ngày đầu ở phía bắc bán đảo Triều Tiên, bạn học đường từ chỗ ở ra phố. Người ở nhà bên hay ngồi ngoài hiên, thấy bạn đi ngang thì gật đầu chào."
   when: "false"
@@ -1043,7 +1044,7 @@
           effects: { happiness: 1 }
 
 - id: abroad_first_year_korea_south
-  status: draft
+  status: reviewed
   title: "Tờ giấy ghi địa chỉ"
   text: "Sang phía nam bán đảo Triều Tiên, bạn lúc nào cũng mang theo địa chỉ chỗ ở. Có lần đưa tờ giấy ra hỏi đường, bạn nhận ra bấy lâu mình đã đọc nhầm tên phố."
   when: "false"

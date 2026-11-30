@@ -65,10 +65,10 @@ debt:
   repay: { label: Trả cả gốc lẫn lãi, text: Bạn trả hết nợ. }
   lenders:
     - { id: family, name: người nhà, text: Người nhà đưa tiền cho bạn., years: [1850, 2150], rate: 0.02 }
-    - { id: landlord, name: chủ đất, text: Chủ đất giao tiền và ghi món nợ vào sổ., years: [1850, 1950], rate: 0.12 }
+    - { id: landlord, name: chủ đất, text: Chủ đất giao tiền và ghi món nợ vào sổ., years: [1850, 1950], rate: 0.12, secured: true }
     - { id: moneylender, name: người cho vay, text: Người cho vay đếm tiền trước mặt bạn., years: [1850, 1980], rate: 0.16 }
     - { id: rotating_credit, name: hội góp vốn, text: Bạn nhận tiền từ hội góp vốn kèm lịch trả., years: [1850, 2150], rate: 0.05 }
-    - { id: bank, name: ngân hàng, text: Ngân hàng giải ngân ngay khi bạn ký giấy., years: [1880, 2150], rate: 0.07 }
+    - { id: bank, name: ngân hàng, text: Ngân hàng giải ngân ngay khi bạn ký giấy., years: [1880, 2150], rate: 0.07, secured: true }
     - { id: modern_credit, name: công ty tài chính, text: Công ty tài chính duyệt khoản vay., years: [1970, 2150], rate: 0.15 }
     - { id: loan_shark, name: người cho vay nặng lãi, text: Người cho vay giao tiền và nhắc kỹ ngày trả., years: [1850, 2150], rate: 0.3, cap_factor: 1.5 }
   defaults:
@@ -526,7 +526,7 @@ figures:
         mother: "Mẹ bạn, {name}, lâm bệnh nặng."
         father: "Cha bạn, {name}, lâm bệnh nặng."
         sibling: "{name}, anh chị em của bạn, lâm bệnh nặng."
-        spouse: "{name}, người đồng hành với bạn, lâm bệnh nặng."
+        spouse: "{name}, người bạn đời của bạn, lâm bệnh nặng."
         partner: "{name}, người bạn đang thương, lâm bệnh nặng."
         child: "Con bạn, {name}, lâm bệnh nặng."
         friend: "Người bạn của bạn, {name}, lâm bệnh nặng."
@@ -605,9 +605,9 @@ figures:
       student: "Đi học"
       retired: "Đã nghỉ hưu"
     texts:
-      spouse_new_job: "{name}, người đồng hành với bạn, chuyển sang việc mới: {job}."
-      spouse_lost_job: "{name}, người đồng hành với bạn, bị mất việc. Nhà mình bớt đi một khoản thu."
-      spouse_retired: "{name}, người đồng hành với bạn, nghỉ hưu."
+      spouse_new_job: "{name}, người bạn đời của bạn, chuyển sang việc mới: {job}."
+      spouse_lost_job: "{name}, người bạn đời của bạn, bị mất việc. Nhà mình bớt đi một khoản thu."
+      spouse_retired: "{name}, người bạn đời của bạn, nghỉ hưu."
       divorce: "Ly hôn xong, {name} nhận phần của mình trong số của cải hai người cùng gây dựng."
   texts:
     death: "{name} qua đời."
@@ -615,7 +615,7 @@ figures:
       mother: "Mẹ bạn, {name}, qua đời."
       father: "Cha bạn, {name}, qua đời."
       sibling: "{name}, anh chị em của bạn, qua đời."
-      spouse: "{name}, người đồng hành với bạn, qua đời."
+      spouse: "{name}, người bạn đời của bạn, qua đời."
       partner: "{name}, người bạn đang thương, qua đời."
       child: "Con bạn, {name}, qua đời."
       friend: "Người bạn của bạn, {name}, qua đời."
@@ -667,7 +667,7 @@ system_lines:
   # Ages the people around the Life reach (from the roster). {name} and {age} are replaced.
   figures:
     - { roles: [child], ages: [1, 3, 6, 10, 14, 18, 22, 30, 40], text: "{name}, con của bạn, tròn {age} tuổi." }
-    - { roles: [spouse], ages: [30, 40, 50, 60, 70, 80], text: "{name}, người đồng hành với bạn, bước sang tuổi {age}." }
+    - { roles: [spouse], ages: [30, 40, 50, 60, 70, 80], text: "{name}, người bạn đời của bạn, bước sang tuổi {age}." }
     - { roles: [sibling], ages: [10, 15, 20, 30, 40, 50, 60, 70, 80], text: "{name}, anh chị em của bạn, bước sang tuổi {age}." }
     - { roles: [mother], ages: [40, 50, 60, 70, 80, 90], text: "Mẹ bạn, {name}, bước sang tuổi {age}." }
     - { roles: [father], ages: [40, 50, 60, 70, 80, 90], text: "Cha bạn, {name}, bước sang tuổi {age}." }
@@ -681,7 +681,11 @@ system_lines:
       buddhist: "Phật giáo"
       folk: "tín ngưỡng dân gian"
       jewish: "Do Thái giáo"
+      shinto: "Thần đạo"
       other: "một tín ngưỡng khác"
+    # A Life of no religion is judged as its Territory's default Faith; the Judgment says so (a playtest saw a lapsed
+    # Catholic judged by the Ten Courts and could not tell why).
+    judged_as: "Bạn không theo đạo nào, nên được xét theo lệ của {dao}."
   # Money milestones, each once (the cleared debt every time). {n} is a multiple of the Territory-year's median yearly income.
   money:
     from_age: 15

@@ -186,6 +186,9 @@ type Office struct {
 	// Retire (0: the row's) is the age at which this Office is left; the top of a one-party ladder (the Politburo,
 	// the generals of the high command) serves past the age at which the cadres below it go.
 	Retire int `yaml:"retire"`
+	// Was lists the ids under which a Polity this row follows held the same post (Bí thư thứ nhất became Tổng Bí
+	// thư in 1976): an Office of one of those ids is carried into this one when the Polity changes.
+	Was []string `yaml:"was"`
 }
 
 type OfficeCrossing struct {
@@ -223,7 +226,7 @@ func (r *OfficeRow) Track(track string) []*Office {
 // Find returns the track and 0-based rung of the Office id.
 func (r *OfficeRow) Find(id string) (string, int) {
 	for _, track := range []string{TrackPolitics, TrackArmy} {
-		if i := slices.IndexFunc(r.Track(track), func(o *Office) bool { return o.ID == id }); i >= 0 {
+		if i := slices.IndexFunc(r.Track(track), func(o *Office) bool { return o.ID == id || slices.Contains(o.Was, id) }); i >= 0 {
 			return track, i
 		}
 	}

@@ -29,6 +29,7 @@ type homeCache struct {
 	kind    string
 	epoch   int
 	formal  bool
+	owner   bool
 	has     map[string]bool
 	bank    bool
 	stock   bool
@@ -48,12 +49,18 @@ func (l *Life) homeDraws() [homeItemCount]float64 {
 	return u
 }
 
+// richBanks is the Wealth from which a Life keeps a bank account wherever the Territory-year has banks.
+const richBanks = 70
+
 // homeFor returns what the home has in a year: its items, whether the Life has a bank account, and the
 // Territory-year's stock exchange and state housing.
 func (l *Life) homeFor(year int) *homeCache {
 	formal := l.work.job != nil && l.work.job.Sector != "agriculture"
+	// A business owner or a rich Life banks wherever banks exist (2026-11-30 playtest: the owner of two companies had
+	// no account, so no bonds, funds or shares, and nothing said why).
+	owner := len(l.investment.businesses) > 0 || l.stats.Wealth >= richBanks
 	h := &l.home
-	if h.valid && h.year == year && h.terr == l.terr.ID && h.kind == l.residenceKind && h.epoch == l.homeEpoch && h.formal == formal {
+	if h.valid && h.year == year && h.terr == l.terr.ID && h.kind == l.residenceKind && h.epoch == l.homeEpoch && h.formal == formal && h.owner == owner {
 		return h
 	}
 	m := l.terr.MaterialAt(year)
@@ -87,8 +94,8 @@ func (l *Life) homeFor(year int) *homeCache {
 	if formal {
 		bank *= l.c.World.Material.FormalPayBankFactor
 	}
-	*h = homeCache{valid: true, year: year, terr: l.terr.ID, kind: l.residenceKind, epoch: l.homeEpoch, formal: formal,
-		has: has, bank: u[homeBank] < bank, stock: m.StockExchange, housing: m.StateHousing}
+	*h = homeCache{valid: true, year: year, terr: l.terr.ID, kind: l.residenceKind, epoch: l.homeEpoch, formal: formal, owner: owner,
+		has: has, bank: u[homeBank] < bank || owner && m.Bank > 0, stock: m.StockExchange, housing: m.StateHousing}
 	return h
 }
 

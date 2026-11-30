@@ -150,6 +150,7 @@
   when: age >= 25 && heat >= 20
   pursuits: [corrupt]
   weight: 25
+  recurring: true # the inspectors come back while Hiềm nghi stays up (fourth playtest of 2026-11-30: almost never at 93)
   choices:
     - id: cover
       label: Chỉnh sửa sổ sách che mắt
@@ -292,6 +293,8 @@
           text: Mưu đồ đổ bể, bạn bị tước sạch mọi chức quyền.
           effects: { money: -8.6, power: -75, happiness: -25, health: -20, heat: 25 }
           deeds: [bribery, fraud]
+          office: { do: lose } # "every post taken away" (2026-11-30 playtest: the Office was kept to retirement)
+          employment: dismiss
           then: arrest
     - id: safe
       label: Giữ nguyên vị thế đang có

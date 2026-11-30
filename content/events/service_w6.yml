@@ -1013,7 +1013,7 @@
 # after 1945 (the Self-Defense Forces of 1954 are volunteers: Occupation army_service). Every card is a draft.
 
 - id: service_jp_callup_meiji
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi khám tuyển"
@@ -1086,11 +1086,11 @@
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_jp_callup_interwar
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Khám tuyển ở tuổi hai mươi"
-  text: "Theo luật nghĩa vụ quân sự, mọi nam thanh niên tròn hai mươi tuổi đều phải đến khám tuyển. Thể lực được xếp hạng, và chỉ những người xếp hạng Kou, tức hạng nhất, mới bị gọi vào quân ngũ ngay."
+  text: "Theo luật nghĩa vụ quân sự, mọi nam thanh niên tròn hai mươi tuổi đều phải đến khám tuyển. Thể lực được xếp loại; chỉ những người xếp hạng Kou, tức hạng nhất, mới bị gọi vào quân ngũ ngay."
   when: 'polity == "empire_of_japan" && year >= 1927 && year <= 1936 && sex == "male" && age >= 20 && age <= 22 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10
@@ -1143,11 +1143,11 @@
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_jp_callup_war
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi nhập ngũ thời chiến"
-  text: "Chiến tranh ngày một lan rộng, và hội đồng khám tuyển đã bớt khắt khe. Không chỉ hạng Kou, tức hạng nhất, mà cả những người xếp thấp hơn cũng bị gọi vào quân ngũ."
+  text: "Chiến tranh ngày một lan rộng, hội đồng khám tuyển cũng bớt khắt khe. Không chỉ hạng Kou, tức hạng nhất, mà cả những người xếp thấp hơn cũng bị gọi vào quân ngũ."
   when: 'polity == "empire_of_japan" && year >= 1937 && year <= 1945 && sex == "male" && age >= 19 && age <= 22 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
   scene: [rifle]
   weight: 10

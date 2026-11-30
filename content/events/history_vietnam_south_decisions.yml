@@ -982,7 +982,7 @@
   scene: [city, market_stall]
   title: "Quán cơm trong hẻm"
   text: "Quán cơm hộ gia đình của bạn có thêm khách trưa. Muốn bán thêm cần đặt bàn ra lối đi chung của hẻm."
-  when: 'year >= 2000 && year <= 2025 && age >= 25 && age <= 66 && polity == "srv"'
+  when: 'year >= 2000 && year <= 2025 && age >= 25 && age <= 66 && polity == "srv" && (occupation in ["cook", "innkeeper"] || businesses["cafe"])'
   weight: 8
   once: true
   choices:
@@ -1658,7 +1658,7 @@
   scene: [city, day]
   title: "Đi chung xe buổi sáng"
   text: "Một đồng nghiệp ở gần nhà đề nghị đi chung xe máy mỗi sáng cho đỡ tốn xăng và đỡ kẹt xe. Bạn quen đi một mình."
-  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 55 && polity == "srv"'
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 55 && polity == "srv" && occupation != ""'
   weight: 8
   once: true
   choices:
@@ -1680,7 +1680,7 @@
   scene: [city, night]
   title: "Ca tối kết thúc muộn"
   text: "Ca tối của bạn kết thúc sau giờ tàu cuối. Một đồng nghiệp trẻ không có xe và chưa quen đường về."
-  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 60 && polity == "srv"'
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 60 && polity == "srv" && occupation != ""'
   weight: 8
   once: true
   choices:

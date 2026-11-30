@@ -148,7 +148,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
       {!inAfterlife && age >= 6 && <ContextHint topic="pursuit" />}
       {work && (
         <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
-          hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork} />
+          hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork}
+          owns={(investments?.businesses ?? []).map((business) => business.title)} />
       )}
       {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
     </PathCard>
@@ -292,6 +293,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           unit={wallet?.name || money?.currencyUnit || money?.currencySymbol || ""}
           income={inAfterlife ? undefined : money?.yearlyIncome?.nominal}
           saved={inAfterlife ? Number(walletBalance) : money?.savings?.nominal ?? 0}
+          debt={inAfterlife ? 0 : money?.debt?.nominal ?? 0}
           options={(inAfterlife ? afterlifeOptions : investments?.options) ?? []}
           lifestyle={inAfterlife ? undefined : investments?.lifestyle}
           autos={inAfterlife ? undefined : investments?.autos}

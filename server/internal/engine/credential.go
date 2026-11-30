@@ -17,7 +17,7 @@ type CredentialView struct {
 
 func (l *Life) setWorkEnv(env *content.Env) {
 	if l.work.job != nil {
-		env.Occupation = l.work.job.ID
+		env.Occupation, env.OccupationKind = l.work.job.ID, l.work.job.Kind
 		env.OccupationYears = max(0, env.Year-l.work.hired+1)
 	}
 	if len(l.credentials) != 0 {

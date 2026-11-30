@@ -140,6 +140,8 @@ type SystemLines struct {
 type FaithLine struct {
 	Text  string            `yaml:"text"`
 	Names map[string]string `yaml:"names"`
+	// JudgedAs opens the Judgment text of a Life of no religion, judged as its Territory's default Faith ({dao}).
+	JudgedAs string `yaml:"judged_as"`
 }
 
 // OccupationLine is shown when the Life has held its Occupation for one of Years years.

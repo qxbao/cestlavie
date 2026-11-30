@@ -12,7 +12,8 @@
   status: reviewed
   title: "Đến tuổi nghỉ hưu"
   text: "Bạn đã đến tuổi được nghỉ theo quy định. Lương hưu đủ để sống, nhưng ngày nào cũng ở nhà thì bạn chưa biết mình có quen không."
-  when: 'occupation != "" && !retired && age >= retire_age && age < retire_age + 15 && pension'
+  # Not for a dark trade or an Office holder (2026-11-30 playtest: a gang head and a General Secretary were asked).
+  when: 'occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && age >= retire_age && age < retire_age + 15 && pension'
   scene: [desk, day]
   weight: 10000
   once: true
@@ -107,7 +108,7 @@
   status: reviewed
   title: "Nghỉ hẳn chưa?"
   text: "Làm nửa ngày đã thành nếp. Hôm nay nơi làm việc hỏi bạn có muốn nghỉ hẳn không."
-  when: 'facts.part_time && occupation != "" && !retired'
+  when: 'facts.part_time && occupation != "" && office.rank == 0 && !retired'
   planned: true
   weight: 1
   scene: [desk, day]

@@ -55,8 +55,11 @@ func StatRange(s string) (lo, hi int) {
 
 // Env is the environment condition expressions are evaluated in.
 type Env struct {
-	Assets          map[string]bool `expr:"assets"`
-	Businesses      map[string]bool `expr:"businesses"`
+	Assets     map[string]bool `expr:"assets"`
+	Businesses map[string]bool `expr:"businesses"`
+	// BizScale is the Scale of the largest business the Life holds (0 without one): 12 a leading firm, 40 a group,
+	// 200 a multinational (investment.yml business_rules.stages).
+	BizScale        float64         `expr:"biz_scale"`
 	Age             int             `expr:"age"`
 	Year            int             `expr:"year"`
 	Health          int             `expr:"health"`
@@ -80,21 +83,24 @@ type Env struct {
 	GDP             float64         `expr:"gdp"`  // Territory–year GDP per capita (thousand international dollars)
 	Gini            float64         `expr:"gini"` // Territory–year income inequality, 0–1
 	Faith           string          `expr:"faith"`
-	Branch          string          `expr:"branch"`   // the denomination within the Faith ("" if it has none)
-	Memory          int             `expr:"memory"`   // past-life memory carried into the Life (an Anomaly needs some)
-	Familiar        int             `expr:"familiar"` // the player's other Souls a familiar stranger can come from (an Anomaly needs one)
-	Realm           string          `expr:"realm"`    // the Realm of the Afterlife ("" in a Life)
-	Soul            map[string]int  `expr:"soul"`     // Cosmology stats by id, in the Afterlife
-	Role            string          `expr:"role"`     // the Afterlife Role held ("" if none)
-	Rank            string          `expr:"rank"`     // the rank id in that Role
-	Imprint         map[string]bool `expr:"imprint"`  // the Imprints the Soul holds (imprint.<id>)
-	Peak            int             `expr:"peak"`     // the highest rank number (1 = bottom) reached this Afterlife, 0 without a Role
-	Kalpa           int             `expr:"kalpa"`    // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
-	Unrest          float64         `expr:"unrest"`   // unrest the World Line adds to the Territory–year (0 without a scenario)
+	Branch          string          `expr:"branch"`     // the denomination within the Faith ("" if it has none)
+	Memory          int             `expr:"memory"`     // past-life memory carried into the Life (an Anomaly needs some)
+	Familiar        int             `expr:"familiar"`   // the player's other Souls a familiar stranger can come from (an Anomaly needs one)
+	Realm           string          `expr:"realm"`      // the Realm of the Afterlife ("" in a Life)
+	Soul            map[string]int  `expr:"soul"`       // Cosmology stats by id, in the Afterlife
+	Quests          int             `expr:"quests"`     // in the Afterlife: the quest lines finished so far
+	Remembered      bool            `expr:"remembered"` // in the Afterlife: a living spouse or descendant still keeps the altar
+	Role            string          `expr:"role"`       // the Afterlife Role held ("" if none)
+	Rank            string          `expr:"rank"`       // the rank id in that Role
+	Imprint         map[string]bool `expr:"imprint"`    // the Imprints the Soul holds (imprint.<id>)
+	Peak            int             `expr:"peak"`       // the highest rank number (1 = bottom) reached this Afterlife, 0 without a Role
+	Kalpa           int             `expr:"kalpa"`      // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
+	Unrest          float64         `expr:"unrest"`     // unrest the World Line adds to the Territory–year (0 without a scenario)
 	Occupation      string          `expr:"occupation"`
 	OccupationYears int             `expr:"occupation_years"`
-	Credentials     map[string]bool `expr:"credentials"` // held Credentials, true where recognised in the Territory and year
-	Held            map[string]bool `expr:"held"`        // held Credentials, recognised or not (a licence to re-earn abroad)
+	OccupationKind  string          `expr:"occupation_kind"` // the Occupation's kind: "bright", "grey" or "dark" ("" without one)
+	Credentials     map[string]bool `expr:"credentials"`     // held Credentials, true where recognised in the Territory and year
+	Held            map[string]bool `expr:"held"`            // held Credentials, recognised or not (a licence to re-earn abroad)
 	// Facts holds every declared Life fact: a flag as a bool, a fact with values as its value ("" when unset).
 	Facts map[string]any `expr:"facts"`
 	// Origin is the Territory of birth; Residence is "urban" or "rural"; YearsHere counts the years since the Life
@@ -392,6 +398,9 @@ type Event struct {
 	Scenario string  `yaml:"scenario"`
 	Weight   float64 `yaml:"weight"`
 	Once     bool    `yaml:"once"`
+	// Recurring keeps the card's full weight after the Soul has met it (no repetition.seen_weight): a card meant to
+	// come back while its condition holds, such as the law at the door while Hiềm nghi stays high.
+	Recurring bool `yaml:"recurring"`
 	// Small marks an everyday choice of low stakes: per Life only repetition.small.cap of them are drawn, spaced by its cooldown.
 	Small bool `yaml:"small"`
 	// Remember: when the card comes again it shows the previous answer first, and auto mode takes it.

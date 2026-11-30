@@ -277,6 +277,8 @@ type ManagerRules struct {
 	QualityCut float64 `yaml:"quality_cut"`
 	Hired      string  `yaml:"hired"`    // ledger line; {title} is the business
 	Returned   string  `yaml:"returned"` // the owner runs it again
+	// Abroad is the line of a move that leaves a managed business behind, still the Life's ({title} is the business).
+	Abroad string `yaml:"abroad"`
 }
 
 // BusinessStage names the Scale band that starts at From.
@@ -301,13 +303,16 @@ type BusinessLocks struct {
 	Pledged        string `yaml:"pledged"`
 	NoLender       string `yaml:"no_lender"`
 	StakesFull     string `yaml:"stakes_full"`
+	FarAway        string `yaml:"far_away"` // a managed business in a Territory the owner has left
 }
 
 // Asset prices and annual cash flows are in years of Territory-year median income, except traded goods
 // (vehicles), which cost the same real amount everywhere: real_price and real_upkeep in today's dollars.
 type Asset struct {
-	ID         string  `yaml:"id"`
-	Title      string  `yaml:"title"`
+	ID    string `yaml:"id"`
+	Title string `yaml:"title"`
+	// Hint is a line of the content's own under the row, after what the engine says of its returns.
+	Hint       string  `yaml:"hint"`
 	Price      float64 `yaml:"price"`
 	RealPrice  float64 `yaml:"real_price"`
 	Yield      float64 `yaml:"yield"`
@@ -384,6 +389,9 @@ type Spend struct {
 	Hobby      string   `yaml:"hobby"`
 	Habit      string   `yaml:"habit"`
 	MaxPerYear int      `yaml:"max_per_year"`
+	// Excludes lists spends that cannot be taken in the same year as this one, either way round (lying low and
+	// collecting protection money in one year, 2026-11-30 playtest).
+	Excludes []string `yaml:"excludes"`
 	// Group and Variant fold rows into one row with a pill per variant; Hint is the line under the row's title.
 	Group   string `yaml:"group"`
 	Variant string `yaml:"variant"`
@@ -585,6 +593,11 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 		checkEffects("spend", spend.ID, spend.Effects)
 		if !nonnegativeFinite(spend.Price) || spend.MaxPerYear < 1 || !investmentRisk(spend.Dark, spend.Risk) {
 			bad(fmt.Errorf("spend %q needs a nonnegative price, positive max_per_year and valid risk", spend.ID))
+		}
+		for _, other := range spend.Excludes {
+			if !slices.ContainsFunc(b.Investment.Spends, func(s Spend) bool { return s.ID == other && s.ID != spend.ID }) {
+				bad(fmt.Errorf("spend %q: excludes %q, which is not another spend", spend.ID, other))
+			}
 		}
 		if spend.Habit != "" && !ids["habit:"+spend.Habit] {
 			bad(fmt.Errorf("spend %q: broken reference habit=%q", spend.ID, spend.Habit))

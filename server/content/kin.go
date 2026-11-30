@@ -159,6 +159,9 @@ type KinEnv struct {
 	Best      int            `expr:"best"`      // living best friends
 	Ill       map[string]int `expr:"ill"`       // living Figures in their last illness (figures.kin.illness)
 	Baby      int            `expr:"baby"`      // living brothers and sisters aged two or less (a new baby at home)
+	// Eldest is the age of the eldest living child (-1 without one): a first school day, a child moving out or
+	// grandchildren read it rather than the parent's age (2026-11-30 playtest: a child of one went to school).
+	Eldest int `expr:"eldest"`
 }
 
 // KinHook is the `kin` hook of an outcome or a Moment: it changes the attachment of the closest living Figure of a role.

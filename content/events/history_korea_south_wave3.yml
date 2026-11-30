@@ -1,0 +1,2415 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# T4: late Joseon, colonial and post-partition history scenes. All cards are drafts.
+
+# 1850-1900
+
+- id: hist_korea_south_w3_silk_pass
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [market]
+  title: "Bó tơ dưới mái chợ"
+  text: "Người bán tơ rút một sợi khỏi bó, kéo giữa hai ngón tay để khách thử độ dai. Một người ở cuối quầy chỉ mua đúng phần đủ vá tay áo."
+  when: "year >= 1850 && year <= 1893 && age >= 13 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_peddler_tally
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [ledger]
+  title: "Sổ hàng của người đi chợ phiên"
+  text: "Người đi chợ phiên vừa đặt gánh xuống đã lấy sổ ra dò. Hai phiên trước trời mưa, tiền hàng còn nằm ở những dòng chưa gạch."
+  when: "year >= 1850 && year <= 1899 && age >= 16"
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Đề nghị đối lại hai khoản chưa trả"
+      outcomes:
+        - weight: 1
+          text: "Hai bên tìm được dấu giao hàng trong sổ. Người bán bỏ một khoản đã tính trùng."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Ghi lại phiên chợ có thể hẹn họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đổi sang ngày cả hai cùng có mặt ở chợ."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_charcoal_hill
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [fog]
+  title: "Tro phủ miệng lò"
+  text: "Trên sườn đồi, người đốt than chờ tro nguội mới mở lò. Khi họ nhấc viên gạch chắn, một vệt trắng in lên tay áo."
+  when: "year >= 1850 && year <= 1899 && age >= 11 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_pine_resin
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [hearth]
+  title: "Vết nhựa thông trên giày"
+  text: "Qua rừng thông, có người dẫm phải nhựa cây. Đến đầu làng họ lấy một nắm đất khô chà dưới đế rồi mới bước lên thềm."
+  when: "year >= 1850 && year <= 1899 && age >= 11 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: 1 } }
+
+- id: hist_korea_south_w3_dried_persimmon
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [autumn]
+  title: "Hồng phơi dưới mái"
+  text: "Người trông giàn hồng dùng hai tay xoay quả đã se mặt. Mấy quả còn mềm được chuyển ra mép hiên cho đón gió."
+  when: "year >= 1850 && year <= 1899 && age >= 7"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_trout_basket
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [market]
+  title: "Con cá ở đáy giỏ"
+  text: "Một người nhấc lớp lá đậy giỏ cho khách xem cá bắt trong suối. Con nhỏ nhất còn quẫy, văng nước lên mép rổ."
+  when: "year >= 1850 && year <= 1899 && age >= 9 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_wet_paddy_rope
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [spring]
+  title: "Dây căng ngang ruộng"
+  text: "Giữa ruộng, hai người căng sợi dây để cấy cho thẳng hàng. Gió đẩy dây qua một bên, họ phải đổi người giữ đầu dây."
+  when: "year >= 1850 && year <= 1899 && age >= 11 && residence == \"rural\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Giữ dây ở bờ ruộng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng tì chân vào bờ. Người dưới ruộng không còn phải ngẩng lên chỉnh dây từng lượt."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Xuống nhổ mấy bụi cấy lệch"
+      outcomes:
+        - weight: 1
+          text: "Bạn dặm lại một đoạn ngắn, xong mới thấy có người đã nhích dây cho vừa hàng."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_pigment_paper
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [desk]
+  title: "Màu vừa ăn vào giấy"
+  text: "Người dán giấy cửa thử một lớp màu ở góc khuất. Khi giấy ráo, chỗ quét lần đầu nhạt hơn chỗ họ vừa quét lại."
+  when: "year >= 1850 && year <= 1899 && age >= 10"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_medicinal_roots
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [market]
+  title: "Rễ thuốc buộc từng nắm"
+  text: "Người bán chia rễ đã phơi thành từng nắm nhỏ. Có nắm còn ẩm, họ bẻ đôi cho người mua nhìn lõi trước khi cân."
+  when: "year >= 1850 && year <= 1899 && age >= 13"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_herb_walk
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [korean_town]
+  title: "Lá ngải mọc sát bờ"
+  text: "Một người hái ngải ở chỗ đất vừa ráo. Mấy đứa trẻ hái lẫn cỏ, họ đưa từng lá lên cho cả nhóm nhìn kỹ."
+  when: "year >= 1850 && year <= 1899 && age >= 9 && residence == \"rural\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Dừng lại học cách nhận lá"
+      outcomes:
+        - weight: 1
+          text: "Bạn miết nhẹ mặt dưới rồi ngửi. Lần sau qua bờ đất, bạn tự nhận ra được một bụi."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Giúp người hái gỡ cỏ khỏi rổ"
+      outcomes:
+        - weight: 1
+          text: "Đến cuối buổi, rổ nhẹ đi một ít nhưng không còn lẫn mấy lá lạ."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_clay_tile
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [korean_town]
+  title: "Viên ngói cong đều"
+  text: "Người thợ đặt miếng đất sét lên khuôn rồi miết hai mép cho đều. Họ để riêng viên bị lệch, đợi đất còn mềm để sửa."
+  when: "year >= 1850 && year <= 1899 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_brass_bowl
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [market]
+  title: "Tiếng gõ vào bát đồng"
+  text: "Người bán gõ thành bát để khách nghe tiếng vang. Chiếc vừa lấy xuống có tiếng đục, họ quay lại tìm chiếc khác."
+  when: "year >= 1850 && year <= 1899 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_kite_wind
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [winter]
+  title: "Diều vướng cành trụi lá"
+  text: "Con diều giấy mắc ở một cành thấp. Người cầm dây đã thử giật hai lần, lần thứ ba có người giữ tay lại vì sợ đứt."
+  when: "year >= 1850 && year <= 1899 && age >= 7 && age <= 16"
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Gỡ dây ở chỗ nó vòng qua cành"
+      outcomes:
+        - weight: 1
+          text: "Bạn kéo đầu dây theo hướng ngược lại. Con diều rơi xuống với một vết rách nhỏ ở đuôi."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Mượn sào đẩy nhẹ cành cây"
+      outcomes:
+        - weight: 1
+          text: "Cành động một cái là diều rơi xuống. Người giữ dây nhặt lên rồi tháo chỗ dây đang xoắn."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_tea_rocks
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [korean_town]
+  title: "Bát nước cạnh bậc chùa"
+  text: "Người quét sân chùa đặt bát nước cạnh bậc đá. Ai leo lên đến nơi có thể ngồi một lát trước khi qua cổng."
+  when: "year >= 1850 && year <= 1899 && age >= 9"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_copper_till
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [market]
+  title: "Xâu tiền vừa đủ"
+  text: "Người bán lựa đồng tiền có lỗ giữa, xâu thêm vào sợi dây đã thắt nút ở đầu. Đồng cuối mắc trên dây, họ phải lật lại mới xỏ qua."
+  when: "year >= 1850 && year <= 1891 && age >= 15"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_coin_counter
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [market]
+  title: "Tiền cũ và tiền mới"
+  text: "Hai loại tiền được xếp riêng trên bàn. Người mua nhẩm giá bằng cách cũ, chủ quầy dùng sỏi xếp ra cho hai bên cùng tính."
+  when: "year >= 1892 && year <= 1900 && age >= 15"
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Đếm lại bằng sỏi cho cả hai cùng nhìn"
+      outcomes:
+        - weight: 1
+          text: "Hai bên cùng chỉ vào một viên bị tính hai lần, rồi đồng ý giá."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Xin trả hết bằng một thứ tiền"
+      outcomes:
+        - weight: 1
+          text: "Chủ quầy đổi sẵn số tiền cần dùng, nhưng bạn phải đợi tới lượt sau."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_wax_thread
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [desk]
+  title: "Đầu chỉ đã se"
+  text: "Người đóng sách kéo sợi chỉ qua miếng sáp rồi mới luồn kim. Những trang ở giữa giữ được ngay, còn hai trang ngoài phải khâu thêm."
+  when: "year >= 1850 && year <= 1899 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_paper_lantern
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [night]
+  title: "Đèn giấy dọc đường lên chùa"
+  text: "Trời chạng vạng, một ngọn đèn nghiêng hẳn về phía đường. Người treo đèn giữ một tay trên dây, gọi người đứng dưới kéo giúp."
+  when: "year >= 1850 && year <= 1899 && age >= 8"
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Giữ dây trong lúc họ chỉnh đèn"
+      outcomes:
+        - weight: 1
+          text: "Ngọn đèn đứng thẳng lại. Người treo thử buông tay một lát rồi mới đi tiếp."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Mang đèn thấp xuống tránh gió"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được chỗ khuất dưới mái, vừa đủ sáng để người qua nhìn bậc đá."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_daisy_sandals
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [market]
+  title: "Nút buộc dưới đế dép"
+  text: "Một khách thử dép, thấy sợi rơm cộm ở gót. Người đan đổi vị trí nút buộc rồi đưa lại cho khách bước thử."
+  when: "year >= 1850 && year <= 1899 && age >= 10"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_bean_curd
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [hearth]
+  title: "Khuôn đậu phụ để nghiêng"
+  text: "Một người kê khuôn đậu phụ hơi dốc để nước chảy ra nhanh hơn. Lúc dỡ khuôn, họ lấy dao lách sát cạnh để miếng đậu khỏi vỡ."
+  when: "year >= 1850 && year <= 1899 && age >= 8"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: 1 } }
+
+- id: hist_korea_south_w3_wall_plaster
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [korean_town]
+  title: "Chỗ trát còn in vết ngón tay"
+  text: "Trên bờ tường còn mới, có chỗ người thợ chưa kịp miết phẳng. Chủ nhà lấy một chiếc cành nhỏ cắm cạnh đó cho người đi qua khỏi chạm vào."
+  when: "year >= 1850 && year <= 1899 && age >= 12"
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Giữ cành đánh dấu khỏi chỗ người đi"
+      outcomes:
+        - weight: 1
+          text: "Người thợ dời cành sang bên bạn chỉ. Cả buổi không còn ai va vào tường."
+          effects: { relations: 2 }
+    - id: knowledge
+      label: "Hỏi họ có cần dặm lại chỗ lún không"
+      outcomes:
+        - weight: 1
+          text: "Họ đưa bạn xem lớp vữa còn ướt và chỉ lúc nào mới sửa được."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_w3_rope_bridge
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [fog]
+  title: "Chỗ buộc dây ở bờ cao"
+  text: "Qua lạch, người đưa hàng thử lay chiếc cọc buộc dây. Thấy đất dưới chân cọc đã lở, họ đặt gánh xuống và gọi thêm người."
+  when: "year >= 1850 && year <= 1899 && age >= 8 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_sowing_holes
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [spring]
+  title: "Đếm hạt trước khi lấp đất"
+  text: "Người gieo đậu dừng ở cuối luống để đếm phần còn lại. Hai người bàn xem có nên bớt vài hạt mỗi hốc để đủ cả thửa."
+  when: "year >= 1850 && year <= 1899 && age >= 9 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_paper_walls
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [winter]
+  title: "Mảnh giấy thay ở cửa"
+  text: "Qua một mùa lạnh, giấy cửa bong sát khung. Người vá cửa chọn tờ mới, xé thử một dải trước khi quét hồ."
+  when: "year >= 1850 && year <= 1899 && age >= 9"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_winter_ridges
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [winter]
+  title: "Rãnh dưới ruộng nằm im"
+  text: "Sương đọng trên những luống đã thu hoạch. Một người cúi xuống moi phần rãnh bị lá khô lấp để nước tan có đường thoát."
+  when: "year >= 1850 && year <= 1899 && age >= 10 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_grain_pawn
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [ledger]
+  title: "Thúng thóc gửi đến vụ sau"
+  text: "Người đến vay thóc đặt chiếc thúng của mình cạnh thúng công. Người giữ kho đong lại từng lượt trước khi ghi phần phải trả."
+  when: "year >= 1850 && year <= 1893 && age >= 16 && residence == \"rural\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Đề nghị đọc to phần vừa ghi"
+      outcomes:
+        - weight: 1
+          text: "Người giữ sổ đọc lại trước mặt hai bên. Người đến vay xin sửa chỗ tính ngày trả."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Nhặt tấm ván kê cho đáy thúng"
+      outcomes:
+        - weight: 1
+          text: "Thúng đứng chắc hơn. Đến lần đong cuối, mấy hạt thóc rơi ra được nhặt bỏ lại."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_family_seal
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [ledger]
+  title: "Con dấu gói bằng vải"
+  text: "Người mang giấy thuê viết lấy con dấu từ một gói vải cũ. Ấn xuống xong, họ nghiêng tờ giấy xem chữ ở góc nào còn thiếu mực."
+  when: "year >= 1850 && year <= 1899 && age >= 17"
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Đọc lại lời trên giấy trước khi đóng"
+      outcomes:
+        - weight: 1
+          text: "Người thuê viết sửa một chữ ở tên làng, rồi mới đóng dấu lên bản sạch."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Mượn mảnh giấy để thử con dấu"
+      outcomes:
+        - weight: 1
+          text: "Dấu in đều hơn ở lần thứ hai, họ giữ luôn mảnh thử để sau này so."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_winter_millet
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [hearth]
+  title: "Hạt kê nổi trên mặt bát"
+  text: "Người nấu múc bát cháo đầu, dùng vá khuấy lại cho kê không lắng hết dưới đáy. Bát cuối vẫn còn vài hạt bám vào thành nồi."
+  when: "year >= 1850 && year <= 1899 && age >= 7"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: 1 } }
+
+- id: hist_korea_south_w3_onion_brine
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [hearth]
+  title: "Nén rau trong chum"
+  text: "Người muối rau chọn một hòn đá nhẵn rồi rửa sạch trước khi đặt lên trên. Họ nếm chút nước, dặn đợi qua mấy hôm hãy mở nắp."
+  when: "year >= 1850 && year <= 1899 && age >= 9"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: 1 } }
+
+- id: hist_korea_south_w3_licence_scroll
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [envelope]
+  title: "Giấy qua trạm đã cũ"
+  text: "Người đi đường mở tờ giấy qua trạm cho người canh xem. Gió lật ngang một góc, hai người cùng đưa tay giữ để dấu còn nhìn được."
+  when: "year >= 1850 && year <= 1893 && age >= 14 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_tongyeong_crate
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [market]
+  title: "Kiện hàng đan lại dây"
+  text: "Mấy kiện đến từ đường biển được mang ra cân. Một bó dây bị mục, người coi bến giữ lại để buộc thay trước khi khuân tiếp."
+  when: "year >= 1880 && year <= 1900 && age >= 14 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_mine_timber
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [korean_town]
+  title: "Cây chống mang theo đường núi"
+  text: "Mấy người dừng chân trên dốc để đổi vai vác gỗ chống lò. Có người buộc thêm một vòng vải vào đầu cây phía vai hay bị đau."
+  when: "year >= 1850 && year <= 1899 && age >= 15 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_granite_letter
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [desk]
+  title: "Nét khắc còn bụi trắng"
+  text: "Người thợ thổi bụi khỏi mặt đá, nhìn lại nét cuối cùng. Người đặt bia đứng cạnh đọc tên cho họ nghe một lần nữa."
+  when: "year >= 1850 && year <= 1899 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_plank_table
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [korean_town]
+  title: "Chiếc bàn nhỏ ba chân"
+  text: "Người đóng bàn đặt thử bát nước lên mặt gỗ. Nước dồn về một bên, họ đánh dấu chân cần gọt rồi nhấc bát ra."
+  when: "year >= 1850 && year <= 1899 && age >= 10"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_lotus_print
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [desk]
+  title: "Bông sen in lệch nét"
+  text: "Từ khuôn gỗ, bông sen hiện lên đậm ở một phía. Người in ngâm lại miếng chổi quét mực rồi chờ một lúc trước khi thử tờ kế."
+  when: "year >= 1850 && year <= 1899 && age >= 10"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_port_terms
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [ledger]
+  title: "Tờ kê hàng cần người dịch"
+  text: "Một người ở bến gặp ba chữ lạ trên tờ kê hàng. Họ nhờ người từng làm ở cảng khác đến xem trước khi ký nhận."
+  when: "year >= 1876 && year <= 1899 && age >= 15 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Đợi nghe rồi ghi nghĩa bên lề"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép cách gọi lên mẩu giấy riêng. Người kê hàng giữ lại để hôm sau dùng tiếp."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Đếm lại các kiện trong lúc chờ"
+      outcomes:
+        - weight: 1
+          text: "Số kiện đủ, nhưng có một kiện nằm nhầm dãy. Hai người chuyển nó sang đúng chỗ."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_water_jar_rim
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [korean_town]
+  title: "Vành vò sứt một miếng"
+  text: "Chiếc vò đựng nước có cạnh sứt sắc. Người dùng buộc một đoạn vải quanh miệng vò, dặn lúc nhấc cứ cầm ở hai quai."
+  when: "year >= 1850 && year <= 1899 && age >= 8"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_bride_cloth
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [market]
+  title: "Hai màu vải cho đám cưới"
+  text: "Người mua đặt hai tấm vải cạnh nhau, đưa lên chỗ sáng mới thấy màu khác hẳn lúc ở dưới mái. Họ xin giữ tấm nhạt hơn để lần sau đem mẫu tới so."
+  when: "year >= 1850 && year <= 1899 && age >= 14"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_horse_ledger
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [ledger]
+  title: "Ngựa trạm đổi lượt"
+  text: "Người coi trạm kéo sổ lại gần, ghi con ngựa vừa về phải nghỉ. Người mang công văn đọc tên nơi cần đến rồi đợi họ dắt con khác ra."
+  when: "year >= 1850 && year <= 1896 && age >= 13"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_beehive_rain
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [rain]
+  title: "Mái rơm che tổ ong"
+  text: "Trước cơn mưa, người nuôi ong kê một tấm che trên tổ. Gió hất lệch tấm rơm, họ đặt hai viên đá lên trên."
+  when: "year >= 1850 && year <= 1899 && age >= 10 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_village_play
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [korean_town]
+  title: "Mặt nạ có dây mới"
+  text: "Nhóm diễn ở sân làng phải thay dây cho một chiếc mặt nạ. Người đeo thử cúi đầu hai lần, thấy dây giữ chắc mới trả lại cho người đến lượt."
+  when: "year >= 1850 && year <= 1899 && age >= 8 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_jeju_windwall
+  status: reviewed
+  brief: korea_south/1850-1900
+  once: true
+  scene: [korean_town]
+  title: "Xếp lại hòn đá bên luống"
+  text: "Trên đảo Jeju, người xuống ruộng nhặt viên đá gió làm rơi khỏi bờ. Họ xoay mặt phẳng vào trong để bờ khỏi nghiêng sang luống."
+  when: "year >= 1850 && year <= 1899 && age >= 8 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+# 1900-1945
+
+- id: hist_korea_south_w3_rail_insulator
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [korean_town]
+  title: "Bát sứ trên cột điện"
+  text: "Ở cạnh đường ray, một người vặn lại miếng sứ trên cột. Mấy đứa trẻ đứng xem bị nhắc lùi qua bên kia hàng rào."
+  when: "year >= 1905 && year <= 1944 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Đưa mấy đứa trẻ sang bên kia hàng rào"
+      outcomes:
+        - weight: 1
+          text: "Chúng đứng lại ở chỗ vẫn nhìn rõ, người làm trên cột không phải gọi xuống lần nữa."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Nhắc người dưới đất thu đồ sát mép đường"
+      outcomes:
+        - weight: 1
+          text: "Kìm và dây được dời vào trong trước khi nhóm ở ga đẩy xe qua."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_platform_water
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [korean_town]
+  title: "Gáo nước cạnh nhà ga"
+  text: "Người bán nước bưng thêm một vò ra mái ga. Khách uống xong tự nhúng gáo rồi treo lại đúng cái đinh cạnh vò."
+  when: "year >= 1905 && year <= 1944 && age >= 8"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_wooden_trunk
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [envelope]
+  title: "Hòm gỗ dán hai địa chỉ"
+  text: "Một người sắp đi làm xa gạch địa chỉ cũ trên nắp hòm. Người mang đi cùng nhắc chép lần nữa ở mặt trong cho khỏi mất."
+  when: "year >= 1905 && year <= 1944 && age >= 13"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_market_apple
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [market]
+  title: "Táo tách theo cỡ"
+  text: "Người bán chia táo vào hai rổ. Có quả bị dập được cắt ra ngay để người mua xem vết nâu ăn sâu đến đâu."
+  when: "year >= 1910 && year <= 1944 && age >= 10"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_glove_seam
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tháo chỉ ở găng tay"
+  text: "Người thợ mở đường chỉ trên chiếc găng đã sờn. Hai mép vải đã mỏng đến mức phải lót thêm một miếng bên trong."
+  when: "year >= 1915 && year <= 1944 && age >= 13"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_clinic_soap
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [korean_town]
+  title: "Xà phòng đặt ngoài cửa"
+  text: "Nơi khám để một bát xà phòng ngoài cửa. Người tới trước ấn lại miếng xà phòng vừa tuột ra khỏi đĩa rồi nhường chỗ cho người sau."
+  when: "year >= 1920 && year <= 1944 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_diphtheria_window
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tờ tin về bệnh ở cửa tiệm"
+  text: "Có người dán tin phòng bệnh ở cửa tiệm. Người đọc đầu tiên phải đứng nghiêng, vì chỗ giấy ướt che mất tên bệnh."
+  when: "year >= 1920 && year <= 1944 && age >= 10"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_radio_fee
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Tiền góp cho giờ nghe đài"
+  text: "Vài người góp tiền thay bóng cho máy thu ở tiệm. Người giữ sổ chép khoản nhỏ ở đầu trang rồi đọc lại để cả nhóm cùng nghe."
+  when: "year >= 1927 && year <= 1944 && age >= 14 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_phonograph_needle
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [market]
+  title: "Kim hát chạy lệch"
+  text: "Mấy người đang nghe thì kim bật khỏi rãnh. Chủ quầy nhấc kim ra, nhìn kỹ xem đầu còn tròn không rồi lau mặt đĩa."
+  when: "year >= 1920 && year <= 1943 && age >= 11 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_mart_poster
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [market]
+  title: "Tờ áp phích vừa dán"
+  text: "Một người nhúng bàn chải vào hồ rồi miết từ giữa tờ giấy ra ngoài. Đường gấp còn nổi dưới tay, họ dùng khăn ép thêm một lần."
+  when: "year >= 1910 && year <= 1944 && age >= 10 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_train_delay
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [korean_town]
+  title: "Chuyến tàu dời sang cuối buổi"
+  text: "Nhà ga sửa giờ đi mà chưa thay tấm bảng cũ. Một người vừa mua vé đề nghị để hai tờ giờ cạnh nhau cho khách sau khỏi hỏi lại."
+  when: "year >= 1905 && year <= 1944 && age >= 10 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Đọc giờ mới cho người còn đợi"
+      outcomes:
+        - weight: 1
+          text: "Mấy người quay lại nhìn về phía bạn. Ai phải đổi chuyến thì kịp ra quầy hỏi."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Chỉ cho họ chỗ bảng vừa sửa"
+      outcomes:
+        - weight: 1
+          text: "Người sau đi thẳng tới chỗ ấy và đối chiếu luôn với vé của mình."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_factory_canteen
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Bữa nóng trước tiếng còi"
+  text: "Ở hàng ăn gần xưởng, chủ quầy chia canh ra bát trước khi công nhân tan ca. Hai người đến sớm bưng giúp mấy bát ra bàn dưới mái."
+  when: "year >= 1920 && year <= 1944 && age >= 14 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: 1 } }
+
+- id: hist_korea_south_w3_mail_bundle
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [envelope]
+  title: "Thư về theo một gói"
+  text: "Người đưa thư dừng ở đầu phố, nhờ ai biết hai địa chỉ còn thiếu số nhà chỉ giúp. Một đứa trẻ chạy đi trước để gọi người nhận."
+  when: "year >= 1900 && year <= 1944 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_night_literacy
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [desk]
+  title: "Viết một hàng cho người mới học"
+  text: "Người dạy chữ buổi tối chừa một đoạn giấy trắng sát mép. Có người đưa vở lên bàn hỏi cách viết một chữ thường gặp khi đi làm."
+  when: "year >= 1910 && year <= 1944 && age >= 15 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Viết mẫu vào đoạn còn trắng"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết hai lần. Người hỏi đặt vở sát tờ mẫu rồi tự chép lại."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Để người ấy thử trước"
+      outcomes:
+        - weight: 1
+          text: "Họ sai một nét rồi nhận ra ngay. Lần viết lại trông liền mạch hơn."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_rain_crop
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [rain]
+  title: "Bờ ruộng cần đắp thêm"
+  text: "Sau đêm mưa, một người vục tay kiểm đất ở bờ ruộng. Bên dưới vẫn còn nhão, họ để chỗ ấy lại rồi gọi người mang bó cỏ khô tới."
+  when: "year >= 1910 && year <= 1944 && age >= 13 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_silk_contract
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Hẹn ngày cân kén"
+  text: "Người mua kén hẹn quay lại vào đầu tuần. Vừa ghi ngày xong, họ phải sửa vì hai người đang đếm theo hai cách ghi lịch khác nhau."
+  when: "year >= 1910 && year <= 1940 && age >= 16 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_violin_hall
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [desk]
+  title: "Bản nhạc chép bằng tay"
+  text: "Một nhóm tập đàn chung một bản nhạc viết tay. Người ngồi xa chép lại đoạn cần tập, hỏi nốt nào ở góc dưới đã bị nhòe."
+  when: "year >= 1920 && year <= 1940 && age >= 11 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_fiction_bookshop
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [desk]
+  title: "Cuốn truyện mượn cuối tuần"
+  text: "Ở hiệu sách, người đọc chọn cuốn có gáy chắc nhất để mang đi. Người bán đặt một tờ giấy gập ở giữa thay cho dấu trang."
+  when: "year >= 1920 && year <= 1940 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_delivery_tin
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [market]
+  title: "Dầu đong từ chiếc can lớn"
+  text: "Người bán nghiêng can chậm để dầu khỏi tràn. Khách đưa ra chai có cổ hẹp, hai người phải tìm một chiếc phễu khác."
+  when: "year >= 1920 && year <= 1944 && age >= 10 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_shop_stamp
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Con dấu mượn ở quầy bên"
+  text: "Người bán chưa đóng được giấy nhận hàng vì đệm mực đã khô. Họ nhờ quầy bên đưa sang một chút mực, thử lên giấy cũ trước."
+  when: "year >= 1910 && year <= 1944 && age >= 14 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_class_map
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tấm bản đồ treo thấp hơn"
+  text: "Sau giờ học, người trông lớp dời chốt giữ bản đồ xuống dưới. Hôm sau, cả người ngồi bàn cuối cũng nhìn rõ tên dòng sông."
+  when: "year >= 1910 && year <= 1944 && age >= 8 && age <= 17 && in_school"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_photo_box
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [korean_town]
+  title: "Những tấm ảnh xếp cho ráo"
+  text: "Người rửa ảnh kẹp từng tấm trên dây. Người chờ lấy ảnh đưa tay định chỉ, rồi rụt lại vì mép giấy vẫn còn ướt."
+  when: "year >= 1915 && year <= 1944 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_bowl_collecting
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Chiếc chậu giữ lại đến cuối"
+  text: "Khi nghe tin có đợt thu gom đồ kim loại, một người đem chậu cũ ra hỏi. Người ghi sổ nhìn hai chỗ vá rồi ghi riêng vào một cột."
+  when: "year >= 1938 && year <= 1945 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_wage_rice
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [market]
+  title: "Tính mua phần thực phẩm trong tuần"
+  text: "Một người vừa nhận tiền công đã đứng tính giá từng thứ. Họ gộp hai khoản nhỏ vào nhau vì món từng mua được tuần trước đã tăng."
+  when: "year >= 1937 && year <= 1945 && age >= 17 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_coal_cart
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [korean_town]
+  title: "Xe than nặng ở khúc rẽ"
+  text: "Một bánh xe mắc xuống rãnh ở khúc rẽ. Mấy người qua đường chờ người đẩy lót ván rồi mới đi vòng qua."
+  when: "year >= 1920 && year <= 1944 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_market_collector
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Tờ biên lai dưới viên gạch"
+  text: "Người thu tiền chợ đi dọc các quầy. Ở quầy cuối, người bán lấy tờ biên lai cũ dưới viên gạch, hỏi vì sao có hai người cùng tới thu."
+  when: "year >= 1910 && year <= 1944 && age >= 15"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_song_rehearsal
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [korean_town]
+  title: "Tiếng hát đi qua hai cửa"
+  text: "Một nhóm hát trong gian nhà đóng cửa. Đến chỗ có người lạc nhịp, cả nhóm hát chậm lại rồi mới thử từ đầu."
+  when: "year >= 1919 && year <= 1944 && age >= 8"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_sewing_lesson
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [desk]
+  title: "Lỗ khuy thử trên vải thừa"
+  text: "Người dạy may chỉ đưa ra một mẩu vải để tập trước. Có người cắt lỗ rộng quá, họ được cho thử thêm một lần ở cạnh mẩu vải."
+  when: "year >= 1915 && year <= 1944 && age >= 10 && age <= 20"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_wartime_window_paper
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [night]
+  title: "Vệt sáng còn hở ở cửa"
+  text: "Buổi tối, người giữ nhà đi vòng xem còn nhà nào để lọt ánh sáng ra phố. Tới đầu dãy có một ô giấy bong, họ gọi người trong nhà ra xem."
+  when: "year >= 1941 && year <= 1945 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_registered_name
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  sensitive: true
+  scene: [desk]
+  title: "Cách viết họ trên giấy tờ"
+  text: "Nhà chức trách thuộc địa yêu cầu điền họ theo mẫu mới. Người mang đơn đến dừng lại lâu ở dòng dành cho tên cả nhà."
+  when: "year >= 1940 && year <= 1945 && age >= 13"
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Xin họ đọc rõ mẫu trước mặt mọi người"
+      outcomes:
+        - weight: 1
+          text: "Người ngồi bàn đọc chậm lại. Bạn còn nhớ cách họ giải thích khi ra khỏi cửa."
+          effects: { knowledge: 2, happiness: -1 }
+    - id: relations
+      label: "Mang về cho người trong nhà cùng xem"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà đọc lần lượt từng mục. Một chỗ chưa rõ được khoanh để ngày sau hỏi lại."
+          effects: { relations: 1, happiness: -1 }
+
+- id: hist_korea_south_w3_forced_contract
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  sensitive: true
+  scene: [envelope]
+  title: "Tờ hẹn đi lao động"
+  text: "Một người vừa nhận giấy đi lao động thời chiến đứng ngập ngừng ở ngoài cửa. Họ chỉ vào dòng ghi địa điểm tập trung, hỏi có ai đọc giúp."
+  when: "year >= 1940 && year <= 1945 && age >= 16"
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Chép địa chỉ rõ nét hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép sang giấy dày. Người cầm giấy cất nó vào trong áo rồi đi hỏi thêm."
+          effects: { knowledge: 2, happiness: -1 }
+    - id: relations
+      label: "Đi cùng họ tới chỗ người biết chuyện"
+      outcomes:
+        - weight: 1
+          text: "Qua mấy nhà mới gặp người từng nhận giấy. Họ kể những gì tận mắt thấy và những chỗ mình vẫn chưa biết."
+          effects: { relations: 1, happiness: -1 }
+
+- id: hist_korea_south_w3_sink_return
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [market]
+  title: "Nồi đồng đem ra sau ngày đầu hàng"
+  text: "Một người lấy lại chiếc nồi đã cất kỹ trong thời chiến. Họ đặt lên bếp, thấy đáy đã móp nhưng vẫn còn kê được."
+  when: "year == 1945 && age >= 9"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_class_after_surrender
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [desk]
+  title: "Quyển vở cũ mở ở trang mới"
+  text: "Sau tin Nhật đầu hàng, một lớp mở lại với vài quyển vở còn sót. Người dạy viết lên bảng một câu tiếng Hàn cho mọi người chép."
+  when: "year == 1945 && age >= 7 && age <= 17"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_tram_return
+  status: reviewed
+  brief: korea_south/1900-1945
+  once: true
+  scene: [rain]
+  title: "Nước nhỏ từ bậc xe điện"
+  text: "Người vừa bước lên thu gọn ô cho nước khỏi chảy vào chân khách khác. Đến trạm sau, có người đưa họ chiếc khăn để lau tay vịn."
+  when: "year >= 1923 && year <= 1944 && age >= 8 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+# 1945-1975
+
+- id: hist_korea_south_w3_liberation_post
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Bưu cục mở lại sau giải phóng"
+  text: "Người đưa thư ôm một bó thư vừa tới, trong đó có vài bức đã đi từ lâu. Người nhận cầm thư lên xem dấu ngày trước khi mở."
+  when: "year >= 1945 && year <= 1946 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_1948_election
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Tên vừa tìm được trong sổ cử tri"
+  text: "Tại điểm bỏ phiếu, một cử tri quay lại hỏi vì không tìm thấy tên. Người phụ trách lật sang trang bên, tên có ở đó nhưng địa chỉ ghi theo cách cũ."
+  when: "year == 1948 && age >= 21"
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Đọc lại địa chỉ theo cách ghi trong sổ"
+      outcomes:
+        - weight: 1
+          text: "Người coi bàn tìm được đúng dòng. Cử tri mang giấy sang bàn phát phiếu."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Chỉ họ hỏi lại người kiểm danh"
+      outcomes:
+        - weight: 1
+          text: "Người kiểm danh giải thích hai cách đọc địa chỉ. Người đi cùng tranh thủ dò luôn tên mình."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_rok_notice
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [korean_town]
+  title: "Tấm thông cáo về nước cộng hòa"
+  text: "Bên tấm thông cáo lập nước Đại Hàn Dân Quốc, người bán hàng nghe ai đó đọc lớn quốc hiệu. Khi đám đông tản, họ nhích quầy ra cho khách còn đứng xem."
+  when: "year == 1948 && age >= 10"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_jeju_delay
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  sensitive: true
+  scene: [envelope]
+  title: "Người đưa thư kể về Jeju"
+  text: "Thư từ Jeju đến muộn. Người nhận chỉ biết chuyến đò đã qua, còn người gửi có rời làng cùng chuyến ấy hay không thì chưa ai trả lời."
+  when: "year >= 1948 && year <= 1954 && age >= 13"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: -1 } }
+
+- id: hist_korea_south_w3_land_wage
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Hai cách tính phần vụ gặt"
+  text: "Sau đợt chia ruộng, một người lấy que vạch từng phần thóc phải giao lên đất. Người đứng xem hỏi lấy đâu ra căn cứ cho phần vừa tính."
+  when: "year >= 1949 && year <= 1955 && age >= 16 && residence == \"rural\""
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Xin đối chiếu với giấy giao ruộng"
+      outcomes:
+        - weight: 1
+          text: "Hai bên đọc cùng tờ giấy rồi tính lại một khoản, lần này ra cùng một số."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Hẹn hỏi tại buổi họp thôn"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi lại điều hai bên chưa thống nhất. Hôm sau người phụ trách giải thích trước cả nhóm."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_refugee_blanket
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  sensitive: true
+  scene: [winter]
+  title: "Chăn đem qua bến"
+  text: "Ở bến có cả người mang chăn cuộn, cả người chẳng mang được gì. Người coi chỗ trú chia những cuộn còn khô cho các gian trước khi đêm xuống."
+  when: "year >= 1950 && year <= 1953 && age >= 8"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: -1 } }
+
+- id: hist_korea_south_w3_south_medical_tags
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  sensitive: true
+  scene: [desk]
+  title: "Mảnh bìa ghi tên người sơ tán"
+  text: "Tại nơi tiếp nhận, người trực gắn tấm bìa lên túi ai vừa được dẫn tới chỗ khám. Một tấm tuột dây, có người nhặt được trước khi đám đông dẫm lên."
+  when: "year >= 1950 && year <= 1953 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: -1 } }
+
+- id: hist_korea_south_w3_south_busan_shelter
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [rain]
+  title: "Xô đặt dưới mái nhà tạm"
+  text: "Nước nhỏ qua tán lợp ở chỗ tạm trú. Người ở ngay dưới chỗ dột đổi đường kê xô để chừa lối ra khi đêm xuống."
+  when: "year >= 1950 && year <= 1953 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_refugee_school
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [desk]
+  title: "Chữ viết trên tấm bảng dựng ngoài trời"
+  text: "Ở Busan, lớp học tạm kê bảng trên hai thanh chống. Gió nổi lên, người dạy phải nhờ người ngồi hàng đầu giữ mép dưới."
+  when: "year >= 1950 && year <= 1953 && age >= 7 && age <= 16"
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Giữ mép bảng trong lúc người dạy viết"
+      outcomes:
+        - weight: 1
+          text: "Bảng đứng yên đủ lâu để người ngồi cuối kịp chép hết dòng."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Vào trong tìm vật kê chân bảng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đem ra hai viên gạch. Từ hôm sau lớp học có thể bắt đầu ngay cả khi ngoài sân lộng gió."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_port_oil
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [market]
+  title: "Thùng dầu kê xa bến"
+  text: "Khi chuyển thùng ở bến, một người nhắc để riêng thùng đang rỉ. Họ trải mùn cưa lên chỗ vừa đổ, rồi đánh dấu để người sau khỏi đặt hàng lên."
+  when: "year >= 1950 && year <= 1955 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_unmarked_letter
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  sensitive: true
+  scene: [envelope]
+  title: "Thư chưa ghi nơi nhận"
+  text: "Ở nơi tìm thân nhân, một lá thư chỉ ghi tên mà thiếu làng. Người trực mang ra hỏi những người tới sớm, hy vọng có ai nhận ra nét chữ."
+  when: "year >= 1950 && year <= 1954 && age >= 13"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: -1 } }
+
+- id: hist_korea_south_w3_south_year_of_truce
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [korean_town]
+  title: "Cửa sổ mở hết một buổi"
+  text: "Tin đình chiến về tới xóm. Một người dọn những thứ vẫn để sẵn ở cửa từ trước, rồi mở hết cánh cửa sổ cho thoáng."
+  when: "year >= 1953 && year <= 1954 && age >= 8"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_hr_school
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [desk]
+  title: "Cuốn vở làm từ giấy còn một mặt"
+  text: "Người làm đồ dùng học tập ghim những trang giấy đã dùng một mặt thành vở. Có trang vẫn còn chữ ở sát lề, họ gấp lại cho khỏi lộ."
+  when: "year >= 1954 && year <= 1967 && age >= 8"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_food_flour
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [market]
+  title: "Mì cán trên mặt bàn hẹp"
+  text: "Ở hàng mì, người làm rắc thêm bột lên mặt bàn. Một khách đứng xem cách họ kéo sợi dồn sang một mép để bàn còn chỗ đặt bát."
+  when: "year >= 1953 && year <= 1964 && age >= 8"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_bus_ticket_conductor
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [korean_town]
+  title: "Vé xe in hai màu"
+  text: "Người soát vé mang hai cuộn vé khác màu. Khách mua nhầm cự ly được người ngồi gần cửa nhắc hỏi lại trước khi xe rời bến."
+  when: "year >= 1954 && year <= 1975 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_first_machine
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [korean_town]
+  title: "Tập việc cạnh máy dừng"
+  text: "Người hướng dẫn chỉ cho nhóm mới xem từng cần gạt khi máy còn đứng im. Đến lúc mở máy, họ lùi lại để ai cũng nhìn rõ tay người đứng máy."
+  when: "year >= 1960 && year <= 1975 && age >= 16 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_1960_ink
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Tin mới ra trên tờ báo chiều"
+  text: "Tin tổng thống từ chức được đọc ngoài phố. Người bán báo lấy nốt mấy tờ dưới túi, gõ cho mép giấy bằng lại trước khi đưa ra."
+  when: "year == 1960 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_growth_roads
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [korean_town]
+  title: "Đường mới qua ngã ba cũ"
+  text: "Bên lối cũ vừa đặt thêm cọc đỏ. Mấy người đi làm chọn thử lối mới, tới ngã ba lại gặp người vẫn quen chờ xe ở đó."
+  when: "year >= 1962 && year <= 1975 && age >= 11"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_remit_west
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Phong bì có dấu gửi từ Đức"
+  text: "Bưu cục nhận một bức thư từ Tây Đức. Người nhận mở ra thấy một tấm ảnh chụp người đi làm xa đứng cạnh bạn cùng ca."
+  when: "year >= 1963 && year <= 1975 && age >= 15"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_jeans_shop
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [market]
+  title: "Ống quần thêm một đường viền"
+  text: "Thợ may lộn mặt trái để cho khách xem chỗ còn có thể nới. Khách đo thử lần nữa vì bộ quần áo này còn định gửi cho người khác mặc."
+  when: "year >= 1965 && year <= 1975 && age >= 13 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_vietnam_picture
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Tấm ảnh gửi về từ Việt Nam"
+  text: "Trong lá thư từ đơn vị ở miền Nam Việt Nam, có kẹp một tấm ảnh. Vài người xem mặt sau nhiều hơn mặt trước vì muốn biết tên nơi chụp."
+  when: "year >= 1965 && year <= 1973 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_waterline
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [korean_town]
+  title: "Đường ống đặt dọc ngõ"
+  text: "Thợ lắp ống phải kê một tấm ván cho người trong ngõ đi qua. Mỗi lần họ dời đoạn đào, nhà đầu ngõ lại mang ván sang."
+  when: "year >= 1955 && year <= 1975 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_kerosene_sachet
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [market]
+  title: "Can dầu giữ lại chưa đổi"
+  text: "Khách quay lại đòi đổi chiếc can có nắp đóng không kín. Người bán nhúng đầu nắp vào bát nước, thấy một dòng bọt nổi lên mới mang chiếc khác ra."
+  when: "year >= 1955 && year <= 1975 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_export_marks
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Hàng gửi xa cần dấu khô"
+  text: "Mấy kiện hàng vừa được sơn dấu ở một kho gần bến. Người khuân đổi thứ tự xếp để lớp sơn còn ướt khỏi cọ vào nhau."
+  when: "year >= 1962 && year <= 1975 && age >= 14 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_union_pay
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Giữ lại tờ kê công"
+  text: "Người nhận tiền công dò thấy một buổi làm muộn không được ghi. Hai người cùng ca mở tờ của mình ra so."
+  when: "year >= 1965 && year <= 1975 && age >= 17 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Đề nghị cả ca giữ lại bản kê"
+      outcomes:
+        - weight: 1
+          text: "Đến lần hỏi tiếp, họ mang theo đủ bản để chỉ rõ khoản thiếu."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Đi tìm người duyệt công hôm đó"
+      outcomes:
+        - weight: 1
+          text: "Người ấy mở sổ trực, xác nhận có người ghi nhầm sang ngày bên cạnh."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_jeon_taeil
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  sensitive: true
+  scene: [desk]
+  title: "Thắc mắc về giờ làm ở xưởng may"
+  text: "Sau tin một công nhân ở Seoul qua đời trong cuộc phản đối điều kiện lao động, người làm ở xưởng gần đó bắt đầu chuyền nhau bản chép luật lao động."
+  when: "year >= 1970 && year <= 1971 && age >= 15 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: -1 } }
+
+- id: hist_korea_south_w3_south_broken_tv
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [korean_town]
+  title: "Hình ảnh chạy lên mép màn"
+  text: "Người ở cửa hàng đang xem một chương trình phát hình thì hình ảnh trượt khỏi khung. Chủ tiệm chỉnh núm, nghe người ngoài cửa nói lúc nào đã nhìn rõ."
+  when: "year >= 1961 && year <= 1975 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_rice_cultivar
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [spring]
+  title: "So hai bó lúa giống"
+  text: "Người phát giống đưa hai bó lên cùng lúc để chỉ phần khác nhau. Có người xin giữ lại mấy hạt từ giống cũ trước khi rời chỗ phát."
+  when: "year >= 1972 && year <= 1975 && age >= 13 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_yushin_paper
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [desk]
+  title: "Một đoạn hiến pháp được đọc lại"
+  text: "Bên quầy báo, mấy người dừng cùng chỗ nói về quyền của tổng thống trong hiến pháp mới. Người đọc nhỏ giọng để hỏi người cạnh mình đã hiểu câu đó ra sao."
+  when: "year >= 1972 && year <= 1975 && age >= 15"
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Đọc kỹ điều khoản được mọi người nhắc"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ ra câu đang được nói tới. Người cầm báo xin đọc tiếp cả đoạn."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Đưa lại tờ báo cho người chưa xem"
+      outcomes:
+        - weight: 1
+          text: "Họ đọc ngay bên quầy, rồi hỏi người bán còn bản nào cùng số hay không."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_everyday_batteries
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [market]
+  title: "Hai viên pin khác loại"
+  text: "Chủ quầy hỏi pin dùng cho đèn hay cho máy thu. Người mua mở nắp chiếc máy đem theo, mới thấy một viên cũ vẫn mắc trong đó."
+  when: "year >= 1960 && year <= 1975 && age >= 9"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_volunteer_cement
+  status: reviewed
+  brief: korea_south/1945-1975
+  once: true
+  scene: [korean_town]
+  title: "Tay còn dính vôi khi chia phần việc"
+  text: "Đội làm đường làng họp ngay cạnh chỗ trộn vữa. Người chia việc dùng que vạch đường đi mới lên đất vì mọi người chưa ai kịp rửa tay."
+  when: "year >= 1970 && year <= 1975 && age >= 12 && residence == \"rural\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+# 1975-2000
+
+- id: hist_korea_south_w3_south_curfew_story
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  sensitive: true
+  scene: [night]
+  title: "Chuyến xe về trước giờ giới nghiêm"
+  text: "Người lái nhắc chuyến cuối sắp đi. Hai người tính xem xuống trạm nào thì tới nhà trước giờ giới nghiêm."
+  when: "year >= 1975 && year <= 1981 && age >= 13 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: -1 } }
+
+- id: hist_korea_south_w3_south_curfew_lifted
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [night]
+  title: "Quán mở đến khuya lần đầu"
+  text: "Cửa quán vẫn mở sau giờ người ta thường về. Chủ quán đặt thêm mấy ghế ở ngoài, vừa làm vừa nghe khách bàn chuyện giờ giới nghiêm đã bỏ."
+  when: "year >= 1982 && year <= 1983 && age >= 14 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_fitness_track
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [korean_town]
+  title: "Một vòng chạy tính bằng cột đèn"
+  text: "Hai người tập chạy từ lúc trời còn tối. Họ lấy cột đèn ở khúc rẽ làm mốc đợi nhau."
+  when: "year >= 1975 && year <= 1999 && age >= 8 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_workshop_shavings
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [korean_town]
+  title: "Mẩu phoi cuộn như ruy băng"
+  text: "Ở cửa xưởng, người thu phoi phân riêng mảnh còn sắc. Một người mới làm định nhặt tay không, được nhắc lấy kẹp ở cạnh thùng."
+  when: "year >= 1975 && year <= 1993 && age >= 14 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_port_crane
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [korean_town]
+  title: "Cánh tay cẩu giữ yên trên bến"
+  text: "Trên bến, người lái cẩu đợi một công nhân đứng đúng chỗ ra hiệu. Chiếc thùng vừa chạm mặt đất, người giữ dây đã chạy tới tháo móc."
+  when: "year >= 1975 && year <= 1999 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_metro_transfer
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [korean_town]
+  title: "Đổi tuyến ngay tầng dưới"
+  text: "Người xuống ga mới nhận ra bảng đổi tuyến treo trên một cầu thang khác. Một khách đi ngược chiều dừng lại chỉ chỗ cầu thang xuống."
+  when: "year >= 1975 && year <= 1999 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_gwangju_sheet
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  sensitive: true
+  scene: [envelope]
+  title: "Một mẩu tin từ Gwangju"
+  text: "Tin truyền tay về Gwangju khác hẳn mẩu đọc trên báo. Có người xin chép lại địa chỉ của nơi đưa tin để còn kiểm tra thêm."
+  when: "year == 1980 && age >= 15 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Chép cẩn thận từng địa chỉ"
+      outcomes:
+        - weight: 1
+          text: "Bạn lưu lại địa chỉ và tách ra điều người viết đã tận mắt thấy."
+          effects: { knowledge: 2, happiness: -1 }
+    - id: relations
+      label: "Giữ tờ tin cho người về muộn"
+      outcomes:
+        - weight: 1
+          text: "Người ấy đọc đến cuối rồi nhắc lại những tin vẫn còn chưa rõ."
+          effects: { relations: 1, happiness: -1 }
+
+- id: hist_korea_south_w3_south_gwangju_may
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  sensitive: true
+  scene: [korean_town]
+  title: "Nước đặt ở cuối hành lang"
+  text: "Người mang nước tới chỗ cứu thương ở Gwangju phải dừng giữa đường vì lối đã kín. Người ở trong xin họ chuyển sang cửa bên."
+  when: "year == 1980 && age >= 13 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: -1 } }
+
+- id: hist_korea_south_w3_south_1987_vote_post
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [ledger]
+  title: "Bảng ghi nơi bỏ phiếu"
+  text: "Trước cuộc bầu tổng thống trực tiếp, một người xin xem lại địa chỉ ghi trên giấy. Điểm bỏ phiếu năm ấy ở bên kia con dốc, xa chỗ cũ hơn."
+  when: "year == 1987 && age >= 15"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_olympic_guest
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [korean_town]
+  title: "Người khách đọc nhầm cổng vào"
+  text: "Khách tới xem thi đấu đứng nhầm ở cổng dành cho đoàn. Một tình nguyện viên chỉ sang phía bên kia rồi dùng tay vẽ đường cho dễ nhớ."
+  when: "year == 1988 && age >= 10 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_june_newspaper
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tin về việc đổi cách bầu cử"
+  text: "Một tờ báo có mục giải thích cách bầu tổng thống trực tiếp. Người bán đặt riêng tờ đã mở cho khách đọc, để mấy tờ còn nguyên phía dưới."
+  when: "year == 1987 && age >= 13 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_electric_iron
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [hearth]
+  title: "Phích cắm lau sạch bụi"
+  text: "Ở tiệm sửa, người thợ tháo ổ cắm kiểm xem vì sao bàn là lúc nóng lúc nguội. Họ cho khách xem hai chỗ dây đã khác màu vì nóng."
+  when: "year >= 1975 && year <= 1999 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: 1 } }
+
+- id: hist_korea_south_w3_south_jeonse_receipt
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [ledger]
+  title: "Giấy đặt cọc đọc ở hành lang"
+  text: "Người xem nhà đứng ngoài hành lang để đọc kỹ khoản đặt cọc. Họ hỏi lúc rời nhà phải báo trước bao lâu, rồi chỉ vào chỗ chưa ghi trên giấy."
+  when: "year >= 1975 && year <= 1999 && age >= 18 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Hỏi điều kiện nhận lại tiền cọc"
+      outcomes:
+        - weight: 1
+          text: "Người cho thuê ghi thêm ngày hoàn tiền vào bản giấy. Hai bên cùng đọc ngày ấy trước khi ký."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Xin mang bản dự thảo về xem cùng người nhà"
+      outcomes:
+        - weight: 1
+          text: "Người cho thuê giữ lại một bản. Hai bên hẹn đọc tiếp vào buổi sau."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_night_factory_bus
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [night]
+  title: "Cửa xe còn giữ cho người cuối ca"
+  text: "Xe đón người tan ca dừng lâu hơn thường lệ. Người lái mở lại cửa khi thấy một người còn chạy từ phía xưởng ra."
+  when: "year >= 1975 && year <= 1997 && age >= 14 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_training_student
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [desk]
+  title: "Đem thêm vở vì giờ học kéo dài"
+  text: "Người ngồi cạnh mượn nửa cuốn vở vì trang cuối đã hết chỗ. Họ xin chép lại đoạn vừa làm xong trước khi lớp chuyển bài."
+  when: "year >= 1975 && year <= 1999 && age >= 13 && age <= 20 && in_school"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_exchange_from_song
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tờ lời nhạc chép lệch hai hàng"
+  text: "Một nhóm nghe băng rồi cùng chép lời. Khi đem hai bản ra đối chiếu, có người mới biết mình đã nghe nhầm cả cụm."
+  when: "year >= 1980 && year <= 1999 && age >= 12"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_bus_token_marks
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [korean_town]
+  title: "Đồng xu đi xe có lỗ ở giữa"
+  text: "Người đổi vé đưa một đồng xu lại cho bạn xem. Nó nhẹ hơn đồng tiền đang cầm, nhưng đổi được đúng một lượt đi xe."
+  when: "year >= 1975 && year <= 1995 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_1992_local
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [ledger]
+  title: "Bàn hỏi về đại biểu địa phương"
+  text: "Ở nơi hỏi chuyện bầu đại biểu địa phương, một người mang theo danh sách câu hỏi. Họ muốn biết việc sửa đường trong xóm sẽ do ai quyết."
+  when: "year >= 1991 && year <= 1995 && age >= 16"
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Hỏi cách gửi một đề nghị cho hội đồng"
+      outcomes:
+        - weight: 1
+          text: "Người ngồi bàn viết tên nơi nhận lên tờ giấy và chỉ lúc nên đến hỏi."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Ghi chung các câu về sửa đường"
+      outcomes:
+        - weight: 1
+          text: "Các hộ đem câu hỏi giống nhau tới cùng một buổi, đỡ phải mất thêm lượt."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_seoul_apartment_school
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tờ chỉ đường tới trường mới"
+  text: "Bạn đọc bản chỉ đường người cùng lớp đem tới. Chỗ băng qua phố đã đổi, người ấy lấy bút vẽ đường vòng trên mặt sau."
+  when: "year >= 1980 && year <= 1999 && age >= 7 && age <= 16 && in_school"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_cassette_market
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [market]
+  title: "Băng có nhãn viết tay"
+  text: "Người bán băng xếp phần nghe thử ra đầu kệ. Một khách mở hộp ra đọc, thấy tên bài mặt sau viết trên một mẩu giấy rời."
+  when: "year >= 1980 && year <= 1999 && age >= 10 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_pager_number
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [desk]
+  title: "Số lạ hiện trên máy nhắn"
+  text: "Người đang chờ tin nhìn thấy một dãy số mà không nhận ra người gửi. Họ chép số, hỏi người bên cạnh chỗ gọi lại gần nhất."
+  when: "year >= 1990 && year <= 1999 && age >= 13 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_mall_vhs
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [market]
+  title: "Hẹn giờ trả băng rõ hơn"
+  text: "Chủ tiệm viết lại giờ trả băng vì hai người nhớ khác nhau. Người mượn gài tờ hẹn ngay dưới lớp bìa nhựa trên hộp."
+  when: "year >= 1987 && year <= 1999 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_first_pc
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tên tệp chỉ vừa mấy chữ"
+  text: "Ở phòng máy, người lưu bài tìm mãi không ra tên vừa đặt. Người bên cạnh nhớ chương trình tự rút bớt chữ, nên thử tìm phần tên còn lại."
+  when: "year >= 1985 && year <= 1999 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Giúp dò theo ngày lưu"
+      outcomes:
+        - weight: 1
+          text: "Cả hai tìm ra bản gần nhất ở đúng thư mục, rồi ghi giờ để khỏi mở nhầm."
+          effects: { relations: 2 }
+    - id: knowledge
+      label: "Ghi quy ước đặt tên lên giấy"
+      outcomes:
+        - weight: 1
+          text: "Tờ giấy được để bên máy. Người vào sau dùng đúng tên nên tìm lại bản của họ rất nhanh."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_w3_south_split_shift
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [ledger]
+  title: "Buổi làm bị cắt khỏi lịch"
+  text: "Quản lý gạch hai ca trên tờ lịch dán ngoài xưởng. Người có tên trong ca ấy chép lại giờ còn trống để kiếm thêm việc."
+  when: "year >= 1997 && year <= 2000 && age >= 16 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_financial_shoe
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [market]
+  title: "Sửa giày để đi thêm một mùa"
+  text: "Người tính mua giày mới đổi ý khi nghe giá. Họ mang đôi đang đi sang quầy sửa, hỏi phần gót còn đóng lại được không."
+  when: "year >= 1997 && year <= 2000 && age >= 15"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_gold_ring
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [market]
+  title: "Chiếc nhẫn để trên bàn cân"
+  text: "Ở nơi quyên vàng, một người bỏ nhẫn vào khay rồi bảo muốn ngắm lần cuối. Người coi bàn đẩy khay gần lại, đợi họ gật đầu mới cân."
+  when: "year == 1998 && age >= 18"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_work_wanted
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [envelope]
+  title: "Tin tuyển mới cạnh tin đã hết hạn"
+  text: "Tại quầy thông tin, một người lấy bút gạch ngày hết hạn trên hai mẩu giấy. Họ giữ lại mẩu có thể gọi hỏi vào chiều hôm đó."
+  when: "year >= 1997 && year <= 2000 && age >= 17"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_repair_event
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [korean_town]
+  title: "Buổi đổi đồ ở sân chung"
+  text: "Mấy nhà mang đồ còn dùng được ra sân, ghi tên người mang lên thẻ. Chiếc quạt cuối được thử ở ổ điện nhà dưới rồi mới đổi."
+  when: "year >= 1997 && year <= 2000 && age >= 14"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_first_net
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tin nhắn đi qua đường dây"
+  text: "Người trông máy nhắc đừng nhấc máy bàn lúc kết nối. Có người chờ hết tiếng rè mới gửi được mẩu tin."
+  when: "year >= 1995 && year <= 1999 && age >= 13 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Hỏi tiệm có giờ dùng máy riêng không"
+      outcomes:
+        - weight: 1
+          text: "Bạn được chỉ vào khung giờ ít người nhấc máy bàn, rồi quay lại đúng lúc đó."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Giúp người đứng đợi thử lượt sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn chừa máy cho họ sau khi gửi xong, tránh phải gọi lại lần nữa."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_public_pc_room
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [desk]
+  title: "Phòng máy thêm một hàng ghế"
+  text: "Tiệm máy vừa lắp xong thêm vài chỗ ngồi. Người ngồi cuối dãy gọi chủ tiệm ra vì bàn phím thiếu một phím hay dùng."
+  when: "year >= 1997 && year <= 1999 && age >= 10 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_insurance_window
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [desk]
+  title: "Xin xác nhận lại phần đã đóng"
+  text: "Ở nơi giải quyết bảo hiểm, một người đem sổ ghi khoản đã nộp tới. Người trực bảo để sổ nằm mở cho họ chép nốt số ở cuối dòng."
+  when: "year >= 1989 && year <= 1999 && age >= 18"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_taxi_shelter
+  status: reviewed
+  brief: korea_south/1975-2000
+  once: true
+  scene: [rain]
+  title: "Chỗ đợi xe có mái mới"
+  text: "Người tới sau đứng ngoài mái vì bên trong đã đông. Người đầu hàng chuyển sang dựa vào cột, chừa một khoảng đủ đứng."
+  when: "year >= 1975 && year <= 1999 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+# 2000-2025
+
+- id: hist_korea_south_w3_south_mobile_subway
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [korean_town]
+  title: "Tín hiệu trở lại sau đoạn hầm"
+  text: "Qua khỏi đoạn hầm mới, bạn thấy tin nhắn đang chờ đi hết. Người cạnh cửa ngẩng lên hỏi tên ga vừa khuất."
+  when: "year >= 2002 && year <= 2025 && age >= 11 && home_has.mobile"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_internet_billing
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Phí theo từng giờ ở tiệm máy"
+  text: "Người coi tiệm ghi giờ khách vào bên cạnh số máy. Một người muốn đổi ghế, họ chuyển luôn dòng giờ sang máy bên cạnh."
+  when: "year >= 2000 && year <= 2010 && age >= 15 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_rail_ktx
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [korean_town]
+  title: "Vé in tên ga đi rất xa"
+  text: "Trên chuyến tàu nhanh, người đi lần đầu ngồi nhìn tên ga chạy qua bảng điện. Có người đối chiếu thời gian với chuyến tàu họ thường đi."
+  when: "year >= 2004 && year <= 2025 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_eps_contract
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Đọc hợp đồng cùng người mới tới"
+  text: "Ở buổi hướng dẫn việc làm, tờ hợp đồng được đặt giữa bàn. Có người ghé xuống hỏi giờ làm thêm được tính theo dòng nào."
+  when: "year >= 2004 && year <= 2025 && age >= 17 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Chỉ chỗ ghi giờ và tiền làm thêm"
+      outcomes:
+        - weight: 1
+          text: "Người hỏi khoanh cả hai dòng, nhờ người phụ trách giải thích thêm một điều."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Đề nghị phát bản giải thích dễ đọc hơn"
+      outcomes:
+        - weight: 1
+          text: "Người phụ trách đem thêm một bản mẫu ra. Mấy người ngồi cuối bàn chuyền nhau xem."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_migrant_canteen
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [hearth]
+  title: "Thêm một ghế ở bàn cuối"
+  text: "Có người mới đi làm đến gian ăn muộn. Người ngồi cuối dãy đem chiếc ghế còn trống ra, hỏi họ muốn nghe cách gọi món nào."
+  when: "year >= 2004 && year <= 2025 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Chỉ vào thực đơn và đọc chậm tên món"
+      outcomes:
+        - weight: 1
+          text: "Người mới tới tự gọi được món, rồi đọc lại cho người đến sau."
+          effects: { relations: 2 }
+    - id: knowledge
+      label: "Hỏi họ thường ăn món gì sau ca"
+      outcomes:
+        - weight: 1
+          text: "Hai người so món gần giống nhau. Bạn nhớ được tên một món họ hay ăn."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_w3_south_river_path
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [korean_town]
+  title: "Lối đi thấp cạnh dòng nước"
+  text: "Người vừa qua bậc thấp quay lại báo nước đang dâng. Hai người khác thu dọn đồ rồi bước lên đường cao hơn."
+  when: "year >= 2005 && year <= 2025 && age >= 8 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_subway_tactile
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [korean_town]
+  title: "Một chiếc túi nằm trên gờ dẫn lối"
+  text: "Chiếc túi đặt đúng trên đường gờ nổi trong ga. Người đứng sau nhắc khẽ, chủ túi liền chuyển sát chân mình."
+  when: "year >= 2000 && year <= 2025 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Đưa tay chỉ chỗ để túi cạnh ghế"
+      outcomes:
+        - weight: 1
+          text: "Chủ túi dời sang đó. Lối giữa ga lại thông."
+          effects: { relations: 2 }
+    - id: knowledge
+      label: "Nhắc họ đường gờ dùng để dẫn lối"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nhìn lại đoạn gờ kéo dài tới cửa rồi tự dọn chỗ."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_w3_south_seoul_bus_card
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [korean_town]
+  title: "Nhớ chạm thẻ lúc xuống xe"
+  text: "Người mới dùng thẻ chỉ nhớ chạm lúc lên. Khi họ đứng gần cửa xuống, người bên cạnh chỉ vị trí đầu đọc còn sáng."
+  when: "year >= 2004 && year <= 2025 && age >= 10 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_apartment_delivery
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [korean_town]
+  title: "Gói đồ nằm ở tầng bên"
+  text: "Người giao nhìn lại số căn, phát hiện đã lên sai tầng. Người mở cửa hướng dẫn họ đổi cầu thang để khỏi phải vòng ra sảnh."
+  when: "year >= 2003 && year <= 2025 && age >= 11 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_school_lunch_card
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Phiếu ăn ghi nhầm tên"
+  text: "Có hai người cùng tên gọi, nhà ăn trao nhầm phiếu. Người cầm phiếu so lại số rồi đổi trước khi vào hàng."
+  when: "year >= 2000 && year <= 2025 && age >= 8 && age <= 17 && in_school"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_subway_train
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [korean_town]
+  title: "Để người trên tàu xuống hết"
+  text: "Đám đông đứng dồn trước cửa tàu. Người gần nhất lui lại một bước, cả hàng phía sau tự tách thành hai bên."
+  when: "year >= 2000 && year <= 2025 && age >= 8 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_finance_2008
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Phép tính sau khi tỷ giá đổi"
+  text: "Người đặt hàng từ nước ngoài cầm bảng giá mới ra so. Hai người cùng phụ trách lùi ngày ký để tính lại khoản chênh."
+  when: "year >= 2008 && year <= 2010 && age >= 17 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Tính lại đơn hàng bằng tỷ giá vừa niêm yết"
+      outcomes:
+        - weight: 1
+          text: "Bạn phát hiện khoản chênh đủ lớn để phải xin báo giá lại."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Hỏi bên giao hàng có thể lùi ngày ký hay không"
+      outcomes:
+        - weight: 1
+          text: "Họ đồng ý giữ hàng thêm một buổi, để bên mua đối lại giá."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_printer_resume
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Tờ hồ sơ in tràn xuống trang sau"
+  text: "Người đặt in phát hiện dòng cuối của hồ sơ nằm một mình trên trang mới. Họ quay lại máy để sửa cho đỡ tốn giấy."
+  when: "year >= 2000 && year <= 2025 && age >= 16 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_testroom
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Xem tên điểm thi trước giờ đóng cổng"
+  text: "Người cầm giấy báo nhìn lại tên trường vì có hai nơi gần giống. Họ hỏi bạn nên đi theo lối nào đến chỗ ghi trên giấy."
+  when: "year >= 2000 && year <= 2025 && age >= 14 && age <= 19"
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Cùng đọc kỹ địa chỉ và tên cổng"
+      outcomes:
+        - weight: 1
+          text: "Hai bên tìm được ngã rẽ đúng. Người ấy tới nơi trước khi đóng cổng."
+          effects: { relations: 2 }
+    - id: relations_other
+      label: "Chỉ họ hỏi người đang hướng dẫn thi"
+      outcomes:
+        - weight: 1
+          text: "Người hướng dẫn mở sơ đồ và chỉ đúng đường, còn đánh dấu chỗ hay đi nhầm."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_family_care
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Người nhà dò lịch đón về"
+  text: "Ở nơi chăm sóc ban ngày, người tới hỏi muốn biết ai đón vào buổi chiều. Người trực lấy bút ghi thêm hai phương án vào lịch."
+  when: "year >= 2008 && year <= 2025 && age >= 18"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_disabled_ramp
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [korean_town]
+  title: "Dốc mới cạnh bậc cũ"
+  text: "Tòa nhà vừa xây một dốc ngắn. Người đi qua phát hiện chậu cây chắn hết nửa lối, gọi người coi nhà dời sang bên."
+  when: "year >= 2000 && year <= 2025 && age >= 10 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_ping_delivery
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [envelope]
+  title: "Tin giao gói hàng vừa tới"
+  text: "Bạn nhận tin đã giao hàng, nhưng không thấy ở trước cửa. Hàng xóm vừa ra ngoài báo nhìn thấy đúng kiện đó ở bàn trực."
+  when: "year >= 2012 && year <= 2025 && age >= 12 && home_has.mobile"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_recycling_clothes
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [market]
+  title: "Túi áo có thẻ ghi cỡ"
+  text: "Ở điểm đổi áo cũ, người nhận xem cỡ ghi trên thẻ trước khi thử. Có chiếc đã bị xếp nhầm, họ mang lại sang giá bên."
+  when: "year >= 2000 && year <= 2025 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_online_learning
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Chỗ ngồi tránh tiếng ồn trong buổi học"
+  text: "Buổi học qua mạng vừa bắt đầu thì có tiếng khoan ở nhà bên. Bạn kéo ghế ra xa cửa sổ, đến lúc yên mới mở tiếng trở lại."
+  when: "year >= 2020 && year <= 2022 && age >= 8 && age <= 18 && home_has.internet"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_school_return
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Tấm bảng tên bị phai ở mép"
+  text: "Ngày trở lại học trực tiếp, một số tấm bảng tên cũ đã bạc chữ. Người ngồi cạnh đưa bút để bạn kẻ lại phần bị mờ."
+  when: "year >= 2020 && year <= 2022 && age >= 8 && age <= 17 && in_school"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_masks_counter
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [market]
+  title: "Quầy thuốc ghi lại giờ phát khẩu trang"
+  text: "Tờ thông báo ở cửa vừa sửa giờ. Có người quay lại đọc cho người lớn tuổi phía sau, rồi cùng hỏi họ nên đợi ở đâu."
+  when: "year >= 2020 && year <= 2022 && age >= 9 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: relations
+      label: "Đọc giờ đã sửa cho người còn đứng đợi"
+      outcomes:
+        - weight: 1
+          text: "Hai người quyết định quay lại đúng buổi. Người bán dán thêm một tờ trong cửa kính."
+          effects: { relations: 2 }
+    - id: knowledge
+      label: "Hỏi xem còn nơi nào phát cùng giờ"
+      outcomes:
+        - weight: 1
+          text: "Người đứng quầy nhắc bạn xem thông báo ở đầu phố trước khi đi xa hơn."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_w3_south_flood_repair
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [rain, flood]
+  title: "Sửa lối xuống phòng trũng"
+  text: "Mép tường còn hằn dấu nước. Nhóm tới sửa vừa dọn xong đất ở bậc dưới, nhắc mọi người đợi tấm ván khô mới bước."
+  when: "year >= 2022 && year <= 2023 && age >= 13 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_ferry_ribbons
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  sensitive: true
+  scene: [envelope]
+  title: "Dải ruy băng buộc ở hàng rào"
+  text: "Sau tin vụ chìm phà Sewol, trên hàng rào có thêm mấy dải ruy băng vàng. Một người dừng lại buộc lại dải vừa tuột theo gió."
+  when: "year >= 2014 && year <= 2015 && age >= 11"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { happiness: -1 } }
+
+- id: hist_korea_south_w3_south_2018_joint_team
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [korean_town]
+  title: "Tấm bảng ghi đoàn thi đấu chung"
+  text: "Nghe bản tin về đội khúc côn cầu nữ liên Triều, một người hỏi vận động viên hai miền đã tập chung bao lâu. Người cạnh họ tìm lại bài báo để đọc đúng ngày."
+  when: "year == 2018 && age >= 9"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_pocket_translator
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [market]
+  title: "Lời chỉ đường được đọc hai thứ tiếng"
+  text: "Người hỏi đường gõ lại địa chỉ vào điện thoại rồi đưa cho bạn xem. Đến tên ga, họ đọc được rõ hơn và tự chỉ đúng tuyến."
+  when: "year >= 2015 && year <= 2025 && age >= 12 && home_has.mobile"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_contract_bot
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Trang làm hồ sơ cứ quay mãi"
+  text: "Mạng ở chỗ bạn chập chờn đúng lúc gửi hồ sơ. Bạn mở lại trang xác nhận, thấy thư hẹn đã tới dù trang trước chưa báo xong."
+  when: "year >= 2015 && year <= 2025 && age >= 18 && home_has.internet"
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_small_libraries
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Kệ sách mở sau giờ làm"
+  text: "Phòng đọc trong khu nhà mở cửa muộn thêm một buổi. Người tới trả sách đặt một cuốn dành cho người vừa hỏi lên đầu kệ."
+  when: "year >= 2000 && year <= 2025 && age >= 8 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }
+
+- id: hist_korea_south_w3_south_lunch_box_price
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [market]
+  title: "Hộp cơm bớt mất một món"
+  text: "Người mua nhận ra hộp cơm đã đổi cách chia ngăn. Chủ quầy giải thích giá mới rồi đặt sẵn thực đơn ở chỗ khách dễ thấy hơn."
+  when: "year >= 2000 && year <= 2025 && age >= 12 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_heat_break
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [summer]
+  title: "Ghế trống dưới mái che"
+  text: "Nắng rọi sát trạm xe. Người đứng gần nhất kéo ghế về phía bóng rồi gọi người còn chờ ngoài đường vào."
+  when: "year >= 2010 && year <= 2025 && age >= 10 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { relations: 1 } }
+
+- id: hist_korea_south_w3_south_rent_notice
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [envelope]
+  title: "Giấy báo đổi tiền thuê"
+  text: "Người thuê đọc ngày có hiệu lực trên tờ thông báo trước khi nhìn số tiền. Họ đặt lên bàn cạnh hợp đồng cũ để tìm đúng phần phải hỏi lại."
+  when: "year >= 2010 && year <= 2025 && age >= 18 && residence == \"urban\""
+  weight: 1.4
+  choices:
+    - id: knowledge
+      label: "Đọc cùng người đã lưu bản hợp đồng cũ"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm ra ngày cần báo lại. Bạn ghi sẵn câu hỏi vào mép bản sao."
+          effects: { knowledge: 2 }
+    - id: relations
+      label: "Xin giải thích bằng văn bản"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận được một tờ nêu rõ cả số tiền lẫn ngày áp dụng."
+          effects: { relations: 1 }
+
+- id: hist_korea_south_w3_south_community_workspace
+  status: reviewed
+  brief: korea_south/2000-2025
+  once: true
+  scene: [desk]
+  title: "Mượn chung bàn cuối tuần"
+  text: "Ở phòng làm việc chung, một người xin đổi giờ để vừa buổi làm thêm. Người phụ trách chuyển phần đặt chỗ rồi dán lại tờ lịch lên cửa."
+  when: "year >= 2010 && year <= 2025 && age >= 15 && residence == \"urban\""
+  weight: 1.4
+  outcomes:
+    - { weight: 1, effects: { knowledge: 1 } }

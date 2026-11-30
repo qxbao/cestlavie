@@ -201,7 +201,7 @@
 - id: school_upper_vn_old
   status: reviewed
   title: "Kỳ thi vào trường trung học"
-  text: "Bạn đã xong bậc học đầu tiên. Trong vùng chỉ có vài trường trung học, chỗ ít mà người xin học thì đông."
+  text: "Bạn đã học xong những lớp dưới. Trong vùng chỉ có vài trường trung học, chỗ ít mà người xin học thì đông."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory startsWith \"vietnam\" && year - age < 1931"
   scene: [desk]
   weight: 10000
@@ -261,7 +261,7 @@
   status: reviewed
   sensitive: true
   title: "Thi vào cấp 3"
-  text: "Hết cấp 2, bạn phải thi lên cấp 3. Thời buổi chiến tranh thiếu thốn, lớp học dựng tạm trong làng nên chỗ học chẳng có bao nhiêu."
+  text: "Hết cấp 2, bạn phải thi lên cấp 3. Thời buổi còn thiếu thốn, lớp học dựng tạm trong làng nên chỗ học chẳng có bao nhiêu."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && (territory == \"vietnam_north\" || territory == \"vietnam_north_central\") && year - age >= 1931 && year - age < 1962"
   scene: [desk]
   weight: 10000
@@ -1286,7 +1286,7 @@
           facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_upper_jp_prewar
-  status: draft
+  status: reviewed
   title: "Học tiếp lên trung học?"
   text: "Nghĩa vụ đi học chỉ có sáu năm tiểu học. Trường trung học, trường nữ học và trường sư phạm là chuyện của con nhà có điều kiện, còn phần đông bạn cùng xóm đã đi làm. Qua bậc này mới tính được chuyện cao đẳng và đại học."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"japan\" && year < 1948"
@@ -1384,7 +1384,7 @@
           facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_upper_jp_postwar
-  status: draft
+  status: reviewed
   title: "Thi vào trường trung học phổ thông"
   text: "Chín năm giáo dục bắt buộc đã xong. Ba năm trung học phổ thông không bắt buộc, lại tốn học phí, và mỗi trường tự ra đề thi tuyển. Nhiều bạn cùng trang lứa ở nông thôn đã lên tàu về thành phố làm công."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"japan\" && year >= 1948 && year < 1970"
@@ -1443,9 +1443,9 @@
           facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_upper_jp_modern
-  status: draft
+  status: reviewed
   title: "Thi vào trường trung học phổ thông"
-  text: "Gần như ai cũng học tiếp ba năm trung học phổ thông. Trường nào cũng thi tuyển đầu vào, và điểm số quyết định bạn vào trường tốt hay trường tầm thường. Nhiều bạn đã đi học thêm ở lò luyện thi từ lâu."
+  text: "Gần như ai cũng học tiếp ba năm trung học phổ thông. Trường nào cũng thi tuyển đầu vào; điểm số quyết định bạn vào trường tốt hay trường thường. Nhiều bạn đã đi học thêm ở lò luyện thi từ lâu."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"japan\" && year >= 1970"
   scene: [desk]
   weight: 10000

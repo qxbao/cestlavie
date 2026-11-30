@@ -92,6 +92,9 @@ func (l *Life) debtCard() *Decision {
 			if l.confinement() != "" && option.Facts != nil && len(option.Facts.Set) > 0 {
 				continue // a Life already held cannot be sent to prison for its debt
 			}
+			if option.ID == "work" && d.Distress != nil && l.loan.overYears >= d.Distress.BankruptAfter {
+				continue // the creditors ended the arrangement: offering it again brought the card back every year
+			}
 			if option.Collection != nil {
 				if l.loan.collection != nil {
 					continue

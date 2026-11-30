@@ -39,8 +39,8 @@ const life: ScenePicture = {
   kind: "life", setting: "village", era: "old", costume: "viet_old", time: "day", season: "summer", weather: "clear",
 };
 const afterlife = (realm: string | undefined, depth = 0): ScenePicture => ({ kind: "afterlife", realm, depth });
-const width = 320;
-const height = 180;
+const width = 640;
+const height = 360;
 
 type ComposeScene = (picture: ScenePicture) => unknown;
 // The contract names the export. Allow the renderer to choose its module and indexed buffer type.
@@ -260,7 +260,7 @@ function captureCanvas() {
   return blit;
 }
 
-test("cùng Picture qua nhiều lượt hiển thị: an accessible 320×180 canvas blits on Picture changes", () => {
+test("cùng Picture qua nhiều lượt hiển thị: an accessible 640×360 canvas blits on Picture changes", () => {
   const blit = captureCanvas();
   const picture = { ...life, time: "night", weather: "rain" };
   const { container, rerender } = render(<SceneView picture={picture} turn={1920} />);

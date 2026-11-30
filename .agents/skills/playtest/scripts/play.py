@@ -10,16 +10,23 @@ Environment:
   CLV_PLAY_DIR   state dir, default <system temp>/clv-playtest
 
 Commands:
-  new [country|-] [year|-] [--gentle]   new guest + new Soul (country: vietnam, china, india, russia, uk, usa, france…)
+  new [country|territory|-] [year|-] [--gentle]
+                                        new guest + new Soul (country: vietnam, china, korea…; a Territory id such as
+                                        vietnam_south or korea_north picks that Territory)
   status                                the Life or Soul now: stats, money, work, Office, facts, Pursuits, Figures
-  adv [n]                               Advance up to n times; prints each year; stops at a decision or a stage change
+  adv [n]                               Advance up to n times; prints each year; stops at a decision or a stage change.
+                                        One Advance plays every year up to the next card (as the web clock does): to
+                                        act in a quiet year, use `spend` right after, it lists that year's rows
   choose <choice_id>                    answer the pending decision (a card, Judgment, the Gate, the potion, the End)
   pursuit <main> [secondary]            change Pursuit (in the Afterlife: a Realm Pursuit, e.g. the way to the Gate)
   work <action> [target]                focus|search|accept|apply|retire|study_credential|night_school|buy|forge
-  spend                                 list Spend & invest rows (choice ids) and the pending financing card
-  run [--until-age N] [--until-stage S] [--prefer word1,word2] [--max N]
+  spend                                 list Spend & invest rows (choice ids), the Lối sống settings and the pending
+                                        financing card
+  run [--until-age N] [--until-stage S] [--prefer word1,word2] [--max N] [--through-scenes]
                                         advance and answer cards by a simple policy (first choice whose id or label
-                                        holds a preferred word, else the first choice); for fast-forwarding only
+                                        holds a preferred word, else the first choice); for fast-forwarding only.
+                                        It stops at a stage change and before a stage scene (Judgment, an Offer,
+                                        the Gate, the potion, the Kalpa), unless --through-scenes
   token                                 print the guest token (to open this Soul in the browser, see SKILL.md)
   raw <Method> ['<json>'] [--path a.b.c]
                                         any RPC, printed in full (lifeId is filled in); --path picks one field,
@@ -65,7 +72,18 @@ def load(session):
 def save(session, st):
     os.makedirs(STATE_DIR, exist_ok=True)
     with open(state_path(session), "w", encoding="utf-8") as f:
-        json.dump(st, f, ensure_ascii=False)
+        json.dump({k: v for k, v in st.items() if not k.startswith("_")}, f, ensure_ascii=False)
+
+
+def remember_shown(st, years):
+    """Keep the Spend & invest options of the last year on screen: one Advance plays every year up to the next card,
+    and GetLife reads the Life at its last logged action, so its options carry an older year (2026-11-30 playtest).
+    `spend` lists these, the way the web client uses the options of the year it shows."""
+    for y in reversed(years or []):
+        if y.get("investments"):
+            st["shownYear"], st["shownInvest"] = y.get("year"), y["investments"]
+            save(st["_session"], st)
+            return
 
 
 def decision_no(life):
@@ -146,7 +164,8 @@ def cmd_new(session, args):
     g = call("CreateGuestSoul", {})
     body = {"gentle": gentle}
     if len(args) > 0 and args[0] != "-":
-        body["country"] = args[0]
+        # A Territory id (vietnam_south, korea_north) picks that Territory; a country id draws among its Territories.
+        body["territory" if "_" in args[0] else "country"] = args[0]
     if len(args) > 1 and args[1] != "-":
         body["birthYear"] = int(args[1])
     life = call("StartLife", body, g["token"])["life"]
@@ -188,9 +207,13 @@ def cmd_adv(st, n):
         life, years = r["life"], r.get("years") or []
         for y in years:
             print_year(y)
+        remember_shown(st, years)
         p = pending_of(life, years)
         if p and not any(y.get("decision") for y in years):
             print_decision(p, ">>> PENDING")
+        if p and p.get("eventId") == "gate":  # the cost and the place of each rebirth, as the web shows under it
+            for o in (life.get("gate") or {}).get("options") or []:
+                print(f"      gate {o.get('id')}: {o.get('costText', '')}")
         if p or not years or life.get("stage") not in ("life", "afterlife"):
             print("stage:", life.get("stage"), "| status:", life.get("status"))
             return life, p
@@ -202,7 +225,8 @@ def cmd_choose(st, choice):
     r = call("Choose", {"lifeId": st["lifeId"], "decisionNo": decision_no(life), "choiceId": choice}, st["token"])
     for e in r.get("outcome") or []:
         why = f" ({e['explanation']})" if e.get("explanation") else ""
-        print(f" -> [{e.get('kind', '')}] {e.get('title', '')}: {e.get('text', '')}{why} {effects_line(e.get('effects'))}")
+        money = f" money{e['moneyChange']:+.1f}" if e.get("moneyChange") else ""
+        print(f" -> [{e.get('kind', '')}] {e.get('title', '')}: {e.get('text', '')}{why}{money} {effects_line(e.get('effects'))}")
     print("stage:", r["life"].get("stage"))
 
 
@@ -212,7 +236,8 @@ def cmd_pursuit(st, args):
                             "main": args[0], "secondary": args[1] if len(args) > 1 else ""}, st["token"])
     for y in r.get("years") or []:
         print_year(y)
-    print("pursuit now:", r["life"].get("pursuitMain"), r["life"].get("pursuitSecondary", ""))
+    now = call("GetLife", {"lifeId": st["lifeId"]}, st["token"])["life"]  # the reply's view may predate the change
+    print("pursuit now:", now.get("pursuitMain"), now.get("pursuitSecondary", ""))
 
 
 def cmd_work(st, args):
@@ -244,11 +269,19 @@ def cmd_spend(st):
             print(f"- {o.get('choiceId')} | {o.get('title')} afford={o.get('affordable')} price={o.get('price')}")
         return
     inv = life.get("investments") or {}
+    if st.get("shownInvest") and (st.get("shownYear") or 0) >= (life.get("year") or 0):
+        inv = st["shownInvest"]
+        print(f"(Spend & invest of {st.get('shownYear')}, the last year shown)")
     for o in inv.get("options") or []:
         price = (o.get("price") or {}).get("nominal", 0)
         group = f"{o.get('groupTitle')} / " if o.get("groupTitle") else ""
         print(f"- {o.get('choiceId')} | {group}{o.get('title')} {o.get('variant') or ''} kind={o.get('kind')} "
               f"afford={o.get('affordable', False)} price={price:.1f} dark={o.get('dark', False)} {o.get('hint') or ''}")
+    for g in inv.get("lifestyle") or []:  # "Lối sống": one setting per group, chosen like a spend row
+        print(f"Lối sống / {g.get('title')}:")
+        for o in g.get("options") or []:
+            mark = "*" if o.get("selected") else " "
+            print(f"  {mark} {o.get('choiceId')} | {o.get('title')}")
     if inv.get("pending"):
         print_decision(inv["pending"], ">>> FINANCING")
     holdings = {k: inv.get(k) for k in ("assets", "businesses", "hobbies", "habits") if inv.get(k)}
@@ -267,6 +300,11 @@ def pick(decision, prefer):
 
 def cmd_run(st, args):
     opts = {"--until-age": None, "--until-stage": None, "--prefer": "", "--max": "300"}
+    # A stage scene (Judgment, a rebirth Offer, the Gate, the potion, the End) stops the run unless --through-scenes:
+    # those are the scenes a playtest is there to read (2026-11-30: four agents let `run` answer their Judgment).
+    through = "--through-scenes" in args
+    args = [a for a in args if a != "--through-scenes"]
+    start_stage = None
     i = 0
     while i < len(args):
         if args[i] in opts and i + 1 < len(args):
@@ -280,7 +318,12 @@ def cmd_run(st, args):
         life, years = r["life"], r.get("years") or []
         for y in years:
             print_year(y)
+        remember_shown(st, years)
         age = (years[-1].get("age", 0) if years else 0)
+        start_stage = start_stage or life.get("stage")
+        if not through and not opts["--until-stage"] and life.get("stage") != start_stage:
+            print("stage changed to", life.get("stage"), "- stopping (add --through-scenes to go on)")
+            return
         if opts["--until-stage"] and life.get("stage") == opts["--until-stage"]:
             print("reached stage", life.get("stage"))
             return
@@ -293,6 +336,10 @@ def cmd_run(st, args):
                 print("nothing more to play; stage:", life.get("stage"))
                 return
             continue
+        event = p.get("eventId", "")
+        if not through and (event in ("judgment", "gate", "potion", "kalpa") or event.startswith("offer:")):
+            print_decision(p, ">>> STAGE SCENE (answer it with `choose`)")
+            return
         choice = pick(p, prefer)
         if choice is None:
             print("a decision without choices; stopping")
@@ -313,6 +360,7 @@ def main():
     st = load(session)
     if not st:
         sys.exit(f"no session {session!r}: start one with `new`")
+    st["_session"] = session
     if cmd == "status":
         cmd_status(st)
     elif cmd == "adv":

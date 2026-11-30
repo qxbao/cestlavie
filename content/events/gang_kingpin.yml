@@ -8,7 +8,7 @@
 # --- Rank cards: boss (Trùm một vùng) -------------------------------------------------------
 
 - id: work_gang_boss_regional_carve
-  status: draft
+  status: reviewed
   heavy: [violence]
   title: "Chia lại các vùng"
   text: "Mấy đầu mối lớn trong vùng gửi lời mời. Họ muốn ngồi lại vạch ranh giới mới, và ai cũng biết chiếc ghế của bạn nằm gần chỗ trống nhất."
@@ -46,7 +46,7 @@
           effects: { underworld: -1, power: -1 }
 
 - id: work_gang_boss_front_business
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Một cơ sở làm ăn đứng tên người khác"
   text: "Tiền mặt chất nhiều quá mà không đem ra tiêu được. Người kế toán lâu năm đề nghị lập một cơ sở làm ăn đàng hoàng để tiền chảy qua đó cho sạch."
@@ -86,7 +86,7 @@
           effects: { heat: 1, happiness: -1 }
 
 - id: work_gang_boss_paid_officials
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Phong bì cho người có chức"
   text: "Một người có chức vụ ở địa phương nhắn rằng cuối tháng họ cần một khoản thiết thực. Đổi lại, các đợt kiểm tra sẽ biết đường tránh nhà bạn."
@@ -129,7 +129,7 @@
 # --- Rank cards: kingpin (Trùm đường dây xuyên vùng) ----------------------------------------
 
 - id: work_gang_kingpin_crown
-  status: draft
+  status: reviewed
   title: "Những người cúi đầu"
   text: "Đến lúc này, người ta đến xin gặp bạn không phải để hỏi việc mà để được nhận ra. Có người mang quà, có người chỉ cúi đầu đứng chờ ngoài cửa."
   when: "!in_prison"
@@ -156,7 +156,7 @@
           skills: { stealth: 1 }
 
 - id: work_gang_kingpin_corridor
-  status: draft
+  status: reviewed
   heavy: [violence]
   title: "Con đường chạy qua nhiều vùng"
   text: "Một đường dây vận chuyển chạy qua nhiều vùng đang cần một người đứng ra bảo kê toàn tuyến. Lời lãi lớn, nhưng chỉ cần một khâu đứt là cả tuyến lộ."
@@ -193,7 +193,7 @@
           effects: { underworld: -1, happiness: 1 }
 
 - id: work_gang_kingpin_old_debt
-  status: draft
+  status: reviewed
   title: "Người cũ đến xin"
   text: "Người từng cùng bạn chạy việc những ngày đầu giờ cơ cực lắm. Họ đứng trước cửa, không đòi hỏi gì, chỉ nói đã hết cách rồi."
   when: "!in_prison"
@@ -222,7 +222,7 @@
 # --- Late-game underworld life -----------------------------------------------------------------
 
 - id: gang_kingpin_rival_war
-  status: draft
+  status: reviewed
   heavy: [violence]
   title: "Chiến tranh giành địa bàn"
   text: "Một băng nhóm mới nổi cắm người vào chính khu vực của bạn. Họ không còn đòi chia phần nữa, họ muốn thay chỗ bạn."
@@ -256,7 +256,7 @@
       label: "Nhờ người có uy tín đứng ra hòa giải"
       outcomes:
         - weight: 2
-          text: "Hai bên ký một thỏa thuận miệng, ranh giới mới được vạch. Không ai thực sự hài lòng, nhưng súng tạm im."
+          text: "Hai bên gật đầu một thỏa thuận miệng, ranh giới mới được vạch. Chẳng ai thật sự hài lòng, nhưng tiếng súng tạm im."
           effects: { underworld: 2, money: -0.2, heat: 2 }
           skills: { persuasion: 1 }
           odds:
@@ -274,7 +274,7 @@
           effects: { underworld: -2, money: -0.2, heat: -3 }
 
 - id: gang_kingpin_informant
-  status: draft
+  status: reviewed
   title: "Có người của họ trong nhà"
   text: "Một việc kín đáo vừa bị chặn trước ngay khi bắt đầu. Chuyện đó chỉ xảy ra khi có ai đó trong những người thân tín nhất đã nói ra."
   when: 'occupation == "gang_network" && occupation_years >= 5 && heat >= 30 && !in_prison'
@@ -319,7 +319,7 @@
           effects: { heat: 4, happiness: -3 }
 
 - id: gang_kingpin_special_case
-  status: draft
+  status: reviewed
   title: "Một tổ điều tra riêng cho bạn"
   text: "Người quen trong giới chức nhắn rằng cấp trên vừa lập một tổ điều tra riêng, chỉ để lần theo những đường dây mang tên bạn."
   when: 'occupation == "gang_network" && occupation_years >= 6 && heat >= 55 && !in_prison'
@@ -372,7 +372,7 @@
           effects: { power: -4, underworld: -3, heat: 4 }
 
 - id: gang_kingpin_lieutenant
-  status: draft
+  status: reviewed
   heavy: [violence]
   title: "Người chạy việc muốn ngồi ghế bạn"
   text: "Người phó cũ của bạn đã bắt đầu nhắc đến tên mình trong những buổi họp. Họ không đối đầu công khai, nhưng quanh người ấy ngày một đông."
@@ -405,7 +405,7 @@
             - { when: "skills.combat >= 45", mult: 1.3, why: "không ai muốn đối đầu thẳng với bạn" }
         - weight: 1
           bad: true
-          text: "Người ấy đã chuẩn bị từ trước. Một đêm, người của họ đón đường bạn, và bạn chỉ thoát được với vết thương nặng."
+          text: "Người ấy đã phòng bị từ trước. Một đêm nọ, đàn em họ đón đường, bạn chỉ thoát thân được với vết thương nặng."
           effects: { health: -14, power: -4, heat: 12 }
           deeds: [violence]
           figures: [{ role: enemy, attachment: 0, loyalty: 0 }]
@@ -424,7 +424,7 @@
           effects: { power: -3, underworld: -2, heat: 4 }
 
 - id: gang_kingpin_successor
-  status: draft
+  status: reviewed
   title: "Chọn người kế nghiệp"
   text: "Tuổi tác và những vết thương cũ nhắc bạn rằng không ai ngồi mãi một chỗ. Bên ngoài mọi người đang chờ xem bạn chọn ai."
   when: 'occupation == "gang_network" && occupation_years >= 8 && age >= 50 && !in_prison'
@@ -472,7 +472,7 @@
           effects: { heat: 3, underworld: -2, happiness: -2 }
 
 - id: gang_kingpin_step_back
-  status: draft
+  status: reviewed
   title: "Rửa tay"
   text: "Một buổi sáng bạn thấy mình không còn muốn cầm đầu nữa. Rút khỏi giới này không phải việc ai cũng làm được, và giới này không dễ buông tha ai."
   when: 'occupation == "gang_network" && occupation_years >= 10 && age >= 55 && !in_prison'
@@ -502,7 +502,7 @@
           effects: { happiness: -1 }
 
 - id: gang_kingpin_children
-  status: draft
+  status: reviewed
   title: "Con nhìn nghề của bạn"
   text: "Con bạn đủ lớn để hiểu cả nhà đang sống bằng nghề gì. Ánh mắt của đứa trẻ hôm nay không còn giống ánh mắt thuở bé."
   when: 'occupation == "gang_network" && alive.child > 0 && occupation_years >= 5 && !in_prison'
@@ -549,7 +549,7 @@
           kin: [{ role: child, bond: -4 }]
 
 - id: gang_kingpin_journalist
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Người viết báo hỏi về bạn"
   text: "Một người viết báo gọi nhiều lần, nói rằng đang làm loạt bài về cách các băng nhóm sống nhờ những mối quen trong guồng máy. Tên bạn xuất hiện trong ghi chép của họ."
@@ -602,7 +602,7 @@
           then: arrest
 
 - id: gang_kingpin_funeral
-  status: draft
+  status: reviewed
   title: "Đám tang của một bậc đàn anh"
   text: "Người từng dạy bạn những bài học đầu tiên trong giới đã mất. Từ khắp các vùng, người ta đổ về dự đám tang, kể cả những người xưa nay chẳng muốn nhìn mặt nhau."
   when: 'occupation == "gang_network" && occupation_years >= 8 && age >= 45 && !in_prison'
@@ -638,7 +638,7 @@
           effects: { underworld: -2, relations: -3 }
 
 - id: gang_kingpin_old_enemy
-  status: draft
+  status: reviewed
   heavy: [violence]
   title: "Món nợ cũ quay lại"
   text: "Người từng thua bạn ở những năm đầu đã không bỏ qua. Họ im lặng bao năm, và giờ có người của họ xuất hiện ở những nơi bạn thường lui tới."
@@ -652,7 +652,7 @@
       label: "Tự đến gặp để dứt chuyện cũ"
       outcomes:
         - weight: 2
-          text: "Hai bên nói rất nhiều điều chưa từng nói. Cuối cùng, người ấy đưa tay ra, và bạn bắt lấy."
+          text: "Hai bên nói hết những điều bấy lâu chưa từng nói. Cuối cùng, người ấy đưa tay ra; bạn bắt lấy."
           effects: { happiness: 3, heat: -3, underworld: 1 }
           skills: { persuasion: 1 }
           odds:

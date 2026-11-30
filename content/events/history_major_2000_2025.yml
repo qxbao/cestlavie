@@ -65,6 +65,7 @@
   choices:
     - id: wait_ashore
       label: "Neo thuyền chờ tin, ăn tiền dành dụm"
+      when: 'occupation in ["fisher", "boat_operator", "dock_worker"]'
       outcomes:
         - weight: 3
           text: "Bạn neo thuyền chờ hết mùa, bóp mồm bóp miệng sống qua ngày. Tới lúc biển được báo an toàn, bạn ra khơi lại mà lòng vẫn dè chừng."
@@ -73,8 +74,15 @@
           bad: true
           text: "Tiền cất tủ cạn sạch trước khi chợ cá đông lại. Bạn phải chạy vạy vay hàng xóm sống qua mấy tháng."
           effects: { money: -0.6, happiness: -3, relations: -1 }
+    - id: avoid_seafood
+      label: "Kiêng đồ biển, chờ tin chính thức"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà bỏ hẳn món cá biển mấy tháng liền. Bữa cơm đạm bạc hơn, nhưng bạn thấy yên tâm."
+          effects: { happiness: -1 }
     - id: other_work
       label: "Đi làm thuê xa, chờ biển yên"
+      when: 'office.rank == 0 && occupation_kind != "dark"'
       outcomes:
         - weight: 3
           text: "Bạn xin làm phụ hồ trong khu công nghiệp. Việc nặng nhọc, nhưng cuối tháng có đồng lương gửi về quê."
@@ -85,7 +93,7 @@
           effects: { money: -0.3, health: -2, happiness: -3 }
     - id: speak_up
       label: "Cùng bà con ký đơn đòi hỗ trợ"
-      when: "age >= 18"
+      when: "age >= 18 && office.rank == 0"
       outcomes:
         - weight: 2
           text: "Bạn ký tên vào lá đơn chung của xóm biển. Tiền hỗ trợ tới chậm, chẳng thấm vào đâu, nhưng bà con đỡ thấy đơn độc."
@@ -153,11 +161,12 @@
   scene: [city, night]
   title: "Mùa giãn cách"
   text: "Năm 2021, đợt dịch lớn khiến Thành phố Hồ Chí Minh siết chặt phong tỏa. Hẻm nào cũng giăng dây, chợ búa đóng cửa, nhiều nhà ngồi đếm từng lon gạo. Các nhóm tình nguyện len từng con ngõ phát đồ tiếp tế."
-  when: "year == 2021 && age >= 8"
+  when: 'year == 2021 && age >= 8 && residence == "urban"'
   weight: 1
   choices:
     - id: stay_put
       label: "Ở yên trong nhà, ăn dè từng bữa"
+      when: "wealth < 60"
       outcomes:
         - weight: 3
           text: "Bạn dè sẻn từng bữa, trông vào túi quà tiếp tế của tình nguyện viên. Qua đợt phong tỏa, người gầy rộc nhưng vẫn bình an."
@@ -166,6 +175,13 @@
           bad: true
           text: "Thu nhập đứt hẳn, tiền nhà, tiền điện nước dồn cục. Bạn phải năn nỉ xin khất nợ, lắm hôm nhịn đói qua ngày."
           effects: { money: -0.6, health: -2, happiness: -4 }
+    - id: stay_stocked
+      label: "Ở yên trong nhà, gửi tiền nhờ nhóm phát gạo cho hẻm nghèo"
+      when: "wealth >= 60"
+      outcomes:
+        - weight: 1
+          text: "Nhà bạn đủ ăn suốt mùa giãn cách. Bạn gửi tiền cho nhóm tình nguyện mua gạo, rau phát cho mấy con hẻm nghèo gần đó."
+          effects: { money: -0.2, relations: 2, happiness: -1 }
     - id: go_home
       label: "Theo đoàn người về quê khi mở đường"
       outcomes:

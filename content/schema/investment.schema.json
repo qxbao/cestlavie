@@ -49,7 +49,7 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "price": {"$ref": "#/$defs/positive"},
+        "id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "hint": {"$ref": "#/$defs/text"}, "price": {"$ref": "#/$defs/positive"},
         "real_price": {"$ref": "#/$defs/positive", "description": "Price in today's dollars, the same everywhere (traded goods)."},
         "yield": {"$ref": "#/$defs/nonnegative"}, "upkeep": {"$ref": "#/$defs/nonnegative"},
         "real_upkeep": {"$ref": "#/$defs/nonnegative", "description": "Yearly upkeep in today's dollars, with real_price."},
@@ -76,6 +76,7 @@
       "unevaluatedProperties": false,
       "properties": {
         "price": {"$ref": "#/$defs/nonnegative"}, "max_per_year": {"type": "integer", "minimum": 1},
+        "excludes": {"type": "array", "items": {"type": "string"}, "description": "spends that cannot be taken in the same year, either way round"},
         "move_to": {"type": "string", "minLength": 1},
         "confirm": {"type": "boolean", "description": "ask for a second press before the spend goes through"},
         "residence": {"enum": ["urban", "rural"], "description": "Moves the Life to town or country within its Territory."},

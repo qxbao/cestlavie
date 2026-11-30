@@ -19,7 +19,7 @@ realms:
     moves:
       - { to: homeward_terrace, kind: offer, after: 2, label: "Lên Vọng Hương Đài", text: "Một quỷ sai chỉ tay về phía đài cao: ai muốn nhìn lại quê nhà lần cuối thì được lên Vọng Hương Đài." }
       - { to: heaven, kind: offer, when: "soul.merit >= 70 && soul.karma <= 35", label: "Lên Thiên Đình", text: "Sứ giả Thiên Đình tới Thập Điện, đọc tên bạn trong danh sách những người được mời lên trời." }
-      - { to: ancestors, kind: offer, when: "soul.merit >= 40 && soul.karma <= 45", label: "Về với tổ tiên", text: "Hương khói của con cháu dẫn tới một lối nhỏ: ông bà tổ tiên đang chờ bạn ở cõi tổ tiên." }
+      - { to: ancestors, kind: offer, when: "soul.merit >= 40 && soul.karma <= 45 && remembered", label: "Về với tổ tiên", text: "Hương khói của con cháu dẫn tới một lối nhỏ: ông bà tổ tiên đang chờ bạn ở cõi tổ tiên." }
       - { to: hell_1, kind: sentence, when: "soul.karma >= 60", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
       - { to: hungry_ghosts, kind: sentence, when: "soul.karma >= 50 && soul.merit < 30", text: "Bản án đã định: bạn bị giải xuống Cõi ngạ quỷ." }
       - { to: asura, kind: sentence, when: "soul.karma >= 50 && soul.essence >= 50", text: "Bản án đã định: bạn bị giải xuống Cõi A-tu-la." }
@@ -158,6 +158,10 @@ realms:
         years: [1900, 1990]
         territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
         start: { happiness: -4 }
+      # The good births of the Ten Courts too: taking the Terrace must not cost a Soul of great merit its best Gate
+      # (2026-11-30 playtest: a Chuyển Luân Vương was offered three poor homes only).
+      - *g_scholar
+      - *g_temple
       - *g_farm
       - *g_village
       - *g_coast

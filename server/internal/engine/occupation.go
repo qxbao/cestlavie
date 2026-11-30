@@ -233,8 +233,11 @@ const (
 // search or referral that finds no offer the Life would take writes the line saying so instead.
 func (l *Life) jobOfferCard() (*Decision, []Entry) {
 	if l.Age() < adultAge || l.work.retired || l.confinement() != "" ||
-		!l.work.searching && (l.work.job != nil || l.year < l.work.nextOfferYear || l.Age() >= l.retirement(l.year).Age) {
-		return nil, nil // nobody comes offering work past the retirement age: only a search of the Life's own does
+		!l.work.searching && (l.work.job != nil || l.year < l.work.nextOfferYear || l.Age() >= l.retirement(l.year).Age ||
+			len(l.investment.businesses) > 0) {
+		// Nobody comes offering work past the retirement age, nor to the owner of a business (2026-11-30 playtest: the
+		// owner of two companies was offered net mending): only a search of the Life's own does.
+		return nil, nil
 	}
 	ev := l.c.Event(content.JobOfferID)
 	if ev == nil {

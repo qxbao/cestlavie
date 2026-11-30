@@ -188,7 +188,7 @@ occupations:
     sector: agriculture
     kind: bright
     skill: craft
-    when: 'territory startsWith "vietnam" || territory in ["china", "india"]'
+    when: 'territory startsWith "vietnam" || territory startsWith "korea" || territory in ["china", "india", "japan"]'
     ranks:
       - {id: entry, name: Người phụ cấy, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_land_first_shift, work_rice_farmer_water_turn]}
       - {id: established, name: Người làm lúa, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_land_read_the_weather, work_rice_farmer_seed_choice]}
@@ -200,7 +200,7 @@ occupations:
     sector: agriculture
     kind: bright
     skill: craft
-    when: 'territory startsWith "vietnam" || territory in ["china", "india", "russia"]'
+    when: 'territory startsWith "vietnam" || territory in ["china", "india", "russia", "korea_south", "japan"]'
     ranks:
       - {id: entry, name: Người hái chè, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_land_first_shift, work_tea_worker_first_flush]}
       - {id: established, name: Thợ sao chè, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_land_read_the_weather, work_tea_worker_damp_leaf]}
@@ -246,6 +246,9 @@ occupations:
     sector: industry
     kind: bright
     skill: craft
+    # The village forge outlives the factory only where incomes stay low (a playtest found a rich factory owner's
+    # wife turned master smith in the South Korea of 1992).
+    when: 'year < 1950 || gdp < 10' # gdp in thousand international dollars
     ranks:
       - {id: entry, name: Thợ phụ lò rèn, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_shop_first_task, work_smith_cracked_blade]}
       - {id: established, name: Thợ rèn, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_shop_flawed_batch, work_smith_overnight_order]}
@@ -458,6 +461,7 @@ occupations:
     kind: bright
     skill: combat
     when: '(sex == "male" || year >= 1940) && !facts.reeducation' # a man marked by a re-education camp is never taken into the new army
+    offer_when: 'age <= 35' # no recruit's offer at 62 (2026-11-30 playtest)
     ranks:
       - {id: entry, name: Binh nhì, income: 0.98, growth: {skills: {combat: 1}}, cards: [work_service_first_day, work_army_service_drill]}
       - {id: established, name: Hạ sĩ quan, income: 1.04, min_years: 2, growth: {skills: {combat: 1}}, cards: [military_promotion, work_service_taking_over, work_army_service_hard_order, work_army_service_w4_short_rations, work_army_service_officer_course]}
@@ -800,6 +804,7 @@ occupations:
     kind: grey
     skill: commerce
     when: 'year >= 1900'
+    offer_when: 'residence == "urban"' # tickets are scalped at city stations and cinemas
     ranks:
       - {id: entry, name: Người gom vé, income: 0.98, growth: {skills: {commerce: 1}}, cards: [work_service_first_day, work_ticket_scalper_big_event]}
       - {id: established, name: Người bán vé chợ đen, income: 1.04, min_years: 2, growth: {skills: {commerce: 1}}, cards: [work_service_taking_over, work_ticket_scalper_fake_ticket, work_ticket_scalper_w4_fake_ticket_seller]}

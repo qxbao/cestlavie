@@ -317,9 +317,13 @@ func (a *Afterlife) questCard(y *Year) bool {
 // its Territory's mortality tables, or until a last illness it had at the Life's death ends. The Figure returned
 // carries the age it has now.
 func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
+	abroad := a.death.terr != nil && a.death.terr.ID != a.death.origin
 	for _, f := range a.death.figures {
 		if !f.Alive || !slices.Contains(cr.FigureRoles, f.Role) {
 			continue
+		}
+		if abroad && f.Apart {
+			continue // the scene is where the Life died abroad; kin who stayed home are not there (2026-11-30 playtest)
 		}
 		alive := true
 		for i := 1; i <= a.year && alive; i++ {

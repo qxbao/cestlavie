@@ -28,23 +28,25 @@ roles:
         text: Bạn nhận cây đinh ba, đứng gác cổng bên cạnh Ngưu Đầu, Mã Diện.
         promote: year >= 20 && soul.merit >= 50 && soul.essence >= 35
         demote: soul.essence < 20
+      # From the collector up, a rung also needs quest lines finished (`quests`): a playtest of 2026-11-30 reached the
+      # top by waiting, merit at 100 from the 24th year.
       - id: collector
         name: Câu hồn sứ
-        text: Cầm thẻ đen, thẻ trắng của Hắc Bạch Vô Thường, bạn bắt đầu đi đón người sắp lìa đời.
+        text: Cầm thẻ đen, thẻ trắng của Hắc Bạch Vô Thường, bạn bắt đầu đi đón người sắp lìa đời. Từ bậc này, muốn lên cao hơn thì phải làm xong những việc được giao, không chỉ chờ năm tháng.
         travel: [mortal]
-        promote: year >= 34 && soul.merit >= 62 && soul.essence >= 35
+        promote: year >= 34 && soul.merit >= 62 && soul.essence >= 35 && quests >= 2
         demote: soul.essence < 25
       - id: judge
         name: Phán quan
         text: Tay cầm bút son, trước mặt là sổ sinh tử. Từ nay nét bút của bạn định đoạt nơi người ta phải đến.
         travel: [mortal]
-        promote: year >= 50 && soul.merit >= 74 && soul.essence >= 30
+        promote: year >= 50 && soul.merit >= 74 && soul.essence >= 30 && quests >= 3
         demote: soul.essence < 25
       - id: court_king
         name: Vua một điện
         text: Bạn lên ngôi vua một trong Mười điện, ngồi ngai đen giữa hàng quần thần.
         travel: [mortal]
-        promote: year >= 55 && soul.merit >= 86 && soul.essence >= 30
+        promote: year >= 55 && soul.merit >= 86 && soul.essence >= 30 && quests >= 4
         demote: soul.essence < 20
       - id: tenth_king
         name: Chuyển Luân Vương
@@ -239,6 +241,7 @@ roles:
       - id: hard_case
         name: Vụ án khó
         ranks: [judge]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: case
             status: reviewed
@@ -275,6 +278,7 @@ roles:
       - id: court_intrigue
         name: Mưu toan giữa các điện
         ranks: [court_king]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: neighbor
             status: reviewed
@@ -314,6 +318,7 @@ roles:
       - id: wheel_of_rebirth
         name: Bánh xe sáu nẻo
         ranks: [tenth_king]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: wheel
             status: reviewed
@@ -386,6 +391,7 @@ roles:
       - id: underworld_service_trade_heir
         name: Nghề cũ có người nối
         ranks: [judge]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: underworld_service_trade_call
             status: reviewed
@@ -407,6 +413,7 @@ roles:
       - id: underworld_service_wedding_ancestors
         name: Lễ gia tiên ngày cưới
         ranks: [court_king, tenth_king]
+        when: 'realm != "homeward_terrace"' # its rank's scenes are at court, not on the Terrace (2026-11-30 playtest)
         steps:
           - id: underworld_service_wedding_invite
             status: reviewed
@@ -501,7 +508,7 @@ roles:
         title: Chủ nợ trước cổng
         text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trước cổng một ngôi nhà, một ông chủ nợ già đứng đợi, tay cầm tờ giấy nhàu ghi con số mà gia chủ có vẻ chẳng bao giờ trả nổi."
         figure_roles: [child, spouse, sibling, friend]
-        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng trước ông chủ nợ già, hai tay run run đếm từng đồng để trả món nợ mà bạn để lại lúc ra đi."
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng trước ông chủ nợ già, hai tay run run đếm từng đồng để trả một món nợ của gia đình."
         refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
         choices:
           - { id: "soften", label: "Thổi một cơn gió nhẹ, mong ông chủ nợ động lòng", text: "Ông hạ tờ giấy xuống, thở dài rồi bảo cứ trả dần cũng được.", effects: { merit: 2, karma: -1 } }
