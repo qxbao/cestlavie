@@ -24,6 +24,10 @@ An Afterlife Pursuit did three unrelated things: it changed the Cosmology stats 
 - Every Realm of every Cosmology is rewritten (moves, rebirth, abide, grades on Gate options), and the balance gates (Afterlife reach, pacing) are retuned in content.
 - An Afterlife can no longer end in its first year by choice: the earliest rebirth is `after` years, so a Soul spends at least a few years in its Realm.
 - The golden replay moves.
+- Kept on purpose (user decision, 2026-11-30): in the Ten Courts, a Soul that keeps arguing with the judges
+  (`courts_argue`, karma and essence up each year) meets the Asura Sentence (karma >= 50, essence >= 50) before the
+  first hell's (karma >= 60). The Asura realm is the realm of the wrathful and contentious, so the argument is what
+  sends it there; a Soul judged with karma >= 60 still goes to the hells, whose Sentence is listed first.
 
 ## Considered options
 

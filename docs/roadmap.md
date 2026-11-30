@@ -46,7 +46,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 **Tech debt** (noted 2026-11-30, gathered from every "open" line on this page; each item is one commit, small ones in-session; worked in this order)
 1. ✅ (ADR 0024) Answers are logged as `<choice>@<card>`; a replay stops at an answer whose card changed, so a moved Soul is cut there; older logs are annotated on the content they play when listed or opened.
 2. ✅ A Figure in its last illness is marked "ốm nặng" on the "Quan hệ" card (proto `Figure.ill`, deviation row 56) and still dies in the year the illness set after the Life's death (lineage and crossings); `make content-coverage` already counted the `kin.ill` cards (the `kin` row: "ill 10").
-3. The Ten Courts Sentences catch arguing Souls in the Asura realm before the hells (Afterlife reform phase 1).
+3. ✅ Kept on purpose (user decision 2026-11-30, ADR 0022 Consequences): the Ten Courts send a Soul that keeps arguing with the judges to the Asura realm before the hells.
 4. Kin work (ADR 0023): a cohabiting partner does not share the purse; Figures draw only bright Occupations.
 5. Business: `business_offer` is a lottery and does not offer a closed owner's own trade again; no year-end money line (income against the change in net worth).
 6. A foreigner living in India or Vietnam draws history cards written for that Territory's own people (ADR 0007; `docs/content-plan.md`).
