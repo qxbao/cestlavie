@@ -17,7 +17,7 @@ function Portrait({ frame, alt, stamp }: { frame: IndexedFrame; alt: string; sta
     <div className="relative shrink-0">
       <div className="overflow-hidden rounded-xl bg-surface ring-1 ring-line">
         {/* 48 px frame at a whole 2x, so the pixels stay square. */}
-        <canvas ref={canvas} width={48} height={48} className="pixel-image w-24" role="img" aria-label={alt} />
+        <canvas ref={canvas} width={96} height={96} className="pixel-image w-24" role="img" aria-label={alt} />
       </div>
       {stamp}
     </div>

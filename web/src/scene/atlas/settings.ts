@@ -553,6 +553,10 @@ function westernStreet(p: Paint, s: Place) {
 
 function stall(p: Paint, x: number, y: number, s: Place, seed: number, greens = false) {
   const goods: Material[] = greens ? ["leaf2", "leaf"] : ["red", "gold", "leaf2", "pink", "thatch"];
+  // The seller sits behind the counter: only the head and shoulders rise above it, under the awning.
+  p.floor = y - 11;
+  mortal(p, x - 4, y + 14, { age: 40, sex: hash(seed + 1) < 0.6 ? "female" : "male", costume: s.lettering ? (s.modern ? "viet_modern" : "viet_old") : undefined, face: 1 });
+  p.floor = Infinity;
   if (s.modern) {
     p.line(x, y - 30, x, y, "silver", 1);
     p.ell(x, y - 30, 18, 6, hash(seed) < 0.5 ? "red" : "blue", "sph", "top");
@@ -571,7 +575,6 @@ function stall(p: Paint, x: number, y: number, s: Place, seed: number, greens = 
     const good = goods[Math.floor(hash(seed * 7 + k) * goods.length)]!;
     for (let j = 0; j < 5; j++) p.ell(bx - 3 + j * 1.5, y - 6 - (j % 2), 1.4, 1.4, good, "sph");
   }
-  p.with({ layer: Layer.back }, () => mortal(p, x - 4, y - 12, { age: 40, sex: hash(seed + 1) < 0.6 ? "female" : "male", costume: s.lettering ? (s.modern ? "viet_modern" : "viet_old") : undefined, face: 1 }));
 }
 
 function market(p: Paint, s: Place) {

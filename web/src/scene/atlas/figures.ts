@@ -1,4 +1,5 @@
 import { Layer, type Material, type Paint } from "../paint";
+import { realPerson } from "./people";
 import { lookup } from "./pixels";
 
 /** People, Souls and animals for the sơn mài diorama, drawn from shapes so they scale with age and stand in any scene. */
@@ -26,10 +27,17 @@ export interface Person extends Garb {
   /** Arm pose: raised (holding a kite string), forward (on handlebars), or holding an umbrella. */
   arm?: "up" | "forward";
   umbrella?: { material: Material; radius: number; offset: number };
+  /** Narrower shoulders and waist (drawn for women). */
+  slim?: boolean;
 }
-export interface Body { hcy: number; hr: number; top: number; hip: number; leftHand: number; rightHand: number; width: number }
+export interface Body {
+  hcy: number; hr: number; top: number; hip: number; leftHand: number; rightHand: number; width: number;
+  /** Where the hands are, when the figure is drawn with hands. */
+  hands?: { left: readonly [number, number]; right: readonly [number, number] };
+}
 
 export function person(p: Paint, x: number, feet: number, o: Person): Body {
+  if (!o.ghost) return realPerson(p, x, feet, o, hat);
   const { h } = o;
   const f = o.face ?? 1;
   const skin = o.skin ?? "skin";
@@ -118,7 +126,7 @@ export function person(p: Paint, x: number, feet: number, o: Person): Body {
   return { hcy, hr, top, hip, leftHand: left, rightHand: right, width: sw };
 }
 
-function hat(p: Paint, kind: Hat, x: number, hcy: number, hr: number, h: number, f: number) {
+export function hat(p: Paint, kind: Hat, x: number, hcy: number, hr: number, h: number, f: number) {
   const crown = hcy - hr;
   switch (kind) {
     case "non": {
@@ -270,6 +278,7 @@ export function mortal(p: Paint, x: number, feet: number, figure: { age: number;
   const top = young ? lookup(childTops, figure.costume) ?? garb.top : garb.top;
   return person(p, x, feet, {
     ...garb, top, h: heights[band] + (figure.sex === "female" && band !== "child" ? -2 : 0), face: figure.face,
+    slim: figure.sex === "female" && band !== "child",
     skirt: band === "child" ? undefined : garb.skirt,
     hat: young ? undefined : garb.hat, long: band === "child" ? false : garb.long, drape: young ? undefined : garb.drape,
     hairColour: band === "elder" ? "silver" : "hair", ...extra,
@@ -474,10 +483,19 @@ export function workGarb(outfit: string, era?: string, costume?: string): Partia
 export function carry(p: Paint, x: number, body: Body, outfit: string | undefined, t: number) {
   const { top, hip, leftHand, rightHand, hcy, hr } = body;
   switch (outfit) {
-    case "farmer":
+    case "farmer": {
+      if (body.hands) {
+        // the hoe rests on the near shoulder, the hand on its handle
+        const [hx, hy] = body.hands.left;
+        p.line(hx + 2, hy + 6, hx - 7, top - 13, "wood", 1);
+        p.poly([[hx - 11, top - 16], [hx - 6, top - 14], [hx - 6.5, top - 12.5], [hx - 11.5, top - 14]], "silver", "box");
+        p.ell(hx, hy, 1.1, 1.4, "skin", 1);
+        return;
+      }
       p.line(leftHand, top + 6, leftHand - 6, top - 12, "wood", 1);
       p.rect(leftHand - 10, top - 14, 6, 3, "silver", "box");
       return;
+    }
     case "trader": {
       const y = top + 1;
       p.line(x - 18, y + 1, x + 18, y - 1, "wood", 2);
@@ -529,10 +547,11 @@ export function carry(p: Paint, x: number, body: Body, outfit: string | undefine
 
 /** A child's kite on a string from its raised hand, flown in the sky above the scene. */
 export function kite(p: Paint, body: Body, t: number) {
+  const [hx, hy] = body.hands?.right ?? [body.rightHand + 4, body.top - 7];
   const kx = body.rightHand + 46 + Math.sin(t * 0.8) * 5;
   const ky = 62 + Math.sin(t * 1.3) * 3;
   p.with({ layer: Layer.weather }, () => {
-    p.with({ density: 0.8, noEdge: true }, () => p.line(body.rightHand + 4, body.top - 7, kx, ky + 5, "cloth3", 0));
+    p.with({ density: 0.8, noEdge: true }, () => p.line(hx, hy, kx, ky + 5, "cloth3", 0));
     p.poly([[kx, ky - 6], [kx + 5, ky], [kx, ky + 6], [kx - 5, ky]], "red", "cyl");
     p.line(kx, ky - 6, kx, ky + 6, "gold", 1);
     p.line(kx - 5, ky, kx + 5, ky, "gold", 1);

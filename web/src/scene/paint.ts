@@ -43,6 +43,10 @@ export interface Light { x: number; y: number; r: number; material: Material; k:
 
 type ToneAt = (x: number, y: number) => Tone;
 
+/** Device pixels per scene pixel. The atlas draws in the 320×180 scene grid; shapes are rasterised on the finer
+ *  device grid, so curves and diagonals are smoother, and `fine` reaches single device pixels for detail. */
+export const S = 2;
+
 export class Paint {
   readonly layers: Int16Array[];
   /** Cast shadows on the ground, darkened before the actors are laid. */
@@ -52,20 +56,38 @@ export class Paint {
   /** Below 1, shapes are painted through the ordered dither: mist, smoke, a translucent Soul. */
   density = 1;
   noEdge = false;
+  /** Rows at or below this scene y take no paint: a figure seen behind a counter. */
+  floor = Infinity;
+  readonly width: number;
+  readonly height: number;
 
-  /** A scene is 320×180; a portrait paints the same figures on a smaller board. */
-  constructor(readonly width = W, readonly height = H) {
-    this.layers = Array.from({ length: layerCount }, () => new Int16Array(width * height));
-    this.shadows = new Uint8Array(width * height);
+  /** A scene is 320×180 scene pixels (640×360 device pixels); a portrait paints the same figures on a smaller board. */
+  constructor(width = W, height = H, readonly scale = S) {
+    this.width = width * scale;
+    this.height = height * scale;
+    this.layers = Array.from({ length: layerCount }, () => new Int16Array(this.width * this.height));
+    this.shadows = new Uint8Array(this.width * this.height);
   }
 
-  dot(x: number, y: number, material: Material, tone: Tone) {
-    x = Math.floor(x);
-    y = Math.floor(y);
-    if (x < 0 || y < 0 || x >= this.width || y >= this.height) return;
+  /** One device pixel. */
+  set(x: number, y: number, material: Material, tone: Tone) {
+    if (x < 0 || y < 0 || x >= this.width || y >= this.height || y >= this.floor * this.scale) return;
     if (this.density < 1 && bayer(x, y) >= this.density) return;
     const flags = this.noEdge || this.density < 1 ? NO_EDGE : 0;
     this.layers[this.layer]![y * this.width + x] = (index[material] * 4 + tone + 1) | flags;
+  }
+
+  /** A scene pixel: an S×S block. */
+  dot(x: number, y: number, material: Material, tone: Tone) {
+    const s = this.scale;
+    const bx = Math.floor(x) * s;
+    const by = Math.floor(y) * s;
+    for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) this.set(bx + i, by + j, material, tone);
+  }
+
+  /** The device pixel under a scene-grid point (fractions reach the half pixels). */
+  fine(x: number, y: number, material: Material, tone: Tone) {
+    this.set(Math.floor(x * this.scale), Math.floor(y * this.scale), material, tone);
   }
 
   /** Paint `draw` on another layer, density or edge setting, then restore the current ones. */
@@ -78,15 +100,17 @@ export class Paint {
     Object.assign(this, { layer, density, noEdge });
   }
 
+  /** The tone rule over a box in device pixels. */
   private toneAt(spec: ToneSpec, x0: number, y0: number, w: number, h: number): ToneAt {
     if (typeof spec === "number") return () => spec;
+    const s = this.scale;
     if (spec === "cyl") {
       return (x, y) => {
         const u = (x - x0) / Math.max(1, w - 1) + (bayer(x, y) - 0.5) * 0.18;
         return u < 0.24 ? 2 : u > 0.7 ? 0 : 1;
       };
     }
-    if (spec === "box") return (x, y) => (y === y0 ? 2 : x === x0 + w - 1 || y === y0 + h - 1 ? 0 : 1);
+    if (spec === "box") return (x, y) => (y < y0 + s ? 2 : x >= x0 + w - s || y >= y0 + h - s ? 0 : 1);
     const cx = x0 + w / 2;
     const cy = y0 + h / 2;
     return (x, y) => {
@@ -97,15 +121,32 @@ export class Paint {
   }
 
   rect(x: number, y: number, w: number, h: number, material: Material, tone: ToneSpec = 1) {
-    x = Math.floor(x);
-    y = Math.floor(y);
-    w = Math.round(w);
-    h = Math.round(h);
+    const s = this.scale;
+    x = Math.floor(x) * s;
+    y = Math.floor(y) * s;
+    w = Math.round(w) * s;
+    h = Math.round(h) * s;
+    if (typeof tone === "number" && this.density >= 1) {
+      // A flat fill: write the rows straight into the layer.
+      const x0 = Math.max(0, x);
+      const x1 = Math.min(this.width, x + w);
+      const y1 = Math.min(this.height, y + h, this.floor * s);
+      if (x1 <= x0) return;
+      const code = (index[material] * 4 + tone + 1) | (this.noEdge ? NO_EDGE : 0);
+      const layer = this.layers[this.layer]!;
+      for (let j = Math.max(0, y); j < y1; j++) layer.fill(code, j * this.width + x0, j * this.width + x1);
+      return;
+    }
     const at = this.toneAt(tone, x, y, w, h);
-    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.dot(i, j, material, at(i, j));
+    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.set(i, j, material, at(i, j));
   }
 
+  /** A polygon in scene coordinates, filled on the device grid. */
   poly(points: readonly (readonly [number, number])[], material: Material, tone: ToneSpec = 1) {
+    this.polyDevice(points.map(([x, y]) => [x * this.scale, y * this.scale] as const), material, tone);
+  }
+
+  private polyDevice(points: readonly (readonly [number, number])[], material: Material, tone: ToneSpec) {
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     for (const [x, y] of points) {
       x0 = Math.min(x0, x);
@@ -123,13 +164,18 @@ export class Paint {
       });
       xs.sort((a, b) => a - b);
       for (let k = 0; k + 1 < xs.length; k += 2) {
-        for (let x = Math.round(xs[k]!); x < Math.round(xs[k + 1]!); x++) this.dot(x, y, material, at(x, y));
+        for (let x = Math.round(xs[k]!); x < Math.round(xs[k + 1]!); x++) this.set(x, y, material, at(x, y));
       }
     }
   }
 
   /** An ellipse; `part` keeps only its upper or lower half. */
   ell(cx: number, cy: number, rx: number, ry: number, material: Material, tone: ToneSpec = 1, part?: "top" | "bottom") {
+    const s = this.scale;
+    cx *= s;
+    cy *= s;
+    rx *= s;
+    ry *= s;
     const x0 = Math.floor(cx - rx);
     const y0 = Math.floor(cy - ry);
     const at = tone === "sph" ? undefined : this.toneAt(tone, x0, y0, Math.ceil(rx * 2), Math.ceil(ry * 2));
@@ -144,25 +190,43 @@ export class Paint {
           const v = nx * 0.55 + ny * 0.75 + (bayer(x, y) - 0.5) * 0.3;
           t = v < -0.4 ? 2 : v > 0.38 ? 0 : 1;
         }
-        this.dot(x, y, material, t);
+        this.set(x, y, material, t);
       }
     }
   }
 
   ring(cx: number, cy: number, r: number, material: Material, tone: Tone, from = 0, to = Math.PI * 2) {
-    const steps = Math.max(4, Math.ceil(r * 8));
+    const steps = Math.max(4, Math.ceil(r * 8 * this.scale));
     for (let i = 0; i <= steps; i++) {
       const a = from + ((to - from) * i) / steps;
       this.dot(cx + Math.cos(a) * r, cy + Math.sin(a) * r, material, tone);
     }
   }
 
+  /** A line one scene pixel thick, stepped on the device grid. */
   line(x0: number, y0: number, x1: number, y1: number, material: Material, tone: Tone = 1) {
-    const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
-    for (let i = 0; i <= steps; i++) this.dot(x0 + ((x1 - x0) * i) / steps, y0 + ((y1 - y0) * i) / steps, material, tone);
+    const s = this.scale;
+    const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * s));
+    for (let i = 0; i <= steps; i++) {
+      const x = Math.floor((x0 + ((x1 - x0) * i) / steps) * s);
+      const y = Math.floor((y0 + ((y1 - y0) * i) / steps) * s);
+      for (let j = 0; j < s; j++) for (let k = 0; k < s; k++) this.set(x + k, y + j, material, tone);
+    }
+  }
+
+  /** A line one device pixel thick, in scene coordinates. */
+  hair(x0: number, y0: number, x1: number, y1: number, material: Material, tone: Tone = 1) {
+    const s = this.scale;
+    const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * s));
+    for (let i = 0; i <= steps; i++) this.fine(x0 + ((x1 - x0) * i) / steps, y0 + ((y1 - y0) * i) / steps, material, tone);
   }
 
   shadow(cx: number, cy: number, rx: number, ry: number) {
+    const s = this.scale;
+    cx *= s;
+    cy *= s;
+    rx *= s;
+    ry *= s;
     for (let y = Math.floor(cy - ry); y <= cy + ry; y++) {
       for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
         const nx = (x + 0.5 - cx) / rx;
@@ -174,6 +238,7 @@ export class Paint {
 
   /** A light source: the finish adds its glow, in the light tone of `material`. */
   light(x: number, y: number, r: number, material: Material, k = 1) {
-    this.lights.push({ x, y, r, material, k });
+    const s = this.scale;
+    this.lights.push({ x: x * s, y: y * s, r: r * s, material, k });
   }
 }

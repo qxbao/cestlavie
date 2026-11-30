@@ -1,5 +1,5 @@
 import type { Rgba } from "./atlas/pixels";
-import { bayer, H, hash, Layer, layerCount, materialIndex, materials, NO_EDGE, W, type Material, type Paint } from "./paint";
+import { bayer, hash, Layer, layerCount, materialIndex, materials, NO_EDGE, type Material, type Paint } from "./paint";
 import type { IndexedFrame } from "./raster";
 
 /** The sơn mài finish: it turns a Paint of materials into a coloured, palette-indexed frame. The ground is a lacquer
@@ -84,25 +84,38 @@ function crack(x: number, y: number): boolean {
   return ((x + shift) % 5 === 0 && hash(cell * 3 + row * 11) < 0.75)
     || ((y + (hash(cell * 13 + row * 29) < 0.5 ? 0 : 1)) % 4 === 0 && hash(cell * 17 + row * 5) < 0.6);
 }
-/** The fixed textures of the panel, computed once: eggshell cracks, polishing streaks and where flakes lie. */
-const cracks = Uint8Array.from({ length: W * H }, (_, i) => (crack(i % W, (i / W) | 0) ? 1 : 0));
-const streaks = Uint8Array.from({ length: W * H }, (_, i) => {
-  const x = i % W;
-  const y = (i / W) | 0;
-  return hash(Math.floor(y / 3) * 7 + 11) > 0.82 && bayer(x, y) < 0.18 ? 1 : 0;
-});
-const flakes = Uint8Array.from({ length: W * H }, (_, i) => ((i / W | 0) < 106 && hash((i % W) * 313 + ((i / W) | 0) * 71) < 0.005 ? 1 : 0));
-const vignettes = new Map<number, Float32Array>();
-function vignette(strength: number): Float32Array {
-  let v = vignettes.get(strength);
+/** The fixed textures of the panel for a board size, computed once: eggshell cracks, polishing streaks, where
+ *  flakes lie and the vignettes. */
+interface Panel { cracks: Uint8Array; streaks: Uint8Array; flakes: Uint8Array; vignettes: Map<number, Float32Array> }
+const panels = new Map<string, Panel>();
+function panel(W: number, H: number, s: number): Panel {
+  const key = `${W}x${H}`;
+  let p = panels.get(key);
+  if (!p) {
+    p = {
+      cracks: Uint8Array.from({ length: W * H }, (_, i) => (crack(i % W, (i / W) | 0) ? 1 : 0)),
+      streaks: Uint8Array.from({ length: W * H }, (_, i) => {
+        const x = i % W;
+        const y = (i / W) | 0;
+        return hash(Math.floor(y / 3) * 7 + 11) > 0.82 && bayer(x, y) < 0.18 ? 1 : 0;
+      }),
+      flakes: Uint8Array.from({ length: W * H }, (_, i) => ((i / W | 0) < 106 * s && hash((i % W) * 313 + ((i / W) | 0) * 71) < 0.005 / s ? 1 : 0)),
+      vignettes: new Map(),
+    };
+    panels.set(key, p);
+  }
+  return p;
+}
+function vignette(p: Panel, W: number, H: number, strength: number): Float32Array {
+  let v = p.vignettes.get(strength);
   if (!v) {
     v = new Float32Array(W * H);
     for (let i = 0; i < W * H; i++) {
-      const dx = ((i % W) - 160) / 160;
-      const dy = (((i / W) | 0) - 90) / 90;
+      const dx = ((i % W) - W / 2) / (W / 2);
+      const dy = (((i / W) | 0) - H / 2) / (H / 2);
       v[i] = 1 - Math.max(0, Math.floor(strength * (dx * dx * 0.7 + dy * dy * 0.5) * 8 + bayer(i % W, (i / W) | 0)) / 8);
     }
-    vignettes.set(strength, v);
+    p.vignettes.set(strength, v);
   }
   return v;
 }
@@ -110,6 +123,8 @@ function vignette(strength: number): Float32Array {
 /** Lay the paint layers on the lacquer ground under `scene` and index the colours. `t` (seconds) moves the sheen
  *  of the pearl and the glints of the flakes; t = 0 is the still frame. */
 export function finish(paint: Paint, scene: Look, t = 0): IndexedFrame {
+  const { width: W, height: H, scale: S } = paint;
+  const { cracks, streaks, flakes } = panel(W, H, S);
   const sky = scene.sky.map(hex);
   const [fr, fg, fb] = sky[sky.length - 1]!;
   const rim = hex(scene.rim);
@@ -130,7 +145,7 @@ export function finish(paint: Paint, scene: Look, t = 0): IndexedFrame {
   // Light from lamps and fire, added to everything below the weather.
   const glowing = new Float32Array(W * H * 3);
   glow(glowing, paint, lit);
-  const shade = vignette(scene.vignette);
+  const shade = vignette(panel(W, H, S), W, H, scene.vignette);
   const rgb = new Float32Array(W * H * 3);
   const pearl = materialIndex("pearl");
   const mask = NO_EDGE - 1;
@@ -151,7 +166,7 @@ export function finish(paint: Paint, scene: Look, t = 0): IndexedFrame {
     while (l >= 0 && !layers[l]![i]) l--;
     let r: number, g: number, b: number;
     if (l < 0) {
-      const p = Math.min(1, y / 112) * (bands.length - 1);
+      const p = Math.min(1, y / (112 * S)) * (bands.length - 1);
       const band = Math.min(bands.length - 2, Math.floor(p));
       let c = bayer(x, y) < p - band ? sky[band + 1]! : sky[band]!;
       if (streaks[i]) c = mix(c, [255, 240, 210], 0.06);
@@ -176,13 +191,16 @@ export function finish(paint: Paint, scene: Look, t = 0): IndexedFrame {
         g = lit[code * 3 + 1]!;
         b = lit[code * 3 + 2]!;
         if (l >= Layer.far && l <= Layer.actors && !(v & NO_EDGE) && !glowingAt[m] && i >= W) {
-          const above = layer[i - W]!;
-          if (!(above & mask)) {
+          // How far the paint runs up before it ends: the first scene pixel is gold, the second half gold.
+          let d = 1;
+          while (d <= 2 * S && i >= d * W && layer[i - d * W]! & mask) d++;
+          const open = d <= 2 * S && i >= d * W && !(layer[i - d * W]! & NO_EDGE);
+          if (open && d <= (l === Layer.actors ? 1 : S)) {
             r = rim[0];
             g = rim[1];
             b = rim[2];
           }
-          else if (l >= Layer.back && i >= 2 * W && !(layer[i - 2 * W]! & mask) && !(above & NO_EDGE)) {
+          else if (open && l >= Layer.back) {
             r += (rim[0] - r) * 0.35;
             g += (rim[1] - g) * 0.35;
             b += (rim[2] - b) * 0.35;
@@ -217,7 +235,7 @@ export function finish(paint: Paint, scene: Look, t = 0): IndexedFrame {
     rgb[i * 3 + 1] = g * k;
     rgb[i * 3 + 2] = b * k;
   }
-  return indexed(rgb);
+  return indexed(rgb, W, H);
 }
 
 /** A figure on a transparent board (the portraits): its materials under `light`, the rim metal on its top edges,
@@ -274,6 +292,7 @@ export function finishFigure(paint: Paint, light: readonly [number, number, numb
 
 /** Each light adds its colour in stepped, dithered rings, so the glow stays on the pixel grid. */
 function glow(rgb: Float32Array, paint: Paint, lit: Float32Array) {
+  const { width: W, height: H } = paint;
   for (const { x: lx, y: ly, r, material, k } of paint.lights) {
     const o3 = (materialIndex(material) * 4 + 3) * 3;
     const cr = lit[o3]! * 0.55;
@@ -298,22 +317,30 @@ function glow(rgb: Float32Array, paint: Paint, lit: Float32Array) {
   }
 }
 
-function indexed(rgb: Float32Array): IndexedFrame {
+function indexed(rgb: Float32Array, W: number, H: number): IndexedFrame {
   const palette: Rgba[] = [[0, 0, 0, 0]];
   const seen = new Map<number, number>();
   const pixels = new Uint16Array(W * H);
+  let lastKey = -1;
+  let lastAt = 0;
+  const byte = (v: number) => (v <= 0 ? 0 : v >= 255 ? 255 : (v + 0.5) | 0);
   for (let i = 0; i < W * H; i++) {
-    const r = Math.max(0, Math.min(255, Math.round(rgb[i * 3]!)));
-    const g = Math.max(0, Math.min(255, Math.round(rgb[i * 3 + 1]!)));
-    const b = Math.max(0, Math.min(255, Math.round(rgb[i * 3 + 2]!)));
+    const r = byte(rgb[i * 3]!);
+    const g = byte(rgb[i * 3 + 1]!);
+    const b = byte(rgb[i * 3 + 2]!);
     const key = (r << 16) | (g << 8) | b;
-    let at = seen.get(key);
-    if (at === undefined) {
-      at = palette.length;
-      seen.set(key, at);
-      palette.push([r, g, b, 255]);
+    // Neighbours usually share a colour: skip the map for a run.
+    if (key !== lastKey) {
+      let at = seen.get(key);
+      if (at === undefined) {
+        at = palette.length;
+        seen.set(key, at);
+        palette.push([r, g, b, 255]);
+      }
+      lastKey = key;
+      lastAt = at;
     }
-    pixels[i] = at;
+    pixels[i] = lastAt;
   }
   return { width: W, height: H, pixels, palette };
 }

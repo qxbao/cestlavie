@@ -30,5 +30,5 @@ export function SceneLayer({ picture, live }: { picture: ScenePicture; live: boo
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [live, picture]);
-  return <canvas ref={canvas} width={320} height={180} className="pixel-image" aria-hidden="true" />;
+  return <canvas ref={canvas} width={640} height={360} className="pixel-image" aria-hidden="true" />;
 }

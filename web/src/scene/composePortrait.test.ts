@@ -25,7 +25,7 @@ test("an employed Life wears the era's work outfit in Territory colours", () => 
 test("portraits preserve the Life's appearance and the Soul's Role, rank and light", () => {
   const life = { kind: "life", age: 36, sex: "female", costume: "viet_old" } as const;
   const portrait = composePortrait(life);
-  expect([portrait.width, portrait.height, portrait.pixels.length]).toEqual([48, 48, 2304]);
+  expect([portrait.width, portrait.height, portrait.pixels.length]).toEqual([96, 96, 9216]);
   expect(portrait.pixels.some((pixel) => pixel !== 0)).toBe(true);
   const changed = (left: IndexedFrame, right: IndexedFrame) => colours(left) !== colours(right);
   for (const age of [3, 15, 72]) {

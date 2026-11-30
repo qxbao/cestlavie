@@ -15,7 +15,7 @@ function PixelPortrait({ frame, alt, className }: { frame: IndexedFrame; alt?: s
   useLayoutEffect(() => {
     if (canvas.current) blit(canvas.current, frame);
   }, [frame]);
-  return <canvas ref={canvas} width={48} height={48} className={`pixel-image ${className}`}
+  return <canvas ref={canvas} width={96} height={96} className={`pixel-image ${className}`}
     role={alt ? "img" : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} />;
 }
 
