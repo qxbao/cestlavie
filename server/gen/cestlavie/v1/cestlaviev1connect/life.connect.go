@@ -78,6 +78,11 @@ const (
 	LifeServiceGetCycleMapProcedure = "/cestlavie.v1.LifeService/GetCycleMap"
 	// LifeServiceGetDailyLotProcedure is the fully-qualified name of the LifeService's GetDailyLot RPC.
 	LifeServiceGetDailyLotProcedure = "/cestlavie.v1.LifeService/GetDailyLot"
+	// LifeServiceGetTurningPointsProcedure is the fully-qualified name of the LifeService's
+	// GetTurningPoints RPC.
+	LifeServiceGetTurningPointsProcedure = "/cestlavie.v1.LifeService/GetTurningPoints"
+	// LifeServiceBranchSoulProcedure is the fully-qualified name of the LifeService's BranchSoul RPC.
+	LifeServiceBranchSoulProcedure = "/cestlavie.v1.LifeService/BranchSoul"
 )
 
 // LifeServiceClient is a client for the cestlavie.v1.LifeService service.
@@ -121,6 +126,10 @@ type LifeServiceClient interface {
 	GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error)
 	// GetDailyLot previews today's Fate Lot (UTC day): the birth every player who draws it gets. Public: no account.
 	GetDailyLot(context.Context, *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error)
+	// "What if": the three answers of the Life in progress (or just ended) that moved it most, each with the card's
+	// other choices; BranchSoul replays the Soul up to one of them, answers it otherwise and saves that as a new Soul.
+	GetTurningPoints(context.Context, *connect.Request[v1.GetTurningPointsRequest]) (*connect.Response[v1.GetTurningPointsResponse], error)
+	BranchSoul(context.Context, *connect.Request[v1.BranchSoulRequest]) (*connect.Response[v1.StartLifeResponse], error)
 }
 
 // NewLifeServiceClient constructs a client for the cestlavie.v1.LifeService service. By default, it
@@ -248,6 +257,18 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("GetDailyLot")),
 			connect.WithClientOptions(opts...),
 		),
+		getTurningPoints: connect.NewClient[v1.GetTurningPointsRequest, v1.GetTurningPointsResponse](
+			httpClient,
+			baseURL+LifeServiceGetTurningPointsProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetTurningPoints")),
+			connect.WithClientOptions(opts...),
+		),
+		branchSoul: connect.NewClient[v1.BranchSoulRequest, v1.StartLifeResponse](
+			httpClient,
+			baseURL+LifeServiceBranchSoulProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("BranchSoul")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -272,6 +293,8 @@ type lifeServiceClient struct {
 	getImprintBook   *connect.Client[v1.GetImprintBookRequest, v1.GetImprintBookResponse]
 	getCycleMap      *connect.Client[v1.GetCycleMapRequest, v1.GetCycleMapResponse]
 	getDailyLot      *connect.Client[v1.GetDailyLotRequest, v1.GetDailyLotResponse]
+	getTurningPoints *connect.Client[v1.GetTurningPointsRequest, v1.GetTurningPointsResponse]
+	branchSoul       *connect.Client[v1.BranchSoulRequest, v1.StartLifeResponse]
 }
 
 // CreateGuestSoul calls cestlavie.v1.LifeService.CreateGuestSoul.
@@ -369,6 +392,16 @@ func (c *lifeServiceClient) GetDailyLot(ctx context.Context, req *connect.Reques
 	return c.getDailyLot.CallUnary(ctx, req)
 }
 
+// GetTurningPoints calls cestlavie.v1.LifeService.GetTurningPoints.
+func (c *lifeServiceClient) GetTurningPoints(ctx context.Context, req *connect.Request[v1.GetTurningPointsRequest]) (*connect.Response[v1.GetTurningPointsResponse], error) {
+	return c.getTurningPoints.CallUnary(ctx, req)
+}
+
+// BranchSoul calls cestlavie.v1.LifeService.BranchSoul.
+func (c *lifeServiceClient) BranchSoul(ctx context.Context, req *connect.Request[v1.BranchSoulRequest]) (*connect.Response[v1.StartLifeResponse], error) {
+	return c.branchSoul.CallUnary(ctx, req)
+}
+
 // LifeServiceHandler is an implementation of the cestlavie.v1.LifeService service.
 type LifeServiceHandler interface {
 	CreateGuestSoul(context.Context, *connect.Request[v1.CreateGuestSoulRequest]) (*connect.Response[v1.CreateGuestSoulResponse], error)
@@ -410,6 +443,10 @@ type LifeServiceHandler interface {
 	GetCycleMap(context.Context, *connect.Request[v1.GetCycleMapRequest]) (*connect.Response[v1.GetCycleMapResponse], error)
 	// GetDailyLot previews today's Fate Lot (UTC day): the birth every player who draws it gets. Public: no account.
 	GetDailyLot(context.Context, *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error)
+	// "What if": the three answers of the Life in progress (or just ended) that moved it most, each with the card's
+	// other choices; BranchSoul replays the Soul up to one of them, answers it otherwise and saves that as a new Soul.
+	GetTurningPoints(context.Context, *connect.Request[v1.GetTurningPointsRequest]) (*connect.Response[v1.GetTurningPointsResponse], error)
+	BranchSoul(context.Context, *connect.Request[v1.BranchSoulRequest]) (*connect.Response[v1.StartLifeResponse], error)
 }
 
 // NewLifeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -533,6 +570,18 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("GetDailyLot")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceGetTurningPointsHandler := connect.NewUnaryHandler(
+		LifeServiceGetTurningPointsProcedure,
+		svc.GetTurningPoints,
+		connect.WithSchema(lifeServiceMethods.ByName("GetTurningPoints")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceBranchSoulHandler := connect.NewUnaryHandler(
+		LifeServiceBranchSoulProcedure,
+		svc.BranchSoul,
+		connect.WithSchema(lifeServiceMethods.ByName("BranchSoul")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cestlavie.v1.LifeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case LifeServiceCreateGuestSoulProcedure:
@@ -573,6 +622,10 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceGetCycleMapHandler.ServeHTTP(w, r)
 		case LifeServiceGetDailyLotProcedure:
 			lifeServiceGetDailyLotHandler.ServeHTTP(w, r)
+		case LifeServiceGetTurningPointsProcedure:
+			lifeServiceGetTurningPointsHandler.ServeHTTP(w, r)
+		case LifeServiceBranchSoulProcedure:
+			lifeServiceBranchSoulHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -656,4 +709,12 @@ func (UnimplementedLifeServiceHandler) GetCycleMap(context.Context, *connect.Req
 
 func (UnimplementedLifeServiceHandler) GetDailyLot(context.Context, *connect.Request[v1.GetDailyLotRequest]) (*connect.Response[v1.GetDailyLotResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetDailyLot is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetTurningPoints(context.Context, *connect.Request[v1.GetTurningPointsRequest]) (*connect.Response[v1.GetTurningPointsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetTurningPoints is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) BranchSoul(context.Context, *connect.Request[v1.BranchSoulRequest]) (*connect.Response[v1.StartLifeResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.BranchSoul is not implemented"))
 }

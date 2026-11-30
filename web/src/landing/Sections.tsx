@@ -44,7 +44,7 @@ export function ContinueCards({ souls, busy, max, onResume, onRemove, onRestart 
               <PixelPortrait frame={wanderer} className="soul-portrait" />
               <div className="soul-text">
                 <p id={`soul-${soul.lifeId}`} className="soul-name">
-                  {name}{soul.outdated && <span className="soul-flag">{t.outdated}</span>}
+                  {name}{soul.outdated && <span className="soul-flag">{t.outdated}</span>}{soul.branch && <span className="soul-flag">{t.branch}</span>}
                 </p>
                 <p className="soul-meta">
                   <span className="soul-life">{landingText.lifeNo(soul.livesLived)}</span>

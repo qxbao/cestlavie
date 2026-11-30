@@ -42,6 +42,7 @@ type Life struct {
 	FirstLifeName  string
 	Moments        json.RawMessage
 	LotDay         pgtype.Text
+	BranchOf       pgtype.UUID
 }
 
 type LifeShare struct {

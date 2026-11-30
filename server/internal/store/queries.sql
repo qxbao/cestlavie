@@ -153,6 +153,10 @@ INSERT INTO account_imprints (account_id, imprint_id, first_seen)
 SELECT sqlc.arg(owner_id)::uuid, imprint_id, first_seen FROM account_imprints WHERE account_id = sqlc.arg(guest_id)::uuid
 ON CONFLICT DO NOTHING;
 
+-- A "what if" branch: the Soul it branched from (set once, right after CreateLife).
+-- name: SetBranchOf :exec
+UPDATE lives SET branch_of = sqlc.arg(branch_of)::uuid WHERE id = sqlc.arg(id) AND branch_of IS NULL;
+
 -- The daily Fate Lot: the day whose lot started the Soul (set once, right after CreateLife).
 -- name: SetLotDay :exec
 UPDATE lives SET lot_day = sqlc.arg(lot_day)::text WHERE id = sqlc.arg(id) AND lot_day IS NULL;

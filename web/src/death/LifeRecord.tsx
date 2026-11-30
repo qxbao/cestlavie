@@ -8,6 +8,7 @@ import { ShareLifeButton } from "../ShareLifeButton";
 import { LifeMap, SurvivalCurve } from "../SidePanels";
 import type { LifePortraitAppearance } from "../scene/composePortrait";
 import { EpitaphButton } from "./EpitaphButton";
+import { TurningPoints } from "./TurningPoints";
 import { LegacyRadar } from "./LegacyRadar";
 import type { Moment } from "./highlights";
 import { strings } from "./strings";
@@ -50,8 +51,10 @@ function adultYearsLine(shares: readonly FocusShare[]): string {
 }
 
 /** The life record page: facts, Legacy, the life map and survival curve, the people, the moments and sharing. */
-export function LifeRecord({ life, moments, features, portrait }: {
+export function LifeRecord({ life, moments, features, portrait, onBranch }: {
   life: LifeView; moments: Moment[]; features?: GameApi; portrait?: LifePortraitAppearance;
+  /** Opens a "what if" branch made from this Life's turning points. */
+  onBranch?: (lifeId: string) => void;
 }) {
   const [shareUrl, setShareUrl] = useState<string>();
   const kept = moments.find((m) => m.kind === "kept") ?? moments.find((m) => m.kind === "milestone" || m.kind === "choice");
@@ -146,6 +149,8 @@ export function LifeRecord({ life, moments, features, portrait }: {
           </ul>
         </Section>
       )}
+
+      {features && onBranch && <TurningPoints api={features} lifeId={life.lifeId} onBranch={onBranch} />}
 
       <Section title={strings.record.endStats}>
         <StatBars stats={life.stats} />

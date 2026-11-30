@@ -48,6 +48,10 @@ service LifeService {
   rpc GetCycleMap(GetCycleMapRequest) returns (GetCycleMapResponse);
   // GetDailyLot previews today's Fate Lot (UTC day): the birth every player who draws it gets. Public: no account.
   rpc GetDailyLot(GetDailyLotRequest) returns (GetDailyLotResponse);
+  // "What if": the three answers of the Life in progress (or just ended) that moved it most, each with the card's
+  // other choices; BranchSoul replays the Soul up to one of them, answers it otherwise and saves that as a new Soul.
+  rpc GetTurningPoints(GetTurningPointsRequest) returns (GetTurningPointsResponse);
+  rpc BranchSoul(BranchSoulRequest) returns (StartLifeResponse);
 }
 
 enum LifeStatus {
@@ -684,6 +688,25 @@ message ImprintEffect {
   int32 value = 3;
 }
 
+message GetTurningPointsRequest {
+  string life_id = 1;
+}
+message GetTurningPointsResponse {
+  repeated TurningPoint points = 1; // at most three, in the order they happened
+}
+message TurningPoint {
+  int32 action = 1;  // the answer's index in the action log (BranchSoul's cut)
+  int32 age = 2;
+  string title = 3;  // the card
+  string label = 4;  // the answer given
+  repeated ChoiceOption others = 5; // the other choices of the card
+}
+message BranchSoulRequest {
+  string life_id = 1;
+  int32 action = 2;
+  string choice_id = 3; // one of the card's other choices
+}
+
 message GetDailyLotRequest {}
 message GetDailyLotResponse {
   string day = 1; // YYYY-MM-DD, UTC
@@ -977,6 +1000,7 @@ message SoulSummary {
   // A running Soul made with older content: it cannot be played on; it can be restarted or deleted.
   bool outdated = 8;
   string name = 9; // the character the Soul is living now, or lived last
+  bool branch = 10; // a "what if" branch of another Soul
 }
 message ListSoulsRequest {}
 message ListSoulsResponse {

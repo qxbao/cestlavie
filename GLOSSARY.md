@@ -74,6 +74,10 @@ _Avoid_: world, pantheon
 Worship and prayers by living descendants for the deceased, which become a resource for the Soul in the Afterlife.
 _Avoid_: descendant buff
 
+**Branch** (Nhánh rẽ):
+A Soul made from another Soul's log, cut at one answered card and answered otherwise ("what if"); the original is untouched.
+_Avoid_: undo, rewind save, fork
+
 **Fate Lot** (Quẻ ngày):
 The one seed a UTC day shares among all players: every Soul started from it begins as the same person, in the same year and place.
 _Avoid_: daily challenge, seed of the day

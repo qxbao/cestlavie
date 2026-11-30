@@ -32,6 +32,7 @@ export const landingText = {
     removeTitle: (name: string) => `Xóa Linh hồn ${name}?`,
     removeBody: "Bạn sẽ mất tất cả các Kiếp của Linh hồn này. Xóa rồi sẽ không lấy lại được.",
     outdated: "Không thể chơi tiếp",
+    branch: "Nhánh rẽ",
     outdatedNote: "Linh hồn này không mở được sau khi trò chơi cập nhật.",
     restart: "Đầu thai lại",
     restartNote: "Bạn sẽ bắt đầu lại ở đúng nơi và năm sinh cũ.",

@@ -32,6 +32,7 @@ type (
 	SetMomentsParams   = sqlcgen.SetMomentsParams
 	DeleteLifeParams   = sqlcgen.DeleteLifeParams
 	SetLotDayParams    = sqlcgen.SetLotDayParams
+	SetBranchOfParams  = sqlcgen.SetBranchOfParams
 )
 
 // New creates Queries on a pgx connection or pool.

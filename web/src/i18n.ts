@@ -454,6 +454,14 @@ export const vi = {
     newSoul: "Bắt đầu Linh hồn mới",
     toList: "Về danh sách Linh hồn",
   },
+  // "Xem lại ngã rẽ" (death/TurningPoints.tsx): a branch is a new Soul replayed from one answer of this Life.
+  turning: {
+    title: "Xem lại ngã rẽ",
+    intro: "Ba lựa chọn đã đổi Kiếp này nhiều nhất. Chọn khác đi ở một ngã rẽ để mở một Linh hồn mới đi từ đó; Kiếp này vẫn giữ nguyên.",
+    point: (age: number, title: string, label: string) => `${age} tuổi · ${title}: bạn đã chọn “${label}”.`,
+    instead: (label: string) => `Nếu chọn “${label}”`,
+    failed: "Chưa mở được nhánh rẽ này. Bạn thử lại sau nhé.",
+  },
   // The epitaph card (death/epitaph.ts): an image of a finished Life to save and share.
   epitaph: {
     save: "Lưu văn bia (ảnh)",

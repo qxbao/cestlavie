@@ -939,3 +939,73 @@ func TestDailyLotIsSharedBetweenPlayers(t *testing.T) {
 		t.Errorf("a lot with a chosen year must be refused, got %v", err)
 	}
 }
+
+// "What if": after a few answers, the turning points name answered cards with other choices, and a branch taken at one
+// is a new Soul (marked as a branch) that stands on the same card's other answer, while the original is untouched.
+func TestTurningPointBranchesIntoANewSoul(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(soul.Msg.Token)
+	var lifeID string
+	answered := 0
+	for tries := 0; answered < 4 && tries < 20; tries++ {
+		start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1950, Territory: "uk"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		lifeID, answered = start.Msg.Life.LifeId, 0
+		for range 40 {
+			adv, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			d := lastDecision(adv.Msg)
+			if d == nil || adv.Msg.Life.Stage != "life" {
+				break
+			}
+			if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+				LifeId: lifeID, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: d.Choices[0].Id,
+			})); err != nil {
+				t.Fatal(err)
+			}
+			if answered++; answered >= 4 {
+				break
+			}
+		}
+		if answered < 4 {
+			dropSoul(t, ctx, client, lifeID)
+		}
+	}
+	points, err := client.GetTurningPoints(ctx, connect.NewRequest(&pb.GetTurningPointsRequest{LifeId: lifeID}))
+	if err != nil || len(points.Msg.Points) == 0 || len(points.Msg.Points) > 3 {
+		t.Fatalf("want one to three turning points after four answers: %v %v", points, err)
+	}
+	p := points.Msg.Points[0]
+	branch, err := client.BranchSoul(ctx, connect.NewRequest(&pb.BranchSoulRequest{LifeId: lifeID, Action: p.Action, ChoiceId: p.Others[0].Id}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if branch.Msg.Life.LifeId == lifeID {
+		t.Fatal("the branch must be a new Soul")
+	}
+	list, err := client.ListSouls(ctx, connect.NewRequest(&pb.ListSoulsRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range list.Msg.Souls {
+		if (s.LifeId == branch.Msg.Life.LifeId) != s.Branch {
+			t.Errorf("only the branch is marked as one: %v", s)
+		}
+	}
+	if _, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: branch.Msg.Life.LifeId})); err != nil {
+		t.Errorf("the branch does not reopen: %v", err)
+	}
+	if _, err := client.BranchSoul(ctx, connect.NewRequest(&pb.BranchSoulRequest{LifeId: lifeID, Action: p.Action, ChoiceId: "not-a-choice"})); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Errorf("a choice the card does not have must be refused, got %v", err)
+	}
+}
