@@ -230,23 +230,17 @@
   when: 'year == 1936 && age >= 14 && territory == "japan" && residence == "urban"'
   weight: 8
   once: true
-  choices:
-    - id: go_to_work
-      label: "Cố đi bộ đến chỗ làm"
-      outcomes:
-        - weight: 2
-          text: "Bạn đi qua những chốt lính đứng im trong tuyết, ai cũng cúi đầu im lặng. Chỗ làm gần như trống."
-          effects: { happiness: -2, health: -1 }
-        - weight: 1
-          bad: true
-          text: "Một chốt chặn không cho qua và giữ bạn mấy tiếng. Ra khỏi đó, bạn thấy chân tay lạnh cứng."
-          effects: { health: -2, heat: 1 }
-    - id: stay_home
-      label: "Ở nhà nghe radio chờ tin"
-      outcomes:
-        - weight: 1
-          text: "Cả nhà quây quanh radio suốt ba ngày, đến khi nghe lệnh đưa các toán lính về doanh trại. Từ đó người ta nói nhỏ hơn khi bàn chuyện quân đội."
-          effects: { happiness: -2 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đi bộ qua những chốt lính đứng im trong tuyết, ai cũng cúi đầu im lặng. Chỗ làm gần như trống."
+      effects: { happiness: -2, health: -1 }
+    - weight: 1
+      text: "Cả nhà quây quanh radio suốt ba ngày, đến khi nghe lệnh đưa các toán lính về doanh trại. Từ đó người ta nói nhỏ hơn khi bàn chuyện quân đội."
+      effects: { happiness: -2 }
+    - weight: 1
+      bad: true
+      text: "Một chốt chặn không cho bạn qua và giữ bạn mấy tiếng. Ra khỏi đó, bạn thấy chân tay lạnh cứng."
+      effects: { health: -2, heat: 1 }
 
 - id: hist_jp_1900_boy_soldier_dream
   status: draft
@@ -299,27 +293,17 @@
   when: 'year >= 1933 && year <= 1944 && age >= 22 && age <= 60 && territory == "japan" && occupation == "school_teacher"'
   weight: 7
   once: true
-  choices:
-    - id: follow_book
-      label: "Giảng đúng như sách"
-      outcomes:
-        - weight: 3
-          text: "Bạn giảng đúng từng bài và được thanh tra khen. Học trò đọc thuộc bài rất đều."
-          effects: { renown: 1, happiness: -1, money: 0.02 }
-        - weight: 1
-          bad: true
-          text: "Một học trò hỏi điều không có trong sách, bạn lúng túng và đành gạt đi. Câu hỏi ấy cứ ám theo bạn."
-          effects: { happiness: -2 }
-    - id: add_quietly
-      label: "Giảng đúng sách, nhưng dành chút giờ kể chuyện đời thường"
-      outcomes:
-        - weight: 2
-          text: "Bạn kể cho lũ trẻ nghe về việc đồng áng và mùa màng. Chúng nhớ bài của bạn lâu hơn bài đọc thuộc."
-          effects: { relations: 2, knowledge: 1 }
-        - weight: 1
-          bad: true
-          text: "Một người trong ban phụ huynh báo thanh tra rằng bạn lạc đề. Bạn bị gọi lên giải trình."
-          effects: { heat: 3, happiness: -2 }
+  outcomes:
+    - weight: 3
+      text: "Bạn giảng đúng từng bài và được thanh tra khen. Học trò đọc thuộc bài rất đều."
+      effects: { renown: 1, happiness: -1, money: 0.02 }
+    - weight: 1
+      text: "Bạn dành chút giờ cuối buổi kể cho lũ trẻ nghe về việc đồng áng và mùa màng. Chúng nhớ bài của bạn lâu hơn bài đọc thuộc."
+      effects: { relations: 2, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Một học trò hỏi điều không có trong sách, bạn lúng túng và đành gạt đi. Câu hỏi ấy cứ ám theo bạn."
+      effects: { happiness: -2 }
 
 - id: hist_jp_1900_korean_name
   status: draft
@@ -363,23 +347,14 @@
   when: 'year >= 1937 && year <= 1938 && age >= 10 && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: send_off
-      label: "Ra ga vẫy cờ tiễn người nhập ngũ"
-      outcomes:
-        - weight: 3
-          text: "Cả khu kéo ra ga, hô vang từng đợt. Có người đi khuất rồi bà mẹ trẻ mới nấc lên."
-          effects: { relations: 1, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Người bạn thân của bạn lên tàu và vẫy tay lần cuối. Từ ngày ấy, không có thư nào từ bạn ấy gửi về."
-          effects: { happiness: -4 }
-    - id: stay_away
-      label: "Không đi, ở nhà lo việc của mình"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghe tiếng hô vọng từ xa và không nói gì. Người hàng xóm nhìn bạn có vẻ không thân thiện."
-          effects: { relations: -1 }
+  outcomes:
+    - weight: 3
+      text: "Cả khu kéo ra ga vẫy cờ, hô vang từng đợt. Có người đi khuất rồi bà mẹ trẻ mới nấc lên."
+      effects: { relations: 1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Người bạn thân của bạn lên tàu và vẫy tay lần cuối. Từ ngày ấy, không có thư nào từ bạn ấy gửi về."
+      effects: { happiness: -4 }
 
 - id: hist_jp_1900_nanjing_lanterns
   status: draft
@@ -391,19 +366,13 @@
   when: 'year == 1937 && age >= 8 && territory == "japan"'
   weight: 8
   once: true
-  choices:
-    - id: join_parade
-      label: "Cầm đèn diễu hành cùng mọi người"
-      outcomes:
-        - weight: 1
-          text: "Bạn đi trong dòng người, tay cầm chiếc đèn, hát bài hát cả khu thuộc. Trong lòng bạn chưa biết còn có chuyện gì khác."
-          effects: { happiness: 1, relations: 1 }
-    - id: stay_in
-      label: "Ở nhà, thấy quá ồn ào"
-      outcomes:
-        - weight: 1
-          text: "Bạn đứng bên cửa sổ nhìn dòng đèn đi qua. Bạn không biết vì sao mình thấy không yên."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn đi trong dòng người, tay cầm chiếc đèn, hát bài hát cả khu thuộc. Trong lòng bạn chưa biết còn có chuyện gì khác."
+      effects: { happiness: 1, relations: 1 }
+    - weight: 1
+      text: "Bạn đứng bên cửa sổ nhìn dòng đèn đi qua. Bạn không biết vì sao mình thấy không yên."
+      effects: { happiness: -1 }
 
 - id: hist_jp_1900_silence_after_china
   status: draft
@@ -416,23 +385,17 @@
   when: 'year >= 1938 && year <= 1942 && age >= 16 && territory == "japan"'
   weight: 6
   once: true
-  choices:
-    - id: ask_him
-      label: "Hỏi anh ấy về chuyện ngoài mặt trận"
-      outcomes:
-        - weight: 2
-          text: "Anh ngồi lặng hồi lâu rồi chỉ nói ở đó 'mọi thứ đều mệt'. Bạn hiểu có điều anh không muốn kể."
-          effects: { knowledge: 1, happiness: -2 }
-        - weight: 1
-          bad: true
-          text: "Anh gạt phắt câu hỏi, bắt bạn thôi, nói chuyện đó không phải chuyện để bàn ở xóm. Bầu không khí lạnh hẳn."
-          effects: { relations: -2, happiness: -2 }
-    - id: let_it_be
-      label: "Không hỏi, rót thêm rượu cho anh"
-      outcomes:
-        - weight: 1
-          text: "Cả hai ngồi im lặng cho đến khuya. Bạn mang theo cảm giác có điều gì đó chưa nói ra."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn hỏi anh về chuyện ngoài mặt trận. Anh ngồi lặng hồi lâu rồi chỉ nói ở đó 'mọi thứ đều mệt'. Bạn hiểu có điều anh không muốn kể."
+      effects: { knowledge: 1, happiness: -2 }
+    - weight: 1
+      bad: true
+      text: "Bạn hỏi, nhưng anh gạt phắt câu hỏi, nói chuyện đó không phải chuyện để bàn ở xóm. Bầu không khí lạnh hẳn."
+      effects: { relations: -2, happiness: -2 }
+    - weight: 1
+      text: "Bạn chỉ rót thêm rượu cho anh. Cả hai ngồi im lặng cho đến khuya, và bạn mang theo cảm giác có điều gì đó chưa nói ra."
+      effects: { happiness: -1 }
 
 - id: hist_jp_1900_conscription_exam
   status: draft
@@ -528,23 +491,14 @@
   when: 'year >= 1938 && year <= 1944 && age >= 14 && age <= 50 && territory == "japan" && residence == "urban"'
   weight: 8
   once: true
-  choices:
-    - id: work_extra
-      label: "Làm thêm giờ theo lời quản lý"
-      outcomes:
-        - weight: 2
-          text: "Bạn làm thêm ngày đêm. Lương đều, nhưng bữa cơm nhỏ dần theo phiếu cung cấp."
-          effects: { money: 0.06, health: -3, happiness: -2 }
-        - weight: 1
-          bad: true
-          text: "Mệt quá, bạn lỡ tay vào máy và bị thương nặng. Xưởng bồi thường rất ít."
-          effects: { health: -6, money: -0.05 }
-    - id: ask_rest
-      label: "Xin được nghỉ một ngày mỗi tuần"
-      outcomes:
-        - weight: 1
-          text: "Quản lý bảo đó là việc nước, và bạn bị nhắc là thiếu tinh thần. Bạn rút đơn mà vẫn mang cảm giác bị ghi sổ."
-          effects: { happiness: -2, heat: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn làm thêm ngày đêm theo lời quản lý. Lương đều, nhưng bữa cơm nhỏ dần theo phiếu cung cấp."
+      effects: { money: 0.06, health: -3, happiness: -2 }
+    - weight: 1
+      bad: true
+      text: "Mệt quá, bạn lỡ tay vào máy và bị thương nặng. Xưởng bồi thường rất ít."
+      effects: { health: -6, money: -0.05 }
 
 - id: hist_jp_1900_parties_end
   status: draft
@@ -569,27 +523,17 @@
   when: 'year >= 1940 && year <= 1944 && age >= 14 && territory == "japan"'
   weight: 8
   once: true
-  choices:
-    - id: join_drills
-      label: "Tham gia họp và diễn tập đầy đủ"
-      outcomes:
-        - weight: 3
-          text: "Bạn tập chuyền xô nước, hô khẩu hiệu cùng hàng xóm. Phiếu gạo của nhà đến đều, và chị trưởng hội có cái nhìn thiện chí."
-          effects: { relations: 2, happiness: -1, money: -0.01 }
-        - weight: 1
-          bad: true
-          text: "Bạn vắng một buổi vì ốm, và trong họp sau bị nhắc cả trước mặt hàng xóm."
-          effects: { relations: -1, happiness: -2 }
-    - id: skip_when_possible
-      label: "Tìm cớ vắng mặt khi có thể"
-      outcomes:
-        - weight: 1
-          bad: true
-          text: "Một người láng giềng ghi tên bạn vào sổ. Từ đó phần gạo nhà bạn thường đến sau cùng."
-          effects: { relations: -2, heat: 2, money: -0.03 }
-        - weight: 1
-          text: "Bạn xoay xở để ít bị để ý. Người cầm sổ chỉ nhăn mặt mà không nói gì."
-          effects: { happiness: 1, relations: -1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn tập chuyền xô nước, hô khẩu hiệu cùng hàng xóm. Phiếu gạo của nhà đến đều, và chị trưởng hội có cái nhìn thiện chí."
+      effects: { relations: 2, happiness: -1, money: -0.01 }
+    - weight: 1
+      bad: true
+      text: "Bạn vắng một buổi vì ốm, và trong họp sau bị nhắc cả trước mặt hàng xóm."
+      effects: { relations: -1, happiness: -2 }
+    - weight: 1
+      text: "Có hôm bạn xoay xở vắng mặt mà ít bị để ý. Người cầm sổ chỉ nhăn mặt mà không nói gì."
+      effects: { happiness: 1, relations: -1 }
 
 - id: hist_jp_1900_rice_ration
   status: draft
@@ -679,23 +623,17 @@
   when: 'year >= 1937 && year <= 1944 && sex == "female" && age >= 12 && age <= 60 && territory == "japan" && residence == "urban"'
   weight: 6
   once: true
-  choices:
-    - id: stand_street
-      label: "Đứng cả buổi ngoài phố xin từng mũi chỉ"
-      outcomes:
-        - weight: 2
-          text: "Bạn đứng từ sáng đến chiều, nhiều người lạ dừng lại khâu cho bạn một mũi và chúc bình an. Cuối ngày bạn cầm dải khăn mà nghe lòng ấm lên."
-          effects: { relations: 2, devotion: 1, happiness: 1 }
-        - weight: 1
-          bad: true
-          text: "Gió rét, ít người dừng lại, và bạn về với dải khăn mới đầy được nửa."
-          effects: { happiness: -2, health: -1 }
-    - id: sew_alone
-      label: "Tự khâu ở nhà, từng mũi một"
-      outcomes:
-        - weight: 1
-          text: "Bạn ngồi bên đèn cả tuần khâu hết dải khăn, vừa khâu vừa nghĩ đến người xa."
-          effects: { devotion: 1, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng từ sáng đến chiều, nhiều người lạ dừng lại khâu cho bạn một mũi và chúc bình an. Cuối ngày bạn cầm dải khăn mà nghe lòng ấm lên."
+      effects: { relations: 2, devotion: 1, happiness: 1 }
+    - weight: 1
+      text: "Bạn ngồi bên đèn cả tuần khâu nốt dải khăn, vừa khâu vừa nghĩ đến người xa."
+      effects: { devotion: 1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Gió rét, ít người dừng lại, và bạn về với dải khăn mới đầy được nửa."
+      effects: { happiness: -2, health: -1 }
 
 - id: hist_jp_1900_metal_drive
   status: draft
@@ -956,27 +894,14 @@
   when: 'year >= 1944 && year <= 1945 && age >= 6 && territory == "japan" && residence == "urban"'
   weight: 8
   once: true
-  choices:
-    - id: shelter
-      label: "Chui xuống hầm cùng cả nhà"
-      outcomes:
-        - weight: 3
-          text: "Bạn ngồi trong hầm đất nghe tiếng máy bay rền rĩ trên đầu, ôm chặt nhau mà không ai nói. Khi còi báo yên, bạn bước ra đã thấy trời hửng sáng."
-          effects: { happiness: -3, health: -1 }
-        - weight: 1
-          bad: true
-          text: "Hầm bị sập một góc khi bom rơi gần. Bạn thoát ra bầm dập, còn nhà hàng xóm thì cháy."
-          effects: { health: -4, happiness: -4 }
-    - id: stay_up
-      label: "Chạy lên mái nhà trông lửa"
-      outcomes:
-        - weight: 1
-          bad: true
-          text: "Bạn thấy lửa bén nhanh quá và hốt hoảng chạy xuống. Cả nhà ra ngoài nhưng một góc nhà đã cháy."
-          effects: { health: -2, money: -0.15, happiness: -3 }
-        - weight: 1
-          text: "Bạn dập được đám lửa nhỏ bằng bao tải ướt. Cả khu khen bạn nhanh trí."
-          effects: { relations: 2, renown: 1, health: -1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi trong hầm đất nghe tiếng máy bay rền rĩ trên đầu, ôm chặt nhau mà không ai nói. Khi còi báo yên, bạn bước ra đã thấy trời hửng sáng."
+      effects: { happiness: -3, health: -1 }
+    - weight: 1
+      bad: true
+      text: "Hầm bị sập một góc khi bom rơi gần. Bạn thoát ra bầm dập, còn nhà hàng xóm thì cháy."
+      effects: { health: -4, happiness: -4 }
 
 - id: hist_jp_1900_tokyo_raid
   status: draft
@@ -1049,7 +974,7 @@
   scene: [city, day]
   title: "Tin từ Okinawa"
   text: "Từ ngày 1 tháng Tư năm 1945, quân Mỹ đổ bộ lên Okinawa. Trận đánh kéo dài đến cuối tháng Sáu ngay giữa nơi dân thường sinh sống, trong đó có những nữ sinh làm y tá ở bệnh viện dã chiến. Báo đăng ít, người ta nghe qua lời kể và thư tay."
-  when: 'year == 1945 && age >= 12 && territory == "japan"'
+  when: 'year == 1945 && age >= 12 && territory == "japan" && facts.jp_people != "okinawan"'
   weight: 7
   once: true
   choices:

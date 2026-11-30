@@ -12,23 +12,13 @@
   when: 'year >= 2013 && year <= 2014 && age >= 22 && age <= 65 && occupation != "" && occupation != "army_service" && polity == "state_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: ask_raise
-      label: "Cùng đồng nghiệp đề nghị tăng lương"
-      outcomes:
-        - weight: 2
-          text: "Quản lý hứa xem xét. Cuối năm, khoản tăng nhỏ hơn bạn mong, nhưng là lần đầu sau nhiều năm."
-          effects: { money: 0.1, happiness: 1, relations: 1 }
-        - weight: 1
-          bad: true
-          text: "Cấp trên bảo lợi nhuận chủ yếu nằm ở nước ngoài. Bạn không nhận được gì."
-          effects: { happiness: -2 }
-    - id: wait
-      label: "Chờ xem, tiếp tục làm việc"
-      outcomes:
-        - weight: 1
-          text: "Một năm trôi qua với mức lương quen thuộc. Bạn đọc báo, thấy chữ số lớn mà chẳng chạm đến túi mình."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn cùng đồng nghiệp đề nghị tăng lương. Quản lý hứa xem xét, và cuối năm khoản tăng nhỏ hơn bạn mong, nhưng là lần đầu sau nhiều năm."
+      effects: { money: 0.1, happiness: 1, relations: 1 }
+    - weight: 2
+      text: "Một năm trôi qua với mức lương quen thuộc. Bạn đọc báo, thấy chữ số lớn mà chẳng chạm đến túi mình."
+      effects: { happiness: -1 }
 
 # brief fact (consumption tax from 5 to 8 percent in April 2014).
 - id: hist_jp_2000_tax8
@@ -40,24 +30,15 @@
   when: 'year == 2014 && age >= 18 && age <= 70 && occupation in ["shop_assistant", "wholesale_trade", "cook", "innkeeper"] && polity == "state_of_japan"'
   weight: 11
   once: true
-  choices:
-    - id: absorb
-      label: "Giữ giá cũ, chịu phần thuế"
-      outcomes:
-        - weight: 1
-          text: "Khách mừng, nhưng lợi nhuận mỏng đi từng ngày. Bạn tính lại sổ sách vào mỗi tối."
-          effects: { money: -0.1, relations: 1 }
-    - id: pass_on
-      label: "Cộng thuế vào giá bán"
-      outcomes:
-        - weight: 2
-          text: "Một số khách ca cẩm rồi vẫn mua. Cửa hàng giữ được lãi, nhưng lượng khách thưa dần suốt mùa xuân."
-          effects: { money: 0.05, happiness: -1 }
-          skills: { commerce: 1 }
-        - weight: 1
-          bad: true
-          text: "Khách quen sang cửa hàng lớn bên kia đường, nơi giá thấp hơn. Bạn mất mấy mối lâu năm."
-          effects: { money: -0.1, relations: -1 }
+  outcomes:
+    - weight: 2
+      text: "Cửa hàng cộng thuế vào giá bán. Một số khách ca cẩm rồi vẫn mua, cửa hàng giữ được lãi, nhưng lượng khách thưa dần suốt mùa xuân."
+      effects: { money: 0.05, happiness: -1 }
+      skills: { commerce: 1 }
+    - weight: 1
+      bad: true
+      text: "Khách quen sang cửa hàng lớn bên kia đường, nơi giá thấp hơn. Bạn mất mấy mối lâu năm."
+      effects: { money: -0.1, relations: -1 }
 
 # brief fact (consumption tax to 10 percent in October 2019, reduced rate for food).
 - id: hist_jp_2000_tax10
@@ -98,23 +79,17 @@
   when: 'year == 2019 && age >= 25 && age <= 90 && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: ceremony
-      label: "Xem lễ lên ngôi, đóng dấu kỷ niệm ngày đầu của niên hiệu"
-      outcomes:
-        - weight: 1
-          text: "Bạn đến tòa thị chính xin tờ giấy kỷ niệm có ghi ngày đầu của niên hiệu mới. Người xếp hàng cười nói, có người rơi nước mắt."
-          effects: { happiness: 1, relations: 1 }
-    - id: travel
-      label: "Tranh thủ kỳ nghỉ đi chơi xa"
-      outcomes:
-        - weight: 2
-          text: "Bạn đưa cả nhà đi suối nước nóng. Đường đông nghịt, nhưng buổi tối ngâm mình bạn thấy nhẹ cả người."
-          effects: { money: -0.1, happiness: 2 }
-        - weight: 1
-          bad: true
-          text: "Đường cao tốc kẹt cứng suốt cả ngày. Bạn đến nơi khi trời đã tối, mệt rã rời."
-          effects: { happiness: -1, health: -1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn đến tòa thị chính xin tờ giấy kỷ niệm có ghi ngày đầu của niên hiệu mới. Người xếp hàng cười nói, có người rơi nước mắt."
+      effects: { happiness: 1, relations: 1 }
+    - weight: 2
+      text: "Bạn tranh thủ kỳ nghỉ dài đưa cả nhà đi suối nước nóng. Đường đông nghịt, nhưng buổi tối ngâm mình bạn thấy nhẹ cả người."
+      effects: { money: -0.1, happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Bạn đưa cả nhà đi chơi xa, nhưng đường cao tốc kẹt cứng suốt cả ngày. Bạn đến nơi khi trời đã tối, mệt rã rời."
+      effects: { happiness: -1, health: -1 }
 
 # brief fact (first COVID-19 case, school closure from 27 February 2020).
 - id: hist_jp_2000_covid_school
@@ -141,27 +116,17 @@
   when: 'year == 2020 && age >= 18 && age <= 80 && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: stay_home
-      label: "Làm theo đề nghị, ở nhà tối đa"
-      outcomes:
-        - weight: 2
-          text: "Bạn ít ra khỏi cửa, may khẩu trang vải từ mảnh áo cũ cho cả nhà. Những tuần cuối tháng Tư dài lê thê."
-          effects: { health: 1, happiness: -2, money: -0.05 }
-        - weight: 1
-          bad: true
-          text: "Ở nhà mãi khiến bạn bồn chồn, cãi vã với người nhà vì những chuyện nhỏ nhặt."
-          effects: { happiness: -3, relations: -1 }
-    - id: go_out
-      label: "Vẫn đi làm, đi chợ như thường"
-      outcomes:
-        - weight: 2
-          text: "Bạn đeo khẩu trang và giữ khoảng cách, tàu điện vắng người nên yên tâm hơn thường. Có người nhìn bạn như thể bạn vô trách nhiệm."
-          effects: { money: 0.05, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Cả tuần sau bạn sốt nhẹ, phải nghỉ ở nhà. Người quen trong xóm tránh mặt bạn một thời gian."
-          effects: { health: -2, relations: -2 }
+  outcomes:
+    - weight: 2
+      text: "Bạn ít ra khỏi cửa, may khẩu trang vải từ mảnh áo cũ cho cả nhà. Những tuần cuối tháng Tư dài lê thê."
+      effects: { health: 1, happiness: -2, money: -0.05 }
+    - weight: 1
+      bad: true
+      text: "Ở nhà mãi khiến bạn bồn chồn, cãi vã với người nhà vì những chuyện nhỏ nhặt."
+      effects: { happiness: -3, relations: -1 }
+    - weight: 1
+      text: "Bạn vẫn phải đi làm, đi chợ, đeo khẩu trang và giữ khoảng cách. Tàu điện vắng người nên bạn yên tâm hơn thường, dù có người nhìn bạn như thể bạn vô trách nhiệm."
+      effects: { money: 0.05, happiness: -1 }
 
 # brief fact (restaurants asked to close early; the subsidy of 100,000 yen per person in 2020).
 - id: hist_jp_2000_covid_shop
@@ -204,19 +169,13 @@
   when: 'year == 2020 && age >= 16 && age <= 85 && polity == "state_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: save_it
-      label: "Gửi nguyên vào sổ tiết kiệm"
-      outcomes:
-        - weight: 1
-          text: "Cuối năm bạn nhìn con số trong sổ và thở phào: nhỡ có chuyện gì còn có chỗ dựa."
-          effects: { money: 0.1, happiness: 0 }
-    - id: spend_local
-      label: "Chi cho bữa ăn ở quán quen và đồ dùng trong nhà"
-      outcomes:
-        - weight: 1
-          text: "Bạn gọi suất cơm ở quán đầu phố, mua cái ghế mới cho phòng làm việc. Chủ quán cúi chào bạn thêm lần nữa."
-          effects: { money: 0.03, happiness: 2, relations: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn gửi nguyên khoản tiền vào sổ tiết kiệm. Cuối năm bạn nhìn con số trong sổ và thở phào: nhỡ có chuyện gì còn có chỗ dựa."
+      effects: { money: 0.1, happiness: 0 }
+    - weight: 2
+      text: "Bạn gọi suất cơm ở quán đầu phố, mua cái ghế mới cho phòng làm việc. Chủ quán cúi chào bạn thêm lần nữa."
+      effects: { money: 0.03, happiness: 2, relations: 1 }
 
 # brief fact (Go To Travel campaign, July 2020).
 - id: hist_jp_2000_goto_travel
@@ -228,23 +187,17 @@
   when: 'year == 2020 && age >= 20 && age <= 75 && polity == "state_of_japan"'
   weight: 7
   once: true
-  choices:
-    - id: take_trip
-      label: "Đặt phòng đi một chuyến ngắn"
-      outcomes:
-        - weight: 2
-          text: "Khu tắm suối vắng, phòng sạch sẽ, người phục vụ cúi chào nhẹ nhàng sau lớp khẩu trang. Bạn thấy đã lâu mình không thở thoải mái đến thế."
-          effects: { happiness: 3, money: -0.1 }
-        - weight: 1
-          bad: true
-          text: "Về nhà, bạn nghe tin có ca nhiễm trong nhóm khách cùng ngày. Hai tuần sau đó bạn ở nhà, lòng lo lắng."
-          effects: { happiness: -2, health: -1, relations: -1 }
-    - id: stay_put
-      label: "Ở nhà, hoãn chuyến đi sang năm"
-      outcomes:
-        - weight: 1
-          text: "Bạn dành tiền ấy sắm một ít đồ dùng và gửi tiền ủng hộ quán quen. Mùa hè đi qua êm ả."
-          effects: { money: 0.05, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đặt phòng đi một chuyến ngắn. Khu tắm suối vắng, phòng sạch sẽ, người phục vụ cúi chào nhẹ nhàng sau lớp khẩu trang. Bạn thấy đã lâu mình không thở thoải mái đến thế."
+      effects: { happiness: 3, money: -0.1 }
+    - weight: 1
+      bad: true
+      text: "Về nhà, bạn nghe tin có ca nhiễm trong nhóm khách cùng ngày. Hai tuần sau đó bạn ở nhà, lòng lo lắng."
+      effects: { happiness: -2, health: -1, relations: -1 }
+    - weight: 1
+      text: "Bạn hoãn chuyến đi sang năm, dành tiền ấy sắm một ít đồ dùng và gửi tiền ủng hộ quán quen. Mùa hè đi qua êm ả."
+      effects: { money: 0.05, happiness: -1 }
 
 # brief fact (hanko seals and paper offices, remote work).
 - id: hist_jp_2000_hanko
@@ -256,23 +209,13 @@
   when: 'year >= 2020 && year <= 2022 && age >= 23 && age <= 62 && occupation in ["civil_office", "bookkeeper", "administrator", "postal_clerk", "software_worker", "wholesale_trade"] && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: scan
-      label: "Đề xuất dùng bản quét thay dấu"
-      outcomes:
-        - weight: 2
-          text: "Trưởng phòng lưỡng lự rồi đồng ý thử một quý. Công việc trôi chảy hơn bạn nghĩ."
-          effects: { knowledge: 1, happiness: 1, renown: 1 }
-        - weight: 1
-          bad: true
-          text: "Phòng pháp chế bảo phải chờ quy định. Bạn lại đi xe lên văn phòng như cũ."
-          effects: { happiness: -1 }
-    - id: just_go
-      label: "Cứ đi làm đúng quy định cũ"
-      outcomes:
-        - weight: 1
-          text: "Bạn đến công ty, đóng dấu rồi về. Không ai hỏi gì, và chẳng có gì đổi khác."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 1
+      text: "Cả nhóm đề xuất dùng bản quét thay dấu. Trưởng phòng lưỡng lự rồi đồng ý thử một quý, và công việc trôi chảy hơn bạn nghĩ."
+      effects: { knowledge: 1, happiness: 1, renown: 1 }
+    - weight: 2
+      text: "Bạn đến công ty, đóng dấu rồi về. Không ai hỏi gì, và chẳng có gì đổi khác."
+      effects: { happiness: -1 }
 
 # brief fact (Tokyo 2020 Olympics held in 2021 in a state of emergency, almost without spectators).
 - id: hist_jp_2000_olympics
@@ -284,32 +227,13 @@
   when: 'year == 2021 && age >= 14 && age <= 80 && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: volunteer
-      label: "Đăng ký làm tình nguyện viên dẫn đường"
-      when: "age >= 18 && age <= 65"
-      outcomes:
-        - weight: 2
-          text: "Bạn đeo thẻ tình nguyện, dẫn người nước ngoài qua các cổng kiểm tra. Họ gật đầu cảm ơn qua lớp khẩu trang."
-          effects: { relations: 2, happiness: 1, renown: 1 }
-          deeds: [service]
-        - weight: 1
-          bad: true
-          text: "Ca làm kéo dài giữa nắng gắt, kiểm tra y tế dày đặc. Bạn kiệt sức, và người quen trách bạn đi chơi giữa mùa dịch."
-          effects: { health: -2, relations: -1, happiness: -1 }
-    - id: watch_home
-      label: "Ở nhà, xem các môn thi đấu cùng người nhà"
-      outcomes:
-        - weight: 1
-          text: "Cả nhà ngồi ghế sofa, reo lên mỗi lần một vận động viên Nhật chiến thắng. Dù ai cũng còn lấn cấn, buổi tối vẫn vui."
-          effects: { happiness: 2 }
-    - id: object
-      label: "Cùng vài người đứng ngoài biểu tình phản đối"
-      when: "age >= 18"
-      outcomes:
-        - weight: 1
-          text: "Nhóm bạn đứng bên ngoài với biểu ngữ, cảnh sát nhắc giữ khoảng cách. Tiếng nói của bạn chìm giữa tiếng nhạc lễ hội xa xa."
-          effects: { relations: 1, happiness: -1, heat: 1 }
+  outcomes:
+    - weight: 3
+      text: "Cả nhà ngồi ghế sofa, reo lên mỗi lần một vận động viên Nhật chiến thắng. Dù ai cũng còn lấn cấn, buổi tối vẫn vui."
+      effects: { happiness: 2 }
+    - weight: 1
+      text: "Bạn đeo thẻ tình nguyện, dẫn người nước ngoài qua các cổng kiểm tra. Họ gật đầu cảm ơn qua lớp khẩu trang."
+      effects: { relations: 2, happiness: 1, renown: 1 }
 
 # brief fact (inbound tourism rose from 8.4 million in 2012 to 31.9 million in 2019).
 - id: hist_jp_2000_kyoto_crowd
@@ -321,20 +245,13 @@
   when: 'year >= 2015 && year <= 2019 && age >= 15 && age <= 85 && polity == "state_of_japan"'
   weight: 7
   once: true
-  choices:
-    - id: walk
-      label: "Dậy sớm đi bộ, tránh giờ cao điểm"
-      outcomes:
-        - weight: 1
-          text: "Con đường buổi sớm vắng, bạn nghe cả tiếng chim. Có lúc bạn thấy mình sống trong một thành phố khác với thành phố người lạ tìm đến."
-          effects: { health: 1, happiness: 0 }
-    - id: guide
-      label: "Chỉ đường cho vài du khách lạc"
-      outcomes:
-        - weight: 1
-          text: "Một cặp du khách cúi chào, hỏi mãi tên món ăn bạn chỉ. Bạn quên mất mình đã trễ chuyến xe."
-          effects: { relations: 1, happiness: 1 }
-          deeds: [service]
+  outcomes:
+    - weight: 2
+      text: "Bạn dậy sớm đi bộ, tránh giờ cao điểm. Con đường buổi sớm vắng, bạn nghe cả tiếng chim. Có lúc bạn thấy mình sống trong một thành phố khác với thành phố người lạ tìm đến."
+      effects: { health: 1, happiness: 0 }
+    - weight: 1
+      text: "Một cặp du khách lạc đường, bạn chỉ giúp. Họ cúi chào, hỏi mãi tên món ăn bạn chỉ, và bạn quên mất mình đã trễ chuyến xe."
+      effects: { relations: 1, happiness: 1 }
 
 - id: hist_jp_2000_tourist_shop
   status: draft
@@ -345,24 +262,15 @@
   when: 'year >= 2023 && year <= 2025 && age >= 20 && age <= 70 && occupation in ["shop_assistant", "cook", "innkeeper", "wholesale_trade"] && polity == "state_of_japan"'
   weight: 11
   once: true
-  choices:
-    - id: raise_price
-      label: "Làm bảng giá hai thứ tiếng, nâng giá một ít"
-      outcomes:
-        - weight: 3
-          text: "Khách không để ý mấy yên chênh lệch. Cuối ngày két đầy, và bạn thở phào."
-          effects: { money: 0.3, happiness: 1 }
-          skills: { commerce: 1 }
-        - weight: 1
-          bad: true
-          text: "Khách quen ở khu phố phàn nàn giá lên quá nhanh. Có vài người ngừng ghé."
-          effects: { relations: -2, money: 0.1 }
-    - id: same_price
-      label: "Giữ giá cũ, ưu tiên khách quen"
-      outcomes:
-        - weight: 1
-          text: "Cửa hàng đông hơn nhưng lãi không tăng nhiều. Khách quen thì cảm ơn bạn bằng nụ cười."
-          effects: { relations: 2, money: 0.1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn làm bảng giá hai thứ tiếng, nâng giá một ít. Khách không để ý mấy yên chênh lệch. Cuối ngày két đầy, và bạn thở phào."
+      effects: { money: 0.3, happiness: 1 }
+      skills: { commerce: 1 }
+    - weight: 1
+      bad: true
+      text: "Khách quen ở khu phố phàn nàn giá lên quá nhanh. Có vài người ngừng ghé."
+      effects: { relations: -2, money: 0.1 }
 
 # brief fact (the weak yen, inflation returning in 2022, rice and food prices).
 - id: hist_jp_2000_weak_yen_prices
@@ -374,23 +282,17 @@
   when: 'year >= 2022 && year <= 2024 && age >= 22 && age <= 85 && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: cut_back
-      label: "Cắt bớt các khoản không cần thiết"
-      outcomes:
-        - weight: 1
-          text: "Bạn bỏ bớt bữa ăn ngoài, ngừng một đăng ký không dùng. Tiền nhà cuối tháng vẫn vừa khít."
-          effects: { money: 0.05, happiness: -1 }
-    - id: shift_to_discount
-      label: "Chuyển sang mua ở siêu thị giảm giá, đi muộn buổi chiều"
-      outcomes:
-        - weight: 2
-          text: "Bạn nhặt được phần cá giảm giá, cơm hộp nửa giá. Bữa tối vẫn đủ, nhưng ngày nào bạn cũng canh giờ."
-          effects: { money: 0.05, happiness: -1, health: 0 }
-        - weight: 1
-          bad: true
-          text: "Đi mãi mà đồ giảm giá luôn hết trước khi bạn tới. Bạn về tay không, mua nửa giá cao hơn."
-          effects: { money: -0.05, happiness: -2 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đi siêu thị muộn buổi chiều, nhặt được phần cá giảm giá, cơm hộp nửa giá. Bữa tối vẫn đủ, nhưng ngày nào bạn cũng canh giờ."
+      effects: { money: 0.05, happiness: -1, health: 0 }
+    - weight: 1
+      text: "Bạn bỏ bớt bữa ăn ngoài, ngừng một đăng ký không dùng. Tiền nhà cuối tháng vẫn vừa khít."
+      effects: { money: 0.05, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Đi mãi mà đồ giảm giá luôn hết trước khi bạn tới. Bạn về tay không, mua nửa giá cao hơn."
+      effects: { money: -0.05, happiness: -2 }
 
 # brief fact (wage round of spring 2024, the end of negative interest rates in March 2024).
 - id: hist_jp_2000_shunto_2024
@@ -483,24 +385,14 @@
   when: 'year == 2018 && age >= 8 && age <= 90 && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: aircon
-      label: "Bật máy lạnh, uống đủ nước"
-      outcomes:
-        - weight: 3
-          text: "Hóa đơn điện tháng ấy cao ngất, nhưng cả nhà qua mùa nóng yên ổn."
-          effects: { money: -0.05, health: 0 }
-        - weight: 1
-          bad: true
-          text: "Bạn vẫn bị choáng khi ra ngoài lấy báo. Phải nằm nghỉ cả buổi chiều."
-          effects: { health: -2, happiness: -1 }
-    - id: endure
-      label: "Cố chịu, tiết kiệm điện như mọi năm"
-      outcomes:
-        - weight: 1
-          bad: true
-          text: "Cả đêm bạn trằn trọc rồi sáng ra choáng váng. Hàng xóm gọi xe cấp cứu đưa bạn đi truyền nước."
-          effects: { health: -3, happiness: -2 }
+  outcomes:
+    - weight: 3
+      text: "Bạn bật máy lạnh, uống đủ nước. Hóa đơn điện tháng ấy cao ngất, nhưng cả nhà qua mùa nóng yên ổn."
+      effects: { money: -0.05, health: 0 }
+    - weight: 1
+      bad: true
+      text: "Bạn vẫn bị choáng khi ra ngoài lấy báo. Phải nằm nghỉ cả buổi chiều."
+      effects: { health: -2, happiness: -1 }
 
 # brief fact (heavy rain in western Japan in July 2018, about 237 dead).
 - id: hist_jp_2000_flood_2018
@@ -627,7 +519,7 @@
   scene: [village, summer]
   title: "Bảo tàng bên bờ hồ"
   text: "Từ năm 2020, bảo tàng quốc gia về người Ainu mở cửa ở Shiraoi, bên một hồ nước ở Hokkaido. Trong phòng trưng bày, người hướng dẫn mặc áo thêu hoa văn xoáy hát một bài hát cổ, và bạn đứng nghe cùng đoàn học sinh."
-  when: 'year >= 2020 && year <= 2025 && age >= 8 && age <= 80 && polity == "state_of_japan"'
+  when: 'year >= 2020 && year <= 2025 && age >= 8 && age <= 80 && polity == "state_of_japan" && facts.jp_people != "ainu"'
   weight: 6
   once: true
   outcomes:
@@ -642,22 +534,16 @@
   scene: [city, day]
   title: "Tin từ vịnh Henoko"
   text: "Bản tin tối nay lại nhắc đến Okinawa: người dân ở đó đã bỏ phiếu phản đối việc lấp biển xây căn cứ mới, nhưng công trình vẫn tiếp tục. Mọi người trong quán cơm bàn tán mỗi người một ý."
-  when: 'year >= 2019 && year <= 2025 && age >= 18 && age <= 80 && polity == "state_of_japan"'
+  when: 'year >= 2019 && year <= 2025 && age >= 18 && age <= 80 && polity == "state_of_japan" && facts.jp_people != "okinawan"'
   weight: 6
   once: true
-  choices:
-    - id: listen
-      label: "Ngồi nghe cả cuộc tranh luận"
-      outcomes:
-        - weight: 1
-          text: "Có người nói đây là chuyện an ninh, có người nói là chuyện công bằng. Bạn về nhà nghĩ lâu."
-          effects: { knowledge: 1 }
-    - id: change_subject
-      label: "Chuyển sang chuyện khác"
-      outcomes:
-        - weight: 1
-          text: "Bạn gọi thêm đĩa cơm cà ri. Câu chuyện trôi qua nhanh như trận bóng chày."
-          effects: { happiness: 0 }
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi nghe cả cuộc tranh luận. Có người nói đây là chuyện an ninh, có người nói là chuyện công bằng. Bạn về nhà nghĩ lâu."
+      effects: { knowledge: 1 }
+    - weight: 1
+      text: "Bạn gọi thêm đĩa cơm cà ri. Câu chuyện trôi qua nhanh như trận bóng chày."
+      effects: { happiness: 0 }
 
 # brief fact (partnership certificates, from Shibuya in 2015).
 - id: hist_jp_2000_partnership
@@ -742,21 +628,13 @@
   when: 'year >= 2016 && year <= 2025 && age >= 14 && age <= 75 && polity == "state_of_japan"'
   weight: 7
   once: true
-  choices:
-    - id: cook_volunteer
-      label: "Đến nấu cơm và rửa chén"
-      outcomes:
-        - weight: 1
-          text: "Một em nhỏ ăn hết ba bát cơm rồi nói khẽ cảm ơn. Bạn đứng ở bếp và cố giấu cái mũi sụt sịt."
-          effects: { relations: 3, happiness: 2, renown: 1 }
-          deeds: [service, charity]
-    - id: send_food
-      label: "Gửi gạo và rau quả của nhà"
-      outcomes:
-        - weight: 1
-          text: "Bạn đặt thùng gạo trước cửa hội trường rồi quay về. Lòng nhẹ hơn, tuy bạn biết một thùng chưa đủ."
-          effects: { money: -0.05, relations: 1 }
-          deeds: [charity]
+  outcomes:
+    - weight: 2
+      text: "Bạn đến nấu cơm và rửa chén ở quán cơm trẻ em. Một em nhỏ ăn hết ba bát cơm rồi nói khẽ cảm ơn. Bạn đứng ở bếp và cố giấu cái mũi sụt sịt."
+      effects: { relations: 2, happiness: 2, renown: 1 }
+    - weight: 1
+      text: "Bạn đặt thùng gạo trước cửa hội trường rồi quay về. Lòng nhẹ hơn, tuy bạn biết một thùng chưa đủ."
+      effects: { money: -0.05, relations: 1 }
 
 # brief fact (school refusal and bullying reports at record levels).
 - id: hist_jp_2000_school_refusal
@@ -834,23 +712,14 @@
   when: 'year >= 2019 && year <= 2025 && age >= 15 && age <= 80 && home_has.mobile && polity == "state_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: try_it
-      label: "Thử trả bằng điện thoại"
-      outcomes:
-        - weight: 2
-          text: "Tiếng 'bíp' nhỏ vang lên, tiền trừ vào tài khoản và điểm thưởng nhảy lên. Bạn thấy tiện hơn nhiều."
-          effects: { happiness: 1, money: 0.01, knowledge: 1 }
-        - weight: 1
-          bad: true
-          text: "Điện thoại hết pin giữa lúc đứng trước quầy. Bạn đỏ mặt vì phải mượn tiền người sau lưng."
-          effects: { happiness: -1, relations: -1 }
-    - id: cash
-      label: "Vẫn trả tiền mặt như xưa"
-      outcomes:
-        - weight: 1
-          text: "Bạn đếm từng đồng xu bỏ vào khay. Chủ cửa hàng gật đầu chào bạn như mọi lần."
-          effects: { happiness: 0 }
+  outcomes:
+    - weight: 2
+      text: "Tiếng \"bíp\" nhỏ vang lên, tiền trừ vào tài khoản và điểm thưởng nhảy lên. Bạn thấy trả bằng điện thoại tiện hơn nhiều."
+      effects: { happiness: 1, money: 0.01, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Điện thoại hết pin giữa lúc đứng trước quầy. Bạn đỏ mặt vì phải mượn tiền người sau lưng."
+      effects: { happiness: -1, relations: -1 }
 
 # brief fact (rice prices in 2024-2025).
 - id: hist_jp_2000_rice_price
@@ -862,23 +731,13 @@
   when: 'year >= 2024 && year <= 2025 && age >= 18 && age <= 85 && polity == "state_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: buy_rice
-      label: "Mua tạm loại gạo ngoại nhập hoặc gạo rẻ hơn"
-      outcomes:
-        - weight: 1
-          text: "Cơm có vị hơi khác nhưng cả nhà vẫn ăn ngon. Bạn nhận ra vị cơm không phải là thứ duy nhất đổi khác."
-          effects: { money: -0.03, happiness: 0 }
-    - id: rice_farmer_friend
-      label: "Mua trực tiếp từ nông dân quen"
-      outcomes:
-        - weight: 2
-          text: "Bác nông dân bán cho bạn túi gạo tận ruộng, vừa cân vừa dặn cách vo cho ngọt. Giá cao nhưng bạn thấy yên tâm."
-          effects: { money: -0.08, relations: 2, happiness: 1 }
-        - weight: 1
-          bad: true
-          text: "Nhà bác hết gạo trước cả khi bạn tới. Bạn chạy một vòng các nơi mới có được ít."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn mua tạm loại gạo rẻ hơn. Cơm có vị hơi khác nhưng cả nhà vẫn ăn ngon. Bạn nhận ra vị cơm không phải là thứ duy nhất đổi khác."
+      effects: { money: -0.03, happiness: 0 }
+    - weight: 1
+      text: "Bác nông dân quen bán cho bạn túi gạo tận ruộng, vừa cân vừa dặn cách vo cho ngọt. Giá cao nhưng bạn thấy yên tâm."
+      effects: { money: -0.08, relations: 2, happiness: 1 }
 
 # brief fact (houses left empty; an estimated 9 million akiya in 2023).
 - id: hist_jp_2000_akiya_inherit
@@ -980,19 +839,13 @@
   when: 'year == 2019 && age >= 35 && age <= 70 && polity == "state_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: plan
-      label: "Ngồi tính lại, bắt đầu gửi tiết kiệm đều đặn hơn"
-      outcomes:
-        - weight: 1
-          text: "Bạn ngồi cả buổi tối với cuốn sổ tay. Con số lớn làm bạn choáng, nhưng chia theo tháng thì không đến mức không làm nổi."
-          effects: { money: 0.05, knowledge: 1, happiness: -1 }
-    - id: shrug
-      label: "Bỏ qua, tin vào lương hưu"
-      outcomes:
-        - weight: 1
-          text: "Bạn gấp tờ báo lại. Mấy hôm sau bạn thấy bực mỗi khi nhớ đến con số ấy."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn ngồi cả buổi tối với cuốn sổ tay. Con số lớn làm bạn choáng, nhưng chia theo tháng thì không đến mức không làm nổi, và bạn bắt đầu gửi tiết kiệm đều hơn."
+      effects: { money: 0.05, knowledge: 1, happiness: -1 }
+    - weight: 1
+      text: "Bạn gấp tờ báo lại. Mấy hôm sau bạn thấy bực mỗi khi nhớ đến con số ấy."
+      effects: { happiness: -1 }
 
 # brief fact (older people living alone; driving licences returned by elderly drivers).
 - id: hist_jp_2000_licence

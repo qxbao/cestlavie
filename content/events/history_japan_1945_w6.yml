@@ -13,23 +13,17 @@
   weight: 10
   once: true
   sensitive: true
-  choices:
-    - id: buy_cheap
-      label: "Mua cá hạ giá, tin vào kiểm tra của chợ"
-      outcomes:
-        - weight: 2
-          text: "Cá được đo kiểm trước khi bán, và bữa tối nhà bạn có cá ngừ giá rẻ. Hàng xóm nhìn bạn lạ, nhưng không ai đau ốm."
-          effects: { money: 0.1, happiness: 1 }
-        - weight: 1
-          bad: true
-          text: "Cả nhà chẳng ai dám động đũa, rồi bạn đổ cá đi. Tiền mất, mà nỗi sợ vẫn còn."
-          effects: { money: -0.2, happiness: -2 }
-    - id: avoid_fish
-      label: "Không mua cá ngừ nữa"
-      outcomes:
-        - weight: 1
-          text: "Nhà bạn chuyển sang ăn rau và cá nhỏ trong mấy tháng. Bạn thấy yên tâm hơn, dù bữa cơm thiếu vị."
-          effects: { happiness: -1, health: 1 }
+  outcomes:
+    - weight: 2
+      text: "Cá được đo kiểm trước khi bán, và bữa tối nhà bạn có cá ngừ giá rẻ. Hàng xóm nhìn bạn lạ, nhưng không ai đau ốm."
+      effects: { money: 0.1, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Cả nhà chẳng ai dám động đũa, rồi bạn đổ cá đi. Tiền mất, mà nỗi sợ vẫn còn."
+      effects: { money: -0.2, happiness: -2 }
+    - weight: 1
+      text: "Nhà bạn chuyển sang ăn rau và cá nhỏ trong mấy tháng. Bạn thấy yên tâm hơn, dù bữa cơm thiếu vị."
+      effects: { happiness: -1, health: 1 }
 
 - id: hist_jp_1945_lucky_dragon_signatures
   status: draft
@@ -40,20 +34,14 @@
   when: 'year >= 1954 && year <= 1955 && age >= 16 && territory == "japan"'
   weight: 10
   once: true
-  choices:
-    - id: sign
-      label: "Ký tên và đưa cho hàng xóm"
-      outcomes:
-        - weight: 1
-          text: "Bạn ký, rồi cầm thêm mấy tờ đưa đi từng nhà trong phố. Có người ngại, có người ký ngay, và bạn thấy mình thuộc về một việc lớn."
-          effects: { relations: 2, happiness: 1, renown: 1 }
-          deeds: [service]
-    - id: decline
-      label: "Từ chối, không muốn dính vào chính trị"
-      outcomes:
-        - weight: 1
-          text: "Bạn trả lại tờ giấy, nói mình bận. Người đến xin chữ ký gật đầu rồi đi tiếp sang nhà bên."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn ký, rồi cầm thêm mấy tờ đưa đi từng nhà trong phố. Có người ngại, có người ký ngay, và bạn thấy mình thuộc về một việc lớn."
+      effects: { relations: 2, happiness: 1, renown: 1 }
+      deeds: [service]
+    - weight: 1
+      text: "Bạn trả lại tờ giấy, nói mình bận. Người đến xin chữ ký gật đầu rồi đi tiếp sang nhà bên."
+      effects: { happiness: -1 }
 
 - id: hist_jp_1945_hibakusha_neighbour
   status: draft
@@ -155,23 +143,14 @@
   when: 'year >= 1969 && year <= 1975 && age >= 18 && standing == "caste" && territory == "japan"'
   weight: 12
   once: true
-  choices:
-    - id: apply
-      label: "Đăng ký ngay vào chung cư mới"
-      outcomes:
-        - weight: 2
-          text: "Bạn nhận căn hộ có bếp riêng và nhà tắm. Lần đầu nhà bạn ngủ ở nơi không dột, và trẻ con có góc học bài."
-          effects: { happiness: 3, health: 1 }
-        - weight: 1
-          bad: true
-          text: "Danh sách chờ dài, bạn phải ở lại nhà cũ thêm hai năm. Nhưng nhìn nhà người khác lên, bạn vẫn nuôi hy vọng."
-          effects: { happiness: -1 }
-    - id: stay
-      label: "Ở lại nhà cũ, không muốn đổi chỗ"
-      outcomes:
-        - weight: 1
-          text: "Bạn quen từng con hẻm. Hàng xóm bên cạnh chuyển đi, và khu phố thay dần bộ mặt, còn bạn thì ở lại một mình."
-          effects: { happiness: -1, relations: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn nhận căn hộ có bếp riêng và nhà tắm. Lần đầu nhà bạn ngủ ở nơi không dột, và trẻ con có góc học bài."
+      effects: { happiness: 3, health: 1 }
+    - weight: 1
+      bad: true
+      text: "Danh sách chờ dài, bạn phải ở lại nhà cũ thêm hai năm. Nhưng nhìn nhà người khác lên, bạn vẫn nuôi hy vọng."
+      effects: { happiness: -1 }
 
 - id: hist_jp_1945_buraku_name_list
   status: draft
@@ -239,19 +218,13 @@
   weight: 9
   once: true
   sensitive: true
-  choices:
-    - id: stop_eating_fish
-      label: "Thôi ăn cá ở vịnh, đổi sang nơi khác đánh bắt"
-      outcomes:
-        - weight: 1
-          text: "Bạn kéo thuyền sang vùng biển xa hơn, tốn dầu và lỡ mối quen. Cả nhà ít khi bị bệnh về sau, và bạn nhẹ lòng dù ví mỏng đi."
-          effects: { money: -0.2, health: 1, happiness: 1 }
-    - id: keep_fishing
-      label: "Vẫn đánh cá ở vịnh vì không còn chỗ nào khác"
-      outcomes:
-        - weight: 1
-          text: "Bạn vẫn ra khơi mỗi sáng vì còn cả nhà phải nuôi. Cái tay hay run của bạn, bạn gạt đi là do lạnh."
-          effects: { money: 0.1, health: -3, happiness: -2 }
+  outcomes:
+    - weight: 1
+      text: "Bạn kéo thuyền sang vùng biển xa hơn, tốn dầu và lỡ mối quen. Cả nhà ít khi bị bệnh về sau, và bạn nhẹ lòng dù ví mỏng đi."
+      effects: { money: -0.2, health: 1, happiness: 1 }
+    - weight: 1
+      text: "Bạn vẫn ra khơi mỗi sáng vì còn cả nhà phải nuôi. Cái tay hay run của bạn, bạn gạt đi là do lạnh."
+      effects: { money: 0.1, health: -3, happiness: -2 }
 
 - id: hist_jp_1945_minamata_donation
   status: draft
@@ -312,19 +285,13 @@
   weight: 7
   once: true
   sensitive: true
-  choices:
-    - id: join_survey
-      label: "Cho người ta lấy mẫu đất và gạo ở nhà bạn"
-      outcomes:
-        - weight: 1
-          text: "Người khảo sát đến lấy mẫu, đo đạc cả ngày. Kết quả làm cả làng im lặng, nhưng ít ra có người đứng ra nói."
-          effects: { knowledge: 1, relations: 1, happiness: -1 }
-    - id: ignore_rumour
-      label: "Cho là tin đồn, vẫn ăn gạo nhà trồng"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghĩ chuyện đó không đến lượt mình. Vài năm sau, bạn mới thấy mấy cái đau lạ ở hông và lưng."
-          effects: { health: -3, happiness: -1 }
+  outcomes:
+    - weight: 1
+      text: "Người khảo sát đến lấy mẫu đất và gạo ở nhà bạn, đo đạc cả ngày. Kết quả làm cả làng im lặng, nhưng ít ra có người đứng ra nói."
+      effects: { knowledge: 1, relations: 1, happiness: -1 }
+    - weight: 1
+      text: "Bạn nghĩ chuyện đó không đến lượt mình và vẫn ăn gạo nhà trồng. Vài năm sau, bạn mới thấy mấy cái đau lạ ở hông và lưng."
+      effects: { health: -3, happiness: -1 }
 
 - id: hist_jp_1945_yokkaichi_asthma
   status: draft
@@ -449,19 +416,13 @@
   when: 'year >= 1961 && year <= 1966 && age >= 22 && age <= 55 && occupation != "" && occupation != "army_service" && territory == "japan"'
   weight: 10
   once: true
-  choices:
-    - id: spend
-      label: "Sắm đồ mới cho nhà"
-      outcomes:
-        - weight: 1
-          text: "Bạn mua ghế mới, thảm mới và vài bộ chén đĩa. Nhà thêm sáng sủa, nhưng cuối tháng ví mỏng đi."
-          effects: { money: -0.2, happiness: 3 }
-    - id: save_money
-      label: "Gửi tiết kiệm vào bưu điện"
-      outcomes:
-        - weight: 1
-          text: "Sổ tiết kiệm bưu điện dày dần theo từng năm. Bạn thấy yên tâm cho tuổi già, và tiếc vài món chưa mua."
-          effects: { money: 0.3, happiness: 1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn mua ghế mới, thảm mới và vài bộ chén đĩa. Nhà thêm sáng sủa, nhưng cuối tháng ví mỏng đi."
+      effects: { money: -0.2, happiness: 3 }
+    - weight: 1
+      text: "Sổ tiết kiệm bưu điện dày dần theo từng năm. Bạn thấy yên tâm cho tuổi già, và tiếc vài món chưa mua."
+      effects: { money: 0.3, happiness: 1 }
 
 # brief fact 23 (the move to the cities, the golden eggs).
 - id: hist_jp_1945_golden_eggs_train
@@ -530,23 +491,17 @@
   when: 'year >= 1960 && year <= 1974 && sex == "male" && age >= 22 && age <= 55 && residence == "rural" && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: go_work
-      label: "Lên thành phố làm việc mùa đông"
-      outcomes:
-        - weight: 2
-          text: "Bạn ở trọ cùng nhóm đồng hương, khuân gạch ngoài giá lạnh. Lương mỗi tháng bằng nhiều tháng tiền công ở quê."
-          effects: { money: 0.4, health: -1, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Công trình xảy ra tai nạn, bạn gãy tay và nghỉ cả mùa. Về lại làng, bạn nằm bên bếp lò mà tiếc công."
-          effects: { money: -0.1, health: -3 }
-    - id: stay_home
-      label: "Ở lại làng sửa nông cụ"
-      outcomes:
-        - weight: 1
-          text: "Bạn sửa cày, vá lưới, giúp nhà hàng xóm gánh nước. Tiền không có thêm, nhưng cả nhà ăn Tết đông đủ."
-          effects: { relations: 2, happiness: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn ở trọ cùng nhóm đồng hương, khuân gạch ngoài giá lạnh. Lương mỗi tháng bằng nhiều tháng tiền công ở quê."
+      effects: { money: 0.4, health: -1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Công trình xảy ra tai nạn, bạn gãy tay và nghỉ cả mùa. Về lại làng, bạn nằm bên bếp lò mà tiếc công."
+      effects: { money: -0.1, health: -3 }
+    - weight: 1
+      text: "Bạn ở lại làng sửa cày, vá lưới, giúp nhà hàng xóm gánh nước. Tiền không có thêm, nhưng cả nhà ăn Tết đông đủ."
+      effects: { relations: 2, happiness: 1 }
 
 - id: hist_jp_1945_sanchan_farm
   status: draft
@@ -557,23 +512,17 @@
   when: 'year >= 1961 && year <= 1973 && age >= 30 && age <= 70 && residence == "rural" && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: buy_cultivator
-      label: "Vay tiền mua máy cày nhỏ"
-      outcomes:
-        - weight: 2
-          text: "Chiếc máy cày nhỏ kêu phành phạch khắp ruộng, giúp việc đồng áng nhẹ đi. Cái nợ thì trả dần theo mùa gặt."
-          effects: { money: -0.3, health: 1, happiness: 2 }
-        - weight: 1
-          bad: true
-          text: "Máy hỏng vào đúng mùa cấy và cửa hàng sửa quá xa. Tiền vay còn đó, mà ruộng vẫn phải cấy bằng tay."
-          effects: { money: -0.4, happiness: -2 }
-    - id: do_by_hand
-      label: "Vẫn cày cấy bằng sức người"
-      outcomes:
-        - weight: 1
-          text: "Bạn quen đau lưng từ lâu. Mùa vụ đủ ăn, nhưng đôi tay chai thêm một lớp nữa."
-          effects: { health: -2, money: 0.1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn vay tiền mua chiếc máy cày nhỏ, kêu phành phạch khắp ruộng, giúp việc đồng áng nhẹ đi. Cái nợ thì trả dần theo mùa gặt."
+      effects: { money: -0.3, health: 1, happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Máy hỏng vào đúng mùa cấy và cửa hàng sửa quá xa. Tiền vay còn đó, mà ruộng vẫn phải cấy bằng tay."
+      effects: { money: -0.4, happiness: -2 }
+    - weight: 1
+      text: "Bạn vẫn cày cấy bằng sức người, quen đau lưng từ lâu. Mùa vụ đủ ăn, nhưng đôi tay chai thêm một lớp nữa."
+      effects: { health: -2, money: 0.1 }
 
 - id: hist_jp_1945_rice_surplus
   status: draft
@@ -584,19 +533,13 @@
   when: 'year >= 1969 && year <= 1975 && age >= 30 && age <= 70 && residence == "rural" && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: take_subsidy
-      label: "Nhận tiền, bỏ bớt ruộng"
-      outcomes:
-        - weight: 1
-          text: "Bạn nhận tiền hỗ trợ và để ruộng cỏ mọc. Ngắm thửa đất bỏ không, bạn thấy xót nhưng tiền thì có thật."
-          effects: { money: 0.2, happiness: -1 }
-    - id: keep_planting
-      label: "Vẫn cấy hết như mọi năm"
-      outcomes:
-        - weight: 1
-          text: "Bạn giữ cho ruộng đủ lúa, và bán phần dư theo giá thấp hơn. Nhìn bông lúa vàng, bạn thấy mình giữ được nghề."
-          effects: { money: -0.1, happiness: 2 }
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận tiền hỗ trợ và để ruộng cỏ mọc. Ngắm thửa đất bỏ không, bạn thấy xót nhưng tiền thì có thật."
+      effects: { money: 0.2, happiness: -1 }
+    - weight: 1
+      text: "Bạn vẫn cấy hết như mọi năm, và bán phần dư theo giá thấp hơn. Nhìn bông lúa vàng, bạn thấy mình giữ được nghề."
+      effects: { money: -0.1, happiness: 2 }
 
 # brief fact 24 (the sararīman, danchi, married women's work).
 - id: hist_jp_1945_danchi_lottery
@@ -662,20 +605,14 @@
   when: 'year >= 1958 && year <= 1973 && sex == "female" && age >= 24 && age <= 50 && occupation == "" && home.partner == "spouse" && home.children_here > 0 && residence == "urban" && territory == "japan"'
   weight: 10
   once: true
-  choices:
-    - id: neighbour_circle
-      label: "Cùng mấy bà hàng xóm lập nhóm may vá"
-      outcomes:
-        - weight: 2
-          text: "Chiều chiều mấy người ngồi may áo, nói chuyện giá gạo và con cái. Từ đó bạn có bạn tâm tình, và thấy chung cư bớt lạnh."
-          effects: { relations: 3, happiness: 2 }
-    - id: study_alone
-      label: "Tự học để có nghề sau này"
-      outcomes:
-        - weight: 1
-          text: "Bạn học kế toán qua sách đêm đêm. Có người cười, nhưng bạn tin sau này có ngày mình cần đến."
-          effects: { knowledge: 2, happiness: 1 }
-          deeds: [study]
+  outcomes:
+    - weight: 2
+      text: "Chiều chiều mấy người ngồi may áo, nói chuyện giá gạo và con cái. Từ đó bạn có bạn tâm tình, và thấy chung cư bớt lạnh."
+      effects: { relations: 3, happiness: 2 }
+    - weight: 1
+      text: "Bạn học kế toán qua sách đêm đêm. Có người cười, nhưng bạn tin sau này có ngày mình cần đến."
+      effects: { knowledge: 2, happiness: 1 }
+      deeds: [study]
 
 - id: hist_jp_1945_marriage_retire_ruling
   status: draft
@@ -716,23 +653,17 @@
   when: 'year >= 1955 && year <= 1965 && age >= 25 && age <= 60 && !home_has.tv && territory == "japan"'
   weight: 11
   once: true
-  choices:
-    - id: buy_on_credit
-      label: "Mua trả góp một chiếc"
-      outcomes:
-        - weight: 2
-          text: "Tối đầu tiên cả xóm kéo sang xem võ đài. Nhà bạn đông như hội, bạn vui nhưng nghĩ đến khoản trả góp mỗi tháng."
-          effects: { money: -0.4, happiness: 4, relations: 2 }
-        - weight: 1
-          bad: true
-          text: "Lương tháng ấy hụt và bạn trễ kỳ trả góp. Người bán đến nhà nhắc, hàng xóm nghe thấy."
-          effects: { money: -0.5, happiness: -1, relations: -1 }
-    - id: wait
-      label: "Chưa mua, sang nhà hàng xóm xem nhờ"
-      outcomes:
-        - weight: 1
-          text: "Bạn mang ít bánh ngọt sang, ngồi xem chung cả tối. Chẳng ai phàn nàn, và ví vẫn còn nguyên."
-          effects: { relations: 2, happiness: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn mua trả góp một chiếc. Tối đầu tiên cả xóm kéo sang xem võ đài, nhà bạn đông như hội, và bạn vui nhưng nghĩ đến khoản trả góp mỗi tháng."
+      effects: { money: -0.4, happiness: 4, relations: 2 }
+    - weight: 1
+      bad: true
+      text: "Lương tháng ấy hụt và bạn trễ kỳ trả góp. Người bán đến nhà nhắc, hàng xóm nghe thấy."
+      effects: { money: -0.5, happiness: -1, relations: -1 }
+    - weight: 1
+      text: "Bạn chưa mua mà mang ít bánh ngọt sang nhà hàng xóm, ngồi xem chung cả tối. Chẳng ai phàn nàn, và ví vẫn còn nguyên."
+      effects: { relations: 2, happiness: 1 }
 
 - id: hist_jp_1945_royal_wedding
   status: draft
@@ -774,19 +705,13 @@
   when: 'year >= 1955 && year <= 1968 && age >= 25 && age <= 55 && home.children_here > 0 && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: buy_machine
-      label: "Mua máy giặt trả góp"
-      outcomes:
-        - weight: 1
-          text: "Máy kêu ì ầm, nước chảy tràn mỗi lần quên đổ. Nhưng cả buổi sáng được trả lại cho bạn, và hàng xóm sang xem như xem phép lạ."
-          effects: { money: -0.3, happiness: 3, health: 1 }
-    - id: save_for_kids
-      label: "Để dành tiền cho con ăn học"
-      outcomes:
-        - weight: 1
-          text: "Bạn vẫn ngồi giặt bên thùng nước lạnh. Con bạn lên lớp mới với quần áo sạch, và bạn thấy việc mình làm đáng giá."
-          effects: { money: 0.1, knowledge: 1, health: -1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn mua máy giặt trả góp. Máy kêu ì ầm, nước chảy tràn mỗi lần quên đổ, nhưng cả buổi sáng được trả lại cho bạn, và hàng xóm sang xem như xem phép lạ."
+      effects: { money: -0.3, happiness: 3, health: 1 }
+    - weight: 1
+      text: "Bạn vẫn ngồi giặt bên thùng nước lạnh để dành tiền cho con ăn học. Con bạn lên lớp mới với quần áo sạch, và bạn thấy việc mình làm đáng giá."
+      effects: { money: 0.1, knowledge: 1, health: -1 }
 
 # brief fact 26 (the 1964 Olympics and the Shinkansen).
 - id: hist_jp_1945_olympics_1964
@@ -798,23 +723,17 @@
   when: 'year == 1964 && age >= 8 && territory == "japan"'
   weight: 12
   once: true
-  choices:
-    - id: go_to_route
-      label: "Ra đứng bên đường xem cuộc thi chạy"
-      outcomes:
-        - weight: 2
-          text: "Bạn đứng chen cùng cả nghìn người vẫy cờ khi các vận động viên chạy qua. Người nước ngoài cười chào, và bạn thấy mình như một phần của sự kiện."
-          effects: { happiness: 4, relations: 1 }
-        - weight: 1
-          bad: true
-          text: "Chen quá đông, bạn mất ví giữa đám đông và đứng cả buổi mà chẳng thấy được gì."
-          effects: { money: -0.1, happiness: 0 }
-    - id: keep_working
-      label: "Vẫn đi làm, nghe tin qua đài"
-      outcomes:
-        - weight: 1
-          text: "Bạn làm việc đến chiều, nghe đài đọc từng kết quả. Tối về cả xóm kể lại những pha mà bạn không thấy."
-          effects: { money: 0.1, happiness: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng chen cùng cả nghìn người vẫy cờ khi các vận động viên chạy qua. Người nước ngoài cười chào, và bạn thấy mình như một phần của sự kiện."
+      effects: { happiness: 4, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Chen quá đông, bạn mất ví giữa đám đông và đứng cả buổi mà chẳng thấy được gì."
+      effects: { money: -0.1 }
+    - weight: 1
+      text: "Bạn làm việc đến chiều, nghe đài đọc từng kết quả. Tối về cả xóm kể lại những pha mà bạn không thấy."
+      effects: { money: 0.1, happiness: 1 }
 
 - id: hist_jp_1945_shinkansen_ride
   status: draft
@@ -825,23 +744,17 @@
   when: 'year >= 1964 && year <= 1970 && age >= 18 && age <= 70 && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: ride
-      label: "Mua vé đi thử một chuyến"
-      outcomes:
-        - weight: 2
-          text: "Tàu lướt êm đến mức cốc trà trên bàn không gợn. Bạn đến Osaka còn sớm, và người thân ngạc nhiên vì bạn đến nhanh thế."
-          effects: { money: -0.2, happiness: 3, relations: 2 }
-        - weight: 1
-          bad: true
-          text: "Vé đắt hơn bạn tính, và về nhà bạn phải nhịn chi tiêu mấy tuần. Nhưng cảnh Phú Sĩ ngoài cửa sổ vẫn đáng."
-          effects: { money: -0.3, happiness: 1 }
-    - id: old_train
-      label: "Vẫn đi tàu thường, rẻ hơn"
-      outcomes:
-        - weight: 1
-          text: "Bạn đi cả ngày, ăn hộp cơm bán ở ga. Mỏi, nhưng bạn tiết kiệm được kha khá."
-          effects: { money: 0.1, health: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn mua vé đi thử một chuyến. Tàu lướt êm đến mức cốc trà trên bàn không gợn, bạn đến Osaka còn sớm, và người thân ngạc nhiên vì bạn đến nhanh thế."
+      effects: { money: -0.2, happiness: 3, relations: 2 }
+    - weight: 1
+      bad: true
+      text: "Vé đắt hơn bạn tính, và về nhà bạn phải nhịn chi tiêu mấy tuần. Nhưng cảnh Phú Sĩ ngoài cửa sổ vẫn đáng."
+      effects: { money: -0.3, happiness: 1 }
+    - weight: 1
+      text: "Bạn vẫn đi tàu thường cho rẻ hơn, cả ngày trời, ăn hộp cơm bán ở ga. Mỏi, nhưng bạn tiết kiệm được kha khá."
+      effects: { money: 0.1, health: -1 }
 
 - id: hist_jp_1945_expo_1970
   status: draft
@@ -852,23 +765,17 @@
   when: 'year == 1970 && age >= 6 && age <= 70 && territory == "japan"'
   weight: 11
   once: true
-  choices:
-    - id: visit_expo
-      label: "Đưa gia đình đi xem hội chợ"
-      outcomes:
-        - weight: 2
-          text: "Hàng người xếp dài mấy tiếng trước nhà trưng bày, nhưng trẻ con vẫn hớn hở. Cả nhà về mệt lử với đống tờ rơi và lòng đầy hy vọng về tương lai."
-          effects: { money: -0.2, happiness: 4, knowledge: 1 }
-        - weight: 1
-          bad: true
-          text: "Đông đến mức bạn chỉ đi được vài nhà trưng bày, còn lại là chờ đợi dưới nắng. Cả nhà về mà mặt nhăn nhó."
-          effects: { money: -0.2, happiness: 0 }
-    - id: skip_expo
-      label: "Bỏ qua, ở nhà làm việc"
-      outcomes:
-        - weight: 1
-          text: "Người quen kể chuyện về hội chợ suốt mấy tuần. Bạn nghe mà thấy mình hơi thiệt, nhưng ví vẫn đầy."
-          effects: { money: 0.1, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Hàng người xếp dài mấy tiếng trước nhà trưng bày, nhưng trẻ con vẫn hớn hở. Cả nhà về mệt lử với đống tờ rơi và lòng đầy hy vọng về tương lai."
+      effects: { money: -0.2, happiness: 4, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Đông đến mức bạn chỉ đi được vài nhà trưng bày, còn lại là chờ đợi dưới nắng. Cả nhà về mà mặt nhăn nhó."
+      effects: { money: -0.2 }
+    - weight: 1
+      text: "Bạn ở nhà làm việc, còn người quen kể chuyện về hội chợ suốt mấy tuần. Bạn nghe mà thấy mình hơi thiệt, nhưng ví vẫn đầy."
+      effects: { money: 0.1, happiness: -1 }
 
 # brief fact 28 (the Vietnam War), 29 (the student movement).
 - id: hist_jp_1945_student_barricade
@@ -935,25 +842,16 @@
   when: 'year >= 1965 && year <= 1973 && age >= 18 && age <= 65 && residence == "urban" && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: walk
-      label: "Đi bộ cùng nhóm vào tối thứ Bảy"
-      outcomes:
-        - weight: 1
-          text: "Đoàn người đi lặng lẽ trên phố, cầm biển viết tay. Người bên đường ngạc nhiên, có người nhập đoàn và bạn thấy mình không đơn độc."
-          effects: { relations: 2, heat: 1, happiness: 1 }
-    - id: donate_only
-      label: "Chỉ quyên góp tiền cho nhóm"
-      outcomes:
-        - weight: 1
-          text: "Bạn bỏ ít tiền vào hòm rồi đi tiếp. Việc nhỏ, nhưng bạn thấy mình làm được điều gì đó."
-          effects: { money: -0.05, happiness: 1 }
-    - id: not_involved
-      label: "Không tham gia, chuyện xa vời"
-      outcomes:
-        - weight: 1
-          text: "Bạn thấy chiến tranh xa, còn việc nhà gần hơn. Nhưng mỗi khi nghe máy bay ngang trời, bạn lại nghĩ đến nó."
-          effects: { happiness: 0 }
+  outcomes:
+    - weight: 1
+      text: "Đoàn người đi lặng lẽ trên phố, cầm biển viết tay. Người bên đường ngạc nhiên, có người nhập đoàn và bạn thấy mình không đơn độc."
+      effects: { relations: 2, heat: 1, happiness: 1 }
+    - weight: 1
+      text: "Bạn bỏ ít tiền vào hòm quyên góp của nhóm rồi đi tiếp. Việc nhỏ, nhưng bạn thấy mình làm được điều gì đó."
+      effects: { money: -0.05, happiness: 1 }
+    - weight: 1
+      text: "Bạn thấy chiến tranh xa, còn việc nhà gần hơn. Nhưng mỗi khi nghe máy bay ngang trời, bạn lại nghĩ đến nó."
+      effects: { happiness: 0 }
 
 - id: hist_jp_1945_vietnam_repair_orders
   status: draft
@@ -964,19 +862,13 @@
   when: 'year >= 1965 && year <= 1972 && age >= 20 && age <= 60 && occupation in ["mechanic", "welder", "tailor", "seamstress_workshop", "smith", "line_worker"] && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: take_orders
-      label: "Nhận đơn hàng, việc nào cũng là việc"
-      outcomes:
-        - weight: 2
-          text: "Tháng nào xưởng cũng đầy việc, và bạn có thêm tiền lo cho con cái. Bạn tự nhủ mình chỉ sửa xe, không làm gì khác."
-          effects: { money: 0.4, happiness: 1, relations: -1 }
-    - id: refuse_orders
-      label: "Từ chối, không muốn dính vào chuyện chiến tranh"
-      outcomes:
-        - weight: 1
-          text: "Chủ xưởng gật đầu miễn cưỡng và đưa việc cho người khác. Bạn nhận phần việc dân sự ít hơn, nhưng lòng yên."
-          effects: { money: -0.1, happiness: 1 }
+  outcomes:
+    - weight: 2
+      text: "Tháng nào xưởng cũng đầy việc, và bạn có thêm tiền lo cho con cái. Bạn tự nhủ mình chỉ sửa xe, không làm gì khác."
+      effects: { money: 0.4, happiness: 1, relations: -1 }
+    - weight: 1
+      text: "Bạn nhận phần việc dân sự ít hơn, còn đơn hàng của quân Mỹ chủ xưởng đưa cho người khác. Tiền ít đi một chút, nhưng lòng yên."
+      effects: { money: -0.1, happiness: 1 }
 
 # brief fact 27 (Okinawa).
 - id: hist_jp_1945_okinawa_land_letter
@@ -985,7 +877,7 @@
   scene: [village, day, desk]
   title: "Thư từ Okinawa"
   text: "Người bà con xa ở Okinawa viết thư kể rằng quân Mỹ mang xe ủi và lưỡi lê đến, san ruộng làng để xây căn cứ mới. Họ bị đền ít, và nhiều gia đình phải dời sang nơi khác."
-  when: 'year >= 1955 && year <= 1958 && age >= 18 && territory == "japan"'
+  when: 'year >= 1955 && year <= 1958 && age >= 18 && territory == "japan" && facts.jp_people != "okinawan"'
   weight: 8
   once: true
   sensitive: true
@@ -1010,7 +902,7 @@
   scene: [city, day]
   title: "Máy bay từ Kadena"
   text: "Từ năm 1965, máy bay ném bom B-52 cất cánh từ Kadena sang Việt Nam. Người bà con ở Okinawa kể rằng tiếng động rung cả nhà, và người ở đó muốn trở về với Nhật, nơi có hiến pháp bỏ chiến tranh."
-  when: 'year >= 1965 && year <= 1969 && age >= 18 && territory == "japan"'
+  when: 'year >= 1965 && year <= 1969 && age >= 18 && territory == "japan" && facts.jp_people != "okinawan"'
   weight: 8
   once: true
   outcomes:
@@ -1027,22 +919,16 @@
   scene: [city, spring, day]
   title: "Okinawa trở về"
   text: "Ngày 15 tháng Năm năm 1972, Okinawa được trao trả cho Nhật sau gần ba mươi năm do Mỹ quản lý. Người ta đổi đô la ra yên, nhưng phần lớn căn cứ Mỹ vẫn ở đó và nhiều người trên đảo chưa thấy được ăn mừng."
-  when: 'year == 1972 && age >= 10 && territory == "japan"'
+  when: 'year == 1972 && age >= 10 && territory == "japan" && facts.jp_people != "okinawan"'
   weight: 11
   once: true
-  choices:
-    - id: cheer
-      label: "Cùng mọi người mừng ngày trở về"
-      outcomes:
-        - weight: 1
-          text: "Bạn đứng xem lễ qua đài phát thanh, vỗ tay cùng cả phòng. Nhưng nghe tin về căn cứ, bạn thấy niềm vui chưa trọn."
-          effects: { happiness: 2, relations: 1 }
-    - id: protest_bases
-      label: "Cùng đoàn người phản đối căn cứ còn lại"
-      outcomes:
-        - weight: 1
-          text: "Đoàn người đi dưới mưa, nói rằng trở về không có nghĩa là hết gánh nặng. Bạn đi cùng họ, và nghe nhiều tiếng thở dài."
-          effects: { relations: 2, heat: 1, happiness: -1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng xem lễ qua đài phát thanh, vỗ tay cùng cả phòng. Nhưng nghe tin về căn cứ, bạn thấy niềm vui chưa trọn."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Đoàn người đi dưới mưa, nói rằng trở về không có nghĩa là hết gánh nặng. Bạn đi cùng họ, và nghe nhiều tiếng thở dài."
+      effects: { relations: 2, heat: 1, happiness: -1 }
 
 # brief fact 32 (the oil shock).
 - id: hist_jp_1945_oil_shock_rush
@@ -1054,23 +940,17 @@
   when: 'year == 1973 && age >= 15 && territory == "japan"'
   weight: 12
   once: true
-  choices:
-    - id: stockpile
-      label: "Chen vào mua thật nhiều cho an tâm"
-      outcomes:
-        - weight: 2
-          text: "Bạn chen mua đủ thứ, về nhà chất đầy một góc. Hôm sau cửa hàng lại đầy hàng, và bạn nhìn đống đồ mà ngượng."
-          effects: { money: -0.2, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Bạn bị đẩy ngã giữa đám đông, mua chẳng được gì mà còn bầm đầu gối."
-          effects: { health: -1, happiness: -2 }
-    - id: stay_calm
-      label: "Không mua, tin là chỉ tạm thời"
-      outcomes:
-        - weight: 2
-          text: "Bạn mua đúng phần cần, vài ngày sau hàng lại về. Bạn thở phào, và nhìn hàng xóm vận chuyển đồ chất đầy cũng hơi buồn cười."
-          effects: { happiness: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn chen mua đủ thứ, về nhà chất đầy một góc. Hôm sau cửa hàng lại đầy hàng, và bạn nhìn đống đồ mà ngượng."
+      effects: { money: -0.2, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị đẩy ngã giữa đám đông, mua chẳng được gì mà còn bầm đầu gối."
+      effects: { health: -1, happiness: -2 }
+    - weight: 2
+      text: "Bạn chỉ mua đúng phần cần, vài ngày sau hàng lại về. Bạn thở phào, và nhìn hàng xóm vận chuyển đồ chất đầy cũng hơi buồn cười."
+      effects: { happiness: 1 }
 
 - id: hist_jp_1945_oil_shock_wages
   status: draft
@@ -1109,19 +989,13 @@
   when: 'year >= 1961 && year <= 1963 && age >= 20 && age <= 65 && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: enroll
-      label: "Đăng ký ngay và đóng phí đều"
-      outcomes:
-        - weight: 1
-          text: "Bạn nhận sổ nhỏ có tên mình. Về sau lúc ốm đau bạn không phải bán đồ để trả tiền thuốc."
-          effects: { money: -0.1, health: 1, happiness: 1 }
-    - id: delay
-      label: "Chần chừ, đợi xem thế nào"
-      outcomes:
-        - weight: 1
-          text: "Bạn lần khần mãi, rồi một năm sau ốm nặng mà chưa tham gia. Tiền thuốc lấy hết phần dành dụm."
-          effects: { money: -0.3, health: -1, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn nhận sổ nhỏ có tên mình và đóng phí đều. Về sau lúc ốm đau bạn không phải bán đồ để trả tiền thuốc."
+      effects: { money: -0.1, health: 1, happiness: 1 }
+    - weight: 1
+      text: "Bạn lần khần mãi chưa đăng ký, rồi một năm sau ốm nặng. Tiền thuốc lấy hết phần dành dụm."
+      effects: { money: -0.3, health: -1, happiness: -1 }
 
 - id: hist_jp_1945_elderly_free_care
   status: draft
@@ -1238,16 +1112,10 @@
   when: 'year >= 1946 && year <= 1956 && age >= 5 && age <= 12 && territory == "japan"'
   weight: 9
   once: true
-  choices:
-    - id: buy_candy
-      label: "Dành tiền tiêu vặt mua kẹo để được ngồi hàng đầu"
-      outcomes:
-        - weight: 1
-          text: "Bạn ngồi hàng đầu, mút kẹo và nghe tới đoạn gay cấn nhất. Về nhà bạn kể lại cho em, và nhớ truyện hơn nhớ kẹo."
-          effects: { happiness: 3, money: -0.02 }
-    - id: watch_from_back
-      label: "Đứng sau xem ké không mua"
-      outcomes:
-        - weight: 1
-          text: "Ông bán kẹo liếc thấy bạn nhưng không đuổi. Câu chuyện cuối cùng làm bạn quên cả đói."
-          effects: { happiness: 2 }
+  outcomes:
+    - weight: 2
+      text: "Bạn dành tiền tiêu vặt mua kẹo để ngồi hàng đầu, mút kẹo và nghe tới đoạn gay cấn nhất. Về nhà bạn kể lại cho em, và nhớ truyện hơn nhớ kẹo."
+      effects: { happiness: 3, money: -0.02 }
+    - weight: 1
+      text: "Bạn đứng sau xem ké. Ông bán kẹo liếc thấy bạn nhưng không đuổi, và câu chuyện cuối cùng làm bạn quên cả đói."
+      effects: { happiness: 2 }

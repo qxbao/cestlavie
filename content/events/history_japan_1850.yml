@@ -56,24 +56,14 @@
   when: 'year >= 1850 && year <= 1867 && age >= 16 && age <= 70 && polity == "tokugawa_shogunate"'
   weight: 9
   once: true
-  choices:
-    - id: full
-      label: "Làm lễ đầy đủ như các nhà khá giả"
-      outcomes:
-        - weight: 1
-          text: "Cả xóm đến tiễn, sư tụng kinh suốt buổi. Tiền cạn đi nhiều, nhưng nhà bạn giữ được thể diện."
-          effects: { money: -0.4, relations: 2, devotion: 1 }
-          deeds: [devotion]
-    - id: simple
-      label: "Làm lễ đơn giản theo sức nhà"
-      outcomes:
-        - weight: 2
-          text: "Sư không nói gì, nhưng nhìn bao tiền hơi nhẹ. Bạn thấy lòng nhẹ đi khi đồng bạc còn lại đủ qua mùa."
-          effects: { money: -0.15, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Có người trong xóm xì xào nhà bạn keo kiệt với người đã khuất, bạn nghe mà tủi."
-          effects: { money: -0.15, relations: -2, happiness: -2 }
+  outcomes:
+    - weight: 2
+      text: "Cả xóm đến tiễn, sư tụng kinh suốt buổi. Tiền làm lễ cạn đi nhiều, nhưng nhà bạn giữ được thể diện."
+      effects: { money: -0.3, relations: 2, devotion: 1 }
+    - weight: 1
+      bad: true
+      text: "Nhà bạn đành làm lễ đơn giản cho vừa túi. Có người trong xóm xì xào nhà bạn keo kiệt với người đã khuất, bạn nghe mà tủi."
+      effects: { money: -0.15, relations: -2, happiness: -2 }
 
 - id: hist_jp_1850_rice_tax
   status: draft
@@ -84,23 +74,13 @@
   when: 'year >= 1850 && year <= 1867 && age >= 18 && age <= 65 && polity == "tokugawa_shogunate" && residence == "rural"'
   weight: 10
   once: true
-  choices:
-    - id: pay
-      label: "Nộp đủ, tự cắt khẩu phần mùa đông"
-      outcomes:
-        - weight: 1
-          text: "Bạn nộp đủ số gạo, mùa đông ăn cháo loãng độn rau khô. Đầu xuân, bụng đói nhưng không nợ ai."
-          effects: { money: -0.2, health: -1 }
-    - id: petition
-      label: "Cùng vài người xin trưởng làng tâu hộ"
-      outcomes:
-        - weight: 2
-          text: "Trưởng làng chịu thay mặt cả xóm trình xin giảm. Được giảm một phần nhỏ, ai cũng thở phào."
-          effects: { money: 0.1, relations: 2 }
-        - weight: 1
-          bad: true
-          text: "Lời xin bị bác. Trưởng làng ghi tên những người đứng đầu đơn vào sổ, bạn ăn ngủ không yên mấy hôm."
-          effects: { heat: 2, happiness: -2 }
+  outcomes:
+    - weight: 3
+      text: "Nhà bạn nộp đủ số gạo, mùa đông ăn cháo loãng độn rau khô. Đầu xuân, bụng đói nhưng không nợ ai."
+      effects: { money: -0.2, health: -1 }
+    - weight: 1
+      text: "Trưởng làng thay mặt cả xóm trình xin giảm. Được giảm một phần nhỏ, ai cũng thở phào."
+      effects: { money: 0.1, relations: 2 }
 
 - id: hist_jp_1850_black_ships
   status: draft
@@ -111,23 +91,17 @@
   when: 'year >= 1853 && year <= 1854 && age >= 10 && age <= 65 && polity == "tokugawa_shogunate"'
   weight: 11
   once: true
-  choices:
-    - id: see
-      label: "Rủ bạn ra bờ biển xem tàu"
-      outcomes:
-        - weight: 2
-          text: "Bạn đứng giữa đám đông, nhìn khói đen cuộn lên từ ống tàu. Về nhà, bạn kể mãi chuyện chiếc tàu không cần buồm."
-          effects: { knowledge: 2, happiness: 1 }
-        - weight: 1
-          bad: true
-          text: "Lính canh đuổi dân ra khỏi bờ, bạn bị xô ngã giữa đám người hoảng hốt."
-          effects: { health: -1, happiness: -1 }
-    - id: stay
-      label: "Ở nhà, nghe người đi chợ kể lại"
-      outcomes:
-        - weight: 1
-          text: "Mỗi người đi chợ về kể một khác: có người nói tàu to bằng núi, có người nói họ đến để đánh. Bạn nghe và chẳng biết tin ai."
-          effects: { knowledge: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn theo đám đông ra bờ biển, nhìn khói đen cuộn lên từ ống tàu. Về nhà, bạn kể mãi chuyện chiếc tàu không cần buồm."
+      effects: { knowledge: 2, happiness: 1 }
+    - weight: 1
+      text: "Mỗi người đi chợ về kể một khác: có người nói tàu to bằng núi, có người nói họ đến để đánh. Bạn nghe và chẳng biết tin ai."
+      effects: { knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Lính canh đuổi dân ra khỏi bờ, bạn bị xô ngã giữa đám người hoảng hốt."
+      effects: { health: -1, happiness: -1 }
 
 - id: hist_jp_1850_ports_open
   status: draft
@@ -188,35 +162,14 @@
   when: 'year == 1858 && age >= 4 && age <= 70 && polity == "tokugawa_shogunate"'
   weight: 12
   once: true
-  choices:
-    - id: stay
-      label: "Ở nhà, đun sôi nước, đóng cửa kỹ"
-      outcomes:
-        - weight: 3
-          text: "Cả nhà bạn uống nước đun sôi, ăn cháo trắng, bước ra đường rất ít. Dịch qua, nhà bạn vẫn đủ người."
-          effects: { happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Người nhà ngã bệnh giữa đêm, nôn mửa và co giật. Bạn thức trắng mấy đêm chăm nom, người sút đi thấy rõ."
-          effects: { health: -3, happiness: -4 }
-    - id: flee
-      label: "Chạy về quê họ hàng ở vùng núi"
-      outcomes:
-        - weight: 2
-          text: "Bạn cuốc bộ mấy ngày đường lên quê họ hàng. Họ tiếp đón dè dặt, nhưng bạn thoát được đợt dịch tồi tệ nhất."
-          effects: { money: -0.1, relations: -1 }
-        - weight: 1
-          bad: true
-          text: "Dọc đường bạn bị chặn lại vì sợ mang bệnh, phải nằm nhờ ở chuồng ngựa một đêm lạnh buốt."
-          effects: { health: -2, happiness: -2 }
-    - id: pray
-      label: "Xin bùa ở chùa, quỳ cầu suốt đêm"
-      when: "age >= 10"
-      outcomes:
-        - weight: 1
-          text: "Bạn quỳ suốt đêm trước tượng, tay nắm chặt lá bùa. Lòng yên hơn, dù chẳng ai biết bùa có ích gì."
-          effects: { devotion: 2, happiness: 1 }
-          deeds: [devotion]
+  outcomes:
+    - weight: 3
+      text: "Cả nhà bạn uống nước đun sôi, ăn cháo trắng, bước ra đường rất ít. Dịch qua, nhà bạn vẫn đủ người."
+      effects: { happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Người nhà ngã bệnh giữa đêm, nôn mửa và co giật. Bạn thức trắng mấy đêm chăm nom, người sút đi thấy rõ."
+      effects: { health: -3, happiness: -4 }
 
 - id: hist_jp_1850_harris_treaty
   status: draft
@@ -303,19 +256,10 @@
   when: 'year == 1862 && age >= 12 && age <= 60 && polity == "tokugawa_shogunate"'
   weight: 8
   once: true
-  choices:
-    - id: kneel
-      label: "Quỳ rạp xuống như mọi người"
-      outcomes:
-        - weight: 1
-          text: "Bạn áp trán xuống bụi đường, nghe tiếng la hét phía xa. Chuyện một người Anh bị chém đến tối đã lan khắp vùng."
-          effects: { happiness: -2, heat: 1 }
-    - id: away
-      label: "Lui vào ngõ nhỏ chờ đoàn qua"
-      outcomes:
-        - weight: 1
-          text: "Bạn thoát khỏi chuyện rắc rối, chỉ nghe tin sau đó: tàu chiến Anh sẽ đến đòi bồi thường."
-          effects: { knowledge: 1, happiness: -1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn quỳ rạp, áp trán xuống bụi đường, nghe tiếng la hét phía xa. Chuyện một người Anh bị chém đến tối đã lan khắp vùng."
+      effects: { happiness: -2, heat: 1 }
 
 - id: hist_jp_1850_kagoshima_guns
   status: draft
@@ -359,24 +303,10 @@
   when: 'year >= 1863 && year <= 1867 && age >= 14 && age <= 60 && polity == "tokugawa_shogunate" && residence == "urban"'
   weight: 7
   once: true
-  choices:
-    - id: shut
-      label: "Đóng cửa sớm, tắt đèn"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghe tiếng guốc, tiếng kiếm lách cách ngoài phố mà không dám ló đầu. Sáng ra, tường nhà bên bị xước sâu."
-          effects: { happiness: -1 }
-    - id: sell
-      label: "Mở cửa bán rượu và cơm nguội cho đám võ sĩ"
-      outcomes:
-        - weight: 2
-          text: "Bạn kiếm được món tiền lớn trong một đêm, nhưng phải nhắm mắt trước những lời đe dọa nửa đùa nửa thật."
-          effects: { money: 0.3, heat: 1 }
-          deeds: [trade]
-        - weight: 1
-          bad: true
-          text: "Hai nhóm võ sĩ cãi nhau ngay trong quán, bàn ghế vỡ nát. Họ bỏ đi mà không trả đồng nào."
-          effects: { money: -0.3, happiness: -2 }
+  outcomes:
+    - weight: 1
+      text: "Cả phố đóng cửa sớm. Bạn nghe tiếng guốc, tiếng kiếm lách cách ngoài phố mà không dám ló đầu. Sáng ra, tường nhà bên bị xước sâu."
+      effects: { happiness: -1 }
 
 - id: hist_jp_1850_pilgrim_ise
   status: draft
@@ -387,24 +317,14 @@
   when: 'year >= 1850 && year <= 1867 && age >= 16 && age <= 60 && polity == "tokugawa_shogunate"'
   weight: 8
   once: true
-  choices:
-    - id: go
-      label: "Lên đường, mang bùa về cho cả xóm"
-      outcomes:
-        - weight: 3
-          text: "Bạn đi bộ nhiều tuần, được người dọc đường cho ăn nghỉ. Về làng, ai cũng chen đến xin bùa và nghe kể chuyện."
-          effects: { knowledge: 2, relations: 2, devotion: 1, money: -0.1 }
-          deeds: [devotion]
-        - weight: 1
-          bad: true
-          text: "Giữa đường bạn đau chân, phải nằm lại ở quán trọ mấy ngày, tiền đi đường vơi quá nửa."
-          effects: { money: -0.3, health: -1 }
-    - id: yield
-      label: "Nhường suất cho người lớn tuổi hơn"
-      outcomes:
-        - weight: 1
-          text: "Cụ già trong xóm đi thay bạn và mang về cho bạn một cái bùa nhỏ. Bạn được tiếng biết nhường nhịn."
-          effects: { relations: 2, renown: 1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn đi bộ nhiều tuần, được người dọc đường cho ăn nghỉ. Về làng, ai cũng chen đến xin bùa và nghe kể chuyện."
+      effects: { knowledge: 2, relations: 2, devotion: 1, money: -0.1 }
+    - weight: 1
+      bad: true
+      text: "Giữa đường bạn đau chân, phải nằm lại ở quán trọ mấy ngày, tiền đi đường vơi quá nửa."
+      effects: { money: -0.3, health: -1 }
 
 - id: hist_jp_1850_edo_fire
   status: draft
@@ -623,23 +543,14 @@
   when: 'year == 1867 && age >= 6 && age <= 60 && polity == "tokugawa_shogunate"'
   weight: 10
   once: true
-  choices:
-    - id: dance
-      label: "Nhảy theo đám đông"
-      outcomes:
-        - weight: 3
-          text: "Bạn nhảy đến khản giọng, ăn cơm với mấy nhà lạ. Đêm ấy không ai nhớ mình là ai."
-          effects: { happiness: 3, health: -1, relations: 1 }
-        - weight: 1
-          bad: true
-          text: "Trong đám đông, bạn mất túi tiền và một chiếc guốc."
-          effects: { money: -0.1, happiness: -1 }
-    - id: home
-      label: "Ở nhà trông cửa, nhìn qua khe"
-      outcomes:
-        - weight: 1
-          text: "Bạn thấy đoàn người đi qua rực màu áo, tiếng hô nối nhau cả đêm. Sáng ra phố đầy giấy bùa và vỏ chén."
-          effects: { knowledge: 1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn nhảy theo đám đông đến khản giọng, ăn cơm với mấy nhà lạ. Đêm ấy không ai nhớ mình là ai."
+      effects: { happiness: 3, health: -1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Trong đám đông, bạn mất túi tiền và một chiếc guốc."
+      effects: { money: -0.1, happiness: -1 }
 
 - id: hist_jp_1850_restoration_major
   status: draft
@@ -771,21 +682,13 @@
   when: 'year == 1868 && age >= 12 && age <= 65 && polity == "empire_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: read
-      label: "Đọc to cho cả xóm nghe"
-      when: "knowledge >= 35"
-      outcomes:
-        - weight: 1
-          text: "Bạn đọc từng dòng, giải thích những chữ khó. Cả xóm nghe chăm chú rồi bàn tán đến tối."
-          effects: { renown: 1, relations: 2 }
-          skills: { scholarship: 1 }
-    - id: listen
-      label: "Đứng nghe rồi về làm việc"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghe loáng thoáng ý được học nước ngoài và tìm tri thức khắp thiên hạ. Chuyện ấy xa vời với mảnh ruộng của bạn."
-          effects: { knowledge: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng nghe loáng thoáng ý được học nước ngoài và tìm tri thức khắp thiên hạ. Chuyện ấy xa vời với mảnh ruộng của bạn."
+      effects: { knowledge: 1 }
+    - weight: 1
+      text: "Bạn đứng sát tấm bảng, chăm chú nghe người biết chữ đọc từng dòng và giải thích những chữ khó. Cả xóm bàn tán đến tối."
+      effects: { renown: 1, relations: 1, knowledge: 1 }
 
 - id: hist_jp_1850_famine_1869
   status: draft
@@ -797,24 +700,14 @@
   when: 'year >= 1869 && year <= 1870 && age >= 4 && age <= 65 && polity == "empire_of_japan" && residence == "rural"'
   weight: 8
   once: true
-  choices:
-    - id: share
-      label: "Chia nhau từng nắm gạo trong xóm"
-      outcomes:
-        - weight: 2
-          text: "Cả xóm gom lương thực, mỗi nhà ăn cháo loãng qua ngày. Có người gầy rộc, nhưng cả xóm qua được mùa đói."
-          effects: { relations: 3, health: -1, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Lương thực cạn sớm hơn tính. Bạn phải đi xa xin gạo, về thì có người nhà ốm."
-          effects: { health: -3, happiness: -3 }
-    - id: leave
-      label: "Rời quê đi tìm việc ở thành"
-      when: "age >= 14"
-      outcomes:
-        - weight: 1
-          text: "Bạn đi mấy ngày đường xuống phố, xin được việc khuân vác. Làng cũ xa dần phía sau."
-          effects: { money: 0.1, happiness: -2 }
+  outcomes:
+    - weight: 2
+      text: "Cả xóm gom lương thực, mỗi nhà ăn cháo loãng qua ngày. Có người gầy rộc, nhưng cả xóm qua được mùa đói."
+      effects: { relations: 3, health: -1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Lương thực cạn sớm hơn tính. Bạn phải đi xa xin gạo, về thì có người nhà ốm."
+      effects: { health: -3, happiness: -3 }
 
 - id: hist_jp_1850_haibutsu
   status: draft
@@ -868,23 +761,14 @@
   when: 'year >= 1871 && year <= 1873 && age >= 14 && age <= 60 && sex == "male" && polity == "empire_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: cut
-      label: "Cắt tóc, mặc áo kiểu mới"
-      outcomes:
-        - weight: 3
-          text: "Đầu bạn nhẹ đi nhưng lạnh gáy. Ra đường, vài người cười, vài người nhìn bạn như người mới."
-          effects: { happiness: 1, knowledge: 1, relations: -1 }
-        - weight: 1
-          bad: true
-          text: "Người lớn tuổi trong nhà giận dữ, cho rằng bạn bỏ gốc rễ. Mấy ngày liền không ai nói chuyện với bạn."
-          effects: { relations: -3, happiness: -1 }
-    - id: keep
-      label: "Giữ búi tóc, mặc kệ lời đồn"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghe lời người già và giữ búi tóc, dù cảnh sát để mắt tới. Nhiều năm sau, bạn mới thôi bị gọi là người cũ."
-          effects: { relations: 1, heat: 1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn cắt búi tóc, mặc áo kiểu mới. Đầu nhẹ đi nhưng lạnh gáy. Ra đường, vài người cười, vài người nhìn bạn như người mới."
+      effects: { happiness: 1, knowledge: 1, relations: -1 }
+    - weight: 1
+      bad: true
+      text: "Người lớn tuổi trong nhà giận dữ, cho rằng bạn bỏ gốc rễ. Mấy ngày liền không ai nói chuyện với bạn."
+      effects: { relations: -3, happiness: -1 }
 
 - id: hist_jp_1850_emancipation_edict
   status: draft
@@ -896,23 +780,14 @@
   when: 'year >= 1871 && year <= 1873 && age >= 8 && age <= 65 && polity == "empire_of_japan" && standing == "caste"'
   weight: 12
   once: true
-  choices:
-    - id: apply
-      label: "Xin đăng ký như thường dân"
-      outcomes:
-        - weight: 2
-          text: "Quan mới ghi tên bạn vào sổ hộ như mọi nhà. Bạn cầm tờ giấy mà tay hơi run."
-          effects: { happiness: 2 }
-        - weight: 1
-          bad: true
-          text: "Hàng xóm vẫn không cho bạn ngồi chung chiếu. Tờ chiếu đổi được cái tên, chưa đổi được ánh nhìn."
-          effects: { happiness: -2, relations: -1 }
-    - id: skip
-      label: "Chờ xem tình hình, vẫn làm nghề cũ"
-      outcomes:
-        - weight: 1
-          text: "Bạn vẫn làm da và đưa tang như trước. Từ nay người ta gọi bạn là dân mới, vẫn chưa ai coi bạn như người cùng làng."
-          effects: { money: 0.1, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Quan mới ghi tên bạn vào sổ hộ như mọi nhà. Bạn cầm tờ giấy mà tay hơi run."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Hàng xóm vẫn không cho bạn ngồi chung chiếu. Tờ chiếu đổi được cái tên, chưa đổi được ánh nhìn."
+      effects: { happiness: -2, relations: -1 }
 
 - id: hist_jp_1850_emancipation_neighbors
   status: draft
@@ -979,19 +854,13 @@
   when: 'year == 1875 && age >= 12 && age <= 70 && polity == "empire_of_japan"'
   weight: 7
   once: true
-  choices:
-    - id: place
-      label: "Lấy tên ruộng hoặc cây to đầu làng"
-      outcomes:
-        - weight: 1
-          text: "Bạn chọn cái họ gắn với cây thông đầu xóm. Ai nghe cũng bảo dễ nhớ, cả nhà lấy làm vui."
-          effects: { happiness: 1 }
-    - id: noble
-      label: "Xin dùng họ đẹp, có vẻ nhà quan"
-      outcomes:
-        - weight: 1
-          text: "Người chép sổ nhếch môi mà vẫn ghi. Cái họ lạ tai ấy theo nhà bạn nhiều đời."
-          effects: { renown: 1, happiness: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn chọn cái họ gắn với cây thông đầu xóm. Ai nghe cũng bảo dễ nhớ, cả nhà lấy làm vui."
+      effects: { happiness: 1 }
+    - weight: 1
+      text: "Ông trưởng làng gợi cho nhà bạn một cái họ đẹp, nghe như nhà quan. Người chép sổ nhếch môi mà vẫn ghi. Cái họ lạ tai ấy theo nhà bạn nhiều đời."
+      effects: { renown: 1, happiness: 1 }
 
 - id: hist_jp_1850_christian_ban_lifted
   status: draft
@@ -1125,23 +994,13 @@
   when: 'year >= 1872 && year <= 1873 && age >= 8 && age <= 70 && polity == "empire_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: new
-      label: "Đón Tết theo lịch mới"
-      outcomes:
-        - weight: 1
-          text: "Nhà bạn vội vàng giã bánh, dọn nhà theo lịch mới. Hàng xóm cười vì bánh còn mềm, trời thì chưa ấm."
-          effects: { knowledge: 1 }
-    - id: old
-      label: "Cứ ăn Tết theo lịch cũ, dăm tuần sau"
-      outcomes:
-        - weight: 2
-          text: "Bạn giữ lệ cũ, làm lễ khi hoa mơ nở. Cả làng làm theo, chỉ quan huyện nhíu mày."
-          effects: { relations: 1, happiness: 1 }
-        - weight: 1
-          bad: true
-          text: "Cảnh sát nhắc nhở nhà bạn ăn Tết sai ngày, bắt phạt nhẹ."
-          effects: { money: -0.05, heat: 1 }
+  outcomes:
+    - weight: 2
+      text: "Nhà bạn vội vàng giã bánh, dọn nhà theo lịch mới. Hàng xóm cười vì bánh còn mềm, trời thì chưa ấm."
+      effects: { knowledge: 1 }
+    - weight: 1
+      text: "Cả làng cứ làm lễ khi hoa mơ nở theo lịch cũ, nhà bạn làm theo, chỉ quan huyện nhíu mày."
+      effects: { relations: 1, happiness: 1 }
 
 - id: hist_jp_1850_first_railway
   status: draft
@@ -1152,23 +1011,14 @@
   when: 'year >= 1872 && year <= 1874 && age >= 8 && age <= 65 && polity == "empire_of_japan" && residence == "urban"'
   weight: 9
   once: true
-  choices:
-    - id: ride
-      label: "Mua vé, đi thử một chuyến"
-      outcomes:
-        - weight: 3
-          text: "Bạn ngồi nhìn cảnh vụt qua cửa sổ. Quãng đường đi bộ cả ngày nay chỉ một giờ, bạn về nhà nói mãi."
-          effects: { happiness: 3, money: -0.05, knowledge: 1 }
-        - weight: 1
-          bad: true
-          text: "Bạn quên cởi guốc nên bị nhân viên nhắc, rồi đôi guốc bị xô lạc giữa đám đông."
-          effects: { happiness: -1 }
-    - id: watch
-      label: "Đứng ngoài ga nhìn đoàn tàu đi"
-      outcomes:
-        - weight: 1
-          text: "Bạn xem đoàn tàu phun khói chạy đi. Người già bên cạnh lẩm bẩm rằng cái gì chạy nhanh như vậy thì khó lành."
-          effects: { knowledge: 1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn xếp hàng mua vé, ngồi nhìn cảnh vụt qua cửa sổ. Quãng đường đi bộ cả ngày nay chỉ một giờ, bạn về nhà nói mãi."
+      effects: { happiness: 3, money: -0.05, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn quên cởi guốc nên bị nhân viên nhắc, rồi đôi guốc bị xô lạc giữa đám đông."
+      effects: { happiness: -1 }
 
 - id: hist_jp_1850_beef
   status: draft
@@ -1179,23 +1029,14 @@
   when: 'year >= 1872 && year <= 1880 && age >= 14 && age <= 60 && polity == "empire_of_japan" && residence == "urban"'
   weight: 7
   once: true
-  choices:
-    - id: try
-      label: "Vào quán thử một bát"
-      outcomes:
-        - weight: 3
-          text: "Món lẩu bò nấu với đường và xì dầu ngọt đậm, bạn ăn một bát lại đòi thêm. Về nhà, bạn nói nhỏ để người già khỏi nghe."
-          effects: { happiness: 2, money: -0.03 }
-        - weight: 1
-          bad: true
-          text: "Người già trong nhà ngửi thấy mùi trên áo bạn và bắt bạn đi tẩy uế ở đền."
-          effects: { relations: -1, happiness: -1 }
-    - id: refuse
-      label: "Không ăn, giữ lệ cũ"
-      outcomes:
-        - weight: 1
-          text: "Bạn đi ngang quán, bụng réo nhưng không vào. Cả nhà khen bạn biết giữ nếp."
-          effects: { relations: 1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn theo bạn bè vào quán thử một bát. Món lẩu bò nấu với đường và xì dầu ngọt đậm, bạn ăn một bát lại đòi thêm. Về nhà, bạn nói nhỏ để người già khỏi nghe."
+      effects: { happiness: 2, money: -0.03 }
+    - weight: 1
+      bad: true
+      text: "Người già trong nhà ngửi thấy mùi trên áo bạn và bắt bạn đi tẩy uế ở đền."
+      effects: { relations: -1, happiness: -1 }
 
 - id: hist_jp_1850_postal
   status: draft

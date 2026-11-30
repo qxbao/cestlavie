@@ -26,29 +26,15 @@
   when: 'year >= 1907 && year <= 1912 && age >= 10 && age <= 12 && territory == "japan" && wealth < 60'
   weight: 7
   once: true
-  choices:
-    - id: stay_school
-      label: "Học nốt đến hết năm thứ sáu"
-      outcomes:
-        - weight: 3
-          text: "Bạn ngồi đến hết bậc tiểu học. Mùa gặt nào bạn cũng phải nghỉ mấy buổi giúp nhà, nhưng thầy cho mượn sách để học bù."
-          effects: { knowledge: 3, happiness: 1 }
-          skills: { scholarship: 1 }
-          deeds: [study]
-        - weight: 1
-          bad: true
-          text: "Nhà túng, bạn hay vắng mặt vì phải đi làm. Cuối năm điểm kém, thầy tiếc nhưng không nói gì."
-          effects: { knowledge: 1, happiness: -1 }
-    - id: go_work
-      label: "Nghỉ học theo nhà đi làm"
-      outcomes:
-        - weight: 3
-          text: "Bạn theo người lớn ra đồng và xuống xưởng làm lặt vặt. Có chút tiền công phụ nhà, nhưng chữ nghĩa dừng ở đó."
-          effects: { money: 0.06, knowledge: -1, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Nhân viên xã tìm đến nhà nhắc việc học bắt buộc, cả nhà bị phạt một khoản nhỏ và bạn phải quay lại trường."
-          effects: { money: -0.05, relations: -1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi đến hết bậc tiểu học. Mùa gặt nào bạn cũng phải nghỉ mấy buổi giúp nhà, nhưng thầy cho mượn sách để học bù."
+      effects: { knowledge: 3, happiness: 1 }
+      skills: { scholarship: 1 }
+    - weight: 1
+      bad: true
+      text: "Nhà túng, bạn hay vắng mặt vì phải đi làm. Cuối năm điểm kém, thầy tiếc nhưng không nói gì."
+      effects: { knowledge: 1, happiness: -1 }
 
 - id: hist_jp_1900_silk_girl
   status: draft
@@ -149,23 +135,17 @@
   when: 'year == 1905 && age >= 14 && age <= 60 && territory == "japan" && residence == "urban"'
   weight: 8
   once: true
-  choices:
-    - id: join_crowd
-      label: "Hòa vào đám đông phản đối"
-      outcomes:
-        - weight: 2
-          text: "Bạn hô vang cùng mọi người rồi lặng lẽ rút đi khi cảnh sát xếp hàng. Đêm đó cả phố còn bàn tán."
-          effects: { relations: 1, heat: 1, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Cảnh sát ập vào giải tán, bạn bị xô ngã và phải nằm nhà mấy ngày."
-          effects: { health: -2, heat: 3 }
-    - id: stay_home
-      label: "Ở nhà, đóng cửa chờ qua đêm"
-      outcomes:
-        - weight: 1
-          text: "Bạn ngồi nghe tiếng ồn xa xa, nghĩ đến khoản thuế của cả nhà. Sáng ra phố vẫn còn mùi khói."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng giữa đám đông, hô vang cùng mọi người rồi lặng lẽ rút đi khi cảnh sát xếp hàng. Đêm đó cả phố còn bàn tán."
+      effects: { relations: 1, heat: 1, happiness: -1 }
+    - weight: 1
+      text: "Bạn ngồi nhà nghe tiếng ồn xa xa, nghĩ đến khoản thuế của cả nhà. Sáng ra phố vẫn còn mùi khói."
+      effects: { happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Cảnh sát ập vào giải tán, bạn bị xô ngã và phải nằm nhà mấy ngày."
+      effects: { health: -2, heat: 3 }
 
 - id: hist_jp_1900_war_tax
   status: draft
@@ -176,24 +156,18 @@
   when: 'year >= 1906 && year <= 1910 && age >= 18 && age <= 65 && territory == "japan" && residence == "rural"'
   weight: 5
   once: true
-  choices:
-    - id: pay_all
-      label: "Nộp đủ, ăn uống tằn tiện"
-      outcomes:
-        - weight: 1
-          text: "Cả nhà thắt lưng buộc bụng, bữa cơm trộn thêm củ khoai và cải khô. Cuối năm nợ không tăng thêm."
-          effects: { money: -0.12, happiness: -1 }
-    - id: side_work
-      label: "Làm thêm nghề phụ để trả thuế"
-      outcomes:
-        - weight: 3
-          text: "Bạn nhận tết rơm, làm than, đêm đêm ngồi bên đèn dầu. Thuế được trả, tay thì chai sần."
-          effects: { money: -0.02, health: -1 }
-          skills: { craft: 1 }
-        - weight: 1
-          bad: true
-          text: "Mùa mưa kéo dài làm hỏng hết hàng rơm bạn chuẩn bị bán. Bạn phải vay hàng xóm để nộp thuế."
-          effects: { money: -0.2, happiness: -2 }
+  outcomes:
+    - weight: 2
+      text: "Cả nhà thắt lưng buộc bụng, bữa cơm trộn thêm củ khoai và cải khô. Cuối năm nợ không tăng thêm."
+      effects: { money: -0.12, happiness: -1 }
+    - weight: 2
+      text: "Bạn nhận tết rơm, làm than, đêm đêm ngồi bên đèn dầu. Thuế được trả, tay thì chai sần."
+      effects: { money: -0.02, health: -1 }
+      skills: { craft: 1 }
+    - weight: 1
+      bad: true
+      text: "Mùa mưa kéo dài làm hỏng hết hàng rơm bạn chuẩn bị bán. Bạn phải vay hàng xóm để nộp thuế."
+      effects: { money: -0.2, happiness: -2 }
 
 - id: hist_jp_1900_hokkaido_settler
   status: draft
@@ -340,29 +314,18 @@
   when: 'year >= 1915 && year <= 1918 && age >= 16 && age <= 55 && territory == "japan" && residence == "urban"'
   weight: 7
   once: true
-  choices:
-    - id: shipyard
-      label: "Xin vào xưởng đóng tàu"
-      outcomes:
-        - weight: 3
-          text: "Bạn được nhận làm và có đồng lương cao hơn hẳn, nhưng gạo ngoài chợ ngày một đắt."
-          effects: { money: 0.15, health: -1 }
-          skills: { craft: 1 }
-        - weight: 1
-          bad: true
-          text: "Xưởng đông người, bạn bị xếp vào ca đêm và liên tục kiệt sức."
-          effects: { health: -3, money: 0.08 }
-    - id: shop
-      label: "Giữ quầy hàng nhỏ, bán cho thợ mới đến"
-      outcomes:
-        - weight: 2
-          text: "Thợ mới đến đông, quầy bạn bán đắt hàng và bạn tích được ít vốn."
-          effects: { money: 0.1 }
-          skills: { commerce: 1 }
-        - weight: 1
-          bad: true
-          text: "Hàng nhập đắt lên từng tuần, bạn không bán kịp giá mới và lỗ vốn."
-          effects: { money: -0.12, happiness: -1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn được nhận vào xưởng đóng tàu và có đồng lương cao hơn hẳn, nhưng gạo ngoài chợ ngày một đắt."
+      effects: { money: 0.15, health: -1 }
+      skills: { craft: 1 }
+    - weight: 2
+      text: "Thợ mới đến đông, quầy hàng nhỏ của bạn bán đắt hàng và bạn tích được ít vốn."
+      effects: { money: 0.1 }
+    - weight: 1
+      bad: true
+      text: "Hàng nhập đắt lên từng tuần, bạn không bán kịp giá mới và lỗ vốn."
+      effects: { money: -0.12, happiness: -1 }
 
 - id: hist_jp_1900_factory_act
   status: draft
@@ -374,23 +337,17 @@
   when: 'year >= 1916 && year <= 1925 && age >= 12 && age <= 40 && territory == "japan" && (occupation == "loom_worker" || occupation == "mill_worker" || (sex == "female" && age <= 20 && residence == "urban"))'
   weight: 7
   once: true
-  choices:
-    - id: ask_hours
-      label: "Cùng chị em xin làm đủ ca theo luật"
-      outcomes:
-        - weight: 2
-          text: "Quản lý chịu rút ngắn ca cho nhóm của bạn. Lương bớt một chút, nhưng bạn có thêm giờ ngủ."
-          effects: { health: 2, money: -0.04, relations: 1 }
-        - weight: 1
-          bad: true
-          text: "Quản lý ghi tên những người dám hỏi. Tuần sau bạn bị đổi sang ca nặng nhất."
-          effects: { happiness: -2, health: -1, heat: 1 }
-    - id: keep_going
-      label: "Cứ làm như cũ để giữ khoản tiền thưởng"
-      outcomes:
-        - weight: 1
-          text: "Bạn kiếm được thêm chút tiền, nhưng cuối tuần chỉ muốn nằm cho đỡ đau lưng."
-          effects: { money: 0.06, health: -2 }
+  outcomes:
+    - weight: 2
+      text: "Quản lý chịu rút ngắn ca cho nhóm của bạn theo luật. Lương bớt một chút, nhưng bạn có thêm giờ ngủ."
+      effects: { health: 2, money: -0.04, relations: 1 }
+    - weight: 1
+      text: "Nhiều người vẫn làm như cũ để giữ khoản tiền thưởng. Bạn kiếm được thêm chút tiền, nhưng cuối tuần chỉ muốn nằm cho đỡ đau lưng."
+      effects: { money: 0.06, health: -2 }
+    - weight: 1
+      bad: true
+      text: "Quản lý ghi tên những người dám hỏi về giờ làm. Tuần sau bạn bị đổi sang ca nặng nhất."
+      effects: { happiness: -2, health: -1, heat: 1 }
 
 - id: hist_jp_1900_rice_price
   status: draft
@@ -455,27 +412,14 @@
   when: 'year >= 1918 && year <= 1920 && age >= 1 && territory == "japan"'
   weight: 8
   once: true
-  choices:
-    - id: mask_stay
-      label: "Đeo khẩu trang, hạn chế ra ngoài"
-      outcomes:
-        - weight: 3
-          text: "Bạn chỉ ra ngoài khi thật cần, súc miệng nước muối sau mỗi lần về. Cả nhà lần lượt sốt nhẹ rồi qua khỏi."
-          effects: { health: -1, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Bạn vẫn nhiễm bệnh, sốt cao nhiều ngày. Bạn lả đi rồi chậm chạp hồi phục."
-          effects: { health: -5, happiness: -2 }
-    - id: keep_working
-      label: "Vẫn đi làm để khỏi mất công"
-      outcomes:
-        - weight: 2
-          text: "Bạn làm suốt, may không ốm nặng. Đồng nghiệp nghỉ nhiều nên bạn được thêm tiền công."
-          effects: { money: 0.05, health: -1 }
-        - weight: 1
-          bad: true
-          text: "Bạn đổ bệnh giữa ca, ngã nhào, được người ta khiêng về. Nhiều tuần liền bạn không dậy nổi."
-          effects: { health: -6, money: -0.08 }
+  outcomes:
+    - weight: 3
+      text: "Bạn chỉ ra ngoài khi thật cần, đeo khẩu trang, súc miệng nước muối sau mỗi lần về. Cả nhà lần lượt sốt nhẹ rồi qua khỏi."
+      effects: { health: -1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn vẫn nhiễm bệnh, sốt cao nhiều ngày. Bạn lả đi rồi chậm chạp hồi phục."
+      effects: { health: -5, happiness: -2 }
 
 - id: hist_jp_1900_commoner_pm
   status: draft
@@ -500,25 +444,18 @@
   when: 'year >= 1919 && year <= 1925 && age >= 16 && age <= 40 && territory == "japan" && residence == "urban"'
   weight: 6
   once: true
-  choices:
-    - id: attend
-      label: "Đến nghe buổi giảng"
-      outcomes:
-        - weight: 3
-          text: "Bạn ngồi cuối hội quán ghi chép, về nhà đọc lại thâu đêm. Bạn quen thêm vài người cùng chí hướng."
-          effects: { knowledge: 3, relations: 1 }
-          skills: { scholarship: 1 }
-          deeds: [study]
-        - weight: 1
-          bad: true
-          text: "Cảnh sát cũng ngồi dự và ghi tên người đến nghe. Từ đó bạn thấy hồ sơ của mình dày hơn."
-          effects: { knowledge: 2, heat: 2 }
-    - id: skip
-      label: "Bỏ qua, lo việc kiếm sống"
-      outcomes:
-        - weight: 1
-          text: "Bạn làm thêm giờ cho đủ tiền nhà. Chuyện chính trị bạn chỉ nghe qua người khác."
-          effects: { money: 0.05 }
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi cuối hội quán ghi chép, về nhà đọc lại thâu đêm. Bạn quen thêm vài người cùng chí hướng."
+      effects: { knowledge: 3, relations: 1 }
+      skills: { scholarship: 1 }
+    - weight: 1
+      text: "Bạn làm thêm giờ cho đủ tiền nhà. Chuyện chính trị bạn chỉ nghe qua người khác."
+      effects: { money: 0.05 }
+    - weight: 1
+      bad: true
+      text: "Cảnh sát cũng ngồi dự và ghi tên người đến nghe. Từ đó bạn thấy hồ sơ của mình dày hơn."
+      effects: { knowledge: 2, heat: 2 }
 
 - id: hist_jp_1900_march_first_japan
   status: draft
@@ -530,23 +467,13 @@
   when: 'year == 1919 && age >= 14 && territory == "japan" && standing == "persecuted"'
   weight: 8
   once: true
-  choices:
-    - id: send_money
-      label: "Góp tiền gửi về quê"
-      outcomes:
-        - weight: 2
-          text: "Bạn nhờ người quen đưa tiền cho hội đồng hương. Cảnh sát biết chuyện nhưng chưa làm gì."
-          effects: { money: -0.05, relations: 2, heat: 2 }
-        - weight: 1
-          bad: true
-          text: "Cảnh sát bắt giữ người truyền tin và thẩm vấn bạn mấy giờ liền. Bạn được thả nhưng bị theo dõi."
-          effects: { heat: 5, happiness: -3 }
-    - id: keep_low
-      label: "Giữ im lặng, lo cho việc làm ăn"
-      outcomes:
-        - weight: 1
-          text: "Bạn đi làm, không bàn chuyện chính trị. Trong lòng bạn dặn mình đừng quên, nhưng cũng chưa dám làm gì."
-          effects: { happiness: -2 }
+  outcomes:
+    - weight: 2
+      text: "Bạn nhờ người quen đưa ít tiền cho hội đồng hương gửi về quê. Cảnh sát biết chuyện nhưng chưa làm gì."
+      effects: { money: -0.05, relations: 2, heat: 2 }
+    - weight: 1
+      text: "Bạn đi làm, không bàn chuyện chính trị. Trong lòng bạn dặn mình đừng quên, nhưng cũng chưa dám làm gì."
+      effects: { happiness: -2 }
 
 - id: hist_jp_1900_suiheisha
   status: draft
@@ -614,23 +541,14 @@
   when: 'year >= 1900 && year <= 1935 && age >= 16 && age <= 55 && territory == "japan" && occupation == "miner"'
   weight: 7
   once: true
-  choices:
-    - id: take_face
-      label: "Nhận việc ở gương mới"
-      outcomes:
-        - weight: 2
-          text: "Bạn đào được thêm tiền thưởng, nhưng cuối ca ho đờm đen."
-          effects: { money: 0.1, health: -2 }
-        - weight: 1
-          bad: true
-          text: "Một đợt khí độc tràn ra, bạn phải được kéo lên giữa ca. Người cùng nhóm thì không kịp."
-          effects: { health: -5, happiness: -4 }
-    - id: refuse_face
-      label: "Từ chối, ở lại gương cũ"
-      outcomes:
-        - weight: 1
-          text: "Tiền công không cao nhưng bạn giữ được sức khỏe. Người cai nhớ mặt bạn."
-          effects: { health: 1, relations: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn nhận việc ở gương mới và đào được thêm tiền thưởng, nhưng cuối ca ho đờm đen."
+      effects: { money: 0.1, health: -2 }
+    - weight: 1
+      bad: true
+      text: "Một đợt khí độc tràn ra, bạn phải được kéo lên giữa ca. Người cùng nhóm thì không kịp."
+      effects: { health: -5, happiness: -4 }
 
 - id: hist_jp_1900_modern_girl
   status: draft
@@ -641,23 +559,17 @@
   when: 'year >= 1925 && year <= 1931 && age >= 16 && age <= 32 && sex == "female" && territory == "japan" && residence == "urban"'
   weight: 6
   once: true
-  choices:
-    - id: bob_hair
-      label: "Cắt tóc ngắn, học mặc váy"
-      outcomes:
-        - weight: 2
-          text: "Bạn bước ra phố trong kiểu tóc mới và được nhiều người ngoái nhìn. Bạn thấy nhẹ người hơn."
-          effects: { happiness: 2, relations: 1 }
-        - weight: 1
-          bad: true
-          text: "Người lớn trong xóm xì xào, chủ nhà trọ nhắc nhở. Bạn lặng lẽ giấu mớ tóc ngắn dưới chiếc khăn."
-          effects: { happiness: -1, relations: -1, renown: -1 }
-    - id: stay_plain
-      label: "Giữ lối ăn mặc cũ, chỉ ngắm từ xa"
-      outcomes:
-        - weight: 1
-          text: "Bạn đi làm như thường lệ, nhưng bữa tối nào cũng nghe bạn bè kể về quán cà phê."
-          effects: { happiness: 0 }
+  outcomes:
+    - weight: 2
+      text: "Bạn bước ra phố trong kiểu tóc mới và được nhiều người ngoái nhìn. Bạn thấy nhẹ người hơn."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Bạn đi làm như thường lệ, nhưng bữa tối nào cũng nghe bạn bè kể về quán cà phê."
+      effects: { happiness: 0 }
+    - weight: 1
+      bad: true
+      text: "Người lớn trong xóm xì xào, chủ nhà trọ nhắc nhở. Bạn lặng lẽ giấu mớ tóc ngắn dưới chiếc khăn."
+      effects: { happiness: -1, relations: -1, renown: -1 }
 
 - id: hist_jp_1900_salaryman
   status: draft
@@ -668,24 +580,18 @@
   when: 'year >= 1920 && year <= 1930 && age >= 18 && age <= 45 && sex == "male" && territory == "japan" && residence == "urban" && knowledge >= 25'
   weight: 6
   once: true
-  choices:
-    - id: apply
-      label: "Xin vào làm ở công ty"
-      outcomes:
-        - weight: 3
-          text: "Bạn được nhận làm thư ký, lương đủ thuê một căn gác nhỏ. Mỗi chiều chủ nhật bạn đi xem phim."
-          effects: { money: 0.1, happiness: 1 }
-          skills: { scholarship: 1 }
-        - weight: 1
-          bad: true
-          text: "Bạn làm đến khuya mỗi ngày, vài tháng sau người gầy sọp."
-          effects: { money: 0.05, health: -2, happiness: -1 }
-    - id: family_shop
-      label: "Ở lại giúp quán của nhà"
-      outcomes:
-        - weight: 1
-          text: "Bạn giữ cái quán cũ, thu nhập không đều nhưng tự do hơn người đi làm thuê."
-          effects: { money: 0.03, happiness: 1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn được nhận làm thư ký ở một công ty, lương đủ thuê một căn gác nhỏ. Mỗi chiều chủ nhật bạn đi xem phim."
+      effects: { money: 0.1, happiness: 1 }
+      skills: { scholarship: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn làm đến khuya mỗi ngày, vài tháng sau người gầy sọp."
+      effects: { money: 0.05, health: -2, happiness: -1 }
+    - weight: 1
+      text: "Bạn giữ cái quán của nhà, thu nhập không đều nhưng tự do hơn người đi làm thuê."
+      effects: { money: 0.03, happiness: 1 }
 
 - id: hist_jp_1900_radio_begins
   status: draft
@@ -920,23 +826,17 @@
   when: 'year >= 1925 && year <= 1935 && age >= 16 && age <= 35 && territory == "japan" && residence == "urban"'
   weight: 6
   once: true
-  choices:
-    - id: reading_circle
-      label: "Vẫn đến nhóm đọc sách"
-      outcomes:
-        - weight: 2
-          text: "Bạn ngồi nghe người này người kia bàn luận, nhỏ giọng hơn trước. Bạn học được nhiều điều mới và nhận ra mình bị để ý."
-          effects: { knowledge: 3, heat: 3 }
-        - weight: 1
-          bad: true
-          text: "Cảnh sát đặc biệt gọi bạn lên đồn hỏi cung vài ngày rồi thả ra, nhưng hồ sơ của bạn đã có tên."
-          effects: { heat: 6, happiness: -3 }
-    - id: drop_out
-      label: "Rút khỏi nhóm, lo việc riêng"
-      outcomes:
-        - weight: 1
-          text: "Bạn thôi đến nhóm. Nỗi nhẹ nhõm đi kèm một chút xấu hổ."
-          effects: { happiness: -1, heat: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn ngồi nghe người này người kia bàn luận, nhỏ giọng hơn trước. Bạn học được nhiều điều mới và nhận ra mình bị để ý."
+      effects: { knowledge: 3, heat: 3 }
+    - weight: 1
+      text: "Nhiều người rút khỏi nhóm đọc sách, bạn cũng thôi đến. Nỗi nhẹ nhõm đi kèm một chút xấu hổ."
+      effects: { happiness: -1, heat: -1 }
+    - weight: 1
+      bad: true
+      text: "Cảnh sát đặc biệt gọi bạn lên đồn hỏi cung vài ngày rồi thả ra, nhưng hồ sơ của bạn đã có tên."
+      effects: { heat: 6, happiness: -3 }
 
 - id: hist_jp_1900_dormitory_diary
   status: draft

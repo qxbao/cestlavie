@@ -210,25 +210,13 @@
   when: 'year == 2005 && age >= 20 && age <= 90 && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: vote_change
-      label: "Bỏ phiếu cho cải cách"
-      outcomes:
-        - weight: 1
-          text: "Bạn đi bầu cùng đám đông xếp hàng trước trường học. Phe cải cách thắng lớn, và bạn chờ xem Bưu điện có đổi khác thật không."
-          effects: { knowledge: 1 }
-    - id: vote_keep
-      label: "Bỏ phiếu giữ Bưu điện như cũ"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghĩ đến quầy Bưu điện ở đầu làng, nơi mọi người vẫn gặp nhau. Lá phiếu của bạn nằm về phía thua cuộc."
-          effects: { knowledge: 1, happiness: -1 }
-    - id: stay_home
-      label: "Ở nhà, không đi bầu"
-      outcomes:
-        - weight: 1
-          text: "Chiều đó bạn ở nhà. Tối xem kết quả, bạn thấy mình đứng ngoài chuyện cả nước đang bàn."
-          effects: { relations: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng xếp hàng trước trường học cùng đám đông, rồi tối ngồi xem kết quả. Phe cải cách thắng lớn, và cả xóm bàn tán xem Bưu điện rồi sẽ đổi khác ra sao."
+      effects: { knowledge: 1 }
+    - weight: 1
+      text: "Bạn nghĩ đến quầy Bưu điện ở đầu làng, nơi mọi người vẫn gặp nhau, rồi bỏ phiếu cho nó. Tối xem kết quả, phiếu của bạn nằm về phía thua cuộc."
+      effects: { knowledge: 1, happiness: -1 }
 
 # brief fact (Worker Dispatch Law relaxed in 2004).
 - id: hist_jp_2000_dispatch
@@ -341,25 +329,14 @@
   when: 'year >= 2008 && year <= 2025 && age >= 50 && age <= 95 && polity == "state_of_japan"'
   weight: 7
   once: true
-  choices:
-    - id: ride_share
-      label: "Chung nhau chạy xe, thay phiên chở người già"
-      outcomes:
-        - weight: 3
-          text: "Cả xóm lập lịch chở nhau. Mỗi chuyến vào thị trấn mất cả buổi, nhưng ai cũng kịp giờ khám."
-          effects: { relations: 3, money: -0.05, happiness: 1 }
-          deeds: [service]
-        - weight: 1
-          bad: true
-          text: "Mấy người lái xe cũng đã già, bắt đầu ngại đường núi. Lịch chở sớm rối tung."
-          effects: { happiness: -1, relations: -1 }
-    - id: stop_going
-      label: "Thôi, ít đi khám lại, ở nhà cho yên"
-      outcomes:
-        - weight: 1
-          bad: true
-          text: "Bạn nhịn đau thêm mấy tháng. Khi cuối cùng đến bệnh viện, bác sĩ nhíu mày vì đến muộn."
-          effects: { health: -3, happiness: -2 }
+  outcomes:
+    - weight: 3
+      text: "Cả xóm lập lịch chở nhau vào thị trấn, bạn cũng nhận một phần. Mỗi chuyến mất cả buổi, nhưng ai cũng kịp giờ khám."
+      effects: { relations: 3, money: -0.05, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Mấy người lái xe cũng đã già, bắt đầu ngại đường núi. Lịch chở sớm rối tung, và có người phải nhịn đau thêm mấy tháng."
+      effects: { happiness: -1, relations: -1 }
 
 # brief fact (shrinking countryside; festivals short of young people).
 - id: hist_jp_2000_matsuri_carry
@@ -371,23 +348,14 @@
   when: 'year >= 2008 && year <= 2025 && age >= 16 && age <= 60 && polity == "state_of_japan"'
   weight: 7
   once: true
-  choices:
-    - id: carry
-      label: "Nhận khiêng một đòn"
-      outcomes:
-        - weight: 3
-          text: "Vai đau ê ẩm sau ba vòng quanh làng, nhưng tiếng hô chung làm bạn thấy mình thuộc về nơi này."
-          effects: { relations: 3, happiness: 2, health: -1 }
-        - weight: 1
-          bad: true
-          text: "Chiếc kiệu nghiêng khi qua dốc, bạn trẹo cổ chân. Hội vẫn đi tiếp, bạn thì ngồi chờ ở bên đường."
-          effects: { health: -2, relations: 1 }
-    - id: donate_only
-      label: "Đóng góp tiền, nhường sức cho người khác"
-      outcomes:
-        - weight: 1
-          text: "Bạn nộp tiền quỹ hội. Người ta cảm ơn bạn lịch sự, nhưng tiếng hô năm nay nhỏ hơn mọi khi."
-          effects: { money: -0.05, relations: 1 }
+  outcomes:
+    - weight: 3
+      text: "Bạn nhận khiêng một đòn. Vai đau ê ẩm sau ba vòng quanh làng, nhưng tiếng hô chung làm bạn thấy mình thuộc về nơi này."
+      effects: { relations: 3, happiness: 2, health: -1 }
+    - weight: 1
+      bad: true
+      text: "Chiếc kiệu nghiêng khi qua dốc, bạn trẹo cổ chân. Hội vẫn đi tiếp, bạn thì ngồi chờ ở bên đường."
+      effects: { health: -2, relations: 1 }
 
 # brief fact (shrines and temples without resident priests).
 - id: hist_jp_2000_shrine_sweep
@@ -399,19 +367,13 @@
   when: 'year >= 2008 && year <= 2025 && age >= 30 && age <= 85 && polity == "state_of_japan"'
   weight: 6
   once: true
-  choices:
-    - id: take_turn
-      label: "Nhận phần việc của hộ mình"
-      outcomes:
-        - weight: 1
-          text: "Sáng sớm bạn quét lá dưới cây long não. Nghe tiếng chim và tiếng chổi tre, bạn thấy lòng yên."
-          effects: { relations: 2, happiness: 1, devotion: 1 }
-    - id: pay_fee
-      label: "Nộp tiền, nhờ người khác làm thay"
-      outcomes:
-        - weight: 1
-          text: "Trưởng xóm nhận tiền, hơi trầm ngâm. Bạn hiểu rằng người trong xóm còn đông cũng không làm nổi việc này nữa."
-          effects: { money: -0.03, relations: -1 }
+  outcomes:
+    - weight: 3
+      text: "Đến lượt hộ bạn, sáng sớm bạn quét lá dưới cây long não. Nghe tiếng chim và tiếng chổi tre, bạn thấy lòng yên."
+      effects: { relations: 2, happiness: 1, devotion: 1 }
+    - weight: 1
+      text: "Hôm đến lượt, bạn bận việc nên nộp tiền nhờ người khác làm thay. Trưởng xóm nhận tiền, hơi trầm ngâm: người trong xóm còn đông cũng không làm nổi việc này nữa."
+      effects: { money: -0.03, relations: -1 }
 
 # brief fact (funerals, mostly Buddhist, and small family funerals).
 - id: hist_jp_2000_small_funeral
@@ -423,19 +385,13 @@
   when: 'year >= 2010 && year <= 2025 && age >= 30 && age <= 85 && faith != "christian" && polity == "state_of_japan"'
   weight: 7
   once: true
-  choices:
-    - id: small
-      label: "Làm đám nhỏ, hỏa táng rồi cúng tại chùa"
-      outcomes:
-        - weight: 1
-          text: "Chỉ mươi người đến, nhưng ai cũng ở lại đến tận khi tro nguội. Có người khóc nhẹ, có người kể chuyện cũ."
-          effects: { money: -0.1, happiness: -1, relations: 1 }
-    - id: full
-      label: "Mời cả xóm như thuở trước"
-      outcomes:
-        - weight: 1
-          text: "Cả xóm đến thắp hương, người già nhắc chuyện xưa đến tận khuya. Tiền chi thì nhiều, nhưng nhà bạn không đơn độc trong lúc tang."
-          effects: { money: -0.3, relations: 3, happiness: 1 }
+  outcomes:
+    - weight: 2
+      text: "Nhà bạn làm đám nhỏ, hỏa táng rồi cúng tại chùa. Chỉ mươi người đến, nhưng ai cũng ở lại đến tận khi tro nguội. Có người khóc nhẹ, có người kể chuyện cũ."
+      effects: { money: -0.1, happiness: -1, relations: 1 }
+    - weight: 1
+      text: "Nhà bạn mời cả xóm như thuở trước. Người già nhắc chuyện xưa đến tận khuya. Tiền chi thì nhiều, nhưng nhà bạn không đơn độc trong lúc tang."
+      effects: { money: -0.2, relations: 3, happiness: 1 }
 
 # brief fact (centenarians, about 13,000 in 2000 to 95,000 in 2024).
 - id: hist_jp_2000_centenarian
@@ -499,24 +455,17 @@
   when: 'year >= 2005 && year <= 2025 && age >= 20 && age <= 65 && occupation == "care_worker" && polity == "state_of_japan"'
   weight: 11
   once: true
-  choices:
-    - id: sit_with
-      label: "Dừng lại, ngồi nghe cụ bà không ngủ được kể chuyện"
-      outcomes:
-        - weight: 3
-          text: "Cụ kể về chiếc thuyền cha mình từng chèo. Đến sáng, cụ ngủ thiếp đi trong tay bạn."
-          effects: { relations: 2, happiness: 2 }
-          deeds: [service]
-        - weight: 1
-          bad: true
-          text: "Mải nghe một cụ, bạn trễ một chuông gọi khác. Cụ kia tự đứng dậy và suýt ngã."
-          effects: { happiness: -2, heat: 1 }
-    - id: keep_rounds
-      label: "Giữ nhịp đi các phòng, nói chuyện ngắn thôi"
-      outcomes:
-        - weight: 1
-          text: "Không ai ngã, bảng ghi chép đủ. Bạn về ca sáng, lưng mỏi rã rời."
-          effects: { health: -1, money: 0.03 }
+  outcomes:
+    - weight: 2
+      text: "Bạn dừng lại ngồi nghe cụ bà không ngủ được kể chuyện. Cụ kể về chiếc thuyền cha mình từng chèo. Đến sáng, cụ ngủ thiếp đi trong tay bạn."
+      effects: { relations: 2, happiness: 2 }
+    - weight: 2
+      text: "Bạn giữ nhịp đi hết các phòng, nói chuyện ngắn thôi. Không ai ngã, bảng ghi chép đủ. Bạn về ca sáng, lưng mỏi rã rời."
+      effects: { health: -1, money: 0.03 }
+    - weight: 1
+      bad: true
+      text: "Mải ở với một cụ, bạn trễ một chuông gọi khác. Cụ kia tự đứng dậy và suýt ngã."
+      effects: { happiness: -2, heat: 1 }
 
 # brief fact (EPA nurse and care candidates from Indonesia, the Philippines, Vietnam).
 - id: hist_jp_2000_epa_candidate
@@ -528,25 +477,14 @@
   when: 'year >= 2008 && year <= 2025 && age >= 20 && age <= 60 && occupation in ["care_worker", "nurse"] && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: coach
-      label: "Cùng chị ôn từ vựng sau giờ làm"
-      outcomes:
-        - weight: 3
-          text: "Mỗi tối hai người ngồi lật bản từ vựng. Mùa thi sau, chị đỗ và khóc bên bàn làm việc của bạn."
-          effects: { relations: 3, happiness: 2, knowledge: 1 }
-          deeds: [service]
-        - weight: 1
-          bad: true
-          text: "Chị trượt kỳ thi vì mất ba điểm. Bạn lặng nghe chị hỏi, giọng nghèn nghẹn, rằng có còn cơ hội nào không."
-          effects: { happiness: -2, relations: 1 }
-    - id: leave_to_her
-      label: "Để chị tự lo, bạn còn bao việc"
-      outcomes:
-        - weight: 1
-          bad: true
-          text: "Ca của bạn vẫn đầy việc. Chị tự lo, nhưng bạn thấy ánh mắt chị khi mình quay đi."
-          effects: { relations: -1, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Mỗi tối bạn cùng chị ngồi lật bản từ vựng sau giờ làm. Mùa thi sau, chị đỗ và khóc bên bàn làm việc của bạn."
+      effects: { relations: 3, happiness: 2, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn giúp chị ôn mấy buổi, nhưng chị vẫn trượt kỳ thi vì mất ba điểm. Chị hỏi, giọng nghèn nghẹn, rằng có còn cơ hội nào không."
+      effects: { happiness: -2, relations: 1 }
 
 # brief fact (TITP trainees in factories, debts to brokers).
 - id: hist_jp_2000_trainee_factory
@@ -596,20 +534,13 @@
   when: 'year >= 2010 && year <= 2025 && age >= 18 && age <= 70 && occupation in ["field_worker", "farmhand", "rice_farmer", "orchard_worker", "market_gardener", "fisher"] && polity == "state_of_japan"'
   weight: 11
   once: true
-  choices:
-    - id: share
-      label: "Mang rau, cá sang tặng, mời họ qua nhà ăn tối"
-      outcomes:
-        - weight: 3
-          text: "Hai người ăn ngon lành, cứ cúi chào mãi. Bạn học được vài câu tiếng quê họ."
-          effects: { relations: 3, happiness: 2 }
-          deeds: [charity]
-    - id: nod_only
-      label: "Chỉ gật đầu chào qua hàng rào"
-      outcomes:
-        - weight: 1
-          text: "Mùa gặt đến, người trẻ làm xong việc của hai người già. Bạn nhìn họ mà không nói gì."
-          effects: { happiness: 0 }
+  outcomes:
+    - weight: 2
+      text: "Bạn mang rau, cá sang tặng và mời hai người qua ăn tối. Họ ăn ngon lành, cứ cúi chào mãi. Bạn học được vài câu tiếng quê họ."
+      effects: { relations: 2, happiness: 1 }
+    - weight: 1
+      text: "Mùa gặt đến, hai người trẻ làm xong việc của hai người già. Bạn chỉ gật đầu chào qua hàng rào và nhìn họ mà không nói gì."
+      effects: { happiness: 0 }
 
 # brief fact (trainees in debt and without papers).
 - id: hist_jp_2000_trainee_runaway
@@ -652,26 +583,13 @@
   when: 'year >= 2013 && year <= 2025 && age >= 18 && age <= 50 && (occupation == "shop_assistant" || occupation == "") && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: swap_shift
-      label: "Đổi ca giúp bạn khi có kỳ thi"
-      outcomes:
-        - weight: 3
-          text: "Bạn kia gửi lại hộp bánh nhỏ sau kỳ thi. Giữa những ca đêm dài, hai người thành bạn thật."
-          effects: { relations: 3, happiness: 1, health: -1 }
-          deeds: [service]
-    - id: teach_words
-      label: "Chỉ bạn cách gọi món cho khách, chào hỏi tự nhiên"
-      outcomes:
-        - weight: 1
-          text: "Chỉ vài tuần, bạn kia đã chào khách trôi chảy. Quản lý cho bạn ấy thêm ca ban ngày."
-          effects: { relations: 2, knowledge: 1 }
-    - id: not_involved
-      label: "Làm tròn việc của mình thôi"
-      outcomes:
-        - weight: 1
-          text: "Hết ca, hai người chào nhau rồi mỗi người đi một ngả."
-          effects: { happiness: 0 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đổi ca giúp người cùng ca mỗi khi bạn ấy có kỳ thi. Bạn ấy gửi lại hộp bánh nhỏ sau kỳ thi. Giữa những ca đêm dài, hai người thành bạn thật."
+      effects: { relations: 3, happiness: 1, health: -1 }
+    - weight: 1
+      text: "Bạn chỉ cho bạn ấy cách gọi món, chào hỏi tự nhiên. Chỉ vài tuần, bạn ấy đã chào khách trôi chảy và quản lý cho thêm ca ban ngày."
+      effects: { relations: 2, knowledge: 1 }
 
 # brief fact (Tohoku earthquake, tsunami and the Fukushima accident of 11 March 2011): the defining event.
 - id: hist_jp_2000_tohoku_major
@@ -783,26 +701,14 @@
   when: 'year >= 2011 && year <= 2012 && age >= 16 && age <= 65 && polity == "state_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: go
-      label: "Đăng ký đi cuối tuần, mang găng tay và ủng"
-      outcomes:
-        - weight: 3
-          text: "Cả ngày bạn xúc bùn, tìm lại những khung ảnh và bát đĩa. Cụ chủ nhà cúi chào bạn mãi, mắt đỏ hoe."
-          effects: { relations: 3, happiness: 1, health: -1, renown: 1 }
-          deeds: [service]
-        - weight: 1
-          bad: true
-          text: "Tay bạn phồng rộp, lưng đau mấy ngày. Nhưng cảnh đổ nát đã in sâu trong đầu bạn."
-          effects: { health: -2, happiness: -2, relations: 1 }
-          deeds: [service]
-    - id: donate
-      label: "Chỉ góp tiền, không đi được"
-      outcomes:
-        - weight: 1
-          text: "Bạn chuyển khoản góp quỹ cứu trợ. Tin tức mỗi ngày lại nhắc bạn rằng việc còn dài."
-          effects: { money: -0.1, relations: 1 }
-          deeds: [charity]
+  outcomes:
+    - weight: 3
+      text: "Bạn đăng ký đi cuối tuần, mang găng tay và ủng. Cả ngày bạn xúc bùn, tìm lại những khung ảnh và bát đĩa. Cụ chủ nhà cúi chào bạn mãi, mắt đỏ hoe."
+      effects: { relations: 3, happiness: 1, health: -1, renown: 1 }
+    - weight: 1
+      bad: true
+      text: "Tay bạn phồng rộp, lưng đau mấy ngày sau chuyến đi dọn bùn. Nhưng cảnh đổ nát đã in sâu trong đầu bạn."
+      effects: { health: -2, happiness: -2, relations: 1 }
 
 # brief fact (lost decades and the weak labour market, 2009 recession).
 - id: hist_jp_2000_hours_cut
@@ -814,23 +720,14 @@
   when: 'year >= 2009 && year <= 2010 && age >= 22 && age <= 62 && occupation != "" && occupation != "army_service" && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: accept
-      label: "Chấp nhận làm ít giờ, giữ chỗ"
-      outcomes:
-        - weight: 1
-          text: "Lương mỏng đi nhưng chỗ làm còn. Mỗi tháng bạn lại tính lại từng khoản chi."
-          effects: { money: -0.1, happiness: -1 }
-    - id: side_work
-      label: "Xin làm thêm buổi tối ở nơi khác"
-      outcomes:
-        - weight: 2
-          text: "Bạn đi làm ca tối ở nhà hàng gần ga. Mệt hơn, nhưng cuối tháng có thêm một khoản."
-          effects: { money: 0.1, health: -1, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Làm hai nơi khiến bạn đuối sức, sai sót ở chỗ làm chính bị nhắc nhở."
-          effects: { health: -2, heat: 1, happiness: -2 }
+  outcomes:
+    - weight: 2
+      text: "Bạn chấp nhận làm ít giờ để giữ chỗ. Lương mỏng đi nhưng chỗ làm còn. Mỗi tháng bạn lại tính lại từng khoản chi."
+      effects: { money: -0.1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn xin làm thêm ca tối ở nhà hàng gần ga, nhưng làm hai nơi khiến bạn đuối sức, sai sót ở chỗ làm chính bị nhắc nhở."
+      effects: { health: -2, heat: 1, happiness: -2 }
 
 # brief fact (the year-end tent village in Hibiya Park, 2008-2009; haken-giri).
 - id: hist_jp_2000_haken_giri
@@ -882,27 +779,13 @@
   when: '(year == 2008 || year == 2009) && age >= 16 && age <= 75 && polity == "state_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: cook
-      label: "Đến phụ nấu cháo, rửa nồi"
-      outcomes:
-        - weight: 3
-          text: "Bạn đứng bên bếp cả buổi chiều. Người xếp hàng nhận cháo có người trẻ, có người trung niên, đa phần cúi đầu cảm ơn rồi lặng lẽ đi."
-          effects: { relations: 2, happiness: 1, renown: 1 }
-          deeds: [service, charity]
-    - id: donate_rice
-      label: "Gửi gạo và chăn"
-      outcomes:
-        - weight: 1
-          text: "Bạn để thùng đồ ở điểm nhận quyên góp rồi về. Mùa đông năm ấy bạn hay nghĩ đến những người ở ngoài trời."
-          effects: { money: -0.05, relations: 1 }
-          deeds: [charity]
-    - id: pass_by
-      label: "Đi ngang qua, không dừng lại"
-      outcomes:
-        - weight: 1
-          text: "Bạn nhìn thoáng qua rồi bước nhanh. Hơi lạnh trong gió làm bạn rùng mình."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đến phụ nấu cháo, rửa nồi. Người xếp hàng nhận cháo có người trẻ, có người trung niên, đa phần cúi đầu cảm ơn rồi lặng lẽ đi."
+      effects: { relations: 2, happiness: 1 }
+    - weight: 1
+      text: "Bạn để thùng gạo và chăn ở điểm nhận quyên góp rồi về. Mùa đông năm ấy bạn hay nghĩ đến những người ở ngoài trời."
+      effects: { money: -0.05, relations: 1 }
 
 # brief fact (the marriage rate falls from about 800,000 a year to 485,000).
 - id: hist_jp_2000_konkatsu
@@ -914,19 +797,10 @@
   when: 'year >= 2008 && year <= 2025 && age >= 26 && age <= 42 && polity == "state_of_japan"'
   weight: 7
   once: true
-  choices:
-    - id: join
-      label: "Tham gia, thử gặp vài người"
-      outcomes:
-        - weight: 2
-          text: "Bạn nói chuyện được với một người cùng thích đi bộ đường núi. Hai bên trao nhau địa chỉ liên lạc."
-          effects: { happiness: 1, relations: 2 }
-        - weight: 2
-          text: "Chuyện trò khá gượng, nhưng bạn có vài người quen mới và một buổi tối ngoài căn phòng quen thuộc."
-          effects: { happiness: 1, relations: 1 }
-    - id: decline
-      label: "Từ chối, bạn thấy một mình cũng được"
-      outcomes:
-        - weight: 1
-          text: "Bạn về nhà nấu bữa tối cho riêng mình. Người thân hỏi mãi bao giờ lập gia đình, bạn chỉ cười."
-          effects: { happiness: 0, relations: -1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn đến buổi gặp mặt, nói chuyện được với một người cùng thích đi bộ đường núi. Hai bên trao nhau địa chỉ liên lạc."
+      effects: { happiness: 1, relations: 2 }
+    - weight: 2
+      text: "Chuyện trò khá gượng, nhưng bạn có vài người quen mới và một buổi tối ngoài căn phòng quen thuộc."
+      effects: { happiness: 1, relations: 1 }

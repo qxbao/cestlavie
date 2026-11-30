@@ -1,0 +1,802 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Japan, first-person cards for the two peoples of the birth fact `jp_people` (content/facts.yml): Okinawan Lives
+# (born from 1879) and Ainu Lives. Until now their history was only seen by observers. All drafts. Briefs:
+# japan/1850-1900 (Ryukyu disposition, Hokkaido and the 1899 Act), 1900-1945 (the Battle of Okinawa), 1945-1975 (US
+# administration, bases, reversion), 1975-2000 (1995, Nibutani, the 1997 Act), 2000-2025 (2019 Act, Henoko, Upopoy),
+# 2025-2075 (Henoko works). Cards stay clear of the period boundary years so the bucket is never in doubt.
+# Safety: the battle card is heavy [violence] with choices; the card on the group deaths of 1945 is context only
+# (heavy suicide, no choice, no method named, content/safety.yml).
+
+# ---------------------------------------------------------------------------------------------------------------
+# Okinawan Lives
+# ---------------------------------------------------------------------------------------------------------------
+
+# brief fact (Ryukyu disposition of 1879, old land and tax customs left in place).
+- id: jp_oki_court_tales
+  status: draft
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, night, hearth]
+  title: "Chuyện thời vương quốc"
+  text: "Các cụ trong làng vẫn kể về triều đình ở thành Shuri, về quốc vương Sho Tai bị đưa về Tokyo hồi tháng Ba năm 1879, và về lễ nghi cũ mà nay chẳng còn chỗ nào được làm. Người kể gọi đó là 'chuyện bỏ vương quốc' (Ryukyu shobun); quan trên gọi là việc lập tỉnh Okinawa."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1885 && year <= 1899 && age >= 6 && age <= 25'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi nghe đến khuya, hiểu chưa hết nhưng nhớ mãi giọng cụ. Từ đó bạn biết mình đến từ một nơi từng có vua, có tiếng nói và lệ riêng."
+      effects: { knowledge: 1, relations: 1, happiness: -1 }
+
+# brief 1900-1945; the dialect tag (hogen fuda) is the best-known school punishment on the islands.
+- id: jp_oki_dialect_tag
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, day, desk]
+  title: "Tấm bảng phạt tiếng đảo"
+  text: "Ở trường, ai lỡ nói tiếng Okinawa (uchinaaguchi) thay cho tiếng Nhật chuẩn thì bị đeo tấm bảng gỗ phạt (hogen fuda) quanh cổ, cho đến khi bắt được một bạn khác nói lỡ để chuyển sang. Hôm nay bảng nằm trên cổ bạn."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1903 && year <= 1940 && age >= 6 && age <= 13'
+  weight: 9
+  once: true
+  choices:
+    - id: only_japanese
+      label: "Cố nói tiếng Nhật chuẩn cả ở nhà lẫn ở trường"
+      outcomes:
+        - weight: 3
+          text: "Chẳng bao lâu bạn không còn bị phạt, tiếng Nhật của bạn trôi chảy hơn hẳn. Nhưng các cụ ở nhà nhìn bạn nói mà không đáp, như thể một chiếc cầu đang hẹp lại."
+          effects: { knowledge: 2, relations: -1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn sợ đến mức nói nhỏ cả những lúc không cần, và bạn bè cười bạn là đứa 'nói như sách'. Bạn thấy mình lạc cả hai bên."
+          effects: { happiness: -3, relations: -1 }
+    - id: keep_island_speech
+      label: "Vẫn nói tiếng đảo ở nhà, chỉ nói tiếng Nhật ở trường"
+      outcomes:
+        - weight: 2
+          text: "Bạn học cách đổi tiếng như đổi áo. Đôi lúc vẫn bị phạt, nhưng ở nhà bạn còn giữ được những bài hát ru và câu chuyện của các cụ."
+          effects: { relations: 2, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn nói lỡ vào đúng hôm có người đến kiểm tra, và bị đeo bảng suốt cả tuần. Cả lớp nhìn bạn, bạn nhớ cái nhìn ấy rất lâu."
+          effects: { happiness: -3 }
+    - id: ask_the_old
+      label: "Xin một cụ già kể chuyện bằng tiếng đảo sau buổi học"
+      outcomes:
+        - weight: 1
+          text: "Cụ kể về những hòn đảo, về cây cầu đá, về những bài ca của người đi biển. Bạn nghe say sưa, và cảm thấy tiếng đảo không phải thứ đáng xấu hổ."
+          effects: { relations: 2, happiness: 1, knowledge: 1 }
+
+# brief 1900-1945; Okinawans went to Hawaii from 1900 and to the South Seas islands (Nan'yo) under Japanese rule.
+- id: jp_oki_emigration
+  status: draft
+  brief: japan/1900-1945
+  scene: [city, day, ledger]
+  title: "Sang Hawaii hay ra Nam Dương"
+  text: "Đất đảo hẹp, đồng ruộng nghèo, mà nhà nào cũng đông miệng ăn. Người đi trước gửi thư và tiền về từ Hawaii, từ những đảo Nam Dương (Nan'yo) và cả từ Nam Mỹ. Người môi giới đến làng chìa ra tờ giao kèo."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1903 && year <= 1935 && age >= 18 && age <= 40'
+  weight: 8
+  once: true
+  choices:
+    - id: hawaii
+      label: "Ký giao kèo làm đồn điền ở Hawaii"
+      outcomes:
+        - weight: 2
+          text: "Bạn chặt mía dưới nắng, ăn cơm cùng những người đồng hương và hát đàn ba dây vào tối thứ Bảy. Sau mấy năm, bạn gửi tiền về cho nhà mua lại được mảnh đất đã cầm."
+          effects: { money: 0.3, relations: 1, health: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Tiền công ít hơn lời hứa, và nợ tiền tàu kéo dài hơn dự tính. Bạn trở về với đôi bàn tay chai và một món nợ còn lại."
+          effects: { money: -0.1, health: -2, happiness: -2 }
+    - id: south_seas
+      label: "Ra làm mía và đánh cá ở các đảo Nam Dương"
+      outcomes:
+        - weight: 2
+          text: "Ở đó người Okinawa đông, nhà máy đường cần nhân công. Bạn kiếm đủ ăn và còn dư, dù lúc nào cũng nhớ vị khoai lang đảo nhà."
+          effects: { money: 0.2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị ốm sốt mấy lần liền vì khí hậu, người gửi về nhà chẳng bao nhiêu. Bạn vẫn ở lại, vì quay về thì chẳng còn gì."
+          effects: { health: -3, money: 0.05 }
+    - id: stay
+      label: "Ở lại đảo, tiếp tục làm ruộng cùng nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn không đi xa, nhưng bữa ăn nhà bạn vẫn thiếu. Bạn ở bên người nhà những năm họ cần nhất."
+          effects: { relations: 2, money: -0.05 }
+
+# brief 1900-1945; the sugar price slump after 1920 and the 'cycad hell' (sotetsu jigoku) of the 1920s.
+- id: jp_oki_sotetsu
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, winter, famine]
+  title: "Địa ngục sotetsu"
+  text: "Từ đầu những năm 1920, giá đường rớt thê thảm. Mía không ai mua, thuế vẫn phải nộp, và nhà nào cũng cạn gạo. Người ta bắt đầu bóc hạt và thân cây sotetsu (thiên tuế) về ăn, một loại cây có độc nếu không biết sơ chế. Người đảo gọi những năm ấy là 'địa ngục sotetsu'."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1921 && year <= 1931 && age >= 8 && age <= 70'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn học cách ngâm, phơi và rửa nhiều lần để nuốt được thứ bột đắng ấy. Nhà bạn qua được mùa này, người gầy rộc, nhưng cả xóm chia nhau từng nắm bột."
+      effects: { health: -3, relations: 2, happiness: -2 }
+    - weight: 1
+      bad: true
+      text: "Một bữa bạn ăn phải phần chưa được rửa sạch, ốm nặng cả tuần. Hàng xóm đến cho bạn nước và cháo loãng, vì ai cũng đã có lần như thế."
+      effects: { health: -6, happiness: -3, relations: 1 }
+
+# brief 1900-1945; the Battle of Okinawa, 1 April to late June 1945. Civilians in the line of fire.
+- id: jp_oki_battle
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  salience: major
+  once: true
+  brief: japan/1900-1945
+  scene: [village, night, fire]
+  title: "Mùa xuân 1945"
+  text: "Ngày 1 tháng Tư năm 1945, quân Mỹ đổ bộ lên Okinawa. Trận đánh kéo dài đến cuối tháng Sáu, ngay giữa những làng và ruộng mía có dân thường. Những ngày ấy bạn trú trong hang đá vôi tối ẩm, nghe tiếng pháo từ biển và từ trên cao, và không ai biết ngày mai sẽ ra sao."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year == 1945'
+  weight: 1
+  choices:
+    - id: shelter_with_neighbours
+      label: "Ở trong hang với hàng xóm, chia nhau nước và lương khô"
+      outcomes:
+        - weight: 3
+          text: "Cả hang giữ im lặng khi có tiếng người bên ngoài, và chia nhau từng ngụm nước. Khi tiếng pháo xa dần, bạn bước ra ánh sáng chói mắt, gầy và mệt nhưng còn sống."
+          effects: { health: -5, happiness: -6, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Hang bị sập một phía, và bạn bị thương khi chạy thoát. Có người trong hang không ra được, bạn mang theo ký ức ấy suốt đời."
+          effects: { health: -12, happiness: -12, relations: 1 }
+    - id: go_north
+      label: "Theo nhóm người dắt nhau lên phía bắc đảo"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi đêm, nghỉ ngày, tránh những con đường lớn. Ở phía bắc bạn gặp những toán lính Mỹ đưa dân vào trại, và nhận một bát cháo nóng lần đầu sau nhiều ngày."
+          effects: { health: -6, happiness: -5 }
+        - weight: 1
+          bad: true
+          text: "Trên đường bạn lạc nhóm, đói và sốt, nằm bên bờ ruộng mấy ngày mới có người đưa đi."
+          effects: { health: -12, happiness: -10 }
+    - id: carry_water
+      label: "Giúp gùi nước và khăn sạch cho những người bị thương"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi lại giữa hang và con suối trong những lúc ngớt pháo. Những người được bạn giúp sẽ nhớ bạn lâu hơn bạn tưởng."
+          effects: { health: -7, happiness: -4, relations: 3, renown: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một lần ra suối bạn bị mảnh đạn sượt qua, và nằm bất động trong hang nhiều ngày sau đó."
+          effects: { health: -14, happiness: -8, relations: 2 }
+
+# brief 1900-1945; the group deaths, context only, never a choice (content/safety.yml: suicide is not a choice).
+- id: jp_oki_caves_told
+  status: draft
+  sensitive: true
+  heavy: [suicide, violence]
+  brief: japan/1900-1945
+  scene: [village, night]
+  title: "Điều người lớn không kể hết"
+  text: "Về sau bạn nghe nói rằng ở một vài hang, người dân bị thúc ép phải cùng nhau chấm dứt đời mình thay vì ra đầu hàng. Người sống sót gọi đó là 'tự kết liễu tập thể' (shudan jiketsu); sách giáo khoa và bảo tàng ở Okinawa còn tranh cãi về phần trách nhiệm của quân đội và của nỗi sợ lúc ấy. Có người kể mà không dứt nổi một câu."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1945 && year <= 1950 && age >= 10 && age <= 70'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe, không hỏi thêm. Bạn hiểu vì sao có những gia đình chẳng bao giờ nói về mùa xuân năm ấy."
+      effects: { happiness: -3, knowledge: 1 }
+
+# brief 1945-1975; civilian camps run by the US army after the battle (1946-1949).
+- id: jp_oki_camps
+  status: draft
+  sensitive: true
+  brief: japan/1945-1975
+  scene: [village, day, famine]
+  title: "Sau trận đánh, những trại tạm"
+  text: "Sau trận đánh, nhiều người dân Okinawa sống trong những trại do quân Mỹ lập. Khẩu phần phát bằng đồ hộp và bột; chỉ dần dần người ta được về lại làng. Khi về, nhiều người thấy ruộng nhà mình đã bị rào lại làm căn cứ."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1946 && year <= 1949'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn học cách sống nhờ phần phát và vài mảnh đất nhỏ ngoài lều. Ai cũng đã mất người thân, nên ai cũng biết nhẹ lời với nhau."
+      effects: { health: -2, relations: 2, happiness: -2 }
+    - weight: 1
+      bad: true
+      text: "Bạn ốm mấy tháng vì thiếu ăn và nước không sạch. Sau đó bạn chật vật mới dựng lại được túp lều nhỏ ở làng cũ."
+      effects: { health: -5, happiness: -3, money: -0.05 }
+
+# brief 1945-1975; 'bulldozers and bayonets' in the 1950s.
+- id: jp_oki_land_taken
+  status: draft
+  sensitive: true
+  brief: japan/1945-1975
+  scene: [village, day]
+  title: "Xe ủi đến đồng làng"
+  text: "Giữa thập niên 1950, quân Mỹ mở rộng căn cứ. Xe ủi và lính mang lưỡi lê vào ruộng một số làng, san đất rồi nói rằng đất này nay thuộc về quân đội. Họ đưa ra tờ cho thuê với giá rất thấp, và hàng xóm tụ lại ngoài sân nhà bạn bàn xem nên làm gì."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1953 && year <= 1958 && age >= 18 && age <= 70'
+  weight: 9
+  once: true
+  choices:
+    - id: sign_lease
+      label: "Ký tờ cho thuê để có tiền thuê hằng năm"
+      outcomes:
+        - weight: 2
+          text: "Tiền thuê đến đều, và nhà bạn đỡ đói. Nhưng mỗi lần đi qua hàng rào, bạn thấy luống đất cũ của mình nằm im bên kia."
+          effects: { money: 0.1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Tiền thuê chẳng đủ sống, mà bạn lại mất cả đất lẫn cơ hội làm lại. Một số hàng xóm quay lưng với bạn vì cho là bạn đã nhượng bộ."
+          effects: { money: -0.1, relations: -2, happiness: -3 }
+    - id: refuse
+      label: "Từ chối ký, ở lại trên đất của mình"
+      outcomes:
+        - weight: 2
+          text: "Bạn đứng chắn trước máy ủi cùng cả nhà. Lần ấy thế đất giữ được hay không còn tùy, nhưng hàng xóm kéo đến đứng cùng bạn."
+          effects: { relations: 3, renown: 1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Đất bị san phẳng rồi bạn mới kịp lấy hết đồ. Nhà bạn mất cả ruộng lẫn nhà, và phải đi nhờ họ hàng."
+          effects: { money: -0.3, happiness: -5, health: -2 }
+    - id: join_protest
+      label: "Cùng làng đi các nơi, kêu gọi cả đảo lên tiếng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi từ làng này sang làng khác, đọc bản kiến nghị cho những người chưa biết chữ nghe. Bạn thấy đây là lần đầu cả đảo cùng nói một lời."
+          effects: { relations: 3, renown: 1, knowledge: 1 }
+
+# brief 1945-1975; dollars, driving on the right and a permit to travel to the mainland until 1972.
+- id: jp_oki_dollars
+  status: draft
+  brief: japan/1945-1975
+  scene: [city, day, market_stall]
+  title: "Đô la và tờ giấy đi đất liền"
+  text: "Ở Okinawa lúc này trả tiền bằng đô la, xe chạy bên phải đường, và muốn sang đất liền bạn phải có giấy phép riêng chứ không đi thẳng được như người ở các tỉnh khác. Đi đâu cũng thấy mình ở giữa hai nước mà không hẳn thuộc nước nào."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1950 && year <= 1971 && age >= 14 && age <= 70'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn xếp hàng chờ giấy phép từ sáng sớm, rồi đổi tiền ở quầy. Khi có chuyến đi, bạn cầm tờ giấy ấy như một tấm vé thông hành thật sự."
+      effects: { knowledge: 1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Đơn của bạn bị trì hoãn nhiều tháng và bạn lỡ cả đám cưới của họ hàng ở đất liền. Bạn nhớ rất rõ tên người đã nhận đơn."
+      effects: { happiness: -3, relations: -1 }
+
+# brief 1945-1975; B-52 bombers from Kadena from 1965 flew to Vietnam; many Okinawans worked on the bases.
+- id: jp_oki_base_job
+  status: draft
+  sensitive: true
+  brief: japan/1945-1975
+  scene: [city, day, envelope]
+  title: "Việc làm ở căn cứ"
+  text: "Từ năm 1965, máy bay ném bom B-52 cất cánh từ Kadena sang Việt Nam. Trong cùng những năm ấy, căn cứ cần người nấu ăn, dọn dẹp, sửa xe và bốc dỡ, trả lương bằng đô la. Bạn có thể xin vào làm, và nhiều người bạn của bạn đã làm thế."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1965 && year <= 1971 && age >= 18 && age <= 60'
+  weight: 9
+  once: true
+  choices:
+    - id: work_base
+      label: "Xin làm ở căn cứ"
+      outcomes:
+        - weight: 3
+          text: "Lương đều và khá hơn việc đồng áng, bạn mua được sách cho em và sửa nhà. Mỗi ngày đi làm, bạn nhìn lên bầu trời, không nói với ai điều mình nghĩ."
+          effects: { money: 0.2, happiness: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn bị sa thải sau một lần cãi nhau với quản đốc, mất cả việc lẫn tiền thưởng cuối năm."
+          effects: { money: -0.1, happiness: -3 }
+    - id: refuse_base
+      label: "Không làm cho căn cứ, giữ ruộng và làm thuê trong làng"
+      outcomes:
+        - weight: 1
+          text: "Tiền kiếm ít hơn, nhưng bạn ngủ yên hơn. Cả xóm biết bạn là người không đổi lương lấy chuyện này."
+          effects: { money: -0.05, relations: 2, happiness: 1 }
+    - id: join_reversion_movement
+      label: "Vào hội đòi trả Okinawa về cho Nhật"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi biểu tình mỗi cuối tuần, cầm cờ và băng rôn. Nhiều người trong đoàn muốn Okinawa về với Nhật mà không còn căn cứ, một điều chưa chắc đã thành."
+          effects: { relations: 2, renown: 1, happiness: -1 }
+
+# brief 1945-1975; reversion agreed in 1969, in effect 15 May 1972; about 70 percent of exclusive-use US facilities stay.
+- id: jp_oki_reversion
+  status: draft
+  sensitive: true
+  brief: japan/1945-1975
+  scene: [city, spring, day]
+  title: "Ngày 15 tháng Năm"
+  text: "Ngày 15 tháng Năm năm 1972, Okinawa được trao trả cho Nhật. Người ta đổi đô la ra yên, treo cờ, tổ chức buổi lễ ở Naha. Nhưng căn cứ Mỹ vẫn còn đó, phần lớn các căn cứ độc quyền của Mỹ ở Nhật nằm trên đảo, trong khi đảo chỉ chiếm chưa đến một phần trăm đất nước. Người thì vui, người thì không nén được giận."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year == 1972 && age >= 6'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đổi nốt những tờ đô la cuối cùng, nghe loa phóng thanh nói về một thời mới. Tối ấy cả xóm ngồi lại, người vui và người lặng, và chẳng ai nói chắc được ngày mai sẽ khác."
+      effects: { happiness: 1, relations: 1, knowledge: 1 }
+
+# brief 1975-2000: Okinawans going to work in Osaka and Tokyo.
+- id: jp_oki_mainland_work
+  status: draft
+  brief: japan/1975-2000
+  scene: [city, day]
+  title: "Đi làm ở Osaka hay Tokyo"
+  text: "Trên đảo ít việc, lương thấp, còn ở đất liền thì có nhà máy, công trường và cả cửa hàng cần người. Nhiều thanh niên Okinawa đã sang Osaka, nơi có cả một khu người đảo lập hội, quán ăn và đội múa riêng."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 1976 && year <= 1998 && age >= 17 && age <= 35'
+  weight: 8
+  once: true
+  choices:
+    - id: osaka
+      label: "Đi Osaka, tìm đến khu người đảo"
+      outcomes:
+        - weight: 2
+          text: "Ở đó có người đảo cho bạn ở nhờ, dạy bạn việc, và tối đến cùng ngồi hát. Bạn kiếm được nhiều hơn ở quê và vẫn nghe tiếng mình nói quanh phố."
+          effects: { money: 0.15, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Có chủ nhà từ chối cho bạn thuê chỉ vì giọng nói và quê quán. Bạn nhớ mãi, và từ đó bạn giấu giọng ở chỗ làm."
+          effects: { happiness: -3, relations: -1 }
+    - id: tokyo
+      label: "Đi Tokyo, tự lập một mình"
+      outcomes:
+        - weight: 2
+          text: "Tokyo lạnh và đắt, nhưng việc nhiều. Bạn làm quen với đồng nghiệp từ đủ nơi, và nghe người ta hỏi 'Okinawa ở đâu' hơn bạn nghĩ."
+          effects: { money: 0.2, knowledge: 1, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Bạn nhớ nhà đến mức ốm, và công việc đầu tiên không bền. Bạn chật vật mới đứng vững."
+          effects: { happiness: -4, money: -0.05 }
+    - id: stay_on_island
+      label: "Ở lại đảo, làm việc gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Việc kiếm khó hơn và lương ít, nhưng bạn dự được mọi đám giỗ, lễ hội và những bữa cơm cùng người thân."
+          effects: { relations: 2, money: -0.05 }
+
+# brief 1975-2000; 4 September 1995 and the Ginowan rally of 21 October 1995 (the crime itself is left unnamed here;
+# the observer card hist_jp_1975_okinawa_incident carries the heavy tag).
+- id: jp_oki_rally
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [city, autumn, day]
+  title: "Ginowan, tháng Mười 1995"
+  text: "Sau vụ việc hồi tháng Chín, cả đảo phẫn nộ. Ngày 21 tháng Mười, khoảng tám mươi lăm nghìn người, từ cụ già đến học sinh, kéo về Ginowan đòi thu hẹp căn cứ Mỹ. Thống đốc từ chối ký gia hạn hợp đồng thuê đất. Bạn là người ở đây, và bạn phải chọn."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year == 1995 && age >= 14'
+  weight: 9
+  once: true
+  choices:
+    - id: attend
+      label: "Đến Ginowan, đứng cùng đám đông"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng nhiều giờ giữa sân, nghe từng cụ già và học sinh lên nói. Khi cả sân cùng cất tiếng đồng thanh, bạn thấy nổi gai ốc."
+          effects: { relations: 3, renown: 1, happiness: -1 }
+    - id: send_support
+      label: "Không đi được, gửi tiền và nhờ người đi thay"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi một khoản nhỏ và nhờ người quen cầm bảng thay mình. Tối ấy bạn xem tin tức, thấy mặt người quen trong hàng."
+          effects: { money: -0.03, relations: 1, happiness: -1 }
+    - id: stay_quiet
+      label: "Không đi, giữ yên lặng vì bạn làm gần căn cứ"
+      outcomes:
+        - weight: 1
+          text: "Bạn có lý do để ngại, nhưng cả ngày ấy bạn không yên. Mỗi lần ai nhắc, bạn đổi sang chuyện khác."
+          effects: { happiness: -2, relations: -1 }
+
+# brief 2000-2025; sanshin and eisa, the island's music.
+- id: jp_oki_sanshin
+  status: draft
+  brief: japan/2000-2025
+  scene: [village, summer, night]
+  title: "Cây đàn ba dây"
+  text: "Một cụ trong họ lấy từ tủ ra cây sanshin, cây đàn ba dây bọc da rắn của đảo, và hỏi bạn có muốn học không. Mùa Obon, các đội múa eisa lại đi qua làng, tiếng trống và tiếng đàn làm cả xóm thức."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 2001 && year <= 2024 && age >= 8 && age <= 60'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Ngón tay bạn đau mấy tuần đầu, rồi bạn gảy được bài ca đầu tiên. Đêm Obon bạn đi sau đội múa, tay còn ê mà lòng vui."
+      effects: { happiness: 2, relations: 1 }
+      skills: { craft: 1 }
+    - weight: 1
+      text: "Bạn gảy chẳng ra bài nhưng cụ vẫn cười. Từ đó bạn nghe nhạc đảo bằng đôi tai khác."
+      effects: { happiness: 1 }
+
+# brief 2000-2025; the 1997 Nago vote against Henoko was ignored; the 2019 prefectural vote, about 72 percent against.
+- id: jp_oki_referendum
+  status: draft
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, winter, day]
+  title: "Phiếu về vùng biển Henoko"
+  text: "Tháng Hai năm 2019, tỉnh tổ chức trưng cầu ý dân về việc đổ đất lấp biển ở Henoko để xây căn cứ thay cho Futenma. Về sau, khoảng 72 phần trăm người đi bỏ phiếu đã chọn phản đối, dù việc lấp biển vẫn tiếp tục. Giờ bạn đang đứng trước cửa phòng bỏ phiếu."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year == 2019 && age >= 18'
+  weight: 9
+  once: true
+  choices:
+    - id: vote_no
+      label: "Bỏ phiếu phản đối việc lấp biển"
+      outcomes:
+        - weight: 1
+          text: "Bạn cùng nhiều hàng xóm bỏ phiếu như nhau. Về sau, công trường vẫn không ngừng, và bạn hiểu rằng lá phiếu chỉ là một lời, chưa phải một quyết định."
+          effects: { happiness: -1, relations: 1, renown: 1 }
+    - id: vote_for_jobs
+      label: "Bỏ phiếu ủng hộ, vì việc làm và tiền hỗ trợ cho vùng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghĩ đến những người làm công trường và cửa hàng quanh đó. Hàng xóm không nói, nhưng vài ánh nhìn khiến bạn nhớ lâu."
+          effects: { money: 0.05, relations: -2 }
+    - id: sit_in
+      label: "Không chỉ bỏ phiếu, còn ra cổng công trường ngồi cùng những người phản đối"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi dưới nắng cùng những người lớn tuổi, nghe họ hát. Có xe tải đi qua, có cảnh sát đứng nhìn, và bạn chẳng biết mình đã thay đổi được gì."
+          effects: { relations: 2, renown: 1, health: -1, happiness: 1 }
+    - id: skip_vote
+      label: "Không đi bỏ phiếu"
+      outcomes:
+        - weight: 1
+          text: "Bạn tự nhủ rằng chuyện ấy quá nặng nề để quyết định thay ai. Tối đó bạn nghe kết quả, lòng vẫn lấn cấn."
+          effects: { happiness: -1 }
+
+# brief 2000-2025; planes over rooftops near the bases.
+- id: jp_oki_noise
+  status: draft
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [village, day]
+  title: "Tiếng động cơ trên mái nhà"
+  text: "Máy bay quân sự bay thấp qua mái nhà, có hôm lúc cả khu đang ăn tối. Mỗi lần như vậy tiếng nói trong nhà ngừng hẳn rồi mới tiếp tục. Có người đã quen, có người vẫn phải bịt tai."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 2001 && year <= 2024 && age >= 5 && age <= 85'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đếm giờ mà các chuyến bay đi qua, và nhận ra mình chẳng còn nghe thấy một nửa số lần. Chỉ khách đến chơi mới giật mình."
+      effects: { happiness: -2, health: -1 }
+
+# brief 2000-2025; the island speech fading among the young.
+- id: jp_oki_island_speech
+  status: draft
+  brief: japan/2000-2025
+  scene: [village, night, hearth]
+  title: "Tiếng của bà"
+  text: "Các cụ trong nhà vẫn nói tiếng đảo với nhau, nhưng con cháu thì trả lời bằng tiếng Nhật chuẩn. Có câu bạn nghe hiểu mà không nói lại được, có từ bạn chưa từng nghe ai nói ngoài các cụ."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 2001 && year <= 2024 && age >= 12 && age <= 70'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi nghe các cụ nói chuyện, ghi vài từ ra giấy rồi hỏi nghĩa. Các cụ cười vì chưa ai hỏi mình như vậy bao giờ."
+      effects: { knowledge: 1, relations: 2, happiness: 1 }
+
+# brief 2025-2075; the Henoko works expected to finish in the mid-2030s, Futenma land to follow.
+- id: jp_oki_henoko_future
+  status: draft
+  sensitive: true
+  brief: japan/2025-2075
+  scene: [city, day]
+  title: "Henoko và đất Futenma"
+  text: "Theo kế hoạch của Bộ Quốc phòng, việc thi công trên nền đáy biển yếu ở Henoko mất khoảng mười hai năm kể từ năm 2024, nên căn cứ mới chỉ sẵn sàng vào giữa thập niên 2030. Chỉ khi đó phần đất của Futenma mới dần được trả cho thành phố. Người già bảo đã đợi quá lâu, người trẻ hỏi liệu có thật không."
+  when: 'territory == "japan" && facts.jp_people == "okinawan" && year >= 2030 && year <= 2050 && age >= 18 && age <= 90'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn nghe tin trong bữa cơm và không biết nên vui hay buồn. Đất sắp trả lại, nhưng một vùng biển đã mất, và hai điều ấy không thể bù cho nhau."
+      effects: { happiness: -1, knowledge: 1 }
+    - weight: 1
+      text: "Bạn đi dọc hàng rào cũ, thấy cỏ mọc cao hơn đầu người ở nơi từng có đường băng. Người ta bàn nhau trồng gì ở đó."
+      effects: { happiness: 2, relations: 1 }
+
+# ---------------------------------------------------------------------------------------------------------------
+# Ainu Lives
+# ---------------------------------------------------------------------------------------------------------------
+
+# brief 1850-1900; the Colonisation Office of 1869, the loss of hunting and fishing grounds.
+- id: jp_ainu_salmon_ban
+  status: draft
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, autumn, day]
+  title: "Cá hồi và tấm biển cấm"
+  text: "Từ khi cơ quan khai thác Hokkaido được lập, đất săn và bãi cá của người Ainu bị chia cho người từ đất liền sang. Mỗi mùa thu, cá hồi vẫn ngược sông về như bao đời, nhưng giờ có tấm biển ghi rằng đánh cá hồi trên đoạn sông này là phạm luật."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year >= 1880 && year <= 1898 && age >= 14 && age <= 65'
+  weight: 9
+  once: true
+  choices:
+    - id: fish_at_night
+      label: "Vẫn ra sông đánh cá hồi, lúc trời chưa sáng"
+      outcomes:
+        - weight: 2
+          text: "Bạn kéo được lưới đầy cá trước khi mặt trời lên, và cả kotan (làng Ainu) có được thức ăn qua mùa đông. Bạn nhìn quanh liên tục, tay run vì biết mình đang phạm luật."
+          effects: { money: 0.05, health: 1, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Một người đi tuần bắt gặp bạn, tịch thu lưới và phạt tiền. Bạn mất cả mùa đánh cá."
+          effects: { money: -0.15, happiness: -3, heat: 2 }
+    - id: take_allotment
+      label: "Nhận mảnh ruộng được chia và học làm nông"
+      outcomes:
+        - weight: 2
+          text: "Bạn cày lên mảnh đất cứng ở bãi đá, trồng khoai và kê. Mùa đầu thất thu, nhưng bạn học nhanh nhờ người hàng xóm từ đất liền chỉ vẽ."
+          effects: { knowledge: 1, money: 0.03, happiness: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Đất xấu, sương muối đến sớm, hạt giống nảy mầm lép. Bạn nợ tiền giống và mất thêm một mùa."
+          effects: { money: -0.1, happiness: -3 }
+    - id: work_for_fishery
+      label: "Làm thuê cho xưởng đánh cá của người đất liền"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm việc trên chính con sông mà ông bà từng săn bắt, nhưng bây giờ nhận tiền công từ chủ khác. Tiền đều, lòng không yên."
+          effects: { money: 0.1, happiness: -2, health: -1 }
+
+# brief 1850-1900; the Hokkaido Former Aborigines Protection Act of 1899.
+- id: jp_ainu_act_1899
+  status: draft
+  sensitive: true
+  brief: japan/1850-1900
+  scene: [village, spring, desk]
+  title: "Đạo luật bảo hộ thổ dân cũ"
+  text: "Năm 1899, chính quyền Hokkaido ban 'Luật bảo hộ thổ dân cũ'. Mỗi hộ Ainu được chia một mảnh ruộng nhỏ, trẻ em phải học tiếng Nhật ở trường riêng, và trong sổ sách người Ainu được ghi bằng cái tên 'thổ dân cũ'. Người ban luật gọi là bảo hộ; nhiều người Ainu về sau gọi là cưỡng bức đồng hóa."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year == 1899 && age >= 8'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn nhận giấy tờ chia ruộng mà không hiểu hết chữ trên đó. Ở nhà, các cụ nói với nhau bằng tiếng Ainu rất khẽ, như sợ có người nghe."
+      effects: { knowledge: 1, happiness: -3, relations: 1 }
+    - weight: 1
+      text: "Một viên chức đọc luật cho cả kotan nghe, và có người đứng dậy hỏi lại từng điều. Họ không thay đổi được gì, nhưng bạn nhớ họ đã hỏi."
+      effects: { relations: 2, happiness: -2 }
+
+# brief 1900-1945; registering under a Japanese name, the family register 'former aborigine'.
+- id: jp_ainu_new_name
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, day, desk]
+  title: "Cái tên trong sổ hộ tịch"
+  text: "Viên chức đến kotan đăng ký tên cho từng người theo kiểu Nhật, và trong sổ có ghi chú ở cột bên cạnh rằng gia đình bạn là 'thổ dân cũ'. Tên Ainu của bạn được người nhà gọi từ nhỏ, nhưng giấy tờ chỉ nhận một cái tên Nhật."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year >= 1903 && year <= 1935 && age >= 6 && age <= 40'
+  weight: 8
+  once: true
+  choices:
+    - id: take_japanese_name
+      label: "Nhận tên Nhật để đi học và đi làm cho thuận"
+      outcomes:
+        - weight: 3
+          text: "Giấy tờ êm xuôi, thầy giáo và chủ thợ không hỏi thêm. Ở nhà người nhà vẫn gọi bạn bằng tên cũ, và bạn mang hai cái tên như mang hai chiếc áo."
+          effects: { knowledge: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Ghi chú trong sổ vẫn theo bạn, và bạn bị từ chối một chỗ làm khi người ta lật đến trang ấy."
+          effects: { happiness: -4, money: -0.05 }
+    - id: insist_ainu_name
+      label: "Xin giữ tên Ainu bên cạnh tên Nhật"
+      outcomes:
+        - weight: 2
+          text: "Viên chức nhăn mặt nhưng chép thêm một dòng nhỏ. Người nhà bạn ấm lòng vì có người dám nói ra điều ấy."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Viên chức bực, giữ giấy tờ của bạn thêm nhiều tuần. Bạn mất việc làm thuê vì chậm giấy."
+          effects: { money: -0.1, happiness: -3 }
+
+# brief 1900-1945; Ainu villages shown to tourists (no choice: the pay and the pride sit in the same lines).
+- id: jp_ainu_tourist_village
+  status: draft
+  sensitive: true
+  brief: japan/1900-1945
+  scene: [village, summer, market_stall]
+  title: "Làng Ainu cho khách tham quan"
+  text: "Ở một vài nơi tại Hokkaido, người ta dựng 'làng Ainu' cho khách du lịch đến xem. Khách đến mua hàng thủ công, chụp ảnh người mặc áo truyền thống và nghe hát, tiền công không cao nhưng có thật. Bạn biết người xem cho đó là trò vui ở xứ lạ, không phải đời sống của bạn."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year >= 1925 && year <= 1942 && age >= 14 && age <= 60'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn hát và dệt cho khách xem, nhận thêm ít tiền lẻ mua gạo cho cả nhà. Mỗi tối bạn cởi áo ra mà thấy mệt khác lúc làm ruộng."
+      effects: { money: 0.1, happiness: -2 }
+      deeds: [trade]
+    - weight: 1
+      text: "Bạn nhận ra khách thích nghe các bài ca cũ, và bạn bắt đầu chép chúng lại sao cho đúng như các cụ hát. Việc ấy mang lại tiền, và cũng giữ được ca khúc."
+      effects: { knowledge: 1, relations: 1, money: 0.05 }
+
+# brief 1945-1975; hiding origins at work and in marriage.
+- id: jp_ainu_hide_origin
+  status: draft
+  sensitive: true
+  brief: japan/1945-1975
+  scene: [city, day]
+  title: "Quê quán trong hồ sơ"
+  text: "Bạn xin việc ở một công ty ngoài Hokkaido, và nhà tuyển dụng hỏi quê quán của bạn. Nếu bạn nói thật, có thể người ta nhìn bạn khác đi; nếu nói dối, bạn phải giữ kín chuyện ấy mãi, kể cả với người sẽ cưới bạn hay người nhà họ."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year >= 1950 && year <= 1974 && age >= 17 && age <= 40'
+  weight: 8
+  once: true
+  choices:
+    - id: hide
+      label: "Giấu nguồn gốc, nói mình là người Hokkaido bình thường"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận được việc, và dần dần không ai hỏi thêm. Nhưng những dịp có người nhắc đến 'người Ainu' như chuyện ngày xưa, bạn im lặng, tay siết chặt dưới bàn."
+          effects: { money: 0.1, happiness: -3, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Một đồng nghiệp biết quê bạn, và tin ấy lan nhanh hơn bạn kịp giải thích. Ở chỗ làm, người ta bắt đầu tránh bạn."
+          effects: { happiness: -5, relations: -3 }
+    - id: say_openly
+      label: "Nói thật, chấp nhận bị nhìn khác"
+      outcomes:
+        - weight: 2
+          text: "Nhà tuyển dụng ngập ngừng rồi vẫn nhận bạn. Một vài đồng nghiệp hỏi thật lòng, và bạn kể cho họ nghe về kotan của mình."
+          effects: { relations: 2, happiness: 1, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị từ chối sau vài câu hỏi quanh co, và không ai nói rõ lý do. Bạn về nhà, lặng lẽ cất tờ giấy xin việc đi."
+          effects: { happiness: -4, money: -0.05 }
+    - id: go_back_hokkaido
+      label: "Quay về Hokkaido, làm việc trong vùng người Ainu"
+      outcomes:
+        - weight: 1
+          text: "Việc ít hơn và lương thấp, nhưng bạn không phải giấu điều gì. Cả xóm biết bạn, và không ai hỏi vì sao bạn về."
+          effects: { relations: 2, money: -0.05, happiness: 1 }
+
+# brief 1945-1975; old tales told by the elders (uepeker), a language kept at home.
+- id: jp_ainu_old_tale
+  status: draft
+  brief: japan/1945-1975
+  scene: [village, winter, hearth]
+  title: "Truyện cổ bên bếp"
+  text: "Mùa đông, bên bếp lửa trong nhà, một cụ kể truyện cổ (uepeker) bằng tiếng Ainu: chuyện thần cú trông làng, thần gấu về trời, và con người đối đãi với muôn thú ra sao. Bọn trẻ trong xóm nói chuyện với nhau bằng tiếng Nhật, nhưng đêm nay chúng ngồi nghe, mắt tròn xoe."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year >= 1950 && year <= 1974 && age >= 6 && age <= 40'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn không hiểu hết, nhưng nhớ nhịp câu chuyện và giọng điệu của cụ. Nhiều năm sau, bạn vẫn lẩm nhẩm được một đoạn."
+      effects: { knowledge: 1, relations: 1, happiness: 2 }
+
+# brief 1975-2000; Ainu language classes started in the 1980s.
+- id: jp_ainu_language_class
+  status: draft
+  brief: japan/1975-2000
+  scene: [village, day, desk]
+  title: "Lớp tiếng Ainu"
+  text: "Ở Hokkaido bắt đầu có các lớp tiếng Ainu (Ainu itak), dạy bằng băng ghi âm lời các cụ cuối cùng còn nói thạo. Lớp họp vào buổi tối trong nhà văn hóa, và học viên đủ mọi tuổi, có người cũng như bạn chưa từng nghe tiếng này ở nhà."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year >= 1983 && year <= 1998 && age >= 12 && age <= 70'
+  weight: 8
+  once: true
+  choices:
+    - id: join_class
+      label: "Đến học, dù lúc đầu chỉ lặp lại được vài câu"
+      outcomes:
+        - weight: 2
+          text: "Bạn đọc to những câu chào hỏi và tên các loài cá, đọc sai nhiều lần mà không ai cười. Bạn ra về với cảm giác đã nhặt lại được một thứ bị đánh rơi."
+          effects: { knowledge: 2, relations: 2, happiness: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: "Học đến tuần thứ ba bạn bỏ cuộc vì công việc ban ngày quá nặng. Cuốn băng vẫn nằm ở nhà, bạn nghe nó thỉnh thoảng."
+          effects: { happiness: -1 }
+    - id: keep_to_job
+      label: "Không đi, còn lo kiếm sống và giữ việc"
+      outcomes:
+        - weight: 1
+          text: "Bạn không có thì giờ cho việc ấy, và hơi tiếc. Những người đi học về kể lại, bạn nghe mà lòng như nghe tin của quê cũ."
+          effects: { money: 0.05, happiness: -1 }
+
+# brief 1975-2000; the Nibutani dam case (Sapporo District Court, 27 March 1997); Kayano Shigeru, a plaintiff.
+- id: jp_ainu_nibutani
+  status: draft
+  sensitive: true
+  brief: japan/1975-2000
+  scene: [village, spring, day]
+  title: "Phán quyết ở Sapporo"
+  text: "Ngày 27 tháng Ba năm 1997, tòa án quận Sapporo xử vụ đập Nibutani, nơi ông Kayano Shigeru, một người Ainu lớn tuổi, kiên trì đứng nguyên đơn nhiều năm. Tòa lần đầu phán rằng người Ainu là một dân tộc bản địa có quyền văn hóa, nhưng vẫn để con đập đứng yên. Cùng năm, Quốc hội thay đạo luật năm 1899 bằng Luật Xúc tiến Văn hóa Ainu."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year == 1997 && age >= 14'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn nghe tin trong nhà văn hóa, giữa tiếng reo lẫn tiếng thở dài. Bản án thắng một nửa, và cả nhà hiểu rằng con sông ngày xưa sẽ không trở lại."
+      effects: { happiness: 1, relations: 2, knowledge: 1 }
+    - weight: 1
+      text: "Người lớn trong xóm bảo, thắng hay không, ít nhất giờ có tờ giấy của tòa ghi rằng tổ tiên của chúng ta không phải người 'cần được đồng hóa'. Bạn ngồi nghe mà thấy đầu mình ngẩng lên."
+      effects: { happiness: 2, relations: 1 }
+
+# brief 2000-2025; the Diet resolution of 6 June 2008 recognising the Ainu as an indigenous people.
+- id: jp_ainu_resolution_2008
+  status: draft
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, summer, day]
+  title: "Nghị quyết của Quốc hội năm 2008"
+  text: "Tháng Sáu năm 2008, Quốc hội Nhật thông qua một nghị quyết nhất trí kêu gọi chính phủ công nhận người Ainu là dân tộc bản địa của vùng đất phía bắc. Đó là lần đầu một cơ quan nhà nước nói lời ấy, dù nghị quyết chưa kèm quyền lợi cụ thể nào."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year == 2008 && age >= 12'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn xem tin trong lòng không rõ nên mừng hay hờ hững. Một dòng nghị quyết sau bấy nhiêu năm, nhưng đó là dòng đầu tiên."
+      effects: { happiness: 1, knowledge: 1 }
+    - weight: 1
+      text: "Một cụ ở kotan bảo, tờ giấy ấy muộn quá để các cụ đã mất nhìn thấy, nhưng đủ sớm cho cháu chắt. Cả nhà ngồi uống trà với nhau đến khuya."
+      effects: { relations: 2, happiness: 1 }
+
+# brief 2000-2025; the Ainu Policy Promotion Act of April 2019.
+- id: jp_ainu_act_2019
+  status: draft
+  sensitive: true
+  brief: japan/2000-2025
+  scene: [city, spring, desk]
+  title: "Luật năm 2019"
+  text: "Tháng Tư năm 2019, Luật Xúc tiến Chính sách Ainu lần đầu ghi trong luật rằng người Ainu là dân tộc bản địa. Luật mở thêm quỹ cho văn hóa, ngôn ngữ và du lịch, nhưng nhiều người Ainu nói rằng quyền về đất, về sông, và quyền tự quyết vẫn chưa nằm trong đó."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year == 2019 && age >= 14'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc từng điều khoản cùng vài người quen, người khen, người lắc đầu. Cả ba cùng đồng ý một điều: lần này không phải tự mình xin được gọi là người bản địa."
+      effects: { knowledge: 2, happiness: 1, relations: 1 }
+
+# brief 2000-2025; Upopoy, the national Ainu museum and park at Shiraoi, opened in 2020.
+- id: jp_ainu_upopoy
+  status: draft
+  brief: japan/2000-2025
+  scene: [village, summer, day]
+  title: "Upopoy"
+  text: "Từ năm 2020, bảo tàng quốc gia và công viên về văn hóa Ainu, tên là Upopoy ('hát cùng nhau' trong tiếng Ainu), mở cửa ở Shiraoi bên một hồ nước ở Hokkaido. Người ta cần người hướng dẫn, nghệ nhân, người dạy thêu và nấu ăn, và có cả khách từ nước ngoài đến xem."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year >= 2020 && year <= 2024 && age >= 16 && age <= 70'
+  weight: 8
+  once: true
+  choices:
+    - id: work_there
+      label: "Xin làm ở đó, dạy và biểu diễn"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng cạnh các nghệ nhân lớn tuổi, dạy khách cách thêu một hoa văn, hát một khúc ngắn. Lương không cao, nhưng bạn thấy công việc này có chỗ cho cả tiếng mẹ đẻ."
+          effects: { money: 0.1, happiness: 2, relations: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Khách đông, lịch dày, và có người hỏi bạn những câu vụng như thể bạn là hiện vật. Bạn mệt, và vẫn phải mỉm cười."
+          effects: { happiness: -2, health: -1, money: 0.05 }
+    - id: visit_only
+      label: "Chỉ đến thăm, đưa cả nhà đi xem"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi dọc những căn nhà dựng lại, nghe người ta hát. Có người thấy hơi gượng, có người xúc động, và bạn nhận ra mình thuộc cả hai nhóm."
+          effects: { happiness: 1, relations: 1, knowledge: 1 }
+    - id: stay_critical
+      label: "Không đến, vì thấy nơi ấy quá xa đời sống hằng ngày của kotan"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói với bạn bè rằng cần cả đất, cả sông, cả quyền chứ không chỉ một bảo tàng. Có người đồng ý, có người cho rằng nên tranh thủ mọi cơ hội, và cuộc tranh luận ấy kéo dài nhiều năm."
+          effects: { knowledge: 1, happiness: -1 }
+
+# brief 2025-2075; Ainu language and culture handed to a new generation.
+- id: jp_ainu_future_learners
+  status: draft
+  brief: japan/2025-2075
+  scene: [village, spring, day]
+  title: "Người trẻ học tiếng Ainu"
+  text: "Một người trẻ trong họ bạn học tiếng Ainu ở trường và về nhà hát lại những bài ca cổ cho bạn nghe, giọng còn vấp. Bạn nhớ rằng thế hệ trước từng giấu những bài ấy đi, và giờ chúng được hát công khai."
+  when: 'territory == "japan" && facts.jp_people == "ainu" && year >= 2026 && year <= 2060 && age >= 25 && age <= 90'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn sửa vài chỗ cho cháu, rồi chính mình cũng học thêm một câu. Cả hai cười vì nhận ra cả hai còn đang học."
+      effects: { happiness: 3, relations: 2, knowledge: 1 }
+    - weight: 1
+      text: "Bạn nghe mà thấy nghẹn ở cổ họng, vì nghĩ đến những người đã không được hát như thế. Bạn nắm tay đứa cháu, không nói gì."
+      effects: { happiness: 2, relations: 2 }

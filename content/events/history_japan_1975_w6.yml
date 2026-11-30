@@ -13,19 +13,13 @@
   when: 'year >= 1976 && year <= 1999 && age >= 9 && age <= 15 && in_school && residence == "urban" && polity == "state_of_japan"'
   weight: 11
   once: true
-  choices:
-    - id: attend
-      label: "Đi học thêm đều đặn"
-      outcomes:
-        - weight: 1
-          text: "Bạn quen dần việc ăn vội cơm nắm trên tàu và làm bài khuya. Điểm thi tăng rõ rệt, nhưng chiều nào bạn cũng mệt lử."
-          effects: { knowledge: 2, health: -1, happiness: -1 }
-    - id: play
-      label: "Xin ở nhà chơi với bạn bè"
-      outcomes:
-        - weight: 1
-          text: "Chiều nào bạn cũng đá bóng ngoài bãi đất trống. Điểm số tụt nhẹ, nhưng nụ cười thì còn nguyên."
-          effects: { happiness: 2, relations: 2, knowledge: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn quen dần việc ăn vội cơm nắm trên tàu và làm bài khuya ở lớp học thêm. Điểm thi tăng rõ rệt, nhưng chiều nào bạn cũng mệt lử."
+      effects: { knowledge: 2, health: -1, happiness: -1 }
+    - weight: 1
+      text: "Bạn xin ở lại chơi với bạn bè, chiều nào cũng đá bóng ngoài bãi đất trống. Điểm số tụt nhẹ, nhưng nụ cười thì còn nguyên."
+      effects: { happiness: 2, relations: 2, knowledge: -1 }
 
 - id: hist_jp_1975_exam_hell
   status: draft
@@ -139,19 +133,13 @@
   when: 'year >= 1980 && year <= 1985 && age >= 12 && age <= 15 && in_school && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: detour
-      label: "Đi đường vòng cho an toàn"
-      outcomes:
-        - weight: 1
-          text: "Bạn đi đường vòng qua con hẻm sau trường, thêm hai mươi phút mỗi chiều. Bạn tránh được chuyện, chỉ là chẳng bao giờ kể với ai."
-          effects: { happiness: -1, health: 1 }
-    - id: group
-      label: "Rủ vài bạn cùng đi về một lượt"
-      outcomes:
-        - weight: 1
-          text: "Cả nhóm đi sát nhau, mấy đứa lớn chỉ nhìn rồi tránh ra. Từ đó nhóm bạn gắn bó hơn trước."
-          effects: { relations: 3, happiness: 1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn đi đường vòng qua con hẻm sau trường, thêm hai mươi phút mỗi chiều. Bạn tránh được chuyện, chỉ là chẳng bao giờ kể với ai."
+      effects: { happiness: -1, health: 1 }
+    - weight: 1
+      text: "Bạn rủ vài bạn cùng đi về một lượt. Cả nhóm đi sát nhau, mấy đứa lớn chỉ nhìn rồi tránh ra, và từ đó nhóm bạn gắn bó hơn trước."
+      effects: { relations: 3, happiness: 1 }
 
 - id: hist_jp_1975_five_day_week
   status: draft
@@ -162,19 +150,13 @@
   when: 'year >= 1992 && year <= 1999 && age >= 7 && age <= 17 && in_school && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: outside
-      label: "Rủ bạn ra công viên chơi"
-      outcomes:
-        - weight: 1
-          text: "Cả đám đá bóng, bắt ve, về nhà dính đầy đất. Người lớn trong nhà cười, bảo lâu rồi mới thấy bạn lấm lem thế."
-          effects: { happiness: 3, relations: 2 }
-    - id: cram
-      label: "Ở nhà ôn bài hoặc đi học thêm"
-      outcomes:
-        - weight: 1
-          text: "Nhiều bạn cũng làm thế. Trường nghỉ, lớp luyện thi thì mở thêm buổi sáng thứ Bảy."
-          effects: { knowledge: 1, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Cả đám rủ nhau ra công viên đá bóng, bắt ve, về nhà dính đầy đất. Người lớn trong nhà cười, bảo lâu rồi mới thấy bạn lấm lem thế."
+      effects: { happiness: 3, relations: 2 }
+    - weight: 1
+      text: "Bạn ở nhà ôn bài như nhiều bạn khác. Trường nghỉ, lớp luyện thi thì mở thêm buổi sáng thứ Bảy."
+      effects: { knowledge: 1, happiness: -1 }
 
 # Work, company life and the economy
 
@@ -239,19 +221,13 @@
   when: 'year >= 1988 && year <= 1997 && age >= 22 && age <= 58 && occupation != "" && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: use
-      label: "Dùng ngày nghỉ phép đã được cấp"
-      outcomes:
-        - weight: 1
-          text: "Bạn xin nghỉ ba ngày dẫn gia đình về quê. Trưởng phòng ký giấy mà mặt thoáng khó coi."
-          effects: { happiness: 3, health: 1, renown: -1 }
-    - id: skip
-      label: "Cứ làm như thường lệ"
-      outcomes:
-        - weight: 1
-          text: "Ngày nghỉ phép vẫn nằm yên trong sổ. Tiền lương được trả đủ, còn thời gian riêng thì cạn dần."
-          effects: { money: 0.1, health: -1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn xin nghỉ ba ngày dẫn gia đình về quê. Trưởng phòng ký giấy mà mặt thoáng khó coi."
+      effects: { happiness: 3, health: 1, renown: -1 }
+    - weight: 2
+      text: "Ngày nghỉ phép vẫn nằm yên trong sổ. Tiền lương được trả đủ, còn thời gian riêng thì cạn dần."
+      effects: { money: 0.1, health: -1 }
 
 - id: hist_jp_1975_household_budget
   status: draft
@@ -262,19 +238,13 @@
   when: 'year >= 1975 && year <= 1995 && age >= 28 && age <= 60 && sex == "female" && occupation == "" && residence == "urban" && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: save
-      label: "Dành thêm một phần gửi tiết kiệm"
-      outcomes:
-        - weight: 1
-          text: "Bạn nhịn bớt mua sắm, tháng nào cũng đem gửi một khoản nhỏ ở bưu điện. Sau vài năm, con số ấy đủ để bạn thấy mình có chỗ dựa."
-          effects: { money: 0.2, happiness: 0 }
-    - id: spend
-      label: "Dùng bớt tiền sắm đồ cho cả nhà"
-      outcomes:
-        - weight: 1
-          text: "Bạn sắm chiếc máy giặt mới, và những buổi sáng của bạn bỗng nhẹ đi trông thấy."
-          effects: { money: -0.15, happiness: 2 }
+  outcomes:
+    - weight: 1
+      text: "Bạn nhịn bớt mua sắm, tháng nào cũng đem gửi một khoản nhỏ ở bưu điện. Sau vài năm, con số ấy đủ để bạn thấy mình có chỗ dựa."
+      effects: { money: 0.2 }
+    - weight: 1
+      text: "Bạn sắm chiếc máy giặt mới, và những buổi sáng của bạn bỗng nhẹ đi trông thấy."
+      effects: { money: -0.15, happiness: 2 }
 
 - id: hist_jp_1975_part_time_farm
   status: draft
@@ -285,19 +255,13 @@
   when: 'year >= 1975 && year <= 1995 && age >= 25 && age <= 60 && residence == "rural" && occupation in ["rice_farmer", "field_worker", "farmhand", "tractor_operator"] && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: keep
-      label: "Giữ ruộng, cuối tuần vẫn ra đồng"
-      outcomes:
-        - weight: 1
-          text: "Bạn ra đồng sau giờ làm, ăn cơm nắm giữa bờ ruộng. Mùa gặt, cả nhà họp lại, và bạn thấy chút gì đó đáng giữ."
-          effects: { health: -1, happiness: 1, relations: 2 }
-    - id: lease
-      label: "Cho thuê bớt ruộng, tập trung ở xưởng"
-      outcomes:
-        - weight: 1
-          text: "Tiền thuê ít, nhưng cuối tuần bạn được nghỉ. Cánh đồng bên cạnh dần thuộc về người khác."
-          effects: { money: 0.1, happiness: 1, relations: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn ra đồng sau giờ làm, ăn cơm nắm giữa bờ ruộng. Mùa gặt, cả nhà họp lại, và bạn thấy chút gì đó đáng giữ."
+      effects: { health: -1, happiness: 1, relations: 2 }
+    - weight: 1
+      text: "Bạn cho thuê bớt ruộng để tập trung ở xưởng. Tiền thuê ít, nhưng cuối tuần bạn được nghỉ, còn cánh đồng bên cạnh dần thuộc về người khác."
+      effects: { money: 0.1, happiness: 1, relations: -1 }
 
 - id: hist_jp_1975_distant_fishing
   status: draft
@@ -308,19 +272,13 @@
   when: 'year >= 1977 && year <= 1980 && age >= 20 && age <= 60 && occupation in ["fisher", "boat_operator"] && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: coastal
-      label: "Chuyển sang đánh bắt gần bờ"
-      outcomes:
-        - weight: 1
-          text: "Bạn đánh cá quanh vịnh, về nhà mỗi tối. Sản lượng ít hơn, bù lại bạn ít phải xa nhà."
-          effects: { money: -0.1, happiness: 1 }
-    - id: other_port
-      label: "Xin đi tàu nhận hợp đồng đến vùng khác"
-      outcomes:
-        - weight: 1
-          text: "Bạn theo tàu sang ngư trường mới, ngày tháng trên biển dài ra. Tiền công khá hơn, mà nhà cửa nhớ nhiều."
-          effects: { money: 0.2, relations: -1, health: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đánh cá quanh vịnh, về nhà mỗi tối. Sản lượng ít hơn, bù lại bạn ít phải xa nhà."
+      effects: { money: -0.1, happiness: 1 }
+    - weight: 1
+      text: "Bạn theo tàu nhận hợp đồng sang ngư trường mới, ngày tháng trên biển dài ra. Tiền công khá hơn, mà nhà cửa nhớ nhiều."
+      effects: { money: 0.2, relations: -1, health: -1 }
 
 - id: hist_jp_1975_mill_closing
   status: draft
@@ -407,24 +365,18 @@
   when: 'year >= 1986 && year <= 1999 && age >= 22 && age <= 45 && sex == "female" && !in_school && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: agency
-      label: "Nhận hợp đồng phái cử"
-      outcomes:
-        - weight: 1
-          text: "Bạn nhận việc nhanh và được thay đổi chỗ làm, không phải về trễ. Chỉ là cuối hợp đồng, bạn lại phải bắt đầu tìm từ đầu."
-          effects: { money: 0.05, happiness: 1 }
-          skills: { commerce: 1 }
-    - id: wait
-      label: "Chờ một vị trí chính thức"
-      outcomes:
-        - weight: 1
-          bad: true
-          text: "Bạn chờ lâu hơn dự tính, tiền tiết kiệm cạn dần. Đến khi nộp đơn, người ta đã ưu tiên người trẻ hơn."
-          effects: { money: -0.2, happiness: -2 }
-        - weight: 1
-          text: "Cuối cùng bạn cũng vào được một văn phòng nhỏ làm chính thức. Lương không cao, nhưng bạn thở phào vì có chỗ ổn định."
-          effects: { money: 0.1, happiness: 2 }
+  outcomes:
+    - weight: 2
+      text: "Bạn nhận việc nhanh và được thay đổi chỗ làm, không phải về trễ. Chỉ là cuối hợp đồng, bạn lại phải bắt đầu tìm từ đầu."
+      effects: { money: 0.05, happiness: 1 }
+      skills: { commerce: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn chờ một vị trí chính thức lâu hơn dự tính, tiền tiết kiệm cạn dần. Đến khi nộp đơn, người ta đã ưu tiên người trẻ hơn."
+      effects: { money: -0.2, happiness: -2 }
+    - weight: 1
+      text: "Cuối cùng bạn cũng vào được một văn phòng nhỏ làm chính thức. Lương không cao, nhưng bạn thở phào vì có chỗ ổn định."
+      effects: { money: 0.1, happiness: 2 }
 
 - id: hist_jp_1975_ice_age
   status: draft
@@ -435,23 +387,17 @@
   when: 'year >= 1994 && year <= 2000 && age >= 21 && age <= 24 && !in_school && polity == "state_of_japan"'
   weight: 11
   once: true
-  choices:
-    - id: keep_trying
-      label: "Tiếp tục nộp đơn, thêm một năm nữa"
-      outcomes:
-        - weight: 1
-          text: "Sang năm sau, bạn nhận được một chỗ làm ở công ty trung bình. Lương thấp hơn các khóa trước, nhưng bạn đã có chân trong thang bậc."
-          effects: { money: 0.1, happiness: -1 }
-        - weight: 1
-          bad: true
-          text: "Cánh cửa vẫn không mở. Mỗi mùa tuyển dụng đi qua, bạn thấy người trẻ hơn mình lướt qua trước mặt."
-          effects: { happiness: -3, money: -0.1 }
-    - id: contract
-      label: "Nhận việc theo hợp đồng, làm trước đã"
-      outcomes:
-        - weight: 1
-          text: "Việc không bền, nhưng tháng nào cũng có lương. Bạn tự nhủ sẽ tìm việc chính thức sau, mà chưa biết khi nào."
-          effects: { money: 0.1, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Sang năm sau, bạn nhận được một chỗ làm ở công ty trung bình. Lương thấp hơn các khóa trước, nhưng bạn đã có chân trong thang bậc."
+      effects: { money: 0.1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Cánh cửa vẫn không mở. Mỗi mùa tuyển dụng đi qua, bạn thấy người trẻ hơn mình lướt qua trước mặt."
+      effects: { happiness: -3, money: -0.1 }
+    - weight: 1
+      text: "Bạn nhận việc theo hợp đồng, làm trước đã. Việc không bền, nhưng tháng nào cũng có lương, và bạn tự nhủ sẽ tìm việc chính thức sau, mà chưa biết khi nào."
+      effects: { money: 0.1, happiness: -1 }
 
 - id: hist_jp_1975_job_ratio
   status: draft
@@ -462,19 +408,13 @@
   when: 'year >= 1998 && year <= 2000 && age >= 25 && age <= 58 && occupation == "" && !in_school && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: any_job
-      label: "Nhận bất cứ việc gì được giới thiệu"
-      outcomes:
-        - weight: 1
-          text: "Bạn bắt đầu ở một kho hàng, lương thấp hơn xa chỗ làm cũ. Nhưng đến cuối tháng, bạn vẫn có tiền về nhà."
-          effects: { money: 0.1, happiness: -1 }
-    - id: training
-      label: "Ghi danh học nghề do nhà nước tài trợ"
-      outcomes:
-        - weight: 1
-          text: "Ba tháng ngồi học, tiền trợ cấp đủ sống tạm. Cuối khóa, bạn cầm tấm chứng chỉ mà vẫn chưa biết nó mở được cửa nào."
-          effects: { knowledge: 1, money: -0.05 }
+  outcomes:
+    - weight: 2
+      text: "Bạn bắt đầu ở một kho hàng, lương thấp hơn xa chỗ làm cũ. Nhưng đến cuối tháng, bạn vẫn có tiền về nhà."
+      effects: { money: 0.1, happiness: -1 }
+    - weight: 1
+      text: "Bạn ghi danh học nghề do nhà nước tài trợ. Ba tháng ngồi học, tiền trợ cấp đủ sống tạm, và cuối khóa bạn cầm tấm chứng chỉ mà vẫn chưa biết nó mở được cửa nào."
+      effects: { knowledge: 1, money: -0.05 }
 
 - id: hist_jp_1975_credit_crunch
   status: draft
@@ -515,20 +455,14 @@
   when: 'year == 1991 && age >= 10 && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: donate
-      label: "Quyên góp cho vùng bị nạn"
-      outcomes:
-        - weight: 1
-          text: "Bạn bỏ vài tờ tiền vào hòm quyên góp ở cổng ga. Có người cúi chào bạn, rồi lại cúi chào người kế tiếp."
-          effects: { money: -0.05, relations: 1, happiness: 1 }
-          deeds: [charity]
-    - id: watch
-      label: "Chỉ dõi theo, rồi trở lại việc mình"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghe tin mỗi buổi tối, rồi mọi chuyện dần mờ đi như những tin thiên tai khác."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn bỏ vài tờ tiền vào hòm quyên góp ở cổng ga. Có người cúi chào bạn, rồi lại cúi chào người kế tiếp."
+      effects: { money: -0.05, relations: 1, happiness: 1 }
+      deeds: [charity]
+    - weight: 1
+      text: "Bạn nghe tin mỗi buổi tối, rồi mọi chuyện dần mờ đi như những tin thiên tai khác."
+      effects: { happiness: -1 }
 
 - id: hist_jp_1975_kobe_quake
   status: draft
@@ -603,21 +537,15 @@
   when: 'year >= 1998 && year <= 2000 && age >= 22 && age <= 70 && polity == "state_of_japan"'
   weight: 9
   once: true
-  choices:
-    - id: join
-      label: "Tham gia, dành cuối tuần cho nhóm"
-      outcomes:
-        - weight: 1
-          text: "Mỗi thứ Bảy bạn phát cơm cho người già sống một mình. Sau vài tháng, bạn quen tên cả khu phố."
-          effects: { relations: 3, happiness: 2 }
-          deeds: [service]
-    - id: donate
-      label: "Chỉ ủng hộ một khoản nhỏ hằng tháng"
-      outcomes:
-        - weight: 1
-          text: "Mỗi tháng bạn chuyển một khoản nhỏ vào quỹ, đủ thấy mình có góp phần mà không mất thêm thời gian."
-          effects: { money: -0.05, relations: 1 }
-          deeds: [charity]
+  outcomes:
+    - weight: 2
+      text: "Mỗi thứ Bảy bạn phát cơm cho người già sống một mình. Sau vài tháng, bạn quen tên cả khu phố."
+      effects: { relations: 3, happiness: 2 }
+      deeds: [service]
+    - weight: 1
+      text: "Mỗi tháng bạn chuyển một khoản nhỏ vào quỹ của nhóm, đủ thấy mình có góp phần mà không mất thêm thời gian."
+      effects: { money: -0.05, relations: 1 }
+      deeds: [charity]
 
 - id: hist_jp_1975_cold_summer_rice
   status: draft
@@ -628,19 +556,13 @@
   when: 'year == 1993 && age >= 20 && age <= 75 && residence == "rural" && occupation in ["rice_farmer", "field_worker", "farmhand"] && polity == "state_of_japan"'
   weight: 11
   once: true
-  choices:
-    - id: harvest
-      label: "Gặt hết phần còn cứu được"
-      outcomes:
-        - weight: 1
-          text: "Cả nhà thức khuya hong lúa trên giàn, tiếc từng bông. Thu hoạch ít, nhưng giá gạo năm ấy tăng nên bạn không lỗ nặng."
-          effects: { money: -0.1, health: -1 }
-    - id: sideline
-      label: "Tìm thêm việc làm thêm ở thị trấn"
-      outcomes:
-        - weight: 1
-          text: "Bạn nhận làm ở xưởng chế biến thực phẩm bên thị trấn mấy tháng. Tiền công bù được phần thiếu của vụ mùa."
-          effects: { money: 0.1, health: -1 }
+  outcomes:
+    - weight: 2
+      text: "Cả nhà thức khuya hong lúa trên giàn, tiếc từng bông. Thu hoạch ít, nhưng giá gạo năm ấy tăng nên bạn không lỗ nặng."
+      effects: { money: -0.1, health: -1 }
+    - weight: 1
+      text: "Bạn nhận làm ở xưởng chế biến thực phẩm bên thị trấn mấy tháng. Tiền công bù được phần thiếu của vụ mùa."
+      effects: { money: 0.1, health: -1 }
 
 - id: hist_jp_1975_imported_rice
   status: draft
@@ -651,19 +573,13 @@
   when: 'year >= 1993 && year <= 1994 && age >= 22 && age <= 75 && residence == "urban" && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: try
-      label: "Mua thử một bao"
-      outcomes:
-        - weight: 1
-          text: "Bạn nấu thử, trộn với gạo nội, ăn cũng được. Người lớn tuổi trong nhà chê mãi, nhưng cũng dùng hết."
-          effects: { money: 0.05, happiness: -1 }
-    - id: domestic
-      label: "Cứ mua gạo nội dù đắt"
-      outcomes:
-        - weight: 1
-          text: "Bạn bỏ thêm tiền, nấu bát cơm quen thuộc. Bạn thấy đáng, dù ví nhẹ hơn một chút."
-          effects: { money: -0.1, happiness: 1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn mua thử một bao, nấu trộn với gạo nội, ăn cũng được. Người lớn tuổi trong nhà chê mãi, nhưng cũng dùng hết."
+      effects: { money: 0.05, happiness: -1 }
+    - weight: 1
+      text: "Bạn vẫn mua gạo nội dù đắt, nấu bát cơm quen thuộc. Bạn thấy đáng, dù ví nhẹ hơn một chút."
+      effects: { money: -0.1, happiness: 1 }
 
 - id: hist_jp_1975_hosokawa
   status: draft
@@ -689,19 +605,13 @@
   when: 'year >= 1993 && year <= 1995 && age >= 25 && polity == "state_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: welcome
-      label: "Hoan nghênh, thấy đó là điều cần làm"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghĩ chuyện ấy đáng được nói rõ từ lâu. Ở quán cà phê, có người đồng tình, nhưng cũng có người gắt lên."
-          effects: { knowledge: 1, relations: -1 }
-    - id: doubt
-      label: "Thấy chưa đủ, hoặc không nên nhắc nữa"
-      outcomes:
-        - weight: 1
-          text: "Bạn lặng lẽ tranh luận với chính mình, rồi nhận ra mỗi người trong xóm mang một câu chuyện riêng về chiến tranh."
-          effects: { knowledge: 1, happiness: -1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn nghĩ chuyện ấy đáng được nói rõ từ lâu. Ở quán cà phê, có người đồng tình, nhưng cũng có người gắt lên."
+      effects: { knowledge: 1, relations: -1 }
+    - weight: 1
+      text: "Bạn lặng lẽ tranh luận với chính mình, rồi nhận ra mỗi người trong xóm mang một câu chuyện riêng về chiến tranh."
+      effects: { knowledge: 1, happiness: -1 }
 
 # Okinawa and the Ainu
 
@@ -713,7 +623,7 @@
   scene: [city, night]
   title: "Vụ việc ở Okinawa"
   text: "Ngày 4 tháng Chín 1995, ba lính Mỹ xâm hại một bé gái mười hai tuổi ở Okinawa. Tin lan khắp đảo rồi cả nước. Với nhiều người Okinawa, đó là giọt nước tràn ly sau nhiều thập niên căn cứ quân sự Mỹ chiếm một phần đất đảo."
-  when: 'year == 1995 && age >= 14 && polity == "state_of_japan"'
+  when: 'year == 1995 && age >= 14 && polity == "state_of_japan" && facts.jp_people != "okinawan"'
   weight: 9
   once: true
   outcomes:
@@ -728,22 +638,16 @@
   scene: [city, day]
   title: "Cuộc mít tinh ở Ginowan"
   text: "Ngày 21 tháng Mười 1995, khoảng tám mươi lăm nghìn người kéo về Ginowan, Okinawa, đòi thu hẹp căn cứ quân sự Mỹ. Thống đốc từ chối ký gia hạn hợp đồng thuê đất cho căn cứ. Người dân khắp các làng đi xe buýt đến, cầm theo biểu ngữ viết tay."
-  when: 'year == 1995 && age >= 16 && polity == "state_of_japan"'
+  when: 'year == 1995 && age >= 16 && polity == "state_of_japan" && facts.jp_people != "okinawan"'
   weight: 9
   once: true
-  choices:
-    - id: attend
-      label: "Đến dự, đứng giữa đám đông"
-      outcomes:
-        - weight: 1
-          text: "Bạn đứng nhiều giờ giữa sân, nghe từng cụ già, từng học sinh lên nói. Khi đám đông cất tiếng đồng thanh, bạn thấy nổi gai ốc."
-          effects: { relations: 2, renown: 1, happiness: -1 }
-    - id: stay_home
-      label: "Ở nhà, theo dõi qua tin tức"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghe báo cáo mà trong lòng thấy mình đứng ngoài một chuyện rất lớn."
-          effects: { knowledge: 1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng nhiều giờ giữa sân, nghe từng cụ già, từng học sinh lên nói. Khi đám đông cất tiếng đồng thanh, bạn thấy nổi gai ốc."
+      effects: { relations: 2, renown: 1, happiness: -1 }
+    - weight: 1
+      text: "Bạn nghe báo cáo qua tin tức mà trong lòng thấy mình đứng ngoài một chuyện rất lớn."
+      effects: { knowledge: 1 }
 
 - id: hist_jp_1975_henoko_vote
   status: draft
@@ -752,7 +656,7 @@
   scene: [city, day]
   title: "Trưng cầu ý dân ở Nago"
   text: "Năm 1996, Nhật và Mỹ đồng ý trả lại căn cứ không quân Futenma, miễn là có một căn cứ thay thế được xây ngay trên đảo Okinawa. Tháng Mười Hai 1997, người dân thành phố Nago đi bỏ phiếu về việc xây căn cứ mới ở vùng biển Henoko."
-  when: 'year >= 1997 && year <= 1998 && age >= 20 && polity == "state_of_japan"'
+  when: 'year >= 1997 && year <= 1998 && age >= 20 && polity == "state_of_japan" && facts.jp_people != "okinawan"'
   weight: 8
   once: true
   choices:
@@ -782,22 +686,16 @@
   scene: [village, day]
   title: "Luật mới cho người Ainu"
   text: "Năm 1997, Quốc hội thông qua luật thúc đẩy văn hóa Ainu, thay cho đạo luật bảo hộ năm 1899 vốn coi người Ainu là 'thổ dân cũ'. Cùng năm, tòa án quận Sapporo lần đầu phán rằng người Ainu là một dân tộc bản địa có quyền văn hóa, dù vẫn để con đập ở Nibutani tiếp tục."
-  when: 'year == 1997 && age >= 16 && polity == "state_of_japan"'
+  when: 'year == 1997 && age >= 16 && polity == "state_of_japan" && facts.jp_people != "ainu"'
   weight: 9
   once: true
-  choices:
-    - id: learn
-      label: "Đến buổi giao lưu văn hóa ở Hokkaido"
-      outcomes:
-        - weight: 1
-          text: "Một cụ già Ainu dạy bạn hát một bài ca xưa, giọng cụ trầm mà vững. Lúc về, bạn nhận ra mình biết quá ít về chính đất nước mình."
-          effects: { knowledge: 2, relations: 1, happiness: 1 }
-    - id: read
-      label: "Đọc tin rồi thôi"
-      outcomes:
-        - weight: 1
-          text: "Bạn đọc xong, gấp báo lại. Chuyện ấy vẫn còn xa lạ với bạn, như một góc đất nước chưa từng nhìn tới."
-          effects: { knowledge: 1 }
+  outcomes:
+    - weight: 1
+      text: "Bạn đến buổi giao lưu văn hóa ở Hokkaido. Một cụ già Ainu dạy bạn hát một bài ca xưa, giọng cụ trầm mà vững, và lúc về bạn nhận ra mình biết quá ít về chính đất nước mình."
+      effects: { knowledge: 2, relations: 1, happiness: 1 }
+    - weight: 2
+      text: "Bạn đọc xong tin, gấp báo lại. Chuyện ấy vẫn còn xa lạ với bạn, như một góc đất nước chưa từng nhìn tới."
+      effects: { knowledge: 1 }
 
 # Old age, children and the family
 
@@ -810,19 +708,13 @@
   when: 'year >= 1985 && year <= 1999 && age >= 60 && age <= 90 && residence == "rural" && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: festival
-      label: "Góp sức giữ lễ hội làng"
-      outcomes:
-        - weight: 1
-          text: "Cả xóm góp từng người để khiêng kiệu năm nay. Có mấy người trẻ về quê đúng ngày hội, và cụ già nào cũng cười móm mém."
-          effects: { relations: 3, happiness: 2, health: -1 }
-    - id: move
-      label: "Dọn lên ở gần người nhà trên thành phố"
-      outcomes:
-        - weight: 1
-          text: "Căn hộ chật hơn nhà cũ, không có ruộng để ra, nhưng gần người nhà. Bạn nhớ cánh đồng mỗi sáng."
-          effects: { relations: 2, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Cả xóm góp từng người để khiêng kiệu năm nay. Có mấy người trẻ về quê đúng ngày hội, và cụ già nào cũng cười móm mém."
+      effects: { relations: 3, happiness: 2, health: -1 }
+    - weight: 1
+      text: "Bạn dọn lên ở gần người nhà trên thành phố. Căn hộ chật hơn nhà cũ, không có ruộng để ra, nhưng gần người nhà, và bạn nhớ cánh đồng mỗi sáng."
+      effects: { relations: 2, happiness: -1 }
 
 - id: hist_jp_1975_family_care
   status: draft
@@ -858,19 +750,13 @@
   when: 'year >= 1990 && year <= 1999 && age >= 60 && age <= 92 && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: attend
-      label: "Thử đến trung tâm vài buổi"
-      outcomes:
-        - weight: 1
-          text: "Ban đầu bạn ngượng ngùng, rồi quen dần với tiếng cười và chiếc bàn trà dài. Một buổi chiều, bạn nhận ra mình chờ ngày đến lại."
-          effects: { relations: 3, happiness: 2, health: 1 }
-    - id: home
-      label: "Ở nhà, không muốn làm phiền ai"
-      outcomes:
-        - weight: 1
-          text: "Bạn ngồi bên cửa sổ, nghe tiếng xe đi qua. Ngày dài hơn thường lệ, và căn nhà bỗng yên ắng quá mức."
-          effects: { happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Ban đầu bạn ngượng ngùng, rồi quen dần với tiếng cười và chiếc bàn trà dài ở trung tâm. Một buổi chiều, bạn nhận ra mình chờ ngày đến lại."
+      effects: { relations: 3, happiness: 2, health: 1 }
+    - weight: 1
+      text: "Bạn ngồi bên cửa sổ, nghe tiếng xe đi qua. Ngày dài hơn thường lệ, và căn nhà bỗng yên ắng quá mức."
+      effects: { happiness: -1 }
 
 - id: hist_jp_1975_care_insurance
   status: draft
@@ -1039,19 +925,13 @@
   when: 'year >= 1992 && year <= 1996 && age >= 22 && age <= 65 && polity == "state_of_japan"'
   weight: 8
   once: true
-  choices:
-    - id: curious
-      label: "Tìm hiểu về Việt Nam"
-      outcomes:
-        - weight: 1
-          text: "Bạn đến thư viện mượn sách về đất nước ấy. Lần đầu bạn biết tên một con sông, một thành phố lớn, một món ăn bạn muốn thử."
-          effects: { knowledge: 2 }
-    - id: pass
-      label: "Không quan tâm lắm, chuyện còn xa"
-      outcomes:
-        - weight: 1
-          text: "Bạn lật sang trang khác. Nhiều năm sau, hàng xóm bạn sẽ có người làm việc với những người ấy."
-          effects: { happiness: 0 }
+  outcomes:
+    - weight: 1
+      text: "Bạn đến thư viện mượn sách về đất nước ấy. Lần đầu bạn biết tên một con sông, một thành phố lớn, một món ăn bạn muốn thử."
+      effects: { knowledge: 2 }
+    - weight: 1
+      text: "Bạn lật sang trang khác. Nhiều năm sau, hàng xóm bạn sẽ có người làm việc với những người ấy."
+      effects: { happiness: 0 }
 
 - id: hist_jp_1975_buraku_marriage
   status: draft
@@ -1116,20 +996,14 @@
   when: 'year >= 1980 && year <= 1999 && age >= 16 && age <= 40 && residence == "urban" && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: night_shift
-      label: "Nhận ca đêm, lương cao hơn"
-      outcomes:
-        - weight: 1
-          text: "Bạn làm từ mười giờ tối đến sáng, thấy nhiều khuôn mặt mệt mỏi dừng chân. Tiền công không nhiều nhưng ổn định."
-          effects: { money: 0.15, health: -1 }
-          skills: { commerce: 1 }
-    - id: shop
-      label: "Chỉ ghé mua cơm nắm sau giờ học thêm"
-      outcomes:
-        - weight: 1
-          text: "Bạn đứng ăn cơm nắm ở cửa hàng, tay còn cầm tờ bài tập. Đó là bữa tối quen thuộc của nhiều người cùng tuổi."
-          effects: { happiness: 1, money: -0.02 }
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận ca đêm từ mười giờ tối đến sáng, thấy nhiều khuôn mặt mệt mỏi dừng chân. Tiền công không nhiều nhưng ổn định."
+      effects: { money: 0.15, health: -1 }
+      skills: { commerce: 1 }
+    - weight: 2
+      text: "Bạn đứng ăn cơm nắm ở cửa hàng, tay còn cầm tờ bài tập. Đó là bữa tối quen thuộc của nhiều người cùng tuổi."
+      effects: { happiness: 1, money: -0.02 }
 
 - id: hist_jp_1975_karaoke_box
   status: draft
@@ -1140,19 +1014,13 @@
   when: 'year >= 1986 && year <= 1999 && age >= 15 && age <= 45 && residence == "urban" && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: sing
-      label: "Hát hết mình cùng cả nhóm"
-      outcomes:
-        - weight: 1
-          text: "Giọng bạn lạc nhịp, nhưng tiếng cười lấp hết. Về nhà, cổ họng khàn mà lòng nhẹ hẳn."
-          effects: { happiness: 3, relations: 2, money: -0.05 }
-    - id: listen
-      label: "Ngồi nghe, chỉ gõ nhịp"
-      outcomes:
-        - weight: 1
-          text: "Bạn ngồi cuối ghế, nghe từng người hát và nhận ra bạn bè mình có những giọng hát chưa từng thấy."
-          effects: { happiness: 1, relations: 1 }
+  outcomes:
+    - weight: 2
+      text: "Giọng bạn lạc nhịp, nhưng tiếng cười lấp hết. Về nhà, cổ họng khàn mà lòng nhẹ hẳn."
+      effects: { happiness: 3, relations: 2, money: -0.05 }
+    - weight: 1
+      text: "Bạn ngồi cuối ghế, gõ nhịp và nghe từng người hát, rồi nhận ra bạn bè mình có những giọng hát chưa từng thấy."
+      effects: { happiness: 1, relations: 1 }
 
 - id: hist_jp_1975_jump_magazine
   status: draft
@@ -1163,19 +1031,13 @@
   when: 'year >= 1990 && year <= 1999 && age >= 8 && age <= 28 && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: buy
-      label: "Mua một cuốn mỗi tuần"
-      outcomes:
-        - weight: 1
-          text: "Bạn đọc từng trang ngay trên đường về, rồi cho bạn mượn. Truyện cũ chất thành chồng cao đến nửa kệ sách."
-          effects: { happiness: 2, money: -0.05, relations: 1 }
-    - id: lend
-      label: "Mượn của bạn đọc ké"
-      outcomes:
-        - weight: 1
-          text: "Bạn đọc hết tập mới nhất ngay tại cửa hàng, chỉ lén một quyển. Chủ cửa hàng nhìn bạn rồi mỉm cười."
-          effects: { happiness: 1, relations: 1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đọc từng trang ngay trên đường về, rồi cho bạn mượn. Truyện cũ chất thành chồng cao đến nửa kệ sách."
+      effects: { happiness: 2, money: -0.05, relations: 1 }
+    - weight: 1
+      text: "Bạn đọc ké hết tập mới nhất ngay tại cửa hàng, lén lật từng trang. Chủ cửa hàng nhìn bạn rồi mỉm cười."
+      effects: { happiness: 1, relations: 1 }
 
 - id: hist_jp_1975_obon_return
   status: draft
@@ -1186,16 +1048,10 @@
   when: 'year >= 1975 && year <= 1999 && age >= 20 && age <= 80 && faith == "buddhist" && polity == "state_of_japan"'
   weight: 10
   once: true
-  choices:
-    - id: return
-      label: "Chen lên tàu về quê"
-      outcomes:
-        - weight: 1
-          text: "Bạn đứng suốt chuyến, nhưng về đến nơi, mùi hương và tiếng trống làng đón bạn như chưa từng xa. Bạn thắp hương ở mộ tổ tiên, rồi ngồi uống trà với người già trong xóm."
-          effects: { devotion: 1, relations: 3, happiness: 2, health: -1 }
-    - id: stay
-      label: "Ở lại thành phố, chỉ thắp hương ở nhà"
-      outcomes:
-        - weight: 1
-          text: "Bạn thắp một nén hương trước ảnh tổ tiên, rồi ngồi yên rất lâu. Phố vắng đến lạ, và bạn thấy mình xa quê hơn thường lệ."
-          effects: { devotion: 1, happiness: -1 }
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng suốt chuyến tàu, nhưng về đến nơi, mùi hương và tiếng trống làng đón bạn như chưa từng xa. Bạn thắp hương ở mộ tổ tiên, rồi ngồi uống trà với người già trong xóm."
+      effects: { devotion: 1, relations: 3, happiness: 2, health: -1 }
+    - weight: 1
+      text: "Bạn ở lại thành phố, thắp một nén hương trước ảnh tổ tiên rồi ngồi yên rất lâu. Phố vắng đến lạ, và bạn thấy mình xa quê hơn thường lệ."
+      effects: { devotion: 1, happiness: -1 }
