@@ -1,6 +1,8 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { vi } from "../i18n";
+import type { ImprintBookEntry } from "../gen/cestlavie/v1/life_pb";
 import { Icon } from "../ui/icons";
+import { ImprintPicker } from "./ImprintPicker";
 import { eras, lifeMinutes, type Era, type LifeMinutes } from "./startOptions";
 import { landingText } from "./strings";
 
@@ -33,7 +35,7 @@ export function Options({ open, onToggle, name, onName, era, onEra, minutes, onM
   era: Era; onEra: (era: Era) => void;
   minutes: LifeMinutes; onMinutes: (minutes: LifeMinutes) => void;
   /** The Imprints the account has met that a new Soul may start with (the Imprint Book, ADR 0022). */
-  imprints?: ReadonlyArray<{ id: string; name: string }>; imprint?: string; onImprint?: (id: string) => void;
+  imprints?: readonly ImprintBookEntry[]; imprint?: string; onImprint?: (id: string) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -74,12 +76,7 @@ export function Options({ open, onToggle, name, onName, era, onEra, minutes, onM
           ))}
         </Group>
         {imprints.length > 0 && (
-          <Group legend={vi.afterlife.startImprint}>
-            <Choice label={vi.afterlife.noStartImprint} selected={imprint === ""} onSelect={() => onImprint?.("")} />
-            {imprints.map((im) => (
-              <Choice key={im.id} label={im.name} selected={imprint === im.id} onSelect={() => onImprint?.(im.id)} />
-            ))}
-          </Group>
+          <ImprintPicker imprints={imprints} value={imprint} onChange={(id) => onImprint?.(id)} />
         )}
         <div className="options-foot">
           <button type="submit" className="btn btn-primary options-start" disabled={start.disabled} aria-label={text.startWith}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Api } from "../api";
 import { label, vi } from "../i18n";
@@ -9,11 +10,17 @@ export function useImprintBook(api: Api) {
   return useQuery({ queryKey: ["imprintBook"], queryFn: () => api.getImprintBook({}), retry: false });
 }
 
+const pageSize = 10;
+
 /** Sổ dấu ấn: every Imprint, in full when the account's Souls have met it, by its hint otherwise. */
 export function ImprintBook({ api }: { api: Api }) {
   const book = useImprintBook(api);
   const t = vi.afterlife.book;
   const entries = book.data?.imprints ?? [];
+  const [page, setPage] = useState(0);
+  const pages = Math.max(1, Math.ceil(entries.length / pageSize));
+  const at = Math.min(page, pages - 1);
+  const shown = entries.slice(at * pageSize, (at + 1) * pageSize);
   return (
     <details className="book" aria-label={t.title}>
       <summary className="book-summary">
@@ -26,7 +33,7 @@ export function ImprintBook({ api }: { api: Api }) {
         <p className="land-hint">{t.hint}</p>
         {book.isError && <p className="text-sm text-fg-2">{t.error}</p>}
         <ul className="grid gap-3 sm:grid-cols-2">
-          {entries.map((im) => (
+          {shown.map((im) => (
             <li key={im.id} className="book-entry" data-met={im.met || undefined}>
               <p>
                 <span className="font-semibold">{im.name}</span>{" "}
@@ -51,6 +58,13 @@ export function ImprintBook({ api }: { api: Api }) {
             </li>
           ))}
         </ul>
+        {pages > 1 && (
+          <nav className="book-pages" aria-label={t.pages}>
+            <button type="button" className="btn btn-ghost" disabled={at === 0} onClick={() => setPage(at - 1)}>{t.prev}</button>
+            <span className="book-page">{t.page(at + 1, pages)}</span>
+            <button type="button" className="btn btn-ghost" disabled={at >= pages - 1} onClick={() => setPage(at + 1)}>{t.next}</button>
+          </nav>
+        )}
       </div>
     </details>
   );
