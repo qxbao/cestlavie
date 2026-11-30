@@ -212,6 +212,16 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
 - Never use a bare red line of text, a coloured left border on a rounded box, or the browser's `alert`/`confirm`. An ESLint rule rejects a hand-made `role="alert"` and `alert()`/`confirm()` outside `Notice.tsx`.
 - Portals mount inside `.game-shell`, where the skin tokens are defined, so modals and toasts keep their background.
 
+### Scene art: sơn mài pixel diorama (settled 2026-11-30)
+The user picked this look from three live prototypes (a rich modern pixel diorama, an Đông Hồ woodblock print and sơn mài), then asked for more detail. Every scene, Life and Afterlife, is a 320×180 pixel panel finished like a lacquer painting:
+- **Ground and light.** The sky is a dithered lacquer gradient with polishing streaks and gold flakes: a son (vermilion) ground by day, black by night, cold blue in the shadow Realms, ember red in the torment Realms, gold in the blessed ones. A crossing into the living world is grey-blue.
+- **Inlay.** The top edge of every shape catches gold leaf, in two steps on near shapes; the shadow Realms use silver. White cloth, clouds, the moon and Souls are cracked eggshell. Water, mirrors and paddy water are mother-of-pearl whose sheen shifts.
+- **Depth.** Far layers fade into the horizon colour. People outside the household are small lacquer-black silhouettes behind it. Lamps, fire and Souls glow in stepped, dithered rings. Figures cast shadows.
+- **Subjects.** Each setting × era has its own scenery and details: shop signs spell Vietnamese with tone marks only in a Vietnamese costume. The seasons show in fields, trees and ground; weather has rain with splashes, fog banks and snow. The Afterlife has Thập Điện with the Nại Hà bridge, Mạnh Bà's stall and the karma mirror, Diêm Vương on the throne at Judgment, the blade mountain and fire river of the hells (deeper levels raise the fire), and the cloud palaces of the Heavens.
+- **Motion.** The scene lives at 12 frames a second: water, flames, smoke, lanterns, birds, rain and passing vehicles move on the pixel grid. It stops on a still frame under reduced motion and while the tab is hidden.
+- **Crop.** The play banner shows the bottom of the frame (3:1 on desktop, y ≈ 73–180), so people and props stand low and the horizon sits near y 104.
+- **Code.** `web/src/scene/paint.ts` holds materials and tones, not colours. `lacquer.ts` is the finish. The atlas (`atlas/settings.ts`, `realms.ts`, `figures.ts`, `things.ts`, `ornament.ts`, `lettering.ts`) draws each named thing from shapes. A new tag needs an entry in its atlas table. The 48×48 portraits still use the sprite atlas (`atlas/people.ts`).
+
 ## 7. Screens
 
 ### Landing (replaces the Soul list and the separate welcome gate)

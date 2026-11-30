@@ -23,7 +23,7 @@ test("portraits preserve the Life's appearance and the Soul's Role, rank and lig
   const portrait = composePortrait(life);
   expect([portrait.width, portrait.height, portrait.pixels.length]).toEqual([48, 48, 2304]);
   expect(portrait.pixels.some((pixel) => pixel !== 0)).toBe(true);
-  const changed = (left: Uint8Array, right: Uint8Array) => left.some((pixel, offset) => pixel !== right[offset]);
+  const changed = (left: Uint16Array, right: Uint16Array) => left.some((pixel, offset) => pixel !== right[offset]);
   for (const age of [3, 15, 72]) {
     expect(changed(portrait.pixels, composePortrait({ ...life, age }).pixels), String(age)).toBe(true);
   }

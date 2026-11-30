@@ -6,6 +6,9 @@ import type { ScenePicture } from "./picture";
 
 export type { ScenePicture } from "./picture";
 
+/** Frames per second of the living scene: water, flames, smoke, rain and birds move on the pixel grid. */
+const fps = 12;
+
 export function SceneView({ picture, className, turn, realmName, worldScene }: {
   picture: ScenePicture;
   className?: string;
@@ -18,13 +21,37 @@ export function SceneView({ picture, className, turn, realmName, worldScene }: {
   const previousTurn = useRef<number>(undefined);
   const descriptionId = useId();
   const { title, description } = sceneDescription(picture, realmName, worldScene);
+  const key = JSON.stringify(picture);
 
   useLayoutEffect(() => {
-    const key = JSON.stringify(picture);
-    if (canvas.current && key !== renderedPicture.current) {
-      if (blit(canvas.current, composeScene(picture))) renderedPicture.current = key;
-    }
-  }, [picture]);
+    const target = canvas.current;
+    if (!target) return;
+    if (key !== renderedPicture.current && blit(target, composeScene(picture))) renderedPicture.current = key;
+    // The scene lives only while motion is welcome and the page is visible; a still frame otherwise.
+    const motion = window.matchMedia?.("(prefers-reduced-motion: no-preference)");
+    if (!motion?.matches || typeof requestAnimationFrame === "undefined") return;
+    let frame = 0;
+    let last = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      if (document.hidden || now - last < 1000 / fps) return;
+      last = now;
+      blit(target, composeScene(picture, (now - start) / 1000));
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      blit(target, composeScene(picture));
+    };
+    frame = requestAnimationFrame(tick);
+    motion.addEventListener("change", stop);
+    return () => {
+      motion.removeEventListener("change", stop);
+      cancelAnimationFrame(frame);
+    };
+    // The picture is compared by value: a new object with the same content keeps the running scene.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   useLayoutEffect(() => {
     const last = previousTurn.current;

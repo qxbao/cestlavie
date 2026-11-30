@@ -3,12 +3,12 @@ import { palette, type Rgba, type Sprite } from "./atlas/pixels";
 export interface IndexedFrame {
   width: number;
   height: number;
-  pixels: Uint8Array;
+  pixels: Uint16Array;
   palette: readonly Rgba[];
 }
 
 export function frame(width: number, height: number, colours = palette): IndexedFrame {
-  return { width, height, pixels: new Uint8Array(width * height), palette: colours };
+  return { width, height, pixels: new Uint16Array(width * height), palette: colours };
 }
 
 export function rect(target: IndexedFrame, x: number, y: number, w: number, h: number, colour: number) {
