@@ -450,7 +450,7 @@ export const vi = {
     },
     book: {
       title: "Sổ dấu ấn",
-      hint: "Dấu ấn từng nhận có mô tả đầy đủ. Với Dấu ấn chưa nhận, sổ chỉ hiện gợi ý.",
+      hint: "Mở khóa dấu ấn để xem thông tin chi tiết",
       unmet: "Chưa nhận",
       howTo: "Cách nhận",
       noEffects: "Không thêm tác động nào ngoài lời kể.",
