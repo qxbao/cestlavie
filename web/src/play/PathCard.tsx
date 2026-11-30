@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { LifeView } from "../gen/cestlavie/v1/life_pb";
 import { stageOf } from "../useLifeRun";
 import { PursuitDialog } from "./PursuitDialog";
@@ -7,11 +7,20 @@ import { Icon } from "../ui/icons";
 
 /** "Định hướng" (docs/ui-design.md §10): the current Pursuit as a chip with its one-line summary and the button that
  *  opens the picker. Occupation and Skills sit in a fold inside, open by default. The same card serves a Life and an Afterlife. */
-export function PathCard({ life, open, age, busy, onChange, children }: {
+export function PathCard({ life, open, age, busy, onChange, onChoosing, children }: {
   life: LifeView; open: string[]; age: number; busy: boolean;
-  onChange: (main: string, secondary: string) => void; children?: ReactNode;
+  onChange: (main: string, secondary: string) => void;
+  /** Told when the picker opens and closes, so the year clock and auto mode wait while it is open. */
+  onChoosing?: (choosing: boolean) => void;
+  children?: ReactNode;
 }) {
-  const [choosing, setChoosing] = useState(false);
+  const [choosing, setChoosingState] = useState(false);
+  const setChoosing = (value: boolean) => {
+    setChoosingState(value);
+    onChoosing?.(value);
+  };
+  // A card that goes away with its picker open (death, a new screen) must not leave the clock held.
+  useEffect(() => () => onChoosing?.(false), [onChoosing]);
   const s = play.pursuit;
   const pursuits = life.pursuits ?? [];
   const main = pursuits.find((p) => p.id === life.pursuitMain);

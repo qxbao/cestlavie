@@ -2,7 +2,7 @@
 
 import { create } from "@bufbuild/protobuf";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { App } from "./App";
 import type { Api } from "./api";
@@ -11,6 +11,7 @@ import {
   LifeStatus, LifeViewSchema, YearSchema,
 } from "./gen/cestlavie/v1/life_pb";
 import { vi as labels } from "./i18n";
+import { play } from "./play/strings";
 
 const soulId = "b061c968-e1f7-490b-9f4b-9fe71c5e6002";
 const autoLabel = /Tự động chọn\s*(?:…|\.{3})/i;
@@ -214,6 +215,19 @@ describe("Phase 8-1 playback controls", () => {
     await tick(250); // 300 ms before the pause + 250 ms after reaches 500 ms; a reset would need 500 ms more
     expect(screen.getByText(line)).toBeTruthy();
     expect(bar()).toBeGreaterThan(0.5);
+  });
+
+  test("mở bảng Đổi hướng đi: năm đứng yên cho tới khi đóng bảng", async () => {
+    const { api } = fakeServer(life);
+    await open(api, 1_000);
+    const line = life.lines[0]!; // shown at half of the first year
+    await tick(300);
+    fireEvent.click(screen.getAllByRole("button", { name: play.pursuit.change })[0]!);
+    await tick(5_000);
+    expect(screen.queryByText(line)).toBeNull();
+    fireEvent.click(within(screen.getByRole("dialog", { name: play.pursuit.dialogTitle })).getByRole("button", { name: play.pursuit.close }));
+    await tick(250);
+    expect(screen.getByText(line)).toBeTruthy();
   });
 
   test("phím tắt: Space tạm dừng rồi chạy tiếp, + và − đổi tốc độ, N tới thẻ quyết định", async () => {

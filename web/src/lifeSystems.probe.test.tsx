@@ -4,7 +4,7 @@
 // (e.g. the one that changes the Pursuit) are answered by a Proxy, so the probe does not
 // assume their names or shapes.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { App } from "./App";
 import type { Api } from "./api";
@@ -120,9 +120,16 @@ describe("Life systems web probe", () => {
     await tick(0);
     const chosen = calls.some((c) => /pursuit/i.test(c));
 
-    // The clock keeps running: picking a Pursuit never stops it.
+    // The open picker holds the clock (the player weighs paths at their own pace, 2026-11-30); closing it lets the
+    // clock run on.
+    const dialog = screen.queryByRole("dialog", { name: /hướng đi/i });
+    if (dialog) {
+      await tick(31_000);
+      expect(yearsShown(), "the clock must wait while the Pursuit picker is open").toBe(before);
+      fireEvent.click(within(dialog).getByRole("button", { name: "Đóng" }));
+    }
     await tick(31_000);
-    expect(yearsShown(), "the clock must keep running with the Pursuit picker open/used").toBeGreaterThan(before);
+    expect(yearsShown(), "the clock must run again once the Pursuit picker is closed").toBeGreaterThan(before);
     if ((select && option) || button) {
       expect(chosen || calls.length > 3, `picking a Pursuit must reach the API (calls: ${calls.join(", ")})`).toBe(true);
     }

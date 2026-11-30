@@ -139,6 +139,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [spendingOpen, setSpendingOpen] = useState(false);
   // The menu holds the year clock and auto mode while it is open, so no card opens over it mid-click.
   const [menuOpen, setMenuOpen] = useState(false);
+  // The Pursuit picker ("Đổi hướng đi") holds them the same way: the player reads and weighs paths at their own pace.
+  const [pursuitOpen, setPursuitOpen] = useState(false);
   // A Focus the player picked while a request was in flight: sent as soon as nothing else is (an Advance still in
   // flight would bring years simulated with the old Focus), and shown as chosen meanwhile.
   const [wantedFocus, setWantedFocus] = useState<{ lifeId: string; target: string } | null>(null);
@@ -482,7 +484,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const failedAdvance = advance.isError ? advance.variables : undefined;
   const retryAdvance = failedAdvance?.lifeId === lifeId && failedAdvance?.decisionNo === decisionNo ? failedAdvance : undefined;
   // A failed Advance must not reveal a partial skip or discard years already fetched.
-  const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !menuOpen && !decision
+  const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !menuOpen && !pursuitOpen && !decision
     && !deathScreen && !controlBusy && (queue.length > 0 || skipping || yearOpen);
   const hasPendingScene = life?.pending !== undefined;
   const askMore = advance.mutate;
@@ -665,7 +667,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       : undefined),
     [pickable, auto, autoDecision?.previous],
   );
-  const autoChoices = online && auto && !controlBusy && !spendingOpen && !menuOpen && pickable?.length ? pickable : undefined;
+  const autoChoices = online && auto && !controlBusy && !spendingOpen && !menuOpen && !pursuitOpen && pickable?.length ? pickable : undefined;
   // Auto mode stops at the death screen (it never acknowledges it): the looking-back page is for the player to read.
   const mutateChoice = choose.mutate; // stable across renders, so auto mode's timer is not restarted by every render
   const submitChoice = useCallback((v: { choiceId: string; spend?: boolean }) => {
@@ -730,6 +732,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     },
     closeSpending: () => setSpendingOpen(false),
     holdForMenu: setMenuOpen,
+    holdForPursuit: setPursuitOpen,
     spendingError: choose.variables?.spend && choose.isError,
     /** What the last purchase did, shown in the dialog until it is reopened. */
     spendOutcome: (choose.variables?.spend && choose.data?.outcome) || [],

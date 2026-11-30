@@ -138,7 +138,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   ) : undefined;
   // "Định hướng" leads the column, above "Quan hệ"; Occupation and Skills fold inside it.
   const pathCard = (
-    <PathCard life={life} open={now?.openPursuits ?? []} age={age} busy={run.pursuitBusy} onChange={run.setPursuit}>
+    <PathCard life={life} open={now?.openPursuits ?? []} age={age} busy={run.pursuitBusy} onChange={run.setPursuit} onChoosing={run.holdForPursuit}>
       {work && (
         <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
           hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork} />
