@@ -17,6 +17,22 @@ realms:
       - { id: "par_intercede", name: "Cầu bầu cho người còn sống", growth: { grace: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "par_forgive", name: "Tha thứ cho người đã làm khổ bạn", growth: { sin: -2, grace: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
     gate_options:
+      - &g_korean_north_home
+        id: korean_north_home
+        label: Một mái nhà dưới chân núi phía bắc bán đảo Triều Tiên
+        cost_text: Cái giá là những mùa đông dài và thiếu củi.
+        when: origin == "korea_north"
+        years: [1850, 2026]
+        territories: [korea_north]
+        start: { health: -3 }
+      - &g_korean_south_home
+        id: korean_south_home
+        label: Một mái nhà ven sông ở phía nam bán đảo Triều Tiên
+        cost_text: Cái giá là căn nhà chật và ít tiền dành dụm.
+        when: origin == "korea_south"
+        years: [1850, 2026]
+        territories: [korea_south]
+        start: { money: -0.3 }
       - id: fr_paradise_vineyard
         label: Một gia đình trồng nho êm ấm ở xứ Bourgogne
         cost_text: Cái giá là cả nhà trông vào mưa nắng của từng mùa nho.
@@ -71,6 +87,8 @@ realms:
     moves:
       - { to: paradise, kind: offer, when: "soul.sin <= 15", label: "Vào Thiên Đàng", text: "Một thiên thần xuống tới bậc thềm cuối của Luyện Ngục: phần thanh luyện của bạn đã xong." }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: fr_purgatory_parish
         label: Một gia đình ngoan đạo ở một làng nhỏ xứ Bretagne
         cost_text: Cái giá là những lời răn dạy và giờ lễ không được vắng mặt.
@@ -113,6 +131,8 @@ realms:
     moves:
       - { to: paradise, kind: offer, when: "soul.grace >= 40", label: "Bước vào ánh sáng", text: "Một luồng sáng ấm áp rọi tới Limbo, gọi tên bạn như gọi một đứa trẻ về nhà." }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: fr_limbo_village
         label: Một gia đình nông dân hiền lành ở miền Trung nước Pháp
         cost_text: Cái giá là cái nghèo của đồng đất cằn.
@@ -137,6 +157,8 @@ realms:
       - { to: circle_3, kind: sentence, when: "soul.sin >= 62 && soul.sin < 75", text: "Bản án đã định: bạn bị giải xuống Vòng thứ ba – Mưa lạnh." }
       - { to: circle_7, kind: sentence, when: "soul.sin >= 75", text: "Bản án đã định: bạn bị giải xuống Vòng thứ bảy – Sông đỏ." }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
       - *g_volga_village
       - *g_parish_north
       - *g_ohio_farm

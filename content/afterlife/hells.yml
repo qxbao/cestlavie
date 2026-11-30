@@ -19,6 +19,20 @@ realms:
       - { to: ten_courts, kind: sentence, when: "soul.karma <= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
       - { to: hell_2, kind: sentence, when: "soul.karma >= 62", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 2 – Bạt Thiệt." }
     gate_options: &hell_gate
+      - id: korean_north_home
+        label: Một mái nhà dưới chân núi phía bắc bán đảo Triều Tiên
+        cost_text: Cái giá là những mùa đông dài và thiếu củi.
+        when: origin == "korea_north"
+        years: [1850, 2026]
+        territories: [korea_north]
+        start: { health: -3 }
+      - id: korean_south_home
+        label: Một mái nhà ven sông ở phía nam bán đảo Triều Tiên
+        cost_text: Cái giá là căn nhà chật và ít tiền dành dụm.
+        when: origin == "korea_south"
+        years: [1850, 2026]
+        territories: [korea_south]
+        start: { money: -0.3 }
       - id: fr_hell_mine
         label: Một gia đình thợ mỏ ở miền Bắc nước Pháp
         cost_text: Cái giá là bụi than và những ca làm dưới lòng đất.
