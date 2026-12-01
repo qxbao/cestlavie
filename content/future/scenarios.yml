@@ -4,8 +4,16 @@
 # `probability` is the chance a scenario happens in a World Line; `years` is its inclusive window (after 2025, up to the
 # last timeline year); `territories` lists the Territories it touches (`all` = every one). `modifiers` bend the data of
 # the window: mortality (× the yearly death risk), gdp (× GDP per head), gini (+ inequality), unrest (+ 0–1, read by cards
-# as `unrest`). Event cards of a scenario live in events/future_*.yml (`scenario: <id>`).
+# as `unrest`). `boon: true` marks a scenario the world is better for (provoking it is a service, ADR 0031).
+# Event cards of a scenario live in events/future_*.yml (`scenario: <id>`).
 # Fiction about the future: no real living politicians or companies are named; Polities are named neutrally.
+# `shift_lines` are the lines a World Line Shift writes into the year (ADR 0031): %[1]s is the scenario, %[2]s the
+# Territory the Life lives in.
+shift_lines:
+  avert: "Thế tuyến đã xoay: %[1]s sẽ không đến với %[2]s nữa."
+  end: "Thế tuyến đã xoay: %[1]s ở %[2]s khép lại từ năm nay."
+  provoke: "Thế tuyến đã xoay: %[1]s rồi sẽ đến với %[2]s."
+  begin: "Thế tuyến đã xoay: %[1]s bắt đầu ở %[2]s từ năm nay."
 scenarios:
   - id: regional_war
     name: Chiến sự vùng biên
@@ -36,7 +44,7 @@ scenarios:
     text: Biển lấn sâu vào các đồng bằng đông dân. Nước mặn tràn qua ruộng đồng, nhiều làng phải bỏ xứ ra đi.
     probability: 0.45
     years: [2035, 2070]
-    territories: [vietnam_north, vietnam_south_central, vietnam_south, india, china, korea_south]
+    territories: [vietnam_north, vietnam_south_central, vietnam_south, india, china, korea_south, indonesia]
     modifiers: { mortality: 1.2, gdp: 0.85, gini: 0.02, unrest: 0.3 }
 
   - id: great_drought
@@ -61,6 +69,7 @@ scenarios:
     probability: 0.25
     years: [2045, 2070]
     territories: [all]
+    boon: true
     modifiers: { mortality: 0.9, gdp: 1.3, gini: -0.03 }
 
   - id: new_pandemic
@@ -93,6 +102,7 @@ scenarios:
     probability: 0.5
     years: [2035, 2060]
     territories: [all]
+    boon: true
     modifiers: { mortality: 0.95, gdp: 1.15 }
 
   - id: medical_breakthrough
@@ -101,4 +111,5 @@ scenarios:
     probability: 0.3
     years: [2040, 2065]
     territories: [all]
+    boon: true
     modifiers: { mortality: 0.75, gdp: 1.05 }

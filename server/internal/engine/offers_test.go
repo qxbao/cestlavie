@@ -1,12 +1,15 @@
 package engine_test
 
 import (
+	"os"
 	"reflect"
 	"slices"
+	"strings"
 	"testing"
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 // A Soul that declines every rebirth Offer is asked again on the Realm's schedule and then has the Gate forced on it
@@ -145,5 +148,143 @@ func TestHeldImprintOpensAGateOption(t *testing.T) {
 	d.openGate()
 	if g := d.s.Gate(); g == nil || len(g.Options) == 0 || g.Options[0].ID != "oath_door" {
 		t.Fatalf("the held Imprint's option comes first at the Gate: %+v", g)
+	}
+}
+
+// An Imprint a Life earns while alive (its `earn` condition, read when the Life ends) is held by the Soul from then
+// on, as earned in that Life; it opens its Hidden quest line in the Afterlife, whose answer gives another Imprint at
+// the Gate, and a replay of the log rebuilds the same Imprints (ADR 0030).
+func TestImprintEarnedInALifeOpensAHiddenQuest(t *testing.T) {
+	t.Parallel()
+	c := fixtureBundle(t, sandboxFiles(t), os.DirFS("testdata/fixture"), os.DirFS("testdata/sample-afterlife"), os.DirFS("testdata/fixture-imprints"))
+	birth := engine.Birth{Year: 1900, Territory: "vietnam_south"}
+	d := newDriver(t, c, 2, birth)
+	d.until(engine.StageJudgment)
+	if got := d.s.Imprints(); len(got) != 1 || got[0].ID != "fx_lived" || !got[0].Earned || got[0].Life != 1 || got[0].Left != 2 {
+		t.Fatalf("the ended Life earned the Imprint, held from now on: %+v", got)
+	}
+	d.choose(engine.ChoiceContinue)
+	quest := false
+	for i := 0; i < 50 && !quest && d.s.Stage() == engine.StageAfterlife; i++ {
+		if p := d.s.Pending(); p != nil && p.EventID == "quest:fx_vigil:watch" {
+			quest = true
+		}
+		d.tick(d.realm().DefaultPursuit().ID, 1)
+	}
+	if !quest || !slices.Contains(d.s.MetLines(), content.LineKey("fx_lived", "fx_vigil")) {
+		t.Fatalf("the held Imprint's Hidden quest came and is remembered as opened: %v", d.s.MetLines())
+	}
+	d.openGate()
+	d.choose(d.s.Gate().Options[0].ID)
+	d.until(engine.StageLife)
+	ids := func(s *engine.Soul) []string {
+		var out []string
+		for _, h := range s.Imprints() {
+			out = append(out, h.ID)
+		}
+		return out
+	}
+	if got := ids(d.s); !slices.Contains(got, "fx_lived") || !slices.Contains(got, "fx_vow") {
+		t.Fatalf("the quest's reward came with the Gate: %v", got)
+	}
+	replayed, err := engine.ReplaySoul(c, 2, birth, d.log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(replayed.Imprints(), d.s.Imprints()) {
+		t.Fatalf("a replay rebuilds the same Imprints: %+v vs %+v", replayed.Imprints(), d.s.Imprints())
+	}
+}
+
+// A height reached once is kept after the Life falls from it (ADR 0033): a Life put at the top rank of the army at
+// 20 and dismissed at 21 still earns, when it ends, the Imprint whose `earn` reads `summit.army_service`.
+func TestSummitOutlastsTheFall(t *testing.T) {
+	t.Parallel()
+	c := fixtureBundle(t, sandboxFiles(t), os.DirFS("testdata/fixture"), os.DirFS("testdata/sample-afterlife"), os.DirFS("testdata/fixture-summit"))
+	birth := engine.Birth{Year: 1990, Territory: "vietnam_south"}
+	held := func(s *engine.Soul) bool {
+		return slices.ContainsFunc(s.Imprints(), func(h engine.HeldImprint) bool { return h.ID == "fx_summit" })
+	}
+	toJudgment := func(seed uint64) *engine.Soul {
+		s, err := engine.StartSoul(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i := 0; i < 2000 && s.Stage() == engine.StageLife; i++ {
+			if p := s.Pending(); p != nil {
+				if _, err := s.Choose(p.Choices[0].ID); err != nil {
+					t.Fatal(err)
+				}
+				continue
+			}
+			s.Advance()
+		}
+		return s
+	}
+	seed, ok := seedsearch.First(1, 200, func(seed uint64) bool { return toJudgment(seed).Life().Age() >= 22 })
+	if !ok {
+		t.Fatal("no Life in the seed range lived past 21")
+	}
+	if s := toJudgment(seed); !held(s) {
+		t.Fatalf("seed %d: the Life that once led the army did not earn fx_summit: %+v", seed, s.Imprints())
+	}
+}
+
+// The pension follows the work that paid social insurance (ADR 0034): a Life of the North put to teaching at 20 (an
+// insured Occupation) that retires with 20 insured years or more draws a pension, counted one year a year; a Life of
+// the South put to farming rice (informal) that retires without an insured year draws none, and the retirement line
+// says why.
+func TestPensionFollowsInsuredWork(t *testing.T) {
+	t.Parallel()
+	c := fixtureBundle(t, sandboxFiles(t), os.DirFS("testdata/fixture"), os.DirFS("testdata/sample-afterlife"), os.DirFS("testdata/fixture-pension"))
+	at64 := func(seed uint64, territory string) (*engine.Life, []string) {
+		l, err := engine.Start(c, seed, engine.Birth{Year: 1960, Territory: territory})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var lines []string
+		for i := 0; i < 3000 && l.Status() != engine.Dead && l.Age() < 64; i++ {
+			if p := l.Pending(); p != nil {
+				es, err := l.Choose(p.Choices[0].ID)
+				if err != nil {
+					t.Fatal(err)
+				}
+				for _, e := range es {
+					lines = append(lines, e.Text)
+				}
+				continue
+			}
+			for _, y := range l.Advance() {
+				for _, e := range y.Entries {
+					lines = append(lines, e.Text)
+				}
+			}
+		}
+		return l, lines
+	}
+	retired := func(territory string, insured func(int) bool) func(uint64) bool {
+		return func(seed uint64) bool {
+			l, _ := at64(seed, territory)
+			return l.Status() != engine.Dead && l.Age() >= 64 && l.Work().Retired && insured(l.Work().InsuredYears)
+		}
+	}
+	own := func(l *engine.Life) float64 { m := l.Money(); return m.YearlyIncome - m.PartnerIncome }
+	seed, ok := seedsearch.First(1, 400, retired("vietnam_north", func(n int) bool { return n >= 20 }))
+	if !ok {
+		t.Fatal("no Life in the seed range retired with 20 insured years")
+	}
+	if l, _ := at64(seed, "vietnam_north"); own(l) <= 0 || l.Work().InsuredYears > l.Age()-17 {
+		t.Fatalf("seed %d: 20 insured years give a pension, one a year at most: %d years at %d, own income %v", seed, l.Work().InsuredYears, l.Age(), own(l))
+	}
+	seed, ok = seedsearch.First(1, 400, retired("vietnam_south", func(n int) bool { return n == 0 }))
+	if !ok {
+		t.Fatal("no Life in the seed range retired without social insurance")
+	}
+	l, lines := at64(seed, "vietnam_south")
+	if own(l) != 0 {
+		t.Fatalf("seed %d: no insured year, no pension before the social age: own income %v", seed, own(l))
+	}
+	if !slices.ContainsFunc(lines, func(s string) bool { return strings.Contains(s, "không có lương hưu") }) {
+		t.Fatalf("seed %d: the retirement says there is no pension: %q", seed, lines)
 	}
 }

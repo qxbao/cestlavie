@@ -8,6 +8,7 @@ realms:
   - id: barzakh
     cosmology: islam
     name: Barzakh
+    imprint: barzakh_wait
     text: Vùng mờ giữa hai thế giới, mỏng như tấm màn ngăn đêm với bình minh. Bạn nằm yên chờ ngày mọi linh hồn được gọi dậy, tai vẫn nghe vẳng lời cầu nguyện của người còn sống.
     pursuits:
       - { id: "bar_wait", name: "Chờ ngày được gọi dậy", default: true, growth: { iman: 1 }, meets: [{ role: friend, chance: 0.1 }] }
@@ -18,6 +19,14 @@ realms:
       - { to: jannah, kind: offer, when: "soul.iman >= 60 && soul.burden <= 35", label: "Vào khu vườn", text: "Cổng khu vườn hé mở; đức tin của bạn đủ để bước vào Jannah." }
       - { to: jahannam, kind: sentence, when: "soul.burden >= 60 && soul.iman < 45", text: "Bản án đã định: bạn bị giải xuống Jahannam – Ngọn lửa." }
     gate_options:
+      - &indonesia_islam_home
+        id: indonesia_islam_home
+        label: Một nhà sống gần bến chợ ở Indonesia
+        cost_text: Nhà có một quầy nhỏ. Mới tuổi đi học, bạn đã phải phụ dọn hàng trước giờ chợ họp.
+        when: origin == "indonesia"
+        years: [1850, 2026]
+        territories: [indonesia]
+        start: { relations: 2, money: -0.15 }
       - id: no_new_neighbors
         label: Một gia đình mới dọn về khu ven Oslo
         cost_text: Bạn sẽ mất một thời gian mới quen đường và nhớ mặt hàng xóm.
@@ -74,6 +83,7 @@ realms:
       - { id: "jan_gather", name: "Quây quần bên người thân", growth: { iman: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "jan_praise", name: "Tụng niệm và ngợi ca", growth: { iman: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
     gate_options:
+      - *indonesia_islam_home
       - id: no_shared_table
         label: Một gia đình thường dọn thêm chỗ bên bàn ăn
         cost_text: Bạn quen chia phần ăn ngay cả khi đi chợ về tay nhẹ.
@@ -95,7 +105,7 @@ realms:
     cosmology: islam
     name: Jahannam – Ngọn lửa
     text: Vùng đá đỏ nóng rực dưới bầu trời không gợn mây. Ngọn lửa nơi đây thanh tẩy kẻ còn chút đức tin, và gieo kinh hoàng cho kẻ chối bỏ tất cả.
-    imprint: scar
+    imprint: jahannam_brand
     pursuits:
       - { id: "jah_endure", name: "Chịu sức nóng đã định", default: true, growth: { burden: -2, spirit: -1 } }
       - { id: "jah_repent", name: "Cầu xin ân xá", growth: { burden: -3, iman: 1, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
@@ -104,6 +114,7 @@ realms:
     moves:
       - { to: barzakh, kind: sentence, when: "soul.burden <= 12", text: "Hạn phạt đã mãn, bạn được đưa về Barzakh." }
     gate_options:
+      - *indonesia_islam_home
       - id: no_night_shift
         label: Một gia đình sống bằng những ca đêm ở Na Uy
         cost_text: Bạn thường thức giấc lúc người nhà vừa đặt lưng ngủ.
@@ -113,6 +124,7 @@ realms:
         start: { health: -2, happiness: -1 }
       - id: fr_jahannam_estate
         label: Một gia đình nghèo ở một khu nhà tập thể ven Paris
+        income_fifth: 1
         cost_text: Cái giá là tuổi thơ giữa thất nghiệp và những con phố dễ sa ngã.
         when: origin == "france"
         years: [1970, 2026]
@@ -181,6 +193,7 @@ realms:
   - id: hel
     cosmology: norse
     name: Hel
+    imprint: hel_frost
     text: Vương quốc lạnh lẽo phủ sương của nữ thần Hel, nơi không có sự trừng phạt. Những linh hồn chết vì bệnh tật hay tuổi già ngồi bên nhau dưới mái đá, lặng lẽ chờ ngày tận thế.
     pursuits:
       - { id: "hel_wait", name: "Ngồi chờ bên bếp lửa lạnh", default: true, growth: { rancor: -1, glory: 1 }, meets: [{ role: friend, chance: 0.12 }] }

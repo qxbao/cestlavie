@@ -11,7 +11,7 @@ rites:
     when: 'age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !in_service'
     cost: 0.02
     every: 10
-    text: "Đến ngày giỗ cha mẹ, bạn sửa soạn mâm cúng, thắp nén hương mời người đã khuất về với con cháu."
+    text: "Đến ngày giỗ, bạn sửa soạn mâm cúng, thắp nén hương mời người đã khuất về với con cháu." # one parent may still live (2026-12-01 playtest)
     neglect: 'facts.neglects_rites'
     neglect_text: "Ngày giỗ trôi qua mà nhà không có mâm cúng nào. Họ hàng xì xào sau lưng bạn."
     neglect_effects: { relations: -2 }
@@ -32,4 +32,13 @@ rites:
     text: "Bạn góp phần tiền vào quỹ họ để sửa sang nhà thờ họ và lo việc tế tự đầu năm."
     neglect: 'facts.neglects_rites'
     neglect_text: "Năm nay bạn không góp quỹ họ. Trong buổi họp họ, có người nhắc tên bạn chẳng mấy thiện cảm."
+    neglect_effects: { relations: -1 }
+  - id: indonesia_memorial_prayer
+    territories: [indonesia]
+    when: 'faith == "muslim" && age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !in_service'
+    cost: 0.01
+    every: 10
+    text: "Bạn góp tiền mời họ hàng đến cầu nguyện và dùng chung một bữa cơm để tưởng nhớ cha mẹ."
+    neglect: 'facts.neglects_rites'
+    neglect_text: "Họ hàng hỏi năm nay có buổi cầu nguyện cho cha mẹ không. Bạn đáp rằng năm nay thôi."
     neglect_effects: { relations: -1 }

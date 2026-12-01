@@ -183,7 +183,7 @@ func TestKinClosesBetweenBatches(t *testing.T) {
 				return chosen.Msg.Life
 			}
 			batch := advance(observer)
-			if retry := advance(observer); !proto.Equal(batch, retry) {
+			if retry := advance(observer); !proto.Equal(withoutNotices(batch), withoutNotices(retry)) {
 				t.Fatal("retry did not return the same batch after the Kin update")
 			}
 			observer = batch.Life

@@ -58,3 +58,40 @@
 @media (prefers-reduced-motion: reduce) {
   .notice-floating { animation: none; }
 }
+
+/* Imprint notices (ADR 0030): an achievement-style toast at the top of the screen, gold-rimmed. */
+.imprint-toast {
+  position: fixed;
+  z-index: 61;
+  left: 50%;
+  top: max(1rem, env(safe-area-inset-top));
+  width: min(26rem, calc(100% - 2rem));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 0.9rem;
+  border: 1px solid rgb(201 162 76 / 0.7);
+  border-radius: 0.75rem;
+  background: var(--color-surface, #1c1714);
+  color: var(--color-fg, #f3e9d2);
+  box-shadow: 0 0 0 3px rgb(201 162 76 / 0.15), 0 18px 40px -16px rgb(0 0 0 / 0.7);
+  animation: imprint-toast-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.imprint-toast-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: var(--color-gold, #c9a24c);
+  background: radial-gradient(circle, rgb(201 162 76 / 0.3), rgb(201 162 76 / 0.05));
+}
+.imprint-toast-mark > .icon { width: 1.5rem; height: 1.5rem; }
+.imprint-toast-body { display: grid; flex: 1 1 auto; min-width: 0; gap: 0.1rem; }
+.imprint-toast-head { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold, #c9a24c); }
+.imprint-toast-name { font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.imprint-toast-sub { font-size: 0.8rem; opacity: 0.75; }
+@keyframes imprint-toast-in { from { opacity: 0; transform: translate(-50%, -14px) scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .imprint-toast { animation: none; } }

@@ -12,7 +12,10 @@
   text: "Một người quen trong giới có chức trách nhắn riêng: tên bạn đã nằm trên bàn của người ta. Mấy tuần nay có kẻ lạ hỏi han hàng xóm về giờ giấc đi về của bạn."
   when: 'heat >= 70 && age >= 16 && !in_prison && !in_service && pursuit != "corrupt" && occupation != "corrupt_office"' # an official meets its own inspection cards (path_corrupt.yml)
   scene: [desk, night]
-  weight: 35
+  # 35 no longer dominated the draw once the history buckets grew (2026-12-01 playtest: a kingpin at Hiềm nghi 71-99
+  # for fourteen years met it not once); 120 still missed a gang boss at 70-100 for twelve years (second playtest of
+  # 2026-12-01), so it now outweighs a year's other cards.
+  weight: 400
   # Full weight every time (fourth playtest of 2026-11-30: a gang boss held Hiềm nghi at 81-99 for eight years and
   # met the law once; after the first meeting the card fell to a third of its weight).
   recurring: true

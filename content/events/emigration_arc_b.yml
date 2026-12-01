@@ -215,7 +215,7 @@
 - id: abroad_family_join
   status: reviewed
   title: "Ngày đoàn tụ"
-  text: "Bao nhiêu giấy tờ chờ đợi mòn mỏi nay đã đủ. Người nhà được cấp phép sang, bạn đứng thấp thỏm ở cửa đón, ngóng từng bóng người bước ra."
+  text: "Bao tháng ngày chờ đợi mòn mỏi, giấy tờ nay cũng đủ. Người nhà được cấp phép sang, bạn đứng thấp thỏm ở cửa đón, ngóng từng bóng người bước ra."
   when: "false"
   still: 'abroad && (facts.family_left || facts.child_with_grandparents)'
   scene: [city, day]
@@ -233,6 +233,11 @@
       plan: { event: abroad_family_join, in_years: 2 }
       odds:
         - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ hợp lệ để bảo lãnh" }
+        - { when: 'territory == "japan" && facts.status_abroad == "worker" && year < 2019', mult: 4, why: "diện lao động của bạn ở Nhật không được đưa gia đình sang" }
+        - { when: 'territory == "uk" && year >= 2012 && wealth < 40', mult: 2.5, why: "từ năm 2012, Anh đòi người bảo lãnh có thu nhập trên mức sàn" }
+        - { when: 'territory == "usa" && year >= 1924 && year < 1965 && facts.status_abroad != "citizen"', mult: 2, why: "hạn ngạch theo nước gốc của Mỹ làm hồ sơ vợ con chờ rất lâu" }
+        - { when: 'territory == "korea_north"', mult: 4, why: "phía bắc bán đảo hiếm khi cho người nhà sang" }
+        - { when: 'facts.status_abroad == "citizen"', mult: 0.5, why: "bạn đã là công dân, hồ sơ vợ con được ưu tiên" }
 
 # --- Migrant-worker abuse, with ways out -----------------------------------------------------------------------------
 - id: abroad_fee_debt

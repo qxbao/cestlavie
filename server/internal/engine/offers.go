@@ -95,11 +95,11 @@ func (a *Afterlife) offerCard(y *Year) bool {
 		return a.hasten == key || inRealm > after && a.due(key, interval)
 	}
 	if o := a.realm.Abide; o != nil && o.Holds(env) && ready(offerAbide, o.After, o.Interval()) {
-		return ask(offerAbide, "", t.AbideTitle, a.realm.AbideText, o.Label)
+		return ask(offerAbide, "", t.AbideTitle, cmp(t.AbideAsk, a.realm.AbideText), o.Label)
 	}
 	if a.reigning() {
 		if o := a.role.Ranks[a.rank].Abide; o != nil && o.Holds(env) && ready(offerAbide, o.After, o.Interval()) {
-			return ask(offerAbide, "", t.AbideTitle, a.role.Reign.AbideText, o.Label)
+			return ask(offerAbide, "", t.AbideTitle, cmp(t.AbideAsk, a.role.Reign.AbideText), o.Label)
 		}
 	}
 

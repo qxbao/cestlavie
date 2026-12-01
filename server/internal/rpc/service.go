@@ -380,6 +380,7 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 			return nil, err
 		}
 	}
+	var notices []*pb.ImprintNotice
 	years := sl.AdvanceWithSpending()
 	if !recoverBatch {
 		if len(years) == 0 {
@@ -389,10 +390,12 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 			actions = append(actions, engine.AdvanceAction)
 		}
 		if len(actions) > 0 {
-			if err := s.appendChoices(ctx, &row, sl, actions); err != nil {
+			if notices, err = s.appendChoices(ctx, &row, sl, actions); err != nil {
 				return nil, err
 			}
 		} else if err := s.saveProgress(ctx, row, sl); err != nil {
+			return nil, connect.NewError(connect.CodeInternal, err)
+		} else if notices, err = s.recordBook(ctx, row.SoulID, sl); err != nil { // a Life that ended earns its Imprints here
 			return nil, connect.NewError(connect.CodeInternal, err)
 		}
 	}
@@ -403,6 +406,7 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 		s.souls.put(row, s.version, sl, false)
 	}
 	out := &pb.AdvanceResponse{Life: view(row, sl)}
+	out.Life.Notices = notices
 	for _, y := range years {
 		out.Years = append(out.Years, yearPB(sl, y))
 	}
@@ -466,14 +470,15 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 	entries, err := sl.Choose(req.ChoiceId)
 	if err != nil {
 		if len(gateKin) > 0 { // the lineage is gone: keep the refreshed Gate, so the next view no longer offers it
-			if aerr := s.appendChoices(ctx, &row, sl, gateKin); aerr != nil {
+			if _, aerr := s.appendChoices(ctx, &row, sl, gateKin); aerr != nil {
 				return nil, aerr
 			}
 			return nil, connect.NewError(connect.CodeFailedPrecondition, err)
 		}
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
-	if err := s.appendChoices(ctx, &row, sl, append(actions, entry)); err != nil {
+	notices, err := s.appendChoices(ctx, &row, sl, append(actions, entry))
+	if err != nil {
 		return nil, err
 	}
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil { // Dissolution ends the Soul into the Chronicle
@@ -481,6 +486,7 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 	}
 	s.souls.put(row, s.version, sl, true)
 	out := &pb.ChooseResponse{Life: view(row, sl)}
+	out.Life.Notices = notices
 	if r := out.Life.Residence; r != nil && r.Territory != residenceBefore {
 		l := sl.Life()
 		addHistoryNotes(r, l.NewHistoryNotes(l.Residence(), l.Money().Year))
@@ -515,7 +521,8 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 		return nil, err
 	}
 	years := sl.AdvanceWithSpending()
-	if err := s.appendChoices(ctx, &row, sl, append([]string{action}, kinActions...)); err != nil {
+	notices, err := s.appendChoices(ctx, &row, sl, append([]string{action}, kinActions...))
+	if err != nil {
 		return nil, err
 	}
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil {
@@ -523,6 +530,7 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 	}
 	s.souls.put(row, s.version, sl, false)
 	out := &pb.SetPursuitResponse{Life: view(row, sl)}
+	out.Life.Notices = notices
 	for _, y := range years {
 		out.Years = append(out.Years, yearPB(sl, y))
 	}
@@ -557,11 +565,13 @@ func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWo
 		return nil, err
 	}
 	years := sl.AdvanceWithSpending()
-	if err := s.appendChoices(ctx, &row, sl, append([]string{action}, kinActions...)); err != nil {
+	notices, err := s.appendChoices(ctx, &row, sl, append([]string{action}, kinActions...))
+	if err != nil {
 		return nil, err
 	}
 	s.souls.put(row, s.version, sl, false)
 	out := &pb.ActOnWorkResponse{Life: view(row, sl)}
+	out.Life.Notices = notices
 	for _, y := range years {
 		out.Years = append(out.Years, yearPB(sl, y))
 	}
@@ -653,7 +663,9 @@ func (s *Service) saveProgress(ctx context.Context, row store.Life, sl *engine.S
 	})
 }
 
-func (s *Service) appendChoices(ctx context.Context, row *store.Life, sl *engine.Soul, actions []string) error {
+// appendChoices saves the actions and the Soul's snapshot, and records the account's Imprint Book: it returns the
+// notices of what the account met for the first time (ADR 0030).
+func (s *Service) appendChoices(ctx context.Context, row *store.Life, sl *engine.Soul, actions []string) ([]*pb.ImprintNotice, error) {
 	cursor, state := int32(len(row.Choices)), snapshot(sl)
 	var n int64
 	var err error
@@ -667,22 +679,17 @@ func (s *Service) appendChoices(ctx context.Context, row *store.Life, sl *engine
 		})
 	}
 	if err != nil {
-		return connect.NewError(connect.CodeInternal, err)
+		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	if n == 0 {
-		return connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
+		return nil, connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
 	}
 	row.Choices = append(row.Choices, actions...)
-	if held := sl.Imprints(); len(held) > 0 { // the Imprint Book remembers every Imprint the account's Souls received
-		ids := make([]string, len(held))
-		for i, h := range held {
-			ids[i] = h.ID
-		}
-		if err := s.q.RecordImprints(ctx, sqlcgen.RecordImprintsParams{AccountID: row.SoulID, Imprints: ids}); err != nil {
-			return connect.NewError(connect.CodeInternal, err)
-		}
+	notices, err := s.recordBook(ctx, row.SoulID, sl)
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	return nil
+	return notices, nil
 }
 
 func snapshot(sl *engine.Soul) []byte {
@@ -756,7 +763,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
-		v.ArrivingImprint = &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(im.Lives)}
+		v.ArrivingImprint = &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Rarity: im.Rarity, Left: int32(im.Lives)}
 	}
 	pursuits := l.Pursuits()
 	if a := sl.Afterlife(); a != nil {
@@ -821,8 +828,13 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	}
 	for _, h := range sl.Imprints() {
 		im := sl.Content().Afterlife.Imprint(h.ID)
-		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(h.Left),
-			Effects: imprintEffects(sl.Content(), im), From: h.From, LifeNo: int32(h.Life)})
+		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Rarity: im.Rarity, Left: int32(h.Left),
+			Effects: imprintEffects(sl.Content(), im), From: h.From, LifeNo: int32(h.Life), Earned: h.Earned})
+	}
+	for _, id := range sl.PendingImprints() { // earned, acting from the next Life (ADR 0030)
+		im := sl.Content().Afterlife.Imprint(id)
+		v.PendingImprints = append(v.PendingImprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Rarity: im.Rarity,
+			Left: int32(im.Lives), Effects: imprintEffects(sl.Content(), im), LifeNo: int32(sl.Lives()), Earned: true})
 	}
 	switch sl.Stage() { // the scenes between stages are answered with Choose; event cards come with the years
 	case engine.StageJudgment, engine.StageGate, engine.StagePotion, engine.StageImprint, engine.StageEnd, engine.StageKalpa:
@@ -1093,6 +1105,7 @@ func workPB(w engine.WorkView) *pb.WorkView {
 		RankName: w.RankName, Offers: jobOffersPB(w.Offers), Retired: w.Retired,
 		Credentials: credentialsPB(w.Credentials), Focus: focus, Outfit: w.Outfit,
 		FocusOptions: focusOptionsPB(w.FocusOptions), FocusStatus: w.FocusStatus, Searched: w.Searched,
+		InsuredYears: int32(w.InsuredYears), Uninsured: w.Uninsured,
 	}
 }
 

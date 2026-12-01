@@ -42,6 +42,15 @@ func (l *Life) hookBusiness(h *content.BusinessHook, e *Entry) {
 		return
 	}
 	r := l.bizRules()
+	if h.Manage {
+		for i := range l.investment.businesses {
+			if b := &l.investment.businesses[i]; !b.Managed && !b.Dark && !l.farAway(b) {
+				b.Managed = true
+				e.Text += " " + l.bizLine([]string{r.Manager.Hired}, b.Title, 9)
+			}
+		}
+		return
+	}
 	if h.Open != "" {
 		def := l.businessDef(h.Open)
 		why := ""

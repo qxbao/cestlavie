@@ -1,0 +1,689 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# World Line Shift, first wave (ADR 0031): a powerful Life averts, ends or provokes a 2025–2075 scenario in the
+# Territory it lives in. Who may act is the `when` (the top of the politics or army Office track, a researcher of
+# long standing, the head of a business group); every Shift choice costs something and can fail. The cards read
+# `world_now.<id>` / `world_ahead.<id>` so they come only when the scenario is under way or coming. Fiction about
+# the future: no real names. The player's gender is unknown. Draft.
+
+# --- Head of the Polity (top of the politics track) ------------------------------------------------------------------
+
+- id: ws_war_brink
+  status: reviewed
+  title: "Tin dữ từ vùng biên"
+  text: "Xấp báo cáo mật đặt trên bàn cùng chung một kết luận: vài năm nữa, vùng biên sẽ bốc cháy nếu không bên nào chịu nhường. Người ngồi ghế cao nhất lúc này là bạn."
+  when: 'office.top && office.track == "politics" && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 30
+  once: true
+  choices:
+    - id: talks
+      label: "Mở đàm phán bí mật với nước láng giềng"
+      outcomes:
+        - weight: 2
+          text: "Hàng chục cuộc gặp kín, những nhượng bộ không ai dám kể với báo chí. Cuối cùng hai bên ký được thỏa thuận phân định biên giới."
+          effects: { power: -3, renown: 4, happiness: 2 }
+          world: { avert: regional_war }
+          imprint: ho_the
+        - weight: 1
+          bad: true
+          text: "Tin đàm phán rò rỉ ra ngoài, phe cứng rắn trong nước rêu rao bạn bán đất. Cuộc gặp đổ vỡ, uy thế sứt mẻ."
+          effects: { power: -6, heat: 3 }
+          odds:
+            - { when: "skills.persuasion >= 45", mult: 0.5, why: "tài thương thuyết của bạn giữ được bàn đàm phán" }
+    - id: arm
+      label: "Tăng quân phòng thủ, không nhượng tấc đất"
+      outcomes:
+        - weight: 1
+          text: "Ngân sách quốc phòng tăng vọt. Dân chúng vỗ tay, còn bên kia biên giới cũng lặng lẽ tăng quân."
+          effects: { power: 2 }
+
+- id: ws_war_ceasefire
+  status: reviewed
+  title: "Bàn đình chiến"
+  text: "Chiến sự kéo dài, tuần nào quan tài cũng về làng. Một nước trung gian ngỏ ý đứng ra làm cầu nối cho hai bên ngồi lại."
+  when: 'office.top && office.track == "politics" && world_now.regional_war && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 30
+  once: true
+  choices:
+    - id: sign
+      label: "Ngồi vào bàn đàm phán"
+      outcomes:
+        - weight: 2
+          text: "Thỏa thuận ngừng bắn được ký trong một căn phòng không cửa sổ. Tiếng súng ở vùng biên thưa dần rồi tắt hẳn, những đoàn tàu chở lính quay về."
+          effects: { power: -2, renown: 5, happiness: 3 }
+          world: { avert: regional_war }
+          imprint: ho_the
+          plan: { event: ws_after_ceasefire, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Lệnh ngừng bắn chỉ trụ được ba ngày. Một trận pháo kích phá tan tất cả, dư luận đổ riệt tại bạn quá vội vàng."
+          effects: { power: -5, renown: -2 }
+          odds:
+            - { when: "unrest >= 0.5", mult: 1.4, why: "thời buổi rối ren, phe muốn đánh tiếp còn mạnh" }
+    - id: fight
+      label: "Đánh tiếp cho tới khi thắng"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối lời mời. Báo chí trong nước ca ngợi ý chí sắt đá, còn vùng biên tiếp tục đỏ lửa."
+          effects: { power: 2, happiness: -2 }
+
+- id: ws_war_stoke
+  status: reviewed
+  title: "Một kẻ thù bên ngoài"
+  text: "Lòng dân đang rời xa bạn. Một cố vấn thì thầm: không gì gắn kết đám đông bằng một kẻ thù bên kia biên giới."
+  when: 'office.top && office.track == "politics" && territory in ["china", "india", "russia", "japan"] && !world_now.regional_war && !world_ahead.regional_war && !in_prison && year >= 2027 && year <= 2036'
+  scene: [city, modern, desk, night]
+  weight: 30
+  once: true
+  choices:
+    - id: stoke
+      label: "Dàn dựng một vụ đụng độ ở biên giới"
+      outcomes:
+        - weight: 2
+          text: "Một vụ đụng độ được dàn dựng, rồi thêm một vụ nữa. Khi tiếng súng nổ thật, cả nước đứng sau lưng bạn."
+          effects: { power: 6, heat: 5, happiness: -2 }
+          world: { provoke: regional_war }
+          plan: { event: ws_after_stoke, in_years: 4 }
+          karma: { add: took_a_life }
+        - weight: 1
+          bad: true
+          text: "Một sĩ quan cấp dưới để lộ kế hoạch cho báo chí nước ngoài. Cả nước biết bạn suýt đẩy họ vào chiến tranh."
+          effects: { power: -8, heat: 10, renown: -4 }
+    - id: refuse
+      label: "Gạt đi, tìm cách khác lấy lại lòng dân"
+      outcomes:
+        - weight: 1
+          text: "Bạn bảo người cố vấn ra ngoài. Đường lấy lại lòng dân còn dài, nhưng không ai phải chết."
+          effects: { happiness: 1 }
+
+- id: ws_standoff_bridge
+  status: reviewed
+  title: "Hàng rào thuế quan"
+  text: "Các cường quốc đang dựng tường thuế quan và lệnh cấm vận chồng lên nhau. Nước bạn có thể đứng hẳn vào một khối, hoặc mở một con đường riêng."
+  when: 'office.top && office.track == "politics" && (world_now.great_power_standoff || world_ahead.great_power_standoff) && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 30
+  once: true
+  choices:
+    - id: bridge
+      label: "Ký hiệp định mở cửa với cả hai phía"
+      outcomes:
+        - weight: 2
+          text: "Bạn bay khắp các thủ đô, ký từng hiệp định một. Hàng hóa trong nước vẫn thông thương cả hai bờ, giá cả đứng yên."
+          effects: { power: -2, renown: 4 }
+          world: { avert: great_power_standoff }
+          imprint: ho_the
+        - weight: 1
+          bad: true
+          text: "Cả hai phía đều nghi bạn chơi hai mặt. Lệnh trừng phạt giáng xuống từ hai hướng."
+          effects: { power: -5, happiness: -2 }
+    - id: side
+      label: "Đứng hẳn vào một khối"
+      outcomes:
+        - weight: 1
+          text: "Nước bạn chọn phe. Có thêm đồng minh, có thêm kẻ thù, và hàng rào thuế quan dựng lên quanh biên giới."
+          effects: { power: 2 }
+
+- id: ws_pandemic_prepare
+  status: reviewed
+  title: "Kho dự phòng"
+  text: "Giới dịch tễ cảnh báo một chủng vi-rút lạ đang nhảy từ thú hoang sang người ở đâu đó. Họ xin một khoản ngân sách lớn để phòng bị, khi chẳng ai thấy bóng dáng hiểm họa."
+  when: 'office.top && office.track == "politics" && world_ahead.new_pandemic && !world_now.new_pandemic && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 30
+  once: true
+  choices:
+    - id: fund
+      label: "Dồn ngân sách cho phòng dịch"
+      outcomes:
+        - weight: 2
+          text: "Phòng xét nghiệm mọc lên ở mọi tỉnh, kho khẩu trang và máy thở đầy ắp. Khi dịch tới gần, nó bị chặn lại ngay từ những ca đầu tiên."
+          effects: { power: -3, renown: 4 }
+          world: { avert: new_pandemic }
+          imprint: ho_the
+          plan: { event: ws_after_prepare, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Tiền đã tiêu, kho đã đầy, nhưng chủng vi-rút lạ vẫn lọt qua. Phe đối lập chế giễu khoản chi khổng lồ của bạn."
+          effects: { power: -4 }
+    - id: skip
+      label: "Gác lại, còn nhiều việc gấp hơn"
+      outcomes:
+        - weight: 1
+          text: "Bản đề xuất nằm lại trong ngăn kéo. Năm ấy, ngân sách đổ vào đường sá."
+          effects: {}
+
+- id: ws_pandemic_seal
+  status: reviewed
+  title: "Đóng cửa hay không"
+  text: "Dịch đã vào trong nước. Các bộ trưởng chia làm hai phe: đóng cửa tất cả để dập dịch, hay giữ chợ búa mở để dân còn miếng ăn."
+  when: 'office.top && office.track == "politics" && world_now.new_pandemic && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 30
+  once: true
+  choices:
+    - id: seal
+      label: "Đóng cửa toàn quốc, truy vết từng ca"
+      outcomes:
+        - weight: 2
+          text: "Mấy tháng trời phố xá vắng ngắt, nhiều nhà lao đao. Đổi lại số ca mới giảm dần rồi về không, sớm hơn mọi nước quanh vùng."
+          effects: { power: -2, happiness: -2, renown: 3 }
+          world: { avert: new_pandemic }
+          imprint: ho_the
+        - weight: 1
+          bad: true
+          text: "Lệnh đóng cửa làm dân nổi giận mà dịch vẫn lan. Biểu tình nổ ra ở các thành phố lớn."
+          effects: { power: -6, heat: 2 }
+          odds:
+            - { when: "unrest >= 0.3", mult: 1.4, why: "lòng dân vốn đã rối ren" }
+    - id: open
+      label: "Giữ chợ búa mở cửa"
+      outcomes:
+        - weight: 1
+          text: "Chợ vẫn họp, nhà máy vẫn chạy. Bệnh viện thì chật kín người."
+          effects: { power: 1, happiness: -1 }
+
+- id: ws_crash_tighten
+  status: reviewed
+  title: "Bong bóng tín dụng"
+  text: "Ngân hàng trung ương báo động: vay nợ mua nhà đất phình to quá mức, chỉ chờ một cú đẩy là vỡ. Siết lại thì giới đầu tư nổi giận."
+  when: 'office.top && office.track == "politics" && (world_now.financial_crash || world_ahead.financial_crash) && !in_prison && year >= 2026'
+  scene: [city, modern, ledger]
+  weight: 30
+  once: true
+  choices:
+    - id: tighten
+      label: "Siết tín dụng, ép ngân hàng giữ vốn"
+      outcomes:
+        - weight: 2
+          text: "Thị trường nhà đất đóng băng mấy năm, giới đầu cơ chửi rủa bạn khắp mặt báo. Thế nhưng lúc nước ngoài sụp đổ, hệ thống ngân hàng trong nước vẫn đứng vững."
+          effects: { power: -3, renown: 3 }
+          world: { avert: financial_crash }
+          imprint: ho_the
+        - weight: 1
+          bad: true
+          text: "Siết quá tay, mấy ngân hàng nhỏ đổ trước cả khi khủng hoảng đến. Giới kinh doanh mất lòng tin vào bạn."
+          effects: { power: -5 }
+    - id: let
+      label: "Để thị trường tự điều chỉnh"
+      outcomes:
+        - weight: 1
+          text: "Giá nhà tiếp tục lên. Trong các bữa tiệc, giới đầu tư nâng ly chúc sức khỏe bạn."
+          effects: { power: 2 }
+
+- id: ws_drought_reserves
+  status: reviewed
+  title: "Kho lương"
+  text: "Giới khí tượng cảnh báo mùa mưa thất thường rồi sẽ còn khốc liệt hơn. Họ đề nghị đào kênh, đắp hồ, tích trữ lương thực cho mười năm hạn hán."
+  when: 'office.top && office.track == "politics" && world_ahead.great_drought && !world_now.great_drought && !in_prison && year >= 2026'
+  scene: [village, modern, famine]
+  weight: 30
+  once: true
+  choices:
+    - id: build
+      label: "Đào kênh, đắp hồ, mở kho dự trữ"
+      outcomes:
+        - weight: 2
+          text: "Công trường mọc lên khắp các vùng khô hạn. Khi đại hạn quét qua các nước lân cận, đồng ruộng trong nước vẫn đủ nước, kho vẫn đầy gạo."
+          effects: { power: -3, renown: 4 }
+          world: { avert: great_drought }
+          imprint: ho_the
+        - weight: 1
+          bad: true
+          text: "Tiền chảy vào túi các nhà thầu nhiều hơn vào đất. Kênh đào dở dang, hồ nứt đáy."
+          effects: { power: -4, heat: 2 }
+    - id: wait
+      label: "Để dành ngân sách cho việc khác"
+      outcomes:
+        - weight: 1
+          text: "Bản đề xuất được cảm ơn lấy lệ rồi xếp vào ngăn kéo."
+          effects: {}
+
+- id: ws_seas_dikes
+  status: reviewed
+  title: "Đê biển"
+  text: "Nước mặn mỗi năm một lấn sâu vào đồng bằng. Các kỹ sư mang tới bản vẽ một hệ thống đê biển và cống ngăn mặn, tốn kém chưa từng có."
+  when: 'office.top && office.track == "politics" && (world_now.rising_seas || world_ahead.rising_seas) && !in_prison && year >= 2026'
+  scene: [village, modern, flood]
+  weight: 30
+  once: true
+  choices:
+    - id: build
+      label: "Xây đê, dù phải vay nợ"
+      outcomes:
+        - weight: 2
+          text: "Hàng trăm cây số đê mọc lên dọc bờ biển. Nước triều vẫn dâng, nhưng ruộng đồng phía sau đê được giữ lại."
+          effects: { power: -3, renown: 5 }
+          world: { avert: rising_seas }
+          imprint: ho_the
+        - weight: 1
+          bad: true
+          text: "Đê vừa xong được vài năm, một trận cuồng phong đánh vỡ toang nhiều đoạn. Nước mặn tràn vào như chưa từng có con đê nào."
+          effects: { power: -5, happiness: -2 }
+    - id: move
+      label: "Dời dân khỏi vùng trũng"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn cách rẻ hơn: dời làng lên chỗ cao. Nhiều người phải bỏ đất tổ ra đi."
+          effects: { happiness: -1 }
+
+- id: ws_heat_cool
+  status: reviewed
+  title: "Thành phố nóng như lò"
+  text: "Những mùa hè chết người đang đến gần. Các thị trưởng xin tiền trồng cây, sơn trắng mái nhà và mở trạm làm mát cho người già."
+  when: 'office.top && office.track == "politics" && (world_now.heat_waves || world_ahead.heat_waves) && !in_prison && year >= 2026'
+  scene: [city, modern, summer]
+  weight: 30
+  once: true
+  choices:
+    - id: cool
+      label: "Phủ xanh các thành phố, dựng trạm làm mát"
+      outcomes:
+        - weight: 2
+          text: "Hàng triệu cây xanh được trồng, những mái nhà sơn trắng lóa dưới nắng. Mùa hè vẫn nóng, nhưng người già không còn ngã bệnh hàng loạt."
+          effects: { power: -2, renown: 3 }
+          world: { avert: heat_waves }
+          imprint: ho_the
+        - weight: 1
+          bad: true
+          text: "Cây trồng vội chết khô gần hết sau mùa nắng đầu tiên. Báo chí đếm từng gốc cây chết."
+          effects: { power: -3 }
+    - id: local
+      label: "Để từng nơi tự lo"
+      outcomes:
+        - weight: 1
+          text: "Mỗi thành phố tự xoay xở theo cách của mình."
+          effects: {}
+
+- id: ws_green_bet
+  status: reviewed
+  title: "Điện mặt trời và điện gió"
+  text: "Một nhóm kỹ sư trẻ thuyết phục bạn: nếu nhà nước đặt cược thật lớn vào điện mặt trời và điện gió, đất nước có thể đi trước cả thế giới."
+  when: 'office.top && office.track == "politics" && !world_now.clean_energy_boom && !world_ahead.clean_energy_boom && !in_prison && year >= 2026 && year <= 2058'
+  scene: [city, modern, desk]
+  weight: 30
+  once: true
+  choices:
+    - id: bet
+      label: "Đặt cược ngân sách vào năng lượng sạch"
+      outcomes:
+        - weight: 2
+          text: "Những cánh đồng pin mặt trời trải kín các vùng đất hoang, tua-bin gió mọc ngoài khơi. Ngành điện sạch bùng nổ, kéo theo hàng triệu việc làm."
+          effects: { power: -2, renown: 4 }
+          world: { provoke: clean_energy_boom }
+        - weight: 1
+          bad: true
+          text: "Giá thiết bị tăng vọt, các dự án chậm tiến độ. Phe đối lập gọi đó là một canh bạc thua."
+          effects: { power: -4 }
+    - id: coal
+      label: "Giữ than đá cho chắc ăn"
+      outcomes:
+        - weight: 1
+          text: "Các nhà máy than vẫn nhả khói. Giá điện rẻ, thợ mỏ vỗ tay."
+          effects: { power: 1 }
+
+# --- Researchers and physicians ----------------------------------------------------------------------------------------
+
+- id: ws_lab_cure
+  status: reviewed
+  title: "Một hướng điều trị mới"
+  text: "Sau nhiều năm trong phòng thí nghiệm, nhóm của bạn tìm ra cách sửa những gen lỗi, và các thử nghiệm đầu tiên đều thành công. Muốn đi tiếp, bạn phải dồn cả sự nghiệp vào nó."
+  when: 'occupation == "researcher" && occupation_years >= 5 && skills.scholarship >= 30 && !world_now.medical_breakthrough && !world_ahead.medical_breakthrough && !in_prison && year >= 2030 && year <= 2063'
+  scene: [city, modern, desk]
+  weight: 12
+  once: true
+  choices:
+    - id: all_in
+      label: "Dồn hết sức cho hướng nghiên cứu này"
+      outcomes:
+        - weight: 1
+          text: "Thử nghiệm lâm sàng vượt mọi kỳ vọng. Phương pháp của nhóm bạn lan ra các bệnh viện trong nước, rồi ra cả thế giới."
+          effects: { knowledge: 3, renown: 6, health: -1 }
+          world: { provoke: medical_breakthrough }
+          odds:
+            - { when: "skills.scholarship >= 60", mult: 2, why: "tay nghề nghiên cứu rất vững" }
+        - weight: 2
+          bad: true
+          text: "Kết quả không lặp lại được ở quy mô lớn. Bao năm ròng rã chỉ còn lại vài bài báo ít người ngó tới."
+          effects: { happiness: -3, renown: -1 }
+    - id: safe
+      label: "Công bố kết quả rồi chuyển sang đề tài an toàn hơn"
+      outcomes:
+        - weight: 1
+          text: "Bài báo được trích dẫn nhiều. Người khác sẽ đi tiếp con đường bạn mở."
+          effects: { renown: 2 }
+
+- id: ws_lab_antibiotic
+  status: reviewed
+  title: "Loài nấm lạ"
+  text: "Mẫu đất lấy từ hang đá cho ra một hoạt chất diệt sạch cả những vi khuẩn đã kháng mọi loại thuốc. Bào chế thành thuốc sẽ ngốn nhiều năm và núi tiền."
+  when: 'occupation in ["researcher", "physician"] && occupation_years >= 5 && skills.scholarship >= 30 && (world_now.antibiotic_crisis || world_ahead.antibiotic_crisis) && !in_prison && year >= 2030'
+  scene: [city, modern, desk]
+  weight: 12
+  once: true
+  choices:
+    - id: develop
+      label: "Bỏ tiền túi theo đuổi đến cùng"
+      outcomes:
+        - weight: 1
+          text: "Loại kháng sinh mới qua được mọi vòng thử nghiệm. Các bệnh viện trong nước lại dám mổ những ca từng bị coi là quá nguy hiểm."
+          effects: { money: -3, renown: 5, knowledge: 2 }
+          world: { avert: antibiotic_crisis }
+          imprint: ho_the
+          odds:
+            - { when: "skills.scholarship >= 60", mult: 2, why: "tay nghề nghiên cứu rất vững" }
+        - weight: 2
+          bad: true
+          text: "Chất ấy độc với gan người. Dự án dừng lại, khoản tiền bạn bỏ vào mất trắng."
+          effects: { money: -3, happiness: -2 }
+    - id: sell
+      label: "Bán bằng sáng chế cho một hãng dược"
+      outcomes:
+        - weight: 1
+          text: "Hãng dược trả bạn một khoản hậu hĩnh rồi cất bằng sáng chế vào tủ."
+          effects: { money: 4 }
+
+- id: ws_lab_vaccine
+  status: reviewed
+  title: "Vắc-xin trong nước"
+  text: "Dịch đang hoành hành. Phòng thí nghiệm của bạn có một mẫu vắc-xin đầy hứa hẹn, nhưng thử nghiệm nhanh thì rủi ro, thử nghiệm chậm thì người chết thêm."
+  when: 'occupation in ["researcher", "physician"] && occupation_years >= 3 && world_now.new_pandemic && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 12
+  once: true
+  choices:
+    - id: fast
+      label: "Rút ngắn thử nghiệm, đưa vắc-xin ra sớm"
+      outcomes:
+        - weight: 1
+          text: "Vắc-xin an toàn và hiệu quả. Hàng triệu liều được tiêm trong vài tháng, dịch trong nước lụi dần."
+          effects: { renown: 6, health: -1 }
+          world: { avert: new_pandemic }
+          imprint: ho_the
+          odds:
+            - { when: "skills.scholarship >= 50", mult: 1.5, why: "nhóm của bạn làm việc rất chắc tay" }
+        - weight: 1
+          bad: true
+          text: "Vài ca phản ứng nặng làm dư luận dậy sóng. Chiến dịch tiêm bị đình chỉ, tên bạn bị réo khắp mặt báo."
+          effects: { renown: -3, heat: 3 }
+    - id: slow
+      label: "Làm đúng quy trình, chậm mà chắc"
+      outcomes:
+        - weight: 1
+          text: "Vắc-xin ra đời khi dịch đã qua đỉnh. Nó vẫn cứu được những người đến sau."
+          effects: { renown: 2 }
+
+# --- Heads of business groups -----------------------------------------------------------------------------------------
+
+- id: ws_tycoon_green
+  status: reviewed
+  title: "Cược vào nắng và gió"
+  text: "Tập đoàn của bạn đủ lớn để kéo cả một ngành đi theo. Đổ vốn vào điện sạch lúc này là canh bạc lớn nhất đời bạn."
+  when: 'biz_scale >= 12 && wealth >= 80 && age >= 30 && !state_jobs && !world_now.clean_energy_boom && !world_ahead.clean_energy_boom && !in_prison && year >= 2026 && year <= 2058'
+  scene: [city, modern, ledger]
+  weight: 12
+  once: true
+  choices:
+    - id: invest
+      label: "Đổ vốn tập đoàn vào điện sạch"
+      outcomes:
+        - weight: 1
+          text: "Các nhà máy pin và trang trại gió của bạn kéo theo cả trăm doanh nghiệp nhỏ. Ngành điện sạch trong nước bùng nổ."
+          effects: { money: -10, renown: 4, power: 2 }
+          world: { provoke: clean_energy_boom }
+        - weight: 1
+          bad: true
+          text: "Giá điện sạch rớt thảm vì hàng nhập khẩu rẻ. Tập đoàn phải bán bớt tài sản để trả nợ."
+          effects: { money: -15, happiness: -2 }
+          odds:
+            - { when: "recession", mult: 1.4, why: "kinh tế đang khó, vốn vay đắt đỏ" }
+    - id: pass
+      label: "Giữ vốn ở các ngành quen"
+      outcomes:
+        - weight: 1
+          text: "Ban điều hành thở phào. Cổ đông nhận cổ tức đều đặn."
+          effects: { money: 2 }
+
+- id: ws_tycoon_share
+  status: reviewed
+  title: "Chia phần cho mọi người"
+  text: "Dàn máy móc của tập đoàn làm thay việc cho cả trăm nghìn người. Một nhóm cổ đông đề nghị trích phần lợi nhuận ấy lập quỹ thu nhập cho toàn dân."
+  when: 'biz_scale >= 12 && wealth >= 80 && age >= 30 && !state_jobs && !world_now.machine_abundance && !world_ahead.machine_abundance && !in_prison && year >= 2040 && year <= 2068'
+  scene: [city, modern, ledger]
+  weight: 12
+  once: true
+  choices:
+    - id: share
+      label: "Lập quỹ, kêu gọi các hãng làm theo"
+      outcomes:
+        - weight: 1
+          text: "Quỹ của bạn mở đường, rồi luật mới buộc các hãng tự động hóa trích phần lời. Giờ làm rút ngắn lại, nhà nhà dư dả hơn."
+          effects: { money: -20, renown: 6, happiness: 3 }
+          world: { provoke: machine_abundance }
+        - weight: 1
+          bad: true
+          text: "Các tập đoàn khác quay lưng, quỹ của bạn cạn sau vài năm. Người ta nhắc đến bạn như một kẻ mộng mơ."
+          effects: { money: -10, renown: -1 }
+    - id: keep
+      label: "Giữ lợi nhuận cho cổ đông"
+      outcomes:
+        - weight: 1
+          text: "Lợi nhuận năm ấy cao kỷ lục."
+          effects: { money: 5 }
+
+- id: ws_tycoon_automate
+  status: reviewed
+  title: "Thay người bằng máy"
+  text: "Các kỹ sư đề xuất thay gần hết nhân viên văn phòng bằng máy biết suy luận. Nếu bạn làm trước, các đối thủ sẽ buộc phải làm theo."
+  when: 'biz_scale >= 12 && wealth >= 80 && age >= 30 && !state_jobs && !world_now.machine_upheaval && !world_ahead.machine_upheaval && !in_prison && year >= 2026 && year <= 2058'
+  scene: [city, modern, ledger]
+  weight: 12
+  once: true
+  choices:
+    - id: automate
+      label: "Thay hết, đi trước mọi đối thủ"
+      outcomes:
+        - weight: 2
+          text: "Chi phí giảm một nửa, đối thủ chạy theo không kịp. Cả nước bắt đầu sa thải hàng loạt theo cách của bạn."
+          effects: { money: 15, power: 3, heat: 3 }
+          world: { provoke: machine_upheaval }
+          plan: { event: ws_after_automate, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Hệ thống mới gây ra một chuỗi sai sót tốn kém. Bạn phải thuê lại người cũ với giá cao hơn."
+          effects: { money: -6 }
+    - id: keep
+      label: "Giữ người, dùng máy để phụ"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên của bạn giữ được việc. Lợi nhuận tăng chậm hơn đối thủ."
+          effects: { money: 1, relations: 1 }
+
+# --- Heads of the army (top of the army track) -------------------------------------------------------------------------
+
+- id: ws_general_call
+  status: reviewed
+  title: "Cuộc gọi bên kia chiến tuyến"
+  text: "Vị tướng chỉ huy phía bên kia gọi riêng cho bạn. Cả hai đều biết cuộc chiến này không ai thắng nổi."
+  when: 'office.top && office.track == "army" && world_now.regional_war && !in_prison && year >= 2026'
+  scene: [modern, rifle, night]
+  weight: 30
+  once: true
+  choices:
+    - id: talk
+      label: "Tự mình dàn xếp ngừng bắn tại chỗ"
+      outcomes:
+        - weight: 1
+          text: "Hai bên lặng lẽ rút quân khỏi các điểm nóng. Chính phủ hai nước đành chấp nhận sự đã rồi, tiếng súng im bặt."
+          effects: { power: -2, renown: 4, heat: 4 }
+          world: { avert: regional_war }
+          imprint: ho_the
+        - weight: 1
+          bad: true
+          text: "Cuộc gọi bị nghe lén. Bạn bị triệu về thủ đô và mất chức chỉ huy."
+          effects: { power: -6, heat: 6 }
+          office: { do: lose }
+    - id: report
+      label: "Cúp máy và báo lên cấp trên"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm đúng điều lệnh. Cuộc chiến tiếp tục."
+          effects: { power: 1 }
+
+- id: ws_general_incident
+  status: reviewed
+  title: "Một tiếng súng ở biên giới"
+  text: "Ngân sách quân đội bị cắt năm này qua năm khác. Một sĩ quan thân tín đề nghị gây ra một vụ đụng độ nhỏ ở biên giới, đủ để cả nước nhớ ra họ cần quân đội."
+  when: 'office.top && office.track == "army" && territory in ["china", "india", "russia", "japan"] && !world_now.regional_war && !world_ahead.regional_war && !in_prison && year >= 2027 && year <= 2036'
+  scene: [modern, rifle, night]
+  weight: 30
+  once: true
+  choices:
+    - id: stage
+      label: "Gật đầu"
+      outcomes:
+        - weight: 2
+          text: "Vụ đụng độ nhỏ leo thang thành trận đánh lớn, rồi bùng thành chiến tranh. Ngân sách quốc phòng tăng gấp ba, người ta tung hô bạn là anh hùng."
+          effects: { power: 5, heat: 6, happiness: -3 }
+          world: { provoke: regional_war }
+          plan: { event: ws_after_stoke, in_years: 4 }
+          karma: { add: took_a_life }
+        - weight: 1
+          bad: true
+          text: "Một nhà báo lần ra dấu vết. Bạn bị đưa ra tòa án binh."
+          effects: { power: -8, heat: 10 }
+          office: { do: lose }
+    - id: dismiss
+      label: "Đuổi viên sĩ quan ra khỏi phòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn chịu để ngân sách bị cắt thêm một năm."
+          effects: {}
+
+- id: ws_general_deter
+  status: reviewed
+  title: "Tập trận ở vùng biên"
+  text: "Tình báo quân đội báo rằng nước láng giềng đang chuẩn bị gây hấn. Một cuộc phô trương lực lượng thật lớn có thể khiến họ chùn tay, nhưng cũng có thể chính nó châm ngòi."
+  when: 'office.top && office.track == "army" && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
+  scene: [modern, rifle]
+  weight: 30
+  once: true
+  choices:
+    - id: show
+      label: "Tổ chức tập trận lớn nhất lịch sử"
+      outcomes:
+        - weight: 1
+          text: "Hàng nghìn xe tăng rầm rập ở vùng biên. Bên kia lặng lẽ rút bớt quân, và những năm sau đó trôi qua yên ổn."
+          effects: { power: 3, renown: 2 }
+          world: { avert: regional_war }
+          imprint: ho_the
+          odds:
+            - { when: "skills.combat >= 50", mult: 1.5, why: "bạn hiểu chiến trường như lòng bàn tay" }
+        - weight: 1
+          bad: true
+          text: "Bên kia coi cuộc tập trận là khiêu khích và đáp trả. Căng thẳng leo thang từng ngày."
+          effects: { power: -2, heat: 3 }
+    - id: quiet
+      label: "Giữ im lặng, chờ thời"
+      outcomes:
+        - weight: 1
+          text: "Quân đội chờ lệnh. Các đồn biên phòng vẫn canh gác như thường lệ."
+          effects: {}
+
+# --- Afterwards: planned by a Shift that took hold -----------------------------------------------------------------------
+
+- id: ws_after_stoke
+  status: reviewed
+  title: "Những ngôi mộ mới"
+  text: "Mấy năm trôi qua từ tiếng súng đầu tiên nơi biên giới. Nghĩa trang quê bạn mọc thêm một dãy mộ mới; dưới lớp đất đỏ ấy có cả con của một người quen cũ."
+  when: '!in_prison'
+  planned: true
+  scene: [village, modern, altar]
+  weight: 1
+  choices:
+    - id: silent
+      label: "Giữ kín, mang bí mật theo mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn thắp nén hương rồi quay đi. Đêm ấy bạn không ngủ được, những đêm sau cũng vậy."
+          effects: { happiness: -4, health: -1 }
+    - id: confess
+      label: "Kể sự thật cho một nhà báo"
+      outcomes:
+        - weight: 1
+          text: "Bài báo làm rúng động cả nước. Thiên hạ nguyền rủa bạn, nhưng lần đầu sau nhiều năm, bạn chợp mắt được một giấc trọn vẹn."
+          effects: { power: -10, heat: 12, renown: -5, happiness: 2 }
+          office: { do: lose }
+
+- id: ws_after_ceasefire
+  status: reviewed
+  title: "Những người lính trở về"
+  text: "Một đoàn cựu binh xin gặp bạn. Họ đi từ vùng biên về, có người chống nạng, có người dắt theo con nhỏ sinh ra sau ngày ngừng bắn."
+  when: '!in_prison'
+  planned: true
+  scene: [city, modern]
+  weight: 1
+  choices:
+    - id: meet
+      label: "Ra tận cổng đón họ"
+      outcomes:
+        - weight: 1
+          text: "Một người lính già nắm tay bạn rất lâu mà không nói gì. Bức ảnh hôm ấy được treo trong nhiều ngôi nhà ở vùng biên."
+          effects: { renown: 3, happiness: 3, relations: 2 }
+    - id: busy
+      label: "Gửi thư cảm ơn, việc nước còn bận"
+      outcomes:
+        - weight: 1
+          text: "Lá thư được đọc to trước đoàn cựu binh. Họ vỗ tay lịch sự rồi lặng lẽ ra về."
+          effects: { renown: 1 }
+
+- id: ws_after_prepare
+  status: reviewed
+  title: "Chẳng có gì xảy ra"
+  text: "Đại dịch càn quét các nước láng giềng mà không bén mảng tới đây. Giờ phe đối lập chất vấn: khoản chi khổng lồ cho một cơn dịch chưa từng xảy ra, ai đứng ra chịu trách nhiệm?"
+  when: '!in_prison'
+  planned: true
+  scene: [city, modern, desk]
+  weight: 1
+  choices:
+    - id: explain
+      label: "Ra trước quốc hội giải thích từng con số"
+      outcomes:
+        - weight: 2
+          text: "Bạn đặt số người chết ở các nước láng giềng cạnh con số ở nước mình. Phiên chất vấn kết thúc trong im lặng."
+          effects: { power: 2, renown: 2 }
+          odds:
+            - { when: "skills.persuasion >= 45", mult: 1.5, why: "bạn biết cách nói cho người khác hiểu" }
+        - weight: 1
+          bad: true
+          text: "Người ta không tin vào một tai họa họ không thấy tận mắt. Uy tín của bạn hao đi không ít."
+          effects: { power: -4 }
+    - id: ignore
+      label: "Mặc kệ, kết quả đã tự nói lên tất cả"
+      outcomes:
+        - weight: 1
+          text: "Lời chỉ trích rồi cũng nguội dần. Chỉ có bạn biết mình đã tránh được điều gì."
+          effects: { happiness: 1 }
+
+- id: ws_after_automate
+  status: reviewed
+  title: "Đám đông trước cổng"
+  text: "Mấy trăm người từng làm việc cho tập đoàn của bạn đứng chật trước cổng trụ sở, tay cầm biểu ngữ. Họ đòi gặp người đã thay họ bằng máy."
+  when: '!in_prison && year >= 2026'
+  planned: true
+  scene: [city, modern]
+  weight: 1
+  choices:
+    - id: fund
+      label: "Lập quỹ đào tạo nghề mới cho họ"
+      outcomes:
+        - weight: 1
+          text: "Quỹ không đủ cho tất cả, nhưng đủ để đám đông giải tán. Vài người về sau còn quay lại cảm ơn."
+          effects: { money: -4, renown: 2, relations: 1 }
+    - id: guards
+      label: "Gọi bảo vệ dẹp đám đông"
+      outcomes:
+        - weight: 1
+          text: "Cổng trụ sở khóa chặt. Hình ảnh hôm ấy lan tràn khắp mạng xã hội, gắn kèm tên bạn."
+          effects: { renown: -3, heat: 3 }

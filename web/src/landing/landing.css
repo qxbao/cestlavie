@@ -603,3 +603,40 @@
   .hero-title::after { display: none; }
   .story-layer, .story-step, .story-seal, .story-frame, .story { transition: none; }
 }
+
+/* ---------- Imprint Book pages and the starting-Imprint inventory (deviation 73) ---------- */
+.book-pages { display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+.book-page { font-family: var(--font-pixel); color: var(--color-gold); min-width: 6rem; text-align: center; }
+.imprint-pick-open {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 2.75rem; padding: 0.5rem 0.9rem;
+  border: 1px solid rgb(201 162 76 / 0.45); border-radius: 0.75rem; background: rgb(201 162 76 / 0.06); text-align: left;
+}
+.imprint-pick-open:hover { border-color: rgb(201 162 76 / 0.8); }
+.imprint-pick-icon { width: 1.2rem; height: 1.2rem; color: var(--color-gold); flex: none; }
+.imprint-pick-label { flex: 1 1 auto; font-weight: 600; }
+.imprint-pick-count { font-size: 0.8rem; opacity: 0.7; }
+.imprint-inventory {
+  width: min(100% - 2rem, 52rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 1.25rem;
+  border: 1px solid rgb(201 162 76 / 0.5); border-radius: 18px; background: var(--color-surface); color: var(--color-fg);
+}
+.imprint-inventory::backdrop { background: rgb(10 6 4 / 0.6); backdrop-filter: blur(4px); }
+.imprint-inventory-body { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 1rem; margin-top: 1rem; min-height: 0; }
+.imprint-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem;
+  max-height: min(60dvh, 30rem); overflow-y: auto; padding: 0.15rem;
+}
+.imprint-tile {
+  display: grid; justify-items: center; align-content: start; gap: 0.35rem; width: 100%; min-height: 6.5rem; padding: 0.6rem 0.4rem;
+  border: 1px solid rgb(201 162 76 / 0.25); border-radius: 0.75rem; background: rgb(0 0 0 / 0.2); text-align: center;
+}
+.imprint-tile[data-focus] { border-color: rgb(201 162 76 / 0.8); }
+.imprint-tile[aria-selected="true"] { border-color: var(--color-gold); box-shadow: inset 0 0 0 1px var(--color-gold); background: rgb(201 162 76 / 0.12); }
+.imprint-tile-icon { width: 1.6rem; height: 1.6rem; color: var(--color-gold); }
+.imprint-tile-name { font-size: 0.85rem; font-weight: 600; line-height: 1.25; }
+.imprint-inventory-detail { border-left: 1px solid rgb(201 162 76 / 0.2); padding-left: 1rem; overflow-y: auto; max-height: min(60dvh, 30rem); }
+@media (max-width: 640px) {
+  .imprint-inventory { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+  .imprint-inventory-body { grid-template-columns: 1fr; }
+  .imprint-grid { max-height: 42dvh; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
+  .imprint-inventory-detail { border-left: none; border-top: 1px solid rgb(201 162 76 / 0.2); padding: 0.75rem 0 0; max-height: 28dvh; }
+}

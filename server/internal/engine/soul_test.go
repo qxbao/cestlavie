@@ -556,8 +556,8 @@ func TestSecondDeathForcesRebirth(t *testing.T) {
 }
 
 // A chosen Rebirth Gate offers 2–3 options with costs and may be left; taking one starts the next Life
-// inside that option's era and Territories. A better Afterlife earns more options. Imprints are capped at
-// three and fade; a fourth asks the player to drop one.
+// inside that option's era and Territories. A better Afterlife earns more options. Imprints fade one Life at a time
+// and up to five are held (ADR 0030; the drop-one choice of a sixth is in TestRefusingTheSoupCostsAnImprintEvenWhenFull).
 func TestRebirthGateAndImprints(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
@@ -598,7 +598,7 @@ func TestRebirthGateAndImprints(t *testing.T) {
 	}
 
 	// Life 2 ends: the scar fades by one Life. The Soul then earns merit in the Realm of bliss and
-	// takes the better option, which brings the Imprints to four.
+	// takes the better option, which brings the Imprints to four, all held.
 	d.until(engine.StageJudgment)
 	if got := d.s.Imprints(); len(got) != 1 || got[0].Left != 1 {
 		t.Fatalf("an Imprint fades one Life at a time, got %+v", got)
@@ -620,25 +620,8 @@ func TestRebirthGateAndImprints(t *testing.T) {
 	}
 	held := len(d.s.Imprints()) // scar and shattered, minus what faded
 	d.choose("scholar_house")   // the Realm's blessing and the option's oath arrive
-	if held+2 <= content.MaxImprints {
-		t.Fatalf("this scenario must overflow the cap (held %d)", held)
-	}
-	if d.s.Stage() != engine.StageImprint {
-		t.Fatalf("a fourth Imprint must ask which to drop, got stage %s", d.s.Stage())
-	}
-	p := d.s.Pending()
-	if len(p.Choices) != content.MaxImprints+1 || d.s.Arriving() == "" {
-		t.Fatalf("the choice lists the held Imprints and the arriving one: %+v", p.Choices)
-	}
-	d.choose(p.Choices[0].ID)
-	if got := d.s.Imprints(); len(got) > content.MaxImprints || d.s.Stage() == engine.StageImprint && d.s.Arriving() == "" {
-		t.Fatalf("never more than %d Imprints, got %+v", content.MaxImprints, got)
-	}
-	for d.s.Stage() == engine.StageImprint {
-		d.choose(d.s.Pending().Choices[0].ID)
-	}
-	if d.s.Stage() != engine.StageLife || len(d.s.Imprints()) > content.MaxImprints {
-		t.Fatalf("the Soul must be reborn holding at most three Imprints, got stage %s, %+v", d.s.Stage(), d.s.Imprints())
+	if got := d.s.Imprints(); d.s.Stage() != engine.StageLife || len(got) != held+2 || held+2 > content.MaxImprints {
+		t.Fatalf("four Imprints fit under the cap of five: stage %s, %+v", d.s.Stage(), got)
 	}
 }
 

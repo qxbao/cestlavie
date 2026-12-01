@@ -23,7 +23,7 @@ judgment:
         realm: paradise
         text: Bạn ra đi quá sớm, chưa đủ lớn để mang tội nặng. Thiên thần đón bạn lên Thiên Đàng.
       # The heaviest sinners first: the ninth circle is the deepest (Inferno XXXII–XXXIV).
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9 && devotion < 30"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 9 && devotion < 30"
         realm: circle_9
         text: Bạn phản bội quá nhiều người mà chưa một lần quay đầu. Bạn bị đày xuống đáy vực, nơi băng phủ trắng mặt hồ lặng lẽ.
       - when: "deeds.violence >= 4 && deeds.violence >= deeds.fraud && devotion < 30"
@@ -43,10 +43,10 @@ judgment:
       - when: "deeds.infidelity >= 1 && devotion < 30"
         realm: circle_2
         text: Bạn đã giữ một mối tình vụng trộm và chưa từng xưng ra. Một cơn lốc cuốn bạn đi giữa những linh hồn từng để đam mê dẫn lối.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 3 && devotion < 30"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 3 && devotion < 30"
         realm: circle_5
         text: Bạn mang theo những điều chưa xưng ra. Cơn giận cùng nỗi hối tiếc đẩy bạn về đầm nước đen Styx.
-      - when: "devotion < 15 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 1"
+      - when: "devotion < 15 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 1"
         realm: circle_6
         text: Bạn từng quay lưng với đức tin và chẳng mấy khi ngoái lại. Bạn tỉnh dậy giữa những nấm mộ bật nắp.
       # Assisted dying (ADR 0013 decision 10): the Catholic Church teaches that ending a life is gravely wrong
@@ -55,7 +55,7 @@ judgment:
       - when: "deeds.assisted_dying >= 1"
         realm: purgatory
         text: Bạn đã chọn giờ ra đi giữa cơn đau. Giáo hội coi đó là một vết nặng, nhưng cũng biết nỗi sợ và đớn đau làm nhẹ đi lỗi ấy. Bạn bước vào Luyện Ngục để được thanh tẩy, không phải để chịu phạt.
-      - when: "devotion >= 75 && deeds.charity + deeds.devotion + deeds.service >= 4 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud <= 1"
+      - when: "devotion >= 75 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 4 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe <= 1"
         realm: paradise
         text: Đời bạn làm nhiều việc lành, trước lúc nhắm mắt cũng kịp xưng tội. Cửa Thiên Đàng rộng mở đón bạn.
       - realm: purgatory
@@ -71,10 +71,10 @@ judgment:
       - when: "age < 14"
         realm: paradise
         text: Bạn ra đi quá sớm, chưa đủ lớn để mang tội nặng. Thiên thần đón bạn thẳng lên Thiên Đàng, không phải qua trạm nào.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 8 && devotion < 40"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 8 && devotion < 40"
         realm: circle_9
         text: Bạn bay lên giữa không trung; ở mỗi trạm, ma quỷ đã chực sẵn với cuộn giấy dài. Chúng kể tội từng điều một không để thiên thần kịp chen lời, rồi ở trạm cuối kéo bạn xuống đáy vực băng giá.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 4 && devotion < 40"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 4 && devotion < 40"
         realm: circle_5
         text: Bạn bay lên giữa không trung; qua mỗi trạm, ma quỷ lại đòi một món nợ cũ. Không trả nổi ở những trạm cuối, bạn bị cơn giận kéo về đầm nước đen Styx.
       # Assisted dying (ADR 0013 decision 10): the Orthodox Church holds that life is a gift not ours to end, and still
@@ -82,7 +82,7 @@ judgment:
       - when: "deeds.assisted_dying >= 1"
         realm: toll_houses
         text: Bạn bay lên giữa không trung và đến trạm giữ lỗi của người đã chọn giờ ra đi. Ma quỷ đòi nợ, nhưng thiên thần nhắc đến nỗi đau của bạn. Lời cầu nguyện của người còn sống giúp bạn đi tiếp qua những trạm còn lại.
-      - when: "devotion >= 75 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud <= 1"
+      - when: "devotion >= 75 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe <= 1"
         realm: paradise
         text: Bạn bay lên giữa không trung; qua từng trạm, ma quỷ lục tìm mà chẳng thấy lỗi nào đáng kể. Thiên thần chỉ gật đầu, đưa bạn thẳng vào Thiên Đàng.
       - realm: toll_houses
@@ -102,7 +102,7 @@ judgment:
       - when: "devotion >= 50"
         realm: paradise
         text: Đức tin đã cứu chuộc bạn, dù đời vẫn còn vết nhơ. Bạn bước thẳng vào Thiên Đàng, chẳng phải qua chốn nào khác.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 9"
         realm: circle_9
         text: Bạn không có đức tin để nương tựa, lại phản bội quá nhiều người. Bạn bị đày xuống đáy vực băng giá.
       - when: "deeds.violence >= 4 && deeds.violence >= deeds.fraud"
@@ -120,7 +120,7 @@ judgment:
       - when: "deeds.infidelity >= 1"
         realm: circle_2
         text: Bạn không có đức tin để nương tựa; mối tình vụng trộm năm xưa chưa từng được nói ra. Một cơn lốc cuốn bạn đi giữa những linh hồn từng để đam mê dẫn lối.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 3"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 3"
         realm: circle_5
         text: Bạn không có đức tin để nương tựa; cơn giận cùng nỗi hối tiếc kéo bạn về đầm nước đen Styx.
       # The first circle is the threshold of Hell (Inferno IV), for the good who lived without faith: no torment, only
@@ -144,7 +144,7 @@ judgment:
       - when: "deeds.assisted_dying >= 1 && devotion >= 20"
         realm: barzakh
         text: Bạn đã chọn giờ ra đi dù mạng sống là điều được gửi gắm. Hai thiên thần hỏi bạn về những điều bạn từng tin; bạn lặng lẽ nằm chờ ở vùng mờ giữa hai thế giới, mong được thương xót.
-      - when: "devotion >= 80 && deeds.charity + deeds.devotion + deeds.service >= 3"
+      - when: "devotion >= 80 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 3"
         realm: jannah
         text: Bạn sống ngay thẳng, luôn nhớ tới người nghèo. Cổng khu vườn mở ra; hai thiên thần cất lời chào ôn hòa.
       - when: "devotion < 20"
@@ -165,7 +165,7 @@ judgment:
       - when: "deeds.violence >= 1"
         realm: valhalla
         text: Bạn sống bằng gươm giáo, chưa từng lùi bước. Một Valkyrie cưỡi ngựa tới bên gọi tên, rồi đưa bạn lên đại sảnh của Odin.
-      - when: "devotion >= 70 && deeds.charity + deeds.devotion + deeds.service >= 4"
+      - when: "devotion >= 50 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 3"
         realm: valhalla
         text: Bạn giữ trọn lời thề, hào phóng với dân làng. Các Valkyrie nhìn xuống, thấy bạn xứng đáng ngồi trong đại sảnh.
       - realm: hel

@@ -9,11 +9,10 @@ import (
 	"testing"
 
 	"cestlavie/server/balance"
-	"cestlavie/server/content"
 )
 
 func TestPhase6fPursuitBalance(t *testing.T) {
-	c, err := content.Load(os.DirFS("../../content"))
+	c, err := balance.Load(os.DirFS("../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}

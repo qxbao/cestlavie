@@ -1,6 +1,7 @@
 # Project-authored percentages of all deaths. See docs/data-sources.md for the
 # historical references and method. Omitted causes have zero baseline weight.
 profiles:
+  modern_indonesia: {cholera: 0.1, tuberculosis: 5, infection: 13, homicide: 0.3, road_accident: 2, other_accident: 3, lung_cancer: 2.6, cancer: 8, cardiovascular: 33, liver_disease: 3, other: 30}
   early_europe: {cholera: 5, tuberculosis: 16, infection: 34, homicide: 1, other_accident: 5, lung_cancer: 0.5, cancer: 2, cardiovascular: 9, liver_disease: 1.5, other: 26}
   early_usa: {cholera: 4, tuberculosis: 15, infection: 32, homicide: 2, other_accident: 6, lung_cancer: 0.5, cancer: 3, cardiovascular: 11, liver_disease: 1.5, other: 25}
   early_asia: {cholera: 9, tuberculosis: 13, infection: 38, famine: 3, homicide: 1, other_accident: 3, lung_cancer: 0.3, cancer: 2, cardiovascular: 6, liver_disease: 1.7, overdose: 0.2, other: 22.8}
@@ -26,6 +27,7 @@ profiles:
 # Each baseline holds until the next change. The latest profile also serves as
 # the baseline through 2075. Future distributions are estimates.
 timelines:
+  indonesia: {1850: early_asia, 1900: transition_asia, 1945: postwar_asia, 1980: late_asia, 2000: modern_indonesia}
   korea_north: {1850: early_asia, 1900: transition_asia, 1955: postwar_asia, 1980: late_asia}
   korea_south: {1850: early_asia, 1900: transition_asia, 1955: postwar_asia, 1975: late_asia, 2000: modern_korea_south}
   uk:      {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_uk}
@@ -41,6 +43,12 @@ timelines:
 # Shocks reserve a share of deaths during inclusive windows. Remaining deaths
 # follow the baseline proportions. The Territory-only rows refine Vietnam.
 shocks:
+  indonesia:
+    - {from: 1942, to: 1943, shares: {battle: 2, war: 4, famine: 4}}
+    - {from: 1944, to: 1945, shares: {war: 9, famine: 12}}
+    - {from: 1946, to: 1949, shares: {battle: 3, war: 6}}
+    - {from: 1965, to: 1966, shares: {homicide: 6}}
+    - {from: 2004, to: 2004, shares: {other_accident: 9}}
   korea:
     - {from: 1950, to: 1951, shares: {battle: 11, war: 20}}
     - {from: 1952, to: 1953, shares: {battle: 7, war: 11}}
@@ -106,6 +114,7 @@ shocks:
 # Rounded estimates of maternal deaths per 100,000 live births. Interpolate
 # between anchors and hold the last value through the end of the timeline.
 maternal_per_100000_births:
+  indonesia: {1850: 1050, 1900: 950, 1950: 720, 1980: 430, 2000: 311, 2010: 242, 2023: 140}
   korea_north: {1850: 850, 1900: 700, 1950: 570, 1970: 140, 1995: 160, 2000: 120, 2023: 56}
   korea_south: {1850: 850, 1900: 700, 1950: 520, 1970: 95, 2000: 18, 2023: 8}
   uk:      {1850: 600, 1900: 450, 1950: 90, 2000: 12, 2023: 10}

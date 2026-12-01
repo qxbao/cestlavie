@@ -35,7 +35,7 @@ export const vi = {
     untagged: "Khung cảnh hiện ra trước mắt bạn.",
     settings: {
       village: "làng quê", city: "thành phố", stilt_house: "nhà sàn",
-      western_street: "phố phương Tây", korean_town: "phố trên bán đảo Triều Tiên", market: "chợ", nordic_harbor: "bến cảng Bắc Âu",
+      western_street: "phố phương Tây", korean_town: "phố trên bán đảo Triều Tiên", indonesian_town: "phố Indonesia", market: "chợ", nordic_harbor: "bến cảng Bắc Âu",
     },
     eras: { old: "thời xưa", modern: "thời hiện đại" },
     times: { day: "ban ngày", night: "ban đêm" },
@@ -106,7 +106,7 @@ export const vi = {
     restarting: "Máy chủ đang khởi động lại. Bạn chờ vài giây rồi thử lại.",
     server: "Máy chủ gặp lỗi khi xử lý. Bạn thử lại, nếu vẫn lỗi thì tải lại trang.",
     stale: "Linh hồn này vừa đổi ở một nơi khác (một tab khác chẳng hạn). Tải lại trang để chơi tiếp.",
-    closed: "Linh hồn này không đi tiếp theo cách đó được nữa. Bạn quay lại danh sách Linh hồn để xem.",
+    closed: "Linh hồn này không đi tiếp theo cách đó được nữa. Bạn về trang chủ để xem danh sách Linh hồn.",
     notFound: "Không tìm thấy Linh hồn này. Có thể nó đã bị xóa.",
     signedOut: "Phiên đăng nhập đã hết hạn. Tải lại trang để vào lại.",
   },
@@ -395,6 +395,10 @@ export const vi = {
     owns: "Cơ sở làm ăn",
     retired: "Đã nghỉ hưu",
     retiredFrom: (job: string) => `${job} (đã nghỉ hưu)`,
+    // Social insurance (ADR 0034).
+    insured: "Bảo hiểm xã hội",
+    insuredYears: (n: number) => `đã đóng ${n} năm`,
+    uninsured: "nghề này không được đóng",
     offers: "Lời mời làm việc",
     search: "Tìm việc",
     searched: "Đã đi tìm năm nay",
@@ -419,6 +423,16 @@ export const vi = {
     // The Imprint detail and the Imprint Book (ADR 0022).
     imprintFrom: (realm: string, life: number) => `Nhận ở ${realm}, sau Kiếp thứ ${life}`,
     imprintAtStart: "Mang theo từ khi Linh hồn ra đời",
+    imprintEarned: (life: number) => `Khắc trong Kiếp thứ ${life}`,
+    imprintPending: "Theo bạn từ kiếp sau",
+    // Imprint notices (ADR 0030): the toast of an Imprint or a Hidden line met for the first time.
+    notice: {
+      imprint: "Dấu ấn mới",
+      line: "Tuyến ẩn mở ra",
+      held: "Đã ghi vào Sổ dấu ấn",
+      pending: "Sẽ theo bạn từ kiếp sau",
+      lineOf: (imprint: string) => `Do Dấu ấn ${imprint} mở ra`,
+    },
     imprintLasts: (n: number) => `Kéo dài ${n} kiếp`,
     imprintEffect: {
       atBirth: (name: string, delta: string) => `${name} ${delta} lúc sinh`,
@@ -435,17 +449,34 @@ export const vi = {
       pursuitCards: (name: string) => `Chuyện của hướng đi ${name}`,
       sceneCards: { rifle: "Chuyện binh đao", village: "Chuyện làng quê", desk: "Chuyện sách vở", famine: "Chuyện đói kém" } as Record<string, string>,
       gateOption: (label: string) => `Mở lựa chọn ở Cửa luân hồi: ${label}`,
+      income: (pct: number) => pct > 0 ? `Thu nhập cao hơn ${pct}%` : `Thu nhập thấp hơn ${-pct}%`,
+      yearly: (stat: string, delta: string) => `${stat} ${delta} mỗi năm`,
     },
     book: {
       title: "Sổ dấu ấn",
-      hint: "Dấu ấn từng nhận có mô tả đầy đủ. Với Dấu ấn chưa nhận, sổ chỉ hiện gợi ý.",
+      hint: "Mở khóa dấu ấn để xem thông tin chi tiết",
       unmet: "Chưa nhận",
       howTo: "Cách nhận",
       noEffects: "Không thêm tác động nào ngoài lời kể.",
+      lines: "Tuyến ẩn",
+      lineHidden: "???",
+      lineLife: "trong đời",
+      lineAfterlife: "ở cõi sau",
+      pages: "Các trang của Sổ dấu ấn",
+      prev: "Trang trước",
+      next: "Trang sau",
+      page: (n: number, total: number) => `Trang ${n}/${total}`,
       error: "Chưa tải được Sổ dấu ấn.",
     },
     startImprint: "Dấu ấn khởi đầu",
     noStartImprint: "Không mang theo",
+    // The starting-Imprint inventory of Tùy chọn.
+    picker: {
+      title: "Chọn Dấu ấn khởi đầu",
+      close: "Đóng",
+      count: (n: number) => `${n} Dấu ấn`,
+      none: "Linh hồn mới bắt đầu mà không mang Dấu ấn nào.",
+    },
     drop: "Buông bỏ",
     toJudgment: "Vào Phán xét",
     judgmentRealm: "Cõi giới",
@@ -468,6 +499,8 @@ export const vi = {
     crossingScene: "Cảnh dương gian",
     crossingYear: "Năm",
     kinds: { positive: "Tốt", negative: "Xấu", mixed: "Lẫn lộn" },
+    // How hard an Imprint is to get (ADR 0033): the harder, the stronger.
+    rarities: { common: "Thường gặp", rare: "Hiếm", legendary: "Huyền thoại" },
   },
   cycle: {
     soul: "Linh hồn",
@@ -479,7 +512,7 @@ export const vi = {
     status: { running: "Đang tiếp diễn", dissolved: "Đã tan biến", abided: "Đã an trú" },
     kalpa: "Đại kiếp",
     newSoul: "Bắt đầu Linh hồn mới",
-    toList: "Về danh sách Linh hồn",
+    toList: "Về trang chủ",
   },
   // "Xem lại ngã rẽ" (death/TurningPoints.tsx): a branch is a new Soul replayed from one answer of this Life.
   turning: {
@@ -501,7 +534,7 @@ export const vi = {
     line: (n: number, place: string, decade: number, median: number, realms: string[]) =>
       `Người chơi khác có ${n} Kiếp sinh ở ${place} những năm ${decade}: tuổi thọ giữa ${median}` +
       (realms.length ? `, phần đông về ${realms.join(", ")}.` : "."),
-    counted: "Tính Linh hồn của tôi vào thống kê đồng lứa",
+    counted: "Góp vào thống kê đồng lứa",
   },
   // The Karma Ledger (play/panels.tsx KarmaList, ADR 0028). Never says when a debt comes due.
   karma: {
@@ -539,6 +572,8 @@ export const vi = {
     kalpa: "Đại kiếp",
     worldLine: "Thế tuyến đã sống qua",
     noScenarios: "không có biến cố lớn nào",
+    worldShifts: "Thế tuyến đã xoay",
+    shiftKinds: { avert: "đã ngăn ở", end: "đã chấm dứt ở", provoke: "đã kéo đến", begin: "đã kéo đến" },
     closed: "Khép lại",
     endings: { reborn: "Tái sinh", dissolved: "Tan biến", abiding: "An trú", kalpa: "Vượt đại kiếp" },
     back: "Quay lại",

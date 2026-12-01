@@ -41,8 +41,10 @@ const (
 type HeldImprint struct {
 	ID   string `json:"id"`
 	Left int    `json:"left"`
-	From string `json:"from,omitempty"` // the Realm it was gained in ("" when the Soul started with it)
-	Life int    `json:"life,omitempty"` // the Life whose Afterlife gave it (0 when the Soul started with it)
+	From string `json:"from,omitempty"` // the Realm it was gained in ("" when the Soul started with it or a Life earned it)
+	Life int    `json:"life,omitempty"` // the Life whose Afterlife gave it, or that earned it (0 when the Soul started with it)
+	// Earned marks an Imprint a Life earned while alive (ADR 0030).
+	Earned bool `json:"earned,omitempty"`
 }
 
 // GateOption is a rebirth option as the player sees it.
@@ -78,6 +80,7 @@ type Soul struct {
 	grng          *rand.Rand          // the draws of the open Gate: forced option, then year and Territory
 	rebirth       *content.GateOption // the option taken, until the next Life starts
 	incoming      []string            // Imprints waiting to be taken
+	waiting       []string            // Imprints a Life earned that found no room: they come with the next Gate's (ADR 0030)
 	forced        string              // the second-death Imprint waiting: it cannot be refused
 	from          string              // where the waiting Imprints come from (the Realm's name)
 	kin           []Kin               // the player's other Souls, as recorded input (see KinAction)
@@ -730,19 +733,45 @@ func (s *Soul) endLife() {
 	}
 	s.imprints = kept
 	l := s.life
+	s.takeEarned(l.earnedAtEnd())
 	if s.cardsSeen == nil {
 		s.cardsSeen = map[string]bool{}
 	}
 	l.markSeen(s.cardsSeen)
-	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause, l.factEnv())
+	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause, l.factEnv(),
+		l.hasAlive(content.RoleSpouse) || l.hasAlive(content.RoleChild))
 	s.stage = StageJudgment
 	faith, _, _ := strings.Cut(s.verdict.Faith, ":")
 	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Origin().Territory, Faith: faith, Age: l.Age(),
 		Realm: s.verdict.Realm, Realms: []string{}, Kalpa: s.kalpa, Scenarios: l.Scenarios()}
+	for _, sh := range l.Shifts() {
+		if sh.Life == l.lifeNo {
+			rec.Shifts = append(rec.Shifts, sh)
+		}
+	}
 	if lg := l.Legacy(); lg != nil {
 		rec.Legacy = *lg
 	}
 	s.records = append(s.records, rec)
+}
+
+// takeEarned holds the Imprints the ended Life earned (ADR 0030): one already held is renewed, one that finds no room
+// waits for the next Gate and its drop-one choice.
+func (s *Soul) takeEarned(ids []string) {
+	for _, id := range ids {
+		im := s.c.Afterlife.Imprint(id)
+		switch i := slices.IndexFunc(s.imprints, func(h HeldImprint) bool { return h.ID == id }); {
+		case i >= 0:
+			s.imprints[i].Left = im.Lives
+		case len(s.imprints) < content.MaxImprints:
+			s.imprints = append(s.imprints, HeldImprint{ID: id, Left: im.Lives, Life: s.lives, Earned: true})
+			if im.WipeMemory {
+				s.memory = 0
+			}
+		default:
+			s.waiting = append(s.waiting, id)
+		}
+	}
 }
 
 func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
@@ -881,11 +910,12 @@ func (s *Soul) takeGateOption(opt content.GateOption) []Entry {
 			s.incoming = append(s.incoming, s.forced)
 		}
 	}
-	for _, im := range append([]string{s.after.realm.Imprint, opt.Imprint}, s.after.bought...) {
-		if im != "" {
+	for _, im := range append(append(append([]string{s.after.realm.Imprint, opt.Imprint}, s.after.bought...), s.after.earned...), s.waiting...) {
+		if im != "" && !slices.Contains(s.incoming, im) {
 			s.incoming = append(s.incoming, im)
 		}
 	}
+	s.waiting = nil
 	forced := s.gate.Forced
 	s.gate = nil
 	entry := []Entry{{EventID: "gate", Title: opt.Label, Text: opt.CostText}}
@@ -993,6 +1023,9 @@ func (s *Soul) reborn() {
 		}
 	}
 	imprintMods(s.c, s.imprints, &m)
+	if opt.ID != content.LineageGateID || s.heir == nil {
+		m.family.IncomeFifth = opt.IncomeFifth
+	}
 	m.Money += opt.Start.Money
 	for k, v := range opt.Start.Stats {
 		m.Stats[k] += v
@@ -1001,6 +1034,7 @@ func (s *Soul) reborn() {
 		m.Skills[k] += v
 	}
 	m.Standing, m.Temperament, m.Gifts = opt.Standing, opt.Temperament, opt.Gifts
+	m.Residence = opt.Residence
 	m.Memory, m.Familiar = s.memory, len(s.kin)
 	m.Kalpa, m.WorldSeed = s.kalpa, s.seed
 	if s.after != nil {
@@ -1013,6 +1047,9 @@ func (s *Soul) reborn() {
 	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
 	m.Gentle = s.gentle
 	m.Karma, m.LifeNo = carriedKarma(s.c, s.life.karma, s.lives+1), s.lives+1
+	if s.life.kalpa == s.kalpa { // a Kalpa crossing draws a new World Line: the Shifts stay behind
+		m.Shifts = s.life.Shifts()
+	}
 
 	l, err := StartWith(s.c, LifeSeed(s.seed, s.lives+1), b, m)
 	if err != nil { // the content linter guarantees a valid era and Territories
@@ -1052,6 +1089,10 @@ func (s *Soul) leaveEnd(id string) ([]Entry, error) {
 		s.grng = newRand(mix(s.seed, s.lives-1, 3))
 		s.rebirth = &content.GateOption{ID: kalpaRebirth, Years: [2]int{s.c.World.From, s.c.World.From}}
 		s.incoming, s.forced, s.from = []string{e.Imprint}, "", e.Title
+		if s.after != nil && !s.life.endFired { // the End met in an Afterlife: its quests' rewards come along
+			s.incoming = append(s.incoming, s.after.earned...)
+		}
+		s.incoming, s.waiting = append(s.incoming, s.waiting...), nil
 		if s.absorbImprints() {
 			s.stage = StageKalpa // the scene of the new Kalpa; the Life starts when it is answered
 		}

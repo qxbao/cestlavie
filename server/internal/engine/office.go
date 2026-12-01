@@ -121,7 +121,7 @@ func (l *Life) officeTargets(year int) []officeTarget {
 	if row == nil || l.officeLocked(row) {
 		return nil
 	}
-	if l.partyBarred(year) {
+	if l.partyBarred(year) || l.foreignBarred() {
 		return nil
 	}
 	// An Office the Life is already too old to hold is never offered (2026-11-30 playtest: a 76-year-old paid for a
@@ -143,8 +143,11 @@ func (l *Life) officeTargets(year int) []officeTarget {
 	for _, c := range row.Crossings {
 		ft, fi := row.Find(c.From)
 		tt, ti := row.Find(c.To)
-		if ft == o.track && o.rank >= fi && !(tt == o.track && o.rank >= ti) && years >= row.Track(tt)[ti].MinYears {
-			out = append(out, officeTarget{track: tt, rank: ti, dark: o.dark})
+		t := officeTarget{track: tt, rank: ti, dark: o.dark}
+		// A crossing to the rank the ladder already leads to is offered once (2026-12-01 playtest: "Ủy viên Bộ Chính
+		// trị" was listed twice for a minister).
+		if ft == o.track && o.rank >= fi && !(tt == o.track && o.rank >= ti) && years >= row.Track(tt)[ti].MinYears && !slices.Contains(out, t) {
+			out = append(out, t)
 		}
 	}
 	return young(out)
@@ -202,7 +205,10 @@ func (l *Life) officeOptions(env content.Env) []SpendOption {
 			ID: t.track + "." + off.ID, ChoiceID: investmentAction(env.Year, "office", t.track+"."+off.ID), Kind: "office",
 			Title: verb.Title + ": " + off.Title, Price: price, Dark: t.dark, Risk: risk,
 			Affordable: !taken && l.money.Savings >= price, Taken: taken,
-			Hint:  fmt.Sprintf(book.Rules.Lines.Chance, book.Label(l.officeOdds(env, t))),
+			// The retirement age of the post is told up front (2026-12-01 playtest: a Politburo member reached at 74
+			// was sent home at 75, a year short of the two the top post asks, and never knew it was a race).
+			Hint: fmt.Sprintf(book.Rules.Lines.Chance, book.Label(l.officeOdds(env, t))) +
+				fmt.Sprintf(" Chức này giữ được đến %d tuổi.", book.RetireAge(row, off)),
 			Group: book.Rules.Group.ID, GroupTitle: book.Rules.Group.Title, GroupText: book.Rules.Group.Text, Variant: off.Title,
 		}
 		if !taken && price > l.money.Savings {
@@ -220,6 +226,17 @@ func (l *Life) officeOptions(env content.Env) []SpendOption {
 func (l *Life) partyBarred(year int) bool {
 	p := l.c.Offices.Rules.Party
 	return p.Fact != "" && slices.Contains(p.Polities, l.terr.PolityAt(year).ID) && l.facts[p.Fact] == ""
+}
+
+// foreignBarred reports whether the Life lives outside its Country of birth without the citizenship there (a move
+// between the Territories of one Country, such as North to South Vietnam in 1954, bars nothing).
+func (l *Life) foreignBarred() bool {
+	c := l.c.Offices.Rules.Citizen
+	if c.Fact == "" || l.terr.ID == l.origin.Territory || l.facts[c.Fact] == c.Value {
+		return false
+	}
+	home := l.c.World.Territory(l.origin.Territory)
+	return home == nil || home.Country != l.terr.Country
 }
 
 // officeRequirements are the rows that say what is still missing before a bid opens: the top rank of a gate
@@ -246,14 +263,42 @@ func (l *Life) officeRequirements(env content.Env) []SpendOption {
 	if l.partyBarred(env.Year) && env.Age < book.RetireAge(row, nil) {
 		out = append(out, row2("party", book.Rules.Party.Text))
 	}
+	if l.foreignBarred() && env.Age < book.RetireAge(row, nil) {
+		out = append(out, row2("citizen", book.Rules.Citizen.Text))
+	}
 	if o := &l.office; o.held() {
+		// The next rung and every crossing from the post (2026-12-01 playtest: a Politburo member was told only of
+		// the Prime Minister's post, not of the way to General Secretary).
 		ladder := row.Track(o.track)
-		if o.rank+1 >= len(ladder) {
-			return out
+		var next []officeTarget
+		if o.rank+1 < len(ladder) {
+			next = append(next, officeTarget{track: o.track, rank: o.rank + 1})
 		}
-		next := ladder[o.rank+1]
-		if left := next.MinYears - (env.Year - o.since + 1); left > 0 {
-			out = append(out, row2(o.track, fmt.Sprintf("Muốn lên %s, bạn cần giữ chức hiện nay thêm %d năm.", next.Title, left)))
+		for _, c := range row.Crossings {
+			ft, fi := row.Find(c.From)
+			tt, ti := row.Find(c.To)
+			if t := (officeTarget{track: tt, rank: ti}); ft == o.track && o.rank >= fi && !(tt == o.track && o.rank >= ti) && !slices.Contains(next, t) {
+				next = append(next, t)
+			}
+		}
+		retire := book.RetireAge(row, o.office())
+		for _, t := range next {
+			off := row.Track(t.track)[t.rank]
+			left := off.MinYears - (env.Year - o.since + 1)
+			if left <= 0 {
+				continue
+			}
+			hint := fmt.Sprintf("Muốn lên %s, bạn cần giữ chức hiện nay thêm %d năm.", off.Title, left)
+			if env.Age+left >= retire {
+				hint += fmt.Sprintf(" Nhưng chức hiện nay chỉ giữ được đến %d tuổi, nên bạn sẽ không kịp.", retire)
+			} else {
+				hint += fmt.Sprintf(" Chức hiện nay giữ được đến %d tuổi.", retire)
+			}
+			id := o.track // the ladder's own next rung keeps the track's id
+			if t.track != o.track || t.rank != o.rank+1 {
+				id = t.track + "." + off.ID
+			}
+			out = append(out, row2(id, hint))
 		}
 		return out
 	}
@@ -414,6 +459,11 @@ func (l *Life) advanceOffice() []Entry {
 		l.leaveOffice(lines.Lost, &e)
 	case l.work.retired || l.Age() >= l.c.Offices.RetireAge(o.row, o.office()):
 		l.leaveOffice(lines.Retired, &e)
+		// The line says the holder retires: the trade under the Office ends too (2026-12-01 playtest: a Politburo
+		// member sent home at 75 worked on to 95, past every retirement card's window).
+		if l.work.job != nil {
+			l.hookRetire(content.RetireFull, &e)
+		}
 	}
 	if !o.held() {
 		return []Entry{e}

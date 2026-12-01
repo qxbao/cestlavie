@@ -3,6 +3,7 @@ package content
 import (
 	"errors"
 	"fmt"
+	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -14,11 +15,40 @@ import (
 // Afterlife limits fixed by the design (Afterlife; Cycle & meta).
 const (
 	StatMemory      = "memory" // the shared past-life memory stat, present in every Cosmology
-	MaxImprints     = 3        // a Soul holds at most this many Imprints
+	MaxImprints     = 5        // a Soul holds at most this many Imprints (ADR 0030; 3 before)
 	MaxImprintLives = 3        // an Imprint lasts 1–3 Lives
 	MinGateOptions  = 2        // a chosen Rebirth Gate offers 2–3 options
 	MaxGateOptions  = 3
 )
+
+// The rarities of an Imprint (ADR 0033), easiest first: the harder an Imprint is to get, the stronger it may be.
+const (
+	RarityCommon    = "common"
+	RarityRare      = "rare"
+	RarityLegendary = "legendary"
+)
+
+// ImprintRarities lists the rarities, easiest first.
+var ImprintRarities = []string{RarityCommon, RarityRare, RarityLegendary}
+
+// ImprintCap is the most an Imprint of a rarity may do, each as an absolute value: Skill growth per Skill, Heat,
+// mortality and income in percent; Yearly the sum of its yearly stat points; Start each birth stat; Skills each
+// birth Skill; Money the birth money; Weights each card weight; Lives how many Lives it lasts.
+type ImprintCap struct {
+	Growth, Heat, Mortality, Income, Yearly, Start, Skills, Weights, Lives int
+	Money                                                                  float64
+}
+
+// ImprintCaps are the effect budgets of each rarity (decided with the user 2026-12-01): a common Imprint passes
+// lightly, a legendary one may reshape a Life.
+var ImprintCaps = map[string]ImprintCap{
+	RarityCommon:    {Growth: 25, Heat: 25, Mortality: 10, Income: 10, Yearly: 0, Start: 8, Skills: 5, Weights: 60, Lives: 1, Money: 0.5},
+	RarityRare:      {Growth: 60, Heat: 50, Mortality: 25, Income: 30, Yearly: 1, Start: 15, Skills: 10, Weights: 150, Lives: 2, Money: 1},
+	RarityLegendary: {Growth: 150, Heat: 100, Mortality: 50, Income: 80, Yearly: 3, Start: 40, Skills: 20, Weights: 300, Lives: 3, Money: 3},
+}
+
+// SummitKeys are the fixed keys of the `summit` map (ADR 0033); an Occupation id is the other kind of key.
+var SummitKeys = []string{TrackPolitics, TrackArmy, WayCoup, "billion"}
 
 // ImprintKinds are the moods of an Imprint: some are negative and some mixed.
 var ImprintKinds = []string{"positive", "negative", "mixed"}
@@ -112,6 +142,9 @@ type JudgmentEnv struct {
 	// Facts are the ended Life's facts as cards read them (`facts.wrongly_convicted`): a court's wrong verdict can
 	// send the dead to the City of the Wrongly Dead. Empty for a Judgment outside a Life (Judge).
 	Facts map[string]any `expr:"facts"`
+	// Remembered: a spouse or child of the ended Life still lives to keep its altar (false outside a Life), so a
+	// verdict does not say "no one keeps an altar for you" to a Soul with heirs (2026-12-01 playtest).
+	Remembered bool `expr:"remembered"`
 	// Realm is the Realm Judgment chose; only Role entry conditions see it.
 	Realm string `expr:"realm"`
 }
@@ -280,6 +313,9 @@ type GateOption struct {
 	// Start (Life stat deltas) and Imprint are the cost the next Life carries.
 	Start   Effects `yaml:"start"`
 	Imprint string  `yaml:"imprint"`
+	// IncomeFifth (1–5, 0 = drawn) is the income fifth the family is born in, so an option that names a poor or a
+	// rich house keeps its word (2026-12-01 playtest: "a poor village" was born into a well-off family).
+	IncomeFifth int `yaml:"income_fifth"`
 	// Grade is the lowest Afterlife Record grade the option is offered to (low when empty).
 	Grade string `yaml:"grade"`
 	// The start of the next Life (ADR 0022): its Birth Standing (where the Territory-year has it), Temperament, Gifts
@@ -288,6 +324,9 @@ type GateOption struct {
 	Temperament string         `yaml:"temperament"`
 	Gifts       []string       `yaml:"gifts"`
 	Skills      map[string]int `yaml:"skills"`
+	// Residence, if set ("rural" or "urban"), is where in the Territory the next Life is born: "a village with an
+	// old temple" is not a city (playtest 2026-12-01).
+	Residence string `yaml:"residence"`
 
 	program *vm.Program
 }
@@ -302,6 +341,9 @@ type Realm struct {
 	Gate      []GateOption   `yaml:"gate_options"`
 	// Imprint (optional) is the mark the Realm leaves on a Soul that is reborn from it.
 	Imprint string `yaml:"imprint"`
+	// Sustained (optional): the Realm feeds its Souls, so a Soul with no one left to make offerings does not starve
+	// there (2026-12-01 playtest: a monk in the Pure Land was told the soul "began to wither" in year one).
+	Sustained bool `yaml:"sustained"`
 	// Depth (optional) is the level of the Realm in its Cosmology, e.g. 1–18 of the hell levels; 0 = not layered.
 	Depth int `yaml:"depth"`
 	// Moves are the Sentences and Offers that take the Soul to other Realms of the Cosmology, checked every year.
@@ -315,12 +357,15 @@ type Realm struct {
 
 // Imprint is what an Afterlife leaves on a Soul: it lasts Lives Lives, then fades.
 type Imprint struct {
-	ID    string  `yaml:"id"`
-	Name  string  `yaml:"name"`
-	Text  string  `yaml:"text"`
-	Kind  string  `yaml:"kind"`
-	Lives int     `yaml:"lives"`
-	Start Effects `yaml:"start"` // Life effects at birth
+	ID   string `yaml:"id"`
+	Name string `yaml:"name"`
+	Text string `yaml:"text"`
+	Kind string `yaml:"kind"`
+	// Rarity (common, rare or legendary) is how hard the Imprint is to get; it caps how strong its effects may be
+	// (ImprintCaps, ADR 0033).
+	Rarity string  `yaml:"rarity"`
+	Lives  int     `yaml:"lives"`
+	Start  Effects `yaml:"start"` // Life effects at birth
 	// Skills are Skill deltas at birth.
 	Skills map[string]int `yaml:"skills"`
 	// WipeMemory empties the shared past-life memory stat when the Imprint is gained.
@@ -341,6 +386,45 @@ type Imprint struct {
 	CardWeights map[string]int `yaml:"card_weights"`
 	// GateOptions are Rebirth Gate options the Imprint opens at any Gate while the Soul holds it.
 	GateOptions []GateOption `yaml:"gate_options"`
+	// Income adds percent to the Life's own yearly income; Yearly adds stat points every year of the Life (ADR 0030).
+	Income int            `yaml:"income"`
+	Yearly map[string]int `yaml:"yearly"`
+	// Earn (optional) is a condition read on the Life's env when it ends (with death_age and death_cause filled, as in
+	// the Afterlife): a Life it holds for earns the Imprint, which
+	// acts from the next Life on (ADR 0030). A Life card may also earn it with the outcome hook `imprint: <id>`.
+	Earn string `yaml:"earn"`
+	// Lines are the Hidden lines the Imprint opens in a Life (chains of Life cards); Quests its Afterlife quest lines,
+	// offered to a Soul that holds it (ADR 0030).
+	Lines  []ImprintLine `yaml:"lines"`
+	Quests []Quest       `yaml:"quests"`
+
+	earn *vm.Program
+}
+
+// ImprintLine is a Hidden line of a Life: Cards are the ids of its Life cards, first to last. It opens when its
+// first card is met and is finished when its last one is (ADR 0030).
+type ImprintLine struct {
+	ID    string   `yaml:"id"`
+	Name  string   `yaml:"name"`
+	Hint  string   `yaml:"hint"`
+	Cards []string `yaml:"cards"`
+}
+
+// Earned reports whether a Life that ends with env earns the Imprint through its `earn` condition.
+func (i *Imprint) Earned(env Env) bool { return i.earn != nil && holds(i.earn, env) }
+
+// LineKey is the id under which the Imprint Book remembers a Hidden line (a Life line or an Afterlife quest).
+func LineKey(imprint, line string) string { return "line:" + imprint + ":" + line }
+
+// LineKeys lists the Imprint's Hidden lines as LineKey ids with their names, Life lines first.
+func (i *Imprint) LineKeys() (keys, names []string) {
+	for _, l := range i.Lines {
+		keys, names = append(keys, LineKey(i.ID, l.ID)), append(names, l.Name)
+	}
+	for _, q := range i.Quests {
+		keys, names = append(keys, LineKey(i.ID, q.ID)), append(names, q.Name)
+	}
+	return keys, names
 }
 
 // CardWeight is the factor the Imprint applies to the draw weight of a card (1 when none of its keys match).
@@ -399,9 +483,13 @@ type Texts struct {
 	RebirthFinal string `yaml:"rebirth_final"`
 	// RebirthWait is the line under "stay" on a rebirth Offer ("%d" years to the next one); RebirthLast replaces it
 	// when the End of the Three Worlds comes first. Both optional.
-	RebirthWait  string `yaml:"rebirth_wait"`
-	RebirthLast  string `yaml:"rebirth_last"`
-	AbideTitle   string `yaml:"abide_title"`
+	RebirthWait string `yaml:"rebirth_wait"`
+	RebirthLast string `yaml:"rebirth_last"`
+	AbideTitle  string `yaml:"abide_title"`
+	// AbideAsk (optional) is the question of an abiding Offer; the Realm's or throne's abide text, which tells the
+	// ending, comes only once it is accepted (2026-12-01 playtest: the Offer said "you have left the cycle" before
+	// the choice).
+	AbideAsk     string `yaml:"abide_ask"`
 	ReturnText   string `yaml:"return_text"`
 	ReturnLabel  string `yaml:"return_label"`
 	ImprintTitle string `yaml:"imprint_title"`
@@ -453,6 +541,29 @@ func (a *Afterlife) Realm(id string) *Realm {
 		}
 	}
 	return nil
+}
+
+// checkImprintLines checks that every card of an Imprint's Hidden lines is a Life event (run after the events load).
+func (b *Bundle) checkImprintLines(add func(file string, err error)) {
+	for _, i := range b.Afterlife.Imprints {
+		for _, l := range i.Lines {
+			for _, id := range l.Cards {
+				if e := b.Event(id); e == nil || len(e.Realms) > 0 {
+					add("afterlife/", fmt.Errorf("imprint %q: line %q: %q is not a Life event", i.ID, l.ID, id))
+				}
+			}
+		}
+		for _, m := range summitRef.FindAllStringSubmatch(i.Earn, -1) { // after the Occupations are loaded
+			if !slices.Contains(SummitKeys, m[1]) && len(b.Occupations) > 0 && b.Occupation(m[1]) == nil { // a catalogue without Occupations cannot say
+				add("afterlife/", fmt.Errorf("imprint %q: earn reads summit.%s, which is neither %v nor an Occupation", i.ID, m[1], SummitKeys))
+			}
+		}
+	}
+}
+
+// anyStat says whether s is the shared memory stat or a stat of some Cosmology (an Imprint's quest may run in any).
+func (a *Afterlife) anyStat(s string) bool {
+	return s == StatMemory || slices.ContainsFunc(a.Cosmologies, func(c *Cosmology) bool { return slices.Contains(c.StatIDs(), s) })
 }
 
 // Imprint looks an Imprint up by id (nil if unknown).
@@ -657,6 +768,48 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 	}
 }
 
+// checkImprintRarity holds the Imprint's effects to the budget of its rarity (ADR 0033).
+func (b *Bundle) checkImprintRarity(i *Imprint, f func(format string, args ...any)) {
+	c, ok := ImprintCaps[i.Rarity]
+	if !ok {
+		f("rarity %q must be one of %v", i.Rarity, ImprintRarities)
+		return
+	}
+	over := func(what string, v, limit int) {
+		if v > limit || -v > limit {
+			f("%s %d is beyond what a %s Imprint may do (%d)", what, v, i.Rarity, limit)
+		}
+	}
+	for _, k := range sortedKeysOf(i.SkillGrowth) {
+		over("skill_growth."+k, i.SkillGrowth[k], c.Growth)
+	}
+	over("heat", i.Heat, c.Heat)
+	over("mortality", i.Mortality, c.Mortality)
+	over("income", i.Income, c.Income)
+	yearly := 0
+	for _, v := range i.Yearly {
+		yearly += max(v, -v)
+	}
+	over("yearly (sum)", yearly, c.Yearly)
+	for _, k := range sortedKeysOf(i.Start.Stats) {
+		over("start."+k, i.Start.Stats[k], c.Start)
+	}
+	if i.Start.Money > c.Money || -i.Start.Money > c.Money {
+		f("start.money %g is beyond what a %s Imprint may do (%g)", i.Start.Money, i.Rarity, c.Money)
+	}
+	for _, k := range sortedKeysOf(i.Skills) {
+		over("skills."+k, i.Skills[k], c.Skills)
+	}
+	for _, k := range sortedKeysOf(i.CardWeights) {
+		over("card_weights."+k, i.CardWeights[k], c.Weights)
+	}
+	if i.Lives <= MaxImprintLives { // beyond it the Lives range already failed
+		over("lives", i.Lives, c.Lives)
+	}
+}
+
+var summitRef = regexp.MustCompile(`summit\.([a-z_]+)`)
+
 func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 	f := func(format string, args ...any) {
 		bad(fmt.Errorf("imprint %q: "+format, append([]any{i.ID}, args...)...))
@@ -678,6 +831,7 @@ func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 			f("start: unknown stat %q", s)
 		}
 	}
+	b.checkImprintRarity(i, f)
 	for s := range i.Skills {
 		if !slices.Contains(Skills, s) {
 			f("skills: unknown skill %q", s)
@@ -687,13 +841,42 @@ func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 		f("needs a hint (how it is gained, for the Imprint Book)")
 	}
 	for s, v := range i.SkillGrowth {
-		if !slices.Contains(Skills, s) || v < -90 || v > 200 {
-			f("skill_growth: %q %d must be a Skill and within [-90,200]", s, v)
+		if !slices.Contains(Skills, s) || v < -90 || v > 300 {
+			f("skill_growth: %q %d must be a Skill and within [-90,300]", s, v)
 		}
 	}
-	if i.Heat < -90 || i.Heat > 200 || i.Mortality < -50 || i.Mortality > 100 {
-		f("heat must be within [-90,200] and mortality within [-50,100]")
+	if i.Heat < -90 || i.Heat > 300 || i.Mortality < -60 || i.Mortality > 150 || i.Income < -90 || i.Income > 300 {
+		f("heat and income must be within [-90,300] and mortality within [-60,150]")
 	}
+	for s, v := range i.Yearly {
+		if !validStat(s) || s == StatWealth || v < -5 || v > 5 || v == 0 {
+			f("yearly: %q %d must be a Life stat other than wealth, within [-5,5] and not 0", s, v)
+		}
+	}
+	i.earn = compileEnv(i.Earn, func(err error) { f("earn expression %q is invalid: %v", i.Earn, err) })
+	lines := map[string]bool{}
+	for _, l := range i.Lines {
+		if l.ID == "" || l.Name == "" || l.Hint == "" || len(l.Cards) < 2 || lines[l.ID] || strings.Contains(l.ID, ":") {
+			f("line %q needs a unique id (without ':'), a name, a hint and at least two cards", l.ID)
+		}
+		lines[l.ID] = true
+	}
+	for j := range i.Quests {
+		q := &i.Quests[j]
+		if lines[q.ID] {
+			f("quest %q has the id of a line", q.ID)
+		}
+		lines[q.ID] = true
+		if len(q.Ranks) > 0 || q.Hint == "" {
+			f("quest %q: an Imprint's quest has no ranks and needs a hint", q.ID)
+		}
+		for _, s := range q.Steps {
+			if s.Crossing != "" {
+				f("quest %q: step %q: an Imprint's quest has no crossing", q.ID, s.ID)
+			}
+		}
+	}
+	b.checkQuestLines(i.Quests, nil, a.anyStat, func(format string, args ...any) { f(format, args...) })
 	if i.Temperament != "" && !slices.Contains(Temperaments, i.Temperament) {
 		f("temperament %q must be one of %v", i.Temperament, Temperaments)
 	}

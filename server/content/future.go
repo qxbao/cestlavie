@@ -45,6 +45,9 @@ type Scenario struct {
 	Years       [2]int             `yaml:"years"` // inclusive window
 	Territories []string           `yaml:"territories"`
 	Modifiers   map[string]float64 `yaml:"modifiers"`
+	// Boon marks a scenario the world is better for (an abundance, a breakthrough): provoking it is a service and
+	// averting it no crime, where provoking a bane is a dark Deed and averting it a good one (ADR 0031).
+	Boon bool `yaml:"boon"`
 }
 
 // Touches reports whether the scenario reaches a Territory.
@@ -66,7 +69,18 @@ func (s *Scenario) Mod(name string, def float64) float64 {
 }
 
 type futureFile struct {
-	Scenarios []*Scenario `yaml:"scenarios"`
+	Scenarios  []*Scenario `yaml:"scenarios"`
+	ShiftLines ShiftLines  `yaml:"shift_lines"`
+}
+
+// ShiftLines are the year lines of a World Line Shift (ADR 0031), Vietnamese, each with %[1]s for the scenario name
+// and %[2]s for the Territory: averting one not begun, ending one under way, provoking one not begun yet, and
+// provoking one whose window is open.
+type ShiftLines struct {
+	Avert   string `yaml:"avert"`
+	End     string `yaml:"end"`
+	Provoke string `yaml:"provoke"`
+	Begin   string `yaml:"begin"`
 }
 
 // Scenario looks a scenario up by id (nil if unknown).
@@ -91,6 +105,14 @@ func (b *Bundle) loadFuture(files map[string][]byte, add func(file string, err e
 	if err := decode(raw, &f); err != nil {
 		add(name, err)
 		return
+	}
+	b.ShiftLines = f.ShiftLines
+	if l := f.ShiftLines; l != (ShiftLines{}) {
+		for _, line := range []string{l.Avert, l.End, l.Provoke, l.Begin} {
+			if !strings.Contains(line, "%[1]s") || !strings.Contains(line, "%[2]s") {
+				add(name, fmt.Errorf("shift_lines: every line needs %%[1]s (the scenario) and %%[2]s (the Territory): %q", line))
+			}
+		}
 	}
 	seen := map[string]bool{}
 	for _, s := range f.Scenarios {
@@ -141,4 +163,59 @@ func (b *Bundle) loadFuture(files map[string][]byte, add func(file string, err e
 	if len(b.Scenarios) == 0 {
 		add(name, errors.New("no scenarios"))
 	}
+}
+
+// World Line Shift (ADR 0031): an outcome bends the Soul's World Line in the Territory the Life lives in, from the
+// year it plays. `avert` turns a scenario off there from that year (before its window: it never comes; inside it:
+// it ends early); `provoke` turns it on there from that year to the end of its own window, whether or not the World
+// Line drew it. The Shift holds for the rest of the Life and every later Life of the Soul until the Kalpa turns.
+
+// WorldHook is the `world` outcome hook.
+type WorldHook struct {
+	Avert   string `yaml:"avert"`
+	Provoke string `yaml:"provoke"`
+}
+
+// The Deeds a World Line Shift records for Judgment (ADR 0002); life.yml must declare them.
+const (
+	DeedAvert   = "avert_catastrophe"
+	DeedProvoke = "provoke_catastrophe"
+	DeedService = "service"
+)
+
+// ShiftDeed is the Deed a Shift of the scenario records: averting a bane is avert_catastrophe and provoking it
+// provoke_catastrophe; provoking a boon is a service and averting it records nothing ("").
+func (s *Scenario) ShiftDeed(provoke bool) string {
+	switch {
+	case s.Boon && provoke:
+		return DeedService
+	case s.Boon:
+		return ""
+	case provoke:
+		return DeedProvoke
+	}
+	return DeedAvert
+}
+
+// checkWorldHook validates an outcome's world hook.
+func (b *Bundle) checkWorldHook(h *WorldHook, afterlife bool) error {
+	if h == nil {
+		return nil
+	}
+	id := h.Avert + h.Provoke
+	var deed string
+	if s := b.Scenario(id); s != nil {
+		deed = s.ShiftDeed(h.Provoke != "")
+	}
+	switch {
+	case afterlife:
+		return errors.New("world requires a Life card")
+	case (h.Avert == "") == (h.Provoke == ""):
+		return errors.New("world needs exactly one of avert or provoke")
+	case b.Scenario(id) == nil:
+		return fmt.Errorf("broken reference world scenario %q", id)
+	case deed != "" && !slices.Contains(b.Life.Deeds, deed):
+		return fmt.Errorf("world needs the Deed %q in life.yml deeds", deed)
+	}
+	return nil
 }

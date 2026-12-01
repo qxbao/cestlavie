@@ -33,6 +33,16 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
           <dt className="text-fg-2">{v.office}</dt><dd>{work.office.title}</dd>
         </dl>
       )}
+      {(work.insuredYears > 0 || work.uninsured) && (
+        <dl className="flex flex-wrap gap-x-2">
+          <dt className="text-fg-2">{v.insured}</dt>
+          <dd>
+            {work.insuredYears > 0 && v.insuredYears(work.insuredYears)}
+            {work.insuredYears > 0 && work.uninsured && " · "}
+            {work.uninsured && <span className="text-fg-2">{v.uninsured}</span>}
+          </dd>
+        </dl>
+      )}
       {!hasOfferCard && offers.length > 0 && (
         <div className="mt-3">
           <h4 className="font-medium">{v.offers}</h4>
@@ -66,8 +76,24 @@ export const KIND_STYLE: Record<string, string> = {
   mixed: "bg-yellow-900 text-yellow-200",
 };
 
-export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
-  if (imprints.length === 0) return null;
+/** The rarity of an Imprint (ADR 0033): how hard it is to get, and so how strong it may be. */
+export const RARITY_STYLE: Record<string, string> = {
+  common: "border border-line text-fg-2",
+  rare: "bg-sky-900 text-sky-200",
+  legendary: "bg-amber-700 text-amber-100",
+};
+
+export function RarityBadge({ rarity, className = "" }: { rarity?: string; className?: string }) {
+  if (!rarity) return null;
+  return (
+    <span className={`rounded px-1.5 py-0.5 text-xs ${RARITY_STYLE[rarity] ?? ""} ${className}`} data-rarity={rarity}>
+      {label(vi.afterlife.rarities, rarity)}
+    </span>
+  );
+}
+
+export function ImprintList({ imprints, pending = [] }: { imprints: ImprintView[]; pending?: ImprintView[] }) {
+  if (imprints.length === 0 && pending.length === 0) return null;
   return (
     <section aria-label={vi.afterlife.imprintsTitle} className="panel space-y-3 p-4">
       <h2 className="panel-title"><Icon name="imprints" className="panel-icon" />{vi.afterlife.imprintsTitle}</h2>
@@ -79,13 +105,29 @@ export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
                 <span className="font-medium">{im.name}</span>{" "}
                 <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
                   {label(vi.afterlife.kinds, im.kind)}
-                </span>
+                </span>{" "}
+                <RarityBadge rarity={im.rarity} />
                 <span className="block text-xs text-fg-2">
                   {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
                 </span>
               </summary>
               <ImprintDetail text={im.text} effects={im.effects}
-                origin={im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart} />
+                origin={im.earned ? vi.afterlife.imprintEarned(im.lifeNo) : im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart} />
+            </details>
+          </li>
+        ))}
+        {pending.map((im) => (
+          <li key={`pending/${im.id}`}>
+            <details className="fold">
+              <summary>
+                <span className="font-medium">{im.name}</span>{" "}
+                <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
+                  {label(vi.afterlife.kinds, im.kind)}
+                </span>{" "}
+                <RarityBadge rarity={im.rarity} />
+                <span className="block text-xs text-fg-2">{vi.afterlife.imprintPending}</span>
+              </summary>
+              <ImprintDetail text={im.text} effects={im.effects} origin={vi.afterlife.imprintEarned(im.lifeNo)} />
             </details>
           </li>
         ))}

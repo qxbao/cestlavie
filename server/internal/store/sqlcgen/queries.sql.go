@@ -726,10 +726,11 @@ func (q *Queries) MigrateLife(ctx context.Context, arg MigrateLifeParams) (int64
 	return result.RowsAffected(), nil
 }
 
-const recordImprints = `-- name: RecordImprints :exec
+const recordImprints = `-- name: RecordImprints :many
 INSERT INTO account_imprints (account_id, imprint_id)
 SELECT $1::uuid, unnest($2::text[])
 ON CONFLICT DO NOTHING
+RETURNING imprint_id
 `
 
 type RecordImprintsParams struct {
@@ -737,10 +738,26 @@ type RecordImprintsParams struct {
 	Imprints  []string
 }
 
-// The Imprint Book (ADR 0022): remember the Imprints a Soul holds for its account.
-func (q *Queries) RecordImprints(ctx context.Context, arg RecordImprintsParams) error {
-	_, err := q.db.Exec(ctx, recordImprints, arg.AccountID, arg.Imprints)
-	return err
+// The Imprint Book (ADR 0022): remember the Imprints a Soul holds or earned, and the Hidden lines it opened
+// (line:<imprint>:<line>, ADR 0030), for its account; returns those met for the first time (the notices).
+func (q *Queries) RecordImprints(ctx context.Context, arg RecordImprintsParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, recordImprints, arg.AccountID, arg.Imprints)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var imprint_id string
+		if err := rows.Scan(&imprint_id); err != nil {
+			return nil, err
+		}
+		items = append(items, imprint_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const retireGuest = `-- name: RetireGuest :exec

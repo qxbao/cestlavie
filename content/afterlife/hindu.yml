@@ -33,6 +33,7 @@ realms:
   - id: yamapuri
     cosmology: hindu
     name: Yamapuri – Kinh thành của Yama
+    imprint: yama_ledger
     text: Một kinh thành rộng lớn bên kia sông Vaitarani, cổng mở về phương nam. Trên ngai cao, Yama ngồi lặng im; bên cạnh, Chitragupta lật từng trang sổ, đọc to những việc bạn đã làm.
     pursuits:
       - { id: "yam_wait", name: "Chờ Chitragupta đọc tới tên mình", default: true, growth: { papa: -1, prana: 1 }, meets: [{ role: friend, chance: 0.1 }] }
@@ -44,6 +45,14 @@ realms:
       - { to: pitrloka, kind: offer, when: "soul.punya >= 40", label: "Về Pitrloka", text: "Khói lễ shraddha của con cháu bay tới, mở lối cho bạn về Pitrloka cùng các bậc tổ tiên." }
       - { to: naraka, kind: sentence, when: "soul.papa >= 50", text: "Bản án đã định: bạn bị giải xuống Naraka – Cõi trả nghiệp." }
     gate_options:
+      - &indonesia_hindu_home
+        id: indonesia_hindu_home
+        label: Một nhà thợ thủ công ở Indonesia
+        cost_text: Người trong nhà mong bạn học lấy một nghề. Khi vắng khách đặt hàng, cả nhà phải tằn tiện.
+        when: origin == "indonesia"
+        years: [1850, 2026]
+        territories: [indonesia]
+        start: { money: -0.2 }
       - &h_norway
         id: oslo_temple_family
         label: Một gia đình gốc Tamil ở ngoại ô Oslo
@@ -116,6 +125,7 @@ realms:
       - { to: yamapuri, kind: sentence, when: "soul.prana >= 60", text: "Sứ giả của Yama tìm đến, đưa bạn qua sông về Yamapuri – Kinh thành của Yama." }
       - { to: pitrloka, kind: offer, when: "soul.punya >= 45 && soul.papa <= 35", label: "Về với tổ tiên", text: "Lễ cúng của người nhà đã đủ, các bậc tổ tiên ở Pitrloka gọi bạn về đoàn tụ." }
     gate_options:
+      - *indonesia_hindu_home
       - *h_norway
       - &h_assam_tea
         id: assam_tea_labourers
@@ -127,6 +137,7 @@ realms:
       - &h_calcutta_lane
         id: calcutta_lane
         label: Một con hẻm nghèo ở Calcutta
+        income_fifth: 1
         cost_text: Cái giá là tuổi thơ giữa những mái tôn dột và cơn đói không dứt.
         years: [1900, 1990]
         territories: [india]
@@ -148,6 +159,7 @@ realms:
     moves:
       - { to: yamapuri, kind: sentence, when: "soul.papa <= 15", text: "Hạn phạt đã mãn, bạn được đưa về Yamapuri – Kinh thành của Yama." }
     gate_options:
+      - *indonesia_hindu_home
       - *h_norway
       - *h_calcutta_lane
       - *h_assam_tea
@@ -167,6 +179,7 @@ realms:
     moves:
       - { to: yamapuri, kind: offer, after: 3, label: "Lên Yamapuri xin xét lại", text: "Một sứ giả của Yama đi ngang các sảnh ngọc, hỏi bạn có muốn lên Yamapuri để được xét lại không." }
     gate_options:
+      - *indonesia_hindu_home
       - *h_norway
       - &h_punjab_soldiers
         id: punjab_soldiers
@@ -190,6 +203,7 @@ realms:
     moves:
       - { to: svarga, kind: offer, when: "soul.punya >= 65 && soul.papa <= 20", label: "Lên Svarga", text: "Một vệt sáng từ Svarga rọi xuống Pitrloka, gọi những linh hồn đủ phước báu đi lên." }
     gate_options:
+      - *indonesia_hindu_home
       - *h_norway
       - *h_ganga_village
       - *h_leicester
@@ -217,6 +231,7 @@ realms:
       - { to: brahmaloka, kind: offer, when: "soul.punya >= 85 && soul.papa <= 15", label: "Đi tiếp lên Brahmaloka", text: "Phía trên cả cõi trời của Indra, Brahmaloka mở ra cho những linh hồn đã gần buông bỏ hết." }
       - { to: yamapuri, kind: sentence, when: "soul.punya <= 20", text: "Phước báu đã cạn, bạn rơi khỏi Svarga, xuống Yamapuri – Kinh thành của Yama." }
     gate_options:
+      - *indonesia_hindu_home
       - *h_norway
       - *h_ganga_village
       - *h_new_jersey
@@ -241,6 +256,7 @@ realms:
   - id: brahmaloka
     cosmology: hindu
     name: Brahmaloka – Cõi cao nhất
+    imprint: brahma_stillness
     text: Không còn vườn, cũng chẳng còn nhạc, chỉ một vùng sáng lặng như mặt hồ lúc bình minh. Những linh hồn ở đây ngồi yên, chờ ngày cả vũ trụ khép lại để cùng được giải thoát.
     abide_text: Bạn ngồi xuống giữa vùng sáng ấy và không đứng dậy nữa. Cái tôi tan dần như hạt muối trong nước. Bạn đã đạt moksha, rời khỏi vòng luân hồi.
     pursuits:
@@ -248,6 +264,7 @@ realms:
       - { id: "bra_teach", name: "Dẫn dắt những linh hồn mới tới", growth: { punya: 1, papa: -1 }, meets: [{ role: friend, chance: 0.12 }] }
     abide: { when: "soul.punya >= 90 && soul.papa <= 10", label: "Đạt moksha, thoát vòng luân hồi" }
     gate_options:
+      - *indonesia_hindu_home
       - *h_norway
       - *h_varanasi
       - id: rishikesh_ashram
@@ -284,16 +301,16 @@ judgment:
       - when: "deeds.violence >= 3 && deeds.violence >= deeds.charity + deeds.service"
         realm: patala
         text: Chitragupta gấp sổ lại, chẳng cần đọc hết. Một đời sống bằng sức mạnh thuộc về các cung điện dưới lòng đất, nơi người ta chỉ kính kẻ mạnh.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 5 && devotion < 60"
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 5 && devotion < 60"
         realm: naraka
         text: Chitragupta đọc từng dòng trong sổ, giọng đều đều. Các sứ giả dẫn bạn xuống Naraka, nơi bạn sẽ trả hết món nợ cũ.
       - when: "deeds.theft + deeds.bribery >= 3 && devotion < 40"
         realm: pretaloka
         text: Lòng tham chưa buông theo bạn qua cửa tử. Bạn còn lơ lửng trong cõi vong hồn, thèm thuồng những gì đã bỏ lại.
-      - when: "devotion >= 90 && deeds.charity + deeds.devotion + deeds.service >= 5"
+      - when: "devotion >= 90 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 5"
         realm: brahmaloka
         text: Bạn sống trọn lòng sùng kính và chẳng níu kéo gì. Ánh sáng dẫn bạn qua hết các cõi trời, lên thẳng Brahmaloka.
-      - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service >= 3"
+      - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 3"
         realm: svarga
         text: Sổ của Chitragupta ghi nhiều việc lành. Yama gật đầu, các sứ giả đưa bạn lên Svarga.
       # An untimely death (akala mrityu) leaves the soul a preta until the rites are done.

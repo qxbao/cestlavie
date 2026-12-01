@@ -1,0 +1,349 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Homesickness and the way home (ADR 0032, content/homesick.yml): cards for a Life living outside its Territory of
+# birth. They read `homesick` (0–100), `home_visit` (years since the last trip home), `home_near` (home is in the
+# same Country) and `home_closed` (the closure that shuts the way home, "" while it is open). A choice that goes home
+# (`visit_home`, `move_to: origin`) reads home_closed in its own when or the card's. The spend rows of the "Quê nhà"
+# group (investment.yml) plan homeward_after_visit and homeward_return_first_year. Every card is a draft: only a
+# human approves.
+
+- id: homeward_after_visit
+  status: reviewed
+  title: "Sau chuyến về quê"
+  text: "Chuyến về quê năm trước vẫn còn đọng lại: căn nhà cũ, mấy gương mặt đã già đi, những câu chuyện kể mãi không hết."
+  when: "false"
+  still: 'abroad'
+  scene: [village, day]
+  weight: 1
+  choices:
+    - id: send_help
+      label: "Gửi tiền về giúp họ hàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi về một khoản để người nhà lợp lại mái bếp. Thư hồi âm gửi sang, dặn đi dặn lại năm sau nhớ thu xếp về."
+          effects: { money: -0.04, relations: 3 }
+    - id: keep_ways
+      label: "Giữ nếp quê trong nhà mình"
+      when: 'home.children_here > 0 && kin.eldest < 18'
+      outcomes:
+        - weight: 1
+          text: "Bạn nấu lại mấy món ăn quê, vừa ăn vừa kể cho lũ trẻ nghe chuyện họ hàng. Đứa nào cũng tròn mắt hỏi bao giờ được về thăm."
+          effects: { happiness: 2, relations: 2 }
+          kin: [{ role: child, bond: 3 }]
+    - id: back_to_life
+      label: "Quay lại nhịp sống nơi đây"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp mấy món quà quê lên kệ rồi lại tất bật với công việc. Nỗi nhớ lắng xuống, lòng cũng nhẹ đi."
+          effects: { happiness: 1 }
+
+- id: homeward_festival
+  status: reviewed
+  title: "Ngày lễ ở quê"
+  text: "Ở quê đang vào dịp lễ lớn nhất năm, nhà nào cũng sum họp. Nơi đất khách, ngày ấy trôi qua lặng lẽ chẳng khác gì ngày thường."
+  when: 'abroad && !home_near && homesick >= 35 && age >= 16 && !in_prison && !in_service'
+  scene: [night, hearth]
+  weight: 3
+  choices:
+    - id: go_home
+      label: "Xin nghỉ về quê ăn lễ"
+      when: 'home_closed == "" && facts.status_abroad != "irregular" && age >= 18'
+      outcomes:
+        - weight: 1
+          text: "Bạn về đến nhà đúng ngày lễ. Cả nhà dọn thêm một chỗ ngồi, ai cũng bảo bạn gầy đi."
+          effects: { money: -0.1, happiness: 5, relations: 3 }
+          visit_home: true
+    - id: compatriots
+      label: "Đón lễ cùng người đồng hương"
+      outcomes:
+        - weight: 1
+          text: "Mấy người cùng quê góp nhau làm bữa cơm trong gian phòng trọ chật hẹp. Tiếng nói cười quen thuộc làm không khí ấm hẳn lên."
+          effects: { money: -0.01, happiness: 2, relations: 2 }
+    - id: write_home
+      label: "Gửi thư về nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết một bức thư dài, chỉ kể toàn chuyện vui nơi đất khách, giấu nhẹm đi những ngày chật vật."
+          effects: { happiness: 1, relations: 1 }
+    - id: work_through
+      label: "Đi làm như mọi ngày"
+      when: 'occupation != ""'
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận thêm ca làm cho khỏi nghĩ. Đến tối về phòng, nỗi nhớ vẫn nằm chờ ở đó."
+          effects: { money: 0.02, happiness: -1 }
+
+- id: homeward_mother_ill
+  status: reviewed
+  title: "Tin mẹ ốm nặng"
+  text: "Thư nhà báo tin mẹ bệnh nặng, thầy thuốc đã dặn cả nhà chuẩn bị tinh thần. Đường về xa ngái."
+  when: 'abroad && !home_near && age >= 18 && kin.ill.mother > 0 && kin.estranged.mother == 0 && !in_prison && !in_service'
+  scene: [envelope, night]
+  weight: 40
+  once: true
+  choices:
+    - id: go_home
+      label: "Gác hết việc, về ngay bên mẹ"
+      when: 'home_closed == "" && facts.status_abroad != "irregular"'
+      outcomes:
+        - weight: 1
+          text: "Bạn về kịp. Những ngày bên giường bệnh, mẹ nắm tay bạn rất lâu, như sợ bạn lại đi."
+          effects: { money: -0.2, happiness: -1, relations: 2 }
+          kin: [{ role: mother, bond: 10 }]
+          visit_home: true
+    - id: send_money
+      label: "Gửi tiền thuốc men và viết thư về"
+      outcomes:
+        - weight: 1
+          text: "Bạn gom góp gửi về một khoản lớn lo thuốc thang. Thư nhà kể mẹ yếu đi nhiều, nhưng lần nào mẹ cũng nhắn bạn phải giữ gìn sức khỏe."
+          effects: { money: -0.3, happiness: -2 }
+          kin: [{ role: mother, bond: 4 }]
+    - id: cannot_go
+      label: "Đường về đã khép, chỉ biết gửi lời"
+      when: 'home_closed != ""'
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người quen tìm cách chuyển thư về, không biết thư có đến kịp không. Đêm ấy bạn ngồi đến sáng."
+          effects: { happiness: -4 }
+          kin: [{ role: mother, bond: 2 }]
+
+- id: homeward_father_ill
+  status: reviewed
+  title: "Tin cha ốm nặng"
+  text: "Thư nhà báo tin cha bệnh nặng, đi lại đã khó nhọc. Đường về vẫn còn xa ngái."
+  when: 'abroad && !home_near && age >= 18 && kin.ill.father > 0 && kin.estranged.father == 0 && !in_prison && !in_service'
+  scene: [envelope, night]
+  weight: 40
+  once: true
+  choices:
+    - id: go_home
+      label: "Gác hết việc, về ngay bên cha"
+      when: 'home_closed == "" && facts.status_abroad != "irregular"'
+      outcomes:
+        - weight: 1
+          text: "Bạn về kịp. Cha gượng ngồi dậy hỏi chuyện làm ăn nơi xa, rồi bảo thế là cha yên lòng."
+          effects: { money: -0.2, happiness: -1, relations: 2 }
+          kin: [{ role: father, bond: 10 }]
+          visit_home: true
+    - id: send_money
+      label: "Gửi tiền thuốc men và viết thư về"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi về một khoản lớn lo tiền thuốc. Người nhà viết sang kể cha vẫn hay nhắc, hỏi chừng nào bạn về."
+          effects: { money: -0.3, happiness: -2 }
+          kin: [{ role: father, bond: 4 }]
+    - id: cannot_go
+      label: "Đường về đã khép, chỉ biết gửi lời"
+      when: 'home_closed != ""'
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người quen tìm cách chuyển thư về, không biết thư có đến kịp không. Đêm ấy bạn ngồi đến sáng."
+          effects: { happiness: -4 }
+          kin: [{ role: father, bond: 2 }]
+
+- id: homeward_door_opens
+  status: reviewed
+  title: "Đường về đã mở"
+  text: "Đằng đẵng bao năm chẳng thể hồi hương, nay nghe tin đường về đã mở. Mấy người đi trước vừa về thăm quê quay lại, kể chuyện rôm rả."
+  when: 'abroad && home_closed == "" && home_visit >= 12 && age >= 25 && !in_prison && !in_service && (facts.exile || home_near && origin startsWith "vietnam" && year >= 1976 && year <= 1985 && year - years_here <= 1955)'
+  scene: [envelope, day]
+  weight: 6
+  once: true
+  choices:
+    - id: visit
+      label: "Về thăm một chuyến"
+      when: 'facts.status_abroad != "irregular"'
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng ở đầu ngõ rất lâu mới dám bước vào. Người nhà nhận ra bạn trước, rồi cả xóm kéo đến hỏi chuyện đến khuya."
+          effects: { money: -0.15, happiness: 6, relations: 3 }
+          visit_home: true
+        - weight: 2
+          text: "Căn nhà cũ đã có người khác ở, mấy người quen đã khuất. Bạn ra nghĩa trang thăm mộ người thân rồi lặng lẽ quay về."
+          effects: { money: -0.15, happiness: 2, relations: 1 }
+          visit_home: true
+    - id: not_yet
+      label: "Chưa dám về"
+      outcomes:
+        - weight: 1
+          text: "Bạn sợ những gì sẽ gặp ở quê, sợ cả những câu hỏi. Bạn tự nhủ để năm sau, rồi năm sau nữa."
+          effects: { happiness: -1 }
+    - id: for_good
+      label: "Về hẳn, không đi nữa"
+      when: 'age >= 18'
+      outcomes:
+        - weight: 1
+          text: "Bạn thu xếp hành lý, gói ghém mọi việc nơi đất khách rồi lên đường về quê, lòng không định ngày quay lại."
+          effects: { money: -0.3, happiness: 4, relations: 2 }
+          move_to: origin
+          facts: { set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile] }
+          plan: { event: homeward_return_first_year, in_years: 1 }
+
+- id: homeward_old_roots
+  status: reviewed
+  title: "Lá rụng về cội"
+  text: "Tuổi càng xế chiều, lòng bạn càng hướng về nơi chôn nhau cắt rốn. Bạn bè đồng trang lứa bàn chuyện an dưỡng nơi đây, còn bạn chỉ đau đáu mảnh đất quê."
+  when: 'abroad && age >= 60 && homesick >= 45 && !in_prison && !in_service'
+  scene: [hearth, night]
+  weight: 4
+  once: true
+  choices:
+    - id: go_back
+      label: "Về quê sống nốt những năm còn lại"
+      when: 'home_closed == ""'
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi lại những gì không mang theo được rồi lên đường về quê. Họ hàng còn lại ra đón, có người phải hỏi tên mới nhận ra nhau."
+          effects: { money: -0.2, happiness: 4, relations: 2 }
+          move_to: origin
+          facts: { set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile] }
+          plan: { event: homeward_return_first_year, in_years: 1 }
+    - id: rest_at_home
+      label: "Dặn con đưa về quê khi khuất núi"
+      when: 'alive.child > 0'
+      outcomes:
+        - weight: 1
+          text: "Bạn dặn các con mai sau hãy đưa mình về nằm cạnh phần mộ ông bà. Dặn xong, lòng nhẹ bẫng."
+          effects: { happiness: 2, relations: 2 }
+          kin: [{ role: child, bond: 2 }]
+    - id: stay
+      label: "Ở lại, quê bây giờ là nơi này"
+      outcomes:
+        - weight: 1
+          text: "Nhìn quanh mái nhà đã gắn bó bao năm, bạn hiểu nơi này tự bao giờ cũng đã thành quê hương."
+          effects: { happiness: 1 }
+
+- id: homeward_return_first_year
+  status: reviewed
+  title: "Năm đầu trở về"
+  text: "Về lại quê sau bao năm, bạn thấy mình vừa là người nhà vừa là khách: đường sá đổi khác, người quen thưa dần, còn bà con nhìn bạn như người từ nơi xa về."
+  when: "false"
+  still: '!abroad && facts.returned'
+  scene: [village, day]
+  weight: 1
+  choices:
+    - id: start_over
+      label: "Tìm việc, bắt đầu lại từ đầu"
+      when: 'age < 60 && !retired'
+      outcomes:
+        - weight: 1
+          text: "Bạn đi hỏi việc khắp nơi. Kinh nghiệm ở nơi xa có người quý, có người chẳng tin."
+          effects: { happiness: 1 }
+          employment: search
+    - id: slow_down
+      label: "Sống chậm lại bên người nhà"
+      when: 'age >= 50'
+      outcomes:
+        - weight: 1
+          text: "Sáng bạn ra chợ, chiều ngồi uống nước với mấy người bạn cũ. Bạn không vội gì nữa."
+          effects: { happiness: 3, relations: 3 }
+    - id: out_of_place
+      label: "Thấy lạc lõng ngay ở quê mình"
+      outcomes:
+        - weight: 1
+          text: "Ở nơi xa người ta coi bạn là người ngoài, về quê người ta cũng coi bạn là người ngoài. Có đêm bạn nghĩ đến chuyện ra đi lần nữa."
+          effects: { happiness: -3 }
+
+- id: homeward_closed_longing
+  status: reviewed
+  title: "Đường về đã khép"
+  text: "Bạn biết rõ quê nhà ở đâu, chỉ là không thể về. Thỉnh thoảng có tin qua người quen, lúc vui lúc buồn, lúc nào cũng đến chậm."
+  when: 'abroad && home_closed != "" && homesick >= 50 && age >= 16 && !in_prison && !in_service'
+  scene: [night, envelope]
+  weight: 4
+  once: true
+  choices:
+    - id: letter
+      label: "Tìm cách gửi thư về qua người quen"
+      outcomes:
+        - weight: 2
+          text: "Mấy tháng sau có thư hồi âm, nét chữ quen thuộc. Bạn đọc đi đọc lại đến thuộc lòng."
+          effects: { happiness: 3, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Thư không đến được tay người nhà. Sau này bạn mới biết người ở quê từng bị hỏi han vì có thân nhân ở xa."
+          effects: { happiness: -2, relations: -1 }
+    - id: community
+      label: "Tìm đến hội đồng hương"
+      outcomes:
+        - weight: 1
+          text: "Ở hội đồng hương, ai cũng mang trong lòng một quê cũ không thể về. Ngồi quây quần bên nhau, nỗi nhớ san sẻ ra cũng vơi đi ít nhiều."
+          effects: { happiness: 2, relations: 2 }
+    - id: live_here
+      label: "Gác nỗi nhớ, sống cho hiện tại"
+      outcomes:
+        - weight: 1
+          text: "Bạn thôi đếm ngày. Quê vẫn ở đó, trong lòng bạn, chờ một ngày đường mở."
+          effects: { happiness: 1 }
+
+# Sponsoring parents (the "Bảo lãnh cha mẹ sang ở cùng" spend row): the file waits by country and era, then the
+# parents come (parent_care: together, so they share the roof), the file is refused, or they choose to stay home.
+- id: homeward_sponsor_wait
+  status: reviewed
+  title: "Hồ sơ bảo lãnh"
+  text: "Hồ sơ bảo lãnh cha mẹ nộp đã lâu. Thư hồi âm từ sở di trú lần nào cũng chỉ một câu quen thuộc: hồ sơ đang được xem xét."
+  when: "false"
+  still: 'abroad && alive.mother + alive.father > 0 && facts.parent_care != "together"'
+  scene: [desk, envelope]
+  weight: 1
+  outcomes:
+    - weight: 2
+      text: "Hồ sơ được duyệt. Ngày ra đón, giữa dòng người bạn nhận ra từ xa dáng đi chậm rãi quen thuộc. Từ nay nhà bạn có thêm người già."
+      effects: { money: -0.05, happiness: 4, relations: 3 }
+      facts: { set_values: { parent_care: together } }
+      kin: [{ role: mother, bond: 6 }, { role: father, bond: 6 }]
+      odds:
+        - { when: 'territory == "usa" && facts.status_abroad == "citizen"', mult: 1.5, why: "cha mẹ của công dân Mỹ không phải xếp hàng chờ hạn ngạch" }
+        - { when: 'territory in ["france", "korea_south"] && facts.status_abroad == "citizen"', mult: 1.3, why: "bạn đã là công dân, hồ sơ được xét ưu tiên" }
+        - { when: 'wealth >= 60', mult: 1.3, why: "thu nhập của bạn đủ chứng minh nuôi được cha mẹ" }
+    - weight: 2
+      text: "Hồ sơ vẫn kẹt trong hàng chờ. Phía di trú hẹn bạn đợi thêm một thời gian nữa."
+      effects: { happiness: -1 }
+      plan: { event: homeward_sponsor_wait, in_years: 2 }
+      odds:
+        - { when: 'territory in ["uk", "france"]', mult: 1.5, why: "nơi bạn sống xét diện cha mẹ rất chặt và chậm" }
+        - { when: 'territory == "russia"', mult: 1.5, why: "giấy tờ cư trú ở Nga phải qua nhiều cửa" }
+    - weight: 0.6
+      bad: true
+      text: "Hồ sơ bị từ chối: cơ quan di trú cho rằng bạn chưa đủ sức lo cho cha mẹ."
+      effects: { money: -0.02, happiness: -3 }
+      odds:
+        - { when: 'wealth < 30', mult: 3, why: "thu nhập của bạn chưa đủ chứng minh nuôi được cha mẹ" }
+        - { when: 'heat >= 35', mult: 2, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+    - weight: 0.6
+      text: "Giấy tờ đã xong, nhưng thư nhà báo sang: già rồi, không muốn bỏ mồ mả, nhà cửa mà đi. Bạn đọc thư, thương mà không biết nói sao."
+      effects: { happiness: -1, relations: 1 }
+      odds:
+        - { when: 'home_near', mult: 0.5, why: "quê nhà cũng không xa nơi bạn sống" }
+
+- id: homeward_parents_here
+  status: reviewed
+  title: "Người già nơi đất khách"
+  text: "Từ ngày sang ở cùng bạn, người già trong nhà buồn hẳn đi. Ban ngày mọi người đi làm đi học hết, căn nhà chỉ còn bóng dáng lặng lẽ ngồi nhìn ra con phố lạ."
+  when: 'abroad && !home_near && facts.parent_care == "together" && home.parents > 0 && alive.mother + alive.father > 0 && !in_prison && !in_service'
+  scene: [hearth, day]
+  weight: 3
+  once: true
+  choices:
+    - id: community
+      label: "Dẫn người già đến chỗ người đồng hương"
+      outcomes:
+        - weight: 1
+          text: "Ở hội đồng hương, người già gặp mấy người cùng cảnh. Từ đó tuần nào cũng có một buổi hẹn nhau uống trà, kể chuyện quê."
+          effects: { happiness: 2, relations: 3 }
+          kin: [{ role: mother, bond: 3 }, { role: father, bond: 3 }]
+    - id: grandchildren
+      label: "Nhờ ông bà trông các cháu"
+      when: 'home.children_here > 0 && kin.eldest < 12'
+      outcomes:
+        - weight: 1
+          text: "Có ông bà ở nhà, lũ trẻ có bữa ăn nóng sau giờ học và học thêm được mấy câu tiếng quê. Bạn đỡ hẳn một khoản thuê người trông trẻ."
+          effects: { money: 0.03, happiness: 2, relations: 2 }
+          kin: [{ role: child, bond: 3 }]
+    - id: send_back
+      label: "Đưa người già về lại quê"
+      when: 'home_closed == ""'
+      outcomes:
+        - weight: 1
+          text: "Thấy người già buồn, bạn thu xếp đưa về quê, hứa năm nào cũng về thăm. Lúc chia tay, người già dặn đi dặn lại bạn giữ sức."
+          effects: { money: -0.05, happiness: -1, relations: 1 }
+          facts: { set_values: { parent_care: visits } }

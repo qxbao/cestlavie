@@ -692,10 +692,46 @@ function koreanTown(p: Paint, s: Place) {
   if (s.modern) streetLamp(p, 175, s.night, false);
 }
 
+function indonesianTown(p: Paint, s: Place) {
+  p.layer = Layer.far;
+  // Volcanic foothills behind the low tiled rooflines of a Javanese town.
+  p.poly([[0, 97], [44, 84], [91, 68], [125, 49], [154, 52], [182, 77], [241, 89], [320, 90], [320, 108], [0, 108]], "far", "cyl");
+  p.layer = Layer.mid;
+  if (s.modern) {
+    for (const [i, x] of [15, 71, 201, 246, 290].entries()) {
+      const top = 67 - hash(i + 38) * 11;
+      p.rect(x, top, 29, 109 - top, "stone", "box");
+      for (let y = top + 5; y < 102; y += 7) {
+        for (let col = 0; col < 3; col++) windowGlass(p, s.night, x + 4 + col * 8, y, 4, 3, x + col + y);
+      }
+    }
+  }
+  palm(p, 12, 64, 129, s.t, -9);
+  palm(p, 267, 56, 126, s.t, 12);
+  palm(p, 310, 70, 125, s.t, 4);
+  p.layer = Layer.back;
+  groundPlane(p, s.modern ? "stone" : "ground", s.season, 129);
+  // The steep upper roof and broad lower eaves echo the proportions of a joglo.
+  for (const [x, w, base] of [[23, 115, 104], [190, 91, 110]] as const) {
+    const center = x + w / 2;
+    p.rect(x + 14, base, w - 28, 127 - base, "wall", "box");
+    p.poly([[x, base + 2], [x + w, base + 2], [center + 29, base - 9], [center - 29, base - 9]], "roof", "cyl");
+    p.poly([[center - 32, base - 8], [center + 32, base - 8], [center + 14, base - 24], [center - 14, base - 24]], "roof", "box");
+    p.line(center - 15, base - 24, center + 15, base - 24, "wood", 2);
+    for (let column = x + 17; column < x + w - 12; column += 19) {
+      p.rect(column, base + 4, 2, 127 - base - 4, "wood", 1);
+      windowGlass(p, s.night, column + 5, base + 6, 7, 9, column);
+    }
+  }
+  brickYard(p, 109, 204, 140);
+  if (s.modern) streetLamp(p, 174, s.night, false);
+}
+
 export function drawSetting(p: Paint, s: Place) {
   switch (s.setting) {
     case "city": return city(p, s);
     case "korean_town": return koreanTown(p, s);
+    case "indonesian_town": return indonesianTown(p, s);
     case "nordic_harbor": return nordicHarbor(p, s);
     case "stilt_house": return riverland(p, s);
     case "western_street": return westernStreet(p, s);
@@ -706,7 +742,7 @@ export function drawSetting(p: Paint, s: Place) {
 
 /** The ground line where the household stands, per setting. */
 export function frontLine(setting?: string): number {
-  return setting === "city" || setting === "western_street" ? 167 : 166;
+  return setting === "city" || setting === "western_street" || setting === "indonesian_town" ? 167 : 166;
 }
 
 export { motorbike };

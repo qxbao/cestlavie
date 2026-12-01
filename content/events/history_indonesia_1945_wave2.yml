@@ -1,0 +1,806 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Second Indonesia wave: later-period gaps, Decisions and age-specific cards.
+
+- id: hist_indonesia_w2_revolution_shelter
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  heavy: [violence]
+  scene: [hearth]
+  title: "Bếp chung ngoài sân"
+  text: "Một nhà mở cổng cho người chạy loạn từ vùng giao tranh nấu nhờ ngoài sân. Gạo góp đã đủ, mỗi tội người đến sau không có bát."
+  when: "year >= 1945 && year <= 1949 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Tách lượt cho người chưa ăn"
+      outcomes:
+        - { weight: 1, text: "Người coi bếp múc riêng một nồi nhỏ. Nhà có người về trễ vẫn còn phần.", effects: {relations: 2} }
+    - id: second
+      label: "Hỏi nhà nào cho mượn bát"
+      outcomes:
+        - { weight: 1, text: "Hàng xóm bưng cả rổ bát cũ sang, dặn đếm kỹ để trả cho đủ.", effects: {knowledge: 1} }
+
+- id: hist_indonesia_w2_children_return
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [envelope]
+  title: "Tên bạn trên tờ tìm người"
+  text: "Nhà chung treo danh sách những người đã về. Một đứa nhỏ rủ viết thêm tên mình vào góc giấy để ai đi qua cũng nhận ra."
+  when: "year >= 1945 && year <= 1949 && age >= 6 && age <= 13"
+  weight: 2
+  choices:
+    - id: first
+      label: "Cùng viết thêm tên xóm"
+      outcomes:
+        - { weight: 1, text: "Người giữ bảng thấy vậy bèn đọc cả tên xóm, đỡ nhầm với một đứa trẻ khác.", effects: {knowledge: 1} }
+    - id: second
+      label: "Hỏi chỗ dán riêng cho trẻ"
+      outcomes:
+        - { weight: 1, text: "Họ hạ tờ giấy xuống thấp vừa tầm mắt để bọn trẻ tự dò tên.", effects: {relations: 1} }
+
+- id: hist_indonesia_w2_soldier_lay_down
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [ledger]
+  title: "Giấy thôi phiên gác"
+  text: "Người vừa giải ngũ xin vào làm ở ga tàu. Tờ giấy cũ chỉ ghi mấy năm đi gác, trong khi nhà ga cần người biết coi kho."
+  when: "year >= 1949 && year <= 1952 && age >= 18 && occupation != \"\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Giúp kể việc đã làm ngoài gác"
+      outcomes:
+        - { weight: 1, text: "Người tuyển nghe nhắc đến chuyện giữ kho, bèn hẹn thử việc một buổi.", effects: {relations: 2} }
+    - id: second
+      label: "Chỉ chỗ học việc trước"
+      outcomes:
+        - { weight: 1, text: "Họ chép vội địa chỉ một xưởng gần đó đang nhận thợ mới.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_station_return
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  small: true
+  scene: [indonesian_town]
+  title: "Lối xuống ga quen đã đổi"
+  text: "Bạn vẫn nhớ lối xuống chợ nằm ngay cuối sân ga. Một người mới tới chỉ sang ngõ khác vì cây cầu cũ đã rào lại."
+  when: "year >= 1949 && year <= 1952 && age >= 60"
+  weight: 2
+  choices:
+    - id: first
+      label: "Cùng họ đi thử lối mới"
+      outcomes:
+        - { weight: 1, text: "Bạn tìm được một bậc đá nghỉ chân trước khi phải bước xuống dốc.", effects: {health: 1} }
+    - id: second
+      label: "Đứng đợi người đi cùng khỏi lạc"
+      outcomes:
+        - { weight: 1, text: "Người ấy vẫn đi theo lối cũ vòng tới, mừng rỡ khi thấy bạn đứng chờ.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_federal_trade
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Giấy gửi hàng hai con dấu"
+  text: "Người nhận hàng dặn giấy qua trạm vẫn phải đóng dấu địa phương. Họ nhờ bạn nhớ gửi lại một bản sao ở bến."
+  when: "year >= 1949 && year <= 1950 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Kiểm giấy với người coi trạm"
+      outcomes:
+        - { weight: 1, text: "Một bản được đóng dấu nhận sau khi bạn điền đủ tên người nhận hàng.", effects: {knowledge: 2} }
+    - id: second
+      label: "Hẹn người gửi ra bến đối chiếu"
+      outcomes:
+        - { weight: 1, text: "Hai người giữ đủ hai bản sao, hôm hàng cập bến khỏi phải chạy tìm nhau.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_village_water_rebuild
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [village]
+  title: "Miệng giếng lấp dưới gạch"
+  text: "Dọn đống gạch đổ sau chiến sự, người đào chạm phải miệng giếng cũ. Cả xóm đang khát nước, nhưng giếng vừa khơi chưa thể múc ngay."
+  when: "year >= 1945 && year <= 1952 && age >= 16 && residence == \"rural\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Hỏi trạm y tế cách thử nước"
+      outcomes:
+        - { weight: 1, text: "Trạm dặn đậy kín miệng giếng lại trong lúc chờ người xuống kiểm tra.", effects: {knowledge: 2} }
+    - id: second
+      label: "Mang thêm chum ra điểm lấy nước"
+      outcomes:
+        - { weight: 1, text: "Những nhà ở xa đỡ phải đội nắng đi lại hai lượt trong ngày.", effects: {relations: 2, money: -0.04} }
+
+- id: hist_indonesia_w2_republic_school_language
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Tên làng trong sách địa lý"
+  text: "Sách in tên làng khác hẳn cách người nhà vẫn gọi. Người dạy hỏi cả lớp xem có ai từng nghe qua cả hai cái tên này chưa."
+  when: "year >= 1950 && year <= 1965 && age >= 14 && age <= 19 && in_school"
+  weight: 2
+  choices:
+    - id: first
+      label: "Đọc cả hai tên, chỉ lên bảng"
+      outcomes:
+        - { weight: 1, text: "Cả lớp nhận ra hai tên chỉ cùng một chỗ. Người dạy viết thêm cách gọi địa phương lên bảng.", effects: {knowledge: 2} }
+    - id: second
+      label: "Xin người lớn tuổi viết lại tên cũ"
+      outcomes:
+        - { weight: 1, text: "Một cụ già mang cuốn sổ làng đến đối chiếu, rồi bảo nên giữ cả hai cách viết.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_balai_books
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  small: true
+  scene: [desk]
+  title: "Sách mới chỉ đủ nửa lớp"
+  text: "Mỗi dãy bàn chỉ được chia vài cuốn sách. Người dạy hỏi lớp muốn ngồi ghép đôi đọc chung hay thay phiên mang sách về nhà."
+  when: "year >= 1950 && year <= 1970 && age >= 14 && age <= 19 && in_school"
+  weight: 2
+  choices:
+    - id: first
+      label: "Đọc ghép đôi cho kịp bài"
+      outcomes:
+        - { weight: 1, text: "Bạn đọc chậm lại một nhịp để bạn cùng bàn kịp dò theo từng dòng.", effects: {knowledge: 2} }
+    - id: second
+      label: "Xếp lịch mượn cho bạn ở xa"
+      outcomes:
+        - { weight: 1, text: "Cả nhóm nhường ngày phiên chợ cho những bạn không tiện ghé trường thêm lượt.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_clinic_island_schedule
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [stilt_house]
+  title: "Giờ khám dời theo chuyến đò"
+  text: "Trạm y tế mới dán bảng giờ khám khác trước. Một người bên kia bến nhẩm tính, đi đò sang kiểu gì cũng phải ngủ lại một đêm."
+  when: "year >= 1950 && year <= 1975 && age >= 60"
+  weight: 2
+  choices:
+    - id: first
+      label: "Xin trạm giữ lượt sau chuyến đò"
+      outcomes:
+        - { weight: 1, text: "Trạm đồng ý chừa một lượt cuối buổi cho khách từ bến bên kia sang.", effects: {relations: 2} }
+    - id: second
+      label: "Hỏi lịch đoàn khám lưu động"
+      outcomes:
+        - { weight: 1, text: "Bạn hỏi được một điểm khám gần bến hơn để báo cho cả nhóm.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_school_for_older_worker
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Lớp chữ sau tiếng còi xưởng"
+  text: "Lớp học chữ mở đúng lúc công nhân đổi ca. Người dạy hỏi có ai chỉ thu xếp đi học được hai buổi mỗi tuần không."
+  when: "year >= 1950 && year <= 1964 && age >= 18 && occupation != \"\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Xin mở thêm buổi trước ca chiều"
+      outcomes:
+        - { weight: 1, text: "Lớp xếp thêm một buổi sáng cho nhóm thợ làm ca chiều kịp theo.", effects: {relations: 2} }
+    - id: second
+      label: "Mượn vở mẫu về tự tập viết"
+      outcomes:
+        - { weight: 1, text: "Bạn mượn được tập bài mẫu, tối rảnh lại lôi ra nắn nót viết hết trang.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_parliament_radio
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [night]
+  title: "Đài lại báo đổi nội các"
+  text: "Mấy người nghe đài cố nhớ cho xuể tên các bộ trưởng mới. Một người bên cạnh chỉ băn khoăn không biết xấp giấy mình đã nộp có phải làm lại không."
+  when: "year >= 1950 && year <= 1959 && age >= 8"
+  weight: 2
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_w2_ballot_where
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Hai điểm bầu cử trùng tên"
+  text: "Tờ hướng dẫn ghi tên một ngôi trường ở đầu phố. Người đi qua nhắc tên ngôi trường bên xóm cạnh cũng giống hệt thế."
+  when: "year == 1955 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Cùng người ghi sổ kiểm lại cổng"
+      outcomes:
+        - { weight: 1, text: "Họ viết thêm tên đường vào giấy, chỉ rõ cổng mới cho người phát phiếu.", effects: {knowledge: 2} }
+    - id: second
+      label: "Nhờ quầy nước dán sơ đồ đường"
+      outcomes:
+        - { weight: 1, text: "Người đến sớm nhìn sơ đồ rồi đứng chỉ đường cho những người tới sau.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_bandung_project
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Tìm đường biển tới Bandung"
+  text: "Nghe bản tin hội nghị Á–Phi xong, nhóm bạn mượn tấm bản đồ lớn nhưng tìm mãi không thấy tên vài nước mới đọc trên đài."
+  when: "year >= 1955 && year <= 1960 && age >= 14 && age <= 19 && in_school"
+  weight: 2
+  choices:
+    - id: first
+      label: "Ghi tên rồi tra tập bản đồ"
+      outcomes:
+        - { weight: 1, text: "Bạn lần ra được hai tuyến đường biển mà không phải đoán mò theo tên cảng.", effects: {knowledge: 2} }
+    - id: second
+      label: "Nhờ người ra bến hỏi đường tàu"
+      outcomes:
+        - { weight: 1, text: "Người quen ở bến kể rành rọt vì sao có đoàn phải đổi tàu dọc đường mới tới được Indonesia.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_bandung_printing
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Xấp tin hội nghị ra muộn"
+  text: "Mấy xấp tờ tin hội nghị rời nhà in lúc xe giao báo đã chạy mất. Người trực quầy đề nghị chia bớt một phần cho ai tiện đường qua khu trung tâm."
+  when: "year == 1955 && age >= 14 && residence == \"urban\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Chia xấp tin theo từng tuyến"
+      outcomes:
+        - { weight: 1, text: "Mỗi người ôm gọn một xấp, ghi sẵn tên phố đã phát vào mép giấy.", effects: {knowledge: 2} }
+    - id: second
+      label: "Đọc to bản tin tại quầy"
+      outcomes:
+        - { weight: 1, text: "Vài người đứng nghe xong, tình nguyện ôm thêm một xấp về phát cho hàng xóm.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_new_coop_store
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [market]
+  title: "Kho hợp tác xã chật chỗ"
+  text: "Người coi kho kẻ vạch phấn trên sàn để tách gạo bán khỏi lúa giống. Kho đang chật cứng, chưa biết xếp bao của hộ mới vào đâu."
+  when: "year >= 1950 && year <= 1975 && age >= 16 && residence == \"rural\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Dời gạo ra cửa, nhường chỗ giống"
+      outcomes:
+        - { weight: 1, text: "Góc kho phía trong thoáng khô hơn hẳn, chỉ bất tiện cho người tới lấy gạo phải đi vòng thêm đoạn.", effects: {knowledge: 2} }
+    - id: second
+      label: "Nhờ các nhà thay phiên giữ giống"
+      outcomes:
+        - { weight: 1, text: "Các hộ bàn nhau tối nay khiêng mấy bao về cất tạm ở nhà nào khô ráo nhất.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_union_shifts
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [ledger]
+  title: "Giờ chờ hàng tính nửa công"
+  text: "Người phát phiếu bảo giờ đứng chờ xe hàng chỉ được tính nửa công. Mấy người đứng cạnh xúm lại xin xem lại sổ chấm công."
+  when: "year >= 1950 && year <= 1964 && age >= 18 && occupation != \"\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Ghi riêng giờ chờ vào bảng công"
+      outcomes:
+        - { weight: 1, text: "Quản đốc chịu ngồi xuống đối chiếu lại từng con số trước lúc tan ca.", effects: {knowledge: 2} }
+    - id: second
+      label: "Đưa chuyện tính công ra cuộc họp"
+      outcomes:
+        - { weight: 1, text: "Thợ ở các ca khác nghe vậy mới hay giờ chờ của họ cũng bị cắt xén như thế.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_naturalisation_registry
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [desk]
+  title: "Hai giấy viết tên khác nhau"
+  text: "Ở bàn tiếp nhận hồ sơ, người ta hỏi vặn sao cùng một tên mà giấy cũ giấy mới viết khác nhau. Người đứng chờ sau bạn thở dài bảo họ cũng từng phải giải thích y vậy."
+  when: "year >= 1958 && year <= 1965 && age >= 18 && standing == \"persecuted\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Mang giấy ghi tên dùng lâu nhất"
+      outcomes:
+        - { weight: 1, text: "Người nhận hồ sơ ghi chú lại cách đối chiếu để lần sau khỏi bị hỏi lại từ đầu.", effects: {knowledge: 2} }
+    - id: second
+      label: "Nhờ người biết cả hai chữ đi cùng"
+      outcomes:
+        - { weight: 1, text: "Họ giải thích rành rẽ thứ tự họ tên, rồi ngồi kiểm lại bản sao cùng bạn.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_land_reform_reply
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [ledger]
+  title: "Thửa ruộng ven sông đổi dòng"
+  text: "Khi kê khai ruộng theo luật mới, hai hộ cùng điền tên vào một thửa đất vì con sông đổi dòng. Người giữ sổ hỏi cả hai nhà muốn mời ai ra chỉ ranh."
+  when: "year >= 1960 && year <= 1964 && age >= 16 && residence == \"rural\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Gọi người từng cắm mốc trước lũ"
+      outcomes:
+        - { weight: 1, text: "Họ chỉ ngay ra gốc cây cổ thụ vẫn khớp đúng vị trí trên bản đồ cũ.", effects: {knowledge: 2} }
+    - id: second
+      label: "Ghi nhận cả hai lời khai chờ xét"
+      outcomes:
+        - { weight: 1, text: "Hai hộ chịu đợi qua vụ gặt rồi cùng ra bờ sông chỉ lại ranh giới.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_guided_proposal
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [desk]
+  title: "Kiến nghị qua nhiều cửa"
+  text: "Bạn nhận được tờ kiến nghị về tiền công, kèm lời dặn chỉ chuyển qua một đầu mối. Người gửi cứ hỏi đi hỏi lại xem họ có còn được lên tiếng nữa không."
+  when: "year >= 1959 && year <= 1965 && age >= 18 && office.way == \"appointment\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Giữ nguyên lời kiến nghị khi chuyển"
+      outcomes:
+        - { weight: 1, text: "Hồ sơ đi chậm hơn một nhịp, nhưng ý kiến của họ vẫn còn nguyên văn khi trên hỏi lại.", effects: {renown: 2, heat: 1} }
+    - id: second
+      label: "Xếp lịch để người gửi tự trình bày"
+      outcomes:
+        - { weight: 1, text: "Người giữ lịch nể tình dành ra một quãng ngắn ở cuối buổi họp.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_womens_coop_roof
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Tiền góp sửa mái nhà chung"
+  text: "Người giữ sổ đi thu từng khoản nhỏ để sửa mái nhà chung. Một nhà chưa xoay đủ tiền, nhưng trong nhà lại có người biết lợp mái đang rảnh tay."
+  when: "year >= 1950 && year <= 1975 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Tính công lợp mái thay tiền góp"
+      outcomes:
+        - { weight: 1, text: "Mái nhà lợp xong kịp trước cơn mưa lớn, nhà ấy cũng đỡ phải chạy vay tiền.", effects: {relations: 2} }
+    - id: second
+      label: "Chia việc sửa mái làm hai đợt"
+      outcomes:
+        - { weight: 1, text: "Cả nhóm vá những chỗ dột nặng trước, phần cửa sổ đợi đợt góp sau.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_bali_dancers
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [altar]
+  title: "Đổi giờ tập vì buổi lễ"
+  text: "Đội múa xin tập sớm vì sân phải dọn trống làm lễ. Hai người ở xóm xa than giờ ấy sớm quá, chưa có chuyến xe nào chạy."
+  when: "year >= 1950 && year <= 1975 && age >= 12 && faith == \"hindu\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Hẹn luyện đoạn khó ở gian nhỏ"
+      outcomes:
+        - { weight: 1, text: "Người ở xa lên tới nơi vừa kịp ghép vào phần tập chung.", effects: {relations: 2} }
+    - id: second
+      label: "Chép nhịp nhạc để tập riêng trước"
+      outcomes:
+        - { weight: 1, text: "Đến sân muộn hơn một chút nhưng họ bắt nhịp ngay vào đoạn chuyển.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_bali_gamelan
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [hearth]
+  title: "Chiêng đồng hai làng mượn chung"
+  text: "Làng bên ngỏ ý mượn dàn chiêng đúng ngày đội bạn cũng hẹn tập. Người giữ nhạc cụ dặn hai bên bàn cho kỹ giờ giao trả."
+  when: "year >= 1950 && year <= 1975 && age >= 12 && faith == \"hindu\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Chốt giờ trả chiêng trên lịch"
+      outcomes:
+        - { weight: 1, text: "Đến phiên đổi lượt, người đi khiêng chiêng biết chắc phải chờ ở đâu.", effects: {relations: 2} }
+    - id: second
+      label: "Xin tập ké ở sân làng bên"
+      outcomes:
+        - { weight: 1, text: "Hai đội tập nối ca với nhau, còn học lỏm thêm được mấy đoạn nhạc mới.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_fishing_ice
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [stilt_house]
+  title: "Kho đá đầy lúc thuyền về"
+  text: "Người coi kho đá muốn ưu tiên thuyền sắp chở cá đi xa. Mấy giỏ cá cuối cầu phơi nắng từ sáng bắt đầu bốc mùi."
+  when: "year >= 1950 && year <= 1975 && age >= 16 && residence == \"rural\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Chia đá theo giờ phải chờ"
+      outcomes:
+        - { weight: 1, text: "Mấy giỏ tới sớm được ướp đá trước, thuyền đi xa nhận phần còn lại sát giờ nổ máy.", effects: {knowledge: 2} }
+    - id: second
+      label: "Đổi giờ giao hàng với xe"
+      outcomes:
+        - { weight: 1, text: "Chủ xe cho mấy giỏ cuối cầu lên hàng trước, khỏi cần chờ thêm đá.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_cocoa_seed_trial
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [village]
+  title: "Hàng cây giống thử nghiệm"
+  text: "Người coi vườn ươm định trồng hết giống mới vào mảnh đất tốt nhất. Một hộ góp ý nên chia ra xem giống cây có chịu nổi đất dốc hay không."
+  when: "year >= 1964 && year <= 1975 && age >= 16 && residence == \"rural\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Trồng hai chỗ, ghi ngày xuống giống"
+      outcomes:
+        - { weight: 1, text: "Các hộ hẹn nhau qua mùa mưa sẽ đếm lại số cây sống ở từng khoảnh.", effects: {knowledge: 2} }
+    - id: second
+      label: "Giữ một hàng cây làm mẫu"
+      outcomes:
+        - { weight: 1, text: "Những hộ chưa có giống cũng học được cách che gốc chống nắng gắt.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_detention_1965
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  heavy: [violence]
+  salience: major
+  scene: [envelope]
+  title: "Danh sách trước cửa nhà chung"
+  text: "Sau biến cố cuối tháng Chín, nhiều người bị bắt đi. Từng tốp người kéo tới nhà chung hỏi tin, nhưng tờ giấy dán trước cửa chỉ ghi vỏn vẹn ngày đã nhận đơn."
+  when: "year >= 1965 && year <= 1966 && age >= 8"
+  weight: 3
+  choices:
+    - id: first
+      label: "Chép lại những tên đã xác nhận"
+      outcomes:
+        - { weight: 1, text: "Người giữ sổ đọc lại từng cái tên, đánh dấu riêng những người vẫn bặt tin chưa rõ nơi giam.", effects: {relations: 2, happiness: -2} }
+    - id: second
+      label: "Hỏi giờ đóng cửa nơi nhận đơn"
+      outcomes:
+        - { weight: 1, text: "Bạn hỏi được giờ tiếp nhận hồ sơ rồi ra báo lại cho đám đông ngoài cửa.", effects: {knowledge: 2, happiness: -2} }
+
+- id: hist_indonesia_w2_quiet_factory
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  heavy: [violence]
+  scene: [ledger]
+  title: "Một chỗ trống trong xưởng"
+  text: "Người giữ bảng công gạch ngang tên một thợ vừa bị bắt. Giờ nghỉ, có người khẽ hỏi không biết họ còn được lĩnh phần công đã làm trước đó không."
+  when: "year >= 1965 && year <= 1967 && age >= 18 && occupation != \"\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Xin ghi rõ số công còn thiếu"
+      outcomes:
+        - { weight: 1, text: "Người giữ sổ xếp riêng tờ tính công, phòng khi người nhà họ tới hỏi.", effects: {relations: 2} }
+    - id: second
+      label: "Tìm người hỏi giấy thôi việc"
+      outcomes:
+        - { weight: 1, text: "Người ở bàn giấy chỉ rõ khoản nào còn được trả và dặn giữ kỹ phiếu công cũ.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_teacher_letter_vacancy
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [desk]
+  title: "Người dạy cũ không trở lại"
+  text: "Người dạy cũ không thấy quay lại, hai lớp phải ngồi dồn vào một phòng. Đám học sinh dãy cuối căng tai nghe mà chữ được chữ mất."
+  when: "year >= 1966 && year <= 1968 && age >= 14 && age <= 19 && in_school"
+  weight: 2
+  choices:
+    - id: first
+      label: "Xin chuyển tiết đọc sang phòng nhỏ"
+      outcomes:
+        - { weight: 1, text: "Căn phòng nhỏ vừa khít hai dãy bàn, được cái ai ngồi đâu cũng nghe rõ.", effects: {relations: 2} }
+    - id: second
+      label: "Mượn phần bài chưa được giảng"
+      outcomes:
+        - { weight: 1, text: "Người coi thư viện giúp bạn tra trước mấy chỗ khó cho kịp kỳ học sau.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_inflation_meals
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  sensitive: true
+  scene: [market]
+  title: "Cuối ngày thiếu tiền đong gạo"
+  text: "Giá gạo nhảy vọt từ sau phiên chợ trước, còn tiền công vẫn y nguyên. Chủ hàng hỏi bạn muốn đong nửa cân hay ghi sổ phần thiếu."
+  when: "year >= 1964 && year <= 1968 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Đong đủ gạo, ghi sổ phần thiếu"
+      outcomes:
+        - { weight: 1, text: "Nhà vẫn đủ gạo ăn mấy ngày tới. Chủ hàng ghi ngay ngày hẹn trả lên tờ phiếu.", effects: {money: -0.12, relations: 1} }
+    - id: second
+      label: "Mua ít lại, ăn độn vài bữa"
+      outcomes:
+        - { weight: 1, text: "Bạn không phải mang nợ, nhưng bữa nào cũng phải co kéo tính từng bát cơm.", effects: {money: -0.03, happiness: -1} }
+
+- id: hist_indonesia_w2_rupiah_school_math
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Hai cột số trên bảng đen"
+  text: "Trong bài toán đổi tiền, người dạy viết số tiền cũ bên trái, tiền mới bên phải. Một bạn loay hoay cộng nhầm hai cột vào nhau."
+  when: "year >= 1965 && year <= 1967 && age >= 6 && age <= 13 && in_school"
+  weight: 2
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_w2_permit_1967
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Đơn mở xưởng và lối đi"
+  text: "Hồ sơ mở xưởng đã đủ chữ ký, nhưng mấy nhà bên cạnh lại gửi đơn đòi chừa lối ra giếng. Bạn được giao xem xét cả hai tờ đơn."
+  when: "year >= 1967 && year <= 1975 && age >= 18 && office.way == \"appointment\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Mời chủ xưởng xuống xem lối cũ"
+      outcomes:
+        - { weight: 1, text: "Họ chịu lùi hàng rào vào một đoạn. Giấy phép được kẹp thêm bản vẽ mới.", effects: {relations: 2, renown: 1} }
+    - id: second
+      label: "Bắt nộp lại bản vẽ có lối riêng"
+      outcomes:
+        - { weight: 1, text: "Hồ sơ phải chờ đợt xét sau, đổi lại người qua giếng có đường đi ghi rõ trên giấy.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_asean_students
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Tên hải cảng trên mảnh giấy"
+  text: "Viết bài về các nước vừa lập hiệp hội, một bạn chọn đúng hải cảng nhà mình từng gửi hàng sang. Bạn ấy lúng túng không biết trường đã có bản đồ mới chưa."
+  when: "year >= 1967 && year <= 1975 && age >= 14 && age <= 19 && in_school"
+  weight: 2
+  choices:
+    - id: first
+      label: "Ghép hai bài để so đường hàng"
+      outcomes:
+        - { weight: 1, text: "Hai đứa lần ra đúng chỗ phải chuyển tàu rồi chép thêm vào bài viết.", effects: {knowledge: 2} }
+    - id: second
+      label: "Mượn người đưa thư bản đồ tàu"
+      outcomes:
+        - { weight: 1, text: "Người ở quầy bưu điện chỉ rõ hai cảng trùng tên để bạn về kể lại cho lớp.", effects: {relations: 1} }
+
+- id: hist_indonesia_w2_export_cloth_tag
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Nhãn lô vải hai thứ tiếng"
+  text: "Một lô vải xuất đi bị trả về vì khách đọc nhầm cỡ. Người coi kho phân vân không biết nên viết lại nhãn hay chia bọc riêng từng cỡ."
+  when: "year >= 1967 && year <= 1975 && age >= 18 && occupation != \"\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Viết lại nhãn, kẹp mẫu ngoài kiện"
+      outcomes:
+        - { weight: 1, text: "Thợ đóng hàng liếc qua là nhận đúng cỡ ngay khi xếp lô mới.", effects: {knowledge: 2} }
+    - id: second
+      label: "Gói riêng từng cỡ, đánh dấu sổ"
+      outcomes:
+        - { weight: 1, text: "Ca sau nhìn sổ kho tự kiểm số kiện được ngay, khỏi phải tháo từng bó.", effects: {relations: 2} }
+
+- id: hist_indonesia_w2_milk_school_share
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  small: true
+  scene: [hearth]
+  title: "Chiếc cốc cho bàn cuối"
+  text: "Giờ ra chơi có một bình nước để chia cho cả lớp. Nhìn xuống bàn cuối, bạn thấy số cốc ít hơn số người ngồi."
+  when: "year >= 1973 && year <= 1975 && age >= 6 && age <= 13 && in_school"
+  weight: 2
+  choices:
+    - id: first
+      label: "Mang cốc của mình xuống cho nhóm"
+      outcomes:
+        - { weight: 1, text: "Cả bàn chia nhau uống làm hai lượt, chẳng ai phải đứng chờ khát.", effects: {relations: 2} }
+    - id: second
+      label: "Xin phép bưng bình ra cuối dãy"
+      outcomes:
+        - { weight: 1, text: "Người coi bình dặn rót lưng cốc thôi để xem có đủ chia đều cho tất cả không.", effects: {knowledge: 1} }
+
+- id: hist_indonesia_w2_inpres_teacher_commute
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [rain]
+  title: "Đoạn đường trơn tới trường mới"
+  text: "Ngôi trường mới dựng bên kia con mương. Mấy nhà trong xóm rủ nhau góp tre làm tay vịn cho đoạn dốc trơn."
+  when: "year >= 1973 && year <= 1975 && age >= 16 && residence == \"rural\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Góp công dựng tay vịn đoạn dốc"
+      outcomes:
+        - { weight: 1, text: "Chiều hôm ấy, lũ trẻ kéo nhau đi thử, đường vẫn rộng đủ cho người đi ngược chiều.", effects: {relations: 2} }
+    - id: second
+      label: "Tìm lối vòng khô ráo quanh mương"
+      outcomes:
+        - { weight: 1, text: "Một lối mòn cũ được đưa lại vào bản đồ đi học mùa mưa.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_court_names
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Hai tên đất trên văn bản"
+  text: "Người đưa bản sao qua bàn hỏi bạn có đọc ra hai tên chỗ ở khác nhau không. Họ chỉ ngón tay vào một tên từ hồ sơ cũ và một tên đang dùng."
+  when: "year >= 1950 && year <= 1975 && age >= 18"
+  weight: 2
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_w2_ceramic_latrine
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Mảnh gạch láng bên hiên"
+  text: "Người thợ bảo mấy miếng gạch nứt này vẫn dùng kê chậu được. Bạn đứng nghe họ gõ thử từng viên xem chỗ nào còn đặc."
+  when: "year >= 1950 && year <= 1975 && age >= 60"
+  weight: 2
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_w2_old_route_steam
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [stilt_house]
+  title: "Ánh đèn nhận bến lúc tối"
+  text: "Người từng đi tàu nhỏ chỉ ra bến cũ ngày xưa chỉ có đúng một ngọn đèn. Đứa trẻ đứng cạnh ngó ra, bảo chỗ ấy bây giờ mọc thêm cầu gỗ rồi."
+  when: "year >= 1950 && year <= 1975 && age >= 60"
+  weight: 2
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_w2_reading_tin_box
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  small: true
+  scene: [desk]
+  title: "Hộp bút kêu lạch cạch"
+  text: "Mỗi lần bàn rung, cây bút trong hộp thiếc lại gõ lạch cạch. Bạn ngồi cạnh hỏi mượn chiếc hộp để cất mấy cục tẩy khỏi lăn mất."
+  when: "year >= 1950 && year <= 1975 && age >= 6 && age <= 13 && in_school"
+  weight: 2
+  choices:
+    - id: first
+      label: "Lót giấy dưới đáy hộp dùng chung"
+      outcomes:
+        - { weight: 1, text: "Hộp bút êm ru không kêu nữa. Mấy cục tẩy nằm gọn ngay sau cây bút.", effects: {relations: 1} }
+    - id: second
+      label: "Mượn vải vụn bọc đồ nhỏ"
+      outcomes:
+        - { weight: 1, text: "Hai đứa có riêng một túi vải nhỏ, đang giờ học khỏi phải lục tung hộp.", effects: {knowledge: 1} }
+
+- id: hist_indonesia_w2_rainyard_old_rice
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  small: true
+  scene: [rain]
+  title: "Chỗ phơi gạo dưới mái hiên"
+  text: "Người hàng xóm mới dọn đến lại mang gạo ra phơi đúng góc mưa hay tạt. Bạn nhớ hồi sân mới mở rộng, người ta toàn đặt nong về phía kia."
+  when: "year >= 1950 && year <= 1975 && age >= 60"
+  weight: 2
+  choices:
+    - id: first
+      label: "Chỉ sang thềm gạch cao hơn"
+      outcomes:
+        - { weight: 1, text: "Họ kịp khiêng nong gạo lên chỗ cao trước khi cơn mưa ập xuống.", effects: {relations: 1} }
+    - id: second
+      label: "Mượn tấm phên che gió tạt"
+      outcomes:
+        - { weight: 1, text: "Hai nhà cùng chằng lại tấm phên chắn bớt hướng gió lùa.", effects: {knowledge: 1} }
+
+- id: hist_indonesia_w2_repair_clinic_glasses
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Ốc kính rơi ở trạm khám"
+  text: "Con ốc gọng kính lão của một người bỗng rơi xuống gầm ghế. Đến lượt đứng dậy vào khám, họ vội nhắc mọi người đừng kéo lê chân ghế."
+  when: "year >= 1950 && year <= 1975 && age >= 60"
+  weight: 2
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_w2_bird_book
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [village]
+  title: "Con chim đậu sau mái ngói"
+  text: "Một đứa chỉ lên mái ngói, gọi tên con chim theo tiếng xóm mình. Đứa khác cãi bằng cái tên khác, rồi cả hai nín thở đợi con chim cất tiếng kêu lại."
+  when: "year >= 1950 && year <= 1975 && age >= 6 && age <= 13"
+  weight: 2
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_w2_rooftop_laundry
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  scene: [rain]
+  title: "Dây phơi chung mắc ngang lối"
+  text: "Người trên lầu hạ dây phơi tránh mưa, làm tuột lộ ra một nút buộc lỏng. Người đi ngang xin sợi dây khác cột lại cho chắc trước khi trời sập tối."
+  when: "year >= 1950 && year <= 1975 && age >= 14 && residence == \"urban\""
+  weight: 2
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_w2_village_tin_schedule
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  small: true
+  scene: [hearth]
+  title: "Giờ họp trùng ngày giỗ"
+  text: "Tờ lịch họp vừa dán lên tường, một nhà chạy ra xin dời giờ vì hôm ấy có giỗ đón họ hàng. Người viết lịch quay sang hỏi ai đứng ra báo lại giúp."
+  when: "year >= 1950 && year <= 1975 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Chuyển giờ họp và báo từng nhóm"
+      outcomes:
+        - { weight: 1, text: "Mọi người nhận được tin đổi giờ trước khi kịp thu xếp đi chợ.", effects: {relations: 2} }
+    - id: second
+      label: "Để giấy góp ý cho người vắng"
+      outcomes:
+        - { weight: 1, text: "Người coi phòng đặt sẵn tờ giấy ngay cạnh cửa từ sáng sớm.", effects: {knowledge: 2} }
+
+- id: hist_indonesia_w2_regional_ferry_senior
+  status: reviewed
+  brief: indonesia/1945-1975
+  once: true
+  small: true
+  scene: [stilt_house]
+  title: "Túi đồ ngay lối lên đò"
+  text: "Đò vừa cập bến, một người đứng tuổi đang loay hoay kéo túi hành lý khỏi lối đi. Hai người phía sau đứng khựng lại, chưa biết lách bên nào."
+  when: "year >= 1950 && year <= 1975 && age >= 60"
+  weight: 2
+  choices:
+    - id: first
+      label: "Giữ hộ túi để họ lên trước"
+      outcomes:
+        - { weight: 1, text: "Đò rời bến, họ nhận lại túi rồi vỗ chỗ chỉ bạn ngồi góc ít lắc.", effects: {relations: 1} }
+    - id: second
+      label: "Chỉ sang đoạn cầu còn trống"
+      outcomes:
+        - { weight: 1, text: "Mấy người phía sau lách lên được ngay, người mang túi nặng cũng đỡ phải vội.", effects: {happiness: 1} }

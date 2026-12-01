@@ -71,6 +71,10 @@ func (l *Life) moveTo(id string, year int, entry *Entry) {
 		return
 	}
 	l.departures = append(l.departures, residenceDeparture{territory: l.terr.ID, year: year})
+	if l.homesickBand != 0 { // the band belongs to the place left; next year's score starts afresh
+		l.homesickBand = 0
+		l.factsDirty = true
+	}
 	l.sellBusinessesLeftBehind(entry)
 	l.terr = l.c.World.Territory(id)
 	l.residenceKind = residenceKind(l.seed, year, l.terr.At(year).UrbanShare)
@@ -79,6 +83,7 @@ func (l *Life) moveTo(id string, year int, entry *Entry) {
 	l.setMoneyMarket(year)
 	l.updateIncomeRank()
 	l.transferEmployment(year, entry)
+	l.refreshAway()
 }
 
 // yearsHere counts the years since the Life arrived in its current Territory (its age if it never moved).

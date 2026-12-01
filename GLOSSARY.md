@@ -54,6 +54,30 @@ _Avoid_: afterlife score, grade
 The list of every Imprint, showing those an account has met in full and the others only by a hint of how they are gained.
 _Avoid_: codex, collection
 
+**Hidden line** (Tuyến ẩn):
+A quest line only a Soul bearing a given Imprint can meet: a chain of Life cards, or an Afterlife quest line; the Imprint Book shows it as "???" until it opens (ADR 0030).
+_Avoid_: secret quest, side quest
+
+**Social insurance** (Bảo hiểm xã hội):
+The years a Life's insured work paid in and their pay, from which its pension is figured; informal Occupations pay none and get only the social pension (ADR 0034).
+_Avoid_: retirement fund, contributions score
+
+**Informal Occupation** (Nghề phi chính thức):
+A bright Occupation usually worked off the books (day labour, a smallholding, a trade of one's own), which pays no social insurance where only formal work is covered.
+_Avoid_: black-market job (that is a grey or dark Occupation)
+
+**Rarity** (Độ hiếm):
+How hard an Imprint is to get: common, rare or legendary; it caps how strong the Imprint may be (ADR 0033).
+_Avoid_: tier, level, grade
+
+**Summit** (Đỉnh cao):
+A height a Life has reached at least once, kept after it falls from it: the top of an Office track, power seized in a Coup, a billion-dollar Venture, the top rank of an Occupation; hard-route Imprints are earned by it (ADR 0033).
+_Avoid_: achievement, peak (reserved for an Afterlife Role's highest rank)
+
+**Imprint notice** (Thông báo dấu ấn):
+The toast shown when an account meets an Imprint or opens a Hidden line for the first time.
+_Avoid_: achievement, trophy
+
 **Afterlife Role** (Vai trò):
 A position a Soul holds in the Afterlife (hungry ghost, demon, soul-collector, Judge, Yama, Valkyrie…) with a rank ladder, travel rights between Realms and the mortal world, and its own quest lines.
 _Avoid_: class, job, afterlife career
@@ -85,6 +109,14 @@ _Avoid_: leaderboard, ranking
 **Rite** (Lễ giỗ, bổn phận họ hàng):
 A yearly duty of kin where ancestors are honoured (a death anniversary, the clan fund): a small cost and a line each year, or Relations lost while neglected (ADR 0029).
 _Avoid_: tax, subscription
+
+**Homesickness** (Nhớ quê):
+How much a Life living outside its Territory of birth misses home, a score of 0–100 derived each year from its situation; a band of it shows beside the Life facts and costs Happiness now and then (ADR 0032).
+_Avoid_: nostalgia meter, homesick stat
+
+**Closure of the way home** (Đường về đã khép):
+A period when a Life living away cannot go home (a partition, a war, a regime it fled): trips home and returns are locked with its reason (ADR 0032).
+_Avoid_: travel ban, border lock
 
 **Branch** (Nhánh rẽ):
 A Soul made from another Soul's log, cut at one answered card and answered otherwise ("what if"); the original is untouched.
@@ -144,7 +176,7 @@ A multi-axis summary of a Life (wealth, power, longevity, happiness, lineage, hi
 _Avoid_: score, points, achievement
 
 **Imprint** (Dấu ấn):
-A Soul trait received in the Afterlife and carried into the next Life (talent, obsession, memory, karmic debt, divine favor); it shapes the start of a Life and keeps acting on it, and some events happen only to a Soul that bears it.
+A Soul trait received in the Afterlife or earned in a Life and carried into the next Life (talent, obsession, memory, karmic debt, divine favor); it shapes the start of a Life and keeps acting on it, some events happen only to a Soul that bears it, and some open Hidden lines. An Imprint earned in a Life acts only from the next Life on (ADR 0030).
 _Avoid_: buff, perk, trait
 
 ## Life stats
@@ -291,6 +323,10 @@ _Avoid_: nation, country
 **World Line** (Thế tuyến):
 The fixed combination of future scenarios (after 2025) for one Soul; every Life of that Soul sees the same future.
 _Avoid_: timeline, world seed
+
+**World Line Shift** (Xoay thế tuyến):
+A change a Life makes to its Soul's World Line in one Territory, averting, ending early or provoking one scenario there from a given year; it holds for the rest of that Life and every later Life of the Soul until the Kalpa turns.
+_Avoid_: world change, butterfly effect, timeline edit
 
 **Anomaly** (Dị thường):
 A rare surreal event within a Life (past-life memory, divine intervention…), usually triggered by a Soul's Imprints.

@@ -1,0 +1,383 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Imprints earned in a Life (ADR 0030, decided with the user 2026-12-01). `earn` is read on the Life's env when it
+# ends (death_age and death_cause filled); the Imprint acts from the next Life on. The last block holds the rewards of
+# Hidden lines, given only by a line's last card or an Afterlife quest answer. Effects are large on purpose: the
+# balance gates play without Imprints (balance.Load). Source note: docs/game-design.md (Imprints earned in a Life).
+imprints:
+  - id: centenarian
+    name: Hồn trường thọ
+    text: Bạn từng sống qua trăm tuổi. Thân xác mới mang theo sức bền của một kiếp dài, nhưng cũng mang cả nỗi mỏi mệt của người đã thấy quá nhiều cuộc chia ly.
+    kind: mixed
+    rarity: rare
+    hint: Sống qua trăm tuổi.
+    earn: "age >= 100"
+    mortality: -25
+    yearly: { health: 1 }
+    quests:
+      - id: iq_day_reunion
+        name: Ngày gặp lại
+        hint: Người sống lâu sẽ thấy những người đã đi trước đang chờ ở một nơi nào đó.
+        steps:
+          - id: waiting
+            status: reviewed
+            scene: [day, hearth]
+            title: Những người chờ đợi
+            text: Trước mắt bạn là khoảng sân quen thuộc với mấy dáng người ngồi bên bậc thềm. Bạn chợt nhận ra bạn bè, anh em, người thương — những người đã lần lượt đi trước mình suốt quãng đời trăm năm.
+            choices:
+              - { id: "approach", label: "Bước lại gần họ", text: "Mỗi bước chân lại hiện rõ thêm một gương mặt cũ; ai nấy đều ngước nhìn bạn mỉm cười.", next: "table" }
+              - { id: "hesitate", label: "Đứng từ xa nhìn họ", text: "Bạn đứng chôn chân rất lâu, sợ hễ bước tới gần, tất cả sẽ tan biến như mộng ảo.", effects: { memory: 1 } }
+          - id: table
+            status: reviewed
+            scene: [day, hearth]
+            title: Bữa cơm đoàn tụ
+            text: Họ kéo bạn ngồi xuống bên mâm cơm đạm bạc. Người trách khéo sao đi lâu thế, người lặng lẽ gắp thức ăn vào bát, ai cũng chất chứa bao chuyện muốn kể.
+            choices:
+              - { id: "talk", label: "Kể cho họ nghe chuyện đã qua", text: "Bạn kể lại từng quãng đời, họ chăm chú lắng nghe như thể mới chia tay hôm qua.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 2 }, next: "farewell" }
+              - { id: "listen", label: "Ngồi lặng, nghe họ trò chuyện", text: "Bạn lặng lẽ nghe họ nhắc lại những chuyện cũ chính mình đã quên bẵng. Nước mắt nhỏ xuống bát cơm.", effects: { memory: 2 }, next: "farewell" }
+          - id: farewell
+            status: reviewed
+            scene: [day, hearth]
+            title: Lúc chia tay
+            text: Nắng ngả bóng chiều, ai cũng hiểu đã tới lúc bạn phải đi tiếp. Người bạn thương nhất nắm chặt tay bạn, dặn dù mỗi người một ngả, sợi dây này cũng chẳng đứt.
+            choices:
+              - { id: "bind", label: "Hẹn tìm lại nhau ở kiếp sau", text: "Bạn siết chặt tay họ. Một sợi chỉ mảnh bỗng quấn quanh cổ tay bạn, ấm áp mà bền chắc.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: bond_renewed }
+              - { id: "let", label: "Buông tay, mỗi người một đường", text: "Bạn mỉm cười buông tay. Có những cuộc tương phùng chỉ cần một lần là đủ.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+    lives: 2
+    start: { health: 12, happiness: -6 }
+  - id: fallen_soldier
+    name: Hồn tử sĩ
+    text: Bạn đã ngã xuống nơi chiến trận. Tiếng súng vẫn vọng trong giấc ngủ, đôi tay vẫn nhớ cách cầm vũ khí, và đâu đó những người đồng đội cũ vẫn chờ bạn.
+    kind: mixed
+    rarity: rare
+    hint: Tử trận.
+    earn: "death_cause in ['battle', 'war']"
+    card_weights: { "pursuit:military": 80, "scene:rifle": 60 }
+    skill_growth: { combat: 60 }
+    mortality: 10
+    lines:
+      - id: old_comrades
+        name: Đồng đội cũ
+        hint: Tử trận, rồi trở lại tìm những người đã ngã xuống cùng mình.
+        cards: [line_comrade_1, line_comrade_2, line_comrade_3, line_comrade_4]
+    lives: 2
+    start: { health: 10, happiness: -10 }
+    skills: { combat: 10 }
+    pickable: false
+  - id: unavenged
+    name: Mối hận chưa tan
+    text: Bạn chết dưới tay người khác. Mối hận ấy chưa tan, khiến bạn đa nghi, lặng lẽ và nhạy bén với mọi mối nguy.
+    kind: mixed
+    rarity: rare
+    hint: Bị kẻ khác sát hại.
+    earn: "death_cause == 'homicide'"
+    skill_growth: { stealth: 50, deception: 30 }
+    yearly: { relations: -1 }
+    mortality: -10
+    lives: 2
+    start: { relations: -10 }
+    skills: { stealth: 10 }
+  - id: under_the_blade
+    name: Hồn dưới lưỡi đao
+    text: Bạn từng bị hành quyết. Hồn bạn nhớ mãi giây phút ấy, nên kiếp này bạn chẳng còn sợ cường quyền, cũng chẳng dễ tin luật pháp.
+    kind: mixed
+    rarity: rare
+    hint: Bị hành quyết.
+    earn: "death_cause == 'execution'"
+    skill_growth: { persuasion: 40 }
+    heat: -30
+    lives: 2
+    start: { happiness: -12, power: 6 }
+    pickable: false
+  - id: false_verdict
+    name: Án oan
+    text: Bạn từng mang án oan. Kiếp này bạn có một giọng nói khiến người khác phải nghe, và chẳng thể làm ngơ trước bất công.
+    kind: mixed
+    rarity: rare
+    hint: Bị kết án oan.
+    earn: "facts.wrongly_convicted"
+    lines:
+      - id: clear_the_name
+        name: Rửa oan
+        hint: Mang Dấu ấn Án oan vào đời, rồi đi tìm bản án cũ.
+        cards: [line_verdict_dream, line_verdict_archive, line_verdict_descendant, line_verdict_clear]
+    skill_growth: { persuasion: 60 }
+    heat: -20
+    lives: 2
+    start: { renown: 6, happiness: -6 }
+  - id: prison_mark
+    name: Dấu song sắt
+    text: Những năm sau song sắt dạy bạn cách sống sót, đi không tiếng động, nhìn người qua ánh mắt. Bóng dáng ấy cũng khiến kẻ có quyền chú ý tới bạn.
+    kind: mixed
+    rarity: common
+    hint: Ra tù sau khi mãn hạn.
+    earn: "facts.served_time"
+    skill_growth: { stealth: 25, deception: 20 }
+    heat: 25
+    lives: 1
+    start: { relations: -6 }
+    skills: { stealth: 4 }
+  - id: old_wounds
+    name: Vết đạn cũ
+    text: Bạn đã sống sót qua một cuộc chiến. Thân thể mới vẫn biết đau theo mỗi trận gió, nhưng không gì làm bạn run tay được nữa.
+    kind: mixed
+    rarity: rare
+    hint: Đi qua chiến tranh rồi trở về.
+    earn: "facts.war_veteran"
+    skill_growth: { combat: 40 }
+    yearly: { happiness: -1 }
+    mortality: -10
+    lives: 2
+    start: { health: 8 }
+    skills: { combat: 6 }
+  - id: fortune_star
+    name: Sao phú quý
+    text: Bạn từng giàu nứt đố đổ vách. Kiếp này tiền bạc như vẫn nhận ra chủ cũ, đi đâu cũng tìm về tay bạn.
+    kind: positive
+    rarity: rare
+    hint: Lìa đời khi đứng vào hàng giàu nhất xứ.
+    earn: "wealth >= 95"
+    income: 30
+    skill_growth: { commerce: 40 }
+    lines:
+      - id: buried_treasure
+        name: Kho báu tiền kiếp
+        hint: Lìa đời giàu có, rồi nhớ lại chỗ mình từng chôn của.
+        cards: [line_treasure_1, line_treasure_2, line_treasure_3]
+    lives: 1
+    start: { money: 1 }
+    skills: { commerce: 8 }
+  - id: humble_hands
+    name: Đôi tay lam lũ
+    text: Bạn từng sống cả đời trong nghèo khó. Bàn tay ấy học được mọi nghề, và lòng bạn biết bằng lòng với những gì mình có.
+    kind: positive
+    rarity: common
+    hint: Sống quá bốn mươi tuổi mà vẫn nghèo đến cùng.
+    earn: "wealth <= 5 && age >= 40"
+    skill_growth: { craft: 25 }
+    lives: 1
+    skills: { craft: 5 }
+  - id: seal_of_office
+    name: Ấn tín
+    text: Bạn từng nhắm mắt khi ấn tín còn trong tay. Kiếp này người ta vẫn bất giác cúi đầu trước bạn, và cũng có kẻ bất giác muốn kéo bạn xuống.
+    kind: mixed
+    rarity: rare
+    hint: Lìa đời khi còn đang tại chức.
+    earn: "office.rank >= 1"
+    skill_growth: { persuasion: 40 }
+    heat: 30
+    quests:
+      - id: iq_summoned_court
+        name: Hầu tòa
+        hint: Tòa của người chết cho gọi một người từng ngồi ở ngôi cao nhất.
+        steps:
+          - id: summons
+            status: reviewed
+            scene: [night, throne]
+            title: Lệnh triệu của tòa âm
+            text: Một sứ giả đứng trước mặt, tay ôm cuộn án. Tòa âm cần một người từng nắm quyền bính đứng ra xét xử, bởi kẻ hàm oan nhất quyết chỉ chịu mở lời với người từng ngồi ngôi cao.
+            choices:
+              - { id: "go", label: "Đến hầu tòa", text: "Bạn theo chân sứ giả vào công đường. Gian phòng lạnh toát, hai bên chật kín những gương mặt lặng lẽ chờ đợi.", next: "case" }
+              - { id: "decline", label: "Từ chối, mình đã hết quyền", text: "Sứ giả cúi chào rồi lui. Chiếc ghế xử án ấy vẫn để trống.", effects: { memory: 1 } }
+          - id: case
+            status: reviewed
+            scene: [night, ledger]
+            title: Vụ án người bị phụ
+            text: Kẻ hàm oan là một người dân thường, bị chính bộ máy thời bạn gán tội rồi bỏ mặc. Giữa cuộn hồ sơ là tờ lệnh năm xưa mang chữ ký của bạn, hoặc của thuộc cấp dưới trướng. Cả công đường nín thở chờ bạn phán.
+            choices:
+              - { id: "fair", label: "Xét công bằng, nhận phần lỗi mình", text: "Bạn lật kỹ từng trang án rồi tuyên người dân ấy vô tội, đứng ra nhận phần trách nhiệm về mình. Cả công đường lặng ngắt.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, essence: -1, memory: 2 }, next: "verdict" }
+              - { id: "shield", label: "Che cho thuộc cấp cũ của mình", text: "Bạn khéo léo đẩy hết tội sang một thuộc cấp đã khuất. Án khép lại, chỉ có ánh mắt người dân kia nhìn bạn trân trân hồi lâu.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
+          - id: verdict
+            status: reviewed
+            scene: [night, throne]
+            title: Lời cảm tạ của kẻ bị oan
+            text: Người dân ấy bước lên trước, lưng thẳng tắp không cúi đầu. Họ bảo đã đợi rất lâu để thấy một vị quan dám nhận lỗi xưa ngay trước mặt mình.
+            choices:
+              - { id: "apologize", label: "Xin lỗi người ấy", text: "Bạn cúi đầu trước một linh hồn nhỏ bé. Người ấy khẽ gật, gánh nặng trên vai bạn bỗng nhẹ bẫng.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 } }
+              - { id: "decree", label: "Ban lệnh bồi thường rồi lui", text: "Bạn ra lệnh bồi thường theo đúng thể thức. Việc xong, chẳng ai nói thêm lời nào.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+    lives: 2
+    start: { power: 10, relations: -6 }
+    pickable: false
+  - id: full_house
+    name: Tứ đại đồng đường
+    text: Bạn từng sống tới ngày con cháu đầy nhà. Hơi ấm ấy theo bạn sang kiếp mới, khiến người ta dễ thương mến bạn.
+    kind: positive
+    rarity: rare
+    hint: Sống tới bảy mươi tuổi với bốn người con khôn lớn.
+    earn: "age >= 70 && grown_children >= 4"
+    yearly: { relations: 1 }
+    lives: 2
+    start: { relations: 15, happiness: 6 }
+  - id: sage_mind
+    name: Kinh luân đầy bụng
+    text: Bạn từng là người hiểu biết bậc nhất. Chữ nghĩa kiếp trước còn đọng lại, nên kiếp này đọc gì bạn cũng nhớ, học gì cũng nhanh.
+    kind: positive
+    rarity: rare
+    hint: Lìa đời khi học vấn đã cao hiếm có.
+    earn: "knowledge >= 90"
+    card_weights: { "pursuit:study": 50, "scene:desk": 40 }
+    skill_growth: { scholarship: 60 }
+    lives: 2
+    start: { knowledge: 15 }
+    skills: { scholarship: 10 }
+  - id: devout_heart
+    name: Tâm đạo
+    text: Bạn từng sống trọn đời với đức tin. Lòng bạn vẫn yên như mặt nước giữa những ngày bão tố.
+    kind: positive
+    rarity: rare
+    hint: Lìa đời với một lòng mộ đạo hiếm có.
+    earn: "devotion >= 90"
+    card_weights: { "pursuit:monk": 60, "pursuit:faith": 60, "scene:altar": 40 }
+    skill_growth: { spirituality: 60 }
+    yearly: { happiness: 1 }
+    quests:
+      - id: iq_far_bell
+        name: Tiếng chuông bên kia
+        hint: Một tiếng chuông ngân đều đặn từ nơi rất xa, chỉ người có lòng đạo mới nghe thấy.
+        steps:
+          - id: bell_heard
+            status: reviewed
+            scene: [day]
+            title: Tiếng chuông xa
+            text: Từ phía chân trời vọng lại một tiếng chuông trầm, ngân đều đặn. Xung quanh chẳng ai ngoái lại, như thể chỉ một mình bạn nghe thấy.
+            choices:
+              - { id: "follow", label: "Lần theo tiếng chuông", text: "Bạn bước đi, tiếng chuông dẫn lối qua nhiều cõi lạ, lúc gần lúc xa.", next: "teacher" }
+              - { id: "rest", label: "Đứng lại lắng nghe, không đi", text: "Bạn nhắm mắt lắng nghe tới lúc dư âm tan hẳn. Tâm trí lặng như mặt hồ không gợn sóng.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+          - id: teacher
+            status: reviewed
+            scene: [day, altar]
+            title: Người thầy bên chuông
+            text: Dưới mái chùa nhỏ, một vị sư già đang thỉnh chuông. Ông chẳng hỏi danh tính, chỉ trao dùi chuông bảo bạn thỉnh thử một tiếng.
+            choices:
+              - { id: "strike", label: "Gõ một tiếng chuông", text: "Tiếng chuông bạn đánh khàn đục và lạc nhịp. Vị sư mỉm cười, bảo tiếng chuông nào rồi cũng tìm được đường về.", next: "lesson" }
+              - { id: "bow", label: "Cúi đầu xin học đạo", text: "Bạn quỳ xuống xin làm học trò. Ông đỡ bạn dậy, bảo trước hết hãy học cách lắng nghe.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1 }, next: "lesson" }
+          - id: lesson
+            status: reviewed
+            scene: [day, altar]
+            title: Bài học cuối
+            text: Ngày qua ngày, bạn quét sân, dâng hương, thỉnh chuông. Tới buổi chiều cuối, vị sư hỏi bạn nghe được gì từ tiếng chuông ấy.
+            choices:
+              - { id: "answer", label: "Đáp rằng chuông gọi mình về", text: "Ông gật đầu, đặt hạt sen vào lòng bàn tay bạn. Hạt sen ấm nóng như vừa nảy mầm.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: lotus_seed }
+              - { id: "silent", label: "Im lặng, cúi đầu chào thầy", text: "Bạn không đáp lời, chỉ cúi đầu vái tạ. Ông cười hiền, tiếng chuông vẫn ngân nga mãi sau lưng.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+    lives: 2
+    start: { devotion: 15 }
+    skills: { spirituality: 10 }
+  - id: black_seal
+    name: Ấn hắc đạo
+    text: Bạn từng nắm cả một vùng tối dưới tay. Kiếp này giới giang hồ vẫn nhận ra mùi quen, còn luật pháp vẫn nhớ mặt kẻ cũ.
+    kind: mixed
+    rarity: rare
+    hint: Lìa đời khi thế lực ngầm đã lớn mạnh.
+    earn: "underworld >= 80"
+    card_weights: { "pursuit:gang": 80, "pursuit:trafficker": 50, "scene:gambling_table": 40 }
+    skill_growth: { deception: 60, stealth: 60 }
+    heat: 50
+    income: 30
+    quests:
+      - id: iq_blood_debt
+        name: Món nợ máu
+        hint: Những linh hồn từng chịu hại dưới tay một kẻ cầm đầu thế giới ngầm đang đi tìm người.
+        steps:
+          - id: they_come
+            status: reviewed
+            sensitive: true
+            scene: [night, fog]
+            title: Họ đến đòi nợ
+            text: Từ màn sương dày, từng bóng người lầm lũi bước ra. Người mất sạch gia sản, kẻ mất người thân chỉ vì một cái gật đầu của bạn. Tay không tấc sắt, họ đứng vây kín quanh bạn trong im lặng.
+            choices:
+              - { id: "face", label: "Đứng yên, đối diện họ", text: "Bạn đứng vững không lùi. Từng đôi mắt ấy đều gắn với một cái tên, và bạn nhận ra gần hết.", next: "names" }
+              - { id: "flee", label: "Chạy trốn vào bóng tối", text: "Bạn lao đi giữa sương. Tiếng bước chân sau lưng không đuổi theo, chỉ lặng lẽ đợi.", effects: { karma: 1, sin: 1, papa: 1, stain: 1 } }
+          - id: names
+            status: reviewed
+            sensitive: true
+            scene: [night, ledger]
+            title: Cuốn sổ nợ
+            text: Một bà lão đặt trước mặt bạn cuốn sổ ghi từng món nợ, mỗi dòng là một kiếp người gãy đổ. Bà không đòi mạng, chỉ bắt bạn đọc to từng cái tên.
+            choices:
+              - { id: "read", label: "Đọc từng cái tên cho tới hết", text: "Giọng bạn lạc đi ở mấy dòng cuối. Đọc dứt tên cuối cùng, người trống rỗng mà nhẹ bẫng.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 2 }, next: "atone" }
+              - { id: "deny", label: "Chối bỏ, bảo chuyện làm ăn", text: "Bà lão gấp sổ lại, lắc đầu. Cả đám bóng người lặng lẽ quay lưng.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
+          - id: atone
+            status: reviewed
+            scene: [night, altar]
+            title: Lời chuộc lỗi
+            text: Bà lão hỏi bạn định tính sao với những món nợ chẳng thể trả bằng tiền. Đám bóng người tản dần vào sương, chỉ còn lại câu hỏi chờ bạn trả lời.
+            choices:
+              - { id: "vow", label: "Nguyện dùng kiếp sau chuộc lỗi", text: "Bạn quỳ xuống, nguyện mang món nợ này sang kiếp mới. Bà lão khẽ chạm tay lên trán bạn, để lại một dấu ấn mờ.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: penance_mark }
+              - { id: "pay", label: "Trả bằng mọi thứ còn lại", text: "Bạn vét sạch mọi thứ còn giữ trong tay. Họ nhận lấy, chẳng ai buông một lời tha thứ.", effects: { merit: 1, grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+    lives: 2
+    start: { underworld: 15 }
+    pickable: false
+  - id: far_from_home
+    name: Người xa xứ
+    text: Bạn từng bỏ quê ra đi. Kiếp này bạn học tiếng lạ thật nhanh, ở đâu cũng sống được, nhưng chẳng nơi nào thật sự là nhà.
+    kind: mixed
+    rarity: common
+    hint: Rời quê đi lập nghiệp nơi xứ người.
+    earn: "facts.migrated"
+    skill_growth: { persuasion: 25, commerce: 25 }
+    lives: 1
+    start: { knowledge: 5 }
+  - id: cut_short
+    name: Kiếp dở dang
+    text: Kiếp trước bạn ra đi khi còn quá nhỏ. Hồn bạn quay lại vội vàng, khao khát sống cho trọn những gì chưa kịp sống.
+    kind: mixed
+    rarity: common
+    hint: Mất khi chưa tới mười lăm tuổi.
+    earn: "age < 15 && death_cause != 'perinatal'"
+    mortality: -10
+    lives: 1
+    start: { health: 6, knowledge: -4 }
+
+  # Rewards of Hidden lines: given only by a line's last card or an Afterlife quest answer.
+  - id: bond_renewed
+    name: Nhân duyên nối lại
+    text: Bạn đã tìm lại được người thân của kiếp trước. Sợi dây ấy còn đó, nên ở đâu bạn cũng gặp người tốt với mình.
+    kind: positive
+    rarity: rare
+    hint: Đi trọn tuyến ẩn "Người xưa".
+    yearly: { relations: 1 }
+    lives: 2
+    start: { relations: 12, happiness: 8 }
+  - id: oath_fulfilled
+    name: Lời thề đã trọn
+    text: Lời thề từ kiếp xa xưa cuối cùng đã thành. Gánh nặng ấy hóa thành sự sáng suốt và lòng thanh thản.
+    kind: positive
+    rarity: rare
+    hint: Đi trọn tuyến ẩn "Lời thề dang dở".
+    skill_growth: { scholarship: 60, persuasion: 30 }
+    yearly: { happiness: 1 }
+    lives: 2
+    start: { knowledge: 12, happiness: 6 }
+  - id: comrades_rest
+    name: Đồng đội đã yên
+    text: Bạn đã đưa đồng đội cũ về với đất. Giấc ngủ của bạn không còn tiếng súng, và lòng gan dạ ấy giờ thành sự che chở cho người khác.
+    kind: positive
+    rarity: rare
+    hint: Đi trọn tuyến ẩn "Đồng đội cũ".
+    skill_growth: { combat: 30, persuasion: 30 }
+    mortality: -15
+    lives: 2
+    start: { happiness: 10, relations: 8 }
+  - id: seer_eye
+    name: Mắt nhìn thấu
+    text: Ký ức về một thế giới đã mất giúp bạn đoán trước nhiều điều. Bạn biết lúc nào nên đi, lúc nào nên dừng, nhưng hiếm ai hiểu được bạn.
+    kind: mixed
+    rarity: legendary
+    hint: Đi trọn tuyến ẩn "Thế giới đã mất".
+    card_weights: { anomaly: 120 }
+    income: 50
+    mortality: -25
+    yearly: { relations: -1 }
+    lives: 2
+    start: { knowledge: 20 }
+  - id: tempered_will
+    name: Ý chí đã tôi
+    text: Cơn giận cũ đã được tôi thành thép. Bạn mạnh mẽ mà điềm tĩnh, ra đòn đúng lúc và biết dừng đúng lúc.
+    kind: positive
+    rarity: rare
+    hint: Đi trọn tuyến ẩn "Võ đạo".
+    temperament: calm
+    skill_growth: { combat: 50, spirituality: 30 }
+    heat: -30
+    lives: 2
+    start: { health: 10 }
+    skills: { combat: 8 }

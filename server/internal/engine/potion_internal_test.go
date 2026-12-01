@@ -9,7 +9,7 @@ import (
 )
 
 // Refusing Meng Po's soup is never free (review 01M89QE8WE762CJ5DMN93JCBV3.1): with three Imprints held,
-// the refusal's cost arrives at the drop-one scene, where it is not offered and cannot be chosen.
+// the refusal's cost arrives at the drop-one scene (a full hand is five since ADR 0030), where it is not offered and cannot be chosen.
 //
 // White-box on purpose (an exception to ADR 0004's seam-only rule): reaching a full Imprint hand at a
 // potion Gate through the public API needs several scripted Lives through the real Underworld content,
@@ -33,7 +33,7 @@ func TestRefusingTheSoupCostsAnImprintEvenWhenFull(t *testing.T) {
 		t.Fatal("the Ten Courts must offer rebirth options")
 	}
 	s.rebirth, s.grng = &r.Gate[0], newRand(1) // the option taken at the Gate, before the potion
-	s.imprints = []HeldImprint{{ID: "scar", Left: 2}, {ID: "oath", Left: 2}, {ID: "hungry_gnaw", Left: 2}}
+	s.imprints = []HeldImprint{{ID: "scar", Left: 2}, {ID: "oath", Left: 2}, {ID: "hungry_gnaw", Left: 2}, {ID: "asura_fury", Left: 2}, {ID: "grievance", Left: 2}}
 	s.stage = StagePotion
 
 	if _, err := s.Choose(ChoiceRefuse); err != nil {

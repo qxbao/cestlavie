@@ -25,6 +25,7 @@ import { Stage } from "./Stage";
 import { play } from "./strings";
 import { TabBar, type Tab } from "./TabBar";
 import { RunNotice } from "./RunNotice";
+import { ImprintToasts } from "./ImprintToasts";
 import { usePlayShortcuts } from "./shortcuts";
 import { ShortcutList } from "./ShortcutList";
 import "./play.css";
@@ -46,7 +47,7 @@ const AFTERLIFE_TABS: Tab[] = [
 
 /** The play screen of a Life or an Afterlife (docs/ui-design.md §5–6): one page scroll, a sticky HUD, tabs below
  *  1024 px and three columns from 1024 px. Every tab stays in the DOM; CSS hides the inactive ones on mobile. */
-export function PlayScreen({ run, features, online }: { run: LifeRun; features?: GameApi; online: boolean }) {
+export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRun; features?: GameApi; online: boolean; onChronicle?: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const [showHistoryNotes, setShowHistoryNotes] = useState(false);
   const [tab, setTab] = useState("feed");
@@ -162,12 +163,16 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   );
   const menu = (
     <>
+      {/* The way back to the home page mid-play (start another Soul, open a different one); a reload keeps this one. */}
+      <button type="button" className="menu-item" onClick={run.leave}><span className="menu-label"><Icon name="home" />{vi.cycle.toList}</span></button>
+      {/* The past Lives and Afterlives of every Soul, mid-play too (playtest 2026-12-01: five players looked for them in vain). */}
+      {onChronicle && (
+        <button type="button" className="menu-item" onClick={onChronicle}><span className="menu-label"><Icon name="chronicle" />{vi.chronicle.title}</span></button>
+      )}
       {features && (
         <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
           displayedYear={inLife ? year : life.money?.year ?? life.year} menu />
       )}
-      {/* The way back to the Soul list mid-play (start another Soul, open a different one); a reload keeps this one. */}
-      <button type="button" className="menu-item" onClick={run.leave}><span className="menu-label"><Icon name="souls" />{vi.cycle.toList}</span></button>
       <ShortcutList />
     </>
   );
@@ -182,6 +187,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
         {/* Centre: the scene with its caption, the focus pills, the ledger. */}
         <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           <RunNotice notice={run.notice} onDismiss={run.dismissNotice} />
+          <ImprintToasts notices={life.notices} />
           <Stage picture={scenePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
             worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
           {inAfterlife && <ContextHint topic="afterlife" />}
@@ -246,7 +252,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             )}
           </div>
           <div className={pane(inAfterlife ? "soul" : "self")}>
-            {inAfterlife && <ImprintList imprints={life.imprints ?? []} />}
+            {inAfterlife && <ImprintList imprints={life.imprints ?? []} pending={life.pendingImprints ?? []} />}
           </div>
         </div>
 
@@ -266,7 +272,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               {pathPane}
               <div className={`${pane("family")} lg:col-span-2 xl:col-span-1`}>
                 <FigureList roster={run.roster} year={year} />
-                <ImprintList imprints={life.imprints ?? []} />
+                <ImprintList imprints={life.imprints ?? []} pending={life.pendingImprints ?? []} />
                 <KarmaList lines={life.karma ?? []} forgotten={life.karmaForgotten ?? 0} />
                 {features && <CycleMap api={features} lifeId={life.lifeId} lives={life.livesLived} />}
               </div>

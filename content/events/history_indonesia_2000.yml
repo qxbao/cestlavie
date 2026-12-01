@@ -1,0 +1,696 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_indonesia_direct_ballot
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Lần đầu bầu trực tiếp"
+  text: "Trên bảng niêm yết có in mẫu phiếu mới. Một người đi bầu nhiều kỳ rồi vẫn thắc mắc sao năm nay lại thêm một tờ."
+  when: "year == 2004 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Đọc kỹ hướng dẫn rồi chỉ giúp"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ đúng dòng giải thích cách bầu trực tiếp và chỗ đặt hòm phiếu."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Nhờ người trực đọc to cho cả hàng"
+      outcomes:
+        - weight: 1
+          text: "Cả hàng nghe rõ một lượt, khỏi phải chuyền tay nhau tờ giấy nữa."
+          effects: {relations: 1}
+
+- id: hist_indonesia_aceh_missing_tv
+  status: reviewed
+  sensitive: true
+  brief: indonesia/2000-2025
+  once: true
+  scene: [hearth]
+  title: "Dòng tên chạy cuối màn hình"
+  text: "Bản tin về Aceh chạy một dãy tên làng ở mép dưới ti vi. Có người nhìn hết lượt rồi vẫn ngồi chờ chạy lại lần nữa."
+  when: "year >= 2004 && year <= 2005 && age >= 8 && home_has.tv"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_aceh_water_boxes
+  status: reviewed
+  sensitive: true
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market_stall]
+  title: "Thùng nước gửi tới Aceh"
+  text: "Điểm tập kết đã nhận đủ nước uống nhưng lại thiếu dây buộc. Người ghi hàng đi hỏi từng góc xem còn dây buộc lại trước giờ xe chạy không."
+  when: "year >= 2004 && year <= 2005 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Buộc riêng hàng cho từng điểm nhận"
+      outcomes:
+        - weight: 1
+          text: "Người nhận viết tên lên nắp thùng, hai kiện trùng tên làng được đối chiếu kỹ trước khi lên xe."
+          effects: {relations: 2}
+    - id: second
+      label: "Dò lại xem hàng đã tới đâu"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạch bớt hai dòng đã giao khỏi sổ, chừa chỗ cho nơi còn thiếu."
+          effects: {knowledge: 2}
+
+- id: hist_indonesia_aceh_return
+  status: reviewed
+  sensitive: true
+  brief: indonesia/2000-2025
+  once: true
+  scene: [envelope]
+  title: "Địa chỉ mới ở Aceh"
+  text: "Lá thư từ Aceh ghi cả địa chỉ cũ lẫn chỗ người gửi đang ở tạm. Bên góc giấy còn vẽ thêm lối rẽ từ đường lớn vào."
+  when: "year >= 2005 && year <= 2009 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_peace_radio
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [night]
+  title: "Tin từ Helsinki"
+  text: "Đài vừa báo thỏa thuận hòa bình ở Aceh đã ký xong. Một người nghe hết bản tin liền hỏi bao giờ đường về làng mới mở lại."
+  when: "year >= 2005 && year <= 2006 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_peace_return_docs
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Làm lại giấy ngày trở về"
+  text: "Một nhóm người mới về lại Aceh đứng chật trước bàn làm giấy tờ. Người phụ trách đọc từng loại giấy còn xin cấp lại được."
+  when: "year >= 2005 && year <= 2009 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_batik_day
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [indonesian_town]
+  title: "Ngày mặc áo batik"
+  text: "Có người hỏi chiếc áo mình mới mua là batik vẽ tay hay batik in. Người thợ lật mặt trái tấm vải để chỉ lớp sáp và màu thấm."
+  when: "year >= 2009 && year <= 2025 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_batik_apprentice
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [hearth]
+  title: "Nước màu thứ hai"
+  text: "Người thợ nhúng tấm vải vào chậu nhuộm rồi hỏi phần hoa nào phải giữ trắng. Bên chậu cạnh có một mảnh vải lem màu được giữ lại để làm mẫu chỉ lỗi."
+  when: "year >= 2000 && year <= 2025 && age >= 14 && age <= 29"
+  weight: 1
+  choices:
+    - id: first
+      label: "Xin thử trên mảnh vải nhỏ trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn chấm sáp vừa đủ một cánh hoa, đợi vải khô rồi tự soi tìm nét lỗi."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Hỏi sao hai mặt ăn màu khác nhau"
+      outcomes:
+        - weight: 1
+          text: "Người thợ đem hai mảnh vải phơi cạnh nhau để bạn thấy rõ độ thấm của thuốc nhuộm."
+          effects: {knowledge: 1}
+
+- id: hist_indonesia_island_bus
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [stilt_house]
+  title: "Xe lỡ chuyến phà"
+  text: "Người soát vé báo chuyến phà này đã kín chỗ đậu xe. Vài người vội mở cốp lấy đồ cần dùng, phòng khi phải đợi tới chuyến sau."
+  when: "year >= 2000 && year <= 2025 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_ferry_manifest
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Tên trên sổ lên tàu"
+  text: "Người soát sổ đề nghị đọc lại tên cho đúng thứ tự. Gặp hai người trùng tên khác ngày sinh, cả hàng phải dừng lại chờ đối chiếu."
+  when: "year >= 2000 && year <= 2025 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_city_fare
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [indonesian_town]
+  title: "Biển chỉ lối đổi tuyến"
+  text: "Ngồi trên xe nhìn ra, bạn thấy tấm biển chỉ lối đổi tuyến mới treo. Mấy người xuống trước bạn vẫn đi nhầm sang phía bên kia đường."
+  when: "year >= 2004 && year <= 2025 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_train_card
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [indonesian_town]
+  title: "Thẻ tàu thiếu một lượt"
+  text: "Cửa soát vé báo thẻ không đủ tiền. Người đứng sau chỉ bạn sang máy nạp tiền rồi đứng giữ giùm chỗ trong hàng."
+  when: "year >= 2013 && year <= 2025 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_jakarta_mrt
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [indonesian_town]
+  title: "Chuyến tàu dưới lòng phố"
+  text: "Thang cuốn đưa bạn xuống sâu hơn hẳn mặt đường. Người đi cạnh cúi xuống dò bản đồ tuyến tàu in sau tấm vé."
+  when: "year >= 2019 && year <= 2025 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_palapa_link
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Tệp gửi đi từ làng"
+  text: "Tệp tài liệu lần này chạy qua trót lọt trước khi màn hình kịp tắt. Bạn mở lại xem thử có bị thiếu trang như mấy hôm trước không."
+  when: "year >= 2019 && year <= 2025 && age >= 15 && residence == \"rural\" && home_has.internet"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_courier_door
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market_stall]
+  title: "Nhầm nhà vì số ngõ"
+  text: "Người giao hàng gọi điện hỏi có phải nhà sát tiệm thuốc không. Bạn bảo họ đứng đúng số nhà rồi, chỉ là đi nhầm sang ngõ bên cạnh."
+  when: "year >= 2014 && year <= 2025 && age >= 12 && residence == \"urban\" && home_has.mobile"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_cashless_stall
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market]
+  title: "Tờ mã dán trên cột"
+  text: "Người bán dời tờ mã trả tiền từ mặt quầy lên cột gỗ cho khỏi tạt nước. Khách đứng trước bạn giơ điện thoại lên quét thử."
+  when: "year >= 2019 && year <= 2025 && age >= 18 && age <= 65 && home_has.mobile"
+  weight: 1
+  choices:
+    - id: first
+      label: "Kiểm tên người nhận trước khi trả"
+      outcomes:
+        - weight: 1
+          text: "Tên hiện trên màn hình khớp đúng, người bán gật đầu rồi miết lại góc băng dính."
+          effects: {knowledge: 1}
+    - id: second
+      label: "Hỏi quầy còn nhận tiền mặt không"
+      outcomes:
+        - weight: 1
+          text: "Người bán kéo hộp tiền dưới tấm khăn ra, nhận đúng số tiền lẻ khỏi phải thối."
+          effects: {relations: 1}
+
+- id: hist_indonesia_food_app_menu
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market_stall]
+  title: "Món hết vẫn còn trên bảng"
+  text: "Người bán vừa xóa món trên điện thoại, quay sang nhờ bạn mở lại xem đã mất chưa. Khách phía sau vẫn đang chỉ tay vào đúng món vừa hết."
+  when: "year >= 2015 && year <= 2025 && age >= 18 && age <= 65 && home_has.mobile"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_phone_credit
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Nạp tiền lúc trời chuyển mưa"
+  text: "Bạn đọc từng cụm số cho người bán nạp tiền. Họ đọc ngược lại từ cuối lên, nhờ thế phát hiện ngay một con số nghe nhầm."
+  when: "year >= 2000 && year <= 2025 && age >= 14 && age <= 29 && home_has.mobile"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_market_supply_new
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market]
+  title: "Mối hàng mới từ đảo bên"
+  text: "Người bán đưa giá mới, rẻ hơn nếu gom đủ ba sạp cùng đặt. Bạn nghe họ bàn xem tàu trễ chuyến thì ai chịu phần cước phát sinh."
+  when: "year >= 2000 && year <= 2025 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Đề nghị lấy thử một chuyến nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Mấy sạp đồng ý đặt ít trước, người giữ sổ ghi rõ ngày phải báo nếu hàng về chậm."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Xin tên mối hàng để hỏi thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn dò ra được sạp từng lấy hàng của mối ấy từ mùa mưa năm ngoái."
+          effects: {relations: 1}
+
+- id: hist_indonesia_health_jkn
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Giấy hẹn khám bảo hiểm mới"
+  text: "Nhân viên ở quầy dặn lần tới đi khám nhớ kẹp thêm giấy xác nhận. Một người xin ghi rõ cả hai thứ lên mặt sau tờ hẹn."
+  when: "year >= 2014 && year <= 2025 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Hỏi tên cơ sở khám gần nhất"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên khoanh tròn tên trạm khám ban đầu rồi đọc giờ phát số cho bạn chép lại."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Hỏi về tờ giấy cấp từ trước"
+      outcomes:
+        - weight: 1
+          text: "Họ lật xem tờ giấy cũ rồi đánh dấu những mục vẫn còn giá trị."
+          effects: {relations: 1}
+
+- id: hist_indonesia_jkn_clinic_line
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Chờ đến lượt gọi tên"
+  text: "Có người cầm phiếu nhìn mãi không biết bảng điện tử nhảy tới số nào. Người ngồi trước bạn liền đổi chỗ để họ ngồi gần bảng hơn."
+  when: "year >= 2014 && year <= 2025 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_clinic_vaccine_cooler
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Thùng giữ lạnh ở trạm thuốc"
+  text: "Người mang thùng vắc-xin vào đặt ngay dưới mái hiên. Điều dưỡng kiểm tra lại nhiệt kế trong thùng trước khi gọi người đầu tiên."
+  when: "year >= 2000 && year <= 2025 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_paper_exam_again
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Tờ giấy thi còn chỗ sửa"
+  text: "Người chấm bài khoanh tròn chỗ bạn làm sót một bước. Bạn soát lại đúng đoạn ấy trước khi nộp trả tờ bài."
+  when: "year >= 2000 && year <= 2019 && age >= 14 && age <= 29 && in_school"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_school_rain_pc
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [rain]
+  title: "Nước mưa tạt sát ổ cắm"
+  text: "Thầy cô bảo khóa chặt cửa phòng có nước dột xuống gần ổ điện. Cả lớp dọn sang gian trong, lấy giẻ chèn kín chân cửa."
+  when: "year >= 2005 && year <= 2025 && age >= 6 && age <= 15 && in_school"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_covid_distance
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market]
+  title: "Vạch đứng chờ ngoài chợ"
+  text: "Hàng người xếp dài ra tận ngõ vì ai cũng đứng cách nhau một khoảng. Người bán bước ra nhắc mọi người chừa lối giữa cho xe chở hàng vào."
+  when: "year >= 2020 && year <= 2022 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_lesson_remote
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Bài học trên màn hình nhỏ"
+  text: "Dòng chữ cuối bị khuất mất nửa. Bạn xoay ngang điện thoại, nghe giọng giảng bên kia ngừng lại chờ những ai chưa kịp xem."
+  when: "year >= 2020 && year <= 2022 && age >= 6 && age <= 15 && in_school && home_has.mobile"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_market_covid_window
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market]
+  title: "Trao giỏ hàng qua ô cửa"
+  text: "Người bán đặt giỏ đồ ra bệ cửa rồi lùi lại cho khách tự nhấc. Có người mua xong để lại thêm một quả, nhờ gửi cho khách đến sau."
+  when: "year >= 2020 && year <= 2022 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_vaccine_second_date
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Ngày hẹn ghi mặt sau phiếu"
+  text: "Người ghi phiếu khoanh đậm ngày cần quay lại tiêm mũi sau. Họ đọc to tháng trước vì mới có mấy người nhìn nhầm ngày sang tháng."
+  when: "year >= 2021 && year <= 2022 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_food_seller_return
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market_stall]
+  title: "Quầy hàng mở cửa trở lại"
+  text: "Người bán lôi tấm bảng giá cũ ra lau bụi rồi sửa lại ngày. Khách quen đi ngang nhận ra tấm bảng trước cả khi thấy người."
+  when: "year >= 2021 && year <= 2025 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_mangrove_roots
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [stilt_house]
+  title: "Cây đước bám rễ bên bờ"
+  text: "Người đi kiểm tra lội bùn xem những gốc đước còn trụ lại sau con nước. Họ đóng cọc đánh dấu cạnh một cây vừa nhú chồi non."
+  when: "year >= 2000 && year <= 2025 && age >= 15 && residence == \"rural\""
+  weight: 1
+  choices:
+    - id: first
+      label: "Giúp đếm số cây còn bám rễ"
+      outcomes:
+        - weight: 1
+          text: "Người giữ sổ ghi rõ đoạn bờ bạn vừa đi qua để đợt sau khỏi đếm trùng."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Buộc lại dây đánh dấu đoạn bờ"
+      outcomes:
+        - weight: 1
+          text: "Người đứng trên bờ nhìn xuống thấy ngay ranh giới từng khoảnh cây."
+          effects: {relations: 1}
+
+- id: hist_indonesia_jakarta_flood_path
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [flood]
+  title: "Vạch phấn trên cột chợ"
+  text: "Nước rút, người bán lấy phấn vạch một đường ngay chỗ nước ngập cao nhất. Mấy quầy bên cạnh nhìn theo vạch ấy mà kê sạp lên cao hơn."
+  when: "year >= 2000 && year <= 2025 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_flood_closed_underpass
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [flood]
+  title: "Hầm chui ngập nước bị chặn"
+  text: "Người gác quay tấm biển chặn lối xuống hầm. Bạn phải đi vòng thêm một quãng mới tìm được chỗ sang đường khô ráo."
+  when: "year >= 2000 && year <= 2025 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_peat_smoke
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [fog]
+  title: "Mùi khói lọt qua khe cửa"
+  text: "Trời mù đặc khói từ những đám cháy rừng và đất than bùn. Người trong xóm trọ dán tờ giấy mới ở cửa, dặn ai đi xa nhớ hỏi trước đường sá."
+  when: "year >= 2015 && year <= 2019 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_volcano_evacuate
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [fog]
+  title: "Tin từ sườn núi Merapi"
+  text: "Người vừa từ chân núi Merapi chạy về kể xe cộ đều đã dừng ở vành đai sơ tán. Họ mượn tấm bản đồ để chỉ rõ các điểm đang đón người."
+  when: "year == 2010 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_merapi_cattle
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [village]
+  title: "Chuồng trống sau đợt sơ tán"
+  text: "Có người gánh cỏ tới bãi gửi đàn bò tránh tro bụi. Họ đếm lại từng sợi dây thừng rồi nhờ người ghi tên chủ vào cổ từng con."
+  when: "year >= 2010 && year <= 2011 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_lombok_shelter
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [hearth]
+  title: "Tấm bạt gửi sang Lombok"
+  text: "Điểm gom hàng phân loại bạt theo khổ lớn nhỏ. Có người nhắc gửi kèm đủ dây buộc và ghi rõ mỗi tấm che được cho mấy người."
+  when: "year >= 2018 && year <= 2019 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_sulawesi_rebuild
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [indonesian_town]
+  title: "Tấm bảng kê vật liệu thiếu"
+  text: "Tin từ Trung Sulawesi báo về nhiều nhà đang bắt đầu dựng lại mái. Tại điểm quyên góp, một người lập riêng danh sách gỗ và đồ nghề còn thiếu."
+  when: "year >= 2018 && year <= 2020 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_pura_offering_low
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [altar]
+  title: "Giỏ hoa ngoài cổng đền"
+  text: "Một người nhấc giỏ hoa lễ khỏi nền gạch ướt trước cổng đền. Họ tìm viên gạch kê cao lên mà vẫn giữ gọn lối người qua lại."
+  when: "year >= 2000 && year <= 2025 && age >= 12 && faith == \"hindu\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_nyepi_home
+  status: reviewed
+  sensitive: true
+  brief: indonesia/2000-2025
+  once: true
+  scene: [hearth]
+  title: "Ngày đảo Bali lặng tiếng"
+  text: "Có thông báo xe cộ trên đảo Bali sẽ ngừng chạy suốt ngày Nyepi. Một người đang chuẩn bị đi xa vội hỏi giờ chuyến cuối, rồi tính chuyện dời sang hôm sau."
+  when: "year >= 2000 && year <= 2025 && age >= 12 && faith == \"hindu\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_tarawih_shoes
+  status: reviewed
+  sensitive: true
+  brief: indonesia/2000-2025
+  once: true
+  scene: [night]
+  title: "Hai hàng dép trước sân lễ"
+  text: "Tan buổi lễ tối, nhiều người xỏ nhầm dép vì kiểu dáng giống hệt nhau. Có người đem trả lại đôi vừa cầm, nhận ra vết bùn còn dính ở quai."
+  when: "year >= 2000 && year <= 2025 && age >= 12 && faith == \"muslim\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_halal_label
+  status: reviewed
+  sensitive: true
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market_stall]
+  title: "Con dấu trên bao thực phẩm"
+  text: "Khách đứng sạp hỏi dấu chứng nhận in ở mặt nào. Người bán xoay gói hàng lại, lấy thêm một gói khác có dấu rõ nét hơn để so."
+  when: "year >= 2019 && year <= 2025 && age >= 12 && faith == \"muslim\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_lunar_market
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [market]
+  title: "Góc chợ treo đèn đón Tết"
+  text: "Một sạp hàng treo đèn lồng đỏ sớm hơn cả dãy chợ. Người bán đóng thêm mấy chiếc móc, phòng khi tối muộn mới có nhà ghé lấy đồ."
+  when: "year >= 2003 && year <= 2025 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_choir_fare
+  status: reviewed
+  sensitive: true
+  brief: indonesia/2000-2025
+  once: true
+  scene: [hearth]
+  title: "Tờ nhạc rơi khỏi bìa sách"
+  text: "Tan buổi tập hát, một tờ bài hát tuột ra rơi xuống ghế. Người nhặt lên gấp lại đúng nếp cũ rồi chạy theo gọi người vừa bỏ quên."
+  when: "year >= 2000 && year <= 2025 && age >= 8 && faith == \"christian\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_capital_notice
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Bản đồ thủ đô mới"
+  text: "Tấm bản đồ Nusantara vẽ rõ mấy phân khu đang thi công ở Đông Kalimantan. Có người hỏi bao giờ mới xây trường học và trạm xá, nhưng trên sơ đồ chưa thấy ghi."
+  when: "year >= 2022 && year <= 2025 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Hỏi đường tới khu dân cư"
+      outcomes:
+        - weight: 1
+          text: "Họ giở thêm một bản vẽ có tuyến xe dự kiến, bạn chép lại những chỗ cần hỏi thêm."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Đọc mục quyền sử dụng đất"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép được địa chỉ nơi tiếp nhận thắc mắc về việc đo đạc đất đai."
+          effects: {relations: 1}
+
+- id: hist_indonesia_capital_contract
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [envelope]
+  title: "Thư gọi thợ tới công trường"
+  text: "Một nhà thầu đăng tin tuyển người cho công trường ở Đông Kalimantan. Thư ghi rõ ngày tập trung nhưng chẳng nói gì đến chỗ ăn ở lâu dài."
+  when: "year >= 2022 && year <= 2025 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_library_digitise
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Tên người sau tấm ảnh cũ"
+  text: "Nhóm làm kho ảnh mời người sống lâu năm ở phố tới nhận mặt từng căn nhà. Một cụ già chỉ vào chiếc xe trong ảnh, sửa lại đúng năm chụp."
+  when: "year >= 2010 && year <= 2025 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_workshop_battery
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [hearth]
+  title: "Đánh dấu trước khi tháo máy"
+  text: "Người thợ đứng bàn sửa nhờ bạn đọc giùm dãy số trên vỏ hộp. Hai bộ pin giống hệt nhau, may mà một bộ vẫn còn hạn bảo hành."
+  when: "year >= 2015 && year <= 2025 && age >= 18 && occupation != \"\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_school_return
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [desk]
+  title: "Tên cũ trên mặt bàn học"
+  text: "Ngày quay lại trường, chỗ ngồi cũ đã có người khác. Bạn nhìn vết tên mờ trên mặt bàn rồi hỏi bạn mới xem thích ngồi bên nào."
+  when: "year >= 2022 && year <= 2025 && age >= 6 && age <= 15 && in_school"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_hillside_senior
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [indonesian_town]
+  title: "Chiếc ghế đặt cạnh bậc dốc"
+  text: "Có người kê chiếc ghế đẩu dưới mái hiên ngay đầu con dốc. Ngồi đó vừa tránh nắng, vừa trông được xe tới mà khỏi phải đứng sát mép đường."
+  when: "year >= 2000 && year <= 2025 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_mural_paint_batik
+  status: reviewed
+  brief: indonesia/2000-2025
+  once: true
+  scene: [indonesian_town]
+  title: "Dải hoa văn trên tường ngõ"
+  text: "Nhóm vẽ tranh lấy họa tiết vải địa phương tô thành một dải chạy dọc tường ngõ. Người đi qua dừng lại ngắm, bảo ngày xưa căn nhà này cũng từng trang trí y hệt."
+  when: "year >= 2000 && year <= 2025 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }

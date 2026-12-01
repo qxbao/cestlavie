@@ -47,6 +47,10 @@ type WorkView struct {
 	Searched bool `json:"searched,omitempty"`
 	// Office is the Office held (ADR 0017), nil without one.
 	Office *OfficeView `json:"office,omitempty"`
+	// InsuredYears are the years of social insurance paid in; Uninsured marks a held Occupation that pays none
+	// (ADR 0034).
+	InsuredYears int  `json:"insured_years,omitempty"`
+	Uninsured    bool `json:"uninsured,omitempty"`
 	// Presentation of the age-banded Focus set, excluded from replay JSON.
 	ActiveFocus  string        `json:"-"`
 	FocusOptions []FocusOption `json:"-"`
@@ -77,7 +81,11 @@ func (l *Life) Occupation() OccupationView {
 }
 
 func (l *Life) Work() WorkView {
-	w := WorkView{Offers: slices.Clone(l.work.offers), Retired: l.work.retired, Focus: l.focus, Searched: l.searchedIn(l.money.Year)}
+	w := WorkView{Offers: slices.Clone(l.work.offers), Retired: l.work.retired, Focus: l.focus, Searched: l.searchedIn(l.money.Year),
+		InsuredYears: l.insuredYears}
+	if job := l.work.job; job != nil && !job.Insured() && !l.office.held() && l.retirement(l.money.Year).Covers != content.CoversAll {
+		w.Uninsured = true
+	}
 	w.ActiveFocus, w.FocusOptions, w.FocusStatus = l.focusView()
 	w.Office = l.OfficeHeld()
 	if job := l.work.job; job != nil {
@@ -154,7 +162,7 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 		return l.acquireCredential(at, kind, target)
 	}
 	if at-l.birthYear < adultAge || l.work.retired {
-		return nil, fmt.Errorf("work actions require a working-age Life")
+		return nil, fmt.Errorf("work actions at %d need a Life of %d or more, not retired (age %d)", at, adultAge, at-l.birthYear)
 	}
 	if l.confinement() != "" {
 		return nil, fmt.Errorf("a confined Life holds no job board (ADR 0015)")
@@ -181,6 +189,17 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 		}
 		l.applicationYear = at
 		odds := 0.20 + float64(l.skills[job.Skill])*0.004
+		// A degree and a calling count at the door too (playtest 2026-12-01: a graduate in economics was turned
+		// away from the civil service twice and stayed out of work for nine years).
+		switch l.facts["edu"] {
+		case "bachelor", "master", "doctorate":
+			odds += 0.15
+		case "upper", "vocational":
+			odds += 0.05
+		}
+		if job.Pursuit != "" && (job.Pursuit == l.main || job.Pursuit == l.second) {
+			odds += 0.10
+		}
 		if l.workRand(at, 0xd1b54a32d192ed03).Float64() >= odds {
 			return []Entry{{EventID: "application_declined", Text: "Nơi bạn tìm đến không nhận bạn."}}, nil
 		}
@@ -196,7 +215,11 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 		}
 		l.work = employment{retired: true, lastJob: l.work.job, lastRank: l.work.rank}
 		l.plans = append(l.plans, plan{event: content.MilestoneRetired, year: at + 1})
-		return []Entry{{EventID: "retirement", Text: "Bạn nghỉ hưu."}}, nil
+		text := "Bạn nghỉ hưu."
+		if line := l.noPensionLine(); line != "" {
+			text += " " + line
+		}
+		return []Entry{{EventID: "retirement", Text: text}}, nil
 	default:
 		return nil, fmt.Errorf("unknown work action %q", kind)
 	}
@@ -209,8 +232,12 @@ func (l *Life) advanceToWorkYear(at int) error {
 	for l.status == Running && l.year <= at {
 		l.step()
 	}
-	if l.status == Dead || l.status == Deciding && l.year != at {
-		return fmt.Errorf("the Life cannot act at %d", at)
+	if l.status == Dead {
+		return fmt.Errorf("the Life ended before %d", at)
+	}
+	if l.status == Deciding && l.year != at {
+		// Said plainly (2026-12-01 playtest: "cannot act" read as a ban, not as a card waiting for its answer).
+		return fmt.Errorf("a card of %d waits for an answer before %d can be acted on", l.year, at)
 	}
 	return nil
 }

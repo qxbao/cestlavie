@@ -78,15 +78,13 @@ type yearlyEconomy struct {
 	gdp, gini, unrest float64
 }
 
-func economyAt(terr *content.Territory, year int, line []*content.Scenario) yearlyEconomy {
+func economyAt(terr *content.Territory, year int, line worldLine) yearlyEconomy {
 	y := terr.At(year)
 	e := yearlyEconomy{gdp: y.GDP, gini: y.Gini}
-	for _, s := range line {
-		if s.Active(year, terr.ID) {
-			e.gdp *= s.Mod(content.ModGDP, 1)
-			e.gini += s.Mod(content.ModGini, 0)
-			e.unrest += s.Mod(content.ModUnrest, 0)
-		}
+	for _, s := range line.activeAt(year, terr.ID) {
+		e.gdp *= s.Mod(content.ModGDP, 1)
+		e.gini += s.Mod(content.ModGini, 0)
+		e.unrest += s.Mod(content.ModUnrest, 0)
 	}
 	e.gini = max(0, min(0.95, e.gini))
 	e.unrest = min(1, e.unrest)
@@ -142,13 +140,19 @@ func (l *Life) openMoneyYear() {
 	l.money.YearlyIncome = l.market.incomeAtRank(l.money.IncomeRank)
 	if pay := l.officePay(); pay > 0 { // an Office's pay replaces the Occupation's (ADR 0017)
 		l.money.YearlyIncome *= pay
+		l.payIn(pay, true)
 	} else if job := l.work.job; job != nil {
-		l.money.YearlyIncome *= job.Ranks[l.work.rank].Income * (0.9 + float64(l.skills[job.Skill])/500)
+		pay := job.Ranks[l.work.rank].Income * (0.9 + float64(l.skills[job.Skill])/500)
 		if l.work.partTime {
-			l.money.YearlyIncome *= l.c.Life.LateLife.Retirement.PartTimeShare
+			pay *= l.c.Life.LateLife.Retirement.PartTimeShare
 		}
+		l.money.YearlyIncome *= pay
+		l.payIn(pay, job.Insured())
 	} else if l.work.retired {
-		l.money.YearlyIncome *= l.retirement(l.year).Pension * (1 - l.work.pensionCut)
+		l.money.YearlyIncome *= l.pensionShare(l.year) // social insurance (ADR 0034)
+	}
+	if fx := l.imprintFx.income; fx != 0 && !l.money.HouseholdIncome { // an Imprint's pull on the Life's own pay (ADR 0030)
+		l.money.YearlyIncome *= max(0.1, 1+float64(fx)/100)
 	}
 	if l.work.job != nil || l.work.retired || l.office.held() {
 		l.updateIncomeRank()
@@ -217,7 +221,8 @@ func (l *Life) conversionEntry() (Entry, bool) {
 		From: change.From, To: change.To, Rate: change.Rate, RealNetWorth: l.moneyOpening,
 		OldNominal: newNominal * change.Rate, NewNominal: newNominal,
 	}
-	text := fmt.Sprintf("Tiền của bạn được đổi theo tỷ lệ %s %s cũ ăn 1 %s mới.",
+	// "0,8 đồng giải phóng cũ ăn 1 đồng Việt Nam mới" read awkwardly (playtest 2026-12-01).
+	text := fmt.Sprintf("Đợt đổi tiền: cứ %s %s cũ thì đổi được 1 %s mới.",
 		viNumber(change.Rate), oldCurrency.Unit, l.money.CurrencyUnit)
 	oldSavings := l.money.Savings * l.money.NominalFactor * change.Rate
 	for _, holding := range change.HoldingRates {

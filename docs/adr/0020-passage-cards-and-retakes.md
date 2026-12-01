@@ -33,3 +33,9 @@ End to end only 5–15% of those determined players held a degree (0% in France,
 - Reuse `salience: major`: rejected, major means a defining historical event and is counted per Territory and period by the coverage tool.
 - Chain every stage through `plan` from the previous one: rejected, the first stage has no predecessor, and Lives that become eligible later (a family that gets richer) would never get the card.
 - Drop `once` from the exam cards: rejected, a Life that chose work would then be asked again every year of the window.
+
+## Addendum 2026-12-01: passages before plans and job offers; retries of plan-only cards
+
+A playtest Life met its university entrance exam at 24 instead of 18: a job offer, a typhoon (a major card) and its own planned card took the years in between, and the exam's window then closed. A passage card now comes before a due plan (in `pickEvent`: queued follow-up, major card, passage, due plan) and before the year's job offer (which, like a debt card behind a major card, comes the year after). A plan stays due until it is drawn, so it only waits a year.
+
+The retake rule asked every self-planning card for its `when`, which a plan-only card (`when: "false"`, its conditions in `still`) never meets: an exit permit's or a visa's "wait until next year" was dropped and its route fact locked the way abroad for good. The `when` is now asked only of a retry that brings a `once` card back after it was played; a card that is not `once` returns through its plan as any planned card does.

@@ -179,8 +179,13 @@ type Year struct {
 
 // Life is a running Life.
 type Life struct {
-	imprintFx       imprintFx // what the Imprints the Soul carries do through the Life (imprints.go)
-	rec             *[]Year   // the Soul's trace of played years, when it keeps one
+	imprintFx       imprintFx       // what the Imprints the Soul carries do through the Life (imprints.go)
+	earned          []string        // Imprints the Life earned by its cards, for the next Life (ADR 0030)
+	summits         map[string]bool // the heights reached at least once (summit.go, ADR 0033)
+	insuredYears    int             // years of social insurance paid in (pension.go, ADR 0034)
+	insuredPay      float64         // the sum of those years' pay, in median incomes
+	insuredYear     int             // the last year that paid in
+	rec             *[]Year         // the Soul's trace of played years, when it keeps one
 	c               *content.Bundle
 	deathCause      string
 	deathLine       string
@@ -197,6 +202,10 @@ type Life struct {
 	karma           []KarmaDebt       // the open debts of the Soul's Karma Ledger (karma.go)
 	lifeNo          int               // the number of this Life in its Soul (1 = the first)
 	riteYears       map[string]int    // the years each rite has been kept (rites.go)
+	homeVisit       int               // the last year the Life went home from away, 0 if never (homesick.go)
+	homesickBand    int               // the homesickness band held now, index + 1 (0: none), shown with the facts
+	homesickLine    int               // the year the band last wrote its line
+	away            awayCache         // the year's homesickness values, reused by every env of the year (homesick.go)
 	focusYears      map[string]int    // adult years by the Focus that shaped them (looking back at death)
 	kindChosen      bool              // the player moved between town and country: job offers then lean to the new setting
 	departures      []residenceDeparture
@@ -248,10 +257,10 @@ type Life struct {
 	answers         map[string]string // the last answer to each `remember` card
 	queue           []string
 	pending         *content.Event
-	started         bool                // whether the birth year (age 0) has been emitted
-	endFired        bool                // the End of the Three Worlds already happened during this Life
-	kalpa           int                 // the Kalpa the Life is lived in
-	worldLine       []*content.Scenario // the Soul's World Line in that Kalpa
+	started         bool      // whether the birth year (age 0) has been emitted
+	endFired        bool      // the End of the Three Worlds already happened during this Life
+	kalpa           int       // the Kalpa the Life is lived in
+	worldLine       worldLine // the Soul's World Line in that Kalpa, with the Shifts made on it (worldline.go)
 	cur             *Year
 	work            employment
 	office          officeState // the Office held (ADR 0017, office.go)
@@ -309,6 +318,9 @@ type Mods struct {
 	Standing    string
 	Temperament string
 	Gifts       []string
+	// Residence ("rural" or "urban", "" to draw it) is the home a Rebirth Gate option names: "a village with an old
+	// temple" is not born in a city (playtest 2026-12-01).
+	Residence string
 	// Imprints are the ids of the Imprints the Soul carries into the Life: their lasting effects act through it
 	// (ADR 0022) and cards read them as `imprint.<id>`.
 	Imprints []string
@@ -316,6 +328,8 @@ type Mods struct {
 	// (0 = a Life on its own, the first).
 	Karma  []KarmaDebt
 	LifeNo int
+	// Shifts are the World Line Shifts earlier Lives of the Soul made in this Kalpa (ADR 0031), oldest first.
+	Shifts []WorldShift
 	family BirthFamily
 	seen   map[string]bool // card ids the Soul met in earlier Lives
 }
@@ -343,6 +357,10 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		hazard = hazardModifier(c.Life.Modifiers, t.At(o.Year), o)
 	}
 	o.Sex = drawSex(newRand(mix(seed, 0, 10)), t.At(o.Year).MaleBirthShare)
+	kind := residenceKind(seed, o.Year, t.At(o.Year).UrbanShare)
+	if m.Residence == "rural" || m.Residence == "urban" {
+		kind = m.Residence
+	}
 	l := &Life{
 		c:             c,
 		seed:          seed,
@@ -350,7 +368,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		birthYear:     o.Year,
 		origin:        o,
 		terr:          t,
-		residenceKind: residenceKind(seed, o.Year, t.At(o.Year).UrbanShare),
+		residenceKind: kind,
 		faith:         o.Faith,
 		branch:        o.Branch,
 		hazard:        hazard,
@@ -371,7 +389,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 	if kalpa == 0 {
 		kalpa, wseed = 1, seed
 	}
-	l.kalpa, l.worldLine = kalpa, DrawWorldLine(c, wseed, kalpa)
+	l.kalpa, l.worldLine = kalpa, newWorldLine(c, DrawWorldLine(c, wseed, kalpa), m.Shifts)
 	for _, s := range content.Stats {
 		*l.stats.ptr(s) = c.Life.StartStats[s]
 	}
@@ -529,7 +547,10 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 		l.answers[l.pending.ID] = ch.ID
 	}
 	l.choosing = ch.ID
+	var managed Entry
+	l.hookBusiness(ch.Business, &managed)
 	e := l.resolve(l.pending.ID, "", ch.Outcomes, true)
+	e.Text += managed.Text
 	l.choosing = ""
 	if e.death != "" {
 		return l.dieByChoice(e), nil
@@ -602,6 +623,7 @@ func (l *Life) stepYearRaw() Year {
 	age := l.Age()
 	y := Year{Year: l.year, Age: age, CardTerritory: l.terr.ID}
 	l.openMoneyYear()
+	l.refreshAway()
 	if e, converted := l.conversionEntry(); converted {
 		y.Entries = append(y.Entries, e)
 	}
@@ -621,7 +643,7 @@ func (l *Life) stepYearRaw() Year {
 	// Mortality: the Territory–year table at this age, scaled by the individual hazard modifier
 	// (Birth Standing, income fifth) and by Health relative to its starting value.
 	conditions := l.terr.At(l.year)
-	scenarios := activeAt(l.worldLine, l.year, l.terr.ID)
+	scenarios := l.worldLine.activeAt(l.year, l.terr.ID)
 	q := conditions.Mortality.Q(age)
 	q = math.Min(1, q*mortalityMult(scenarios))
 	if l.stats.Health <= 0 {
@@ -657,12 +679,14 @@ func (l *Life) stepYearRaw() Year {
 		y.Entries = append(y.Entries, e)
 	}
 	l.adaptStats()
+	l.imprintYear()
 	l.accrueInterest()
 	y.Entries = append(y.Entries, l.advanceInvestments()...)
 	if e, short := l.settleBudget(); short {
 		y.Entries = append(y.Entries, e)
 	}
 	y.Entries = append(y.Entries, l.keepRites()...)
+	y.Entries = append(y.Entries, l.missHome()...)
 	y.Entries = append(y.Entries, l.advanceDistress()...)
 	entries, childBorn := l.yearly()
 	y.Entries = append(y.Entries, entries...)
@@ -687,6 +711,10 @@ func (l *Life) stepYearRaw() Year {
 	}
 	var ev *content.Event
 	if majorDue {
+		ev = l.pickEvent()
+	} else if debtStop == nil && l.passageDue() {
+		// A rite of passage takes its year before a job offer too (2026-12-01 playtest: a job offer, a typhoon and a
+		// planned card pushed a university entrance exam from 18 to 24).
 		ev = l.pickEvent()
 	} else if debtStop == nil {
 		var missed []Entry
@@ -817,6 +845,7 @@ func (l *Life) envAt(year int) content.Env {
 	l.setHomeEnv(&env)
 	l.setLateEnv(&env)
 	l.setContextEnv(&env, year)
+	l.setAwayEnv(&env) // last: its terms and closures read the whole env
 	return env
 }
 
@@ -836,9 +865,6 @@ func (l *Life) pickEvent() *content.Event {
 			return e
 		}
 	}
-	if e := l.duePlan(jobID); e != nil {
-		return e
-	}
 	var env any = l.env() // boxed once for the whole scan
 	place := l.confinement()
 	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll. It
@@ -848,7 +874,12 @@ func (l *Life) pickEvent() *content.Event {
 		return e
 	}
 	// A rite of passage (a school entrance, an exam) comes in the first year its window opens, without the roll either.
+	// Both come before a planned card, which waits for the next year: a major card holds for its year only and a
+	// passage has a narrow window (2026-12-01 playtest), while a plan stays due until it is drawn.
 	if e := l.pickPassage(env, jobID, place); e != nil {
+		return e
+	}
+	if e := l.duePlan(jobID); e != nil {
 		return e
 	}
 	if l.rng.Float64() >= l.c.Life.EventChance {
@@ -933,6 +964,15 @@ func (l *Life) majorDue() bool {
 		}
 	}
 	return false
+}
+
+// passageDue reports whether a passage card can be drawn this year, without drawing from the RNG.
+func (l *Life) passageDue() bool {
+	jobID := ""
+	if l.work.job != nil {
+		jobID = l.work.job.ID
+	}
+	return l.pickPassage(l.env(), jobID, l.confinement()) != nil
 }
 
 // pickMajor draws among the eligible major cards (Salience "major") by weight, nil when none is eligible this year.
@@ -1060,7 +1100,10 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
 	l.moveWithin(pick.Residence, &e)
+	l.visitHome(pick.VisitHome, l.year)
 	l.hookKarma(pick.Karma)
+	l.earnImprint(pick.Imprint)
+	l.hookWorld(pick.World, eventID, &e)
 	return e
 }
 

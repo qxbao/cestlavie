@@ -103,7 +103,9 @@ function composeFrame(picture: ScenePicture, t: number): IndexedFrame {
   } else {
     const place: Place = {
       setting: picture.setting, modern: picture.era === "modern", night: picture.time === "night",
-      season: picture.season, weather: picture.weather, lettering: picture.costume?.startsWith("viet") ?? false,
+      // The Indonesian backdrop represents tropical lowlands.
+      season: picture.costume === "indonesian_batik" ? undefined : picture.season,
+      weather: picture.weather, lettering: picture.costume?.startsWith("viet") ?? false,
       trade: picture.trade, t,
     };
     mortalSky(p, place);
@@ -116,7 +118,7 @@ function composeFrame(picture: ScenePicture, t: number): IndexedFrame {
       chicken(p, 304, 176, 1, !peck && Math.floor(t * 1.7) % 2 === 0);
     }
     for (const name of picture.overlays ?? []) lookup(overlays, name)?.(p, t);
-    seasonal(p, picture.season, place.night, t);
+    seasonal(p, place.season, place.night, t);
   }
 
   const feet = afterlife ? 170 : frontLine(picture.setting);
@@ -150,4 +152,4 @@ function composeFrame(picture: ScenePicture, t: number): IndexedFrame {
 
 /** The named settings with their own scenery and no farmyard; any other name is drawn as a village. The Korean town keeps
  *  the farmyard among its old hanok and loses it among the modern blocks. */
-const settingsDrawn: Readonly<Record<string, true>> = { city: true, stilt_house: true, western_street: true, market: true, nordic_harbor: true };
+const settingsDrawn: Readonly<Record<string, true>> = { city: true, stilt_house: true, western_street: true, indonesian_town: true, market: true, nordic_harbor: true };

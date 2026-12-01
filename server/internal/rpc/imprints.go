@@ -6,9 +6,12 @@ import (
 	"strings"
 
 	"connectrpc.com/connect"
+	"github.com/google/uuid"
 
 	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
+	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/store/sqlcgen"
 )
 
 // imprintEffects lists what an Imprint does, for the client to word with its own names (ADR 0022).
@@ -72,7 +75,52 @@ func imprintEffects(c *content.Bundle, im *content.Imprint) []*pb.ImprintEffect 
 	for _, o := range im.GateOptions {
 		add("gate_option", o.Label, 0)
 	}
+	if im.Income != 0 {
+		add("income", "", im.Income)
+	}
+	for _, st := range content.Stats {
+		if d := im.Yearly[st]; d != 0 {
+			add("yearly", st, d)
+		}
+	}
 	return out
+}
+
+// recordBook remembers in the account's Imprint Book every Imprint the Soul holds or has earned and every Hidden
+// line it opened, and returns a notice for each the account meets for the first time, in that order (ADR 0030).
+func (s *Service) recordBook(ctx context.Context, account uuid.UUID, sl *engine.Soul) ([]*pb.ImprintNotice, error) {
+	pending := sl.PendingImprints()
+	var ids []string
+	for _, h := range sl.Imprints() {
+		ids = append(ids, h.ID)
+	}
+	ids = append(ids, pending...)
+	ids = append(ids, sl.MetLines()...)
+	if len(ids) == 0 {
+		return nil, nil
+	}
+	fresh, err := s.q.RecordImprints(ctx, sqlcgen.RecordImprintsParams{AccountID: account, Imprints: ids})
+	if err != nil || len(fresh) == 0 {
+		return nil, err
+	}
+	c := sl.Content()
+	var out []*pb.ImprintNotice
+	for _, id := range ids {
+		if !slices.Contains(fresh, id) || slices.ContainsFunc(out, func(n *pb.ImprintNotice) bool { return n.Id == id }) {
+			continue
+		}
+		if im := c.Afterlife.Imprint(id); im != nil {
+			out = append(out, &pb.ImprintNotice{Kind: "imprint", Id: id, Name: im.Name, Mood: im.Kind, Rarity: im.Rarity, Pending: slices.Contains(pending, id)})
+			continue
+		}
+		for _, im := range c.Afterlife.Imprints {
+			keys, names := im.LineKeys()
+			if k := slices.Index(keys, id); k >= 0 {
+				out = append(out, &pb.ImprintNotice{Kind: "line", Id: id, Name: names[k], ImprintName: im.Name})
+			}
+		}
+	}
+	return out, nil
 }
 
 // GetImprintBook lists every Imprint of the content: in full the ones the account's Souls have received, by their
@@ -84,12 +132,26 @@ func (s *Service) GetImprintBook(ctx context.Context, _ *connect.Request[pb.GetI
 	}
 	out := &pb.GetImprintBookResponse{}
 	for _, im := range s.c.Afterlife.Imprints {
-		e := &pb.ImprintBookEntry{Id: im.ID, Name: im.Name, Kind: im.Kind, Lives: int32(im.Lives), Hint: im.Hint,
+		e := &pb.ImprintBookEntry{Id: im.ID, Name: im.Name, Kind: im.Kind, Rarity: im.Rarity, Lives: int32(im.Lives), Hint: im.Hint,
 			Met: slices.Contains(met, im.ID), Pickable: im.CanPick()}
 		if e.Met {
 			e.Text, e.Effects = im.Text, imprintEffects(s.c, im)
+			for _, l := range im.Lines { // Hidden lines: named once opened, a hint before (ADR 0030)
+				e.Lines = append(e.Lines, hiddenLine(met, content.LineKey(im.ID, l.ID), l.Name, l.Hint, false))
+			}
+			for _, q := range im.Quests {
+				e.Lines = append(e.Lines, hiddenLine(met, content.LineKey(im.ID, q.ID), q.Name, q.Hint, true))
+			}
 		}
 		out.Imprints = append(out.Imprints, e)
 	}
 	return connect.NewResponse(out), nil
+}
+
+func hiddenLine(met []string, key, name, hint string, afterlife bool) *pb.HiddenLine {
+	l := &pb.HiddenLine{Hint: hint, Opened: slices.Contains(met, key), Afterlife: afterlife}
+	if l.Opened {
+		l.Name = name
+	}
+	return l
 }

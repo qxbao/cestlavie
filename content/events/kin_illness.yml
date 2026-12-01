@@ -8,7 +8,7 @@
   status: reviewed
   title: "Mẹ lâm bệnh"
   text: "Mẹ bạn bệnh nặng, sức yếu đi từng ngày. Thầy thuốc dặn cả nhà chuẩn bị tinh thần."
-  when: "age >= 18 && kin.ill.mother > 0 && kin.estranged.mother == 0"
+  when: "age >= 18 && kin.ill.mother > 0 && kin.estranged.mother == 0 && (!abroad || home_near)" # far away: homeward_mother_ill
   scene: [hearth]
   weight: 40
   once: true
@@ -40,7 +40,7 @@
   status: reviewed
   title: "Cha lâm bệnh"
   text: "Cha bạn bệnh nặng, đi lại đã khó. Thầy thuốc dặn cả nhà chuẩn bị tinh thần."
-  when: "age >= 18 && kin.ill.father > 0 && kin.estranged.father == 0"
+  when: "age >= 18 && kin.ill.father > 0 && kin.estranged.father == 0 && (!abroad || home_near)" # far away: homeward_father_ill
   scene: [hearth]
   weight: 40
   once: true

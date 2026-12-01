@@ -1,4 +1,4 @@
-// Loại đầu vào: nội dung thật đã commit (thẻ sự kiện Kiếp, thẻ Hậu kiếp, bước nhiệm vụ của Vai trò), tệp brief theo Lãnh thổ × giai đoạn (14 Lãnh thổ thật, 6 giai đoạn 1850–1900…2025–2075, tên tệp gạch nối/gạch ngang dài/gạch dưới), fixture hỏng cho contentlint (tham chiếu brief không tồn tại, brief ở Lãnh thổ lạ, brief ở giai đoạn sai, sự kiện lịch sử thiếu nguồn, status ngoài draft|reviewed, sensitive không phải boolean), chế độ phát hành make content-release (nội dung hiện có toàn draft, toàn reviewed kể cả thẻ nhạy cảm, chỉ một thẻ Kiếp draft, chỉ một thẻ Hậu kiếp draft, chỉ một bước nhiệm vụ draft), đầu ra balancesim (chỉ số đa dạng theo Lãnh thổ × giai đoạn)
+// Loại đầu vào: nội dung thật đã commit (thẻ sự kiện Kiếp, thẻ Hậu kiếp, bước nhiệm vụ của Vai trò), tệp brief theo Lãnh thổ × giai đoạn (15 Lãnh thổ thật, 6 giai đoạn 1850–1900…2025–2075, tên tệp gạch nối/gạch ngang dài/gạch dưới), fixture hỏng cho contentlint (tham chiếu brief không tồn tại, brief ở Lãnh thổ lạ, brief ở giai đoạn sai, sự kiện lịch sử thiếu nguồn, status ngoài draft|reviewed, sensitive không phải boolean), chế độ phát hành make content-release (nội dung hiện có toàn draft, toàn reviewed kể cả thẻ nhạy cảm, chỉ một thẻ Kiếp draft, chỉ một thẻ Hậu kiếp draft, chỉ một bước nhiệm vụ draft), đầu ra balancesim (chỉ số đa dạng theo Lãnh thổ × giai đoạn)
 //
 // Black-box probe for phase 6t (content pipeline tools). It only uses public entry points: the
 // committed content/ tree read generically as YAML, the contentlint command run on mutated copies
@@ -30,7 +30,7 @@ var contentDir = filepath.Join(root, "content")
 
 var territories = []string{
 	"vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south",
-	"china", "india", "russia", "uk", "usa", "france", "japan", "korea_north", "korea_south", "norway",
+	"china", "india", "russia", "uk", "usa", "france", "japan", "korea_north", "korea_south", "indonesia", "norway",
 }
 
 // The six periods of the design (docs/game-design.md, Content).

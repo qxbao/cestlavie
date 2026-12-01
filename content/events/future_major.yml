@@ -130,7 +130,7 @@
   scene: [village, flood]
   title: "Nước mặn vào đồng"
   text: "Triều cường năm nay tràn qua mặt đê, nước mặn ngấm vào từng thửa ruộng, từng miệng giếng. Cả vùng xôn xao bàn chuyện tôn đê, đổi giống, hay bỏ quê lên phố."
-  when: "year >= 2025 && age >= 10"
+  when: 'year >= 2025 && age >= 10 && residence == "rural"' # a city Life meets the flooded streets below (2026-12-01 playtest)
   weight: 1
   choices:
     - id: dike
@@ -163,6 +163,43 @@
         - weight: 1
           text: "Bạn lên phố thuê căn trọ nhỏ. Mỗi lần ngoái nhớ quê, chỉ thấy cánh đồng xưa giờ đã ngập trắng nước."
           effects: { happiness: -3, money: -0.2 }
+          residence: urban
+
+# The same tide in a city (2026-12-01 playtest: a Hanoi Life was asked to build a dike and farm shrimp).
+- id: future_major_rising_seas_city
+  status: reviewed
+  scenario: rising_seas
+  salience: major
+  once: true
+  scene: [city, flood]
+  title: "Triều cường ngập phố"
+  text: "Triều cường năm nay dâng cao chưa từng thấy. Nước tràn vào phố ngập ngang bánh xe, tầng trệt nhà nào cũng phải kê đồ lên cao. Người ta bàn nhau chuyện nâng nền, hay dọn lên chỗ cao hơn."
+  when: 'year >= 2025 && age >= 10 && residence == "urban"'
+  weight: 1
+  choices:
+    - id: raise
+      label: "Bỏ tiền nâng nền nhà"
+      outcomes:
+        - weight: 2
+          text: "Nhà bạn nâng cao thêm gần một mét. Mùa triều sau, nước chỉ liếm tới bậc cửa."
+          effects: { money: -0.4, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Nền mới vừa xong thì cả con phố được nâng theo. Nhà bạn lại thấp như cũ."
+          effects: { money: -0.4, happiness: -3 }
+    - id: help
+      label: "Cùng hàng xóm khơi cống, chuyển đồ"
+      outcomes:
+        - weight: 1
+          text: "Mấy đêm liền cả khu thức trắng khơi cống, chuyển đồ cho nhau. Lúc nước rút, người trong ngõ thân nhau hơn hẳn."
+          effects: { relations: 3, health: -1 }
+          deeds: [service]
+    - id: endure
+      label: "Kê đồ lên cao rồi chờ nước rút"
+      outcomes:
+        - weight: 1
+          text: "Nước rút để lại lớp bùn mặn và mấy món đồ hỏng. Bạn dọn dẹp, rồi lại sống như cũ."
+          effects: { money: -0.1, happiness: -2 }
 
 - id: future_major_great_drought
   status: reviewed
@@ -292,13 +329,13 @@
           effects: { happiness: -3 }
 
 - id: future_major_new_pandemic
-  status: reviewed
+  status: draft
   scenario: new_pandemic
   salience: major
   once: true
   scene: [city, night]
   title: "Đại dịch tới"
-  text: "Trường học đóng cửa, chuyến bay hủy sạch, loa phường ra rả nhắc người dân ở yên trong nhà. Một chủng vi-rút mới đang lan nhanh khắp nơi."
+  text: "Trường học đóng cửa, chuyến bay hủy sạch, loa phát thanh ngoài phố ra rả nhắc người dân ở yên trong nhà. Một chủng vi-rút mới đang lan nhanh khắp nơi."
   when: "year >= 2025 && age >= 6"
   weight: 1
   choices:

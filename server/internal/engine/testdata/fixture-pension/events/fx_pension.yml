@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# Fixture of ADR 0034 (TestPensionFollowsInsuredWork): a Life born in the North teaches from 20 (an insured
+# Occupation), one born in the South farms rice (informal); both retire at 63, so the pension shows what each paid in.
+- id: fx_pension_teach
+  status: draft
+  title: "Vào nghề"
+  text: "Bạn được nhận vào dạy học."
+  when: 'age == 20 && territory == "vietnam_north"'
+  salience: passage
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng lớp."
+      join: { occupation: school_teacher }
+- id: fx_pension_farm
+  status: draft
+  title: "Vào nghề"
+  text: "Bạn nhận ruộng về cấy."
+  when: 'age == 20 && territory == "vietnam_south"'
+  salience: passage
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ra đồng."
+      join: { occupation: rice_farmer }
+- id: fx_pension_retire
+  status: draft
+  title: "Nghỉ hưu"
+  text: "Bạn thôi việc."
+  when: 'age == 63 && !retired'
+  salience: passage
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn về nghỉ."
+      retire: retire

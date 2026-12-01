@@ -67,6 +67,7 @@ var countries = map[string]country{
 	"vietnam": {"VNM", "vnm"}, "china": {"CHN", "chn"}, "usa": {"USA", "usa"},
 	"uk": {"GBR", "gbr"}, "russia": {"RUS", "rus"}, "india": {"IND", "ind"},
 	"france": {"FRA", "fra"}, "japan": {"JPN", "jpn"},
+	"indonesia":   {"IDN", "idn"},
 	"korea_north": {"PRK", "prk"}, "korea_south": {"KOR", "kor"},
 	"norway": {"NOR", "nor"},
 }

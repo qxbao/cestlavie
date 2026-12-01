@@ -21,7 +21,7 @@ export function CohortLine({ api, territory, birthYear, place }: {
   );
 }
 
-/** "Tính Linh hồn của tôi vào thống kê đồng lứa": a switch for the "⋯" menu (stored with the account, on the server). */
+/** "Góp vào thống kê đồng lứa" (count my Soul in the cohort figures): a switch for the "⋯" menu (stored with the account, on the server). */
 export function CohortPrivacyToggle({ api }: { api: Pick<Api, "getCohortPrivacy" | "setCohortPrivacy"> }) {
   const client = useQueryClient();
   const privacy = useQuery({ queryKey: ["cohortPrivacy"], queryFn: () => api.getCohortPrivacy({}), retry: false });

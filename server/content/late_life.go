@@ -45,6 +45,9 @@ type RetirementTerms struct {
 	PartTimeShare float64 `yaml:"part_time_share"`
 	// PensionAfter is the line of the ledger when a Life retires on a reduced pension, {cut} the percent lost.
 	CutText string `yaml:"cut_text"`
+	// NoPensionText is the line of a Life that retires without a pension (too few years of social insurance, ADR
+	// 0034): {years} the years it paid in, {min} the fewest that give one.
+	NoPensionText string `yaml:"no_pension_text"`
 }
 
 // WillTerms are the ways of settling an estate. A will option sets aside shares of the estate; the rest is divided
@@ -91,6 +94,9 @@ func (b *Bundle) checkLateLife(add func(file string, err error)) {
 	if r.EarlyYears < 0 || r.EarlyYears > 15 || !(r.EarlyCut >= 0 && r.EarlyCut <= 1) || !(r.MaxCut >= 0 && r.MaxCut <= 1) ||
 		!(r.ForcedCutShare >= 0 && r.ForcedCutShare <= 1) || !(r.PartTimeShare > 0 && r.PartTimeShare <= 1) {
 		bad("retirement: early_years within [0,15]; early_cut, max_cut and forced_cut_share within [0,1]; part_time_share within (0,1]")
+	}
+	if !strings.Contains(r.NoPensionText, "{years}") || !strings.Contains(r.NoPensionText, "{min}") {
+		bad("retirement.no_pension_text must contain {years} and {min}")
 	}
 	if r.EarlyCut > 0 && !strings.Contains(r.CutText, "{cut}") {
 		bad("retirement.cut_text must contain {cut}")

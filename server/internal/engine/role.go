@@ -34,7 +34,7 @@ type deathInfo struct {
 	faith     string
 	standing  string
 	terr      *content.Territory
-	worldLine []*content.Scenario
+	worldLine worldLine
 	figures   []Figure
 	facts     map[string]string // the dead Life's facts, readable by Afterlife cards
 	origin    string            // the Territory the Life was born in
@@ -53,10 +53,11 @@ type afterIn struct {
 
 // questState is the persistent state of one quest. It is rebuilt by replaying the action log.
 type questState struct {
-	q     *content.Quest
-	step  string   // the step waiting to be played (while active)
-	done  []string // the steps played, in order
-	state string
+	imprint string // the Imprint whose Hidden line this is ("" for a Role's quest, ADR 0030)
+	q       *content.Quest
+	step    string   // the step waiting to be played (while active)
+	done    []string // the steps played, in order
+	state   string
 }
 
 // questPending is the quest step or crossing waiting for an answer.
@@ -255,21 +256,38 @@ func (a *Afterlife) forcedImprint() string {
 // questCard plays the quest line for the year: it starts the first quest that opens (one at a time) and
 // raises the card of the step waiting. It reports whether a card is now pending (the year is sealed).
 func (a *Afterlife) questCard(y *Year) bool {
-	if a.role == nil || a.errand { // away on an errand: the Role's quests wait until the Soul is home
+	if a.errand { // away on an errand: the quests wait until the Soul is home
 		return false
+	}
+	started := func(q *content.Quest) bool {
+		return slices.ContainsFunc(a.quests, func(s *questState) bool { return s.q == q })
 	}
 	var st *questState
 	if i := slices.IndexFunc(a.quests, func(s *questState) bool { return s.state == QuestActive }); i >= 0 {
-		st = a.quests[i]
-	} else {
-		env, rank := a.env(), a.role.Ranks[a.rank].ID
-		for i := range a.role.Quests {
-			q := &a.role.Quests[i]
-			if !slices.ContainsFunc(a.quests, func(s *questState) bool { return s.q == q }) && q.Open(rank, env) {
-				st = &questState{q: q, step: q.Steps[0].ID, state: QuestActive}
-				a.quests = append(a.quests, st)
-				break
+		if st = a.quests[i]; st.imprint == "" && a.role == nil {
+			return false
+		}
+	} else if a.role != nil || a.heldQuests() {
+		env := a.env()
+		if a.role != nil {
+			rank := a.role.Ranks[a.rank].ID
+			for i := range a.role.Quests {
+				if q := &a.role.Quests[i]; !started(q) && q.Open(rank, env) {
+					st = &questState{q: q, step: q.Steps[0].ID, state: QuestActive}
+					break
+				}
 			}
+		}
+		for _, id := range a.held { // the Hidden lines of the Imprints held, once no Role quest opens (ADR 0030)
+			im := a.c.Afterlife.Imprint(id)
+			for i := 0; st == nil && im != nil && i < len(im.Quests); i++ {
+				if q := &im.Quests[i]; !started(q) && q.Open("", env) {
+					st = &questState{q: q, step: q.Steps[0].ID, state: QuestActive, imprint: id}
+				}
+			}
+		}
+		if st != nil {
+			a.quests = append(a.quests, st)
 		}
 	}
 	if st == nil {
@@ -302,7 +320,13 @@ func (a *Afterlife) questCard(y *Year) bool {
 			Picture: a.crossingPicture(m, append(slices.Clone(step.Scene), cr.Scene...))}
 	}
 	for _, c := range qp.choices {
-		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Effects: effectsHints(content.Effects{Stats: c.Effects})})
+		own := make(map[string]int, len(c.Effects))
+		for k, v := range c.Effects {
+			if _, ok := a.stats[k]; ok {
+				own[k] = v
+			}
+		}
+		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Effects: effectsHints(content.Effects{Stats: own})})
 	}
 	qp.decision = d
 	a.qp, a.status = qp, Deciding
@@ -312,25 +336,41 @@ func (a *Afterlife) questCard(y *Year) bool {
 	return true
 }
 
+// heldQuests reports whether an Imprint the Soul holds has quest lines.
+func (a *Afterlife) heldQuests() bool {
+	return slices.ContainsFunc(a.held, func(id string) bool { im := a.c.Afterlife.Imprint(id); return im != nil && len(im.Quests) > 0 })
+}
+
 // mortalFigure picks the first Figure of the dead Life, among the roles the crossing meets, that is still
 // alive on the mortal clock: it aged as many years as the Afterlife has run and survived each of them by
 // its Territory's mortality tables, or until a last illness it had at the Life's death ends. The Figure returned
 // carries the age it has now.
 func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
 	abroad := a.death.terr != nil && a.death.terr.ID != a.death.origin
-	for _, f := range a.death.figures {
+	for i, f := range a.death.figures {
 		if !f.Alive || !slices.Contains(cr.FigureRoles, f.Role) {
 			continue
 		}
 		if abroad && f.Apart {
 			continue // the scene is where the Life died abroad; kin who stayed home are not there (2026-11-30 playtest)
 		}
+		// Kin the lineage follows (descendants, the spouse, old enemies) live and die there: the scene reads that
+		// record, so no one the ledger told dead comes back (2026-12-01 playtest: a granddaughter reported dead in
+		// year 35 lit incense in a crossing of year 38).
+		if m, ok := a.lineageMember(f); ok {
+			if m.Alive {
+				return &m
+			}
+			continue
+		}
+		// The others age on a stream of their own, so every crossing tells the same fate.
+		r := newRand(mix(a.seed, i, 0x6d6f7274616c))
 		alive := true
-		for i := 1; i <= a.year && alive; i++ {
+		for y := 1; y <= a.year && alive; y++ {
 			f.Age++
-			alive = a.rng.Float64() >= a.death.terr.At(a.death.year+i).Mortality.Q(f.Age)
+			alive = r.Float64() >= a.death.terr.At(a.death.year+y).Mortality.Q(f.Age)
 			if f.IllUntil > 0 { // a last illness begun in the Life ends when it was due
-				alive = a.death.year+i < f.IllUntil
+				alive = a.death.year+y < f.IllUntil
 			}
 		}
 		if alive {
@@ -338,6 +378,19 @@ func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
 		}
 	}
 	return nil
+}
+
+// lineageMember finds a Figure of the dead Life in the lineage, which carries it on with its own age and fate.
+func (a *Afterlife) lineageMember(f Figure) (Figure, bool) {
+	if a.ly == nil {
+		return Figure{}, false
+	}
+	for _, m := range a.ly.members {
+		if m.Role == f.Role && m.Name == f.Name && m.Generation <= 1 {
+			return m, true
+		}
+	}
+	return Figure{}, false
 }
 
 // chooseQuest answers the pending quest step or crossing: its effects apply and the quest moves on.
@@ -353,8 +406,16 @@ func (a *Afterlife) chooseQuest(id string) ([]Entry, error) {
 	ch := qp.choices[i]
 	e := Entry{EventID: qp.decision.EventID, Title: qp.decision.Title, Text: ch.Text}
 	for _, s := range sortedKeys(ch.Effects) {
+		// A quest shared by every Cosmology names each one's stat (merit, grace, punya…); the Soul keeps and is
+		// told only its own (playtest 2026-12-01: a Buddhist read "grace+1, mitzvah+1").
+		if _, ok := a.stats[s]; !ok {
+			continue
+		}
 		a.apply(s, ch.Effects[s])
 		e.Effects = append(e.Effects, Effect{Stat: s, Delta: ch.Effects[s]})
+	}
+	if ch.Imprint != "" && !slices.Contains(a.earned, ch.Imprint) {
+		a.earned = append(a.earned, ch.Imprint)
 	}
 	next := ch.Next
 	if qp.crossing != nil {

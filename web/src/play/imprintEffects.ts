@@ -35,6 +35,10 @@ export function imprintEffectLines(effects: readonly ImprintEffect[]): string[] 
         return t.cards(t.sceneCards[e.key] ?? e.key, e.value);
       case "gate_option":
         return t.gateOption(e.key);
+      case "income":
+        return t.income(e.value);
+      case "yearly":
+        return t.yearly(named(vi.stats, e.key), signed(e.value));
     }
     return e.kind;
   });

@@ -425,6 +425,21 @@
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 3 }
+    # A monk asks the deferment the clergy could seek (2026-12-01 playtest: a monk had only "report" or "evade").
+    - id: clergy
+      label: "Xin hoãn dịch vì đang tu ở chùa"
+      when: 'pursuit == "monk" || secondary == "monk"'
+      outcomes:
+        - weight: 2
+          text: "Nhà chùa xác nhận bạn đang tu học. Giấy hoãn dịch được cấp, bạn trở về với tiếng chuông sớm chiều."
+          effects: { devotion: 2 }
+        - weight: 1
+          bad: true
+          text: "Đơn xin hoãn bị bác vì bạn chưa thọ giới đủ năm. Bạn cởi áo nâu, khoác bộ quân phục."
+          effects: { happiness: -3, devotion: -2 }
+          employment: dismiss
+          facts: { set: [in_service] }
+          plan: { event: service_discharge, in_years: 3 }
     - id: evade
       label: "Chạy chọt hoặc trốn quân dịch"
       outcomes:

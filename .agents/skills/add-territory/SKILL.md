@@ -65,10 +65,10 @@ Follow `add-emigration-route` for each pair with real flows, in both directions:
 
 ## T10. Tests that hard-code the Territory list (required)
 
-`server/internal/engine/scene_probe_test.go` `spTerritories` (and the count in its header, subtest name and `Fatalf`), `tools/afterlifeprobe/probe_test.go` (`len(ids) != 14`), `tools/contentpipelineprobe/probe_test.go` `territories` (and the count in its header), `tools/worlddata/nominal_income_probe_test.go` (re-pin the money fingerprint; add the country, or each Territory of a split country, to `writeIncomeBuildSources`), `tools/worlddata/economic_probe_test.go` (the currency-era rows of `CirculatingCurrency` and the reform rows, for the new currency switches). Optional: `underworld_probe_test.go` `uwTerritories`.
+`server/internal/engine/scene_probe_test.go` `spTerritories` (and the count in its header, subtest name and `Fatalf`), `tools/afterlifeprobe/probe_test.go` (`len(ids) != 15`), `tools/contentpipelineprobe/probe_test.go` `territories` (and the count in its header), `tools/worlddata/nominal_income_probe_test.go` (re-pin the money fingerprint; add the country, or each Territory of a split country, to `writeIncomeBuildSources`), `tools/worlddata/economic_probe_test.go` (the currency-era rows of `CirculatingCurrency` and the reform rows, for the new currency switches). Optional: `underworld_probe_test.go` `uwTerritories`.
 
 ## T11. Docs, checks, hand-over
 
-1. Docs: the country and Territory counts (now 10 and 14; buckets = Territories × 6) in `README.md` (stat tile, with the route count), `docs/roadmap.md`, `docs/game-design.md` (the "MVP:" line), `docs/data-sources.md` (first paragraph); unit status in `docs/content-plan.md`; `docs/reference/1in8b-deviations.md` if the picker changes.
+1. Docs: the country and Territory counts (now 11 and 15; buckets = Territories × 6) in `README.md` (stat tile, with the route count), `docs/roadmap.md`, `docs/game-design.md` (the "MVP:" line), `docs/data-sources.md` (first paragraph); unit status in `docs/content-plan.md`; `docs/reference/1in8b-deviations.md` if the picker changes.
 2. `make content-lint`, `make golden` (read the diff), `make check`, `make content-coverage` (the matrix row and the major cells), `make balance-gates` after the wave.
 3. One commit per unit (T1, T2, … each its own), English, "Tests: +N / −M", "Vietnamese text proofread".

@@ -124,7 +124,12 @@ type Env struct {
 	// this Life's income (disasters.yml, ADR 0027). Every condition reads them.
 	Disaster string `expr:"disaster"`
 	// Karma holds the open debts of the Karma Ledger made in earlier Lives, by kind (ADR 0028): `karma.betrayed_friend`.
-	Karma         map[string]bool `expr:"karma"`
+	Karma map[string]bool `expr:"karma"`
+	// WorldNow and WorldAhead read the Soul's World Line, Shifts included, in the Life's Territory (ADR 0031), one key
+	// per scenario: `world_now.regional_war` while it bends the Territory this year, `world_ahead.regional_war` when
+	// it will in a later year of its window.
+	WorldNow      map[string]bool `expr:"world_now"`
+	WorldAhead    map[string]bool `expr:"world_ahead"`
 	DisasterEvent string          `expr:"disaster_event"`
 	DisasterHit   bool            `expr:"disaster_hit"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
@@ -134,8 +139,23 @@ type Env struct {
 	// Office is the Office the Life holds (ADR 0017): office.id, office.track, office.rank (1-based, 0 without one),
 	// office.top, office.way and office.years.
 	Office OfficeEnv `expr:"office"`
+	// Summit holds the heights the Life has reached at least once (ADR 0033): `summit.politics` and `summit.army` (the
+	// top rung of that Office track), `summit.coup` (an Office seized by a Coup), `summit.billion` (a Venture valued at
+	// a billion constant dollars) and `summit.<occupation>` (its top rank).
+	Summit map[string]bool `expr:"summit"`
+	// InsuredYears counts the years the Life has paid social insurance (ADR 0034); a retirement card that promises a
+	// pension reads it.
+	InsuredYears int `expr:"insured_years"`
 	// Abroad is true while the Life lives outside its Territory of birth.
 	Abroad bool `expr:"abroad"`
+	// Homesickness (ADR 0032, homesick.yml), all zero while the Life lives in its Territory of birth: Homesick is the
+	// score 0–100; HomeVisit the years since the Life last went home or, if it never did, since it arrived here;
+	// HomeNear is true when home is another Territory of the same Country; HomeClosed is the id of the closure that
+	// shuts the way home now ("" while it is open).
+	Homesick   int    `expr:"homesick"`
+	HomeVisit  int    `expr:"home_visit"`
+	HomeNear   bool   `expr:"home_near"`
+	HomeClosed string `expr:"home_closed"`
 	// InSchool, InService (military service: an army_service job or the in_service fact), InPrison (the in_prison
 	// fact) and InCare (a care home) say what the Life is doing this year (ADR 0013, ADR 0015).
 	InSchool  bool `expr:"in_school"`
@@ -347,6 +367,13 @@ type Outcome struct {
 	Residence string `yaml:"residence"`
 	// Karma writes a debt into the Soul's Karma Ledger or settles one (ADR 0028).
 	Karma *KarmaHook `yaml:"karma"`
+	// Imprint is an Imprint the Life earns; it acts from the next Life on (ADR 0030). Life cards only.
+	Imprint string `yaml:"imprint"`
+	// World shifts the Soul's World Line in the Territory the Life lives in (ADR 0031, future.go).
+	World *WorldHook `yaml:"world"`
+	// VisitHome is a trip home of a Life living away (ADR 0032): `home_visit` counts again from this year. Life cards
+	// only, on a choice whose `when` (or its card's) reads home_closed, so no one goes home while the way is shut.
+	VisitHome bool `yaml:"visit_home"`
 	// Facts sets and clears Life facts; Plan schedules a card for a later year; Pursuit sets the Pursuit;
 	// Partner adds, promotes or ends a partnership (ADR 0012).
 	Facts   *FactHook    `yaml:"facts"`
@@ -374,6 +401,9 @@ type Choice struct {
 	// Life. At least one choice of a card has no `when`.
 	When     string    `yaml:"when"`
 	Outcomes []Outcome `yaml:"outcomes"`
+	// Business, only `manage`, acts when the choice is taken, before its outcome is drawn: "file the visa and leave a
+	// manager in charge" keeps the shop whatever the visa answer.
+	Business *BusinessHook `yaml:"business"`
 	// Detail is a line under the label, set by the loader only (an emigration route's needs).
 	Detail string `yaml:"-"`
 	when   *vm.Program
@@ -502,12 +532,15 @@ type Bundle struct {
 	// AfterlifeMoments are the passive lines of a Realm year, ordered by id (content/moments/afterlife_*.yml).
 	AfterlifeMoments []*AfterlifeMoment
 	Scenarios        []*Scenario           // the authored futures of 2025–2075, in file order (the World Line draw reads it)
+	ShiftLines       ShiftLines            // the year lines of a World Line Shift (future/scenarios.yml, ADR 0031)
 	Routes           *RouteBook            // the emigration route table (routes.yml, ADR 0016), nil without one
 	Offices          *OfficeBook           // the Office ladders by Polity (offices.yml, ADR 0017), nil without one
 	Disasters        *DisasterBook         // hard years by Territory: sourced disasters and bad seasons (disasters.yml, ADR 0027)
 	Karma            map[string]*KarmaKind // the Karma Ledger's kinds of debt (karma.yml, ADR 0028)
+	questIDs         map[string]bool       // every quest id of the Roles and Imprints (unique: a step's card id carries it)
 	WorldBirths      *WorldBirths          // the world's births per year, for the birth page's odds line (world_births.yml)
 	Rites            []*Rite               // the yearly duties of kin where ancestors are honoured (rites.yml, ADR 0029)
+	Homesick         *Homesick             // homesickness and the closures of the way home (homesick.yml, ADR 0032), nil without one
 	byID             map[string]*Event
 	majors           []*Event // the Life events with Salience "major", ordered by id
 	briefs           map[string]*Brief
@@ -587,6 +620,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadKarma(files["karma.yml"], func(err error) { add("karma.yml", err) })
 	b.loadWorldBirths(files["world_births.yml"], func(err error) { add("world_births.yml", err) })
 	b.loadRites(files["rites.yml"], func(err error) { add("rites.yml", err) })
+	b.loadHomesick(files["homesick.yml"], func(err error) { add("homesick.yml", err) })
 	b.loadNames(files, add)
 	b.loadFuture(files, add)
 	b.loadBriefs(files, add)
@@ -678,6 +712,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 	b.checkSpendHooks(add)
 	b.checkDebtHooks(add)
+	b.checkImprintLines(add)
 	for role, id := range b.Life.Figures.Kin.DeathCards {
 		if e := b.byID[id]; !slices.Contains(Roles, role) || e == nil || len(e.Choices) == 0 && len(e.Outcomes) == 0 || len(e.Realms) > 0 {
 			add("life.yml", fmt.Errorf("figures.kin.death_cards[%s]: %q is not a known role and Life event", role, id))
@@ -787,11 +822,18 @@ func (b *Bundle) checkEvent(e *Event) []error {
 	}
 	for i := range e.Outcomes {
 		errs = append(errs, b.checkOutcome(e, fmt.Sprintf("outcomes[%d]", i), &e.Outcomes[i])...)
+		if e.Outcomes[i].VisitHome && !strings.Contains(e.When, "home_closed") {
+			bad("an outcome with visit_home needs a card when that reads home_closed (ADR 0032)")
+		}
 	}
 	seen := map[string]bool{}
 	open := 0
 	for i := range e.Choices {
 		c := &e.Choices[i]
+		if slices.ContainsFunc(c.Outcomes, func(o Outcome) bool { return o.VisitHome }) &&
+			!strings.Contains(c.When, "home_closed") && !strings.Contains(e.When, "home_closed") {
+			bad("choice %q goes home (visit_home): its when or the card's must read home_closed (ADR 0032)", c.ID)
+		}
 		if c.ID == "" || seen[c.ID] || strings.Contains(c.ID, ":") {
 			bad("choice has a missing or duplicate id %q", c.ID)
 		}
@@ -807,6 +849,9 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		}
 		if len(c.Outcomes) == 0 {
 			bad("choice %q has no outcomes", c.ID)
+		}
+		if c.Business != nil && !(c.Business.Manage && !c.Business.Sell && !c.Business.Close && c.Business.Open == "") {
+			bad("choice %q: a choice's business hook may only be manage", c.ID)
 		}
 		for i := range c.Outcomes {
 			errs = append(errs, b.checkOutcome(e, fmt.Sprintf("choices[%s].outcomes[%d]", c.ID, i), &c.Outcomes[i])...)
@@ -845,6 +890,15 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	}
 	if err := b.checkKarmaHook(o.Karma, len(e.Realms) != 0); err != nil {
 		errs = append(errs, fmt.Errorf("event %q %s: %w", eventID, where, err))
+	}
+	if o.Imprint != "" && (b.Afterlife.Imprint(o.Imprint) == nil || len(e.Realms) != 0) {
+		errs = append(errs, fmt.Errorf("event %q %s: imprint %q must be a known Imprint, on a Life card", eventID, where, o.Imprint))
+	}
+	if err := b.checkWorldHook(o.World, len(e.Realms) != 0); err != nil {
+		errs = append(errs, fmt.Errorf("event %q %s: %w", eventID, where, err))
+	}
+	if o.VisitHome && len(e.Realms) != 0 {
+		errs = append(errs, fmt.Errorf("event %q %s: visit_home requires a Life card", eventID, where))
 	}
 	if o.Join != nil {
 		if job := b.Occupation(o.Join.Occupation); job == nil {

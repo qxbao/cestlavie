@@ -10,6 +10,7 @@ realms:
   - id: ten_courts
     cosmology: underworld
     name: Thập Điện Diêm Vương
+    imprint: courts_record
     text: Mười tòa điện nối nhau dưới bầu trời xám, mỗi điện do một vị vua cai quản. Hàng dài linh hồn đứng chờ tới phiên xử của mình.
     pursuits:
       - { id: "courts_wait", name: "Chờ tới phiên xử", default: true, growth: { merit: 1 }, meets: [{ role: friend, chance: 0.1 }] }
@@ -25,6 +26,14 @@ realms:
       - { to: asura, kind: sentence, when: "soul.karma >= 50 && soul.essence >= 50", text: "Bản án đã định: bạn bị giải xuống Cõi A-tu-la." }
       - { to: animal, kind: sentence, when: "soul.karma >= 55 && soul.merit < 40", text: "Bản án đã định: bạn bị giải xuống Cõi súc sinh." }
     gate_options:
+      - &indonesia_underworld_home
+        id: indonesia_underworld_home
+        label: Một nhà gần chợ ở Indonesia
+        cost_text: Cả nhà chia nhau gánh vác công việc, tháng vắng khách phải chắt chiu từng đồng.
+        when: origin == "indonesia"
+        years: [1850, 2026]
+        territories: [indonesia]
+        start: { money: -0.15 }
       - &g_korean_north_home
         id: korean_north_home
         label: Một mái nhà dưới chân núi phía bắc bán đảo Triều Tiên
@@ -122,28 +131,75 @@ realms:
         when: soul.merit >= 45
         years: [1900, 1945]
         territories: [vietnam_north]
+        residence: rural
         start: { happiness: -3 }
       - &g_farm
         id: delta_farm
         label: Một gia đình nông dân ở đồng bằng Nam Kỳ
+        income_fifth: 1 # "không có chút của cải nào" was born into the richest fifth (playtest 2026-12-01)
         cost_text: Cái giá là một khởi đầu không có chút của cải nào.
         years: [1880, 1950]
         territories: [vietnam_south]
+        residence: rural
         start: { money: -0.5 }
       - &g_village
         id: north_village
         label: Một làng quê nghèo ở Bắc Kỳ
+        income_fifth: 1
         cost_text: Cái giá là phải quen với nhọc nhằn từ nhỏ.
         years: [1850, 1930]
         territories: [vietnam_north]
+        residence: rural
         start: { health: -3 }
       - &g_coast
         id: coast_fishers
         label: Một làng chài ở miền Trung
+        income_fifth: 2
         cost_text: Cái giá là những mùa biển động và bữa cơm thiếu thốn.
         years: [1900, 1960]
         territories: [vietnam_north_central, vietnam_south_central]
+        residence: rural
         start: { money: -0.6 }
+      # Vietnam after the war: every Vietnamese option above ended by 1990, most by 1950, so a Soul that died in 2036
+      # could only go back a century (playtest 2026-12-01, five Souls of seven).
+      - &g_teachers
+        id: hanoi_teachers
+        grade: high
+        gifts: [scholarship]
+        label: Một gia đình nhà giáo ở Hà Nội cuối thế kỷ XX
+        cost_text: Cái giá là đồng lương mỏng và những kỳ vọng nặng trĩu lên vai đứa con.
+        when: soul.merit >= 60
+        years: [1976, 2010]
+        territories: [vietnam_north]
+        residence: urban
+        start: { money: -0.2 }
+      - &g_doimoi
+        id: doimoi_shop
+        grade: middle
+        label: Một gia đình buôn bán nhỏ thời Đổi Mới
+        cost_text: Cái giá là những năm cha mẹ vay mượn để giữ cửa hàng, cả nhà ăn ngủ ngay sau quầy.
+        when: soul.merit >= 40
+        years: [1988, 2015]
+        territories: [vietnam_north, vietnam_south]
+        residence: urban
+        start: { relations: -3 }
+      - &g_mekong
+        id: mekong_village
+        label: Một xóm ven sông ở miền Tây
+        income_fifth: 2
+        cost_text: Cái giá là ruộng nhiễm mặn và những người lớn bỏ quê lên thành phố làm thuê.
+        years: [1990, 2026]
+        territories: [vietnam_south]
+        residence: rural
+        start: { money: -0.4 }
+      - &g_central_town
+        id: central_town
+        label: Một thị trấn ven biển miền Trung
+        cost_text: Cái giá là mùa bão lũ năm nào cũng đến, cuốn theo phần dành dụm.
+        years: [1990, 2026]
+        territories: [vietnam_north_central, vietnam_south_central]
+        residence: urban
+        start: { health: -2, money: -0.2 }
   # The Homeward Terrace: a high platform from which the dead look back at home.
   - id: homeward_terrace
     cosmology: underworld
@@ -155,6 +211,7 @@ realms:
       - { id: "terrace_pray", name: "Cầu nguyện cho người ở lại", growth: { merit: 2 } }
       - { id: "terrace_rest", name: "Ngồi lặng lẽ cạnh những linh hồn khác", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
     gate_options:
+      - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
       - id: no_homeward_fjord
@@ -179,6 +236,10 @@ realms:
       - *g_farm
       - *g_village
       - *g_coast
+      - *g_teachers
+      - *g_doimoi
+      - *g_mekong
+      - *g_central_town
   # The City of the Wrongly Dead: for unjust and early deaths, children included.
   - id: wrongly_dead
     cosmology: underworld
@@ -195,6 +256,7 @@ realms:
     # A Soul from outside Vietnam is first offered a home like the one it lost (`origin`: the Territory its last
     # Life was born in), so the Gate never shows it only Vietnamese villages.
     gate_options:
+      - *indonesia_underworld_home
       - id: jp_wrongly_dead_war
         label: Một gia đình ở một thành phố công nghiệp của Nhật Bản
         cost_text: Cái giá là những năm chiến tranh, còi báo động và tem phiếu.
@@ -234,12 +296,15 @@ realms:
         start: { happiness: -4 }
       - *g_village
       - *g_coast
+      - *g_mekong
+      - *g_central_town
       - &g_city
         id: saigon_traders
         label: Một gia đình buôn bán ở Sài Gòn
         cost_text: Cái giá là một tuổi thơ thiếu bóng cha mẹ.
         years: [1955, 1995]
         territories: [vietnam_south]
+        residence: urban
         start: { relations: -6 }
   - id: hungry_ghosts
     cosmology: underworld
@@ -255,8 +320,10 @@ realms:
       - { to: ten_courts, kind: sentence, when: "soul.merit >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
       - { to: hell_1, kind: sentence, when: "soul.karma >= 70", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
     gate_options:
+      - *indonesia_underworld_home
       - id: jp_ghosts_tenant
         label: Một gia đình tá điền nghèo ở vùng Tohoku
+        income_fifth: 1
         cost_text: Cái giá là những mùa đói và món nợ với chủ ruộng.
         when: origin == "japan"
         years: [1850, 1946]
@@ -273,12 +340,14 @@ realms:
         start: { money: -0.3 }
       - id: fr_ghosts_estate
         label: Một gia đình nghèo ở một khu nhà tập thể vùng ven
+        income_fifth: 1
         cost_text: Cái giá là thiếu thốn và những ánh nhìn nghi ngại.
         when: origin == "france"
         years: [1960, 2026]
         territories: [france]
         start: { money: -0.5, happiness: -3 }
       - *g_village
+      - *g_mekong
       - &g_war
         id: war_refugees
         label: Một gia đình chạy loạn giữa thời chiến
@@ -289,6 +358,7 @@ realms:
       - &g_china
         id: china_farm
         label: Một vùng quê nghèo ở Trung Hoa
+        income_fifth: 1
         cost_text: Cái giá là thân thể ốm yếu và những năm tháng đói khổ.
         years: [1850, 1930]
         territories: [china]
@@ -307,6 +377,7 @@ realms:
       - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường về Thập Điện", text: "Tiếng trống tạm lắng. Một sứ giả Thập Điện đứng bên rìa chiến trường, chờ ai muốn buông giáo theo về." }
       - { to: heaven, kind: offer, when: "soul.merit >= 65", label: "Nhận lời chiêu hàng", text: "Thiên Đình gửi lời chiêu hàng tới các chiến binh A-tu-la, hứa cho một chỗ đứng nơi điện ngọc." }
     gate_options:
+      - *indonesia_underworld_home
       - id: jp_asura_garrison
         label: Một gia đình nhà binh ở thành phố có đồn lính của Nhật Bản
         cost_text: Cái giá là kỷ luật sắt và những lần chuyển nhà.
@@ -348,6 +419,7 @@ realms:
         cost_text: Cái giá là áp lực phải thành công thật sớm.
         years: [2000, 2026]
         territories: [vietnam_north, vietnam_south]
+        residence: urban
         start: { happiness: -6 }
   # The Animal path: a short existence in an animal body, not a full Life.
   - id: animal
@@ -362,6 +434,7 @@ realms:
     moves:
       - { to: ten_courts, kind: sentence, when: "soul.karma <= 20", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
     gate_options:
+      - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
       - id: no_upland_farm
@@ -389,6 +462,7 @@ realms:
     moves:
       - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Tiếng chuông từ phương Tây vọng đến: Tịnh Độ mở cửa đón những linh hồn đã sạch nghiệp." }
     gate_options:
+      - *indonesia_underworld_home
       - id: jp_heaven_kyoto
         label: Một gia đình buôn bán khấm khá ở Kyoto
         cost_text: Cái giá là những kỳ vọng nặng nề của cả dòng họ.
@@ -408,6 +482,7 @@ realms:
       - id: fr_heaven_lyon
         grade: middle
         label: Một gia đình khá giả ở Lyon
+        income_fifth: 4
         cost_text: Cái giá là những kỳ vọng lớn của người lớn trong nhà.
         when: soul.merit >= 50
         years: [1950, 2026]
@@ -419,6 +494,7 @@ realms:
         grade: high
         gifts: [commerce]
         label: Một gia đình giàu có ở đất Nam Kỳ
+        income_fifth: 5
         cost_text: Cái giá là phải sống đúng với kỳ vọng của người khác.
         when: soul.merit >= 60
         years: [1900, 1945]
@@ -439,6 +515,7 @@ realms:
     moves:
       - { to: heaven, kind: offer, when: "soul.merit >= 60 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Ngọc Hoàng ban chiếu mời những linh hồn nhiều công đức ở cõi tổ tiên lên Thiên Đình." }
     gate_options:
+      - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
       - *g_home_china
@@ -468,6 +545,8 @@ realms:
         territories: [france]
         start: { happiness: 2 }
       - *g_temple
+      - *g_teachers
+      - *g_doimoi
       - *g_scholar
       - *g_village
       - *g_farm
@@ -476,13 +555,20 @@ realms:
   - id: pure_land
     cosmology: underworld
     name: Tịnh Độ
+    imprint: lotus_seed
+    sustained: true
     text: Một hồ sen mênh mông dưới ánh sáng vàng dịu. Không có tiếng trống, không có khói hương, chỉ có tiếng kinh rất khẽ và hương sen lan trong gió.
     abide_text: Bạn ngồi xuống bên hồ sen, không đứng lên nữa. Hơi thở lặng dần cho tới khi chẳng còn gì để níu giữ. Bạn đã rời khỏi vòng luân hồi.
     pursuits:
       - { id: "pure_listen", name: "Nghe pháp bên hồ sen", default: true, growth: { merit: 2, karma: -1, essence: 1 } }
       - { id: "pure_serve", name: "Giúp những linh hồn mới tới", growth: { merit: 1, karma: -1 }, meets: [{ role: friend, chance: 0.15 }] }
-    abide: { when: "soul.merit >= 90 && soul.karma <= 10", label: "Nhập Niết bàn" }
+    # The Pure Land asks after ten years, and offers the vow to go down and help in the courts (2026-12-01 playtest: the
+    # most devout Soul had the thinnest Afterlife, Abiding offered in its first years with nothing else to do).
+    abide: { when: "soul.merit >= 90 && soul.karma <= 10", label: "Nhập Niết bàn", after: 10 }
+    moves:
+      - { to: ten_courts, kind: offer, after: 3, every: 10, label: "Phát nguyện xuống Thập Điện cứu độ", text: "Từ hồ sen, bạn nghe vọng lên tiếng than khóc của những linh hồn đang chờ xét xử. Bạn có thể phát nguyện xuống Thập Điện, giúp họ qua cơn khổ. Đã rời hồ sen thì không quay lại được, và cửa Niết bàn cũng khép lại sau lưng bạn." }
     gate_options:
+      - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
       - *g_home_china
@@ -512,6 +598,7 @@ realms:
         start: { happiness: 2 }
       - id: vow_village
         label: Một ngôi làng nghèo có ngôi chùa nhỏ
+        income_fifth: 1
         cost_text: Cái giá là lời nguyện độ người khổ, nặng hơn bạn tưởng.
         years: [1850, 1990]
         territories: [vietnam_north, vietnam_south]

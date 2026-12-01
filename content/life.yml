@@ -43,6 +43,7 @@ nominal_units_2010:
   japan: 111
   korea_north: 90
   korea_south: 815
+  indonesia: 2150
   norway: 9.15
 # Family money (ADR 0011). A child owns no money until work, a gift or an inheritance gives it some; the household's
 # wealth is kept apart and only shapes the child's Wealth. At leave_age the Life leaves home with a gift sized by the
@@ -64,13 +65,15 @@ debt:
   why: đó là điều đã giao kèo từ trước
   decline: { label: Không vay, text: Bạn xoay xở bằng số tiền đang có. }
   repay: { label: Trả cả gốc lẫn lãi, text: Bạn trả hết nợ. }
+  extend: { label: "Trả được bao nhiêu thì trả, xin khất phần còn lại", text: "Bạn đưa hết số tiền đang có, xin khất thêm hai năm. Chủ nợ ngần ngừ một lúc rồi gật đầu, dặn lần sau đừng để lỡ hẹn." }
   lenders:
     - { id: family, name: người nhà, text: Người nhà đưa tiền cho bạn., years: [1850, 2150], rate: 0.02 }
     - { id: landlord, name: chủ đất, text: Chủ đất giao tiền và ghi món nợ vào sổ., years: [1850, 1950], rate: 0.12, secured: true }
     - { id: moneylender, name: người cho vay, text: Người cho vay đếm tiền trước mặt bạn., years: [1850, 1980], rate: 0.16 }
     - { id: rotating_credit, name: hội góp vốn, text: Bạn nhận tiền từ hội góp vốn kèm lịch trả., years: [1850, 2150], rate: 0.05 }
-    - { id: bank, name: ngân hàng, text: Ngân hàng giải ngân ngay khi bạn ký giấy., years: [1880, 2150], rate: 0.07, secured: true }
-    - { id: modern_credit, name: công ty tài chính, text: Công ty tài chính duyệt khoản vay., years: [1970, 2150], rate: 0.15 }
+    # The planned economies lent nothing to households (playtest 2026-12-01: a finance company in 1970 North Vietnam).
+    - { id: bank, name: ngân hàng, text: Ngân hàng giải ngân ngay khi bạn ký giấy., years: [1880, 2150], rate: 0.07, secured: true, when: '!(polity in ["drv", "ussr", "dprk"]) && !(polity == "prc" && year < 1992) && !(polity == "srv" && year < 1993)' }
+    - { id: modern_credit, name: công ty tài chính, text: Công ty tài chính duyệt khoản vay., years: [1970, 2150], rate: 0.15, when: '!(polity in ["drv", "ussr", "dprk"]) && !(polity == "prc" && year < 2005) && !(polity == "srv" && year < 2008) && !(polity == "russian_federation" && year < 2000)' }
     - { id: loan_shark, name: người cho vay nặng lãi, text: Người cho vay giao tiền và nhắc kỹ ngày trả., years: [1850, 2150], rate: 0.3, cap_factor: 1.5 }
   defaults:
     - id: seizure
@@ -124,7 +127,7 @@ debt:
     garnish_effects: { happiness: -3, relations: -2 }
     bankrupt_after: 4
     source_text: Khoản nợ này bạn vay từ {name}.
-    payable_text: Khoản nợ này phát sinh vì bạn đã chi nhiều hơn số tiền đang có.
+    payable_text: Khoản nợ này phát sinh khi số tiền phải trả vượt quá số tiền bạn đang có.
   bankruptcy:
     label: Xin tòa tuyên bố phá sản
     text: Tòa thu những tài sản có giá trị để trả cho chủ nợ, rồi xóa phần nợ còn lại. Nhiều năm sau đó, chẳng ai muốn cho bạn vay nữa.
@@ -140,6 +143,7 @@ debt:
       - { territories: [china], from: 2021, to: 2150, note: "Shenzhen personal insolvency regulations 2021, a pilot (approximate for the whole Territory)" }
       - { territories: [japan], from: 1952, to: 2150, note: "Bankruptcy Act 1922; the 1952 amendment added the discharge that frees an honest debtor from the rest of the debt" }
       - { territories: [korea_south], from: 2006, to: 2150, note: "Debtor Rehabilitation and Bankruptcy Act, effective 2006" }
+      - { territories: [indonesia], from: 2004, to: 2150, note: "Law No. 37 of 2004 includes individual debtors; the game generalises discharge." }
       - { territories: [france], from: 2004, to: 2150, note: "Rétablissement personnel (law of 1 August 2003, in force 2004): household over-indebtedness ends in a debt write-off" }
       - { territories: [norway], from: 1993, to: 2150, note: "Debt Settlement Act (Gjeldsordningsloven), in force 1 January 1993 and modeled as personal debt discharge" }
 # Late life (ADR 0013 decision 6; content/events/late_life.yml). Retiring before the legal age (opens early_years before
@@ -154,6 +158,8 @@ late_life:
     forced_cut_share: 0.5
     part_time_share: 0.5
     cut_text: "Vì nghỉ sớm, lương hưu của bạn thấp hơn khoảng {cut}%."
+    # A Life that retires with fewer years of social insurance than the law asks (ADR 0034).
+    no_pension_text: "Bạn có {years} năm đóng bảo hiểm xã hội, chưa đủ {min} năm nên không có lương hưu."
   will:
     received_text: "Theo di chúc, {name} nhận {pct}% di sản."
     options:
@@ -402,6 +408,7 @@ illness:
     - { territories: [japan], from_year: 1927, to_year: 1960, mult: 0.6 }
     - { territories: [japan], from_year: 1961, mult: 0.3 }
     - { territories: [korea_south], from_year: 1989, mult: 0.55 }
+    - { territories: [indonesia], from_year: 2014, mult: 0.45 } # Jaminan Kesehatan Nasional; estimated out-of-pocket share.
   # The "Khám sức khỏe" lifestyle option (content/investment.yml): finds hidden chronic conditions and catches a
   # screenable disease early.
   screening:
@@ -451,7 +458,7 @@ assisted_dying:
     - { territory: usa, from_year: 2019, share: 0.2, note: "estimate: adds Hawaii, New Jersey and Maine" }
     - { territory: usa, from_year: 2021, share: 0.21, note: "estimate: adds New Mexico" }
 # Neutral Deeds a Life records; the Faith interprets them at Judgment (ADR 0002).
-deeds: [theft, bribery, violence, fraud, charity, devotion, study, trade, service, baptism, gambling, assisted_dying, infidelity, coup, purge_rival, vote_buying, honest_service]
+deeds: [theft, bribery, violence, fraud, charity, devotion, study, trade, service, baptism, gambling, assisted_dying, infidelity, coup, purge_rival, vote_buying, honest_service, avert_catastrophe, provoke_catastrophe]
 figures:
   max: 20
   # Children come by choice ("Có con?", content/events/love_family.yml). Only a small chance of an unplanned child is
@@ -534,6 +541,11 @@ figures:
         partner: "{name}, người bạn đang thương, lâm bệnh nặng."
         child: "Con bạn, {name}, lâm bệnh nặng."
         friend: "Người bạn của bạn, {name}, lâm bệnh nặng."
+        ex: "{name}, người bạn từng gắn bó, lâm bệnh nặng."
+        enemy: "{name}, người từng gây thù với bạn, lâm bệnh nặng."
+        accomplice: "{name}, người cùng làm ăn với bạn, lâm bệnh nặng."
+        patron: "{name}, người đỡ đầu của bạn, lâm bệnh nặng."
+        old_friend: "{name}, một người bạn cũ, lâm bệnh nặng."
     remembrance:
       min_attachment: 50
       always_roles: [mother, father, spouse, child]

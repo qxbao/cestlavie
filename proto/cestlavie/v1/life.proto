@@ -535,6 +535,8 @@ message WorkView {
   string focus_status = 11; // context line when no Occupation is held (e.g. a child at school); empty otherwise
   bool searched = 12; // the Life already looked for work in this year: the search runs once a year
   OfficeView office = 13; // the Office held (ADR 0017); unset without one
+  int32 insured_years = 14; // years of social insurance paid in (ADR 0034)
+  bool uninsured = 15; // the held Occupation pays no social insurance here (ADR 0034)
 }
 
 // An Office of state power above the Occupations (ADR 0017).
@@ -681,7 +683,20 @@ message ImprintView {
   int32 left = 5;  // Lives it still lasts
   repeated ImprintEffect effects = 6;
   string from = 7;   // where it was gained: a Realm's name; empty when the Soul started with it
-  int32 life_no = 8; // the Life whose Afterlife gave it (0 = the Soul started with it)
+  int32 life_no = 8; // the Life whose Afterlife gave it, or that earned it (0 = the Soul started with it)
+  bool earned = 9;   // a Life earned it while alive (ADR 0030)
+  string rarity = 10; // common | rare | legendary (ADR 0033)
+}
+
+// ImprintNotice is the toast of something the account meets for the first time (ADR 0030).
+message ImprintNotice {
+  string kind = 1;         // "imprint" (received or earned) | "line" (a Hidden line opened)
+  string id = 2;           // the Imprint's id, or the line key line:<imprint>:<line>
+  string name = 3;         // the Imprint's or the line's name
+  string imprint_name = 4; // for a line: the name of the Imprint that opened it
+  string mood = 5;         // for an Imprint: positive | negative | mixed
+  bool pending = 6;        // an Imprint earned in the Life being played: it acts from the next Life
+  string rarity = 7;       // for an Imprint: common | rare | legendary (ADR 0033)
 }
 
 // ImprintEffect is one thing an Imprint does; the client words it with its own names.
@@ -689,7 +704,8 @@ message ImprintEffect {
   // start_stat (key: stat, value: delta at birth), start_skill (key: Skill), money (value: tenths of a median income
   // year), skill_growth (key: Skill, value: percent), heat (percent), mortality (percent), temperament (key),
   // gift (key: Skill), wipe_memory, card_weight_anomaly (value: percent), card_weight_pursuit (key: the Pursuit's name),
-  // card_weight_scene (key: scene tag), gate_option (key: the option's label).
+  // card_weight_scene (key: scene tag), gate_option (key: the option's label), income (value: percent on the Life's own
+  // yearly income), yearly (key: stat, value: points a year) (ADR 0030).
   string kind = 1;
   string key = 2;
   int32 value = 3;
@@ -785,6 +801,16 @@ message ImprintBookEntry {
   bool pickable = 7;   // a new Soul may start with it once met
   string text = 8;     // empty until met
   repeated ImprintEffect effects = 9; // empty until met
+  repeated HiddenLine lines = 10;     // the Hidden lines it opens (ADR 0030); empty until met
+  string rarity = 11; // common | rare | legendary (ADR 0033), shown before it is met
+}
+
+// HiddenLine is a Hidden line of a met Imprint in the Imprint Book: its name once the account opened it, "" before.
+message HiddenLine {
+  string name = 1;
+  string hint = 2;
+  bool opened = 3;
+  bool afterlife = 4; // an Afterlife quest line (otherwise a line of a Life)
 }
 
 // Identity is the birth identity of one Life.
@@ -831,7 +857,7 @@ message LifeView {
   Judgment judgment = 24; // set from the end of the Life until the Soul leaves Judgment
   RealmView realm = 25;   // set in the afterlife and gate stages
   GateView gate = 26;     // set in the gate stage
-  repeated ImprintView imprints = 27; // the Imprints held (at most 3)
+  repeated ImprintView imprints = 27; // the Imprints held (at most 5, ADR 0030)
   // The Karma Ledger (ADR 0028): the open debts the player remembers, and how many of earlier Lives were forgotten
   // (Meng Po's soup); a forgotten debt still comes due.
   repeated KarmaLine karma = 63;
@@ -841,7 +867,7 @@ message LifeView {
   // The birth page's rarity line: in the birth year, about one in birth_one_in of the world's newborns was born in the Life's
   // Territory of birth (world_births.yml over the Territory's births); 0 when unknown.
   int32 birth_one_in = 66;
-  ImprintView arriving_imprint = 28; // the fourth Imprint, awaiting the drop-one choice
+  ImprintView arriving_imprint = 28; // the Imprint past the cap, awaiting the drop-one choice
   int32 lives_lived = 29; // Lives started so far, the current one included
   int32 memory = 30;      // the shared past-life memory the Soul carries
   RoleView role = 31;               // the Afterlife Role held, set in the afterlife and gate stages when there is one
@@ -874,6 +900,11 @@ message LifeView {
   // Set once after the Soul was moved to new content and its world changed (ADR 0018): the year its Life goes on
   // from. 0 when nothing changed. Cleared by the next save.
   int32 world_changed_year = 61;
+  // What this action recorded in the account's Imprint Book for the first time (ADR 0030): one notice each, in the
+  // order met. Empty on reads.
+  repeated ImprintNotice notices = 67;
+  // Imprints earned but not held yet: by the Life being played (they act from the next Life) or waiting for the Gate.
+  repeated ImprintView pending_imprints = 68;
 }
 
 // A ledger line the player starred (Kỷ niệm). Stored with the Soul, outside the action log: it never affects replay.
@@ -1056,6 +1087,14 @@ message ChronicleLife {
   Identity identity = 14;
   repeated Deed afterlife_deeds = 15;
   string territory = 16; // the Territory id of birth (the cohort reads it)
+  repeated WorldShiftView shifts = 17; // the World Line Shifts the Life made (ADR 0031), in order
+}
+// A World Line Shift as the Chronicle shows it.
+message WorldShiftView {
+  string scenario_name = 1;
+  string territory_name = 2;
+  int32 year = 3;
+  string kind = 4; // avert (before its window) | end (inside it) | provoke (before it) | begin (inside it)
 }
 message ChronicleSoul {
   string life_id = 1;

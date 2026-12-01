@@ -107,6 +107,7 @@ func (l *Life) applyMoment(m *content.Moment) Entry {
 	}
 	l.setFacts(m.Facts)
 	l.hookKin(m.Kin)
+	l.earnImprint(m.Imprint)
 	e.Text = l.fillFamilyNames(e.Text)
 	return e
 }

@@ -51,6 +51,12 @@ export function ChronicleLifeCard({ life, action, kept = [] }: { life: Chronicle
     ? <span className="inline-flex flex-wrap gap-1">{life.scenarios.map((s) => (
       <span key={s} className="rounded-full bg-surface-2 px-2 text-xs">{s}</span>))}</span>
     : vi.chronicle.noScenarios;
+  const shifts = life.shifts.length > 0 && (
+    <span className="inline-flex flex-wrap gap-1">{life.shifts.map((s) => (
+      <span key={`${s.scenarioName}/${s.territoryName}/${s.year}/${s.kind}`} className="rounded-full border border-son px-2 text-xs">
+        {s.scenarioName} · {label(vi.chronicle.shiftKinds, s.kind)} {s.territoryName}, {s.year}
+      </span>))}</span>
+  );
   return (
     <li className="paper-sheet relative min-w-0 rounded-2xl p-5 text-fg shadow-lg">
       {life.ending && (
@@ -81,6 +87,7 @@ export function ChronicleLifeCard({ life, action, kept = [] }: { life: Chronicle
         {row(vi.chronicle.role, [life.roleName, life.rankName].filter(Boolean).join(" · "))}
         {row(vi.chronicle.ending, endingName)}
         {row(vi.chronicle.worldLine, worldLine)}
+        {row(vi.chronicle.worldShifts, shifts)}
       </dl>
       {life.legacy && <LegacyBars legacy={life.legacy} />}
       {action && <div className="mt-3">{action}</div>}

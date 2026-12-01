@@ -25,7 +25,7 @@ type lineage struct {
 	married         map[int]BirthParent // the father in each descendant's household
 	children        map[int]int
 	nameSeed        uint64
-	worldLine       []*content.Scenario
+	worldLine       worldLine
 	faith, standing string
 	said            struct{ gone, starving bool }
 	dirty           bool
@@ -337,7 +337,7 @@ func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 		}
 		out = append(out, Entry{EventID: "lineage_gone", Text: text})
 	}
-	a.starving = !remembered && a.stats[content.StatVeneration] == 0
+	a.starving = !remembered && a.stats[content.StatVeneration] == 0 && !a.realm.Sustained
 	if a.starving {
 		if !a.ly.said.starving {
 			a.ly.said.starving = true

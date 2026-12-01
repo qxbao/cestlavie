@@ -79,6 +79,7 @@ facts:
       - { id: japan, label: "Đang sống ở Nhật Bản" }
       - { id: korea_north, label: "Đang sống ở phía bắc bán đảo Triều Tiên" }
       - { id: korea_south, label: "Đang sống ở phía nam bán đảo Triều Tiên" }
+      - { id: indonesia, label: "Đang sống ở Indonesia" }
   - id: status_abroad
     values:
       - { id: irregular, label: "Ở nước ngoài không giấy tờ hợp lệ" }
@@ -166,6 +167,14 @@ facts:
       - { id: dprk_vietnam_training, label: "Xin đi học theo diện đào tạo ở Triều Tiên" }
       - { id: dprk_russia_labour, label: "Đăng ký đi lao động theo hợp đồng ở Nga" }
       - { id: rok_vietnam_work, label: "Xin sang Nam Bộ làm việc" }
+      - { id: indies_chinese_trade, label: "Tìm việc ở các cảng Đông Ấn" }
+      - { id: indies_tamil_contract, label: "Nhận hợp đồng làm ở Đông Sumatra" }
+      - { id: indies_japan_shop, label: "Theo một hiệu buôn sang Đông Ấn" }
+      - { id: indonesia_assignee, label: "Xin sang Indonesia theo hợp đồng" }
+      - { id: study_indonesia, label: "Xin học bổng sang Indonesia" }
+      - { id: idn_soviet_study, label: "Xin học bổng đi học ở Liên Xô" }
+      - { id: idn_india_study, label: "Xin sang Ấn Độ học đại học" }
+      - { id: idn_vietnam_work, label: "Xin sang Nam Bộ làm việc" }
       - { id: rok_india_work, label: "Xin sang Ấn Độ theo hợp đồng của công ty" }
       - { id: dprk_china_displacement, label: "Đang tìm nơi tạm trú ở Trung Quốc" }
       - { id: korean_far_east, label: "Đang thu xếp sang vùng Viễn Đông" }
@@ -188,6 +197,7 @@ facts:
       - { id: japan, label: "Có người thân định cư ở Nhật Bản" }
       - { id: korea_north, label: "Có người thân ở phía bắc bán đảo Triều Tiên" }
       - { id: korea_south, label: "Có người thân ở phía nam bán đảo Triều Tiên" }
+      - { id: indonesia, label: "Có người thân ở Indonesia" }
   - id: studied_abroad
     label: "Từng du học nước ngoài"
   - id: smuggler_debt
@@ -197,7 +207,11 @@ facts:
   - id: deported
     label: "Từng bị trục xuất"
   - id: returned
-    label: "Đã về nước sau thời gian ở xa"
+    label: "Đã trở về quê sau những năm ở xa"
+  # exile: the Life left as a refugee (the arrival of the refugee routes sets it); homesick.yml closures read it to
+  # shut the way home while the regime it fled stands (ADR 0032). A return home for good clears it.
+  - id: exile
+    label: "Ra đi theo diện lánh nạn"
 
   # Vietnamese history (ADR 0013, decision 12): what the history cards leave on a Life. class_label: the household
   # was given a class label in the 1953-56 land reform; reeducation: the Life was held in a post-1975 re-education camp.
@@ -263,15 +277,17 @@ facts:
   # Illness arcs (life.yml `illness`, content/events/illness.yml, content/moments/illness.yml). illness is the active
   # disease; illness_stage whether it is only felt (symptoms) or named (diagnosed); illness_care the care chosen on
   # the diagnosis card; illness_early whether a check-up caught it early; survivor a Life that got through one.
+  # The illness label names the disease only; illness_care says whether it is treated (2026-12-01 playtest: "Đang chữa
+  # bệnh tim" stood beside "Không chữa trị").
   # hypertension and diabetes are chronic conditions the Life knows of (found at a check-up or by chance).
   - id: illness
     values:
-      - { id: lung_cancer, label: "Đang chữa ung thư phổi" }
-      - { id: cancer, label: "Đang chữa ung thư" }
-      - { id: heart, label: "Đang chữa bệnh tim" }
+      - { id: lung_cancer, label: "Mắc ung thư phổi" }
+      - { id: cancer, label: "Mắc ung thư" }
+      - { id: heart, label: "Mắc bệnh tim" }
       - { id: stroke, label: "Đang hồi phục sau đột quỵ" }
-      - { id: liver, label: "Đang chữa bệnh gan" }
-      - { id: kidney, label: "Đang chữa bệnh thận" }
+      - { id: liver, label: "Mắc bệnh gan" }
+      - { id: kidney, label: "Mắc bệnh thận" }
       - { id: dementia, label: "Đang sống với chứng sa sút trí tuệ" }
   - id: illness_stage
     values:

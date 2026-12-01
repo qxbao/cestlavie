@@ -16,7 +16,7 @@ assets:
     when: >-
       age >= 18 && (territory == "india"
       || territory == "china" && year < 1956
-      || territory == "japan"
+      || territory in ["japan", "indonesia"]
       || territory in ["vietnam_north", "vietnam_north_central"] && (year < 1958 || year >= 1993)
       || territory in ["vietnam_south", "vietnam_south_central"] && (year < 1976 || year >= 1993))
   - id: house
@@ -31,6 +31,15 @@ assets:
     # Where the state allocates urban housing (waiting lists; see `state_housing` in material.yml) a town household
     # cannot buy a home.
     when: 'age >= 18 && !(state_housing && residence == "urban")'
+  # The way a well-off emigrant puts money back home (playtest 2026-12-01: a millionaire abroad had no row for it but
+  # to go home for good). Priced in years of the median income where the Life lives, like any asset.
+  - id: land_back_home
+    title: "Đất ở quê, nhờ người nhà đứng tên"
+    appreciates: true
+    price: 0.6
+    yield: 0.015
+    effects: {relations: 1}
+    when: 'abroad && age >= 25 && years_here >= 3 && wealth >= 55 && facts.status_abroad != "irregular" && home_closed == ""'
   - id: buffalo
     title: "Con trâu"
     price: 0.18
@@ -357,7 +366,7 @@ businesses:
     profit: [0.05, 0.85]
     closure: 0.07
     trades: [rice_farmer, mill_worker, field_worker]
-    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india", "japan"])'
+    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india", "japan", "indonesia"])'
   - id: vegetable_stall
     title: "Sạp rau"
     text: "Bạn đã tìm được một chỗ ngồi gần lối vào chợ."
@@ -695,6 +704,7 @@ businesses:
 
 spend_groups:
   - {id: trip, title: "Đi chơi xa", text: "Một chuyến đi cho nhẹ người; đi với ai thì vui theo người ấy."}
+  - {id: homeward, title: "Quê nhà", text: "Về thăm quê cho vơi nỗi nhớ, hoặc thu xếp về sống hẳn ở quê."}
   - {id: courses, title: "Học thêm", text: "Học thêm giúp bạn hiểu biết rộng hơn và mở thêm đường làm ăn."}
   - {id: love, title: "Tìm người thương", text: "Chọn cách tìm: năm sau dễ gặp được một người hợp ý hơn."}
   - {id: gifts, title: "Mời cơm và quà biếu", text: "Giữ tình nghĩa bằng một bữa cơm hay một phần quà đúng lúc."}
@@ -703,7 +713,9 @@ spend_groups:
   - {id: pocket, title: "Cho con cháu tiền tiêu", text: "Một khoản gửi cho con cháu đã lớn, nhiều hay ít tùy sức bạn."}
   - {id: hobbies, title: "Sở thích", text: "Chọn một sở thích để theo đuổi. Mỗi lần tập thêm, sở thích lên một bậc."}
   - {id: gang_ops, title: "Việc giang hồ", text: "Những việc của người sống ngoài vòng pháp luật: tiền đến nhanh, Hiềm nghi cũng tăng nhanh."}
+  - {id: graft, title: "Tham ô", text: "Quyền trong tay thì tiền tìm đến. Tiền đến nhanh, Hiềm nghi tăng theo, và sổ sách sớm muộn cũng có người xem lại."}
   - {id: cool_heat, title: "Hạ Hiềm nghi", text: "Khi nhiều con mắt đã đổ dồn về phía bạn, tiền và sự kín đáo giúp bạn tránh một cuộc khám xét."}
+  - {id: imprint_gifts, title: "Dấu ấn kiếp trước", text: "Những việc chỉ người mang một Dấu ấn từ kiếp trước mới làm được."}
 
 # A spend with `auto_every` can be switched on in "Lối sống > Tự động": it then repeats on its own while the
 # savings stay several times its price. `group` and `variant` fold rows into one row with a pill per variant.
@@ -833,11 +845,80 @@ spends:
     max_per_year: 1
     effects: {heat: -6, underworld: -2, happiness: -2}
     # Lying low stops the dark work of the year: no protection money, turf war or recruiting the same year.
-    excludes: [gang_protection, gang_protection_big, gang_recruit, gang_turf]
+    excludes: [gang_protection, gang_protection_big, gang_recruit, gang_turf, graft_envelopes, graft_skim, graft_projects]
     dark: true
     risk: low
     group: cool_heat
     variant: "lánh mặt"
+  # Graft taken on purpose (playtest 2026-12-01: an official could only wait for a random card to take a bribe or
+  # skim a budget; a district chair met one in seventeen years). Open to an Office holder or a desk trade a file or a
+  # budget passes through, as the corrupt path's cards are. Skimming and the large projects bring an audit the next
+  # year (events/graft_audit.yml), where the risk lies; the envelopes only raise Hiềm nghi.
+  - id: graft_envelopes
+    title: "Nhận phong bì"
+    text: "Người đến xin chữ ký, xin giấy phép đều biết đường để lại một phong bì. Bạn không từ chối nữa."
+    hint: "Có thêm tiền mỗi năm, Hiềm nghi tăng dần. Đây là một việc gian dối."
+    status: draft
+    scene: [envelope, desk]
+    when: '(office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"]) && age >= 20 && !retired && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 0.2, heat: 4}
+    deed: bribery
+    dark: true
+    risk: medium
+    group: graft
+    variant: "nhận phong bì"
+  - id: graft_skim
+    title: "Rút ruột ngân sách"
+    text: "Bạn kê khống vài khoản chi, nâng giá vài món mua sắm. Phần chênh lệch chảy vào túi riêng."
+    hint: "Một khoản lớn ngay năm nay. Năm sau sẽ có đoàn kiểm toán xem lại sổ sách."
+    status: draft
+    scene: [ledger, desk]
+    when: '(office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "estate_overseer"]) && age >= 22 && !retired && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 0.7, heat: 8}
+    deed: fraud
+    dark: true
+    risk: high
+    plan: {event: graft_audit, in_years: 1}
+    group: graft
+    variant: "rút ruột ngân sách"
+  - id: graft_projects
+    title: "Ăn chia trên các dự án lớn"
+    text: "Mỗi gói thầu qua tay bạn đều có phần trăm của bạn. Nhà thầu nào cũng hiểu luật ngầm ấy."
+    hint: "Khoản tiền rất lớn và Hiềm nghi tăng mạnh. Năm sau sẽ có đoàn kiểm toán."
+    status: draft
+    scene: [ledger, envelope]
+    when: 'office.rank >= 2 && age >= 25 && !retired && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 2.0, heat: 14}
+    deed: fraud
+    dark: true
+    risk: high
+    plan: {event: graft_audit, in_years: 1}
+    group: graft
+    variant: "ăn chia dự án"
+  # Hiding ill-gotten money (2026-12-01 playtest: a corrupt cadre had no way to launder or hide wealth, only bribes).
+  - id: cool_heat_launder
+    title: "Rửa tiền, gửi tài sản cho người thân đứng tên"
+    text: "Bạn chuyển những khoản khó giải thích sang tên người thân, mua nhà đất và vàng qua tay người khác, để sổ sách đứng tên bạn trông thật sạch sẽ."
+    hint: "Hiềm nghi giảm vì của cải không còn đứng tên bạn. Mất một phần tiền cho người làm trung gian, và đây là một việc gian dối."
+    status: reviewed
+    scene: [ledger, night]
+    when: 'heat >= 10 && age >= 18 && !in_prison && (office.rank >= 1 || occupation_kind == "dark")'
+    price: 0.3
+    max_per_year: 1
+    # -8 cost more than a bribe to the police and did less (playtest 2026-12-01): hiding the wealth itself is the
+    # stronger, dearer cool-down.
+    effects: {heat: -15}
+    deed: fraud
+    dark: true
+    risk: medium
+    group: cool_heat
+    variant: "rửa tiền"
   - id: explore_business
     title: "Tìm hiểu việc khởi nghiệp"
     text: "Bạn bắt đầu hỏi thăm chỗ nhập hàng, chỗ thuê và giá cả quanh vùng."
@@ -877,7 +958,9 @@ spends:
     hint: "Miễn phí. Năm sau bạn sẽ ngồi vào phòng thi, và chỉ thi được đến một độ tuổi nhất định. Có đỗ mới lên được viên chức."
     status: reviewed
     scene: [desk]
-    when: 'age >= 18 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1946) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || territory == "france" || (territory == "japan" && year >= 1894))'
+    # The same years as the tenure rule of civil_office (occupations.yml): Vietnam recruits by exam from 1991
+    # (2026-12-01 playtest: the row promised "no pass, no tenure" in 1977, when tenure needed none).
+    when: 'age >= 18 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1991) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || territory == "france" || (territory == "japan" && year >= 1894))'
     price: 0
     max_per_year: 1
     plan: {event: civil_exam, in_years: 1}
@@ -1013,6 +1096,21 @@ spends:
     plan: {event: adult_evening_class, in_years: 1}
     group: courses
     variant: "lớp tương đương"
+  # A way to raise Học vấn (scholarship), which the exit permit and the visa read (2026-12-01 playtest: no row raised
+  # it; the evening class and the trade course raise Knowledge only).
+  - id: course_language
+    title: "Học ngoại ngữ"
+    text: "Bạn ghi tên một lớp ngoại ngữ, tối nào cũng ôn từ mới và tập nói."
+    hint: "Học vấn tăng khi khóa học kết thúc vào năm sau. Giấy tờ đi nước ngoài xét cả vốn ngoại ngữ."
+    status: reviewed
+    scene: [desk]
+    when: 'age >= 14 && !in_prison && year >= 1900'
+    price: 0.04
+    max_per_year: 1
+    effects: {knowledge: 1}
+    plan: {event: course_language_done, in_years: 1}
+    group: courses
+    variant: "ngoại ngữ"
   - id: course_exam_prep
     title: "Xin bố mẹ cho học thêm, luyện thi"
     text: "Bố mẹ dành dụm cho bạn đi học thêm. Tối nào bạn cũng ôn bài và giải đề cho kỳ thi sắp tới."
@@ -1241,6 +1339,197 @@ spends:
     price: 0
     max_per_year: 1
     plan: {event: abroad_scout, in_years: 1}
+  # Going home (ADR 0032, homesick.yml): a trip home eases homesickness for a few years; a return for good moves the
+  # Life back to its Territory of birth. Prices are years of the median income where the Life lives, by era (weeks at
+  # sea before 1950, dear flights until the 1980s, cheap ones after 2000); the loader locks every row while the way
+  # home is shut (a closure of homesick.yml), with the closure's reason.
+  - id: visit_home_ship
+    title: "Về thăm quê"
+    text: "Bạn xin nghỉ dài ngày, đi mấy tuần đường xa về quê, ở lại ít lâu rồi lại lên đường quay về."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && !home_near && age >= 18 && year < 1950 && !in_prison && !in_service'
+    price: 0.4
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: visit_home_flight_early
+    title: "Về thăm quê"
+    text: "Bạn lo đủ giấy tờ xuất nhập cảnh, mua tấm vé máy bay đắt đỏ rồi về quê ít ngày."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && !home_near && age >= 18 && year >= 1950 && year < 1980 && !in_prison && !in_service'
+    price: 0.3
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: visit_home_flight
+    title: "Về thăm quê"
+    text: "Bạn gom tiền mua vé, xếp đầy một va li quà rồi bay về quê vài tuần."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && !home_near && age >= 18 && year >= 1980 && year < 2000 && !in_prison && !in_service'
+    price: 0.15
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: visit_home_flight_cheap
+    title: "Về thăm quê"
+    text: "Bạn đặt vé từ sớm cho rẻ, về quê vài tuần rồi quay lại với công việc."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && !home_near && age >= 18 && year >= 2000 && !in_prison && !in_service'
+    price: 0.07
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: visit_home_near
+    title: "Về thăm quê"
+    text: "Bạn đón chuyến xe về quê, ở lại vài hôm với người nhà rồi mới đi."
+    hint: "Nỗi nhớ quê lắng xuống được vài năm."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && home_near && age >= 16 && !in_prison && !in_service'
+    price: 0.02
+    max_per_year: 1
+    effects: {happiness: 5, relations: 3}
+    visit_home: true
+    plan: {event: homeward_after_visit, in_years: 1}
+    locked:
+      - {when: 'facts.status_abroad == "irregular"', why: "Bạn không có giấy tờ hợp lệ: ra đi rồi sẽ không quay lại được."}
+    group: homeward
+    variant: "về thăm"
+  - id: return_home_ship
+    title: "Về hẳn quê nhà"
+    text: "Bạn bán bớt đồ đạc, gói ghém những gì mang theo được rồi lên đường về quê, lần này không định quay lại."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && !home_near && year < 1950 && age >= 18 && !in_prison && !in_service'
+    price: 0.5
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
+  - id: return_home_flight_early
+    title: "Về hẳn quê nhà"
+    text: "Bạn thanh lý nhà cửa, gửi đồ đạc theo đường tàu biển rồi bay về quê, lần này không định quay lại."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && !home_near && year >= 1950 && year < 1980 && age >= 18 && !in_prison && !in_service'
+    price: 0.4
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
+  - id: return_home_flight
+    title: "Về hẳn quê nhà"
+    text: "Bạn bán những gì không mang theo được, đóng mấy thùng hàng rồi bay về quê, lần này không định quay lại."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && !home_near && year >= 1980 && year < 2000 && age >= 18 && !in_prison && !in_service'
+    price: 0.25
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
+  - id: return_home_flight_cheap
+    title: "Về hẳn quê nhà"
+    text: "Bạn trả nhà, gửi mấy thùng đồ về trước rồi lên máy bay về quê, lần này không định quay lại."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && !home_near && year >= 2000 && age >= 18 && !in_prison && !in_service'
+    price: 0.15
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
+  - id: return_home_near
+    title: "Về hẳn quê nhà"
+    text: "Bạn thu xếp đồ đạc, trả chỗ ở rồi đón chuyến xe về quê sống hẳn."
+    hint: "Về sống hẳn ở quê. Nhà cửa, việc làm ở đây đều phải bỏ lại."
+    status: reviewed
+    scene: [village]
+    when: 'abroad && home_near && age >= 18 && !in_prison && !in_service'
+    price: 0.05
+    max_per_year: 1
+    effects: {happiness: 4, relations: 2}
+    move_to: origin
+    facts: {set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile]}
+    plan: {event: homeward_return_first_year, in_years: 1}
+    confirm: true
+    group: homeward
+    variant: "về hẳn"
+  # Sponsoring parents to live with a Life settled away (ADR 0032 addendum): the file goes in the year after
+  # (homeward_sponsor_wait), waits by country and era, and on approval sets parent_care: together, so the parents share
+  # the roof. Locks follow each country's law (first match): the US only for citizens and not under the 1924–1965
+  # national-origins quotas; the UK's adult dependent relative rules of 2012; no parent route in Japan, the Soviet
+  # Union, the People's Republic or the DPRK.
+  - id: sponsor_parents
+    title: "Bảo lãnh cha mẹ sang ở cùng"
+    text: "Bạn gom giấy khai sinh, giấy tờ nhà, sao kê thu nhập rồi nộp hồ sơ bảo lãnh cha mẹ sang sống cùng."
+    hint: "Hồ sơ đi mất vài năm, nhanh chậm tùy nơi bạn sống."
+    status: reviewed
+    scene: [desk]
+    when: 'abroad && !home_near && age >= 21 && alive.mother + alive.father > 0 && facts.parent_care != "together" && !in_prison && !in_service'
+    price: 0.05
+    max_per_year: 1
+    plan: {event: homeward_sponsor_wait, in_years: 1}
+    locked:
+      - {when: 'home_closed != ""', why: "Đường giữa hai nơi đang đóng, người nhà không sang được."}
+      - {when: 'facts.status_abroad != "resident" && facts.status_abroad != "citizen"', why: "Bạn cần có quyền cư trú lâu dài mới bảo lãnh được người nhà."}
+      - {when: 'territory == "usa" && year >= 1924 && year < 1965', why: "Luật hạn ngạch theo nước gốc của Mỹ gần như không chừa chỗ cho cha mẹ người nhập cư."}
+      - {when: 'territory == "usa" && facts.status_abroad != "citizen"', why: "Ở Mỹ, chỉ công dân mới bảo lãnh được cha mẹ."}
+      - {when: 'territory == "uk" && year >= 2012', why: "Từ năm 2012, Anh gần như đóng hẳn diện bảo lãnh cha mẹ sang ở cùng."}
+      - {when: 'territory == "japan"', why: "Nhật không có diện cho cha mẹ người nước ngoài sang sống lâu dài."}
+      - {when: 'territory == "russia" && year >= 1922 && year < 1992', why: "Liên Xô không cho người nước ngoài đón cha mẹ sang định cư."}
+      - {when: 'territory == "china" && year >= 1949', why: "Trung Quốc hầu như không cấp quyền cư trú cho cha mẹ người nước ngoài."}
+      - {when: 'territory == "korea_north"', why: "Phía bắc bán đảo không cho người nước ngoài sang định cư."}
+    group: homeward
+    variant: "bảo lãnh cha mẹ"
   - id: help_neighbor
     title: "Đỡ đần hàng xóm"
     text: "Bạn góp một ít tiền để nhà bên kịp lo bữa tối."
@@ -1407,6 +1696,81 @@ spends:
     max_per_year: 1
     plan: { event: love_divorce_hearing, in_years: 1 }
     confirm: true
+  # Hidden rows of ADR 0033: each is shown only to a Soul carrying the Imprint named first in its `when`.
+  - id: imprint_quan_khi_call
+    title: "Gọi lại những người cũ tin phục"
+    text: "Bạn nhắn một lời tới mấy người chưa từng gặp, vậy mà họ tới đủ, cúi đầu như đã quen việc nghe lệnh bạn từ lâu."
+    hint: "Tốn một khoản tiền chiêu đãi; Quyền lực và Quan hệ tăng."
+    status: draft
+    scene: [desk, hearth]
+    when: 'imprint.quan_khi && age >= 18 && !in_prison && !in_service && (office.rank >= 1 || pursuit in ["civil", "corrupt"])'
+    price: 0.15
+    max_per_year: 1
+    effects: {power: 2, relations: 2}
+    group: imprint_gifts
+    variant: "gọi người cũ"
+  - id: imprint_tuong_hon_drill
+    title: "Luyện binh và đọc lại binh pháp"
+    text: "Bạn dựng sa bàn bằng đất và đá, xếp trận như đã xếp cả ngàn lần. Người xem đứng nghiêm lúc nào không hay."
+    hint: "Quyền lực và Thanh danh tăng."
+    status: draft
+    scene: [rifle, day]
+    when: 'imprint.tuong_hon && age >= 18 && !in_prison && !in_service && (pursuit == "military" || office.track == "army")'
+    price: 0.06
+    max_per_year: 1
+    effects: {power: 2, renown: 1}
+    group: imprint_gifts
+    variant: "luyện binh"
+  - id: imprint_cu_phu_deal
+    title: "Đánh hơi một món hời"
+    text: "Bạn đi một vòng chợ búa, nghe vài câu chuyện phiếm, rồi chọn đúng một mối để xuống tiền, như thể đã biết trước kết cục."
+    hint: "Bỏ ra một khoản vốn nhỏ, thu về nhiều hơn một chút."
+    status: draft
+    scene: [market, ledger]
+    when: 'imprint.cu_phu && age >= 18 && !in_prison && !in_service && wealth >= 20'
+    price: 0.1
+    max_per_year: 1
+    effects: {money: 0.16}
+    group: imprint_gifts
+    variant: "đánh hơi món hời"
+  - id: imprint_kieu_hung_brothers
+    title: "Gọi lại anh em giang hồ cũ"
+    text: "Bạn ghé một quán quen, gọi đúng tên mấy người. Họ nhìn bạn rất lâu rồi rót rượu, không ai hỏi vì sao bạn biết."
+    hint: "Mạng lưới ngầm và Hiềm nghi cùng tăng."
+    status: draft
+    scene: [night, gambling_table]
+    when: 'imprint.kieu_hung && age >= 18 && !in_prison && !in_service && underworld < 70'
+    price: 0.05
+    max_per_year: 1
+    effects: {underworld: 3, heat: 3}
+    dark: true
+    risk: medium
+    group: imprint_gifts
+    variant: "gọi anh em cũ"
+  - id: imprint_van_tinh_manuscript
+    title: "Chép lại bản thảo từ giấc mơ"
+    text: "Đêm nào bạn cũng mơ thấy những trang chữ dài. Sáng ra bạn ngồi chép lại, và chữ cứ tuôn như đã nằm sẵn trong đầu."
+    hint: "Tri thức và Thanh danh tăng."
+    status: draft
+    scene: [desk, night]
+    when: 'imprint.van_tinh && age >= 18 && !in_prison && !in_service'
+    price: 0.03
+    max_per_year: 1
+    effects: {knowledge: 2, renown: 1}
+    group: imprint_gifts
+    variant: "chép bản thảo"
+  - id: imprint_y_thanh_remedy
+    title: "Chữa bệnh cho người nghèo bằng bài thuốc cũ"
+    text: "Bạn bốc một thang thuốc mà chưa ai dạy, rồi mang tới tận nhà người ốm không có tiền mua. Họ khỏi bệnh và nhớ ơn bạn lâu."
+    hint: "Tốn một ít tiền thuốc; Quan hệ và Thanh danh tăng."
+    status: draft
+    scene: [village, hearth]
+    when: 'imprint.y_thanh && age >= 18 && !in_prison && !in_service'
+    price: 0.03
+    max_per_year: 1
+    effects: {relations: 2, renown: 1}
+    group: imprint_gifts
+    variant: "chữa người nghèo"
 
 hobbies:
   - {id: reading, title: "Đọc sách", max_level: 5}

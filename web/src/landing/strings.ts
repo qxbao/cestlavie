@@ -75,6 +75,7 @@ export const landingText = {
       france: "Pháp",
       japan: "Nhật Bản",
       korea: "Bán đảo Triều Tiên",
+      indonesia: "Indonesia",
       norway: "Na Uy",
     } as Record<string, string>,
     territories: {
@@ -91,6 +92,7 @@ export const landingText = {
       japan: "Nhật Bản",
       korea_north: "Triều Tiên",
       korea_south: "Hàn Quốc",
+      indonesia: "Indonesia",
       norway: "Na Uy",
     } as Record<string, string>,
     length: "Thời gian chơi một Kiếp",

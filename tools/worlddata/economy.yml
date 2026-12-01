@@ -1,6 +1,10 @@
 # Rates are old units per one new unit. A rate marked estimated is a gameplay
 # convention for a change without a single applicable rate. See docs/data-sources.md.
 currencies:
+  indies_guilder: {unit: 'guilder Đông Ấn Hà Lan', symbol: 'ƒ'}
+  occupation_guilder: {unit: 'guilder thời Nhật chiếm đóng', symbol: 'ƒ'}
+  indonesian_ori: {unit: 'rupiah đời đầu', symbol: 'Rp'}
+  idr: {unit: 'rupiah Indonesia', symbol: 'Rp'}
   joseon_mun: {unit: văn, symbol: văn}
   korean_yang: {unit: lạng, symbol: lạng}
   korean_empire_won: {unit: won, symbol: won}
@@ -50,6 +54,11 @@ currencies:
   nok: {unit: 'krone Na Uy', symbol: 'kr'}
 
 currency_timelines:
+  indonesia:
+    - {year: 1850, id: indies_guilder, source: id_currency}
+    - {year: 1942, id: occupation_guilder, source: id_currency, rate: 1, rate_estimated: true}
+    - {year: 1946, id: indonesian_ori, source: id_currency, rate: 50, rate_estimated: true}
+    - {year: 1965, id: idr, source: id_currency, rate: 1000}
   korea_north:
     - {year: 1850, id: joseon_mun, source: korean_currency}
     - {year: 1892, id: korean_yang, source: korean_currency, rate: 100}
@@ -130,6 +139,7 @@ currency_timelines:
 
 # Estimated price levels in a continuous index (2010 = 100). Interpolation is log-linear.
 price_estimates:
+  indonesia: {1850: 0.0000046, 1900: 0.0000053, 1914: 0.0000079, 1920: 0.000014, 1933: 0.000008, 1941: 0.000012, 1943: 0.000023, 1945: 0.000051, 1946: 0.000061, 1950: 0.000084, 1957: 0.00019, 1960: 0.00027768, 1964: 0.0037545, 1965: 0.0152719, 1966: 0.1888, 1968: 0.89003, 1970: 1.15525, 1975: 2.81408, 1980: 5.55445, 1990: 12.6527, 1997: 22.2371, 1998: 35.2349, 2000: 44.016, 2005: 68.6849, 2010: 100, 2015: 132.301, 2020: 154.079, 2024: 172.741, 2050: 340, 2075: 700}
   korea_north: {1850: 0.0000018, 1900: 0.0000022, 1920: 0.0000045, 1940: 0.0000099, 1945: 0.000033, 1953: 0.00035, 1959: 0.00060, 1970: 0.00075, 1990: 0.006, 1996: 0.07, 2002: 0.8, 2008: 20, 2010: 100, 2025: 295, 2050: 685, 2075: 1590}
   korea_south: {1850: 0.000002, 1900: 0.0000025, 1920: 0.000005, 1940: 0.000011, 1945: 0.000038, 1950: 0.003, 1953: 0.23, 1960: 0.66, 1970: 2.5, 1980: 12, 1990: 37, 2000: 67, 2010: 100, 2025: 140, 2050: 233, 2075: 387}
   norway: {1850: 1.34, 1855: 1.71, 1873: 1.84, 1875: 1.90, 1896: 1.52, 1913: 2.01, 1918: 4.84, 1920: 6.03, 1925: 4.89, 1933: 2.96, 1939: 3.49, 1945: 5.34, 1952: 7.27, 1960: 8.95, 1970: 13.9, 1980: 31.1, 1990: 64.9, 2000: 81.9, 2010: 100, 2015: 108.6, 2020: 121.8, 2025: 149.5, 2050: 245, 2075: 402}
@@ -245,6 +255,7 @@ us_price_observations:
 
 # Estimated employment fractions in agriculture, industry and services, in that order.
 employment_estimates:
+  indonesia: {1850: [0.83, 0.08, 0.09], 1900: [0.79, 0.09, 0.12], 1950: [0.72, 0.10, 0.18], 1970: [0.66, 0.11, 0.23], 1990: [0.55, 0.15, 0.30], 2000: [0.45, 0.17, 0.38], 2010: [0.38, 0.19, 0.43], 2024: [0.28, 0.22, 0.50], 2050: [0.17, 0.23, 0.60], 2075: [0.10, 0.22, 0.68]}
   korea_north: {1850: [0.86, 0.06, 0.08], 1945: [0.70, 0.18, 0.12], 1970: [0.44, 0.34, 0.22], 2000: [0.42, 0.27, 0.31], 2025: [0.38, 0.26, 0.36], 2075: [0.3, 0.25, 0.45]}
   korea_south: {1850: [0.86, 0.06, 0.08], 1945: [0.77, 0.10, 0.13], 1960: [0.63, 0.11, 0.26], 1980: [0.34, 0.29, 0.37], 2000: [0.11, 0.28, 0.61], 2025: [0.05, 0.25, 0.70], 2075: [0.02, 0.20, 0.78]}
   norway: {1850: [0.65, 0.16, 0.19], 1900: [0.43, 0.25, 0.32], 1930: [0.32, 0.28, 0.40], 1950: [0.25, 0.32, 0.43], 1970: [0.13, 0.33, 0.54], 1990: [0.06, 0.25, 0.69], 2010: [0.03, 0.21, 0.76], 2025: [0.025, 0.20, 0.775], 2050: [0.020, 0.17, 0.81], 2075: [0.015, 0.15, 0.835]}

@@ -19,6 +19,14 @@ realms:
       - { to: ten_courts, kind: sentence, when: "soul.karma <= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
       - { to: hell_2, kind: sentence, when: "soul.karma >= 62", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 2 – Bạt Thiệt." }
     gate_options: &hell_gate
+      - &indonesia_underworld_restraint
+        id: indonesia_underworld_restraint
+        label: Một nhà đi làm thuê ở Indonesia
+        cost_text: Đến kỳ thiếu việc, mỗi khoản chi đều phải tính trước.
+        when: origin == "indonesia"
+        years: [1850, 2026]
+        territories: [indonesia]
+        start: { money: -0.4 }
       - id: jp_hell_mine
         label: Một gia đình thợ mỏ than ở Hokkaido
         cost_text: Cái giá là bụi than, khí độc và những vụ nổ hầm.
@@ -77,6 +85,7 @@ realms:
         start: { health: -5, money: -0.5 }
       - id: china_farm
         label: Một vùng quê nghèo ở Trung Hoa
+        income_fifth: 1
         cost_text: Cái giá là thân thể ốm yếu và những năm tháng đói khổ.
         years: [1850, 1930]
         territories: [china]
@@ -250,7 +259,7 @@ realms:
     cosmology: underworld
     name: Địa ngục tầng 13 – Huyết Trì
     text: Một hồ nước đỏ sẫm lặng lẽ trải rộng. Những ai mang nợ máu người đều phải đứng bên bờ.
-    imprint: scar
+    imprint: deep_hell_brand
     depth: 13
     pursuits:
       - &h_endure_d { id: "hell_endure", name: "Chịu hình phạt đã định", default: true, growth: { karma: -3, essence: -2 } }
@@ -265,7 +274,7 @@ realms:
     cosmology: underworld
     name: Địa ngục tầng 14 – Trách Hình
     text: Một đại sảnh trống trải và lạnh. Mọi tội trạng đều được đọc to trước hàng ngàn ánh mắt.
-    imprint: scar
+    imprint: deep_hell_brand
     depth: 14
     pursuits:
       - *h_endure_d
@@ -280,7 +289,7 @@ realms:
     cosmology: underworld
     name: Địa ngục tầng 15 – Hỏa Sơn
     text: Ngọn núi lửa nhả tro đỏ rực cả bầu trời, mọi thứ đều khô cháy và nứt nẻ.
-    imprint: scar
+    imprint: deep_hell_brand
     depth: 15
     pursuits:
       - *h_endure_d
@@ -295,7 +304,7 @@ realms:
     cosmology: underworld
     name: Địa ngục tầng 16 – Thạch Ma
     text: Hai cối đá khổng lồ xoay chậm chạp, tiếng nghiến ken két vọng lại từ rất xa.
-    imprint: scar
+    imprint: deep_hell_brand
     depth: 16
     pursuits:
       - *h_endure_d
@@ -310,7 +319,7 @@ realms:
     cosmology: underworld
     name: Địa ngục tầng 17 – Đao Cứ
     text: Một xưởng cưa vô tận, tiếng rít vang suốt ngày đêm mà không biết mệt.
-    imprint: scar
+    imprint: deep_hell_brand
     depth: 17
     pursuits:
       - *h_endure_d
@@ -325,7 +334,7 @@ realms:
     cosmology: underworld
     name: Địa ngục tầng 18 – Vô Gián
     text: Nơi đáy cùng không có giờ giấc, không có khoảng nghỉ, chỉ có bóng tối kéo dài và một tiếng gọi rất nhỏ từ phía trên.
-    imprint: scar
+    imprint: deep_hell_brand
     depth: 18
     pursuits:
       - *h_endure_d

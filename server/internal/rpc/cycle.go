@@ -196,6 +196,14 @@ func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 		}
 	}
 	l.Scenarios = scenarioNames(s.c, rec.Scenarios)
+	for _, sh := range rec.Shifts {
+		sc, t := s.c.Scenario(sh.Scenario), s.c.World.Territory(sh.Territory)
+		if sc == nil || t == nil { // dropped from the content since
+			continue
+		}
+		l.Shifts = append(l.Shifts, &pb.WorldShiftView{ScenarioName: sc.Name, TerritoryName: t.NameAt(sh.Year),
+			Year: int32(sh.Year), Kind: engine.ShiftKind(sc, sh)})
+	}
 	for _, d := range rec.AfterlifeDeeds {
 		l.AfterlifeDeeds = append(l.AfterlifeDeeds, deedPB(d))
 	}

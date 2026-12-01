@@ -339,7 +339,7 @@
   sensitive: true
   title: "Quẻ xăm trước chuyến đi xa"
   text: "Bạn sắp lên đường đi làm ăn xa. Người trong nhà rủ bạn ra đền xin quẻ xăm trước khi đi."
-  when: 'faith == "folk" && age >= 18 && age <= 60 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"]'
+  when: 'faith == "folk" && age >= 18 && age <= 60 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"] && !abroad && office.rank == 0 && !in_service && !in_prison && occupation_years <= 1'
   scene: [day, altar]
   weight: 5
   once: true
@@ -461,7 +461,7 @@
   sensitive: true
   title: "Lễ cưới theo ý hai bên gia đình"
   text: "Bạn sắp cưới. Nhà bên kia muốn làm lễ theo nghi thức tôn giáo của họ, còn bạn thì không theo đạo nào."
-  when: 'faith == "none" && age >= 18 && age <= 45'
+  when: 'faith == "none" && age >= 18 && age <= 45 && home.partner == "dating"'
   scene: [day, altar]
   weight: 5
   once: true

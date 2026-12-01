@@ -1,0 +1,17 @@
+# A yearly stop from the age of 20 (a passage card that plans itself again), so TestHomesicknessVisitAndClosure can
+# act in any year it needs.
+- id: fx_hs_tick
+  status: reviewed
+  title: "Một năm nữa"
+  text: "Một năm nữa trôi qua."
+  when: 'age >= 20'
+  salience: passage
+  once: true
+  weight: 1
+  choices:
+    - id: ok
+      label: "Tiếp tục"
+      outcomes:
+        - weight: 1
+          text: "Bạn sống tiếp."
+          plan: { event: fx_hs_tick, in_years: 1 }

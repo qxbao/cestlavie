@@ -7,7 +7,6 @@ import (
 	"testing"
 
 	"cestlavie/server/balance"
-	"cestlavie/server/content"
 )
 
 // About 1 in 200 Lives that open a Venture build one valued at a billion constant dollars (ADR 0021): rare enough to
@@ -15,7 +14,7 @@ import (
 // content/investment.yml (business_rules.venture, capital_markets), never the gate.
 func TestVentureBillionRate(t *testing.T) {
 	const n = 20000
-	c, err := content.Load(os.DirFS("../../content"))
+	c, err := balance.Load(os.DirFS("../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}

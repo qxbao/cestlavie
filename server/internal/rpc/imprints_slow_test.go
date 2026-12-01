@@ -9,12 +9,14 @@ import (
 
 	"connectrpc.com/connect"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"google.golang.org/protobuf/proto"
 
 	pb "cestlavie/server/gen/cestlavie/v1"
 )
 
 // The Imprint Book (ADR 0022) lists every Imprint by its hint until the account has met it; a new Soul may start
-// only with a pickable Imprint the account has met, and then holds it from birth.
+// only with a pickable Imprint the account has met, and then holds it from birth. A play action that records an
+// Imprint the book did not hold yet carries its notice once (ADR 0030).
 func TestImprintBookAndStartingImprint(t *testing.T) {
 	ctx := context.Background()
 	client, setToken, stop := startServer(t)
@@ -61,4 +63,31 @@ func TestImprintBookAndStartingImprint(t *testing.T) {
 	if im := started.Msg.Life.Imprints; len(im) != 1 || im[0].Id != "oath" || im[0].LifeNo != 0 {
 		t.Fatalf("the new Soul holds the starting Imprint from birth: %v", im)
 	}
+	if _, err := pool.Exec(ctx, "DELETE FROM account_imprints WHERE account_id = $1::uuid", guest.Msg.SoulId); err != nil {
+		t.Fatal(err)
+	}
+	notices := func() []*pb.ImprintNotice {
+		t.Helper()
+		adv, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: started.Msg.Life.LifeId}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return adv.Msg.Life.Notices
+	}
+	if n := notices(); len(n) != 1 || n[0].Kind != "imprint" || n[0].Id != "oath" || n[0].Name == "" {
+		t.Fatalf("the first action that records the Imprint brings its notice: %v", n)
+	}
+	if n := notices(); len(n) != 0 {
+		t.Fatalf("a notice comes once: %v", n)
+	}
+}
+
+// withoutNotices is the batch with its Imprint notices cleared: notices come once, with the action that recorded them
+// (ADR 0030), so a retried batch reproduces everything but them.
+func withoutNotices(m *pb.AdvanceResponse) *pb.AdvanceResponse {
+	c := proto.Clone(m).(*pb.AdvanceResponse)
+	if c.Life != nil {
+		c.Life.Notices = nil
+	}
+	return c
 }

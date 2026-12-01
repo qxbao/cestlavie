@@ -6,34 +6,44 @@ imprints:
     name: Hồn vỡ
     text: Hồn bạn từng vỡ một lần. Ký ức tiền kiếp tan sạch, thân thể sinh ra cũng yếu ớt.
     kind: negative
+    rarity: legendary
     hint: Chết lần thứ hai ở Hậu kiếp.
     pickable: false
-    mortality: 15
+    mortality: 30
     lives: 3
-    start: { health: -30, happiness: -10 }
+    start: { health: -40, happiness: -15 }
     wipe_memory: true
   - id: scar
     name: Vết hằn khổ đau
     text: Những tháng ngày chịu khổ vẫn hằn trong lòng bạn, kiếp nào cũng vậy.
     kind: negative
+    rarity: rare
     hint: Đầu thai từ một tầng địa ngục, hoặc bị lật đổ khỏi ngai ở cõi sau.
-    mortality: 5
+    mortality: 10
+    yearly: { happiness: -1 }
     lives: 2
-    start: { happiness: -12, health: -5 }
+    start: { happiness: -15, health: -8 }
   - id: oath
     name: Lời thề cũ
     text: Lời thề từ kiếp trước thúc bạn dốc sức học hành, nhưng cũng đè nặng trong lòng.
     kind: mixed
+    rarity: common
     hint: Chọn đầu thai vào nhà khoa bảng ở Cửa luân hồi của Thập Điện.
-    card_weights: { "pursuit:study": 30, "scene:desk": 20 }
-    skill_growth: { scholarship: 20 }
-    lives: 2
-    start: { knowledge: 10, happiness: -8 }
-    skills: { scholarship: 8 }
+    card_weights: { "pursuit:study": 60, "scene:desk": 40 }
+    skill_growth: { scholarship: 25 }
+    lines:
+      - id: unfinished_oath
+        name: Lời thề dang dở
+        hint: Mang Lời thề cũ vào đời, rồi đi tìm điều mình đã hứa.
+        cards: [line_oath_1, line_oath_2, line_oath_3, line_oath_4]
+    lives: 1
+    start: { knowledge: 8, happiness: -5 }
+    skills: { scholarship: 5 }
   - id: blessing
     name: Phúc ấm
     text: Phúc đức từ cõi cũ vẫn che chở cho bạn.
     kind: positive
+    rarity: common
     hint: Đầu thai từ cõi tổ tiên hay Vườn Địa Đàng, hoặc chọn một mái nhà nhân hậu ở Cửa luân hồi.
     gate_options:
       - id: blessing_home
@@ -43,78 +53,139 @@ imprints:
         territories: [vietnam_north]
         start: { happiness: -2 }
     mortality: -10
-    lives: 2
+    income: 10
+    lives: 1
     start: { health: 8, relations: 6 }
   - id: unquenched_memory
     name: Ký ức không nguôi
     text: Bạn đã không uống canh Mạnh Bà. Những gương mặt cũ vẫn theo bạn qua kiếp mới, vừa là chỗ nương tựa vừa là nỗi day dứt.
     kind: mixed
+    rarity: common
     hint: Từ chối bát canh của Mạnh Bà bên cầu Nại Hà.
-    card_weights: { anomaly: 100 }
-    lives: 2
-    start: { knowledge: 6, happiness: -10 }
+    card_weights: { anomaly: 60 }
+    lines:
+      - id: old_faces
+        name: Người xưa
+        hint: Không uống canh Mạnh Bà, rồi đi tìm những gương mặt cũ.
+        cards: [line_kin_1, line_kin_2, line_kin_3, line_kin_4]
+    lives: 1
+    start: { knowledge: 6, happiness: -6 }
   - id: hungry_gnaw
     name: Cơn đói cũ
     text: Cơn đói cõi ngạ quỷ vẫn âm ỉ gặm nhấm. Mâm cơm đầy trước mặt mà bạn vẫn chẳng thấy no.
     kind: negative
+    rarity: rare
     hint: Đầu thai từ cõi ngạ quỷ.
-    card_weights: { "scene:famine": 50 }
+    card_weights: { "scene:famine": 80 }
+    mortality: 10
+    quests:
+      - id: iq_last_meal
+        name: Mâm cơm cuối
+        hint: Giữa đám ngạ quỷ, bạn chợt ngửi thấy mùi cơm cúng đã bị quên lãng.
+        when: "realm in ['hungry_ghosts', 'pretaloka']"
+        steps:
+          - id: forgotten_table
+            status: reviewed
+            sensitive: true
+            scene: [night, altar, famine]
+            title: Mâm cúng bị bỏ quên
+            text: Góc tối cõi ngạ quỷ có mâm cúng còn nguyên, bát cơm vẫn phảng phất làn khói mỏng. Đám quỷ đói quanh đấy chưa ai dám bén mảng, vì đó là phần của một người đã khuất.
+            choices:
+              - { id: "look", label: "Lại gần xem mâm cúng", text: "Bạn bước tới, bụng cồn cào quặn thắt; bên cạnh bát cơm đặt một tấm bài vị nhỏ.", next: "decide" }
+              - { id: "leave", label: "Quay đi, không nỡ lại gần", text: "Bạn nhắm mắt quay gót. Cơn đói vẫn cào xé ruột gan, nhưng lòng bạn thanh thản.", effects: { essence: 1, memory: 1 } }
+          - id: decide
+            status: reviewed
+            sensitive: true
+            scene: [night, altar]
+            title: Phần của ai
+            text: Mâm cơm chỉ đủ một người ăn, mà hàng chục đôi mắt hốc hác đang dán chặt vào đó. Kẻ ngồi cạnh bạn chắc đã nhịn đói từ lâu lắm rồi.
+            choices:
+              - { id: "share", label: "Chia cơm cho mọi người", text: "Bạn vắt cơm thành từng nắm nhỏ, chia đi khắp lượt. Chẳng ai no bụng, nhưng ánh mắt gườm gườm quanh bạn đã dịu xuống.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 2 }, next: "afterglow" }
+              - { id: "eat", label: "Vơ lấy ăn một mình", text: "Bạn vục mặt ăn ngấu nghiến. Cơm vào miệng nhạt thếch chẳng ra vị gì, chỉ nghe tiếng nuốt nước bọt rào rạo xung quanh.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
+          - id: afterglow
+            status: reviewed
+            sensitive: true
+            scene: [night, hearth]
+            title: Hơi ấm sau bữa cơm
+            text: Bát cơm vừa cạn, tấm bài vị khẽ tỏa sáng. Một giọng nói xa xăm vọng lại, cảm ơn bạn đã thay họ bố thí cho đám linh hồn đói khát.
+            choices:
+              - { id: "bow", label: "Cúi đầu đáp lễ", text: "Bạn chắp tay cúi đầu. Cơn đói vẫn âm ỉ, nhưng giờ bạn biết hơi ấm cũng có thể truyền sang nhau.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 1 } }
+              - { id: "keep", label: "Giữ tấm bài vị làm kỷ niệm", text: "Bạn ấp tấm gỗ nhỏ trong lòng bàn tay, cho tới khi nó tan biến vào hư không.", effects: { memory: 3 } }
     lives: 2
-    start: { money: -0.6, happiness: -6 }
+    start: { money: -1, happiness: -8 }
   - id: asura_fury
     name: Chiến ý
     text: Tiếng trống trận cõi A-tu-la vẫn dội trong huyết quản. Bạn mạnh mẽ hơn, nhưng cũng dễ nổi nóng.
     kind: mixed
+    rarity: rare
     hint: Đầu thai từ cõi A-tu-la hoặc Patala.
-    card_weights: { "pursuit:military": 40, "scene:rifle": 30 }
-    skill_growth: { combat: 25 }
-    heat: 15
+    card_weights: { "pursuit:military": 70, "scene:rifle": 50 }
+    skill_growth: { combat: 60 }
+    heat: 40
+    lines:
+      - id: way_of_arms
+        name: Võ đạo
+        hint: Mang Chiến ý vào đời, rồi tìm người dạy mình kìm cơn giận.
+        cards: [line_fury_1, line_fury_2, line_fury_3, line_fury_4]
     lives: 2
-    start: { health: 4, relations: -8 }
-    skills: { combat: 8 }
+    start: { health: 8, relations: -12 }
+    skills: { combat: 10 }
   - id: animal_instinct
     name: Bản năng loài vật
     text: Kiếp thú để lại cho bạn bản năng nhạy bén, nhưng đầu óc có phần chậm chạp.
     kind: mixed
+    rarity: common
     hint: Đầu thai sau một kiếp súc sinh.
     card_weights: { "scene:village": 20 }
-    skill_growth: { stealth: 20 }
+    skill_growth: { stealth: 25 }
+    mortality: -8
     lives: 1
-    start: { health: 6, knowledge: -6 }
+    start: { health: 6, knowledge: -5 }
   - id: heavenly_grace
     name: Thiên ân
     text: Ánh sáng Thiên Đình vẫn còn vương lại; người đời dễ mến bạn mà chẳng hiểu vì sao.
     kind: positive
+    rarity: rare
     hint: Đầu thai từ Thiên Đình, Jannah hoặc Svarga.
-    card_weights: { "pursuit:healer": 30 }
-    skill_growth: { persuasion: 15 }
+    card_weights: { "pursuit:healer": 50 }
+    skill_growth: { persuasion: 50 }
+    yearly: { relations: 1 }
     lives: 2
-    start: { happiness: 8, relations: 6 }
+    start: { happiness: 10, relations: 10 }
   - id: grievance
     name: Oan khuất
     text: Rời cõi tạm quá sớm hoặc quá oan, nỗi ấm ức ấy theo bạn sang kiếp mới, hóa thành một thứ nghị lực lạ lùng.
     kind: mixed
+    rarity: common
     hint: Chết oan rồi đầu thai từ Uổng Tử Thành hay Pretaloka.
-    mortality: -5
-    lives: 2
-    start: { happiness: -6, health: 6 }
+    mortality: -8
+    skill_growth: { persuasion: 20 }
+    lives: 1
+    start: { happiness: -5, health: 6 }
   - id: homesick
     name: Nỗi nhớ quê
     text: Từng đứng trên Vọng Hương Đài ngóng về nhà, bạn mang theo nỗi nhớ ấy sang kiếp mới, biết trân trọng người bên cạnh hơn.
     kind: mixed
+    rarity: common
     hint: Lên Vọng Hương Đài nhìn về quê nhà rồi đầu thai từ đó.
     temperament: steadfast
-    lives: 2
-    start: { relations: 8, happiness: -4 }
+    lives: 1
+    start: { relations: 8, happiness: -3 }
 
   # Given only by crossing the Kalpa at the End of the Three Worlds (phase 5b): rare, never drawn at a Rebirth Gate.
   - id: kalpa_crosser
     name: Kẻ vượt đại kiếp
     text: Bạn đã bước qua ngày ba cõi sụp đổ để sang một vòng thế giới mới. Ký ức về thế giới đã mất vẫn bám theo, khiến bạn thấu hiểu hơn người đồng trang lứa nhưng cũng thêm lẻ loi.
     kind: mixed
+    rarity: legendary
     hint: Bước qua ngày Diệt vong tam giới để sang một Đại kiếp mới.
-    card_weights: { anomaly: 60 }
+    card_weights: { anomaly: 100 }
     pickable: false
-    skill_growth: { scholarship: 10 }
+    skill_growth: { scholarship: 80, spirituality: 60 }
+    lines:
+      - id: lost_world
+        name: Thế giới đã mất
+        hint: Vượt qua một Đại kiếp, rồi lần theo ký ức về thế giới cũ.
+        cards: [line_kalpa_1, line_kalpa_2, line_kalpa_3, line_kalpa_4]
     lives: 3
-    start: { knowledge: 8, happiness: -5 }
+    start: { knowledge: 20, happiness: -8 }

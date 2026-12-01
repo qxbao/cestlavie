@@ -173,7 +173,7 @@
       text: "Bạn bước lên nhận tấm bằng đại học, muộn hơn thiên hạ nhưng chẳng kém phần vẻ vang. Người nhà đứng dưới vỗ tay, còn bạn biết mình đã giữ trọn lời hứa với chính mình."
       effects: { knowledge: 3, happiness: 4, renown: 1 }
       skills: { scholarship: 3 }
-      facts: { set_values: { edu: bachelor }, clear: [enrolled] }
+      facts: { set_values: { edu: bachelor, field: economics }, clear: [enrolled] } # its degree is economics: a field opens master and doctorate (2026-12-01 playtest)
       credential: bachelor_economics
       odds:
         - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
@@ -183,3 +183,46 @@
       text: "Việc nhà lẫn việc sở cứ cuốn lấy bạn, cuối cùng bạn đành bỏ dở giữa đường. Dẫu không có tấm bằng, những gì đã học vẫn theo bạn về sau."
       effects: { happiness: -2, knowledge: 1 }
       facts: { clear: [enrolled] }
+
+# --- A late way into medicine (playtest 2026-12-01) ---------------------------------------------------------------------
+# A Life that missed the medical school entrance young (a failed exam, an emigration) had no way to become a physician:
+# bachelor_medicine came only from the entrance cards at 17-24. An adult who already works near the sick (a nurse, a
+# laboratory technician, a carer) or follows the healer Pursuit may still sit the entrance; graduation is the same
+# card as the young route's. Abroad, the degree is then re-licensed by abroad_licence_care (emigration_arc_b.yml).
+
+- id: school_mature_medicine
+  status: draft
+  title: "Thi vào trường y khi đã đi làm"
+  text: "Giấc mơ làm thầy thuốc vẫn chưa buông tha bạn. Trường y có tuyển người đã đi làm, nhưng phải học sáu năm, ngày đi làm, tối vùi đầu vào sách."
+  when: 'age >= 22 && age <= 38 && year >= 1920 && !in_school && !in_prison && !in_service && !held.bachelor_medicine && facts.edu in ["upper", "vocational", "bachelor"] && skills.scholarship >= 30 && facts.status_abroad != "irregular" && (pursuit == "healer" || secondary == "healer" || occupation in ["nurse", "laboratory_tech", "care_worker"])'
+  scene: [desk]
+  weight: 6
+  once: true
+  choices:
+    - id: enrol
+      label: "Ôn thi và nộp hồ sơ vào trường y"
+      outcomes:
+        - weight: 2
+          text: "Bạn đỗ. Ngày nhập học, bạn ngồi giữa những gương mặt trẻ hơn mình cả chục tuổi, nhưng chẳng ai chép bài chăm bằng bạn."
+          effects: { knowledge: 2, money: -0.5, happiness: 2 }
+          skills: { scholarship: 2 }
+          facts: { set: [enrolled], set_values: { field: medicine } }
+          plan: { event: school_graduation_medicine, in_years: 6 }
+          odds:
+            - { when: "knowledge >= 50", mult: 1.5, why: "bạn có nền kiến thức vững" }
+            - { when: "skills.scholarship >= 45", mult: 1.4, why: "bạn quen học hành có nền nếp" }
+            - { when: "occupation in [\"nurse\", \"laboratory_tech\"]", mult: 1.3, why: "bạn đã quen việc ở bệnh viện" }
+            - { when: "abroad && skills.scholarship < 40", mult: 0.6, why: "học y bằng tiếng nước người còn quá sức bạn" }
+        - weight: 2
+          bad: true
+          text: "Bạn trượt, thiếu mấy điểm. Người ta bảo năm sau thi lại vẫn được, nếu bạn còn sức."
+          effects: { happiness: -2, money: -0.02 }
+          plan: { event: school_mature_medicine, in_years: 1 }
+          odds:
+            - { when: "knowledge < 35", mult: 1.8, why: "kiến thức của bạn còn hổng" }
+    - id: no
+      label: "Thôi, cứ làm tốt việc đang làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất bộ sách ôn thi lên gác. Việc hằng ngày vẫn cần một người như bạn."
+          effects: { happiness: -1 }

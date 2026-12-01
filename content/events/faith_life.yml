@@ -519,7 +519,7 @@
   sensitive: true
   title: "Hội đền đầu xuân"
   text: "Hội đền đầu xuân đến, trong làng có người rủ bạn mang lễ đi cả ngày đường. Nhà vừa bước vào vụ gieo trồng."
-  when: 'faith == "folk" && age >= 14 && age <= 70'
+  when: 'faith == "folk" && age >= 14 && age <= 70 && residence == "rural"'
   scene: [altar, spring]
   weight: 7
   once: true
@@ -704,7 +704,7 @@
   sensitive: true
   title: "Câu hỏi của đứa trẻ"
   text: "Một đứa trẻ trong nhà hỏi bạn người ta đi đâu sau khi chết, và vì sao nhà hàng xóm tin điều khác nhà mình."
-  when: 'faith == "none" && age >= 24 && age <= 70'
+  when: 'faith == "none" && age >= 24 && age <= 70 && home.children_here > 0 && kin.eldest >= 5 && kin.eldest <= 16'
   scene: [hearth, night]
   weight: 5
   once: true
@@ -727,7 +727,7 @@
   sensitive: true
   title: "Lễ cưới theo nghi thức nhà bên kia"
   text: "Gia đình người sắp cưới theo một đạo, và mong lễ cưới được làm theo nghi thức của họ. Bạn không theo đạo nào."
-  when: 'faith == "none" && age >= 18 && age <= 45'
+  when: 'faith == "none" && age >= 18 && age <= 45 && facts.dating && alive.partner > 0'
   scene: [altar, day]
   weight: 5
   once: true

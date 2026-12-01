@@ -52,7 +52,9 @@ func sandboxFiles(t *testing.T) fstest.MapFS {
 	for name := range files {
 		// Afterlife Moments name the shipped Realms too
 		if strings.HasPrefix(name, "events/afterlife_") || strings.HasPrefix(name, "moments/afterlife_") || milestoneFiles[name] ||
-			strings.HasPrefix(name, "events/schooling_") { // the schooling arc forces a card in every childhood
+			strings.HasPrefix(name, "events/schooling_") || // the schooling arc forces a card in every childhood
+			name == "events/imprint_lines.yml" || name == "events/imprint_lines_summits.yml" || // Hidden lines give the shipped Imprints (ADR 0030)
+			strings.HasPrefix(name, "events/world_shift") { // a World Line Shift that averts gives Hộ thế (ADR 0033)
 			delete(files, name)
 		}
 	}

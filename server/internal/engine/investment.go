@@ -226,6 +226,11 @@ func (l *Life) investmentOptions() []SpendOption {
 			price := def.PriceAt(l.market.medianIncome)
 			o := add("asset", def.ID, def.Title, price, false, "", l.money.Savings >= price, def.Effects)
 			o.Hint = assetHint(def)
+			// Said before the purchase, not learned the next year (playtest 2026-12-01: a house and a car bought outright
+			// left a retired official below subsistence the year after).
+			if o.Affordable && l.money.Savings-price < essentialYear*l.market.medianIncome {
+				o.Hint += " " + leanAfterBuying
+			}
 			if def.Credit && lender != nil {
 				// "Buy outright" and "on credit" are variants of one row.
 				o.Group, o.GroupTitle, o.GroupText, o.Variant = "asset_"+def.ID, def.Title, "Mua đứt hoặc trả dần theo khoản vay.", "mua đứt"
@@ -246,6 +251,11 @@ func (l *Life) investmentOptions() []SpendOption {
 		why := ""
 		if def.Available(env) {
 			why = def.LockedBy(env)
+		}
+		// A row a spend of this year rules out stays listed, locked with the reason (2026-12-01 playtest: lying low
+		// vanished, or failed with a bare "unavailable", once the gang had taken protection money that year).
+		if why == "" && def.Available(env) && l.investment.spentYear == l.money.Year && l.excludedNow(def) {
+			why = excludedLine
 		}
 		if def.Available(env) && (taken || full || why != "" || l.canSpend(def)) {
 			price := def.Price * l.market.medianIncome
@@ -496,6 +506,9 @@ func (l *Life) answerInvestment(action, kind, answer string) ([]Entry, error) {
 	return nil, fmt.Errorf("unknown Business %q", target)
 }
 
+// excludedLine is the lock of a row ruled out by a spend of the same year.
+const excludedLine = "Năm nay bạn đã chọn một việc không đi cùng được với việc này."
+
 // excludedNow reports whether a spend taken this year excludes def, or def excludes one taken this year.
 func (l *Life) excludedNow(def content.Spend) bool {
 	for _, id := range def.Excludes {
@@ -578,8 +591,10 @@ func (l *Life) applySpend(action string, def content.Spend) Entry {
 	if def.Habit != "" {
 		l.takeHabit(def.Habit)
 	}
+	l.setFacts(def.Facts)
 	l.moveTo(def.MoveTo, l.money.Year, &entry)
 	l.moveWithin(def.Residence, &entry)
+	l.visitHome(def.VisitHome, l.money.Year)
 	l.schedule(def.Plan, l.money.Year, "")
 	if def.JobSearch {
 		l.jobSearchYear, l.jobSearchFrom = l.money.Year, l.jobID()
@@ -742,6 +757,13 @@ func (l *Life) sellAsset(action string, i int) Entry {
 	return Entry{EventID: action, Title: strings.ReplaceAll(sale.Title, "{asset}", name),
 		Text: strings.ReplaceAll(sale.Text, "{asset}", name), MoneyChange: price - asset.value}
 }
+
+// essentialYear is a year of essential spending in median incomes (the subsistence floor of money.go), and
+// leanAfterBuying the warning on a purchase that leaves less than that in cash.
+const (
+	essentialYear   = 0.55
+	leanAfterBuying = "Mua đứt xong, tiền mặt còn lại không đủ cho một năm chi tiêu thiết yếu."
+)
 
 // assetHint is the line under an asset row: what it brings or costs a year against its price, and what it is for.
 func assetHint(def content.Asset) string {
