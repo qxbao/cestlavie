@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: future_norway_standoff_ports
+  status: reviewed
+  brief: norway/2025-2075
+  once: true
+  salience: major
+  scenario: great_power_standoff
+  scene: [nordic_harbor]
+  title: "Chuyến tàu đổi lịch"
+  text: "Sau đợt tăng thuế nhập khẩu, mấy hãng tàu cắt bớt chuyến ghé cảng. Trên bảng thông báo, ngày tàu cập bến cứ bị gạch đi viết lại. Ngoài chợ, nhiều món hàng phải hẹn đến chuyến sau mới về."
+  when: "year >= 2030 && year <= 2050 && age >= 16"
+  weight: 1
+  choices:
+    - id: buy_local
+      label: "Chuyển sang mua hàng trong vùng"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được một sạp bán đồ của các xưởng quanh vùng. Mặt hàng ít hơn trước, nhưng ít ra chủ sạp biết chắc tuần sau có gì."
+          effects: { relations: 1 }
+    - id: share_orders
+      label: "Rủ hàng xóm đặt chung"
+      outcomes:
+        - weight: 1
+          text: "Cả xóm gom chung một đơn lớn để chia tiền giao hàng. Bạn cầm danh sách, hễ hàng về là báo từng nhà."
+          effects: { relations: 1, happiness: 1 }

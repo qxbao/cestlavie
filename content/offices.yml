@@ -930,3 +930,74 @@ polities:
       - { id: minister, title: Bộ trưởng, pay: 2.9, min_years: 2 }
       - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 5, terms: 2 }
     army: *indonesia_army
+  # Norway retained its own legislature and government in the union. The head of government in
+  # Christiania took the title of prime minister in 1873. Parliamentary government followed in 1884.
+  - polity: norway_union
+    to: 1872
+    way: appointment
+    men_only: true
+    politics:
+      - { id: county_governor, title: Tỉnh trưởng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: minister, title: Bộ trưởng, pay: 2.4, min_years: 3 }
+      - { id: prime_minister, title: Đứng đầu Hội đồng Chính phủ ở Christiania, pay: 3.0, min_years: 4 }
+    army: &norway_army
+      - { id: colonel, title: Đại tá, pay: 1.6, min_years: 0, price: 0.8 }
+      - { id: major_general, title: Thiếu tướng, pay: 2.0, min_years: 3 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.4, min_years: 3 }
+      - { id: general, title: Đại tướng, pay: 2.9, min_years: 3 }
+  - polity: norway_union
+    from: 1873
+    to: 1883
+    way: appointment
+    men_only: true
+    politics:
+      - { id: county_governor, title: Tỉnh trưởng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: minister, title: Bộ trưởng, pay: 2.4, min_years: 3 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.1, min_years: 4 }
+    army: *norway_army
+  - polity: norway_union
+    from: 1884
+    way: election
+    men_only: true
+    politics: &norway_parliament_three
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: deputy, title: Nghị sĩ Quốc hội, pay: 1.9, min_years: 2, term: 3 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 3 }
+    army: *norway_army
+  - polity: norway_prewar
+    to: 1906
+    way: election
+    men_only: true
+    follows: [norway_union]
+    politics: *norway_parliament_three
+    army: *norway_army
+  # Limited suffrage in 1907 also made women eligible to stand. The Storting term grew to four years in 1938.
+  - polity: norway_prewar
+    from: 1907
+    to: 1937
+    way: election
+    politics: *norway_parliament_three
+    army: *norway_army
+  - polity: norway_prewar
+    from: 1938
+    way: election
+    politics: &norway_parliament_four
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: deputy, title: Nghị sĩ Quốc hội, pay: 1.9, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.4, min_years: 3 }
+    army: *norway_army
+  # The occupying power displaced the Storting. The row covers the civil administration in the Territory.
+  - polity: norway_occupation
+    way: appointment
+    politics:
+      - { id: appointed_mayor, title: Thị trưởng do chính quyền chiếm đóng bổ nhiệm, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: appointed_governor, title: Tỉnh trưởng do chính quyền chiếm đóng bổ nhiệm, pay: 1.8, min_years: 2 }
+  - polity: norway_kingdom
+    way: election
+    follows: [norway_prewar]
+    politics: *norway_parliament_four
+    army: *norway_army
+    crossings:
+      - { from: general, to: minister }

@@ -1,0 +1,1208 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Historical fiction set in the period covered by the Norway brief.
+
+- id: hist_norway_1945_school_again
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Mặt bàn chưa kịp sơn"
+  text: "Phòng học vừa mở lại. Tên ai đó vẫn còn dưới mép bàn, viết từ trước lúc đóng cửa."
+  when: "year >= 1945 && year <= 1950 && age >= 7 && age <= 15"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lấy giấy chép lại nét chữ, rồi lau dọn chỗ ngồi đón học trò mới."
+      effects: { relations: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1945_borrowed_nails
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, day]
+  title: "Một lon đinh thẳng"
+  text: "Người trông kho nói chỉ chia được một lon đinh cho hai nhà đang dựng vách."
+  when: "year >= 1945 && year <= 1954 && age >= 13"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đề nghị dùng đinh cũ cho nẹp dưới"
+      outcomes:
+        - weight: 1
+          text: "Mấy cái đinh gỉ được nắn lại, cả hai nhà giữ đủ đinh mới để đóng trên cao."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Gom đinh còn trong ván dỡ"
+      outcomes:
+        - weight: 1
+          text: "Bạn rút được non nửa cốc. Cả nhóm mừng vì không phải bớt hàng đinh trên cửa."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1945_north_plan
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Nền nhà ở mép giấy"
+  text: "Một gia đình trở về Finnmark thấy chỉ còn nền đá. Trên bản vẽ dựng lại làng, chỗ đất của họ lại nằm ra ngoài lối đi mới."
+  when: "year >= 1945 && year <= 1955 && age >= 14"
+  weight: 4
+  once: true
+  sensitive: true
+  choices:
+    - id: a
+      label: "Hỏi họ muốn giữ gì"
+      outcomes:
+        - weight: 1
+          text: "Họ chỉ ra bãi phơi cá; công trình mới bớt một đoạn tường để chừa lối xuống bãi."
+          effects: { relations: 2, renown: 1 }
+    - id: b
+      label: "Giúp đo lại nền cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được mép đá dưới cỏ. Dấu đo giúp đặt lại góc nhà trên giấy."
+          skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1945_mail_reunion
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Bưu thiếp gửi về bến cũ"
+  text: "Người gửi không biết bến cũ đã đổi chỗ nhận thư sau chiến tranh. Nhân viên bưu cục hỏi bạn có biết ai rành khu ấy không."
+  when: "year >= 1945 && year <= 1952 && age >= 10"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Dẫn tới người coi bến"
+      outcomes:
+        - weight: 1
+          text: "Người coi bến đọc tên rồi nhớ ra nhà mới của họ."
+          effects: { relations: 3 }
+    - id: b
+      label: "Tìm địa chỉ trong sổ làng"
+      outcomes:
+        - weight: 1
+          text: "Có hai tên gần giống nhau. Bạn ghi cả hai để bưu cục kiểm tra."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1945_patched_net
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [nordic_harbor, day]
+  title: "Lưới cũ vá bằng chỉ mới"
+  text: "Người kéo lưới nhờ bạn xem giúp mắt lưới nào hở trước khi mang xuống thuyền."
+  when: "year >= 1945 && year <= 1965 && age >= 12 && age <= 70"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thắt lại hai hàng sát mép. Khi kéo mẻ đầu, chỗ vá còn chặt hơn mấy mắt bên cạnh."
+      skills: { craft: 1 }
+
+- id: hist_norway_1945_cod_crate
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [nordic_harbor, day]
+  title: "Thùng cá đi chuyến sớm"
+  text: "Kho chỉ còn một thùng sạch, đủ cho một nửa mẻ cá. Tàu gom hàng sắp nhổ neo."
+  when: "year >= 1945 && year <= 1975 && age >= 15 && age <= 67"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Gửi phần dễ hỏng trước"
+      outcomes:
+        - weight: 1
+          text: "Cá tới nơi còn lạnh, đủ tiền thuê thùng cho chuyến sau."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Xin chia chỗ với quầy bên"
+      outcomes:
+        - weight: 1
+          text: "Họ chừa một ngăn trên tàu, đổi lại nhờ bạn bê giúp phần hàng của họ."
+          effects: { relations: 2, money: 0.1 }
+
+- id: hist_norway_1945_fish_freezer
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [nordic_harbor, day]
+  title: "Phiên vào kho đông"
+  text: "Kho đông mới nhận cả chuyến cá từ bốn thuyền. Người giao hàng cứ vướng vào đường kéo xe của nhau."
+  when: "year >= 1950 && year <= 1975 && age >= 16 && age <= 66"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đánh dấu hai lối khác nhau"
+      outcomes:
+        - weight: 1
+          text: "Xe vào không chặn xe ra. Cuối ca, người phụ trách cho giữ nguyên mấy vạch bạn kẻ."
+          effects: { renown: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Hẹn mỗi thuyền một lượt"
+      outcomes:
+        - weight: 1
+          text: "Chuyến cuối phải đợi thêm một chút, nhưng không thùng nào bị bỏ sót dưới mái."
+          effects: { relations: 3 }
+
+- id: hist_norway_1945_ferry_bicycle
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [nordic_harbor, day]
+  title: "Xe đạp lên phà"
+  text: "Người xếp xe chừa một góc cho xe đạp nhưng chuyến này có khách mang giỏ lớn, chắn mất lối."
+  when: "year >= 1945 && year <= 1975 && age >= 10 && age <= 67"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn buộc giỏ lên xe mình rồi dắt cả hai xe qua chỗ hẹp. Người đi cùng cười suốt chặng sang bờ."
+      effects: { relations: 3 }
+
+- id: hist_norway_1945_milk_bottle
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, snow]
+  title: "Vỏ chai trong lớp tuyết"
+  text: "Một chai sữa cũ lăn xuống hố tuyết sát hiên. Chiếc chai còn nguyên, người giao sữa sẽ quay lại lấy."
+  when: "year >= 1945 && year <= 1975 && age >= 7 && age <= 17"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lấy cành cây khều lên. Mấy hôm sau người giao sữa đổi cho một chai còn ấm."
+      effects: { relations: 1, happiness: 1 }
+
+- id: hist_norway_1945_child_menu
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Bữa trưa gói giấy"
+  text: "Bạn nhận ra bạn ngồi cạnh thường đặt túi giấy trống lên bàn khi cả nhóm mở đồ ăn."
+  when: "year >= 1945 && year <= 1975 && age >= 7 && age <= 15"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chia nửa miếng bánh"
+      outcomes:
+        - weight: 1
+          text: "Họ chia lại quả táo vào ngày hôm sau. Cả hai giữ thói quen đổi món ấy mãi về sau."
+          effects: { relations: 3 }
+    - id: b
+      label: "Rủ góp món chung"
+      outcomes:
+        - weight: 1
+          text: "Vài hôm chỉ có bánh với bơ, nhưng ai góp được gì cũng đều có phần."
+          effects: { relations: 2, renown: 1 }
+
+- id: hist_norway_1945_new_playground
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, spring]
+  title: "Vũng nước dưới xích đu"
+  text: "Mỗi lần lấy đà, chân người trên xích đu lại quệt xuống vũng nước. Sau hai ngày, người trông sân vẫn chưa dời được chỗ chơi."
+  when: "year >= 1950 && year <= 1975 && age >= 8 && age <= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn góp mấy xẻng sỏi với nhóm bên cạnh. Hôm sau vũng vẫn còn, nhưng chân không còn vướng bùn nữa."
+      effects: { happiness: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1945_first_radio
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [hearth, night]
+  title: "Núm đài tìm đúng giọng"
+  text: "Tiếng rè che hết bản tin. Xoay quá vạch đánh dấu một chút thì nghe được tiếng phát thanh vọng từ xa."
+  when: "year >= 1945 && year <= 1969 && age >= 8 && age <= 72"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cắt mẩu giấy đánh dấu vị trí mới. Tối hôm sau chỉ cần xoay đúng một nấc."
+      skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1945_local_call
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Chờ lượt ở bưu cục"
+  text: "Người trực bưu cục nối được cuộc gọi đường dài, nhưng người cần nghe đã ra ngoài mua đồ."
+  when: "year >= 1945 && year <= 1975 && age >= 9 && age <= 72"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Ra chợ tìm họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến kịp lúc họ đang buộc túi hàng lên xe. Hai người quay về vừa lúc chuông reo."
+          effects: { relations: 3 }
+    - id: b
+      label: "Ghi giờ gọi lại"
+      outcomes:
+        - weight: 1
+          text: "Hai đầu hẹn cùng một giờ. Lần sau người cần nghe đã có mặt từ sớm."
+          effects: { relations: 1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1945_new_wire
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, day]
+  title: "Dây chạy qua hàng cây"
+  text: "Đội kéo điện muốn tránh hai cây mọc sát nhau. Một người đề nghị dời cột qua bãi cỏ nơi trẻ hay chơi."
+  when: "year >= 1950 && year <= 1975 && age >= 10 && age <= 73"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chỉ khoảng đất gần đường"
+      outcomes:
+        - weight: 1
+          text: "Đội đo thử và thấy vẫn đủ khoảng cách. Bãi cỏ còn nguyên lối chạy."
+          effects: { relations: 2, renown: 1 }
+    - id: b
+      label: "Hỏi xem cây nào cần giữ"
+      outcomes:
+        - weight: 1
+          text: "Người nhà bên nhờ giữ lại cây lấy bóng mát. Đội kê cột lệch ra một chút."
+          effects: { relations: 3 }
+
+- id: hist_norway_1945_water_tap
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, day]
+  title: "Vòi nước ở đầu ngõ"
+  text: "Vòi chung nhỏ giọt liên tục. Ai lấy xong cũng vặn chặt hơn, đến lúc người tay yếu không mở nổi."
+  when: "year >= 1945 && year <= 1975 && age >= 9 && age <= 70"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Báo người sửa gioăng"
+      outcomes:
+        - weight: 1
+          text: "Vòi hết rỉ, không còn phải dùng cả hai tay để vặn."
+          effects: { health: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Để lại lời nhắc cạnh vòi"
+      outcomes:
+        - weight: 1
+          text: "Một người gắn thêm tay quay dài trong lúc đợi đồ thay."
+          effects: { relations: 3 }
+
+- id: hist_norway_1945_canteen_shift
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, day]
+  title: "Bát súp ở giờ đổi ca"
+  text: "Quầy ăn sắp dọn thì nhóm làm muộn mới về. Họ xin để lại nồi trên bếp thêm một lát."
+  when: "year >= 1948 && year <= 1975 && age >= 16 && age <= 66"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đề nghị giữ nồi nhỏ cuối ca"
+      outcomes:
+        - weight: 1
+          text: "Bếp vẫn dọn được mà người về trễ vẫn có phần ăn nóng."
+          effects: { relations: 2, health: 1 }
+    - id: b
+      label: "Gói bánh cho nhóm về trễ"
+      outcomes:
+        - weight: 1
+          text: "Bánh không ấm bằng súp, nhưng ai cũng lấy được một phần."
+          effects: { relations: 3 }
+
+- id: hist_norway_1945_snow_marker
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, snow]
+  title: "Cọc đỏ bên đường núi"
+  text: "Gió đẩy tuyết che mất lối đi. Đội mở đường định dựng cọc cao, nhưng chỗ đất đá không đóng được."
+  when: "year >= 1945 && year <= 1975 && age >= 10 && age <= 72"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ đoạn bờ còn mềm, họ dời cọc vào đó rồi cắm dấu qua hết khúc ngoặt."
+      skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1945_shared_washer
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, day]
+  title: "Giờ giặt ghi bằng bút chì"
+  text: "Phòng giặt chung kín lịch tối thứ Sáu. Một người muốn đổi giờ mà sợ xóa nhầm tên người khác."
+  when: "year >= 1955 && year <= 1975 && age >= 16 && age <= 80"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đề nghị viết giờ đổi ở lề"
+      outcomes:
+        - weight: 1
+          text: "Hai người đổi được lượt. Người tới sau vẫn nhìn thấy lịch cũ."
+          effects: { relations: 3 }
+    - id: b
+      label: "Cho họ dùng nửa lượt của bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đợi thêm một buổi mới giặt hết, nhưng người kia có áo sạch cho sáng mai."
+          effects: { relations: 2, money: -0.1 }
+
+- id: hist_norway_1945_oil_postcard
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Hình giàn khoan trên báo"
+  text: "Báo đăng tin tìm thấy dầu ở Ekofisk. Bạn cùng nhóm tranh nhau tờ báo có ảnh vì chưa ai hình dung nổi công việc giữa Biển Bắc."
+  when: "year >= 1969 && year <= 1972 && age >= 9 && age <= 17"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Phác hình từ bức ảnh"
+      outcomes:
+        - weight: 1
+          text: "Đến lúc vẽ chân giàn, bạn tự hỏi phần không thấy dưới nước còn dài tới đâu."
+          skills: { scholarship: 3 }
+    - id: b
+      label: "Tìm lại bài giải thích"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ra người trên ảnh không làm cùng một việc. Hai bạn lập một danh sách nghề quanh giàn."
+          effects: { relations: 2 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1945_oil_certificate
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Buổi học trước ngày ra biển"
+  text: "Một lớp ngắn giới thiệu việc làm ngoài khơi. Người dạy hỏi ai muốn ôn lại buổi thực hành cuối trước khi gửi hồ sơ."
+  when: "year >= 1971 && year <= 1975 && age >= 18 && age <= 60"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Ở lại tập thêm"
+      outcomes:
+        - weight: 1
+          text: "Khi khai kinh nghiệm, bạn ghi được công việc đã làm chính xác hơn."
+          skills: { craft: 1, scholarship: 2 }
+    - id: b
+      label: "Chọn việc hỗ trợ trên bờ"
+      outcomes:
+        - weight: 1
+          text: "Kho tiếp tế thiếu người biết đọc bảng hàng. Bạn thử ngay ca đầu."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1945_oil_bed
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, day]
+  title: "Một phòng trọ theo ca"
+  text: "Người đến tìm việc quanh cảng chỉ xin thuê giường vào mấy đêm có lớp. Lịch thuê trùng hôm người quen đã hẹn ghé."
+  when: "year >= 1971 && year <= 1975 && age >= 18 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hẹn nhận phòng từ ngày sau"
+      outcomes:
+        - weight: 1
+          text: "Người hỏi thuê tìm được chỗ ngủ tạm một đêm rồi quay lại đúng hẹn."
+          effects: { money: 0.1, relations: 2 }
+    - id: b
+      label: "Giới thiệu quán trọ gần bến"
+      outcomes:
+        - weight: 1
+          text: "Họ tìm được giường và không phải dậy sớm thêm một giờ để đi học."
+          effects: { relations: 1 }
+
+- id: hist_norway_1945_oil_gloves
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [nordic_harbor, day]
+  title: "Găng khô cho ca sau"
+  text: "Kho phát đồ bảo hộ mới, nhưng thùng găng tay nhỏ lại bị xếp dưới đống áo. Nhóm đến sau tưởng đã hết cỡ nhỏ."
+  when: "year >= 1971 && year <= 1975 && age >= 16 && age <= 65"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đổi chỗ đặt thùng"
+      outcomes:
+        - weight: 1
+          text: "Người phát đồ nhìn thấy đủ cỡ rồi ghi lại số còn dư."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Báo nhóm đang chờ"
+      outcomes:
+        - weight: 1
+          text: "Họ thử lại trước lúc đi và không phải mang đôi quá rộng."
+          effects: { health: 1, relations: 2 }
+
+- id: hist_norway_1945_oil_pier_map
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [nordic_harbor, day]
+  title: "Lối xe qua cảng"
+  text: "Xe tải chở hàng cho giàn khoan bắt đầu đi qua chỗ người ta xuống thuyền. Cổng hẹp, cả xe lẫn người đều phải né nhau."
+  when: "year >= 1971 && year <= 1975 && age >= 13"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Vẽ lại lối đi bộ"
+      outcomes:
+        - weight: 1
+          text: "Người coi cảng kẻ vạch theo đoạn có thể nhìn thấy xe từ xa."
+          effects: { health: 1, renown: 1 }
+    - id: b
+      label: "Đề nghị giao hàng sớm hơn"
+      outcomes:
+        - weight: 1
+          text: "Đợt hàng sau đến trước chuyến thuyền đầu, lối bến thoáng hẳn."
+          effects: { relations: 3 }
+
+- id: hist_norway_1945_oil_first_call
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [hearth, night]
+  title: "Hoãn bữa vì gió biển"
+  text: "Một người làm ngoài khơi trễ chuyến về vì gió. Nồi súp đã nấu từ chiều, thức ăn còn đủ cho người đang có mặt."
+  when: "year >= 1971 && year <= 1975 && age >= 12"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Để riêng một phần hâm lại"
+      outcomes:
+        - weight: 1
+          text: "Người ấy vừa bước vào nhà đã có ngay bát súp nóng trên bàn, chưa cần kể lể gì."
+          effects: { relations: 2, health: 1 }
+    - id: b
+      label: "Rủ mọi người dùng rồi dọn"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm kéo ghế lại. Cuộc trò chuyện giúp buổi chờ bớt dài."
+          effects: { happiness: 1 }
+
+- id: hist_norway_1945_referendum_72
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Hai tờ rơi cùng màu"
+  text: "Hai nhóm vận động về Cộng đồng châu Âu đặt tờ rơi cạnh nhau, cùng in màu xanh. Người qua đường cứ cầm nhầm."
+  when: "year >= 1972 && year <= 1972 && age >= 14"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tách từng chồng và ghi tên"
+      outcomes:
+        - weight: 1
+          text: "Hai nhóm đồng ý chừa khoảng trống giữa bàn, mời mỗi người đến đọc cả hai bản."
+          effects: { relations: 3 }
+    - id: b
+      label: "Hỏi mỗi bên một câu giống nhau"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe hai lý do khác nhau về cùng chuyện giá cá và việc làm."
+          skills: { scholarship: 2 }
+
+- id: hist_norway_1945_referendum_booth
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, day]
+  title: "Mũi tên tới phòng bỏ phiếu"
+  text: "Cuộc trưng cầu năm 1972 thu hút nhiều cử tri tới phòng họp. Tấm biển chỉ đường lại khuất sau một cánh cửa đang mở."
+  when: "year >= 1972 && year <= 1972 && age >= 18"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chuyển biển ra trước bậc cửa. Người đến sau không phải đi hỏi thêm ở nhà bên."
+      effects: { relations: 2, renown: 1 }
+
+- id: hist_norway_1945_quiet_count
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [hearth, night]
+  title: "Kết quả nghe ở bàn bếp"
+  text: "Đài báo Na Uy bỏ phiếu đứng ngoài Cộng đồng châu Âu. Hai người cùng bàn đã đoán ngược nhau trước giờ công bố."
+  when: "year >= 1972 && year <= 1972 && age >= 10"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin họ kể vì sao đoán vậy"
+      outcomes:
+        - weight: 1
+          text: "Đến cuối buổi nói chuyện, hai người vẫn tranh luận nhưng không còn ngắt lời nhau."
+          effects: { relations: 2 }
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Dọn bàn để mở chỗ ngồi"
+      outcomes:
+        - weight: 1
+          text: "Người đến sau rót thêm nước. Buổi tối kéo dài ngoài dự tính."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_norway_1945_paper_route
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, snow]
+  title: "Tờ báo dưới hòm thư"
+  text: "Một cơn gió thổi tung xấp báo ra khỏi giỏ. Người giao đứng đếm lại trước khi xuống dốc."
+  when: "year >= 1945 && year <= 1975 && age >= 8 && age <= 17"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhặt tờ bị kẹt sau chân hòm thư. Mép báo còn khô nên họ gập lại giao được."
+      effects: { relations: 3 }
+
+- id: hist_norway_1945_cabin_found
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, snow]
+  title: "Mái lều sau tia nắng"
+  text: "Trên đường trượt tuyết, cả nhóm đi quá cọc chỉ đường. Một mái lều thấp ló sau hàng cây đúng lúc nắng xiên qua."
+  when: "year >= 1950 && year <= 1975 && age >= 10 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Dừng đối chiếu bản đồ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ra lều vẫn nằm trên đường cũ, chỉ cần quay lên một dốc ngắn."
+          skills: { scholarship: 3 }
+    - id: b
+      label: "Quay về cọc gần nhất"
+      outcomes:
+        - weight: 1
+          text: "Qua lại đoạn cũ, một người thấy cọc đã bị gió quật nằm ngang."
+          effects: { health: 1, relations: 2 }
+
+- id: hist_norway_1945_ski_length
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, snow]
+  title: "Ván trượt dài hơn người"
+  text: "Một đôi ván truyền lại vừa dài vừa nặng. Người cho mượn bảo có thể thử ở dốc nhỏ trước."
+  when: "year >= 1950 && year <= 1975 && age >= 8 && age <= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tập hãm ván ở đoạn thấp"
+      outcomes:
+        - weight: 1
+          text: "Bạn học được cách ghì ván trước khi dám lên đầu dốc."
+          effects: { health: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Đổi một đôi ngắn"
+      outcomes:
+        - weight: 1
+          text: "Có người lớn thiếu đúng cỡ bạn cầm. Hai bên đổi thử và đều trượt dễ hơn."
+          effects: { relations: 3 }
+
+- id: hist_norway_1945_fence_gap
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, day]
+  title: "Một khe trên hàng rào"
+  text: "Cừu lách qua đúng chỗ hai ván cong. Bên kia là vườn rau mới lên mầm."
+  when: "year >= 1945 && year <= 1975 && age >= 8 && age <= 17"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cùng người chăn dồn đàn ra cửa chính, rồi đóng chắn tấm ván bít khe hở."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1945_jam_jar
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [hearth, night]
+  title: "Nắp lọ mứt không kín"
+  text: "Một lọ mứt quả mọng không bật tiếng khi ấn nắp. Người vừa nấu định để dành đến mùa đông."
+  when: "year >= 1945 && year <= 1975 && age >= 8 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đổi sang lọ đã kiểm nắp"
+      outcomes:
+        - weight: 1
+          text: "Lọ mới giữ được phần mứt, hôm sau người nấu ghi thêm ngày lên nắp."
+          effects: { health: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Mời bàn bên ăn ngay"
+      outcomes:
+        - weight: 1
+          text: "Không còn lọ dành cho mùa đông, nhưng cả bàn có một bữa bánh rất ngọt."
+          effects: { happiness: 2, relations: 2 }
+
+- id: hist_norway_1945_market_end
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [market, market_stall]
+  title: "Mua rau khi chợ dọn"
+  text: "Một người bán còn mấy bó rau ướt. Họ vừa cân vừa nhặt những lá nằm ngoài đã dập."
+  when: "year >= 1945 && year <= 1975 && age >= 8 && age <= 73"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Lấy phần còn lành về nấu trong ngày"
+      outcomes:
+        - weight: 1
+          text: "Bữa tối thêm được một đĩa, người bán khỏi phải gánh rau về."
+          effects: { happiness: 1 }
+    - id: b
+      label: "Xin gom chỗ cọng rời cho nhà bên"
+      outcomes:
+        - weight: 1
+          text: "Những cọng lẻ đủ thành một nồi canh nhỏ."
+          effects: { relations: 3 }
+
+- id: hist_norway_1945_piece_boat
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [nordic_harbor, day]
+  title: "Chiếc thuyền gỗ nghiêng"
+  text: "Thuyền bạn gọt nghiêng sang trái khi đặt xuống chậu. Một người chỉ ra phần đáy gọt chưa đều."
+  when: "year >= 1945 && year <= 1975 && age >= 8 && age <= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Gọt chỗ chạm nước trước"
+      outcomes:
+        - weight: 1
+          text: "Thuyền đi chậm nhưng không lật khi gặp sóng nước do tay bạn khua."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Dời cột buồm sang bên"
+      outcomes:
+        - weight: 1
+          text: "Thuyền đứng thẳng hơn; lần sau bạn biết phải sửa từ phần đáy."
+          skills: { scholarship: 1, craft: 1 }
+
+- id: hist_norway_1945_bus_transfer
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, rain]
+  title: "Lỡ xe ở ngã ba"
+  text: "Xe trong làng đến chậm, vừa tới đã thấy xe đi thị trấn quặt qua ngã ba."
+  when: "year >= 1950 && year <= 1975 && age >= 10 && age <= 80"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi tài xế giờ chuyến tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thời gian giúp mang giỏ vào nhà chờ rồi đi chuyến sau."
+          effects: { relations: 3 }
+    - id: b
+      label: "Đi bộ tới bến lớn"
+      outcomes:
+        - weight: 1
+          text: "Tới bến giày đã ướt, nhưng bạn vẫn tới nơi trước giờ đóng cửa."
+          effects: { health: -1, happiness: 1 }
+
+- id: hist_norway_1945_troop_memory
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [hearth, night]
+  title: "Cuốn sổ không có ngày cuối"
+  text: "Có người đem một cuốn sổ ghi từ thời chiếm đóng ra hong cạnh lò. Trang cuối chỉ viết nửa câu."
+  when: "year >= 1945 && year <= 1965 && age >= 9 && age <= 17"
+  weight: 4
+  once: true
+  sensitive: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cất phần giấy đã khô vào bìa. Người giữ sổ muốn tự quyết khi nào sẽ kể phần còn lại."
+      effects: { relations: 3 }
+
+- id: hist_norway_1945_evening_drawing
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Lớp vẽ sau lúc tan ca"
+  text: "Người dạy cho cả nhóm chọn một vật đặt giữa bàn. Người mới mang đến một dụng cụ họ dùng hằng ngày ở xưởng."
+  when: "year >= 1945 && year <= 1975 && age >= 17 && age <= 65"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin họ chỉ cách cầm"
+      outcomes:
+        - weight: 1
+          text: "Nhìn vật chuyển động, bạn vẽ rõ hơn phần tay nắm của nó."
+          skills: { craft: 1, scholarship: 2 }
+    - id: b
+      label: "Đề nghị đổi góc chiếu sáng"
+      outcomes:
+        - weight: 1
+          text: "Vết mòn trên tay cầm hiện ra, bức vẽ có thêm chi tiết khó thấy."
+          skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1945_shore_ladder
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [nordic_harbor, day]
+  title: "Một bậc sát mặt nước"
+  text: "Cầu thang ở bến thiếu bậc cuối, lên xuống lúc triều thấp phải bước hẫng rất xa."
+  when: "year >= 1945 && year <= 1975 && age >= 13 && age <= 65"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đo bậc theo mực nước thấp"
+      outcomes:
+        - weight: 1
+          text: "Người thợ đóng bậc thay đúng tầm. Hôm sau nhóm chở cá không còn phải nhảy."
+          effects: { health: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Đánh dấu lối xuống khác"
+      outcomes:
+        - weight: 1
+          text: "Biển chỉ sang đoạn bến xa hơn, đủ cho người đi chuyến muộn khỏi bước hụt."
+          effects: { relations: 2, health: 1 }
+
+- id: hist_norway_1945_signal_mirror
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, spring]
+  title: "Nắng bên kia vịnh"
+  text: "Một nhóm muốn báo cho người ở bờ bên kia biết họ đã thấy thuyền. Gọi từ đây sang không tài nào nghe nổi."
+  when: "year >= 1945 && year <= 1975 && age >= 10 && age <= 17"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dựng tấm vải sáng trên bờ, đợi một lúc thấy họ vẫy lại."
+      effects: { happiness: 1, relations: 1 }
+
+- id: hist_norway_1945_coal_bag
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [hearth, night]
+  title: "Túi than thủng đáy"
+  text: "Một túi than để trong hiên bị rách, bụi và cục nhỏ rơi vãi thành đống."
+  when: "year >= 1945 && year <= 1967 && age >= 14 && age <= 65"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Khâu miếng vải bọc ngoài"
+      outcomes:
+        - weight: 1
+          text: "Túi cũ còn dùng được đến lúc hết than, sàn sạch dần sau một lượt quét."
+          effects: { health: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Chuyển bằng xô nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Đi thêm mấy lượt nhưng không còn rơi than ra các bậc thềm."
+          effects: { health: 1, relations: 2 }
+
+- id: hist_norway_1945_chalk_score
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, day]
+  title: "Tỉ số bị mưa xóa"
+  text: "Cơn mưa ngắn xóa bảng điểm bên sân. Mỗi đội nhớ một tỉ số khác nhau."
+  when: "year >= 1945 && year <= 1975 && age >= 9 && age <= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi người ngồi ngoài"
+      outcomes:
+        - weight: 1
+          text: "Họ nhớ thứ tự từng bàn thắng và đọc lại. Cả hai đội chịu chơi nốt."
+          effects: { relations: 2 }
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Chơi một hiệp ngắn mới"
+      outcomes:
+        - weight: 1
+          text: "Trận kéo dài đến tối. Cả nhóm nhắc lại tỉ số cũ mà chẳng ai còn giận."
+          effects: { happiness: 2, relations: 2 }
+
+- id: hist_norway_1945_nurse_visit
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, day]
+  title: "Túi của người thăm bệnh"
+  text: "Người thăm bệnh đi qua ba nhà rồi tới nhà cuối, trời đã tối. Bên trong chưa ai biết người ấy đã tới cổng."
+  when: "year >= 1945 && year <= 1975 && age >= 11 && age <= 75"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mở đèn ngoài cửa và giữ cổng, để họ mang túi vào mà không phải đặt xuống tuyết."
+      effects: { relations: 3 }
+
+- id: hist_norway_1945_ink_refill
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Lọ mực dùng chung"
+  text: "Trong lọ mực chỉ còn một góc đủ chấm bút. Ba người vẫn còn phần đề phải làm."
+  when: "year >= 1945 && year <= 1975 && age >= 8 && age <= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ lọ hơi nghiêng để mực tụ vào một chỗ. Mỗi người viết được dòng cuối."
+      skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1945_work_boots
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, day]
+  title: "Đôi ủng vá đế"
+  text: "Một người mang đôi ủng có vết hở tới buổi tập nghề. Nền xưởng vừa rửa, bước qua là nước lọt vào."
+  when: "year >= 1945 && year <= 1975 && age >= 15 && age <= 64"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tìm đôi dư ở phòng đồ"
+      outcomes:
+        - weight: 1
+          text: "Họ đổi được một đôi vừa chân, cuối buổi còn giúp bạn dọn xưởng."
+          effects: { relations: 2, health: 1 }
+    - id: b
+      label: "Xin ngồi vá trong giờ nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Đế vẫn xấu, nhưng vết hở được ép kín qua mấy buổi tập tiếp."
+          skills: { craft: 1 }
+
+- id: hist_norway_1945_sharp_sled
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, snow]
+  title: "Vệt sắt trên dốc tuyết"
+  text: "Dưới dốc, xe trượt cứ lao thẳng ra lối người đi bộ. Một nhóm định đắp gờ cản."
+  when: "year >= 1945 && year <= 1975 && age >= 8 && age <= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đề nghị dời điểm xuất phát"
+      outcomes:
+        - weight: 1
+          text: "Ở chỗ thoải hơn, người lái kịp rẽ trước lối đi."
+          effects: { health: 1, relations: 2 }
+    - id: b
+      label: "Đắp lối dừng bằng tuyết mềm"
+      outcomes:
+        - weight: 1
+          text: "Vài lượt kéo xe lên xuống nặng hơn, nhưng không ai lao quá mép nữa."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1945_lost_found
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, day]
+  title: "Thẻ tên trên găng rơi"
+  text: "Một chiếc găng rơi có thẻ chỉ ghi họ. Ở khu phố có hai người cùng họ ấy."
+  when: "year >= 1945 && year <= 1975 && age >= 8 && age <= 74"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Treo cùng lời mô tả"
+      outcomes:
+        - weight: 1
+          text: "Người mất găng tìm ra nhờ nhận ra đường chỉ vá màu đỏ."
+          effects: { relations: 3 }
+    - id: b
+      label: "Mang tới phòng sinh hoạt"
+      outcomes:
+        - weight: 1
+          text: "Người giữ đồ lập một hộp riêng, mấy món khác cũng tìm được chủ sau đó."
+          effects: { relations: 2, renown: 1 }
+
+- id: hist_norway_1945_drawer_latch
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Ngăn kéo giữ thư chung"
+  text: "Ngăn kéo đựng giấy nhắn kẹt đúng hôm có thư báo hàng mới. Muốn mở phải nhấc nhẹ một góc."
+  when: "year >= 1945 && year <= 1975 && age >= 10 && age <= 73"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giúp lấy giấy ra rồi kê lại thanh trượt. Hôm sau ai cũng tự mở được."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1945_unmarked_bus
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, snow]
+  title: "Hai chuyến xe giống hệt"
+  text: "Hai xe buýt đỗ cùng một bến, tấm biển tuyến ở xe trước bị tuyết che. Người mới đến đứng giữa nhìn hai tài xế."
+  when: "year >= 1945 && year <= 1975 && age >= 10 && age <= 79"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn quệt tuyết khỏi tấm kính để lộ tên tuyến. Hai người đứng quanh đỡ phải chạy theo xe nhầm."
+      effects: { relations: 3 }
+
+- id: hist_norway_1945_warming_bench
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [hearth, night]
+  title: "Ghế bên lò của nhà ga"
+  text: "Trên ghế còn trống đúng một chỗ gần lò. Người bước vào sau gõ tuyết khỏi gấu quần rồi đứng nép cửa."
+  when: "year >= 1945 && year <= 1975 && age >= 9 && age <= 82"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chừa chỗ nghỉ chân"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ngồi xuống, kể được đoạn đường nào vừa dọn tuyết xong."
+          effects: { relations: 3 }
+    - id: b
+      label: "Nhích ghế sát tường"
+      outcomes:
+        - weight: 1
+          text: "Cả hai cùng tựa được lưng và không chắn người ra vào."
+          effects: { health: 1, happiness: 1 }
+
+- id: hist_norway_1945_hill_switchback
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, day]
+  title: "Khúc cua bị cắt ngang"
+  text: "Một lối tắt qua sườn đồi dần mòn thành rãnh sau mưa. Người trong làng đang hỏi phải giữ đường đi kiểu nào."
+  when: "year >= 1945 && year <= 1975 && age >= 11 && age <= 71"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Rủ đi thử lối vòng"
+      outcomes:
+        - weight: 1
+          text: "Dài hơn vài phút, nhưng không ai trượt chân khi mang theo đồ."
+          effects: { health: 1, relations: 2 }
+    - id: b
+      label: "Chỉ chỗ nước phải thoát"
+      outcomes:
+        - weight: 1
+          text: "Nhóm sửa đường đào lại rãnh bên, nước không còn xói thẳng xuống lối đi."
+          effects: { renown: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1945_borrowed_score
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Trang nhạc thiếu một dòng"
+  text: "Bản nhạc chuyền tay bị rách mất một dòng. Quãng sau vẫn có người nhớ bằng tai."
+  when: "year >= 1945 && year <= 1975 && age >= 8 && age <= 20"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cất giọng hát chậm cho người bên cạnh chép nốt. Tới buổi tập cả nhóm chơi thử theo bản chép mới."
+      effects: { happiness: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1945_cottage_book
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, snow]
+  title: "Tên ở cuốn sổ trong lều"
+  text: "Cuốn sổ khách để lại trên núi đã đầy. Tờ cuối chỉ còn chỗ cho một dòng ngắn."
+  when: "year >= 1945 && year <= 1975 && age >= 9 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Ghi tình trạng đường xuống"
+      outcomes:
+        - weight: 1
+          text: "Người đến sau biết tránh khúc trơn. Một tuần sau có lời cảm ơn ở trang mới."
+          effects: { relations: 2, renown: 1 }
+    - id: b
+      label: "Để lại tờ giấy gấp"
+      outcomes:
+        - weight: 1
+          text: "Một người có bút chì buộc tờ ấy vào gáy, cuốn sổ có thêm chỗ viết."
+          effects: { relations: 1, happiness: 1 }
+
+- id: hist_norway_1945_pot_ring
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [hearth, night]
+  title: "Vết đen trên mặt bếp"
+  text: "Nồi để lâu làm viền bếp cháy sẫm. Người bên cạnh định cạo ngay trong khi mặt bếp còn nóng."
+  when: "year >= 1945 && year <= 1975 && age >= 11 && age <= 70"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt nồi sang miếng gỗ và bảo họ chờ nguội. Lớp cháy bong ra thành mảnh, mặt bếp không xước."
+      effects: { health: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1945_canned_fish
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [nordic_harbor, day]
+  title: "Lon cá méo viền"
+  text: "Ở bàn đóng thùng có mấy lon méo. Chúng vẫn còn kín, nhưng tiệm nhận hàng đòi tách ra kiểm tra."
+  when: "year >= 1945 && year <= 1975 && age >= 15 && age <= 65"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Dừng cân từng lon"
+      outcomes:
+        - weight: 1
+          text: "Một lon nhẹ hơn hẳn được giữ riêng. Phần còn lại đến đúng chuyến xe."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Gọi người phụ trách xem mép"
+      outcomes:
+        - weight: 1
+          text: "Họ đánh dấu đúng lô, ca sau biết phải kiểm thêm những lon nào."
+          skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1945_osl1952
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, snow]
+  title: "Theo dấu người cầm cờ"
+  text: "Trong kỳ Thế vận hội mùa đông ở Oslo, nhiều người ra ga vẫn quàng khăn theo màu cờ họ vừa cổ vũ. Người cạnh bạn hỏi cách phân biệt hai lá giống màu."
+  when: "year >= 1952 && year <= 1952 && age >= 7"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Họ vẽ lại cách xếp màu bạn chỉ trên tấm vé giữ làm kỷ niệm."
+      effects: { relations: 1 }
+      skills: { scholarship: 1 }
+
+- id: hist_norway_1945_national_insurance
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Giờ hỏi về bảo hiểm mới"
+  text: "Phòng làm việc mở một buổi giải thích chế độ bảo hiểm quốc gia. Có người muốn hỏi về quãng làm việc thất thường nhưng ngại đứng lên trước cả phòng."
+  when: "year >= 1967 && year <= 1970 && age >= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đề nghị nhận câu hỏi viết tay"
+      outcomes:
+        - weight: 1
+          text: "Người phụ trách đọc câu hỏi nhưng giấu tên, rồi giải thích trường hợp ấy cho cả phòng."
+          effects: { relations: 2, renown: 1 }
+    - id: b
+      label: "Ngồi cùng để nghe hết"
+      outcomes:
+        - weight: 1
+          text: "Ra ngoài, bạn giúp họ ghi lại địa chỉ cơ quan có thể tra hồ sơ."
+          effects: { relations: 1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1945_social_benefit_receipt
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Một dòng thiếu tháng làm"
+  text: "Có người mang hồ sơ hỏi chế độ bảo hiểm quốc gia. Hai bản kê cùng năm lại lệch một tháng làm việc."
+  when: "year >= 1967 && year <= 1975 && age >= 18"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tìm lại giấy trả công"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy tháng cuối nằm trên một tờ ghim mặt sau. Hai bản kê được sửa lại cho khớp."
+          skills: { scholarship: 3 }
+    - id: b
+      label: "Hỏi nơi làm cũ cấp lại bản kê"
+      outcomes:
+        - weight: 1
+          text: "Người giữ sổ gửi giấy tới đúng địa chỉ. Chuyến đi đầu mất công mà lần sau hồ sơ đủ."
+          effects: { relations: 3 }
+
+- id: hist_norway_1945_church_restoration
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [village, day]
+  title: "Ván cũ trong nhà thờ"
+  text: "Buổi dọn nhà thờ tìm ra một tấm ván có vết đục đã mòn. Người thợ nghĩ nó từng nằm ở đâu đó trên cửa."
+  when: "year >= 1945 && year <= 1969 && age >= 10"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đo theo lỗ đinh cũ"
+      outcomes:
+        - weight: 1
+          text: "Đến lỗ cuối, hai đầu vừa khít. Tấm ván được giữ lại dưới mái mới."
+          skills: { craft: 1, scholarship: 1 }
+    - id: b
+      label: "Đem hỏi người coi nhà trước đây"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận ra vết xước ở chỗ ngang tay, chỉ được đúng bên cửa để đặt vào."
+          effects: { relations: 3 }
+
+- id: hist_norway_1945_rails_electric
+  status: reviewed
+  brief: norway/1945-1975
+  scene: [western_street, desk]
+  title: "Đầu tàu không kéo khói"
+  text: "Một chuyến tàu điện mới khởi hành. Hành khách đứng ngoài đợi làn khói quen thuộc rồi mới nhớ lần này sẽ chẳng có khói."
+  when: "year >= 1952 && year <= 1975 && age >= 10"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vẫn nhìn lối tàu qua như mọi lần, nhưng để ý được tiếng bánh đổi nhịp khi đoàn tàu qua chỗ nối ray."
+      skills: { scholarship: 3 }

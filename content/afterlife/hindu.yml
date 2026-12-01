@@ -53,6 +53,14 @@ realms:
         years: [1850, 2026]
         territories: [indonesia]
         start: { money: -0.2 }
+      - &h_norway
+        id: oslo_temple_family
+        label: Một gia đình gốc Tamil ở ngoại ô Oslo
+        cost_text: Mỗi dịp lễ lớn, cả nhà dậy sớm để kịp chuyến xe đến đền.
+        when: origin == "norway"
+        years: [1998, 2026]
+        territories: [norway]
+        start: { relations: 1 }
       - &h_ganga_village
         id: ganga_farmers
         label: Một làng nông dân bên bờ sông Hằng
@@ -118,6 +126,7 @@ realms:
       - { to: pitrloka, kind: offer, when: "soul.punya >= 45 && soul.papa <= 35", label: "Về với tổ tiên", text: "Lễ cúng của người nhà đã đủ, các bậc tổ tiên ở Pitrloka gọi bạn về đoàn tụ." }
     gate_options:
       - *indonesia_hindu_home
+      - *h_norway
       - &h_assam_tea
         id: assam_tea_labourers
         label: Một gia đình làm thuê ở đồn điền chè Assam
@@ -151,6 +160,7 @@ realms:
       - { to: yamapuri, kind: sentence, when: "soul.papa <= 15", text: "Hạn phạt đã mãn, bạn được đưa về Yamapuri – Kinh thành của Yama." }
     gate_options:
       - *indonesia_hindu_home
+      - *h_norway
       - *h_calcutta_lane
       - *h_assam_tea
       - *h_bombay_mill
@@ -170,6 +180,7 @@ realms:
       - { to: yamapuri, kind: offer, after: 3, label: "Lên Yamapuri xin xét lại", text: "Một sứ giả của Yama đi ngang các sảnh ngọc, hỏi bạn có muốn lên Yamapuri để được xét lại không." }
     gate_options:
       - *indonesia_hindu_home
+      - *h_norway
       - &h_punjab_soldiers
         id: punjab_soldiers
         label: Một gia đình nhà binh ở Punjab
@@ -193,6 +204,7 @@ realms:
       - { to: svarga, kind: offer, when: "soul.punya >= 65 && soul.papa <= 20", label: "Lên Svarga", text: "Một vệt sáng từ Svarga rọi xuống Pitrloka, gọi những linh hồn đủ phước báu đi lên." }
     gate_options:
       - *indonesia_hindu_home
+      - *h_norway
       - *h_ganga_village
       - *h_leicester
       - *h_cham
@@ -220,6 +232,7 @@ realms:
       - { to: yamapuri, kind: sentence, when: "soul.punya <= 20", text: "Phước báu đã cạn, bạn rơi khỏi Svarga, xuống Yamapuri – Kinh thành của Yama." }
     gate_options:
       - *indonesia_hindu_home
+      - *h_norway
       - *h_ganga_village
       - *h_new_jersey
       - *h_leicester
@@ -252,6 +265,7 @@ realms:
     abide: { when: "soul.punya >= 90 && soul.papa <= 10", label: "Đạt moksha, thoát vòng luân hồi" }
     gate_options:
       - *indonesia_hindu_home
+      - *h_norway
       - *h_varanasi
       - id: rishikesh_ashram
         label: Một gia đình sống cạnh một đạo tràng ở Rishikesh

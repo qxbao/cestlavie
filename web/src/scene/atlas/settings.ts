@@ -601,6 +601,60 @@ function market(p: Paint, s: Place) {
 }
 
 
+function nordicHarbor(p: Paint, s: Place) {
+  p.layer = Layer.far;
+  p.poly([[0, 104], [0, 66], [39, 40], [106, 79], [156, 101], [206, 82],
+    [261, 47], [320, 67], [320, 104]], "far", "cyl");
+  p.poly([[0, 106], [0, 80], [52, 58], [98, 83], [146, 105], [235, 105],
+    [288, 70], [320, 64], [320, 106]], "stone", 0);
+  if (s.season === "winter") {
+    p.poly([[19, 54], [39, 40], [64, 55], [42, 51]], "cloud", 1);
+    p.poly([[243, 59], [261, 47], [283, 55], [260, 55]], "cloud", 1);
+  }
+
+  p.layer = Layer.mid;
+  p.rect(0, 103, 320, 41, "water", 1);
+  p.with({ noEdge: true }, () => {
+    for (let y = 106; y < 144; y += 3) {
+      for (let x = 0; x < 320; x += 13) {
+        if (hash(x + y * 31) < 0.42) p.rect((x + s.t * 4) % 320, y, 3 + (y - 103) / 8, 1, "pearl", 0);
+      }
+    }
+  });
+  for (const [x, width, top, wall] of [
+    [9, 25, 66, "red"], [35, 23, 71, "wall"], [59, 25, 63, "thatch"],
+    [85, 21, 72, "red"], [224, 25, 72, "wall"], [251, 25, 63, "red"],
+  ] as const) {
+    p.rect(x, top, width, 105 - top, wall, "box");
+    p.poly([[x - 2, top], [x + width + 2, top], [x + width / 2, top - 13]], "roof", "cyl");
+    for (let y = top + 2; y < 105; y += 3) p.rect(x, y, width, 1, wall, 0);
+    for (let y = top + 6; y < 95; y += 11) {
+      for (const bay of [x + 4, x + width - 9]) windowGlass(p, s.night, bay, y, 5, 6, x + y + bay);
+    }
+    p.rect(x + width / 2 - 3, 94, 6, 11, "wood", "box");
+  }
+  p.rect(0, 105, 110, 5, "wood", "box");
+  p.rect(221, 105, 99, 5, "wood", "box");
+  if (s.modern) {
+    p.rect(297, 65, 4, 40, "stone", "cyl");
+    p.line(273, 66, 311, 66, "silver", 2);
+    p.line(299, 70, 312, 66, "stone", 1);
+    p.line(274, 67, 274, 92, "wood", 1);
+  }
+  const ferryX = 120 + (s.t * 7) % 84;
+  p.poly([[ferryX - 24, 121], [ferryX + 24, 121], [ferryX + 16, 128],
+    [ferryX - 16, 128]], s.modern ? "blue" : "wood", "cyl");
+  p.rect(ferryX - 15, 115, 27, 6, "wall", "box");
+  for (let x = ferryX - 12; x < ferryX + 9; x += 5) windowGlass(p, s.night, x, 117, 3, 2, x);
+  p.rect(ferryX + 4, 109, 4, 6, s.modern ? "red" : "hair", "box");
+
+  p.layer = Layer.back;
+  groundPlane(p, s.modern ? "stone" : "wood", s.season, 143);
+  p.rect(0, 143, 320, 3, "wood", "box");
+  for (const x of [16, 61, 259, 304]) p.rect(x, 137, 4, 10, "wood", "cyl");
+  streetLamp(p, 270, s.night, !s.modern);
+}
+
 function koreanTown(p: Paint, s: Place) {
   p.layer = Layer.far;
   rolling(p, 79, 9, "far");
@@ -678,6 +732,7 @@ export function drawSetting(p: Paint, s: Place) {
     case "city": return city(p, s);
     case "korean_town": return koreanTown(p, s);
     case "indonesian_town": return indonesianTown(p, s);
+    case "nordic_harbor": return nordicHarbor(p, s);
     case "stilt_house": return riverland(p, s);
     case "western_street": return westernStreet(p, s);
     case "market": return market(p, s);

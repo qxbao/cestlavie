@@ -85,7 +85,7 @@ func TestPeriodCurrencyIncome(t *testing.T) {
 				fmt.Fprintf(&baseline, "%s %d %.12g %.12g\n", territory.ID, y, row.GDP, row.Gini)
 			}
 		}
-		checkNominalFingerprint(t, baseline.String(), "af4d9103562e85febb8de2c7b8ad2edf3e44007f5b7673d1c99176d54be6171a")
+		checkNominalFingerprint(t, baseline.String(), "1e9da2a9dcf94834e093df9220ae55bfad8c0b2c6eee0ae9094b88c116b3bd26")
 	})
 
 	anchors := readIncomeEvidence(t, bundle)
@@ -348,6 +348,7 @@ func writeIncomeBuildSources(t *testing.T, cache string, bundle *content.Bundle)
 		{"japan", "JPN", "jpn"},
 		{"korea_north", "PRK", "prk"}, {"korea_south", "KOR", "kor"},
 		{"indonesia", "IDN", "idn"},
+		{"norway", "NOR", "nor"},
 	} {
 		territory := bundle.World.Territory(country.id)
 		fmt.Fprintf(&population, "%s,1850,%.12g\n", country.geo, territory.At(1850).Pop)

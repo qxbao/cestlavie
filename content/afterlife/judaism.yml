@@ -36,6 +36,13 @@ realms:
     moves:
       - { to: gan_eden, kind: sentence, when: "soul.stain <= 12", text: "Hạn phạt đã mãn, bạn được đưa về Gan Eden – Vườn Địa Đàng." }
     gate_options:
+      - id: no_trondheim_coat
+        label: Một gia đình thợ may ở Trondheim
+        cost_text: Bạn phải dùng lại cả những mảnh vải nhỏ nhất.
+        when: origin == "norway"
+        years: [1893, 2026]
+        territories: [norway]
+        start: { money: -0.2 }
       - id: fr_gehinnom_marais
         label: Một gia đình thợ may Do Thái ở khu Marais, Paris
         cost_text: Cái giá là những năm tháng bị kỳ thị.
@@ -74,6 +81,13 @@ realms:
       - { id: "ged_gather", name: "Quây quần bên người thân đã khuất", growth: { spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "ged_rest", name: "Nghỉ ngơi trong ngày Sabbath không dứt", growth: { spirit: 2, mitzvah: -1 } }
     gate_options:
+      - id: no_oslo_bookshop
+        label: Một gia đình trông hiệu sách ở Oslo
+        cost_text: Có những tối bạn phải ở lại kiểm sổ đến khi phố tắt đèn.
+        when: origin == "norway"
+        years: [1925, 2026]
+        territories: [norway]
+        start: { knowledge: 2 }
       - id: fr_gan_eden_strasbourg
         label: Một gia đình Do Thái gắn bó với giáo đường ở Strasbourg
         cost_text: Cái giá là giữ đạo giữa một xã hội thế tục.
@@ -107,6 +121,13 @@ realms:
       - { to: gan_eden, kind: offer, when: "soul.mitzvah >= 55 && soul.stain <= 25", label: "Lên Vườn Địa Đàng", text: "Giữa chốn lặng im có tiếng gọi tên bạn: những việc thiện bạn từng làm đã mở lối lên Vườn Địa Đàng." }
       - { to: gehinnom, kind: sentence, when: "soul.stain >= 30", text: "Bản án đã định: bạn bị giải xuống Gehinnom – Nơi thanh tẩy." }
     gate_options:
+      - id: no_old_photographs
+        label: Một gia đình giữ lại ảnh của những người đi xa
+        cost_text: Mỗi lần giở tập ảnh, bạn lại nghe thêm một tên người cần nhớ.
+        when: origin == "norway"
+        years: [1893, 2026]
+        territories: [norway]
+        start: { relations: 2 }
       - id: fr_sheol_paris
         label: Một gia đình Do Thái bình thường ở Paris
         cost_text: Cái giá là một đời lặng lẽ, ít ai nhớ tên.

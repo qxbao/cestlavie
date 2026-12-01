@@ -1,0 +1,774 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Fictional lives and local scenes grounded in the Norway 1975–2000 brief.
+
+- id: hist_norway_1975_odel
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [village, ledger]
+  title: "Tên đầu trong sổ đất"
+  text: "Nhà chủ trại sắp sang tên đất, ai cũng đinh ninh cậu em trai sẽ đứng tên. Nhưng cô chị sinh sau năm 1965, theo luật mới lại là người được ưu tiên vì là con cả. Cô hỏi bạn nên mở lời thế nào."
+  when: 'year >= 1985 && year <= 2000 && age >= 19 && age <= 34 && residence == "rural" && occupation in ["farmhand", "field_worker", "dairy_worker"]'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Khuyên cô nói rõ quyền của mình"
+      outcomes:
+        - weight: 1
+          text: "Cô đem chuyện thứ tự sinh ra bàn, rồi nhờ bạn ngồi cạnh lúc cả nhà mở sổ."
+          effects: {renown: 2, relations: 1}
+    - id: b
+      label: "Khuyên cô bàn về vụ tới"
+      outcomes:
+        - weight: 1
+          text: "Cô nói rõ phần việc mình muốn đảm nhận. Cả nhà hẹn bàn tiếp chuyện giao đất sau vụ."
+          effects: {relations: 2}
+          skills: {craft: 1}
+
+- id: hist_norway_1975_safety_rep
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, ledger]
+  title: "Tên ai trên bảng ca"
+  text: "Xưởng bầu đại diện an toàn theo luật lao động mới. Ca đêm chỉ có đúng một người chịu đứng ra, mà người đó lại đang thử việc."
+  when: 'year >= 1977 && year <= 1985 && age >= 18 && age <= 62 && occupation in ["mill_worker", "line_worker", "welder"]'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Bỏ phiếu cho người ca đêm"
+      outcomes:
+        - weight: 1
+          text: "Người ấy trúng cử. Việc đầu tiên họ đưa ra là những chỗ khuất sau khi xưởng giảm đèn."
+          effects: {relations: 2}
+          skills: {persuasion: 1}
+    - id: b
+      label: "Đề cử người thạo cả hai ca"
+      outcomes:
+        - weight: 1
+          text: "Cả hai ca cử người dẫn đại diện mới đi một vòng xưởng."
+          effects: {renown: 1, relations: 1}
+          skills: {craft: 1}
+
+- id: hist_norway_1975_noise_break
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, day]
+  title: "Quãng nghỉ nghe rõ nhau"
+  text: "Đại diện an toàn đề nghị dời bàn nghỉ ra khỏi gian máy. Tuần này xưởng kê thử một bàn dài bên kia vách."
+  when: 'year >= 1977 && year <= 1989 && age >= 18 && age <= 64 && occupation in ["carpenter", "mill_worker", "line_worker"]'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Ngồi vào bàn nghỉ mới, lần đầu sau nhiều ca bạn nghe rõ chuyện ở đầu bàn bên kia."
+      effects: {happiness: 2, relations: 1}
+
+- id: hist_norway_1975_child_sick_day
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, day]
+  title: "Chiếc thìa cắm trong cốc"
+  text: "Trẻ trong nhà sốt từ đêm qua. Chỗ làm cho bạn nghỉ hưởng lương để chăm con theo chế độ mới."
+  when: 'year >= 1978 && year <= 1989 && age >= 19 && age <= 54 && occupation != "" && home.children_here > 0 && kin.eldest < 10'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đến chiều đứa bé chịu ăn mấy thìa cháo, bạn mới chợp mắt được một lúc."
+      effects: {happiness: 1, relations: 2}
+
+- id: hist_norway_1975_sick_pay
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, winter]
+  title: "Một ngày ốm có lương"
+  text: "Đêm qua bạn lên cơn sốt. Bảng tin chỗ làm vừa dán quy định nghỉ ốm có lương, ngặt nỗi ca sáng vốn đã thiếu người."
+  when: 'year >= 1978 && year <= 1985 && age >= 20 && age <= 64 && occupation in ["shop_assistant", "line_worker", "postal_clerk"]'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Báo nghỉ để hồi sức"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngủ đến gần trưa. Đến tối cơn sốt đã lui."
+          effects: {health: 2}
+    - id: b
+      label: "Xin người đổi ca"
+      outcomes:
+        - weight: 1
+          text: "Một người nhận ca sáng, bạn hẹn trực thay hôm khác."
+          effects: {relations: 2, health: 1}
+
+- id: hist_norway_1975_equal_training
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Suất học tên ai"
+  text: "Luật bình đẳng giới đã có hiệu lực, xưởng vẫn dành suất học vận hành máy mới cho nam giới. Bạn đứng máy đủ lâu để biết mình cần học gì."
+  when: 'year >= 1979 && year <= 1990 && age >= 19 && age <= 54 && sex == "female" && occupation in ["mechanic", "electrician", "line_worker", "mill_worker"]'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin xét theo thâm niên"
+      outcomes:
+        - weight: 1
+          text: "Người quản lý công bố tiêu chí trước cả tổ rồi nhận lại đơn từ đầu."
+          effects: {renown: 2}
+          skills: {persuasion: 1}
+    - id: b
+      label: "Cùng tổ công đoàn góp ý"
+      outcomes:
+        - weight: 1
+          text: "Tổ công đoàn đưa việc mở suất học cho mọi người vào buổi họp tới."
+          effects: {relations: 2}
+          skills: {scholarship: 1}
+
+- id: hist_norway_1975_new_voter
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, envelope]
+  title: "Lá phiếu tuổi mười tám"
+  text: "Tuổi bầu cử vừa hạ xuống mười tám. Lần đầu có tên trong danh sách cử tri, bạn bước vào điểm bỏ phiếu đặt ngay tại ngôi trường cũ."
+  when: 'year >= 1979 && year <= 1981 && age >= 18 && age <= 19 && year in [1979, 1981] && origin == "norway"'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đọc kỹ từng chương trình"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp mẩu ghi chép bỏ túi trước khi vào buồng phiếu."
+          effects: {knowledge: 2}
+    - id: b
+      label: "Rủ bạn bè đi bỏ phiếu"
+      outcomes:
+        - weight: 1
+          text: "Mọi người đi cùng một đoạn rồi tự vào từng buồng. Ra cửa mới hẹn nhau ghé ăn."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_1975_vote_lesson
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Hòm phiếu bằng bìa"
+  text: "Từ khi tuổi bầu cử hạ xuống mười tám, người dạy môn xã hội cho lớp tập bỏ phiếu kín. Hòm phiếu chỉ là một hộp bìa khoét miệng."
+  when: 'year >= 1978 && year <= 1981 && age >= 12 && age <= 16 && in_school'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kiểm phiếu cùng hai người khác, đếm lại mới hiểu vì sao cả lớp phải làm chứng."
+      effects: {knowledge: 2}
+
+- id: hist_norway_1975_holmenkollen_pole
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, snow]
+  title: "Cây gậy gãy đôi"
+  text: "Trong cuộc đua tiếp sức ở Holmenkollen, cây gậy trượt tuyết của Oddvar Brå gãy lúc ông đang bám sát đối thủ. Cả nhà chồm về phía màn hình, chờ trọng tài công bố kết quả."
+  when: 'year == 1982 && age >= 7 && age <= 75 && home_has.tv'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Na Uy và Liên Xô cùng đoạt huy chương vàng. Bạn chỉ nhớ cả nhà đã reo trước khi người dẫn kịp đọc hết câu."
+      effects: {happiness: 2}
+
+- id: hist_norway_1975_local_radio_voice
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [village, desk]
+  title: "Giọng làng lên sóng"
+  text: "Đài địa phương mời trường thu một đoạn giới thiệu hội chợ. Đến lượt bạn đọc tên làng, người cầm máy bảo cứ nói như ở nhà."
+  when: 'year >= 1984 && year <= 1993 && age >= 9 && age <= 17 && residence == "rural" && in_school'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Lúc nghe lại cuộn băng, bạn nhận ra mình kéo dài tiếng cuối hệt như người lớn trong làng."
+      effects: {happiness: 2, renown: 1}
+
+- id: hist_norway_1975_radio_airtime
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Mười phút phát thanh"
+  text: "Đài địa phương dành mười phút phát sóng cho nhóm bạn trước ngày chợ. Chừng ấy thời gian chỉ đủ làm một tiết mục."
+  when: 'year >= 1984 && year <= 1993 && age >= 17 && age <= 68'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Mời người chạy xe buýt kể"
+      outcomes:
+        - weight: 1
+          text: "Sau buổi phát, mấy người ở xóm ngoài biết chỗ đón chuyến sớm vào ngày chợ."
+          effects: {relations: 2}
+    - id: b
+      label: "Thu một bài hát trong vùng"
+      outcomes:
+        - weight: 1
+          text: "Có người đến đài xin nghe lại điệp khúc từng thuộc hồi nhỏ."
+          effects: {renown: 2, happiness: 1}
+
+- id: hist_norway_1975_clinic_same_desk
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, day]
+  title: "Hai hẹn một buổi"
+  text: "Địa phương sắp xếp lại các trạm y tế. Bạn mang hai mảnh giấy đến trạm gần nhà, một để đặt lịch khám, một để xin lịch tiêm."
+  when: 'year >= 1984 && year <= 1992 && age >= 18 && age <= 79'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người trực xếp hai lịch liền nhau, giúp bạn khỏi quay lại trạm lần nữa trong tuần."
+      effects: {happiness: 1}
+
+- id: hist_norway_1975_rural_nurse
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [village, rain]
+  title: "Đường lên trạm xá"
+  text: "Trạm y tế địa phương xếp lịch thăm những nhà xa. Địa chỉ trên sổ chỉ ghi tên trại, còn đường vào thì ngoặt khuất sau một bức tường đá."
+  when: 'year >= 1984 && year <= 1995 && age >= 20 && age <= 64 && residence == "rural" && occupation == "nurse"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người chỉ đường cho bạn ngay từ ngã rẽ. Lần sau đi thăm, bạn tìm được đúng nhà trước giờ hẹn."
+      effects: {relations: 2}
+      skills: {craft: 1}
+
+- id: hist_norway_1975_cabinet_photo
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Tám người trong ảnh"
+  text: "Báo đăng ảnh nội các mới của Gro Harlem Brundtland. Bạn đếm được tám phụ nữ, gấp đôi số nữ bộ trưởng trong nội các trước."
+  when: 'year >= 1986 && year <= 1989 && age >= 9 && age <= 16 && in_school'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cắt ảnh dán lên bảng lớp, ghi họ phụ trách việc gì ngay dưới từng khuôn mặt."
+      effects: {knowledge: 2}
+
+- id: hist_norway_1975_cabinet_question
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Hàng ghế cuối hội trường"
+  text: "Buổi tọa đàm thanh niên bàn về bức ảnh tám nữ bộ trưởng trong nội các mới. Tới phần hỏi đáp, người điều phối chỉ toàn gọi những gương mặt quen."
+  when: 'year >= 1986 && year <= 1989 && age >= 15 && age <= 24 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin chuyền micro ra hàng cuối"
+      outcomes:
+        - weight: 1
+          text: "Một học sinh ở hàng cuối lên tiếng rồi chuyền micro cho người ngồi cạnh."
+          effects: {relations: 2}
+          skills: {persuasion: 1}
+    - id: b
+      label: "Hỏi cách gia nhập hội đồng"
+      outcomes:
+        - weight: 1
+          text: "Người điều phối giới thiệu buổi họp mở tuần sau. Bạn ghi giờ họp vào góc tờ chương trình."
+          effects: {knowledge: 2, renown: 1}
+
+- id: hist_norway_1975_bank_loan_desk
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, ledger]
+  title: "Tờ đơn xin gia hạn"
+  text: "Giữa khủng hoảng ngân hàng, hồ sơ xin gia hạn dồn lên bàn. Một khách vẫn giữ bảng trả nợ từ lúc giá nhà còn tăng."
+  when: 'year >= 1988 && year <= 1993 && age >= 21 && age <= 62 && residence == "urban" && occupation in ["bookkeeper", "finance_officer"]'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tính lại từng kỳ trả nợ theo thu nhập mới. Người khách gấp bản tính mang về bàn với gia đình."
+      effects: {relations: 2}
+      skills: {scholarship: 1}
+
+- id: hist_norway_1975_house_value
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, ledger]
+  title: "Giá nhà xuống dốc"
+  text: "Giữa khủng hoảng ngân hàng, căn nhà cùng dãy rao thấp hơn giá nhà bạn hồi mới mua. Khoản vay vẫn còn, sàn bếp lại lún mất một góc."
+  when: 'year >= 1988 && year <= 1993 && age >= 22 && age <= 68 && residence == "urban" && assets.house && debt > 0 && savings >= 0.02'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hoãn sửa để giữ tiền"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ lại khoản dự phòng, dời việc sửa bếp đến khi trả bớt nợ."
+          effects: {happiness: -1}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Chỉ sửa chỗ hỏng nhất"
+      outcomes:
+        - weight: 1
+          text: "Người thợ tới vá phần sàn lún. Gian bếp vẫn cũ, nhưng đi qua không còn phải né."
+          effects: {happiness: 2, money: -0.02}
+
+- id: hist_norway_1975_nursing_home_transfer
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, ledger]
+  title: "Sổ chăm sóc chuyển tay"
+  text: "Địa phương vừa tiếp quản viện dưỡng lão từ cấp tỉnh. Lúc chép sang mẫu hồ sơ mới, giờ uống thuốc được ghi đủ cả, nhưng phần thói quen từng cụ lại bị bỏ trống."
+  when: 'year >= 1988 && year <= 1994 && age >= 20 && age <= 64 && occupation in ["care_worker", "nurse"]'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chép lại điều người bệnh dặn"
+      outcomes:
+        - weight: 1
+          text: "Ca sau vẫn biết ai cần ăn sớm và ai muốn tự chọn giờ thức dậy."
+          effects: {relations: 2}
+          skills: {craft: 1}
+    - id: b
+      label: "Xin dành một buổi bàn giao"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp được một buổi để hai ca gặp nhau, cùng rà những chỗ sổ mới còn thiếu."
+          effects: {renown: 2}
+          skills: {persuasion: 1}
+
+- id: hist_norway_1975_care_home_memory
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, day]
+  title: "Tấm ảnh chưa ghi tên"
+  text: "Hội lịch sử mượn phòng sinh hoạt của viện dưỡng lão nay do địa phương quản lý. Bạn đến giúp nhận mặt người trong ảnh cũ, thấy họ ghi nhầm tên một người ở bến đò."
+  when: 'year >= 1988 && year <= 1996 && age >= 64 && age <= 95'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kể thêm mùa đó bến dời đi đâu. Một dòng chú thích mới giữ được cả tên người lẫn tên bến cũ."
+      effects: {renown: 2, relations: 1}
+
+- id: hist_norway_1975_supported_address
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Tên riêng trên hòm thư"
+  text: "Địa phương lo nhà ở cho người khuyết tật trí tuệ rời cơ sở chăm sóc tập trung. Một người chuyển vào căn hộ mới hỏi bạn liệu có thể tự chọn chữ dán trên hòm thư không."
+  when: 'year >= 1991 && year <= 1996 && age >= 20 && age <= 62 && occupation == "care_worker"'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đưa nhãn để họ tự viết"
+      outcomes:
+        - weight: 1
+          text: "Họ nắn nót viết tên mình, dặn bạn lần tới cứ bấm chuông như mọi người."
+          effects: {relations: 2}
+    - id: b
+      label: "Cùng chọn bảng tên dễ đọc"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được bảng tên đủ lớn để chính họ đọc rõ từ chân cầu thang."
+          effects: {relations: 1}
+          skills: {craft: 1}
+
+- id: hist_norway_1975_supported_bus
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, day]
+  title: "Bến về nhà mới"
+  text: "Địa phương đón người từ cơ sở chăm sóc tập trung về sống trong khu dân cư. Một người mới chuyển nhà đang tập nhớ bến xe, nhờ bạn đọc rõ tên lúc sắp tới."
+  when: 'year >= 1991 && year <= 1998 && age >= 20 && age <= 64 && occupation == "bus_driver"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc tên bến rõ hơn từ hôm ấy. Sau vài chuyến, họ đã tự bấm chuông trước cả lúc bạn nhắc."
+      effects: {relations: 2, renown: 1}
+
+- id: hist_norway_1975_tv2_schedule
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, night]
+  title: "Khoanh thêm một kênh"
+  text: "TV 2 bắt đầu phát sóng. Tờ lịch chương trình ở nhà có thêm một cột, đúng giờ bạn thường xem tiết mục cuối ngày trên đài cũ."
+  when: 'year >= 1992 && year <= 1996 && age >= 8 && age <= 17 && home_has.tv'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn khoanh cả hai, đến tối mới nhận ra chương trình mới có cả quãng nghỉ quảng cáo."
+      effects: {happiness: 2}
+
+- id: hist_norway_1975_tv2_evening_news
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, night]
+  title: "Tin tối trên hai kênh"
+  text: "Từ khi TV 2 lên sóng, bạn có thể xem tin tối ở hai khung giờ. Chiếc điều khiển nằm trên tay ghế, cạnh tờ lịch bạn vẫn đánh dấu giờ xem."
+  when: 'year >= 1992 && year <= 1998 && age >= 63 && age <= 90 && home_has.tv'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một tối về muộn, bạn bật kênh mới vừa kịp nghe bản tin mà lâu nay đành bỏ lỡ."
+      effects: {happiness: 2, knowledge: 1}
+
+- id: hist_norway_1975_registered_partners_guest
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, envelope]
+  title: "Hai chữ ký cùng hàng"
+  text: "Từ luật năm 1993, các cặp cùng giới ở Na Uy được phép đăng ký quan hệ chung sống. Hai người quen gửi thiệp mời bạn tới dự buổi lễ."
+  when: 'year >= 1993 && year <= 2000 && age >= 19 && age <= 75'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Trong lúc người chứng kiến ký tên, một người đưa tay nắm lấy mép bàn cho khỏi run. Bạn giữ tấm thiệp ngay ngắn trong túi áo trên đường về."
+      effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_1975_registered_partners_forms
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Mẫu đơn mới ở quầy"
+  text: "Hai người muốn đăng ký chung sống theo luật mới. Quầy tiếp nhận vẫn để lẫn đơn kết hôn với mẫu dành cho cặp cùng giới."
+  when: 'year >= 1993 && year <= 2000 && age >= 22 && age <= 64 && occupation in ["civil_office", "lawyer", "administrator"]'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Giải thích từng mục ngay tại bàn"
+      outcomes:
+        - weight: 1
+          text: "Hai người nộp đủ giấy tờ trong buổi sáng, khỏi phải quay về lấy lại mẫu."
+          effects: {relations: 2}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Tách hai loại mẫu ra"
+      outcomes:
+        - weight: 1
+          text: "Quầy có thêm khay riêng. Người đến sau lấy đúng mẫu ngay từ cửa."
+          effects: {renown: 2, relations: 1}
+
+- id: hist_norway_1975_father_quota
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, ledger]
+  title: "Bốn tuần của bố"
+  text: "Nơi làm việc đang xếp ca. Chế độ mới dành riêng bốn tuần nghỉ chăm trẻ cho người cha đủ điều kiện, còn người xếp lịch chưa biết bạn định nghỉ lúc nào."
+  when: 'year >= 1993 && year <= 2000 && age >= 20 && age <= 52 && sex == "male" && occupation != "" && home.partner in ["dating", "spouse"] && home.children_here == 1 && kin.eldest == 0'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi thủ tục để sắp ca"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang lịch dự kiến về nhà để hai người tính lúc đổi phiên chăm con."
+          effects: {knowledge: 1, relations: 2}
+    - id: b
+      label: "Gửi trước mấy ngày dự kiến"
+      outcomes:
+        - weight: 1
+          text: "Tổ trưởng để trống chỗ bạn đánh dấu đến khi hồ sơ được xác nhận."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_1975_father_shift
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, ledger]
+  title: "Ca của người nghỉ chăm con"
+  text: "Một người trong tổ lấy bốn tuần nghỉ dành cho cha. Bảng phân ca mới ghép bạn với một người vừa vào làm ở ca kế bên."
+  when: 'year >= 1993 && year <= 2000 && age >= 21 && age <= 62 && occupation in ["line_worker", "welder", "nurse", "bus_driver"]'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai người đổi cách ghi việc dở dang ở cuối ca. Đến tuần thứ tư, không ai còn phải đợi để hỏi lại."
+      effects: {relations: 2}
+      skills: {craft: 1}
+
+- id: hist_norway_1975_reform94_followup
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, envelope]
+  title: "Thư hẹn tư vấn"
+  text: "Theo cải cách năm 1994, người ở tuổi bạn có quyền học tiếp trung học phổ thông hoặc học nghề. Thấy bạn chưa đi học cũng chưa đi làm, phòng tư vấn của tỉnh gửi thư hẹn gặp."
+  when: 'year >= 1994 && year <= 1999 && age >= 16 && age <= 19 && !in_school && occupation == "" && !retired'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin xem các khóa còn chỗ"
+      outcomes:
+        - weight: 1
+          text: "Người tư vấn khoanh hai ngành bạn có thể nộp đơn, kèm ngày nhận đơn đợt sau."
+          effects: {knowledge: 2}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Hỏi thử về chỗ học nghề"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang về địa chỉ một cơ sở dạy nghề để hôm khác đến hỏi tận nơi."
+          effects: {knowledge: 1, renown: 1}
+
+- id: hist_norway_1975_reform94_workshop
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, day]
+  title: "Một ngày trong xưởng"
+  text: "Chương trình nghề đổi từ năm 1994, thêm chỗ thực hành ở các cơ sở nhận học viên. Cả lớp đến một xưởng để xem học việc ở đó ra sao."
+  when: 'year >= 1994 && year <= 2000 && age >= 16 && age <= 19 && in_school && facts.edu == "vocational"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người thợ chỉ cho bạn xem một món còn dở để giải thích vì sao học viên phải biết đọc bản vẽ trước khi vào xưởng."
+      effects: {knowledge: 1}
+      skills: {craft: 2}
+
+- id: hist_norway_1975_reform94_mentor
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Việc đầu của người học nghề"
+  text: "Xưởng nhận học viên theo chương trình đào tạo nghề mới. Người đến học việc đã chép kín một trang vở, hai tay vẫn sạch nguyên."
+  when: 'year >= 1995 && year <= 2000 && age >= 25 && age <= 62 && occupation in ["mechanic", "carpenter", "electrician", "welder"]'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Giao một việc nhỏ có người kèm"
+      outcomes:
+        - weight: 1
+          text: "Làm xong, học viên tự chỉ ra chỗ lệch và xin thử lại."
+          effects: {relations: 2}
+          skills: {craft: 1}
+    - id: b
+      label: "Cùng học viên đọc bản vẽ"
+      outcomes:
+        - weight: 1
+          text: "Họ dừng ngay ở ký hiệu mình chưa hiểu. Bạn lấy một món làm xong để đối chiếu."
+          effects: {knowledge: 1, relations: 1}
+
+- id: hist_norway_1975_glomma_bulletin
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, rain]
+  title: "Đường nào còn thông"
+  text: "Đài đọc tên các đoạn đường ven sông Glomma vừa đóng vì trận lũ Vesleofsen. Có chỗ nước tràn ngang đường, tàu hỏa cũng phải ngừng chạy."
+  when: 'year == 1995 && age >= 8 && age <= 84 && disaster_event == "flood_vesleofsen_1995"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe đến hết bản tin mới gấp tấm bản đồ lại. Một khúc sông quen thuộc bỗng nằm trong câu chuyện của cả nước."
+      effects: {knowledge: 2, happiness: -1}
+
+- id: hist_norway_1975_glomma_diversion
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [village, flood]
+  title: "Chuyến xe đổi đường"
+  text: "Lũ làm gián đoạn đường bộ lẫn đường sắt ở miền đông Na Uy. Trên tuyến bạn phụ trách, một tờ thông báo cũ vẫn chỉ khách tới đoạn đường đã đóng."
+  when: 'year == 1995 && age >= 21 && age <= 65 && disaster_event == "flood_vesleofsen_1995" && occupation in ["rail_worker", "bus_driver"]'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Viết lại bảng ở trạm"
+      outcomes:
+        - weight: 1
+          text: "Người đến sau đứng đúng chỗ đón chuyến thay thế, khỏi chạy giữa hai trạm dưới mưa."
+          effects: {relations: 2, renown: 1}
+    - id: b
+      label: "Đọc lại lộ trình cho từng tốp"
+      outcomes:
+        - weight: 1
+          text: "Có người nghe tới tên bến cuối mới yên tâm lên xe, biết vẫn về được dù muộn."
+          effects: {relations: 2}
+          skills: {persuasion: 1}
+
+- id: hist_norway_1975_power_bill
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, ledger]
+  title: "Tiền điện, tiền lưới"
+  text: "Hộ dân nay được quyền đổi nhà cung cấp điện. Một công ty gửi tờ rơi in giá điện thật to, còn phí truyền tải lại nép ở cột bên."
+  when: 'year >= 1995 && year <= 2000 && age >= 22 && age <= 78 && home_has.electricity && home.parents == 0'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đối chiếu với hóa đơn cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạch riêng hai khoản. Tới cuối dòng mới thấy mức chênh nhỏ hơn con số đầu tờ quảng cáo."
+          effects: {knowledge: 2}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Đem cả hai tờ hỏi ở quầy"
+      outcomes:
+        - weight: 1
+          text: "Người trực chỉ cho bạn khoản phí vẫn phải trả cho đơn vị quản lý lưới dù đổi bên bán điện."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_norway_1975_power_meter_new_year
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, ledger]
+  title: "Số điện cuối năm"
+  text: "Sở điện dặn ghi chỉ số công tơ đúng dịp cuối năm. Đang ăn dở bữa, bạn sực nhớ tờ phiếu vẫn bỏ trắng."
+  when: 'year == 2000 && age >= 20 && age <= 82 && home_has.electricity && home.parents == 0'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đối chiếu hai lượt rồi giữ một bản ghi bên hóa đơn, chờ xem kỳ tới họ tính thế nào."
+      effects: {knowledge: 2}
+
+- id: hist_norway_1975_reform97_coat_hook
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Móc áo vừa tầm"
+  text: "Na Uy cho trẻ vào lớp một từ sáu tuổi. Người nhà đưa bạn tới xem trường trước năm nhập học. Cạnh cửa lớp có cả một dãy móc vừa tầm tay."
+  when: 'year >= 1997 && year <= 2000 && age == 5 && home.parents > 0'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thử treo chiếc áo ướt lên một móc, rồi tự gỡ xuống lúc ra về."
+      effects: {happiness: 2}
+
+- id: hist_norway_1975_reform97_school_door
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, rain]
+  title: "Đợi dưới mái hiên trường"
+  text: "Từ khi Na Uy hạ tuổi vào lớp một xuống sáu, con bạn đến trường sớm hơn tuổi bạn từng đi học. Sáng đầu tiên, đứa bé cứ nắm mép tay áo bạn dưới mái hiên."
+  when: 'year >= 1997 && year <= 2000 && age >= 23 && age <= 55 && home.children_here == 1 && kin.eldest == 6'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Nán lại tới lúc cả lớp vào"
+      outcomes:
+        - weight: 1
+          text: "Thấy một đứa trẻ khác đứng đợi, con bạn buông tay để sang xếp hàng cùng."
+          effects: {relations: 2, happiness: 1}
+    - id: b
+      label: "Hẹn chỗ đón rồi chào con"
+      outcomes:
+        - weight: 1
+          text: "Lúc tan buổi, đứa bé đã đứng dưới đúng mái hiên, cầm bức vẽ muốn đem về."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_1975_reform97_play_teacher
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, desk]
+  title: "Ghế thấp quanh tấm thảm"
+  text: "Theo cải cách năm 1997, trường đón học sinh lớp một từ sáu tuổi. Phòng trước kia kê kín bàn ghế, nay có một khoảnh thảm dành cho giờ chơi."
+  when: 'year >= 1997 && year <= 2000 && age >= 22 && age <= 62 && occupation == "school_teacher"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai đứa vừa giành một chỗ ngồi trên thảm tự nghĩ ra cách đổi lượt. Cuối buổi bạn chép trò đó vào sổ để mai chơi tiếp."
+      effects: {happiness: 1}
+      skills: {craft: 2}
+
+- id: hist_norway_1975_cash_for_care
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [hearth, ledger]
+  title: "Giữ trẻ đến hết hè"
+  text: "Na Uy có khoản trợ cấp mới cho nhà có trẻ nhỏ chưa gửi nhà trẻ cả ngày. Bạn tính xin chỗ gửi nửa ngày ở cơ sở được nhà nước hỗ trợ, nhưng chưa rõ lúc đó trợ cấp còn bao nhiêu."
+  when: 'year >= 1998 && year <= 2000 && age >= 20 && age <= 51 && home.children_here == 1 && (kin.eldest == 1 || year >= 1999 && kin.eldest == 2)'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi mức trợ cấp nếu gửi nửa ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn biết khoản trợ cấp có thể giảm theo số giờ gửi. Tối đó bạn đặt hai phương án cạnh nhau để tính."
+          effects: {knowledge: 2}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Tính lại lịch chăm ở nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn dò xong khoảng thời gian có thể tự trông con, rồi ghi ngày cần thu xếp chỗ gửi tiếp theo."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_norway_1975_gardermoen_via_old_tracks
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, day]
+  title: "Tàu sân bay đi vòng"
+  text: "Sân bay Gardermoen mở cửa nhưng đường hầm Romeriksporten chưa xong. Chuyến tàu bạn đang đón phải vòng qua tuyến cũ trước khi lên sân bay."
+  when: 'year >= 1998 && year <= 1999 && age >= 11 && age <= 82 && residence == "urban"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người soát vé báo giờ đến ngay lúc tàu rời ga. Biết còn kịp, bạn thôi nhìn đồng hồ mỗi khi tàu giảm tốc."
+      effects: {knowledge: 1, happiness: 1}
+
+- id: hist_norway_1975_gardermoen_old_directions
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [western_street, day]
+  title: "Ra nhầm sân bay"
+  text: "Các chuyến bay chở khách ở Oslo chuyển từ Fornebu sang Gardermoen. Ở trạm xe, một người vẫn chìa ra tờ chỉ đường cũ, hỏi bạn còn kịp giờ lên máy bay không."
+  when: 'year == 1998 && age >= 20 && age <= 75 && residence == "urban"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ họ tới chuyến xe về ga trung tâm để đi tiếp. Họ cất tờ chỉ đường cũ, nhắc lại tên sân bay mới hai lần."
+      effects: {relations: 2}
+
+- id: hist_norway_1975_first_can_refund
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [market_stall, day]
+  title: "Tiếng lon chạy vào máy"
+  text: "Na Uy mở hệ thống thu hồi lon nước có tiền đặt cọc. Bạn mang một lon có ký hiệu hoàn cọc tới cửa hàng, chờ xem chiếc máy mới có nhận không."
+  when: 'year >= 1999 && year <= 2000 && age >= 7 && age <= 16'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Máy kéo chiếc lon vào, nhả một mẩu giấy. Bạn giữ nó phẳng trong tay tới tận quầy tính tiền."
+      effects: {happiness: 2, knowledge: 1}
+
+- id: hist_norway_1975_refund_roll
+  status: reviewed
+  brief: norway/1975-2000
+  scene: [market, ledger]
+  title: "Phiếu hoàn cọc nhàu góc"
+  text: "Cửa hàng bắt đầu nhận phiếu hoàn tiền đặt cọc lon. Một khách lục túi lấy ra mẩu phiếu mới, góc giấy đã dính nước."
+  when: 'year >= 1999 && year <= 2000 && age >= 19 && age <= 64 && occupation == "shop_assistant"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc được số tiền còn in ở mép giấy. Lượt sau, người khách đem theo chiếc hộp nhỏ để giữ phiếu khô."
+      effects: {relations: 2}
+      skills: {craft: 1}

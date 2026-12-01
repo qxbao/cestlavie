@@ -14,6 +14,7 @@ profiles:
   late_asia: {cholera: 0.2, tuberculosis: 5, infection: 20, famine: 0.2, homicide: 1, road_accident: 3, other_accident: 4, lung_cancer: 2, cancer: 7, cardiovascular: 30, liver_disease: 3, overdose: 0.1, other: 24.5}
   modern_uk: {tuberculosis: 0.1, infection: 6, homicide: 0.1, road_accident: 0.4, other_accident: 2, lung_cancer: 5.5, cancer: 20, cardiovascular: 31, liver_disease: 2, overdose: 0.4, other: 32.5}
   modern_france: {tuberculosis: 0.1, infection: 6, homicide: 0.2, road_accident: 0.6, other_accident: 3.5, lung_cancer: 5.5, cancer: 21, cardiovascular: 22, liver_disease: 1.5, overdose: 0.1, other: 39.5}
+  modern_norway: {tuberculosis: 0.05, infection: 5, homicide: 0.06, road_accident: 0.3, other_accident: 3.5, lung_cancer: 5.5, cancer: 21.5, cardiovascular: 26, liver_disease: 0.7, overdose: 0.7, other: 36.69}
   modern_usa: {tuberculosis: 0.1, infection: 6, homicide: 0.8, road_accident: 1.4, other_accident: 3, lung_cancer: 5, cancer: 17, cardiovascular: 32, liver_disease: 2, overdose: 2.7, other: 30}
   modern_russia: {tuberculosis: 1, infection: 5, homicide: 1.4, road_accident: 1.5, other_accident: 3.5, lung_cancer: 3, cancer: 11, cardiovascular: 48, liver_disease: 3, overdose: 0.6, other: 22}
   modern_china: {tuberculosis: 0.4, infection: 5, homicide: 0.2, road_accident: 2, other_accident: 3, lung_cancer: 6, cancer: 15, cardiovascular: 42, liver_disease: 2, overdose: 0.1, other: 24.3}
@@ -31,6 +32,7 @@ timelines:
   korea_south: {1850: early_asia, 1900: transition_asia, 1955: postwar_asia, 1975: late_asia, 2000: modern_korea_south}
   uk:      {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_uk}
   france:  {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_france}
+  norway:  {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_norway}
   usa:     {1850: early_usa, 1900: transition_usa, 1945: postwar_west, 1975: late_west, 2000: modern_usa}
   russia:  {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_russia}
   china:   {1850: early_asia, 1900: transition_asia, 1945: postwar_asia, 1975: late_asia, 2000: modern_china}
@@ -52,6 +54,11 @@ shocks:
     - {from: 1952, to: 1953, shares: {battle: 7, war: 11}}
   korea_north:
     - {from: 1995, to: 1998, shares: {famine: 20}}
+  norway:
+    - {from: 1853, to: 1853, shares: {cholera: 6}}
+    - {from: 1917, to: 1918, shares: {war: 1.5}}
+    - {from: 1940, to: 1940, shares: {battle: 2, war: 1}}
+    - {from: 1941, to: 1945, shares: {battle: 0.5, war: 2}}
   all:
     - {from: 1918, to: 1918, shares: {influenza: 12}}
     - {from: 1919, to: 1919, shares: {influenza: 5}}
@@ -112,6 +119,7 @@ maternal_per_100000_births:
   korea_south: {1850: 850, 1900: 700, 1950: 520, 1970: 95, 2000: 18, 2023: 8}
   uk:      {1850: 600, 1900: 450, 1950: 90, 2000: 12, 2023: 10}
   france:  {1850: 650, 1900: 450, 1950: 80, 2000: 10, 2023: 8}
+  norway:  {1850: 550, 1900: 300, 1950: 55, 2000: 7, 2023: 2}
   usa:     {1850: 750, 1900: 700, 1950: 90, 2000: 14, 2023: 20}
   russia:  {1850: 850, 1900: 750, 1950: 240, 2000: 55, 2023: 14}
   china:   {1850: 1000, 1900: 900, 1950: 750, 2000: 60, 2023: 18}

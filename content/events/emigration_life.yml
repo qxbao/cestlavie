@@ -271,6 +271,124 @@
           text: "Người đứng ra lo liệu thu khoản phí cao gấp rưỡi lời hứa. Bạn ngộ ra đồng hương cũng có người nọ người kia."
           effects: { money: -0.04, happiness: -2 }
 
+- id: abroad_first_year_norway
+  status: reviewed
+  title: "Những tháng đầu ở Na Uy"
+  text: "Tên phố trên mẩu giấy nghe khác hẳn khi người ở đây đọc lên. Mấy hôm đầu đi đâu, bạn cũng mang theo mẩu giấy ấy."
+  when: "false"
+  still: 'facts.migrated == "norway"'
+  scene: [western_street, day, rain]
+  weight: 1
+  choices:
+    - id: practise
+      label: "Tập nói tiếng Na Uy mỗi khi ra ngoài"
+      outcomes:
+        - weight: 2
+          text: "Lần này bạn tự đọc địa chỉ. Người qua đường chỉ đúng ngã rẽ, còn đọc chậm lại tên phố cho bạn nhớ."
+          skills: { scholarship: 2 }
+        - weight: 1
+          text: "Vừa nghe người ta hỏi lại, bạn đã quen tay rút mẩu giấy ra. Trên đường về, bạn thử nhẩm cách họ đọc tên phố."
+          skills: { scholarship: 1 }
+    - id: neighbours
+      label: "Làm quen với hàng xóm"
+      outcomes:
+        - weight: 2
+          text: "Nhà bên rủ bạn sang uống tách cà phê. Lúc về, bạn nhớ thêm tên hai người hay chạm mặt ngoài cửa."
+          effects: { relations: 2 }
+        - weight: 1
+          text: "Hai người chào nhau qua cửa mà chưa biết nói gì thêm. Hôm sau gặp lại, người ấy đã lên tiếng trước."
+          effects: { happiness: 1 }
+
+- id: abroad_first_year_norway_usa
+  status: reviewed
+  title: "Năm đầu ở miền Trung Tây"
+  text: "Người quen cho bạn ở nhờ tới vụ thu hoạch. Quanh bàn ăn vẫn rặt tiếng Na Uy như ở quê, nhưng ra ga hỏi việc thì chữ nào cũng lạ tai."
+  when: "false"
+  still: 'facts.migrated == "usa" && year >= 1850 && year <= 1920'
+  scene: [village, day, old]
+  weight: 1
+  choices:
+    - id: harvest
+      label: "Theo người quen đi làm thuê mùa gặt"
+      outcomes:
+        - weight: 2
+          text: "Tiền công đủ trả tiền trọ, lại dư chút đỉnh cho vụ tới. Người làm cùng còn chỉ chỗ mua đôi ủng cũ vừa chân."
+          effects: { money: 0.06, relations: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: "Vụ gặt hết sớm hơn lời hẹn. Bạn đếm số tiền còn lại rồi nhận thêm việc vá bao để đủ trả tiền trọ."
+          effects: { money: -0.02 }
+    - id: town
+      label: "Ra thị trấn tìm việc quanh năm"
+      outcomes:
+        - weight: 2
+          text: "Một người ở ga dẫn bạn đến xưởng cưa đang thiếu người. Vào ca, bạn phải học ngay mấy tiếng báo nhau lúc khiêng gỗ."
+          effects: { money: 0.04 }
+          skills: { scholarship: 2 }
+        - weight: 1
+          text: "Chỗ treo biển tuyển người đã nhận đủ thợ. Bạn quay lại ga, hỏi người giữ kho xem quanh đây còn xưởng nào không."
+          effects: { happiness: -1 }
+          skills: { scholarship: 1 }
+
+- id: abroad_first_year_kola
+  status: reviewed
+  title: "Mùa cá đầu tiên ở Kola"
+  text: "Người trong làng vừa kéo thuyền lên bãi đã ngồi vá lưới ngay, sợ gió đổi trước khi xong. Bạn đặt đồ bên cạnh rồi ngồi xuống."
+  when: "false"
+  still: 'facts.migrated == "russia" && year >= 1880 && year <= 1914'
+  scene: [village, old, fog]
+  weight: 1
+  choices:
+    - id: fish
+      label: "Đi biển chung thuyền với người trong làng"
+      outcomes:
+        - weight: 2
+          text: "Mẻ cá đầu chia ngay trên bãi. Phần của bạn đủ đem bán, còn chừa được mấy con để ướp muối."
+          effects: { money: 0.05 }
+          skills: { craft: 2 }
+        - weight: 1
+          text: "Gió đổi sớm, cả thuyền phải quay vào. Bạn giúp gỡ lưới, rồi cùng mọi người ngồi đợi chuyến sau."
+          effects: { relations: 1 }
+    - id: trade
+      label: "Hỏi chỗ nhận cá ở bến"
+      outcomes:
+        - weight: 2
+          text: "Người mua chỉ bạn cách buộc thùng sao cho dễ nhấc lên khi nước rút. Hai bên hẹn gặp lại vào tuần sau."
+          effects: { relations: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          text: "Chuyến này họ đã lấy đủ cá. Bạn chép lại giá để lần sau khỏi phải chở cả thùng ra hỏi."
+          skills: { scholarship: 1 }
+
+- id: abroad_first_year_norway_vietnam
+  status: reviewed
+  title: "Những tháng đầu ở Việt Nam"
+  text: "Bạn đã thuộc đường đến chỗ làm. Ngoài đoạn đường ấy, có lúc chỉ cần rẽ nhầm một ngõ là bạn phải hỏi lối về."
+  when: "false"
+  still: 'facts.migrated in ["vietnam_north", "vietnam_south_central"]'
+  scene: [city, day]
+  weight: 1
+  choices:
+    - id: learn
+      label: "Tập nói tiếng Việt với người cùng làm"
+      outcomes:
+        - weight: 2
+          text: "Một người cùng làm đọc cho bạn nghe mấy từ hay dùng rồi để bạn thử lại. Chiều ấy ra quán, bạn tự gọi được một món."
+          skills: { scholarship: 2 }
+          effects: { relations: 1 }
+        - weight: 1
+          text: "Bạn vừa nói xong đã phải lặp lại. Người cùng làm bèn viết sẵn mấy địa chỉ hay lui tới để lần sau bạn chỉ vào đó."
+          skills: { scholarship: 1 }
+    - id: walk
+      label: "Đi bộ quanh chỗ ở mỗi chiều"
+      outcomes:
+        - weight: 2
+          text: "Bạn tìm được quán ăn cách nhà một ngõ. Đến lần thứ ba, chủ quán đã để sẵn chiếc ghế bạn hay ngồi."
+          effects: { relations: 2 }
+        - weight: 1
+          text: "Trời đổ mưa khi bạn mới đi hết phố. Đứng nép dưới mái hiên, bạn chợt nhận ra từ đây nhìn thẳng thấy cửa nhà mình."
+          effects: { happiness: 1 }
+
 # --- Route-specific follow-ups ---------------------------------------------------------------------------------
 - id: abroad_ussr_contract_end
   status: reviewed
@@ -672,7 +790,7 @@
             - { when: 'age > 45', mult: 0.5, why: "tuổi của bạn không hợp với những chặng đường dài" }
         - weight: 2
           bad: true
-          text: "Bạn đến được nơi cần đến, nhưng chưa kịp thở đã bị bắt làm trả nợ. Khoản tiền đường dây ghi trong sổ lớn hơn nhiều so với lời hứa ban đầu."
+          text: "Bạn vừa đặt chân tới nơi đã bị bắt làm trừ nợ. Con số đường dây ghi trong sổ lớn gấp bội lời hứa ban đầu."
           effects: { money: -0.1, happiness: -4 }
           facts: { set: [smuggler_debt] }
           then: abroad_arrive
@@ -681,7 +799,7 @@
             - { when: 'wealth < 30', mult: 2.5, why: "bạn không đủ tiền trả trước nên phải vay đường dây" }
         - weight: 1.5
           bad: true
-          text: "Bạn bị chặn lại ở biên giới và bị đưa về, trắng tay và mang theo một dòng ghi trong hồ sơ."
+          text: "Bạn bị chặn lại ở biên giới rồi đưa về, tay trắng cùng một vết ghi trong hồ sơ."
           effects: { money: -0.12, happiness: -5, heat: 6 }
           facts: { set: [deported], clear: [abroad_route] }
           odds:
@@ -695,7 +813,7 @@
           odds:
             - { when: 'territory startsWith "vietnam" && year <= 1989', mult: 2, why: "những chuyến vượt biển cuối thập niên 1970 và 1980 có rất nhiều rủi ro" }
     - id: pay_manage
-      label: "Trả tiền cho đường dây, nhờ người trông coi cơ nghiệp ở lại"
+      label: "Trả tiền đường dây, thuê người trông cơ nghiệp"
       when: 'len(businesses) > 0'
       business: { manage: true }
       outcomes: *irregular_pay_outcomes
@@ -787,10 +905,10 @@
 # Marrying where one lives opens a way to papers (playtest 2026-12-01: an undocumented Life married a local and stayed
 # undocumented for thirty years).
 - id: abroad_irregular_spouse_petition
-  status: draft
+  status: reviewed
   sensitive: true
-  title: "Lá đơn bảo lãnh của người bạn đời"
-  text: "Người bạn đời của bạn hỏi sao không làm giấy tờ theo diện vợ chồng. Phải ra trình diện, khai hết những năm sống không giấy tờ, rồi chờ người ta xét."
+  title: "Đơn bảo lãnh vợ chồng"
+  text: "Bạn đời giục bạn làm giấy tờ theo diện vợ chồng. Muốn vậy phải ra trình diện, khai hết những năm sống chui, rồi chờ họ xét."
   when: 'abroad && facts.status_abroad == "irregular" && home.partner == "spouse" && age >= 18'
   scene: [desk, day]
   weight: 20
@@ -800,7 +918,7 @@
       label: "Cùng nhau nộp đơn"
       outcomes:
         - weight: 3
-          text: "Buổi phỏng vấn dài cả buổi sáng, người ta hỏi đủ chuyện từ ngày quen nhau tới màu rèm cửa. Mấy tháng sau, thư báo đến: bạn được ở lại theo diện vợ chồng."
+          text: "Buổi phỏng vấn kéo dài suốt sáng, họ hỏi từ ngày quen nhau tới màu rèm cửa. Vài tháng sau thư báo tới: bạn được ở lại theo diện vợ chồng."
           effects: { happiness: 5, money: -0.05, relations: 2 }
           facts: { set_values: { status_abroad: spouse } }
           plan: { event: abroad_residence, in_years: 3 }
@@ -809,7 +927,7 @@
             - { when: 'years_here >= 10', mult: 1.3, why: "bạn đã gắn bó với nơi này nhiều năm" }
         - weight: 1
           bad: true
-          text: "Hồ sơ bị bác vì những năm ở quá hạn. Người ta cho bạn về nước rồi nộp lại từ đầu."
+          text: "Hồ sơ bị bác vì những năm ở quá hạn. Họ buộc bạn về nước, muốn thì nộp lại từ đầu."
           effects: { happiness: -6, money: -0.05 }
           move_to: origin
           facts: { set: [deported], clear: [migrated, status_abroad] }
@@ -819,7 +937,7 @@
       label: "Chưa dám, cứ để vậy đã"
       outcomes:
         - weight: 1
-          text: "Bạn gạt chuyện ấy đi. Người bạn đời không nói gì thêm, chỉ thở dài."
+          text: "Bạn gạt đi. Người bạn đời không nói thêm lời nào, chỉ thở dài."
           effects: { happiness: -1 }
 
 - id: abroad_return_home

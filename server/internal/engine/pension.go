@@ -22,11 +22,6 @@ func (l *Life) payIn(pay float64, insured bool) {
 	l.insuredPay += pay
 }
 
-// workInsured reports whether the Life's own work this year pays social insurance where only formal work is covered.
-func (l *Life) workInsured() bool {
-	return l.office.held() || l.work.job != nil && l.work.job.Insured()
-}
-
 // pensionShare is the retired Life's yearly pension in medians of the Territory-year: the contributory pension when
 // it paid in long enough, else the social pension once of age, whichever is larger.
 func (l *Life) pensionShare(year int) float64 {

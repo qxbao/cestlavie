@@ -150,6 +150,9 @@
             - { when: 'wealth < 30 && facts.abroad_route in ["study_usa", "study_uk"]', mult: 0.5, why: "bạn chưa chứng minh được học phí và sinh hoạt phí" }
             - { when: 'facts.abroad_route == "study_russia" && territory startsWith "vietnam" && year <= 1991', mult: 2.5, why: "học bổng theo hiệp định giữa hai nhà nước" }
             - { when: 'facts.abroad_route in ["marriage_usa", "marriage_uk"] && relations >= 50', mult: 1.4, why: "hồ sơ quan hệ của bạn và người bảo lãnh thuyết phục" }
+            - { when: 'facts.abroad_route in ["norway_skilled_work", "norway_uk_skilled_work", "norway_russia_work", "norway_india_work", "norway_vietnam_work", "norway_hanoi_work", "norway_nha_trang_work"]', mult: 1.5, why: "hồ sơ đã có thư của nơi tuyển dụng" }
+            - { when: 'facts.abroad_route == "study_norway" && wealth >= 50', mult: 1.5, why: "bạn chứng minh được có đủ tiền trang trải việc học" }
+            - { when: 'facts.abroad_route == "study_norway" && wealth < 25', mult: 0.5, why: "bạn chưa chứng minh được có đủ tiền trang trải việc học" }
             - { when: 'facts.abroad_route == "reunion"', mult: 2, why: "đã có người thân bảo lãnh" }
             - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "usa" && year >= 1990 && (territory == "india" || territory == "china" || territory startsWith "vietnam")', mult: 0.6, why: "hàng chờ bảo lãnh người thân từ nước bạn rất dài" }
             - { when: 'facts.abroad_route in ["usa_eb5", "uk_investor"] && wealth >= 85', mult: 1.6, why: "khoản vốn của bạn lớn và nguồn tiền lâu năm đều có sổ sách" }
@@ -214,7 +217,7 @@
     # Leave a manager in charge of the businesses the Life runs itself, so they stay behind instead of being sold on
     # the way out (playtest 2026-12-01: an emigrant's print shop was sold with no say).
     - id: apply_manage
-      label: "Nộp hồ sơ, và thuê người trông coi cơ nghiệp ở lại"
+      label: "Nộp hồ sơ, thuê người trông cơ nghiệp"
       when: 'len(businesses) > 0'
       business: { manage: true }
       outcomes: *visa_apply_outcomes
@@ -691,6 +694,141 @@
       plan: { event: abroad_naturalisation, in_years: 5 }
       odds:
         - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "france"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở Pháp" }
+    - weight: 1
+      text: "Bạn đổi tàu để vào sâu trong đất liền. Đến ga cuối, một người nói tiếng Na Uy giơ tấm bìa có ghi tên bạn."
+      effects: { money: -0.24, health: -1 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_norway_usa
+      odds:
+        - { when: 'facts.abroad_route == "norway_american_crossing"', mult: 1000000, why: "bạn đi theo làn sóng người Na Uy sang Mỹ" }
+    - weight: 1
+      text: "Bạn xuống thuyền ở một làng chài ven biển Kola. Người đi trước chỉ cho bạn chỗ phơi lưới và một góc nhà có thể ngủ nhờ."
+      effects: { money: -0.12, relations: -1 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_kola
+      odds:
+        - { when: 'facts.abroad_route == "norway_kola_settlement"', mult: 1000000, why: "bạn sang bờ biển Kola theo người cùng nghề" }
+    - weight: 1
+      text: "Tàu cập bến Tromsø. Bạn cất túi đồ dưới chân ghế rồi ngồi đợi người trên bờ gọi đến lượt mình."
+      effects: { money: -0.05, health: -1 }
+      move_to: norway
+      facts: { set_values: { migrated: norway, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_norway
+      odds:
+        - { when: 'facts.abroad_route == "white_sea_refugee_norway"', mult: 1000000, why: "bạn đi theo chuyến tàu lánh nạn từ vùng Biển Trắng" }
+    - weight: 1
+      text: "Bạn đến Na Uy cùng đợt với vài người đã gặp lúc chờ xét hồ sơ. Người đón đoàn trao cho bạn một tờ giấy ghi địa chỉ nơi ở và giờ hẹn sáng hôm sau."
+      effects: { money: -0.05, happiness: 2 }
+      move_to: norway
+      facts: { set_values: { migrated: norway, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_norway
+      odds:
+        - { when: 'facts.abroad_route == "vietnam_refugee_norway"', mult: 1000000, why: "bạn được nhận định cư theo diện tị nạn" }
+    - weight: 1
+      text: "Bạn đến chỗ ở tạm, để va li gần cửa rồi đi dò đường đến nơi làm. Sáng mai bạn phải có mặt sớm."
+      effects: { money: -0.12 }
+      move_to: norway
+      facts: { set_values: { migrated: norway, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_norway
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "norway_eea_work"', mult: 1000000, why: "bạn được sang Na Uy làm việc theo quy định đi lại tự do" }
+    - weight: 1
+      text: "Bạn xuống tàu ở ga gần chỗ làm, cầm theo địa chỉ phòng trọ đã hẹn xem. Chủ nhà dặn nếu đến muộn thì gọi cửa bên hông."
+      effects: { money: -0.12 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_uk
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "norway_uk_eea_work"', mult: 1000000, why: "bạn được sang Anh làm việc theo quy định đi lại tự do" }
+    - weight: 1
+      text: "Đến Pháp, bạn tìm đúng số nhà ghi trong hợp đồng. Người ở quầy lễ tân đọc tên bạn rồi đưa chìa khóa chỗ ở tạm."
+      effects: { money: -0.12 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_france
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "norway_france_eea_work"', mult: 1000000, why: "bạn được sang Pháp làm việc theo quy định đi lại tự do" }
+    - weight: 1
+      text: "Người của nơi tuyển dụng đón bạn rồi đưa đến chỗ ở tạm. Trên đường đi, hai người hẹn giờ gặp ở chỗ làm sáng hôm sau."
+      effects: { money: -0.14, relations: -1 }
+      move_to: norway
+      facts: { set_values: { migrated: norway, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_norway
+      plan: { event: abroad_residence, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "norway_skilled_work"', mult: 1000000, why: "bạn có giấy phép làm việc ở Na Uy" }
+    - weight: 1
+      text: "Bạn tìm tới nhà ở sinh viên theo sơ đồ trường gửi. Trong túi áo là tờ giấy ghi giờ nhận chìa khóa và buổi gặp lớp đầu tiên."
+      effects: { money: -0.15 }
+      move_to: norway
+      facts: { set: [studied_abroad], set_values: { migrated: norway, status_abroad: student }, clear: [abroad_route] }
+      then: abroad_first_year_norway
+      plan: { event: abroad_study_end, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "study_norway"', mult: 1000000, why: "bạn được cấp giấy phép du học ở Na Uy" }
+    - weight: 1
+      text: "Bạn đến Anh với bản hợp đồng để ngay trong túi xách. Trước ngày nhận việc, nơi tuyển dụng hẹn gặp để đối chiếu giấy tờ."
+      effects: { money: -0.15, relations: -1 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_uk
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "norway_uk_skilled_work"', mult: 1000000, why: "nơi tuyển dụng bảo lãnh cho bạn sang Anh làm việc" }
+    - weight: 1
+      text: "Bạn đến Nga khi nơi tuyển dụng vừa giao ca. Một người cùng tổ đón bạn, tiện đường đưa đến chỗ ở và chỉ nơi mua đồ ăn."
+      effects: { money: -0.14, relations: -1 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_russia
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "norway_russia_work"', mult: 1000000, why: "bạn sang Nga làm việc theo hợp đồng" }
+    - weight: 1
+      text: "Đến Ấn Độ, bạn cất thư bổ nhiệm vào ngăn trong cùng của va li. Người đón bạn nhắc sáng hôm sau mang thư theo để nhận việc."
+      effects: { money: -0.15, relations: -1 }
+      move_to: india
+      facts: { set_values: { migrated: india, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_india
+      odds:
+        - { when: 'facts.abroad_route == "norway_india_work"', mult: 1000000, why: "bạn sang Ấn Độ làm việc theo hợp đồng" }
+    - weight: 1
+      text: "Người của nơi tuyển dụng đón bạn ở miền Nam Việt Nam. Trên đường về chỗ ở, họ nhắc bạn cất kỹ giấy phép để hôm sau mang đến nơi làm."
+      effects: { money: -0.12, relations: -1 }
+      move_to: vietnam_south
+      facts: { set_values: { migrated: vietnam_south, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_vietnam
+      odds:
+        - { when: 'facts.abroad_route == "norway_vietnam_work"', mult: 1000000, why: "bạn sang Việt Nam làm việc theo hợp đồng" }
+    - weight: 1
+      text: "Đến Hà Nội, bạn ghé văn phòng để nhận chìa khóa rồi đi bộ thử từ chỗ ở đến nơi làm. Đến ngã tư, bạn phải dừng lại nhìn người đi trước mới dám sang đường."
+      effects: { money: -0.12, relations: -1 }
+      move_to: vietnam_north
+      facts: { set_values: { migrated: vietnam_north, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_norway_vietnam
+      odds:
+        - { when: 'facts.abroad_route == "norway_hanoi_work"', mult: 1000000, why: "bạn sang Hà Nội làm việc theo hợp đồng" }
+    - weight: 1
+      text: "Người của trường đón bạn ở Nha Trang, đưa đến xem phòng làm việc rồi hỏi hôm sau bạn có muốn ra chỗ nuôi cá cùng nhóm không."
+      effects: { money: -0.12, relations: -1 }
+      move_to: vietnam_south_central
+      facts: { set_values: { migrated: vietnam_south_central, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_norway_vietnam
+      odds:
+        - { when: 'facts.abroad_route == "norway_nha_trang_work"', mult: 1000000, why: "bạn sang Nha Trang làm việc theo lời mời của trường" }
+    - weight: 1
+      text: "Người thân đón bạn ở ga. Về tới nhà, họ mở ngăn tủ đã để trống, bảo bạn cứ xếp đồ vào rồi hẵng xuống ăn cơm."
+      effects: { money: -0.12, relations: 3 }
+      move_to: norway
+      facts: { set_values: { migrated: norway, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_norway
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "norway"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở Na Uy" }
     - weight: 1
       text: "Qua bao nhiêu đoạn đường và bao nhiêu lần đổi tay người dẫn, bạn cũng đặt chân lên đất Mỹ. Bạn không có giấy tờ, chỉ có tên và địa chỉ của một người quen."
       effects: { money: -0.05, health: -3 }

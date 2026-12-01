@@ -4,6 +4,7 @@ package rpc_test
 
 import (
 	"context"
+	"os"
 	"slices"
 	"testing"
 
@@ -11,6 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"google.golang.org/protobuf/proto"
 
+	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
 )
 
@@ -19,7 +21,16 @@ import (
 // Imprint the book did not hold yet carries its notice once (ADR 0030).
 func TestImprintBookAndStartingImprint(t *testing.T) {
 	ctx := context.Background()
-	client, setToken, stop := startServer(t)
+	bundle, err := content.Load(os.DirFS("../../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	const territory, born = "uk", 2000
+	// Keep the first Advance in the Life so the only notice is for the starting Imprint.
+	for year := born; year <= bundle.World.To; year++ {
+		bundle.World.Territory(territory).At(year).Mortality = content.NewMortality(0, 0, 0)
+	}
+	client, setToken, stop := startServerWithContent(t, bundle)
 	defer stop()
 	guest, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
 	if err != nil {
@@ -56,7 +67,9 @@ func TestImprintBookAndStartingImprint(t *testing.T) {
 	if e := entry("oath"); !e.Met || e.Text == "" || len(e.Effects) == 0 {
 		t.Fatalf("a met Imprint shows its text and effects: %+v", e)
 	}
-	started, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{Imprint: "oath"}))
+	started, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{
+		Imprint: "oath", BirthYear: born, Territory: territory,
+	}))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -143,8 +143,13 @@ func (f Figure) parentAt(year int) BirthParent {
 }
 
 // westernMarriage says whether a wife takes her husband's surname: the Western custom in the UK, the USA and France
-// (less often after 1970), and the law in Japan from the Meiji Civil Code of 1898 (one surname per household).
+// (less often after 1970), the law in Norway from the Names Act of 1923 (a free choice again after 1979), and the law
+// in Japan from the Meiji Civil Code of 1898 (one surname per household).
 func westernMarriage(territory string, year int, seed uint64) bool {
+	// The 1923 Names Act standardized the spouse's surname. The 1979 reform made the choice symmetric.
+	if territory == "norway" {
+		return year >= 1923 && (year < 1979 || newRand(seed).IntN(4) != 0)
+	}
 	if territory == "japan" {
 		return year >= 1898
 	}
