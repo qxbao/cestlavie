@@ -27,7 +27,11 @@ func takeProofOccupation(l *engine.Life, job string, year int) bool {
 	return board && l.Status() != engine.Deciding
 }
 
-// SampleJobOffers counts the offers shown to a seeded cohort reaching working age in year.
+// sampleWindow is how many years after the sampled year a first job board still counts.
+const sampleWindow = 2
+
+// SampleJobOffers counts the offers of the first job board each Life of a seeded cohort reaching working age in year
+// is shown, from that year to sampleWindow years later.
 func SampleJobOffers(c *content.Bundle, territory string, year, lives int) (map[string]int, error) {
 	counts := map[string]int{}
 	for i := range lives {
@@ -36,12 +40,18 @@ func SampleJobOffers(c *content.Bundle, territory string, year, lives int) (map[
 			return nil, err
 		}
 	life:
-		for l.Year() <= year && l.Status() != engine.Dead {
+		// The first board from that year on, within sampleWindow years: at 18 many Lives spend the exact year on a
+		// school entrance or a planned card, which come before an unsolicited job board (2026-12-01), and a sample
+		// of that one year alone fell under the size the mix needs.
+		for l.Year() <= year+sampleWindow && l.Status() != engine.Dead {
 			for _, y := range l.Advance() {
-				if y.Year == year {
+				if y.Year >= year && len(y.Work.Offers) > 0 {
 					for _, offer := range y.Work.Offers {
 						counts[offer.Sector]++
 					}
+					break life
+				}
+				if y.Year > year+sampleWindow {
 					break life
 				}
 			}
