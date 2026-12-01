@@ -57,7 +57,7 @@ roles:
         ranks: [listener]
         steps:
           - id: crying_soul
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, altar]
             title: Linh hồn còn khóc
@@ -66,7 +66,7 @@ roles:
               - { id: "sit", label: "Ngồi xuống bên cạnh, nghe người ấy kể", text: "Bạn ngồi nghe đến khi người ấy nín khóc. Không lời khuyên nào, chỉ có một người chịu nghe.", effects: { merit: 2 }, next: "look_down" }
               - { id: "chant", label: "Tụng một thời kinh cho người ấy", text: "Tiếng kinh của bạn hòa vào tiếng gió. Người ấy dần lặng đi, mắt nhìn ra mặt hồ.", effects: { merit: 1, essence: 1 }, next: "look_down" }
           - id: look_down
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, village]
             title: Nhìn xuống dương gian
@@ -74,7 +74,7 @@ roles:
             crossing: pure_land_child
             next: tell_back
           - id: tell_back
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, altar]
             title: Mang tin về
@@ -87,7 +87,7 @@ roles:
         ranks: [guide]
         steps:
           - id: fog_path
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night]
             title: Lối mù sương
@@ -96,29 +96,29 @@ roles:
               - { id: "lead", label: "Cầm đèn dẫn họ vào", text: "Bạn đi trước, ngọn đèn nhỏ rọi từng bước. Đến bờ hồ, họ quay lại tìm bạn thì bạn đã đi đón người khác.", effects: { merit: 3, essence: -1 }, next: "bridge" }
               - { id: "show", label: "Chỉ đường rồi để họ tự đi", text: "Bạn chỉ về phía ánh sáng vàng. Họ tự bước, chậm mà chắc.", effects: { merit: 1, essence: 1 }, next: "bridge" }
           - id: bridge
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, altar]
             title: Người không chịu qua cầu
-            text: Một linh hồn già dừng lại ở đầu cầu, nói mình tội lỗi đầy mình, không xứng bước vào chốn này.
+            text: Một linh hồn dừng lại ở đầu cầu, bảo thân mang đầy tội lỗi, không xứng bước vào chốn này.
             choices:
               - { id: "invite", label: "Nắm tay đưa người ấy qua cầu", text: "Bàn tay người ấy run lên rồi siết chặt tay bạn. Hai người cùng bước qua, chậm rãi từng bước.", effects: { merit: 3 } }
-              - { id: "wait", label: "Ngồi lại chờ đến khi người ấy tự muốn đi", text: "Bạn ngồi bên người ấy ba ngày. Đến ngày thứ tư, người ấy tự đứng dậy bước qua cầu.", effects: { merit: 2, essence: 1 } }
+              - { id: "wait", label: "Ngồi đợi người ấy tự bước đi", text: "Bạn ngồi bên người ấy ba ngày. Đến ngày thứ tư, người ấy tự đứng dậy bước qua cầu.", effects: { merit: 2, essence: 1 } }
       - id: hungry_cry
         name: Tiếng than từ cõi đói
         ranks: [first_vow]
         steps:
           - id: hear
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night]
             title: Tiếng than vọng lên
             text: Từ rất xa bên dưới, bạn nghe tiếng than của những cô hồn đói khát. Lời nguyện của bạn không cho phép bạn làm ngơ.
             choices:
               - { id: "descend", label: "Xuống cõi ngạ quỷ một chuyến", text: "Bạn rời hồ sen, đi xuống nơi tối tăm. Mùi khói và cát nóng xộc lên, nhưng bạn vẫn bước tiếp.", effects: { essence: -2, merit: 1 }, next: "feed" }
-              - { id: "pray", label: "Hồi hướng công đức từ xa", text: "Bạn chắp tay hồi hướng phần công đức của mình. Tiếng than dưới kia dịu đi một chút.", effects: { merit: 2 }, next: "feed" }
+              - { id: "pray", label: "Hồi hướng công đức từ xa", text: "Bạn chắp tay hồi hướng phần công đức. Tiếng than dưới kia dịu đi một chút.", effects: { merit: 2 }, next: "feed" }
           - id: feed
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, altar]
             title: Bát cháo cho cô hồn
@@ -131,7 +131,7 @@ roles:
         ranks: [dharma_guard]
         steps:
           - id: hell_gate
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [fire, night]
             title: Trước cửa địa ngục
@@ -140,7 +140,7 @@ roles:
               - { id: "enter", label: "Xin vào thắp một ngọn đèn", text: "Quỷ sai ngần ngừ rồi mở cửa. Ngọn đèn của bạn soi lên những gương mặt đã quên mất ánh sáng là gì.", effects: { merit: 3, essence: -2 }, next: "return_world" }
               - { id: "petition", label: "Tâu lên Diêm Vương xin giảm án cho người hối cải", text: "Diêm Vương nghe bạn nói hết, rồi gật đầu cho xét lại vài bản án.", effects: { merit: 2 }, next: "return_world" }
           - id: return_world
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, altar]
             title: Về lại dương gian
@@ -148,7 +148,7 @@ roles:
             crossing: pure_land_vigil
     crossings:
       - id: pure_land_child
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, village]
         title: Đứa trẻ dưới dương gian
@@ -160,7 +160,7 @@ roles:
           - { id: "warm", label: "Gửi một hơi ấm xuống bên đứa trẻ", text: "Đứa trẻ bỗng thôi run, ngả đầu vào cánh cửa mà ngủ thiếp đi.", effects: { merit: 2 } }
           - { id: "neighbor", label: "Nhắc một người hàng xóm ghé qua", text: "Ít phút sau, bà hàng xóm gõ cửa, tay bưng nồi cháo nóng.", effects: { merit: 3, essence: -1 } }
       - id: pure_land_vigil
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, altar]
         title: Đêm canh bên giường bệnh

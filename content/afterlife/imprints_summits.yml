@@ -25,7 +25,7 @@ imprints:
         hint: Những người từng bị bạn cai trị đã xuống đây trước, và họ vẫn nhớ bạn.
         steps:
           - id: petitioners
-            status: draft
+            status: reviewed
             scene: [night, throne]
             title: Hàng người chờ yết kiến
             text: Trong một đại sảnh mờ khói, hàng trăm bóng người đứng xếp hàng, mắt cứ dõi về phía bạn. Họ không còn gọi bạn là bệ hạ hay đại nhân, chỉ gọi bằng cái tên xưa.
@@ -33,7 +33,7 @@ imprints:
               - { id: "listen", label: "Cho từng người trình bày", text: "Bạn ngồi xuống bậc thềm, nghe từng người kể. Có người xin một lời công bằng, có người chỉ muốn được thấy bạn nhận ra họ.", next: "verdict" }
               - { id: "command", label: "Ra lệnh cho họ quỳ xuống", text: "Bạn cất giọng như ngày xưa. Cả sảnh đồng loạt quỳ, nhưng không ai ngẩng lên nhìn bạn.", effects: { karma: 1, sin: 1, papa: 1, stain: 1 }, next: "verdict" }
           - id: verdict
-            status: draft
+            status: reviewed
             scene: [night, throne]
             title: Lời cần nói ra
             text: Một cụ già bước lên, bàn tay run run chìa ra tờ đơn đã nhàu nát. Bà bảo đó là chuyện của cả xóm, từ đời bạn còn nắm quyền.
@@ -41,7 +41,7 @@ imprints:
               - { id: "atone", label: "Nhận lỗi và hứa sửa", text: "Bạn nhận tờ đơn bằng hai tay, nói rõ việc nào bạn đã làm sai. Trong sảnh có tiếng thở dài, nhẹ như vừa được cởi một sợi dây.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 1 }, next: "after" }
               - { id: "refuse", label: "Gạt đơn sang một bên", text: "Bạn bảo chuyện đã cũ, đừng nhắc lại. Cụ già lặng lẽ lui xuống, tờ đơn vẫn nằm trên tay bạn.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
           - id: after
-            status: draft
+            status: reviewed
             scene: [night, hearth]
             title: Khi sảnh vắng người
             text: Đám đông tan dần như khói. Chỉ còn lại cụ già đứng ở cửa, nhìn bạn một lúc lâu rồi gật đầu rất khẽ.
@@ -111,16 +111,16 @@ imprints:
         hint: Những người bị thanh trừng trong đêm đảo chính vẫn đứng đợi một lời giải thích.
         steps:
           - id: purged_ones
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, rifle]
             title: Những người bị gạt đi
             text: Một dãy bóng người lặng lẽ đứng dọc hành lang tối, ai cũng mặc bộ đồ họ mặc trong đêm ấy. Họ không giận dữ, chỉ chờ bạn nói điều gì đó.
             choices:
               - { id: "face", label: "Bước tới đối diện họ", text: "Bạn đi giữa hai hàng người, không tránh ánh mắt nào. Chẳng ai nói gì, nhưng bạn nghe rõ nhịp tim mình.", next: "answer" }
-              - { id: "justify", label: "Nói rằng đó là việc bất đắc dĩ", text: "Bạn giải thích về đất nước, về trật tự, về những điều khi ấy bạn tin là đúng. Hành lang vẫn im lặng.", effects: { karma: 1, sin: 1, papa: 1, stain: 1 }, next: "answer" }
+              - { id: "justify", label: "Nói đó là việc bất đắc dĩ", text: "Bạn giải thích về đất nước, về trật tự, về những điều khi ấy bạn tin là đúng. Hành lang vẫn im lặng.", effects: { karma: 1, sin: 1, papa: 1, stain: 1 }, next: "answer" }
           - id: answer
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, throne]
             title: Câu hỏi không lời
@@ -129,7 +129,7 @@ imprints:
               - { id: "name", label: "Gọi đúng tên anh ta", text: "Bạn gọi tên anh, rồi gọi tiếp những người đứng cạnh. Mỗi cái tên bạn nói ra, một bóng người lại lặng lẽ cúi đầu.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 1 }, next: "close" }
               - { id: "silent", label: "Im lặng, không đáp", text: "Bạn không nhớ nổi, hoặc không dám nhớ. Người trẻ nhìn bạn một lúc rồi quay mặt đi.", effects: { karma: 2, sin: 2, papa: 2, stain: 2 } }
           - id: close
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, altar]
             title: Nén hương cho người đã khuất
@@ -211,7 +211,7 @@ imprints:
         hint: Người của xứ sở bạn từng cứu đang thắp đèn gọi tên bạn.
         steps:
           - id: lamps
-            status: draft
+            status: reviewed
             scene: [night, altar]
             title: Muôn ngọn đèn
             text: Giữa bóng tối âm phủ bỗng sáng lên hàng ngàn ngọn đèn nhỏ, mỗi ngọn là một người ở dương gian đang nhớ tới bạn. Quyển sổ công đức tự mở ra trước mặt bạn.
@@ -219,7 +219,7 @@ imprints:
               - { id: "read", label: "Đọc những dòng ghi trong sổ", text: "Mỗi dòng là một cái tên, một mái nhà còn nguyên nhờ bạn. Bạn đọc rất chậm, như sợ làm tắt ngọn đèn nào.", next: "share" }
               - { id: "close", label: "Gập sổ lại, không dám nhận", text: "Bạn gập quyển sổ, bảo mình chỉ làm việc nên làm. Các ngọn đèn vẫn sáng, không hề lung lay.", effects: { memory: 1 }, next: "share" }
           - id: share
-            status: draft
+            status: reviewed
             scene: [night, hearth]
             title: Những người không ai nhớ
             text: Ở rìa ánh sáng có những bóng người mờ nhạt, không ngọn đèn nào dành cho họ. Quyển sổ nói bạn có thể chia một phần công đức cho họ, nhưng phần của bạn sẽ vơi đi.
@@ -227,12 +227,12 @@ imprints:
               - { id: "give", label: "Chia công đức cho họ", text: "Bạn đặt tay lên trang sổ và để ánh sáng lan ra. Những bóng người mờ dần hiện rõ, có người khẽ mỉm cười.", effects: { merit: 3, grace: 3, punya: 3, mitzvah: 3, memory: 1 }, next: "lampkeeper" }
               - { id: "keep", label: "Giữ lại cho mình", text: "Bạn nghĩ công đức này là do mình làm ra. Những bóng người ở rìa ánh sáng lặng lẽ lùi vào tối.", effects: { karma: 1, sin: 1, papa: 1, stain: 1 }, next: "lampkeeper" }
           - id: lampkeeper
-            status: draft
+            status: reviewed
             scene: [night, altar]
             title: Người giữ đèn
-            text: Một đứa trẻ cầm ngọn đèn đến gần, bảo rằng ông bà nó kể lại chuyện của bạn mỗi mùa lễ. Nó hỏi bạn có muốn gửi lời nhắn về không.
+            text: Một đứa trẻ cầm ngọn đèn bước lại gần, kể ông bà nó năm nào cũng nhắc chuyện bạn mỗi mùa lễ. Nó hỏi bạn có muốn nhắn gì về không.
             choices:
-              - { id: "message", label: "Nhắn một lời chúc bình an", text: "Bạn nhờ đứa trẻ nhắn rằng hãy sống thật hiền và đừng đợi ai cảm ơn. Ngọn đèn trong tay nó sáng thêm một chút.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 1 } }
+              - { id: "message", label: "Nhắn một lời chúc bình an", text: "Bạn nhờ đứa trẻ nhắn về: hãy sống thật hiền, đừng đợi ai trả ơn. Ngọn đèn trong tay nó sáng thêm một chút.", effects: { merit: 2, grace: 2, punya: 2, mitzvah: 2, memory: 1 } }
               - { id: "memory", label: "Xin giữ ngọn đèn ấy làm kỷ niệm", text: "Đứa trẻ trao đèn cho bạn. Hơi ấm nhỏ ấy ở lại trong tay bạn rất lâu.", effects: { memory: 3 } }
     lives: 2
     start: { renown: 10, happiness: 10 }
