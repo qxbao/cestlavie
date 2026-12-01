@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Fictional lives around changes documented in the Norway period brief.
+
+- id: hist_norway_1900_first_vote
+  status: checked
+  brief: norway/1900-1945
+  scene: [desk, day]
+  title: "Lần đầu có tên trong danh sách"
+  text: "Sau khi quyền bầu cử được mở rộng năm 1913, bạn dò danh sách và tìm được tên mình. Người bên cạnh vẫn đang dò mãi ở cột chữ cái khác."
+  when: "((year in [1915, 1918] && age >= 25) || (year == 1921 && age >= 23)) && origin == \"norway\" && years_here >= 5 && sex == \"female\""
+  weight: 4
+  once: true
+  choices:
+    - id: guide
+      label: "Chỉ chỗ để người bên cạnh tự dò"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi cùng họ đến đầu hàng. Tới cửa phòng, hai người mới tách ra bỏ phiếu."
+          effects: { relations: 2 }
+    - id: read
+      label: "Đọc lại tờ giới thiệu ứng viên"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng bên cửa sổ đọc cho hết trang cuối rồi mới đi lấy phiếu."
+          effects: { knowledge: 2 }
+
+- id: hist_norway_1900_vote_brochures
+  status: checked
+  brief: norway/1900-1945
+  scene: [desk, day]
+  title: "Đọc tờ vận động ở nhà"
+  text: "Ở nhà có hai tờ vận động bầu cử do hai người khác nhau mang tới. Cả hai đều mời phụ nữ trong khu phố tới dự buổi tranh luận."
+  when: "year in [1915, 1918, 1921, 1924, 1927] && age >= 15 && age <= 22"
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc kỹ đoạn nói về trường học. Đến bữa tối, bạn hỏi những người đã đi bỏ phiếu họ có nhớ đoạn ấy không."
+      effects: { knowledge: 1 }
+
+- id: hist_norway_1900_oslo_address
+  status: checked
+  brief: norway/1900-1945
+  scene: [envelope, day]
+  title: "Tên thành phố trên bao thư"
+  text: "Từ đầu năm 1925, thủ đô đổi tên từ Kristiania thành Oslo. Bạn đã quen viết địa chỉ cũ đến mức nét bút vừa chạm giấy đã chạy hết chữ đầu."
+  when: "year >= 1925 && year <= 1927 && age >= 10"
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gạch một nét rồi viết Oslo ở dưới. Hai tên chen nhau trên cùng một bao thư."
+      effects: { knowledge: 1 }
+
+- id: hist_norway_1900_oslo_shop_sign
+  status: checked
+  brief: norway/1900-1945
+  scene: [western_street, day]
+  title: "Bảng hiệu mang tên mới"
+  text: "Một cửa hiệu ở thủ đô tháo tấm bảng còn viết Kristiania. Người qua đường dừng lại đoán xem chủ hiệu sẽ giữ tấm cũ ở đâu."
+  when: "year >= 1925 && year <= 1928 && age >= 20 && residence == \"urban\""
+  weight: 4
+  once: true
+  choices:
+    - id: save
+      label: "Đề nghị giữ tấm bảng cũ"
+      outcomes:
+        - weight: 1
+          text: "Chủ hiệu đặt tấm gỗ ở gian sau để ai muốn vẫn có thể vào xem."
+          effects: { relations: 1 }
+    - id: write
+      label: "Viết thư báo địa chỉ mới"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi rằng cửa hiệu vẫn ở chỗ cũ. Lần gửi thư sau, người nhà đã biết viết Oslo."
+          effects: { knowledge: 1, relations: 1 }
+
+- id: hist_norway_1900_agreement_questions
+  status: checked
+  brief: norway/1900-1945
+  scene: [desk, day]
+  title: "Tờ thỏa ước dán ở xưởng"
+  text: "Bản thỏa ước năm 1935 giữa công đoàn và giới chủ được đem ra nói trong giờ nghỉ. Có người muốn biết từ nay ai sẽ thay mặt thợ khi hai bên bất đồng."
+  when: "year >= 1935 && year <= 1939 && age >= 18 && occupation in [\"line_worker\", \"mechanic\", \"welder\", \"mill_worker\", \"loom_worker\", \"carpenter\"] && !retired"
+  weight: 4
+  once: true
+  choices:
+    - id: ask
+      label: "Hỏi cách chọn người đại diện"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe giải thích xong rồi chép lại ngày họp để nhắc những người cùng ca."
+          effects: { knowledge: 1, relations: 1 }
+    - id: listen
+      label: "Ngồi nghe thợ ca khác hỏi"
+      outcomes:
+        - weight: 1
+          text: "Bạn biết ca bên kia cũng vướng một chuyện giống ca mình. Hai nhóm hẹn nói chung trong buổi họp tới."
+          effects: { relations: 2 }
+
+- id: hist_norway_1900_agreement_note
+  status: checked
+  brief: norway/1900-1945
+  scene: [desk, day]
+  title: "Tên người đại diện trên bảng"
+  text: "Tên người được bầu làm đại diện công đoàn vừa được dán lên bảng. Có mấy người đứng lại đọc cho đến khi chuông vào ca reo."
+  when: "year >= 1935 && year <= 1939 && age >= 18 && occupation in [\"line_worker\", \"mechanic\", \"welder\", \"mill_worker\", \"loom_worker\", \"carpenter\"] && !retired"
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ghi tên người đại diện vào mặt sau tờ lịch. Nếu gặp chuyện ở chỗ làm, bạn đã biết tìm ai."
+      effects: { knowledge: 1 }
+
+- id: hist_norway_1900_public_hygiene
+  status: checked
+  brief: norway/1900-1945
+  scene: [desk, day]
+  title: "Tờ hướng dẫn bên phòng đợi"
+  text: "Tờ hướng dẫn treo trong phòng đợi nói về chỗ ở thoáng khí. Hình vẽ có một căn phòng nhỏ với cửa sổ mở hé, giống phòng nhiều nhà trong phố."
+  when: "year >= 1915 && year <= 1939 && age >= 15 && residence == \"urban\""
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc xong mới để ý bệ cửa sổ nhà mình thường bị đồ đạc chắn kín."
+      effects: { knowledge: 1 }
+
+- id: hist_norway_1900_winter_air
+  status: checked
+  brief: norway/1900-1945
+  scene: [winter, hearth]
+  title: "Mở cửa sổ giữa mùa lạnh"
+  text: "Buổi nói chuyện về sức khỏe ở khu phố khuyên các nhà để phòng được thoáng. Về tới nhà, bạn thấy khe cửa sổ đã được chèn kín vì gió rét."
+  when: "year >= 1915 && year <= 1939 && age >= 20 && residence == \"urban\""
+  weight: 4
+  once: true
+  choices:
+    - id: air
+      label: "Mở hé cửa vào lúc có nắng"
+      outcomes:
+        - weight: 1
+          text: "Bạn dọn chỗ sát cửa rồi chọn lúc ấm nhất trong ngày. Phòng bớt ngột ngạt mà cả nhà vẫn chịu được rét."
+          effects: { health: 1 }
+    - id: discuss
+      label: "Hỏi người nhà xem giờ nào tiện"
+      outcomes:
+        - weight: 1
+          text: "Mọi người thống nhất mở cửa trước bữa trưa. Người về sớm hôm nào sẽ nhớ đóng lại."
+          effects: { relations: 2 }
+
+- id: hist_norway_1900_passport_notice
+  status: checked
+  brief: norway/1900-1945
+  scene: [nordic_harbor, day]
+  title: "Cần giấy khi qua biên giới"
+  text: "Khách từ nước ngoài cập bến phải trình hộ chiếu theo quy định mới. Một hành khách lớn tuổi ôm túi giấy tờ nhìn quanh tìm hàng chờ."
+  when: "year >= 1917 && year <= 1922 && age >= 15 && residence == \"urban\""
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ cho họ chỗ nhân viên đang gọi khách vào trình giấy. Người ấy mở túi lấy sẵn hộ chiếu."
+      effects: { knowledge: 1, relations: 1 }
+
+- id: hist_norway_1900_passport_return
+  status: checked
+  brief: norway/1900-1945
+  scene: [envelope, day]
+  title: "Chuyến thăm phải đợi giấy"
+  text: "Một người bạn ở bên kia biên giới phải hoãn chuyến sang Na Uy vì chưa có hộ chiếu. Trong thư, họ nhờ bạn báo cho người nhà đang đợi ở bến."
+  when: "year >= 1917 && year <= 1922 && age >= 18"
+  weight: 4
+  once: true
+  choices:
+    - id: deliver
+      label: "Đến tận nhà báo lại"
+      outcomes:
+        - weight: 1
+          text: "Người nhà thôi chờ ở bến. Bạn ở lại một lát để nghe họ tính ngày đi mới."
+          effects: { relations: 2 }
+    - id: write
+      label: "Viết lại giờ hẹn rồi gửi đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi rõ ngày cũ đã bỏ. Tờ giấy đến nơi trước khi cả nhà lên đường ra bến."
+          effects: { relations: 1 }
+
+- id: hist_norway_1900_city_housing
+  status: checked
+  brief: norway/1900-1945
+  scene: [western_street, day]
+  title: "Lời nhắn trên cửa phòng trọ"
+  text: "Giữa lúc thủ đô thiếu nhà, chủ trọ báo một phòng vừa có người dọn đi. Cùng lúc với bạn, hai người khác đã tới xem phòng."
+  when: "year >= 1916 && year <= 1920 && age >= 24 && residence == \"urban\" && home.parents == 0"
+  weight: 4
+  once: true
+  choices:
+    - id: look
+      label: "Xin xem phòng ngay"
+      outcomes:
+        - weight: 1
+          text: "Phòng nhỏ đến mức giường chặn gần hết lối đi, nhưng bạn biết được số tiền phải dành nếu dọn tới."
+          effects: { knowledge: 1 }
+    - id: tell
+      label: "Báo cho người quen đang tìm phòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhắn kịp trước giờ đóng cửa. Người đó quay lại cảm ơn dù vẫn còn phải chờ chủ trọ trả lời."
+          effects: { relations: 2 }
