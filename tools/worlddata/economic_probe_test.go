@@ -113,6 +113,8 @@ func TestEconomicWorldData(t *testing.T) {
 			{[]string{"indonesia"}, 1946, 1964, "rupiah.*đời đầu"},
 			{[]string{"indonesia"}, 1965, 2025, "rupiah.*Indonesia"},
 			{[]string{"korea_north", "korea_south"}, 2009, 2020, "won"},
+			{[]string{"norway"}, 1850, 1874, "speciedaler"},
+			{[]string{"norway"}, 1875, 2010, "krone"},
 		} {
 			for _, id := range era.territories {
 				t.Run(id+"/"+strconv.Itoa(era.start), func(t *testing.T) {
@@ -165,6 +167,7 @@ func TestEconomicWorldData(t *testing.T) {
 			{"russia", 1947, 1947, 0},
 			{"russia", 1961, 1961, 10},
 			{"russia", 1998, 1998, 1000},
+			{"norway", 1875, 1875, 4},
 		} {
 			t.Run(reform.territory+"/"+strconv.Itoa(reform.first)+"-"+strconv.Itoa(reform.end), func(t *testing.T) {
 				table := tables[reform.territory]

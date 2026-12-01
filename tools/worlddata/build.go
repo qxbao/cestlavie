@@ -69,6 +69,7 @@ var countries = map[string]country{
 	"france": {"FRA", "fra"}, "japan": {"JPN", "jpn"},
 	"indonesia":   {"IDN", "idn"},
 	"korea_north": {"PRK", "prk"}, "korea_south": {"KOR", "kor"},
+	"norway": {"NOR", "nor"},
 }
 
 // val is one sourced number.

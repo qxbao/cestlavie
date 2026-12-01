@@ -35,7 +35,7 @@ export const vi = {
     untagged: "Khung cảnh hiện ra trước mắt bạn.",
     settings: {
       village: "làng quê", city: "thành phố", stilt_house: "nhà sàn",
-      western_street: "phố phương Tây", korean_town: "phố trên bán đảo Triều Tiên", indonesian_town: "phố Indonesia", market: "chợ",
+      western_street: "phố phương Tây", korean_town: "phố trên bán đảo Triều Tiên", indonesian_town: "phố Indonesia", market: "chợ", nordic_harbor: "bến cảng Bắc Âu",
     },
     eras: { old: "thời xưa", modern: "thời hiện đại" },
     times: { day: "ban ngày", night: "ban đêm" },

@@ -271,6 +271,124 @@
           text: "Người đứng ra lo liệu thu khoản phí cao gấp rưỡi lời hứa. Bạn ngộ ra đồng hương cũng có người nọ người kia."
           effects: { money: -0.04, happiness: -2 }
 
+- id: abroad_first_year_norway
+  status: reviewed
+  title: "Những tháng đầu ở Na Uy"
+  text: "Tên phố trên mẩu giấy nghe khác hẳn khi người ở đây đọc lên. Mấy hôm đầu đi đâu, bạn cũng mang theo mẩu giấy ấy."
+  when: "false"
+  still: 'facts.migrated == "norway"'
+  scene: [western_street, day, rain]
+  weight: 1
+  choices:
+    - id: practise
+      label: "Tập nói tiếng Na Uy mỗi khi ra ngoài"
+      outcomes:
+        - weight: 2
+          text: "Lần này bạn tự đọc địa chỉ. Người qua đường chỉ đúng ngã rẽ, còn đọc chậm lại tên phố cho bạn nhớ."
+          skills: { scholarship: 2 }
+        - weight: 1
+          text: "Vừa nghe người ta hỏi lại, bạn đã quen tay rút mẩu giấy ra. Trên đường về, bạn thử nhẩm cách họ đọc tên phố."
+          skills: { scholarship: 1 }
+    - id: neighbours
+      label: "Làm quen với hàng xóm"
+      outcomes:
+        - weight: 2
+          text: "Nhà bên rủ bạn sang uống tách cà phê. Lúc về, bạn nhớ thêm tên hai người hay chạm mặt ngoài cửa."
+          effects: { relations: 2 }
+        - weight: 1
+          text: "Hai người chào nhau qua cửa mà chưa biết nói gì thêm. Hôm sau gặp lại, người ấy đã lên tiếng trước."
+          effects: { happiness: 1 }
+
+- id: abroad_first_year_norway_usa
+  status: reviewed
+  title: "Năm đầu ở miền Trung Tây"
+  text: "Người quen cho bạn ở nhờ tới vụ thu hoạch. Quanh bàn ăn vẫn rặt tiếng Na Uy như ở quê, nhưng ra ga hỏi việc thì chữ nào cũng lạ tai."
+  when: "false"
+  still: 'facts.migrated == "usa" && year >= 1850 && year <= 1920'
+  scene: [village, day, old]
+  weight: 1
+  choices:
+    - id: harvest
+      label: "Theo người quen đi làm thuê mùa gặt"
+      outcomes:
+        - weight: 2
+          text: "Tiền công đủ trả tiền trọ, lại dư chút đỉnh cho vụ tới. Người làm cùng còn chỉ chỗ mua đôi ủng cũ vừa chân."
+          effects: { money: 0.06, relations: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: "Vụ gặt hết sớm hơn lời hẹn. Bạn đếm số tiền còn lại rồi nhận thêm việc vá bao để đủ trả tiền trọ."
+          effects: { money: -0.02 }
+    - id: town
+      label: "Ra thị trấn tìm việc quanh năm"
+      outcomes:
+        - weight: 2
+          text: "Một người ở ga dẫn bạn đến xưởng cưa đang thiếu người. Vào ca, bạn phải học ngay mấy tiếng báo nhau lúc khiêng gỗ."
+          effects: { money: 0.04 }
+          skills: { scholarship: 2 }
+        - weight: 1
+          text: "Chỗ treo biển tuyển người đã nhận đủ thợ. Bạn quay lại ga, hỏi người giữ kho xem quanh đây còn xưởng nào không."
+          effects: { happiness: -1 }
+          skills: { scholarship: 1 }
+
+- id: abroad_first_year_kola
+  status: reviewed
+  title: "Mùa cá đầu tiên ở Kola"
+  text: "Người trong làng vừa kéo thuyền lên bãi đã ngồi vá lưới ngay, sợ gió đổi trước khi xong. Bạn đặt đồ bên cạnh rồi ngồi xuống."
+  when: "false"
+  still: 'facts.migrated == "russia" && year >= 1880 && year <= 1914'
+  scene: [village, old, fog]
+  weight: 1
+  choices:
+    - id: fish
+      label: "Đi biển chung thuyền với người trong làng"
+      outcomes:
+        - weight: 2
+          text: "Mẻ cá đầu chia ngay trên bãi. Phần của bạn đủ đem bán, còn chừa được mấy con để ướp muối."
+          effects: { money: 0.05 }
+          skills: { craft: 2 }
+        - weight: 1
+          text: "Gió đổi sớm, cả thuyền phải quay vào. Bạn giúp gỡ lưới, rồi cùng mọi người ngồi đợi chuyến sau."
+          effects: { relations: 1 }
+    - id: trade
+      label: "Hỏi chỗ nhận cá ở bến"
+      outcomes:
+        - weight: 2
+          text: "Người mua chỉ bạn cách buộc thùng sao cho dễ nhấc lên khi nước rút. Hai bên hẹn gặp lại vào tuần sau."
+          effects: { relations: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          text: "Chuyến này họ đã lấy đủ cá. Bạn chép lại giá để lần sau khỏi phải chở cả thùng ra hỏi."
+          skills: { scholarship: 1 }
+
+- id: abroad_first_year_norway_vietnam
+  status: reviewed
+  title: "Những tháng đầu ở Việt Nam"
+  text: "Bạn đã thuộc đường đến chỗ làm. Ngoài đoạn đường ấy, có lúc chỉ cần rẽ nhầm một ngõ là bạn phải hỏi lối về."
+  when: "false"
+  still: 'facts.migrated in ["vietnam_north", "vietnam_south_central"]'
+  scene: [city, day]
+  weight: 1
+  choices:
+    - id: learn
+      label: "Tập nói tiếng Việt với người cùng làm"
+      outcomes:
+        - weight: 2
+          text: "Một người cùng làm đọc cho bạn nghe mấy từ hay dùng rồi để bạn thử lại. Chiều ấy ra quán, bạn tự gọi được một món."
+          skills: { scholarship: 2 }
+          effects: { relations: 1 }
+        - weight: 1
+          text: "Bạn vừa nói xong đã phải lặp lại. Người cùng làm bèn viết sẵn mấy địa chỉ hay lui tới để lần sau bạn chỉ vào đó."
+          skills: { scholarship: 1 }
+    - id: walk
+      label: "Đi bộ quanh chỗ ở mỗi chiều"
+      outcomes:
+        - weight: 2
+          text: "Bạn tìm được quán ăn cách nhà một ngõ. Đến lần thứ ba, chủ quán đã để sẵn chiếc ghế bạn hay ngồi."
+          effects: { relations: 2 }
+        - weight: 1
+          text: "Trời đổ mưa khi bạn mới đi hết phố. Đứng nép dưới mái hiên, bạn chợt nhận ra từ đây nhìn thẳng thấy cửa nhà mình."
+          effects: { happiness: 1 }
+
 # --- Route-specific follow-ups ---------------------------------------------------------------------------------
 - id: abroad_ussr_contract_end
   status: reviewed

@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=../schema/events.schema.json
-# The Conversion to Ásatrú (phase 4b-2): the only way into the Norse Cosmology (design: Realms of the first
-# Cosmologies, Norse thin: Ásatrú via Conversion or Anomaly). The Life then holds the Faith `other` in the
-# branch `asatru`, which the Norse Judgment rules read. Source note: docs/game-design.md. The card is draft.
+# Conversion to Ásatrú (phase 4b-2). Converts and Lives born into Ásatrú hold the Faith `other` in the
+# branch `asatru`, which the Norse Judgment rules read. Source note: docs/game-design.md.
 
 - id: conversion_asatru
   status: reviewed
@@ -129,4 +128,35 @@
       outcomes:
         - weight: 1
           text: Bạn chuyền sừng rượu cho người bên cạnh và ngồi sưởi đến hết buổi. Đêm ấy ấm hơn bạn nghĩ.
+          effects: { happiness: 1 }
+
+# Åsatrufellesskapet Bifrost was registered on 28 February 1996 (https://bifrost.no/bifrost/historie).
+- id: conversion_asatru_bifrost
+  status: reviewed
+  sensitive: true
+  scene: [winter, hearth]
+  title: Lời mời của hội Bifrost
+  text: Người quen trong hội Bifrost rủ bạn đến dự lễ. Sau khi mọi người lần lượt tưởng nhớ người đã khuất, họ dọn bánh mì mời bạn ở lại ăn cùng.
+  when: 'territory == "norway" && year >= 1996 && age >= 18 && faith != "other"'
+  once: true
+  weight: 1
+  choices:
+    - id: return
+      label: Hẹn trở lại vào buổi lễ sau
+      outcomes:
+        - weight: 1
+          text: Bạn trở lại qua mấy mùa, quen dần với lời khấn và những gương mặt bên bếp lửa. Đến lần này, bạn tự cất lời với các vị thần cổ.
+          effects: { devotion: -5, relations: 2 }
+          faith: other
+          branch: asatru
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: bạn vẫn gắn bó sâu đậm với đức tin cũ }
+        - weight: 1
+          text: Bạn đến thêm vài lần rồi thôi. Từ đó, hễ gặp ngoài phố, người đã mời bạn vẫn dừng lại hỏi thăm.
+          effects: { relations: 1 }
+    - id: thank
+      label: Ăn cùng rồi cảm ơn ra về
+      outcomes:
+        - weight: 1
+          text: Chủ nhà gói cho bạn một miếng bánh mang về. Sau buổi ấy, bạn vẫn giữ nếp sống cũ.
           effects: { happiness: 1 }

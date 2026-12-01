@@ -64,6 +64,7 @@ routes:
       indonesia: [1968]
       japan: [1953]
       korea_south: [1968]
+      norway: [1968]
       france: [1968]
       india: [1968]
       uk: [1968]
@@ -91,6 +92,7 @@ routes:
       indonesia: [1990]
       japan: [1979]
       korea_south: [1992]
+      norway: [1992]
       france: [1979]
       india: [1979]
       uk: [1979]
@@ -109,6 +111,7 @@ routes:
       indonesia: [1952]
       japan: [1949]
       korea_south: [1953]
+      norway: [1950]
       france: [1950]
       india: [1950]
       uk: [1950]
@@ -127,6 +130,7 @@ routes:
       indonesia: [1984]
       japan: [1952]
       korea_south: [1965]
+      norway: [1994]
       france: [1973]
       india: [1948]
       usa: [1948]
@@ -391,6 +395,7 @@ routes:
       indonesia: [1981]
       japan: [1952]
       korea_south: [1959]
+      norway: [1994]
       vietnam: { years: [1900], when: "year <= 1954 || polity == \"rvn\" || polity == \"state_of_vietnam\" || year >= 1990" }
       china: [1979]
       india: [1990]
@@ -579,6 +584,7 @@ routes:
       china: [1978]
       russia: [1992]
       vietnam: [1995]
+      norway: [2005]
 
   # The Japan Exchange and Teaching Programme began in 1987 (about 850 assistant language teachers, from Britain, the
   # United States, Australia and New Zealand).
@@ -891,6 +897,7 @@ routes:
       usa: [1954]
       uk: [1960]
       france: [1960]
+      norway: [2005]
 
   # Migration and wartime displacement from the northern to the southern zone through the 1953 armistice.
   - id: rok_refugees
@@ -989,6 +996,194 @@ routes:
     then: abroad_arrive
     from:
       korea_north: [1863, 1909]
+  # Norway–US mass emigration: Norwegian Historical Population Register and the US census research in NBER 32035.
+  - id: norway_american_crossing
+    to: usa
+    kind: resettlement
+    ages: [16, 65]
+    then: abroad_arrive
+    label: "Xuống tàu sang Mỹ lập nghiệp"
+    text: "Trong thư gửi về, người đi trước chỉ cho bạn cách tìm đường tới vùng Trung Tây nước Mỹ. Bạn mua vé hạng rẻ nhất rồi khâu địa chỉ vào lớp lót áo."
+    from:
+      norway: [1850, 1920]
+
+  # Roddvik, Leick and Roddvik document fishing settlers and entrepreneurs on the Kola coast before World War I.
+  - id: norway_kola_settlement
+    to: russia
+    kind: resettlement
+    ages: [18, 60]
+    then: abroad_arrive
+    label: "Sang bờ biển Kola theo nghề cá"
+    text: "Một người quen đã dựng nhà bên bờ biển Kola rủ bạn sang. Bạn gói lưới và đồ nghề, chừa chỗ để mang theo ít lương thực."
+    from:
+      norway: [1880, 1914]
+
+  # Tevlina's archival study identifies the February 1920 evacuation from Arkhangelsk to Tromsø.
+  - id: white_sea_refugee_norway
+    to: norway
+    kind: resettlement
+    ages: [16, 120]
+    then: abroad_arrive
+    label: "Rời vùng Biển Trắng sang Na Uy lánh nạn"
+    text: "Ngoài bến cảng, người ta chuyền tay nhau tin có tàu sắp rời đi. Bạn mang theo một túi đồ nhỏ, đủ để tự xách lúc chen lên cầu tàu."
+    from:
+      russia: [1920, 1920]
+
+  # Statistics Norway report 2023/45 documents the 1975–1995 Vietnamese refugee cohort resettled in Norway.
+  - id: vietnam_refugee_norway
+    to: norway
+    kind: resettlement
+    ages: [16, 120]
+    then: abroad_arrive
+    label: "Nhận chỗ định cư ở Na Uy"
+    text: "Sau những ngày chờ xét hồ sơ, bạn được báo có chỗ định cư ở Na Uy. Bạn hỏi lại tên nơi sẽ đến để viết một lá thư báo tin về."
+    from:
+      vietnam_south: [1975, 1995]
+      vietnam_south_central: [1975, 1995]
+
+  # The EEA Agreement took effect in 1994. Existing UK free movement ended in 2020.
+  - id: norway_eea_work
+    to: norway
+    kind: work
+    ages: [18, 65]
+    then: abroad_arrive
+    label: "Sang Na Uy làm việc theo diện đi lại tự do"
+    text: "Một nơi ở Na Uy nhận bạn vào làm. Bạn lo chỗ ở cho mấy tuần đầu và hỏi xem phải đăng ký cư trú ở đâu."
+    from:
+      france: [1994]
+      uk: [1994, 2020]
+
+  # UK Immigration (European Economic Area) Order 1994 and the end of the Brexit transition in 2020.
+  - id: norway_uk_eea_work
+    to: uk
+    kind: work
+    ages: [18, 65]
+    then: abroad_arrive
+    label: "Sang Anh làm việc theo diện đi lại tự do"
+    text: "Bạn nhận một lời mời làm việc ở Anh rồi dành buổi tối tìm phòng trọ gần chỗ làm."
+    from:
+      norway: [1994, 2020]
+
+  # France applies EEA free movement to Norwegian workers from 1994.
+  - id: norway_france_eea_work
+    to: france
+    kind: work
+    ages: [18, 65]
+    then: abroad_arrive
+    label: "Sang Pháp làm việc theo diện đi lại tự do"
+    text: "Nơi tuyển dụng gửi cho bạn bản hợp đồng bằng tiếng Pháp. Bạn nhờ người đọc kỹ giùm, nhất là những dòng về lương và giờ làm."
+    from:
+      norway: [1994]
+
+  # UDI skilled-worker permits require relevant training and a job offer. SSB 09201 records all six origin flows.
+  - id: norway_skilled_work
+    to: norway
+    kind: work
+    ages: [18, 65]
+    then: abroad_visa
+    when: 'held.trade_certificate || held.nursing_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin giấy phép sang Na Uy làm việc"
+    text: "Một nơi ở Na Uy gửi thư nhận bạn vào làm. Bạn nộp thư cùng bằng cấp và giấy tờ chứng minh mình đã làm nghề này."
+    from:
+      usa: [2005]
+      russia: [2005]
+      india: [2005]
+      china: [2005]
+      vietnam: [2005]
+      uk: [2021]
+
+  # UDI study permits require admission and means of support. SSB's migration history records these student flows.
+  - id: study_norway
+    to: norway
+    kind: education
+    ages: [18, 40]
+    weight: 0.6
+    then: abroad_visa
+    when: 'held.school_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Nộp hồ sơ du học ở Na Uy"
+    text: "Trường báo đã nhận bạn. Trong danh sách giấy tờ xin cư trú còn thiếu phần chứng minh bạn có thể tự trang trải trong thời gian đi học."
+    from:
+      usa: [1950]
+      russia: [1992]
+      china: [1990]
+      india: [2005]
+      vietnam: [2005]
+      uk: [2021]
+      japan: [2005]
+      korea_south: [2005]
+      indonesia: [2005]
+
+  # The UK Skilled Worker system has applied to newly arriving Norwegian workers since 2021.
+  - id: norway_uk_skilled_work
+    to: uk
+    kind: work
+    ages: [18, 65]
+    then: abroad_visa
+    when: 'held.trade_certificate || held.nursing_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin thị thực sang Anh làm việc"
+    text: "Nơi nhận bạn ở Anh gửi thông tin bảo lãnh. Bạn đối chiếu từng dòng với hợp đồng trước khi gửi hồ sơ xin thị thực."
+    from:
+      norway: [2021]
+
+  # SSB 09201 records this small modern flow. The host employer needs work authorisation in Russia.
+  - id: norway_russia_work
+    to: russia
+    kind: work
+    ages: [21, 60]
+    then: abroad_visa
+    when: 'held.trade_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin sang Nga làm việc theo hợp đồng"
+    text: "Một đơn vị ở Nga gửi thư mời làm việc có thời hạn. Bạn nhờ họ xác nhận ai sẽ lo giấy phép và chỗ ở trong những tuần đầu."
+    from:
+      norway: [2005]
+
+  # SSB 09201 records moves to India. Its employment visa requires an appointment letter and terms of employment.
+  - id: norway_india_work
+    to: india
+    kind: work
+    ages: [21, 60]
+    then: abroad_visa
+    when: 'held.trade_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin sang Ấn Độ làm việc theo hợp đồng"
+    text: "Nơi nhận bạn ở Ấn Độ gửi thư bổ nhiệm. Bạn nộp kèm hợp đồng ghi rõ sẽ làm ở đâu và trong bao lâu."
+    from:
+      norway: [2005]
+
+  # SSB 09201 records moves to Vietnam. Vietnam's work permit covers foreign experts and company transfers.
+  - id: norway_vietnam_work
+    to: vietnam_south
+    kind: work
+    ages: [21, 60]
+    then: abroad_visa
+    when: 'held.trade_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin sang Việt Nam làm việc theo hợp đồng"
+    text: "Nơi nhận bạn ở miền Nam Việt Nam nhờ gửi bản dịch bằng cấp và giấy xác nhận kinh nghiệm để làm hồ sơ xin giấy phép."
+    from:
+      norway: [2005]
+
+  # The Norwegian Embassy and Innovation Norway document longstanding Norwegian offices and work in Hanoi.
+  - id: norway_hanoi_work
+    to: vietnam_north
+    kind: work
+    ages: [21, 60]
+    then: abroad_visa
+    when: 'held.trade_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin sang Hà Nội làm việc theo hợp đồng"
+    text: "Văn phòng ở Hà Nội cần người sang làm cùng nhóm tại chỗ. Bạn hỏi họ phải gửi những gì để xin giấy phép."
+    from:
+      norway: [2005]
+
+  # Nha Trang University documents sustained Norwegian fisheries research and training partnerships since 1996.
+  - id: norway_nha_trang_work
+    to: vietnam_south_central
+    kind: work
+    ages: [24, 65]
+    then: abroad_visa
+    when: 'facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Sang Nha Trang làm việc với nhóm nghiên cứu thủy sản"
+    text: "Một nhóm nghiên cứu ở Nha Trang mời bạn sang làm cùng. Bạn gửi hồ sơ chuyên môn để trường lo thủ tục cho thời gian làm việc ở đó."
+    from:
+      norway: [2005]
 
   # Chinese maritime labour and merchant migration to the Dutch East Indies, especially from Fujian and Guangdong (Wang Gungwu, China and the Chinese Overseas).
   - id: indies_chinese_trade
@@ -1063,6 +1258,7 @@ routes:
       japan: [2008]
       korea_south: [2008]
       vietnam: [2008]
+      norway: [2008]
 
   # Soviet scholarships for Indonesian students expanded under Sukarno and contracted after the 1965–66 political rupture.
   - id: idn_soviet_study
@@ -1108,6 +1304,7 @@ flows:
     indonesia: {1995: 0.04, 2010: 0.08}
     japan: { 1905: 0.3, 1910: 0.05, 1978: 0.06, 1993: 0.1, 2005: 0.25, 2012: 0.6, 2019: 0.8 }
     korea_south: {1992: 0.12, 2004: 0.65, 2015: 0.82}
+    norway: { 1975: 0.4, 1978: 0.6, 1983: 0.35, 1996: 0.15, 2005: 0.15, 2015: 0.10, 2025: 0.10 }
     france: { 1900: 0.15, 1915: 0.9, 1920: 0.2, 1946: 0.3, 1955: 0.15, 1975: 0.9, 1991: 0.3, 2010: 0.25 }
     russia: { 1955: 0.4, 1981: 0.9, 1992: 0.5, 2010: 0.2 }
     usa: { 1975: 1.0, 2000: 0.9 }
@@ -1118,6 +1315,7 @@ flows:
     japan: { 1859: 0.3, 1896: 0.5, 1906: 0.9, 1912: 0.4, 1937: 0.05, 1978: 0.1, 1990: 0.3, 2000: 0.4 }
     korea_north: {1945: 0.55, 1952: 0.08}
     korea_south: {1992: 0.22, 2004: 0.55, 2015: 0.75}
+    norway: { 1990: 0.05, 2005: 0.25, 2015: 0.25, 2025: 0.15 }
     france: { 1919: 0.5, 1922: 0.05, 1950: 0.01, 1979: 0.1, 2000: 0.25 }
     usa: { 1850: 0.4, 1883: 0.02, 1909: 0.1, 1950: 0.02, 1979: 0.6, 2000: 1.0 }
     uk: { 1979: 0.3, 2000: 0.5 }
@@ -1127,6 +1325,7 @@ flows:
     indonesia: {1870: 0.20, 1930: 0.12, 1940: 0.02, 1995: 0.06, 2010: 0.16}
     japan: { 2000: 0.06, 2015: 0.08 }
     korea_south: {2000: 0.05, 2015: 0.12}
+    norway: { 2005: 0.15, 2015: 0.35, 2025: 0.30 }
     france: { 1990: 0.03, 2000: 0.05 }
     uk: { 1870: 0.2, 1948: 1.0, 1971: 0.6, 2000: 0.7 }
     vietnam_south: { 1870: 0.2, 1955: 0.01 }
@@ -1138,6 +1337,7 @@ flows:
     japan: { 1861: 0.08, 1918: 0.05, 1992: 0.05 }
     korea_north: {1945: 0.3, 1949: 0.06, 1992: 0.02}
     korea_south: {1990: 0.12, 2010: 0.22}
+    norway: { 1920: 0.10, 1921: 0.05, 1992: 0.15, 2005: 0.30, 2015: 0.20, 2025: 0.10 }
     france: { 1850: 0.05, 1919: 0.8, 1931: 0.1, 1945: 0.01, 1992: 0.15 }
     usa: { 1881: 0.8, 1925: 0.02, 1989: 0.6, 2000: 0.4 }
     uk: { 1992: 0.2 }
@@ -1146,6 +1346,7 @@ flows:
     indonesia: {1967: 0.04, 1990: 0.07, 2010: 0.11}
     japan: { 1859: 0.15, 1868: 0.3, 1900: 0.1, 1942: 0.05, 1946: 0.1, 1953: 0.06, 1987: 0.12 }
     korea_south: {1960: 0.02, 2000: 0.12}
+    norway: { 1994: 0.25, 2005: 0.35, 2015: 0.35, 2025: 0.35 }
     france: { 1850: 0.1, 1973: 0.3, 2000: 0.4, 2021: 0.2 }
     usa: { 1850: 1.0, 1950: 0.6 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
@@ -1155,6 +1356,7 @@ flows:
     indonesia: {1967: 0.04, 1990: 0.07, 2010: 0.1}
     japan: { 1859: 0.1, 1868: 0.15, 1900: 0.1, 1942: 0.05, 1945: 0.5, 1953: 0.15 }
     korea_south: {1954: 0.06, 1980: 0.15, 2000: 0.28}
+    norway: { 1950: 0.10, 1990: 0.20, 2005: 0.35, 2015: 0.35, 2025: 0.35 }
     france: { 1850: 0.05, 1919: 0.15, 1946: 0.1 }
     uk: { 1946: 0.3 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
@@ -1163,6 +1365,7 @@ flows:
     indonesia: {1967: 0.03, 1990: 0.05, 2010: 0.08}
     japan: { 1859: 0.1, 1868: 0.12, 1900: 0.08, 1942: 0.05, 1953: 0.06, 1987: 0.08 }
     korea_south: {1960: 0.02, 2000: 0.12}
+    norway: { 1994: 0.15, 2005: 0.20, 2015: 0.25, 2025: 0.30 }
     vietnam_south: { 1862: 0.4, 1955: 0.01 }
     usa: { 1850: 0.15, 1925: 0.05, 1946: 0.2, 1990: 0.3 }
     uk: { 1946: 0.05, 1973: 0.3, 2000: 0.6, 2021: 0.3 }
@@ -1171,6 +1374,7 @@ flows:
     china: { 1850: 0.06, 1950: 0.005, 1979: 0.03 }
   japan:
     indonesia: {1890: 0.09, 1930: 0.13, 1941: 0.02, 1967: 0.12, 2010: 0.26}
+    norway: { 2005: 0.10, 2015: 0.10, 2025: 0.10 }
     usa: { 1850: 0.05, 1885: 0.4, 1908: 0.1, 1921: 0.02, 1925: 0.01, 1947: 0.2, 1966: 0.1, 1990: 0.25 }
     uk: { 1866: 0.1, 1902: 0.15, 1942: 0.05, 1952: 0.05, 1985: 0.15, 2000: 0.2 }
     france: { 1867: 0.1, 1900: 0.25, 1940: 0.05, 1952: 0.05, 1980: 0.1, 2000: 0.15 }
@@ -1187,6 +1391,7 @@ flows:
     russia: {1863: 0.33, 1910: 0.10, 1948: 0.14, 1967: 0.48, 2000: 0.35, 2020: 0.02}
   korea_south:
     indonesia: {1973: 0.04, 1990: 0.16, 2010: 0.37}
+    norway: { 2005: 0.10, 2015: 0.10, 2025: 0.10 }
     korea_north: {1945: 0.35, 1951: 0.02}
     usa: {1953: 0.24, 1968: 0.78, 1990: 0.9}
     china: {1992: 0.35, 2005: 0.53}
@@ -1196,6 +1401,7 @@ flows:
     vietnam_south: {1992: 0.24, 2005: 0.58}
     india: {1996: 0.12, 2010: 0.22}
   indonesia:
+    norway: { 2005: 0.05, 2015: 0.10, 2025: 0.10 }
     vietnam_south: {1995: 0.025, 2010: 0.06}
     japan: {1958: 0.035, 1993: 0.17, 2010: 0.35, 2019: 0.64}
     korea_south: {2000: 0.04, 2004: 0.21, 2015: 0.34}
@@ -1205,3 +1411,16 @@ flows:
     usa: {1952: 0.045, 1968: 0.15, 1990: 0.30}
     uk: {1980: 0.035, 2000: 0.11}
     france: {1980: 0.035, 2000: 0.09}
+  norway:
+    indonesia: { 2005: 0.05, 2015: 0.05, 2025: 0.05 }
+    korea_south: { 2005: 0.05, 2015: 0.05, 2025: 0.05 }
+    japan: { 2005: 0.05, 2015: 0.05, 2025: 0.10 }
+    usa: { 1850: 0.65, 1866: 0.90, 1874: 0.40, 1880: 1.0, 1894: 0.45, 1903: 0.85, 1915: 0.35, 1921: 0.15, 1950: 0.20, 2005: 0.30, 2015: 0.30, 2025: 0.30 }
+    russia: { 1880: 0.10, 1915: 0.05, 2005: 0.10, 2015: 0.10, 2025: 0.05 }
+    uk: { 1994: 0.30, 2005: 0.35, 2015: 0.35, 2025: 0.30 }
+    france: { 1994: 0.10, 2005: 0.15, 2015: 0.15, 2025: 0.15 }
+    china: { 1992: 0.10, 2005: 0.10, 2015: 0.10, 2025: 0.05 }
+    india: { 2005: 0.05, 2015: 0.20, 2025: 0.15 }
+    vietnam_south: { 2005: 0.05, 2015: 0.05, 2025: 0.05 }
+    vietnam_north: { 2005: 0.03 }
+    vietnam_south_central: { 2005: 0.02 }

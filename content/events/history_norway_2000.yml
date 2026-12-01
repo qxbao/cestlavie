@@ -1,0 +1,1145 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Historical fiction set in the period covered by the Norway brief.
+
+- id: hist_norway_2000_kindergarten_mittens
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, snow]
+  title: "Hai chiếc găng một màu"
+  text: "Mấy đôi găng nằm chung trên giá hong ở lớp mẫu giáo. Bạn nhận ra đôi của mình nhờ đường chỉ khâu lại."
+  when: "year >= 2004 && year <= 2025 && age >= 4 && age <= 6"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xỏ găng xong rồi chỉ giúp bạn bên cạnh tìm đúng đôi."
+      effects: { relations: 1 }
+
+- id: hist_norway_2000_kindergarten_jars
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [village, spring]
+  title: "Chậu cây ngoài cửa lớp"
+  text: "Cả lớp đem hạt ra gieo. Gió quật tấm thẻ ghi tên khỏi chậu của bạn."
+  when: "year >= 2004 && year <= 2025 && age >= 5 && age <= 6"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Lấy que cắm lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn ấn que sâu hơn rồi giúp một bạn khác sửa tấm thẻ cũng sắp đổ."
+          effects: { relations: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Đánh dấu riêng lên chậu"
+      outcomes:
+        - weight: 1
+          text: "Bạn vạch hình vòng cung trên thành chậu để hôm sau nhận ra."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_childcare_fee
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Tờ phí giữ trẻ"
+  text: "Hỏi chỗ gửi trẻ, bạn nhận một tờ báo mức đóng hằng tháng. Dòng ghi tiền ăn tính riêng nằm tuốt ở mặt sau."
+  when: "year >= 2004 && year <= 2025 && age >= 18 && age <= 52 && home.children_here > 0"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin bảng tính đủ tháng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đem tờ mới về, cộng cả tiền ăn rồi mới gửi đơn."
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Hỏi chỗ gần nhà hơn"
+      outcomes:
+        - weight: 1
+          text: "Người ở quầy khoanh thêm một địa chỉ để bạn ghé qua."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_childcare_crossing
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, rain]
+  title: "Đường tới lớp mẫu giáo"
+  text: "Một lớp mẫu giáo mới mở thêm chỗ. Đoạn dốc dẫn tới lớp cứ hễ mưa là nước tràn qua mép vỉa hè."
+  when: "year >= 2009 && year <= 2025 && age >= 19 && age <= 60 && home.children_here > 0"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đi thử đường vòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được lối qua sân có mái che, xa thêm vài phút."
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Góp ý về vạch sang đường"
+      outcomes:
+        - weight: 1
+          text: "Một phụ huynh khác đưa bạn bản kiến nghị họ đang xin chữ ký."
+          effects: { relations: 2, renown: 1 }
+
+- id: hist_norway_2000_childcare_leave
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Ca làm sau kỳ nghỉ"
+  text: "Một đồng nghiệp sắp nghỉ chăm con nhỏ, hỏi bạn đổi ca giúp để kịp mấy buổi hẹn trước ngày nghỉ."
+  when: "year >= 2009 && year <= 2025 && age >= 20 && age <= 50 && occupation != \"\""
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đổi một ca"
+      outcomes:
+        - weight: 1
+          text: "Bạn phải đi làm từ lúc trời còn tối, bù lại tuần sau người ấy đổi lại cho bạn."
+          effects: { relations: 2 }
+    - id: b
+      label: "Giữ ca đã nhận"
+      outcomes:
+        - weight: 1
+          text: "Hai người xem lịch rồi tìm được người khác có thể đổi."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_barents_departure
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [nordic_harbor, day]
+  title: "Xe đón ca biển"
+  text: "Người đi làm ngoài khơi đứng thành nhóm trước bến. Một người nhìn đồng hồ rồi hỏi bạn có biết xe trung chuyển đón ở cửa nào không."
+  when: "year >= 2007 && year <= 2025 && age >= 18 && age <= 69"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chỉ cổng có biển"
+      outcomes:
+        - weight: 1
+          text: "Người ấy kịp chạy sang trước khi cửa xe đóng."
+          effects: { relations: 1 }
+    - id: b
+      label: "Cùng xem bảng giờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn phát hiện có hai chuyến gần nhau, đi hai hướng khác hẳn."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_barents_docket
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Phiếu giao hàng ngoài khơi"
+  text: "Một đơn hàng đi về phía bắc ghi thiếu số kiện. Người gom hàng sắp khóa kho, còn tài xế đang đợi ngoài cổng."
+  when: "year >= 2007 && year <= 2025 && age >= 19 && age <= 68 && occupation != \"\""
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Kiểm lại từng kiện"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được kiện đã dán nhầm số và sửa trước khi xe đi."
+          skills: { craft: 1, scholarship: 2 }
+    - id: b
+      label: "Gọi người nhận xác nhận"
+      outcomes:
+        - weight: 1
+          text: "Người ở đầu dây đọc lại đúng số và dặn bạn ghi tên họ lên phiếu."
+          effects: { relations: 3 }
+
+- id: hist_norway_2000_barents_harbor
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [nordic_harbor, fog]
+  title: "Chỗ trống ở cầu cảng"
+  text: "Một tàu dịch vụ ngoài khơi sắp vào, đúng lúc mấy thuyền cá đang dỡ hàng. Người phụ trách bến hỏi ai có thể lùi tàu sớm hơn."
+  when: "year >= 2007 && year <= 2025 && age >= 17 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Phụ chuyển mấy sọt cá"
+      outcomes:
+        - weight: 1
+          text: "Hai thuyền nhường được một khoảng trước khi tàu lớn tới."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Ghi lại lượt cập bến"
+      outcomes:
+        - weight: 1
+          text: "Lần đổi ca, người trực sau nhìn sổ là biết thuyền nào còn chờ."
+          skills: { scholarship: 2 }
+
+- id: hist_norway_2000_barents_rotations
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Lịch đổi ca liên miên"
+  text: "Một đơn vị hậu cần giàn khoan ngoài khơi tuyển người thay ca, việc đều nhưng có thể phải đi nhiều đêm liền."
+  when: "year >= 2007 && year <= 2025 && age >= 21 && age <= 66"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi rõ ngày về"
+      outcomes:
+        - weight: 1
+          text: "Người tuyển dụng đưa bạn xem lịch cả tháng. Bạn chọn một đợt vừa sức."
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Giữ giờ làm trên bờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ qua khoản làm thêm để giữ nếp sinh hoạt quen."
+          effects: { happiness: 1 }
+
+- id: hist_norway_2000_barents_flask
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [nordic_harbor, day]
+  title: "Bình nước ở bến"
+  text: "Một tổ bảo dưỡng từ biển về đem theo chiếc bình giữ nhiệt móp nắp. Người trong tổ nhờ bạn xem còn vặn kín được không."
+  when: "year >= 2007 && year <= 2025 && age >= 18 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Thay vòng đệm"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm đúng cỡ. Họ xin mua thêm một chiếc dự phòng."
+          effects: { money: 0.06 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Chỉ cửa hàng có phụ tùng"
+      outcomes:
+        - weight: 1
+          text: "Người mang bình cảm ơn rồi xin bạn vẽ đường ra phố."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_july_flowers
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [western_street, rain]
+  title: "Mưa trên những bó hoa"
+  text: "Mưa tạt vào chỗ người ta đặt hoa tưởng niệm. Một tấm thiệp tuột khỏi dây buộc, trượt dần ra mép đường."
+  when: "year == 2011 && age >= 10 && age <= 86"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Nhặt thiệp lên"
+      outcomes:
+        - weight: 1
+          text: "Bạn gài nó trở lại giữa hai cành còn khô. Người bên cạnh giữ dù cho bạn."
+          effects: { relations: 1 }
+    - id: b
+      label: "Đứng lại một lúc"
+      outcomes:
+        - weight: 1
+          text: "Bạn chừa lối cho người mới tới rồi đứng yên đến khi mưa ngớt."
+          effects: { happiness: 1 }
+
+- id: hist_norway_2000_july_listen
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [hearth, night]
+  title: "Chỗ ngồi còn trống"
+  text: "Ở buổi gặp mặt sau tháng Bảy, một người vào muộn ngồi tận cuối phòng. Họ cầm tờ chương trình gấp đôi, chưa mở ra."
+  when: "year == 2011 && age >= 15 && age <= 84"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Mời ngồi gần hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn khẽ kéo ghế ra. Người ấy ngồi cạnh bạn đến khi buổi gặp kết thúc."
+          effects: { relations: 2 }
+    - id: b
+      label: "Để họ tự chọn chỗ"
+      outcomes:
+        - weight: 1
+          text: "Khi mọi người đứng lên, bạn giữ cửa cho họ ra cùng."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_july_archive
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [western_street, desk]
+  title: "Lời nhắn sau ngày 22 tháng 7"
+  text: "Tại một buổi trưng bày, bạn dừng trước bản sao lá thư viết sau vụ tấn công. Dòng địa chỉ đã được che lại, chỉ còn nguyên những lời nhắn nhủ."
+  when: "year >= 2015 && year <= 2025 && age >= 14 && age <= 80"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đọc cho hết lá thư"
+      outcomes:
+        - weight: 1
+          text: "Đến câu cuối, bạn mới để ý người viết đã ký bằng tên của cả lớp."
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Nghe người hướng dẫn kể"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe chuyện nhiều gia đình giữ thư lâu đến mức giấy đổi màu."
+          effects: { relations: 3 }
+
+- id: hist_norway_2000_july_annual
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [western_street, day]
+  title: "Đọc tên trước buổi tưởng niệm"
+  text: "Một thư viện chuẩn bị chỗ cho buổi tưởng niệm ngày 22 tháng 7. Người phụ trách muốn đọc trước những cái tên ít quen để hôm ấy không đọc sai."
+  when: "year >= 2012 && year <= 2025 && age >= 16 && age <= 84"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Cùng họ đọc lại"
+      outcomes:
+        - weight: 1
+          text: "Gặp một cái tên khó, hai người dừng lại hỏi người biết cách đọc."
+          effects: { relations: 3 }
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Dọn thêm ghế"
+      outcomes:
+        - weight: 1
+          text: "Khách tới sớm có chỗ ngồi, còn bạn đứng ở cửa chỉ chỗ cho người đến sau."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_radio_dial
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [hearth, night]
+  title: "Vặn mãi chỉ nghe tiếng rè"
+  text: "Máy thu cũ mất kênh quen. Người cùng nghe với bạn thử xoay núm sang hai phía, vẫn chỉ bắt được tiếng rè."
+  when: "year >= 2017 && year <= 2018 && age >= 12 && age <= 85"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi nơi sửa máy"
+      outcomes:
+        - weight: 1
+          text: "Thợ sửa giải thích cho bạn vì sao kênh ấy đã chuyển sang phát sóng số."
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Dò kênh địa phương"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được một đài nhỏ vẫn phát trên tần số cũ."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_norway_2000_radio_dash
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Đài mới cho xe cũ"
+  text: "Một người hỏi bạn có nên thay cả máy thu trên xe chỉ để nghe bản tin đường sá. Mẫu đang bán ở tiệm giá gần bằng mấy lần đổ xăng."
+  when: "year >= 2017 && year <= 2019 && age >= 23 && age <= 80"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi loại thu rời"
+      outcomes:
+        - weight: 1
+          text: "Chủ tiệm đưa một bộ nhỏ lắp thêm được. Bạn chỉ nơi đặt để khỏi vướng tay."
+          skills: { craft: 1, scholarship: 1 }
+    - id: b
+      label: "Đưa họ bảng giá"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cầm bảng giá về xem rồi mượn thử máy của người quen."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_radio_station
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [hearth, night]
+  title: "Một lần quét kênh nữa"
+  text: "Máy thu mới bắt được vài kênh, nhưng tên chương trình bạn tìm nằm cuối danh sách. Nút bấm trên máy nhỏ xíu, rất dễ bấm nhầm."
+  when: "year >= 2017 && year <= 2020 && age >= 13 && age <= 84"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Dán cách dò lên mặt sau"
+      outcomes:
+        - weight: 1
+          text: "Người mượn máy tuần sau tìm được kênh mà không phải gọi bạn."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Chép tên kênh ra giấy"
+      outcomes:
+        - weight: 1
+          text: "Lần sau mở máy, bạn chỉ mất một vòng để tìm đúng chỗ."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_radio_local
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [village, day]
+  title: "Giọng quen trên đài nhỏ"
+  text: "Đài địa phương vẫn đọc giờ họp chợ trên sóng cũ. Hôm nay người đọc nhầm ngày, ngay trước khi chuyển sang tiết mục nhạc."
+  when: "year >= 2017 && year <= 2025 && age >= 14 && age <= 77"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Báo lại cho đài"
+      outcomes:
+        - weight: 1
+          text: "Họ kịp đính chính ở cuối chương trình."
+          effects: { relations: 2, renown: 1 }
+    - id: b
+      label: "Nhắc người sắp đi chợ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy quay vào nhà, đặt sọt xuống rồi hẹn bạn hôm sau."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_radio_cabin
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [village, snow]
+  title: "Kênh nào tới được sườn núi"
+  text: "Ở căn nhà nghỉ trên núi, chiếc đài số lúc bắt được tiếng, lúc im bặt. Phải đặt sát cửa sổ mới nghe trọn bản tin."
+  when: "year >= 2017 && year <= 2025 && age >= 15 && age <= 83"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đổi chỗ đặt máy"
+      outcomes:
+        - weight: 1
+          text: "Ở góc mới tiếng không đứt nữa, cả phòng nghe được dự báo tuyết."
+          skills: { craft: 1 }
+    - id: b
+      label: "Chép dự báo trước khi đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi giờ tuyết xuống và kịp rút ngắn quãng đường định đi."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_electric_cold
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, snow]
+  title: "Pin xuống nhanh hôm rét"
+  text: "Người lái nhìn quãng đường còn lại trên bảng đồng hồ rồi hỏi bạn trạm sạc gần nhất ở đâu. Tuyết hôm nay phủ kín tấm biển nhỏ ở lối rẽ."
+  when: "year >= 2015 && year <= 2025 && age >= 17 && age <= 76"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đọc lại bản đồ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ra phải rẽ trước trạm xăng chứ không phải sau."
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Nhắc dừng ở chỗ ấm"
+      outcomes:
+        - weight: 1
+          text: "Cả hai vào quán uống nước ấm trong lúc chờ xe sạc."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_norway_2000_electric_queue
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, rain]
+  title: "Hàng chờ trước trụ sạc"
+  text: "Một trụ sạc báo có điện nhưng màn hình cứ đứng yên. Phía sau, hai xe đã bật đèn chờ từ nãy."
+  when: "year >= 2015 && year <= 2025 && age >= 13 && age <= 78"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tìm người trông trạm"
+      outcomes:
+        - weight: 1
+          text: "Người tới kiểm tra treo biển hỏng rồi chỉ cả hàng sang phía đối diện."
+          effects: { relations: 2 }
+    - id: b
+      label: "Nhường lối ra"
+      outcomes:
+        - weight: 1
+          text: "Xe đang mắc ở đầu hàng lùi được, đoạn đường phía sau thông lại."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_electric_board
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [nordic_harbor, day]
+  title: "Chuyến phà chạy điện"
+  text: "Trên chuyến phà chạy điện, bạn nghe tiếng bánh xe trên sàn rõ hơn tiếng máy. Người đi cùng bảo lần trước ngồi trên phà chạy dầu phải nói thật to mới nghe thấy nhau."
+  when: "year >= 2015 && year <= 2025 && age >= 17 && age <= 80"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Ra xem đoạn cập bến"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy thuyền viên khoanh rào quanh trụ sạc trên bờ."
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Ở lại giữ chỗ"
+      outcomes:
+        - weight: 1
+          text: "Đến khi người đi cùng trở về, hai người còn kịp chia nửa chiếc bánh."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_norway_2000_electric_home
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Chỗ sạc dưới sân chung"
+  text: "Buổi họp khu nhà bàn lắp chỗ sạc xe điện. Có người không có xe hỏi vì sao phí chung cũng sẽ tăng."
+  when: "year >= 2017 && year <= 2025 && age >= 21 && age <= 78"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đề nghị tách riêng phí sử dụng"
+      outcomes:
+        - weight: 1
+          text: "Người ghi biên bản thêm một cột vào bảng dự toán để lần sau cùng xem."
+          effects: { renown: 1 }
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Hỏi chỗ để mở cửa xe"
+      outcomes:
+        - weight: 1
+          text: "Họ sửa sơ đồ, nới lối đi ở hai chỗ nằm sát cột."
+          skills: { craft: 1 }
+
+- id: hist_norway_2000_electric_secondhand
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, day]
+  title: "Giá chiếc xe cũ"
+  text: "Một người rao chiếc xe điện đã qua mấy mùa đông. Trên màn hình hiện mức pin đầy, nhưng người mua muốn biết xe đi thực tế được bao xa."
+  when: "year >= 2018 && year <= 2025 && age >= 19 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin đi thử một đoạn dốc"
+      outcomes:
+        - weight: 1
+          text: "Đi tới đầu đường lớn, bạn đã có một con số đáng tin hơn."
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Hỏi giấy kiểm tra pin"
+      outcomes:
+        - weight: 1
+          text: "Người bán hẹn kiểm tra cùng bạn trước khi chốt giá."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_electric_delivery
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Đổi vòng giao hàng"
+  text: "Đội giao hàng thử dùng xe điện cho tuyến ngắn. Mấy điểm giao nằm cùng trục đường nhưng giờ nhận lại lệch hẳn nhau."
+  when: "year >= 2019 && year <= 2025 && age >= 19 && age <= 67 && occupation != \"\""
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xếp lại lượt giao"
+      outcomes:
+        - weight: 1
+          text: "Bạn gom được hai lượt vào một chuyến và trả xe sớm hơn dự tính."
+          effects: { money: 0.06 }
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Giữ lượt cũ để so"
+      outcomes:
+        - weight: 1
+          text: "Cuối tuần, bạn có số liệu từng vòng để bàn trong ca sau."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_covid_schoolroom
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Bàn học nhìn ra bếp"
+  text: "Trường đóng cửa. Giờ học bắt đầu đúng lúc ở bếp có người mở vòi nước, bạn nghe lời cô giáo lúc được lúc mất."
+  when: "year == 2020 && age >= 8 && age <= 16 && in_school && home_has.internet"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tìm góc yên hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn kéo ghế sát cửa sổ và nghe được từ đầu bài sau."
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Xin cô gửi lại đề bài"
+      outcomes:
+        - weight: 1
+          text: "Cô gửi một dòng ngắn. Bạn chép vào vở để làm sau bữa trưa."
+          effects: { relations: 1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_covid_cabin
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [village, snow]
+  title: "Hành lý gói sẵn"
+  text: "Nghe tin không được ngủ lại nhà nghỉ ngoài địa phương, bạn nhìn túi áo ấm đã buộc sẵn. Người hẹn đi cùng còn chưa biết chuyến đi phải hoãn."
+  when: "year == 2020 && age >= 18 && age <= 88"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Gọi báo hoãn"
+      outcomes:
+        - weight: 1
+          text: "Hai người hẹn đi dạo gần nhà thay cho chuyến lên núi."
+          effects: { relations: 2, happiness: -1 }
+    - id: b
+      label: "Cất đồ về chỗ cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn để áo khoác ngoài cùng, hôm sau lấy xuống đi một vòng quanh phố."
+          effects: { happiness: 0 }
+
+- id: hist_norway_2000_covid_pickup
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, rain]
+  title: "Túi hàng ngoài cửa"
+  text: "Một hàng xóm phải tự cách ly mấy ngày, nhờ bạn mua giúp vài thứ. Đến cửa hàng, hai món trong danh sách đã hết sạch."
+  when: "year >= 2020 && year <= 2021 && age >= 18 && age <= 72"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Gọi hỏi trước khi mua món khác"
+      outcomes:
+        - weight: 1
+          text: "Họ nói món nào cần nhất. Bạn để đúng túi trước cửa rồi lùi ra."
+          effects: { relations: 2 }
+    - id: b
+      label: "Ghé thêm một cửa hàng"
+      outcomes:
+        - weight: 1
+          text: "Tuy mất thêm thời gian, bạn vẫn mua đủ đúng món họ cần."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_covid_counter
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [market, market_stall]
+  title: "Vạch đứng trước quầy"
+  text: "Quầy hàng dán vạch để người mua đứng cách nhau. Lúc đông, người đến sau tưởng hàng chờ nằm về phía cửa kia."
+  when: "year >= 2020 && year <= 2021 && age >= 18 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chỉ chỗ cuối hàng"
+      outcomes:
+        - weight: 1
+          text: "Người ấy vòng lại, chừa được lối ra vào."
+          effects: { relations: 1 }
+    - id: b
+      label: "Nhắc quầy dời tấm biển"
+      outcomes:
+        - weight: 1
+          text: "Họ xoay tấm biển ra ngoài. Lượt sau ít ai đi nhầm hơn."
+          effects: { relations: 2, renown: 1 }
+
+- id: hist_norway_2000_covid_choir
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [hearth, night]
+  title: "Tập hát mỗi người một nhịp"
+  text: "Buổi tập hát chuyển sang gặp qua màn hình. Người bắt nhịp đã dừng mà tiếng vài người vẫn còn theo sau."
+  when: "year >= 2020 && year <= 2021 && age >= 12 && age <= 85 && home_has.video_call"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tập từng đoạn một"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm tắt tiếng khi hát theo, rồi lần lượt mở lại để nghe nhau."
+          effects: { happiness: 1 }
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Xin phần bè về tự tập"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận bản thu, nghe mãi mới tìm ra chỗ mình hay hát sớm."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_covid_reopening
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, day]
+  title: "Ghế ngoài sân"
+  text: "Chỗ gặp quen vừa mở cửa lại, nhưng người bạn hẹn vẫn ngại ngồi trong phòng đông. Ngoài sân có một bàn trống dưới mái hiên."
+  when: "year >= 2020 && year <= 2022 && age >= 10 && age <= 87"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chuyển ra ngồi ngoài"
+      outcomes:
+        - weight: 1
+          text: "Gió lạnh, hai người giữ tách bằng cả hai tay và nói hết chuyện định kể."
+          effects: { relations: 2 }
+    - id: b
+      label: "Hẹn lúc vắng hơn"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận lời ngay, lần sau tới trước cả bạn."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_fosen_map_fold
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [western_street, desk]
+  title: "Đường qua bãi chăn"
+  text: "Ở buổi nói chuyện về Fosen, một người chăn tuần lộc đặt hai tấm bản đồ cạnh nhau. Hàng rào và đường mới cắt qua chỗ đàn thường đi."
+  when: "year >= 2021 && year <= 2025 && age >= 16 && age <= 78"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi về lối đi mùa đông"
+      outcomes:
+        - weight: 1
+          text: "Người ấy chỉ trên bản đồ đường đàn tránh vùng tuyết đóng cứng."
+          skills: { scholarship: 3 }
+    - id: b
+      label: "Xin xem bản đồ sau buổi họp"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ra cùng một đường mà mỗi bản đồ đánh dấu khác nhau."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_fosen_explain
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [western_street, desk]
+  title: "Một trang nói về phán quyết"
+  text: "Một nhóm chuẩn bị tờ giới thiệu phán quyết ở Fosen. Người sửa bản in nhờ bạn xem có chỗ nào dễ gây hiểu lầm không."
+  when: "year >= 2021 && year <= 2025 && age >= 17 && age <= 76"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đọc phần nói về quyền chăn nuôi"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạch dưới câu ghi rõ nhóm chăn tuần lộc bị ảnh hưởng ra sao."
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Hỏi người soạn câu khó nhất"
+      outcomes:
+        - weight: 1
+          text: "Hai người sửa câu ấy cho vừa một dòng, không phải rút mất ý."
+          skills: { scholarship: 1, craft: 1 }
+
+- id: hist_norway_2000_fosen_sign
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [western_street, rain]
+  title: "Chữ nhòe trên biển giấy"
+  text: "Ngoài cửa buổi gặp về Fosen, tờ giấy trên tấm biển bị mưa làm nhòe. Người cầm biển hỏi trong phòng có cây bút nào đậm nét hơn không."
+  when: "year >= 2023 && year <= 2025 && age >= 16 && age <= 77"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Kiếm bìa khô"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp họ chép lại dòng chữ trước khi buổi gặp bắt đầu."
+          effects: { relations: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Nhường một chỗ dưới mái"
+      outcomes:
+        - weight: 1
+          text: "Hai người đứng lùi vào, để phần bìa còn lại khỏi ướt."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_fosen_winter_walk
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [village, snow]
+  title: "Lối đi trước mùa tuyết"
+  text: "Một người dự buổi trao đổi về Fosen kể trên sơ đồ có đoạn trông như đường bằng, nhưng người dẫn đàn biết rõ mùa đông chỗ ấy đóng băng."
+  when: "year >= 2021 && year <= 2025 && age >= 16 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi họ đã ghi lại chưa"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp đánh dấu đoạn đó cạnh ghi chú của người dẫn đàn."
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Giữ lời kể để hỏi thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép vào sổ câu cần hỏi ở buổi họp sau."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_fosen_translation
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [western_street, desk]
+  title: "Từ nào để nguyên"
+  text: "Tờ thông tin về chăn tuần lộc có một địa danh Sámi mà người chế bản định thay bằng tên trên bản đồ đường bộ."
+  when: "year >= 2021 && year <= 2025 && age >= 15 && age <= 73"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi cách ghi cả hai tên"
+      outcomes:
+        - weight: 1
+          text: "Khi in lại, người đọc có thể tìm đúng địa điểm bằng tên họ đang dùng."
+          effects: { relations: 2 }
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Hỏi người đọc cách phát âm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ họ nói chậm hai lần rồi mới dám đọc thử."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_fosen_evening
+  status: reviewed
+  brief: norway/2000-2025
+  sensitive: true
+  scene: [hearth, night]
+  title: "Chỗ còn để trắng trong biên bản"
+  text: "Sau cuộc trao đổi về cách dùng đất ở Fosen, có người để lại một tờ giấy ghi những câu phía chăn nuôi chưa được trả lời."
+  when: "year >= 2021 && year <= 2025 && age >= 20 && age <= 81"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đề nghị đưa vào biên bản"
+      outcomes:
+        - weight: 1
+          text: "Người ghi chép dành hẳn một mục cho các câu chưa có lời đáp."
+          effects: { relations: 2, renown: 1 }
+    - id: b
+      label: "Chuyền lại cho người giữ giấy tờ"
+      outcomes:
+        - weight: 1
+          text: "Tờ giấy được kẹp vào đúng tập, khỏi lẫn với bản in chương trình."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_bank_identity
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Mã đến sau khi chờ hết giờ"
+  text: "Bạn đang làm giấy tờ qua mạng thì trang web báo hết phiên chờ. Đúng lúc ấy mã xác nhận mới tới."
+  when: "year >= 2004 && year <= 2025 && age >= 18 && age <= 85 && home_has.internet"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Thử lại khi đường truyền ổn định"
+      outcomes:
+        - weight: 1
+          text: "Lần này bạn nhập xong, rồi ghi lại giờ đã gửi hồ sơ."
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Hỏi chỗ nộp trực tiếp"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên ở quầy chỉ đúng nơi tiếp nhận hồ sơ cho bạn."
+          effects: { relations: 3 }
+
+- id: hist_norway_2000_bank_help
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Điện thoại đưa qua bàn"
+  text: "Một người nhờ bạn chỉ cách xác nhận giao dịch rồi định dúi cả máy vào tay bạn."
+  when: "year >= 2015 && year <= 2025 && age >= 18 && age <= 79"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đọc từng bước cho họ làm"
+      outcomes:
+        - weight: 1
+          text: "Họ tự bấm chỗ cần bấm, lần sau nhớ được bước đầu tiên."
+          effects: { relations: 2 }
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Chỉ chỗ có người hướng dẫn"
+      outcomes:
+        - weight: 1
+          text: "Họ cầm máy đi hỏi và quay lại báo đã làm xong."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_bank_cash
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [market, market_stall]
+  title: "Tờ tiền nhàu ở quầy"
+  text: "Một quầy nhỏ quen nhận tiền qua mã thanh toán. Người đứng trước bạn chỉ đem tiền mặt, còn hộp đựng tiền lẻ gần như trống."
+  when: "year >= 2017 && year <= 2025 && age >= 16 && age <= 84"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi có cần đổi tiền lẻ"
+      outcomes:
+        - weight: 1
+          text: "Quầy bên cạnh đổi được, người chờ phía sau nhích lên một bước."
+          effects: { relations: 2 }
+    - id: b
+      label: "Giữ chỗ trong hàng"
+      outcomes:
+        - weight: 1
+          text: "Người mua sang quầy bên rồi trở lại, không phải xếp hàng từ đầu."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_bank_password
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [hearth, night]
+  title: "Tên trường trên màn hình nhỏ"
+  text: "Trang đăng ký lớp học hiện hai trường có tên gần giống nhau. Một người quen hỏi bạn xem có phải họ chọn nhầm không."
+  when: "year >= 2015 && year <= 2025 && age >= 15 && age <= 77 && home_has.internet"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đối chiếu địa chỉ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn ra hai trường nằm ở hai thị trấn khác nhau."
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Tìm giờ gọi văn phòng"
+      outcomes:
+        - weight: 1
+          text: "Họ gọi lại vào sáng hôm sau, kịp sửa trước hạn đăng ký."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_winter_bill
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [hearth, night]
+  title: "Hóa đơn tháng lạnh"
+  text: "Tiền điện tháng này cao hơn hẳn. Bạn lấy hai hóa đơn cũ, dò xem tiền tăng do dùng nhiều hơn hay do giá."
+  when: "year >= 2021 && year <= 2025 && age >= 20 && age <= 85"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "So từng khoản trên giấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy một phần tăng vì giá, một phần vì phải sưởi thêm đêm rét."
+          effects: { happiness: -1 }
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Hỏi người ở căn bên"
+      outcomes:
+        - weight: 1
+          text: "Họ mang hóa đơn sang đối chiếu. Hóa ra hai nhà đang trả theo hai gói cước khác nhau."
+          effects: { relations: 2, happiness: -1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_winter_room
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [village, snow]
+  title: "Một khe gió dưới cửa"
+  text: "Buổi tối, phòng ấm mà sát chân cửa vẫn lạnh. Bạn đặt tay xuống thấp rồi thấy gió luồn qua lớp nẹp cũ."
+  when: "year >= 2021 && year <= 2025 && age >= 18 && age <= 85"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi chỗ mua nẹp vừa cửa"
+      outcomes:
+        - weight: 1
+          text: "Bạn thay được nẹp trước đợt lạnh sau."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Chuyển ghế ra xa chỗ gió"
+      outcomes:
+        - weight: 1
+          text: "Ngồi ở góc mới, bạn thấy căn phòng đủ ấm để đọc thêm."
+          effects: { happiness: 1 }
+
+- id: hist_norway_2000_winter_laundry
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [hearth, night]
+  title: "Giờ giặt ở tầng dưới"
+  text: "Người ở khu nhà muốn đổi giờ dùng máy giặt vì giá điện thay đổi trong ngày. Có người chỉ rảnh vào lúc đang có lượt người khác."
+  when: "year >= 2021 && year <= 2025 && age >= 18 && age <= 83"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đề nghị thử lịch mới một tuần"
+      outcomes:
+        - weight: 1
+          text: "Mấy người đổi được lượt, rồi để riêng một buổi cho ai cần giặt gấp."
+          effects: { relations: 2, renown: 1 }
+    - id: b
+      label: "Giữ lịch và ghi lại vướng mắc"
+      outcomes:
+        - weight: 1
+          text: "Cuối tuần, cả nhóm có mấy ví dụ cụ thể để bàn lại."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_2000_winter_advice
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Bản chỉ dẫn trong thư viện"
+  text: "Thư viện bày tờ hướng dẫn đọc hóa đơn điện. Bạn thấy có người kẹp ba tờ vào nhau vì không biết tờ nào cần mang về."
+  when: "year >= 2021 && year <= 2025 && age >= 17 && age <= 81"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi xem họ muốn tra phần nào"
+      outcomes:
+        - weight: 1
+          text: "Họ chỉ đúng dòng giá mỗi giờ. Bạn tìm bản in có ví dụ dễ đọc."
+          effects: { relations: 3 }
+    - id: b
+      label: "Lấy thêm bản in chữ lớn"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên lấy từ ngăn kéo mấy tờ dễ nhìn hơn và để ngay trên bàn."
+          effects: { relations: 1 }
+
+- id: hist_norway_2000_public_roof
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, day]
+  title: "Lối dốc lên mái nhà hát"
+  text: "Trên đường dạo qua cảng Oslo, bạn thấy người ta đi bộ lên mái nhà hát theo mặt đá nghiêng. Một người đứng dưới hỏi có lối nào thoai thoải hơn không."
+  when: "year >= 2008 && year <= 2025 && age >= 11 && age <= 85"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chỉ đường vòng từ bến"
+      outcomes:
+        - weight: 1
+          text: "Hai người đi chậm lên và dừng ở chỗ nhìn được tàu ra vào."
+          effects: { relations: 3 }
+    - id: b
+      label: "Đứng dưới nhìn ra nước"
+      outcomes:
+        - weight: 1
+          text: "Tiếng người trên cao lẫn với tiếng bước chân trên mặt đá."
+          effects: { happiness: 1 }
+
+- id: hist_norway_2000_public_library
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [western_street, desk]
+  title: "Sách mượn trước kỳ nghỉ"
+  text: "Buổi cuối trước kỳ nghỉ, một hàng người kéo va li đứng chắn kín quầy trả sách. Bạn vẫn còn một cuốn đọc dở."
+  when: "year >= 2000 && year <= 2025 && age >= 8 && age <= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin gia hạn cuốn đang đọc"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang sách về và đọc nốt đoạn bỏ dở bên cửa sổ."
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Đổi lấy cuốn mỏng hơn"
+      outcomes:
+        - weight: 1
+          text: "Cuốn mới vừa khít ngăn ngoài túi, đủ để đọc trong lúc chờ xe."
+          effects: { happiness: 1 }
+
+- id: hist_norway_2000_public_skis
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [village, snow]
+  title: "Ván trượt mượn vừa chân"
+  text: "Buổi trượt tuyết của trường có một góc để đồ mượn. Bạn thử hai đôi giày, một đôi quá rộng, đôi kia thiếu khóa."
+  when: "year >= 2000 && year <= 2025 && age >= 9 && age <= 17 && in_school"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Nhờ đổi đúng cỡ"
+      outcomes:
+        - weight: 1
+          text: "Người trông đồ tìm được đôi khác trong thùng vừa mang ra."
+          effects: { relations: 1 }
+    - id: b
+      label: "Đổi với một bạn cùng lớp"
+      outcomes:
+        - weight: 1
+          text: "Bạn kia đi vừa đôi rộng, còn bạn đi vừa đôi họ đang giữ."
+          effects: { relations: 2 }
+
+- id: hist_norway_2000_public_pier
+  status: reviewed
+  brief: norway/2000-2025
+  scene: [nordic_harbor, fog]
+  title: "Bản đồ treo ở bến"
+  text: "Tấm bản đồ chỉ đường đi bộ sát biển bị bạc một góc. Khách hỏi bạn lối nào ra được bờ nước mà không phải trèo qua đá."
+  when: "year >= 2000 && year <= 2025 && age >= 17 && age <= 80"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đi một đoạn để chỉ lối"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ ra đường vòng có bậc thấp hơn và quay lại trước khi tàu tới."
+          effects: { relations: 3 }
+    - id: b
+      label: "Ghi chú cho người giữ bến"
+      outcomes:
+        - weight: 1
+          text: "Lần sau qua, bạn thấy họ đã dán một mũi tên ở đúng chỗ."
+          effects: { relations: 2, renown: 1 }

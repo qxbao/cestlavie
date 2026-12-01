@@ -152,4 +152,4 @@ function composeFrame(picture: ScenePicture, t: number): IndexedFrame {
 
 /** The named settings with their own scenery and no farmyard; any other name is drawn as a village. The Korean town keeps
  *  the farmyard among its old hanok and loses it among the modern blocks. */
-const settingsDrawn: Readonly<Record<string, true>> = { city: true, stilt_house: true, western_street: true, indonesian_town: true, market: true };
+const settingsDrawn: Readonly<Record<string, true>> = { city: true, stilt_house: true, western_street: true, indonesian_town: true, market: true, nordic_harbor: true };

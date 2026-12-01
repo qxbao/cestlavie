@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Fictional lives around changes documented in the Norway period brief.
+
+- id: hist_norway_1850_school_walk
+  status: reviewed
+  brief: norway/1850-1900
+  scene: [village, winter]
+  title: "Con dốc tới trường"
+  text: "Nhà trường báo từ nay mở lớp cho trẻ đến năm mười bốn tuổi. Hôm tuyết phủ kín con dốc, bạn cuốc bộ tới lớp mất gấp đôi ngày thường."
+  when: "year >= 1889 && year <= 1900 && age >= 8 && age <= 13 && in_school && residence == \"rural\""
+  weight: 4
+  once: true
+  choices:
+    - id: together
+      label: "Hẹn bạn cùng đi"
+      outcomes:
+        - weight: 1
+          text: "Hai đứa hẹn nhau ở ngã rẽ. Gặp hôm gió buốt, đứa đi trước quay lại dắt đứa đi sau."
+          effects: { relations: 2 }
+    - id: boots
+      label: "Mượn ủng của người nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được đôi ủng hơi rộng, nhét thêm giẻ vào mũi rồi đi thử một vòng sân."
+          effects: { health: 1 }
+
+- id: hist_norway_1850_archived_book
+  status: reviewed
+  brief: norway/1850-1900
+  scene: [desk, day]
+  title: "Một cuốn sách dùng chung"
+  text: "Trường mới nhận một ít sách. Cuốn bạn cầm có cả bài đọc về địa lý, bên lề vẫn còn vài chữ bút chì của người học trước."
+  when: "year >= 1889 && year <= 1900 && age >= 8 && age <= 13 && in_school"
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lần theo tên những dòng sông rồi thử tìm con sông chảy gần nhà."
+      effects: { knowledge: 2 }
+
+- id: hist_norway_1850_daughter_exam
+  status: reviewed
+  brief: norway/1850-1900
+  scene: [desk, day]
+  title: "Giấy ghi danh dự thi"
+  text: "Ở Na Uy, phụ nữ đã được dự kỳ thi vào đại học. Bạn xin tờ đơn ghi danh, đọc tới cuối trang mới hay phải tự xoay xở học thêm mấy môn trường cũ chưa dạy."
+  when: "year >= 1882 && year <= 1900 && age >= 17 && age <= 24 && sex == \"female\" && knowledge >= 35"
+  weight: 4
+  once: true
+  choices:
+    - id: study
+      label: "Tìm người học cùng"
+      outcomes:
+        - weight: 1
+          text: "Một người quen mang cho bạn sách cũ. Hai người chia nhau học rồi giảng lại phần vừa đọc."
+          effects: { knowledge: 2, relations: 1 }
+    - id: delay
+      label: "Lùi lại một năm ôn thi"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp tờ ghi danh lại. Lần tới, ít nhất bạn đã biết mình còn thiếu môn nào."
+          effects: { happiness: -1, knowledge: 1 }
+
+- id: hist_norway_1850_coin_shop_board
+  status: reviewed
+  brief: norway/1850-1900
+  scene: [market, day]
+  title: "Giá viết bằng krone"
+  text: "Trong tiệm, bảng giá cũ tính bằng đồng speciedaler vẫn còn treo. Chủ tiệm viết thêm giá bằng krone ngay bên dưới để khách quen khỏi nhầm."
+  when: "year >= 1875 && year <= 1878 && age >= 9 && age <= 16"
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lấy số tiền trong túi ra nhẩm. Đến khi tới lượt, bạn đã biết mình sẽ còn lại bao nhiêu."
+      effects: { knowledge: 2 }
+
+- id: hist_norway_1850_coin_house_book
+  status: reviewed
+  brief: norway/1850-1900
+  scene: [desk, day]
+  title: "Hai cột trong sổ nhà"
+  text: "Trong cuốn sổ nhà, các khoản từ năm trước vẫn ghi bằng đồng speciedaler. Bìa sau chú thích vội: một đồng cũ đổi bốn krone."
+  when: "year >= 1875 && year <= 1879 && age >= 22"
+  weight: 4
+  once: true
+  choices:
+    - id: rewrite
+      label: "Chép lại các khoản còn nợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn dò từng dòng rồi gạch ngang những khoản đã trả. Cuốn sổ mới mỏng đi gần một nửa."
+          effects: { knowledge: 1 }
+    - id: keep
+      label: "Giữ cả hai cách tính"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết thêm một cột bên lề. Người đem tiền đến trả vẫn đọc được số họ đã ghi nhớ."
+          effects: { relations: 1 }
+
+- id: hist_norway_1850_currency_border
+  status: reviewed
+  brief: norway/1850-1900
+  scene: [market, day]
+  title: "Đồng tiền bên kia biên giới"
+  text: "Một người đi buôn đặt lên quầy đồng krona Thụy Điển. Người bán nhận ra ngay mệnh giá, dù dòng chữ quanh hình nhà vua khác dòng chữ trên đồng tiền Na Uy."
+  when: "year >= 1876 && year <= 1900 && age >= 18 && residence == \"urban\""
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lật đồng tiền xem kỹ rồi trả lại. Lần sau thấy một đồng như thế, bạn biết người ta đã mang nó từ đâu về."
+      effects: { knowledge: 1 }
+
+- id: hist_norway_1850_read_both
+  status: reviewed
+  brief: norway/1850-1900
+  scene: [desk, day]
+  title: "Hai cách viết một câu"
+  text: "Trường cho học sinh đọc cả hai lối viết tiếng Na Uy. Đến đoạn đối thoại, bạn thấy vài từ trong sách nghe giống hệt giọng các cụ trong làng."
+  when: "year >= 1892 && year <= 1900 && age >= 9 && age <= 13 && in_school"
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc thử một câu thành tiếng, rồi đem đoạn ấy về đọc cho người nhà nghe."
+      effects: { knowledge: 1, relations: 1 }
+
+- id: hist_norway_1850_compare_school
+  status: reviewed
+  brief: norway/1850-1900
+  scene: [desk, day]
+  title: "Họp chọn sách cho trường"
+  text: "Hội đồng trường có quyền chọn lối viết dùng trong giờ học. Đến buổi họp, hai cuốn sách mẫu được chuyền quanh để người lớn đọc thử."
+  when: "year >= 1892 && year <= 1900 && age >= 25 && home.children_here > 0 && kin.eldest >= 7 && kin.eldest <= 14"
+  weight: 4
+  once: true
+  choices:
+    - id: listen
+      label: "Nghe cả hai bên đọc một đoạn"
+      outcomes:
+        - weight: 1
+          text: "Cuối buổi, bạn mượn được hai trang mẫu đem về cho con xem."
+          effects: { relations: 2 }
+    - id: ask
+      label: "Hỏi trẻ sẽ học lối viết còn lại ra sao"
+      outcomes:
+        - weight: 1
+          text: "Hội đồng giải thích học sinh vẫn sẽ tập đọc cả hai. Bạn ghi lại tên sách để tìm mượn."
+          effects: { knowledge: 2 }

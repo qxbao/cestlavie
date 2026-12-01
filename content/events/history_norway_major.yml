@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Historical anchors are sourced in the briefs. The 2042 flood planning scene is speculative.
+
+- id: major_norway_1850_rail
+  status: reviewed
+  brief: norway/1850-1900
+  salience: major
+  once: true
+  scene: [western_street, day]
+  title: "Chuyến tàu qua Eidsvoll"
+  text: "Năm 1854, tuyến Hovedbanen khai trương. Báo in hình đầu máy đen sì, còn người từng quen xe ngựa đã bắt đầu tính quãng đường theo giờ tàu."
+  when: "year == 1854 && age >= 7"
+  weight: 1
+  choices:
+    - id: a
+      label: "Đến xem chuyến tàu đầu"
+      outcomes:
+        - weight: 1
+          text: "Tiếng còi làm đám đông giật mình. Khi đoàn tàu khuất sau khúc ngoặt, bạn vẫn còn nghe ray rung dưới đất."
+          effects: { happiness: 2 }
+    - id: b
+      label: "Hỏi giá gửi một kiện hàng"
+      outcomes:
+        - weight: 1
+          text: "Người bán vé viết giá cước ra mép tờ báo. Bạn gấp lại đem về để cả nhà tính xem gửi tàu có lời hơn gửi xe không."
+          skills: { scholarship: 2 }
+
+- id: major_norway_1900_occupation
+  status: reviewed
+  brief: norway/1900-1945
+  salience: major
+  once: true
+  sensitive: true
+  scene: [western_street, night]
+  title: "Tin quân Đức tiến vào"
+  text: "Tháng Tư năm 1940, tin Đức Quốc xã tấn công Na Uy truyền từ đài đến từng cửa hiệu. Buổi sáng người ta còn xếp hàng mua bánh, buổi chiều đã có người tìm chỗ lánh."
+  when: "year == 1940 && age >= 8 && polity == \"norway_occupation\""
+  weight: 1
+  choices:
+    - id: a
+      label: "Gõ cửa báo cho hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn gặp người hàng xóm vẫn ngồi sửa giày bên cửa sổ, chưa hay tin. Hai bên dặn nhau lát nữa sang xem có cần giúp gì không."
+          effects: { relations: 2, happiness: -2 }
+    - id: b
+      label: "Về thu xếp giấy tờ và đồ ấm"
+      outcomes:
+        - weight: 1
+          text: "Bạn buộc lại túi áo len. Việc nhỏ ấy làm tay bớt run, dù chưa ai nói được ngày mai sẽ ra sao."
+          effects: { happiness: -1 }
+
+- id: major_norway_1945_liberation
+  status: reviewed
+  brief: norway/1945-1975
+  salience: major
+  once: true
+  sensitive: true
+  scene: [western_street, day]
+  title: "Cờ trở lại bên cửa sổ"
+  text: "Tháng Năm năm 1945, tin quân Đức đầu hàng lan khắp Na Uy. Cờ treo rợp bên các khung cửa sổ, nhưng nhiều gia đình vẫn chưa biết khi nào người đi xa mới về."
+  when: "year == 1945 && age >= 6"
+  weight: 1
+  choices:
+    - id: a
+      label: "Ra phố cùng đoàn người"
+      outcomes:
+        - weight: 1
+          text: "Cả phố cùng hát, có người chỉ đứng lặng mà khóc. Trên đường về, lâu lắm rồi bạn mới lại thấy cửa sổ nhà nào cũng mở toang."
+          effects: { happiness: 3, relations: 1 }
+    - id: b
+      label: "Giúp hàng xóm gửi thư báo tin"
+      outcomes:
+        - weight: 1
+          text: "Bạn đánh vần từng tên làng để viết cho đúng. Niềm vui đến chậm hơn lúc nghe tiếng reo ngoài phố, nhưng ở lại lâu hơn."
+          effects: { relations: 3 }
+
+- id: major_norway_1975_referendum
+  status: reviewed
+  brief: norway/1975-2000
+  salience: major
+  once: true
+  scene: [western_street, desk]
+  title: "Đêm đếm phiếu"
+  text: "Na Uy bỏ phiếu về việc gia nhập Liên minh châu Âu. Người ủng hộ muốn có tiếng nói chung ở châu Âu, người muốn đứng ngoài lại lo giữ quyền tự quyết chuyện đánh cá và làm nông."
+  when: "year == 1994 && age >= 12"
+  weight: 1
+  choices:
+    - id: a
+      label: "Nghe cuộc tranh luận ở hội trường"
+      outcomes:
+        - weight: 1
+          text: "Sau hai lượt phát biểu, bạn nghe một chủ thuyền và một người làm công xưởng hỏi nhau về chính công việc của mình. Câu chuyện bớt gay gắt khi họ thôi đoán hộ phía kia."
+          effects: { relations: 1 }
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Ở lại nghe đài công bố kết quả"
+      outcomes:
+        - weight: 1
+          text: "Đài báo phe phản đối đã thắng. Bạn tắt máy khi người dẫn bắt đầu đọc lại từng con số, ngồi thêm một lát trong yên lặng."
+          effects: { happiness: 1 }
+
+- id: major_norway_2000_july
+  status: reviewed
+  brief: norway/2000-2025
+  salience: major
+  once: true
+  sensitive: true
+  scene: [western_street, rain]
+  title: "Những bông hồng tháng Bảy"
+  text: "Sau các vụ tấn công ngày 22 tháng 7 ở Oslo và trên đảo Utøya, người dân đặt đầy hoa và thiệp tưởng niệm ngoài quảng trường. Một người dừng trước những dòng chữ viết tay, đọc đi đọc lại không nói một lời."
+  when: "year == 2011 && age >= 10"
+  weight: 1
+  choices:
+    - id: a
+      label: "Đến đặt một bông hồng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt hoa xuống chỗ còn trống, rồi lùi ra để người sau bước tới. Trên đường về, có người đi cạnh bạn một đoạn dài."
+          effects: { relations: 2, happiness: -2 }
+    - id: b
+      label: "Dành buổi tối để gọi hỏi thăm"
+      outcomes:
+        - weight: 1
+          text: "Bạn để người ở đầu dây bên kia kể đến khi họ tự muốn dừng. Cuộc gọi kéo dài hơn bạn nghĩ."
+          effects: { relations: 3, happiness: -1 }
+
+- id: major_norway_2025_adapt
+  status: reviewed
+  brief: norway/2025-2075
+  salience: major
+  once: true
+  scene: [rain, flood]
+  title: "Những vạch nước trên tường"
+  text: "Sau vài trận mưa lớn, thị trấn mở cửa nhà văn hóa cho người dân xem bản đồ ngập mới. Nét mực xanh trên giấy chạy qua bến phà, chân cầu và cả dãy nhà vốn nằm ở chỗ cao ráo."
+  when: "year == 2042 && age >= 8"
+  weight: 1
+  choices:
+    - id: a
+      label: "Đánh dấu lối đi bộ còn qua được"
+      outcomes:
+        - weight: 1
+          text: "Bạn khoanh chỗ bậc thềm cao và cây cầu nhỏ sau trường. Nhóm lập bản đồ bổ sung cả hai vào tờ hướng dẫn phát cho khu phố."
+          effects: { relations: 2 }
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Nghe bàn cách giữ lối xuống bến"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe hai phương án: làm đường vòng đi xa hơn hoặc nâng dốc ngay tại bến. Khi ra về, bạn thử đi bộ hết đoạn đường vòng họ vừa nêu."
+          effects: { happiness: -1 }
+          skills: { scholarship: 2 }
