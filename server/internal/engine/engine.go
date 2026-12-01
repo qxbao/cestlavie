@@ -183,6 +183,7 @@ type Life struct {
 	earned          []string        // Imprints the Life earned by its cards, for the next Life (ADR 0030)
 	summits         map[string]bool // the heights reached at least once (summit.go, ADR 0033)
 	insuredYears    int             // years of social insurance paid in (pension.go, ADR 0034)
+	peakWealth      int             // the highest Wealth since the age of 18 (`peak_wealth`)
 	insuredPay      float64         // the sum of those years' pay, in median incomes
 	insuredYear     int             // the last year that paid in
 	rec             *[]Year         // the Soul's trace of played years, when it keeps one
@@ -680,6 +681,9 @@ func (l *Life) stepYearRaw() Year {
 		y.Entries = append(y.Entries, e)
 	}
 	l.adaptStats()
+	if age >= adultAge {
+		l.peakWealth = max(l.peakWealth, l.stats.Wealth)
+	}
 	l.imprintYear()
 	l.accrueInterest()
 	y.Entries = append(y.Entries, l.advanceInvestments()...)

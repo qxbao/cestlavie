@@ -24,7 +24,7 @@ func (l *Life) setContextEnv(env *content.Env, year int) {
 	env.StateJobs = l.c.Investment.PrivateBanned(l.terr.ID, year)
 	l.setOfficeEnv(env, year)
 	env.Summit = l.summitEnv()
-	env.InsuredYears = l.insuredYears
+	env.InsuredYears, env.PeakWealth = l.insuredYears, l.peakWealth
 	env.WorkYears = 0
 	for _, o := range l.c.Occupations {
 		env.WorkYears += l.investment.tradeYears[o.ID]
