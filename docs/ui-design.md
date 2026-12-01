@@ -265,7 +265,8 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
 - A job offer is answered only on its card (the modal); the Occupation panel keeps "Tìm việc" and never lists offers to take (settled with the user 2026-12-02, so the two never disagree).
 - Decision options: rounded panels (not pills), the label's first line centred on the number, details under it, the risk mark under them; a low risk is not shown.
 - Spend: the title, one line of income, the rows; "Lối sống" is a short two-column ledger of the settings with "Điều chỉnh" to open the choices; values in today's dollars read "≈ 39 USD".
-- Sổ Nam Tào on the play screen is a hanging scroll between two wooden rods (paper for a Life in either theme, lacquer for a Soul); its head rolls it up to one line (name and Can Chi year) and down again, remembered per device; the Can Chi seal is stamped beside the name, never under the words.
+- Sổ Nam Tào on the play screen is a hanging scroll between two wooden rods (paper for a Life in either theme, lacquer for a Soul); its head rolls it up to one line (name and Can Chi year) and down again, remembered per device; the Can Chi seal (the birth page's drawing, `ui/CanChiSeal.tsx`) is stamped large in the page's lower right corner like a real seal, under the words, faded and multiplied into the paper.
+- A Territory that is a region of its Country carries the Country's name wherever it is shown ("Nam Kỳ (Việt Nam)"): `qualify: true` in `content/world/world.yml`, applied by `Territory.NameAt`.
 - Hồ sơ của Kiếp (after death) is a page of the Sổ: name and years at its head, facts as ruled ledger lines, Alegreya years for the moments, no boxes and no pixel digits in labels.
 
 ### Scrollbars (settled 2026-12-02)

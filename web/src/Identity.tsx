@@ -6,6 +6,7 @@ import { composePortrait, type LifePortraitAppearance } from "./scene/composePor
 import type { ScenePicture } from "./scene/picture";
 import type { IndexedFrame } from "./scene/raster";
 import { canChi } from "./play/canChi";
+import { CanChiSeal } from "./ui/CanChiSeal";
 import { play } from "./play/strings";
 
 function Portrait({ frame, alt, stamp }: { frame: IndexedFrame; alt: string; stamp?: ReactNode }) {
@@ -63,7 +64,6 @@ function BookPage({ label: pageLabel, title, strip, portrait, name, sub, rows, s
             <p className="font-display text-xl font-bold leading-tight [text-wrap:balance] line-clamp-2 break-words">{name}</p>
             {sub && <p className="mt-1 text-xs text-fg-2">{sub}</p>}
           </div>
-          {seal}
         </div>
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
           {rows.map(([name, value]) => (
@@ -73,6 +73,7 @@ function BookPage({ label: pageLabel, title, strip, portrait, name, sub, rows, s
             </Fragment>
           ))}
         </dl>
+        {seal}
       </div>
       </div>
       <div className="id-rod" aria-hidden="true" />
@@ -125,9 +126,11 @@ export function LifeIdentity({ identity, portrait, birth, residence, work, faith
     // One fact a line: a list read down, never a ragged mix of lines and runs.
     shownFacts.length ? [f.facts, <span className="id-facts">{shownFacts.map((fact) => <span key={fact.label}>{fact.label}</span>)}</span>] : undefined,
   ] as ([string, ReactNode] | undefined)[]).filter((row): row is [string, ReactNode] => !!row);
-  // The Can Chi seal is stamped in son ink beside the name, clear of the words.
+  // The Can Chi seal is stamped like a real one: large, in the page's lower right corner, under the words and a
+  // little faded so they stay readable (the birth page's seal, the same drawing).
+  const [stem = "", branch = ""] = seal.split(" ");
   const stamp = seal && (
-    <span className="id-seal" role="img" aria-label={play.identity.seal(seal)}>{seal}</span>
+    <span className="id-stamp" role="img" aria-label={play.identity.seal(seal)}><CanChiSeal stem={stem} branch={branch} /></span>
   );
   return (
     <BookPage label={play.identity.page} title={play.identity.book} name={identity.name} rows={rows}
