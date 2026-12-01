@@ -20,6 +20,9 @@ func (l *Life) setLateEnv(env *content.Env) {
 	env.Retired = l.work.retired
 	rule := l.retirement(env.Year)
 	env.RetireAge, env.Pension = rule.Age, rule.Polity != ""
+	if _, least := rule.Years(); env.Pension && l.insuredYears >= least {
+		env.PensionDue = true
+	}
 	env.EarlyAge = env.RetireAge - l.c.Life.LateLife.Retirement.EarlyYears
 	env.InCare = l.facts[content.FactInCare] != ""
 	if median := l.market.medianIncome; median > 0 {

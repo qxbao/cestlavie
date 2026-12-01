@@ -508,7 +508,9 @@ realms:
       - { id: "pure_serve", name: "Giúp những linh hồn mới tới", growth: { merit: 1, karma: -1 }, meets: [{ role: friend, chance: 0.15 }] }
     # The Pure Land asks after ten years, and offers the vow to go down and help in the courts (2026-12-01 playtest: the
     # most devout Soul had the thinnest Afterlife, Abiding offered in its first years with nothing else to do).
-    abide: { when: "soul.merit >= 90 && soul.karma <= 10", label: "Nhập Niết bàn", after: 10 }
+    # A Soul on the vow (roles_pure_land.yml) Abides from its last rank only, as that Role says (2026-12-01 playtest:
+    # the Realm asked a rank-4 Bodhisattva first, so the top of the ladder was never needed).
+    abide: { when: 'soul.merit >= 90 && soul.karma <= 10 && role != "pure_land_vow"', label: "Nhập Niết bàn", after: 10 }
     moves:
       - { to: ten_courts, kind: offer, after: 3, every: 10, label: "Phát nguyện xuống Thập Điện cứu độ", text: "Từ hồ sen, bạn nghe vọng lên tiếng than khóc của những linh hồn đang chờ xét xử. Bạn có thể phát nguyện xuống Thập Điện, giúp họ qua cơn khổ. Đã rời hồ sen thì không quay lại được, và cửa Niết bàn cũng khép lại sau lưng bạn." }
     gate_options:

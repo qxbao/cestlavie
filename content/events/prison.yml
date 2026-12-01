@@ -10,7 +10,9 @@
   status: reviewed
   title: "Ra trước người xét xử"
   text: "Vụ việc của bạn đã đưa ra xét xử. Giữa phòng xử chật kín người, bản cáo trạng vừa đọc dứt, đến lượt bạn lên tiếng."
-  when: "!in_prison && age >= 16"
+  # A Life that has left the country escapes the court it was summoned to (2026-12-01 playtest: a draft dodger was
+  # tried years later, by then settled in the United States).
+  when: "!in_prison && !abroad && age >= 16"
   scene: [day]
   weight: 1
   planned: true
@@ -486,7 +488,7 @@
   status: reviewed
   title: "Câu hỏi về quá khứ"
   text: "Chủ chỗ làm hỏi bạn đã làm gì suốt mấy năm qua. Khoảng trống trong lời kể rõ mồn một giữa hai người."
-  when: "facts.served_time && !in_prison && age >= 18"
+  when: "facts.served_time && !in_prison && age >= 18 && fact_age.served_time <= 3"
   scene: [day]
   weight: 3
   once: true
@@ -523,7 +525,7 @@
   status: reviewed
   title: "Người nhà đón về"
   text: "Bạn đứng trước cửa nhà mình, không biết có nên gõ không. Những năm xa cách đã để lại ở cả hai phía nhiều điều chưa nói."
-  when: "facts.served_time && !in_prison && age >= 18"
+  when: "facts.served_time && !in_prison && age >= 18 && fact_age.served_time <= 3"
   scene: [hearth]
   weight: 3
   once: true
@@ -551,7 +553,7 @@
   status: reviewed
   title: "Người cũ tìm đến"
   text: "Người trong nhóm cũ đánh tiếng, bảo bạn vừa ra trại là họ hay ngay. Họ hẹn gặp, nói vẫn chừa sẵn một chỗ cho bạn."
-  when: "facts.served_time && !in_prison && age >= 18 && underworld >= 10"
+  when: "facts.served_time && !in_prison && age >= 18 && underworld >= 10 && fact_age.served_time <= 2"
   scene: [night]
   weight: 3
   once: true
@@ -565,7 +567,7 @@
           deeds: [theft]
         - weight: 1
           bad: true
-          text: "Lần này họ giao cho bạn phần việc nguy hiểm nhất, vì ai cũng biết bạn đã chịu án mà không khai ai ra."
+          text: "Lần này họ giao cho bạn phần việc nguy hiểm nhất, vì họ cho rằng người từng ngồi tù như bạn chẳng còn gì để mất."
           effects: { money: 0.08, underworld: 4, heat: 14, happiness: -3 }
           deeds: [theft]
     - id: decline
@@ -583,7 +585,7 @@
   status: reviewed
   title: "Bắt đầu lại"
   text: "Bạn ngồi nghĩ về những ngày sắp tới. Quá khứ không xóa được, nhưng phần còn lại của đời mình thì vẫn chưa viết xong."
-  when: "facts.served_time && !in_prison && age >= 18"
+  when: "facts.served_time && !in_prison && age >= 18 && fact_age.served_time <= 3"
   scene: [day]
   weight: 3
   once: true

@@ -41,7 +41,7 @@
       label: "Dọn một góc nhỏ, thắp nén hương"
       outcomes:
         - weight: 1
-          text: "Bạn đặt tấm ảnh lên kệ, bày chén nước, đĩa quả rồi thắp nén hương. Giữa căn phòng thuê xa lạ, khói hương làm lòng ấm lại."
+          text: "Bạn đặt tấm ảnh lên kệ, bày chén nước, đĩa quả rồi thắp nén hương. Giữa căn nhà nơi đất khách, khói hương làm lòng ấm lại."
           effects: { happiness: 1, money: -0.01 }
     - id: skip_it
       label: "Bỏ qua, không còn sức lo"
@@ -485,7 +485,7 @@
   scene: [village, altar]
   title: "Được cử làm trưởng họ"
   text: "Trưởng họ vừa mất. Buổi họp họ nhắc đến tên bạn: người có học, ăn ở đứng đắn lại ở ngay gần nhà thờ họ. Chức trưởng họ vừa vẻ vang, vừa lắm nhọc nhằn."
-  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 40 && age <= 70 && relations >= 40 && !in_prison && !in_service'
+  when: 'territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "korea_north", "korea_south", "japan"] && !(territory == "china" && year >= 1950 && year <= 1979) && !(territory == "korea_north" && year >= 1948) && !(territory == "vietnam_north" && year >= 1953 && year <= 1957) && age >= 40 && age <= 70 && relations >= 40 && heat < 50 && !in_prison && !in_service'
   weight: 4
   once: true
   choices:

@@ -272,7 +272,7 @@
 - id: path_trade_w4_partner_dispute
   status: reviewed
   title: "Hùn vốn đổ vỡ"
-  text: "Người hùn vốn lâu năm muốn rút phần mình, còn hai bên chưa thống nhất được sổ sách tính thế nào."
+  text: "Người từng góp vốn lúc bạn mới mở cơ sở nay đòi rút phần mình, còn hai bên chưa thống nhất được sổ sách tính thế nào."
   pursuits: [trade]
   when: "age >= 28 && age <= 70 && wealth >= 10 && len(businesses) > 0"
   scene: [ledger, day]
@@ -294,12 +294,12 @@
       label: "Giữ đúng từng dòng trong sổ"
       outcomes:
         - weight: 2
-          text: "Bạn giữ được trọn tiệm, nhưng người cũ không còn chào bạn nữa."
+          text: "Bạn giữ được trọn cơ sở, nhưng người cũ không còn chào bạn nữa."
           effects: { money: 0.4, relations: -3 }
           deeds: [trade]
         - weight: 2
           bad: true
-          text: "Người hùn vốn kiện ra quan, tốn kém mà bạn vẫn phải bồi thêm."
+          text: "Người góp vốn cũ kiện ra quan, tốn kém mà bạn vẫn phải bồi thêm."
           effects: { money: -1.2, happiness: -4, renown: -2 }
 
 - id: path_trade_w4_debt_book

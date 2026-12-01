@@ -59,7 +59,11 @@ type Env struct {
 	Businesses map[string]bool `expr:"businesses"`
 	// BizScale is the Scale of the largest business the Life holds (0 without one): 12 a leading firm, 40 a group,
 	// 200 a multinational (investment.yml business_rules.stages).
-	BizScale        float64         `expr:"biz_scale"`
+	BizScale float64 `expr:"biz_scale"`
+	// BizValue is the value of the Life's most valuable business in years of its market's median income (0 without
+	// one): a card that pays out of a sale of shares reads it, since a high Scale can sit on a firm worth little
+	// (2026-12-01 playtest: a Scale-22 firm worth 59,000 was offered a listing that paid three times that).
+	BizValue        float64         `expr:"biz_value"`
 	Age             int             `expr:"age"`
 	Year            int             `expr:"year"`
 	Health          int             `expr:"health"`
@@ -178,11 +182,15 @@ type Env struct {
 	// exists), so retirement cards read the table instead of listing Polities. Savings and Debt are the Life's cash and debts in years of the Territory-year's median income. OldestParent is
 	// the age of the oldest living mother or father (0 without one), GrownChildren the living children of 18 and over
 	// and ChildBond the closest of them (attachment 0-100, 0 without one).
-	Retired   bool    `expr:"retired"`
-	RetireAge int     `expr:"retire_age"`
-	EarlyAge  int     `expr:"early_age"`
-	Pension   bool    `expr:"pension"`
-	Savings   float64 `expr:"savings"`
+	Retired   bool `expr:"retired"`
+	RetireAge int  `expr:"retire_age"`
+	EarlyAge  int  `expr:"early_age"`
+	Pension   bool `expr:"pension"`
+	// PensionDue is true when the Life has paid social insurance long enough for a contributory pension (ADR 0034):
+	// a card that promises a pension to live on reads it, not `pension` (2026-12-01 playtest: a monk with 16 of 20
+	// years was told "Lương hưu đủ để sống" and retired to nothing).
+	PensionDue bool    `expr:"pension_due"`
+	Savings    float64 `expr:"savings"`
 	// CareCost is the yearly cost of each illness care (life.yml illness.care) the Life would pay in the Territory
 	// and year, in years of the median income after public health care: cards gate the costly care on savings.
 	CareCost      map[string]float64 `expr:"care_cost"`
@@ -357,7 +365,7 @@ type Outcome struct {
 	Branch string `yaml:"branch"`
 	// Atheism is the confirmed, deliberate rejection of every Faith: the Life ends in Dissolution.
 	Atheism    bool   `yaml:"atheism"`
-	Employment string `yaml:"employment"` // demote, dismiss or search (open the job board) for the current Occupation
+	Employment string `yaml:"employment"` // demote, dismiss, quit (leave of one's own will) or search (open the job board)
 	// Join puts the Life into an Occupation at a rank (or the highest rank below it that is open), as an accepted
 	// job offer would: a card that promises a post (a conscript kept on in the army) keeps its word.
 	Join       *JoinHook `yaml:"join"`
@@ -583,6 +591,11 @@ func (b *Bundle) Majors() []*Event { return b.majors }
 // SaliencePassage is the Salience of a rite of passage that comes in the first year its window opens.
 const SaliencePassage = "passage"
 
+// SaliencePressing is the Salience of a Life card that, while its `when` holds, is taken before the ordinary cards in
+// any year the event-chance roll draws a card (the law at the door of a Life whose Hiềm nghi stays high): a weight
+// alone drowned among thousands of open cards (2026-12-01 playtest).
+const SaliencePressing = "pressing"
+
 // KeepDraws narrows every random card draw (Life, major and Afterlife cards) to the events keep accepts. The other
 // events still resolve by id, so plans, follow-ups, diagnoses and debt cards keep working. Engine tests use it to
 // run on a fixture catalogue that adding shipped content never changes (ADR 0014).
@@ -778,8 +791,11 @@ func (b *Bundle) checkEvent(e *Event) []error {
 	}
 	switch {
 	case e.Salience == "":
-	case e.Salience != SalienceMajor && e.Salience != SaliencePassage:
-		bad("salience %q must be %q, %q or empty", e.Salience, SalienceMajor, SaliencePassage)
+	case e.Salience != SalienceMajor && e.Salience != SaliencePassage && e.Salience != SaliencePressing:
+		bad("salience %q must be %q, %q, %q or empty", e.Salience, SalienceMajor, SaliencePassage, SaliencePressing)
+	case e.Salience == SaliencePressing && (e.Planned || e.DebtDecision || len(e.Realms) > 0):
+		bad("a pressing card is a Life card of the open draw, neither planned nor a debt decision")
+	case e.Salience == SaliencePressing:
 	case !e.Once || e.Planned || e.DebtDecision:
 		bad("a %s card must be once, and neither planned nor a debt decision", e.Salience)
 	case e.Salience == SaliencePassage && len(e.Realms) > 0:
@@ -885,7 +901,7 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	if len(e.Realms) != 0 && len(o.AssetLoss)+len(o.BusinessLoss) != 0 {
 		errs = append(errs, fmt.Errorf("event %q %s: ownership effects require a Life card", eventID, where))
 	}
-	if o.Employment != "" && o.Employment != "demote" && o.Employment != "dismiss" && o.Employment != "search" {
+	if o.Employment != "" && o.Employment != "demote" && o.Employment != "dismiss" && o.Employment != "quit" && o.Employment != "search" {
 		errs = append(errs, fmt.Errorf("event %q %s: unknown employment effect %q", eventID, where, o.Employment))
 	}
 	if err := b.checkKarmaHook(o.Karma, len(e.Realms) != 0); err != nil {

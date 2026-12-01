@@ -102,7 +102,7 @@
   status: reviewed
   title: "Đại học dưới thời Pháp"
   text: "Cả xứ chỉ có một trường đại học và vài trường cao đẳng, nên mỗi chỗ ngồi đều phải tranh nhau. Trúng tuyển là nở mặt cả nhà."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory startsWith \"vietnam\" && year >= 1920 && year < 1945"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory startsWith \"vietnam\" && year >= 1920 && year < 1945"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -308,7 +308,7 @@
   sensitive: true
   title: "Thi vào đại học trong thời chiến"
   text: "Thời chiến, các trường đại học đều sơ tán lên vùng núi. Chỉ tiêu ít ỏi, ai đỗ cũng rạng danh cả làng; ngành học do nhà nước phân bổ theo nhu cầu."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && (territory == \"vietnam_north\" || territory == \"vietnam_north_central\") && year >= 1945 && year < 1976"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && (territory == \"vietnam_north\" || territory == \"vietnam_north_central\") && year >= 1945 && year < 1976"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -485,7 +485,7 @@
   sensitive: true
   title: "Thi vào đại học ở miền Nam"
   text: "Những trường đại học ở thành phố mở cửa cho ai đủ điểm, còn người khá giả có thể xin đi học nước ngoài. Học phí không rẻ, nhưng tấm bằng là tấm vé vào đời."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && (territory == \"vietnam_south\" || territory == \"vietnam_south_central\") && year >= 1945 && year < 1976"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && (territory == \"vietnam_south\" || territory == \"vietnam_south_central\") && year >= 1945 && year < 1976"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -705,7 +705,7 @@
   sensitive: true
   title: "Kỳ thi tuyển sinh đại học và cao đẳng"
   text: "Mỗi mùa hè hàng trăm nghìn thí sinh dồn về các điểm thi, chỉ một phần nhỏ được nhận. Cả xóm đợi tin báo kết quả."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory startsWith \"vietnam\" && year >= 1976 && year < 2000"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory startsWith \"vietnam\" && year >= 1976 && year < 2000"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -965,7 +965,7 @@
   status: reviewed
   title: "Mùa thi đại học"
   text: "Mùa thi đại học tới, lò luyện thi đông nghẹt người. Điểm chuẩn của mỗi ngành mỗi trường mỗi khác, mà học phí thì tăng theo từng năm."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory startsWith \"vietnam\" && year >= 2000"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory startsWith \"vietnam\" && year >= 2000"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -1234,7 +1234,7 @@
   status: reviewed
   title: "Thi vào đại học thời Dân quốc"
   text: "Các trường đại học danh tiếng ở thành phố tự tổ chức kỳ thi tuyển. Ai trúng tuyển là nở mặt nở mày, còn học phí thì không nhỏ."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"china\" && year >= 1906 && year < 1949"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"china\" && year >= 1906 && year < 1949"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -1418,7 +1418,7 @@
   sensitive: true
   title: "Thi vào đại học theo kế hoạch"
   text: "Chỉ tiêu đại học do nhà nước định theo nhu cầu, lý lịch gia đình cũng được xét kỹ. Từ năm 1966 kỳ thi bị đình chỉ, ai đi học đều phải do đơn vị tiến cử."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"china\" && year >= 1949 && year < 1977"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"china\" && year >= 1949 && year < 1977"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -1609,7 +1609,7 @@
   sensitive: true
   title: "Kỳ thi cao khảo"
   text: "Kỳ thi cao khảo dồn cả mười hai năm đèn sách vào vài ngày thi. Phần lớn thí sinh không có chỗ, mà điểm số lại định đoạt cả đời."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"china\" && year >= 1977"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"china\" && year >= 1977"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -1899,7 +1899,7 @@
   status: reviewed
   title: "Thi vào trường đại học thời thuộc địa"
   text: "Chỉ các thành phố lớn mới có đại học dạy theo kiểu phương Tây. Học phí cao, mà tấm bằng mở ra cả con đường làm quan chức."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"india\" && year < 1947"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"india\" && year < 1947"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -2104,7 +2104,7 @@
   status: reviewed
   title: "Thi vào đại học cạnh tranh"
   text: "Hàng triệu thí sinh đăng ký cho vài chục nghìn chỗ ở các trường kỹ thuật và y khoa danh tiếng. Mỗi nhà đều có người ôn thi miệt mài."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"india\" && year >= 1947"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"india\" && year >= 1947"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -2366,7 +2366,7 @@
   status: reviewed
   title: "Vào đại học của Đế quốc Nga"
   text: "Mỗi đại học nhận rất ít sinh viên, và chỗ ở các ngành như luật, y đều có hạn ngạch. Cánh cửa chỉ mở ra cho người có học phí và có tiếng giới thiệu."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"russia\" && year < 1918"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"russia\" && year < 1918"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -2551,7 +2551,7 @@
   status: reviewed
   title: "Kỳ thi vào viện cao đẳng"
   text: "Muốn vào đại học phải qua kỳ thi tuyển. Chỗ học miễn phí và sinh viên được cấp học bổng, nhưng mỗi ngành chỉ nhận vài suất."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"russia\" && year >= 1918"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"russia\" && year >= 1918"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -2781,7 +2781,7 @@
   status: reviewed
   title: "Chỗ ngồi ở trường đại học"
   text: "Trường đại học còn rất ít, phần lớn chỗ dành cho con nhà khá giả. Một suất học bổng có thể đổi cả đời người."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"uk\" && year < 1945"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"uk\" && year < 1945"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -3648,7 +3648,7 @@
   status: reviewed
   title: "Vào trường đại học"
   text: "Các trường cao đẳng và đại học mọc lên khắp nơi, nhưng học phí và những lời giới thiệu vẫn là rào cản với nhiều gia đình."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"usa\" && year < 1945"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"usa\" && year < 1945"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -3855,7 +3855,7 @@
   status: reviewed
   title: "Hồ sơ vào đại học"
   text: "Bạn nộp hồ sơ vào nhiều trường cùng lúc. Nhà có điều kiện nên bạn tha hồ chọn trường theo ý, chỉ còn đợi điểm thi và bài luận định đoạt."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"usa\" && year >= 1945 && wealth >= 62"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"usa\" && year >= 1945 && wealth >= 62"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -4076,7 +4076,7 @@
   status: reviewed
   title: "Thư báo học bổng"
   text: "Bạn nộp hồ sơ vào nhiều trường cùng lúc, nhưng học phí là gánh nặng lớn. Có kiếm được suất học bổng hay khoản vay sinh viên mới quyết định nổi chuyện học hành."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"usa\" && year >= 1945 && wealth < 62"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"usa\" && year >= 1945 && wealth < 62"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -4297,7 +4297,7 @@
   status: reviewed
   title: "Ghi danh vào đại học"
   text: "Có bằng tú tài trong tay, bạn được quyền ghi danh vào các khoa của đại học. Còn muốn vào các trường lớn thì phải qua một kỳ thi tuyển rất gắt."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"france\" && year < 1960"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"france\" && year < 1960"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -4482,7 +4482,7 @@
   status: reviewed
   title: "Vào đại học"
   text: "Đại học công gần như miễn học phí, ai có bằng tú tài cũng được ghi danh. Khó nhất vẫn là ngành y và các trường lớn, nơi chỉ một phần nhỏ thí sinh được giữ lại."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"france\" && year >= 1960"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"france\" && year >= 1960"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -4705,7 +4705,7 @@
   status: reviewed
   title: "Cánh cửa đại học"
   text: "Các đại học đế quốc và trường cao đẳng của nhà nước thi tuyển rất gắt, mỗi chỗ có hàng chục người tranh, và người trượt cứ ôn thêm năm này sang năm khác. Nữ sinh bị khép cửa ở hầu hết các đại học."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"japan\" && year < 1949"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"japan\" && year < 1949"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -4921,7 +4921,7 @@
   status: reviewed
   title: "Thi vào đại học"
   text: "Mỗi trường đại học tự ra đề, đề khó và tỷ lệ chọi cao, nhất là ở các trường công hàng đầu. Người thi trượt ôn thi lại một năm được gọi là ronin, mượn tên võ sĩ không chủ. Cũng có nhiều người chọn đại học ngắn hạn hai năm."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"japan\" && year >= 1949 && year < 1979"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"japan\" && year >= 1949 && year < 1979"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000
@@ -5140,7 +5140,7 @@
   status: reviewed
   title: "Mùa thi vào đại học"
   text: "Kỳ thi chung toàn quốc làm vòng đầu, rồi đến kỳ thi riêng của từng trường. Điểm số quyết định tất cả, nên nhiều người cắm đầu ở lò luyện thi cả năm. Người thi trượt ôn thi lại một năm được gọi là ronin, mượn tên võ sĩ không chủ."
-  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"japan\" && year >= 1979"
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_service && !in_prison && territory == \"japan\" && year >= 1979"
   still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
   scene: [desk]
   weight: 10000

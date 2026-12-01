@@ -18,6 +18,32 @@
         - weight: 1
           text: Bạn gác lại chuyện làm ăn, chờ một dịp khác chắc chắn hơn.
 
+# An owner who still holds a wage job runs its business part time, for half the owner's share (investment.yml
+# part_time): once the business is worth a few years of income the Life is asked whether to leave the job
+# (2026-12-01 playtest: a market leader's owner stayed a foreman to the pension age, with no way to quit).
+- id: business_owner_quit_job
+  status: draft
+  title: "Cơ nghiệp hay việc làm thuê?"
+  text: "Cơ nghiệp của bạn đã đủ lớn để đòi trọn thời gian của chủ, mà còn đi làm thuê thì mỗi ngày bạn chỉ dành được cho nó nửa buổi."
+  when: 'len(businesses) > 0 && biz_value >= 3 && occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && !in_prison && !in_service'
+  scene: [ledger, desk]
+  salience: passage
+  weight: 1
+  once: true
+  choices:
+    - id: quit
+      label: "Nghỉ việc, dồn sức cho cơ nghiệp"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp đơn nghỉ việc. Từ nay ngày nào bạn cũng có mặt ở cơ sở từ sáng sớm."
+          employment: quit
+    - id: keep
+      label: "Giữ việc cho chắc ăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn vẫn đi làm, tối mới ghé qua sổ sách. Đồng lương đều đặn khiến bạn yên tâm hơn."
+          plan: { event: business_owner_quit_job, in_years: 4 }
+
 - id: business_inspection
   status: reviewed
   title: Đoàn kiểm tra ghé tiệm
@@ -42,6 +68,7 @@
             - { when: 'state_jobs', mult: 1.4, why: "nhà nước quản chặt chuyện buôn bán riêng, giấy tờ bị soát rất kỹ" }
     - id: grease
       label: Đưa phong bì cho yên chuyện
+      when: 'gdp < 20 || gini >= 0.45'
       outcomes:
         - weight: 2
           text: Người kiểm tra cất phong bì rồi ký "đạt". Mọi chuyện trôi êm, chỉ hơi tốn kém.

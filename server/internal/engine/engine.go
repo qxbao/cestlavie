@@ -249,6 +249,7 @@ type Life struct {
 	drawTerr        string            // the Territory drawEvents was built for
 	drawEvents      []*content.Event  // the Life cards the random draw may take in drawTerr (see drawPool)
 	drawPassages    []*content.Event  // the passage cards among drawEvents, in content order
+	drawPressing    []*content.Event  // the pressing cards among drawEvents, in content order
 	momentLast      map[string]int    // the Life year each Moment was last drawn (see moments.go)
 	momentSig       map[string]string // the state signature when each Moment was last drawn (repetition control)
 	seenBefore      map[string]bool   // card ids the Soul met in earlier Lives (drawn less often, see repetition.go)
@@ -712,9 +713,11 @@ func (l *Life) stepYearRaw() Year {
 	var ev *content.Event
 	if majorDue {
 		ev = l.pickEvent()
-	} else if debtStop == nil && l.passageDue() {
+	} else if debtStop == nil && (l.passageDue() || !l.work.searching && l.planDue()) {
 		// A rite of passage takes its year before a job offer too (2026-12-01 playtest: a job offer, a typhoon and a
-		// planned card pushed a university entrance exam from 18 to 24).
+		// planned card pushed a university entrance exam from 18 to 24), and so does a card the Life planned, unless
+		// the Life went looking for work itself (2026-12-01 playtest: "next year" business offers came two and three
+		// years late behind unsolicited job offers).
 		ev = l.pickEvent()
 	} else if debtStop == nil {
 		var missed []Entry
@@ -825,7 +828,7 @@ func (l *Life) envAt(year int) content.Env {
 	}
 	env := content.Env{
 		Imprint: l.imprintFx.held,
-		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses, BizScale: l.bizScale(),
+		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses, BizScale: l.bizScale(), BizValue: l.bizValue(),
 		Age: year - l.birthYear, Year: year,
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
@@ -885,9 +888,15 @@ func (l *Life) pickEvent() *content.Event {
 	if l.rng.Float64() >= l.c.Life.EventChance {
 		return nil
 	}
+	// A pressing card whose `when` holds takes the year's card before the ordinary ones (the law at the door of a Life
+	// whose Hiềm nghi stays high); several share the year by weight.
+	pool := l.drawPool()
+	if e := l.pickWeighted(l.drawPressing, env, jobID, place); e != nil {
+		return e
+	}
 	var cands []*content.Event
 	var total float64
-	for _, e := range l.drawPool() {
+	for _, e := range pool {
 		if !l.drawable(e, env, jobID, place) {
 			continue
 		}
@@ -921,17 +930,44 @@ func (l *Life) pickEvent() *content.Event {
 // them all; the pool only spares each year a scan over thousands of cards that can never qualify.
 func (l *Life) drawPool() []*content.Event {
 	if l.drawEvents == nil || l.drawTerr != l.terr.ID {
-		l.drawTerr, l.drawEvents, l.drawPassages = l.terr.ID, make([]*content.Event, 0, len(l.c.Events)), nil
+		l.drawTerr, l.drawEvents, l.drawPassages, l.drawPressing = l.terr.ID, make([]*content.Event, 0, len(l.c.Events)), nil, nil
 		for _, e := range l.c.Events {
 			if !e.DebtDecision && !e.Planned && len(e.Realms) == 0 && e.ID != content.JobOfferID && e.InTerritory(l.terr.ID) {
 				l.drawEvents = append(l.drawEvents, e)
-				if e.Salience == content.SaliencePassage {
+				switch e.Salience {
+				case content.SaliencePassage:
 					l.drawPassages = append(l.drawPassages, e)
+				case content.SaliencePressing:
+					l.drawPressing = append(l.drawPressing, e)
 				}
 			}
 		}
 	}
 	return l.drawEvents
+}
+
+// pickWeighted draws by weight among the cards of list the random draw may take now (nil when none may).
+func (l *Life) pickWeighted(list []*content.Event, env any, jobID, place string) *content.Event {
+	var cands []*content.Event
+	var total float64
+	for _, e := range list {
+		if l.drawable(e, env, jobID, place) {
+			cands = append(cands, e)
+			total += l.drawWeight(e)
+		}
+	}
+	if len(cands) == 0 {
+		return nil
+	}
+	r := l.rng.Float64() * total
+	for _, e := range cands {
+		if w := l.drawWeight(e); r < w {
+			return e
+		} else {
+			r -= w
+		}
+	}
+	return cands[len(cands)-1]
 }
 
 // drawable reports whether the random draw may take e now: a Life card of this bucket, occupation, scenario and
@@ -1125,6 +1161,9 @@ func (l *Life) explain(hits []*content.Odds) string { return explainHits(l.c, hi
 
 func explainHits(c *content.Bundle, hits []*content.Odds) string {
 	ex := c.Life.Explain
+	// Only what made the outcome likelier explains it: a factor that cut its chance is no cause of it (2026-12-01
+	// playtest: a drop-out read "Vì nhà đủ ăn, không cần bạn bỏ học đỡ đần").
+	hits = slices.DeleteFunc(slices.Clone(hits), func(h *content.Odds) bool { return h.Mult < 1 })
 	if len(hits) == 0 {
 		return ex.Luck
 	}

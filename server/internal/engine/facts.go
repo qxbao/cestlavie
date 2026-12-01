@@ -175,6 +175,16 @@ func (l *Life) duePlan(jobID string) *content.Event {
 	return nil
 }
 
+// planDue reports, without drawing from the RNG or touching the plans, whether a plan has come due this year.
+func (l *Life) planDue() bool {
+	for _, p := range l.plans {
+		if p.year <= l.year && (p.until == 0 || l.year <= p.until) {
+			return true
+		}
+	}
+	return false
+}
+
 // plannedHolds reports whether a follow-up or planned card may still be drawn: a `planned` card needs its `when`
 // to hold now, any other follows regardless.
 func (l *Life) plannedHolds(e *content.Event) bool {

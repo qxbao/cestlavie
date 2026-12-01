@@ -206,6 +206,17 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 		e := l.takeJob(job, l.startRank(job, l.workEnv(at)), at)
 		l.leaveSchoolForWork(&e)
 		return []Entry{e}, nil
+	case "quit":
+		// Leaving a job of one's own will (2026-12-01 playtest: the owner of a leading firm stayed a foreman until
+		// the pension age, its owner's share halved by the job, for want of a way to leave it).
+		if l.work.job == nil {
+			return nil, fmt.Errorf("the Life holds no job")
+		}
+		if len(l.work.offers) != 0 {
+			l.finishChoice()
+		}
+		l.quitJob()
+		return []Entry{{EventID: "job_quit", Text: "Bạn nghỉ việc."}}, nil
 	case "retire":
 		if at-l.birthYear < l.retirement(at).Age {
 			return nil, fmt.Errorf("this Life has not reached retirement age")
@@ -263,9 +274,11 @@ const (
 func (l *Life) jobOfferCard() (*Decision, []Entry) {
 	if l.Age() < adultAge || l.work.retired || l.confinement() != "" ||
 		!l.work.searching && (l.work.job != nil || l.year < l.work.nextOfferYear || l.Age() >= l.retirement(l.year).Age ||
-			len(l.investment.businesses) > 0) {
+			len(l.investment.businesses) > 0 || l.inSchool() && l.facts["field"] != "") {
 		// Nobody comes offering work past the retirement age, nor to the owner of a business (2026-11-30 playtest: the
-		// owner of two companies was offered net mending): only a search of the Life's own does.
+		// owner of two companies was offered net mending), nor to a student in a course of its field (2026-12-01
+		// playtest: an officer cadet in barracks was offered field work, and taking it left the school; a school-leaver
+		// of 18, still `enrolled` until the flag lapses, keeps its offers): only a search of the Life's own does.
 		return nil, nil
 	}
 	ev := l.c.Event(content.JobOfferID)
@@ -417,6 +430,10 @@ func (l *Life) changeEmployment(effect string, entry *Entry) {
 		entry.Text += " Bạn bị giáng bậc."
 		return
 	}
+	if effect == "quit" {
+		l.quitJob()
+		return
+	}
 	if effect == "dismiss" {
 		if l.work.rank > 0 {
 			l.resume = resumeRank{job: l.work.job.ID, rank: l.work.rank - 1}
@@ -425,6 +442,16 @@ func (l *Life) changeEmployment(effect string, entry *Entry) {
 		l.plans = append(l.plans, plan{event: content.MilestoneJobLost, year: l.year + 1, until: l.year + 2})
 		entry.Text += " Bạn mất việc."
 	}
+}
+
+// quitJob leaves the job held of the Life's own will (a business owner who runs it full time): no "job lost" line,
+// and the Life may come back to the same Occupation at the same rank.
+func (l *Life) quitJob() {
+	if l.work.job == nil {
+		return
+	}
+	l.resume = resumeRank{job: l.work.job.ID, rank: l.work.rank}
+	l.work = employment{nextOfferYear: l.year + jobOfferRetryYears}
 }
 
 // leaveJobForSchool: an adult who starts full-time study (a card set the enrolment fact) leaves the job held, and

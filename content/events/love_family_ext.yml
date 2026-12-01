@@ -136,7 +136,7 @@
           facts: { set_values: { childcare: part_time } }
     - id: grandparents
       label: "Nhờ ông bà trông giúp"
-      when: "home.parents > 0 || kin.close.parent > 0"
+      when: "home.parents > 0 || (kin.close.parent > 0 && !abroad)"
       outcomes:
         - weight: 3
           text: "Ông bà nhận trông cháu, sáng nào cũng đứng tựa cửa ngóng sẵn. Đỡ được khối tiền nong, chỉ có chuyện chăm cháu là mỗi thế hệ một ý."

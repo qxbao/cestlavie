@@ -4744,7 +4744,7 @@ export type ActOnWorkRequest = Message<"cestlavie.v1.ActOnWorkRequest"> & {
   atYear: number;
 
   /**
-   * focus, search, accept, apply, retire, study_credential, night_school, buy, or forge.
+   * focus, search, accept, apply, quit, retire, study_credential, night_school, buy, or forge.
    *
    * @generated from field: string action = 4;
    */

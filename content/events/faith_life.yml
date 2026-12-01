@@ -337,7 +337,7 @@
   sensitive: true
   title: "Ba tháng tu trong chùa"
   text: "Chùa mở khóa tu ba tháng cho người trần tục. Mùa này việc nhà đang cần thêm người."
-  when: 'faith == "buddhist" && age >= 18 && age <= 40'
+  when: 'faith == "buddhist" && age >= 18 && age <= 40 && pursuit != "monk" && secondary != "monk" && !facts.temple_novice'
   scene: [altar, day]
   weight: 5
   once: true
@@ -677,7 +677,7 @@
   sensitive: true
   title: "Bữa ăn từ hội thiện"
   text: "Một hội thiện của nhà thờ gần nhà phát bữa ăn cho người khó khăn. Bạn đang thiếu thốn nhưng không theo đạo."
-  when: 'faith == "none" && age >= 16 && year >= 1850'
+  when: 'faith == "none" && age >= 16 && year >= 1850 && wealth < 30'
   scene: [day]
   weight: 5
   once: true

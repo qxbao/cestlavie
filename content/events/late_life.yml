@@ -13,7 +13,7 @@
   title: "Đến tuổi nghỉ hưu"
   text: "Bạn đã đến tuổi được nghỉ theo quy định. Lương hưu đủ để sống, nhưng ngày nào cũng ở nhà thì bạn chưa biết mình có quen không."
   # Not for a dark trade or an Office holder (2026-11-30 playtest: a gang head and a General Secretary were asked).
-  when: 'occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && age >= retire_age && age < retire_age + 15 && pension'
+  when: 'occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && age >= retire_age && age < retire_age + 15 && pension_due'
   scene: [desk, day]
   weight: 10000
   once: true
@@ -41,11 +41,36 @@
           text: "Bạn nói mình còn khỏe và muốn làm thêm. Nơi làm việc không phản đối."
           plan: { event: retire_again, in_years: 3 }
 
+# The same age without enough insured years (ADR 0034): no pension is promised; the Life may stop on its savings.
+- id: retire_legal_unpaid
+  status: draft
+  title: "Đến tuổi nghỉ mà chưa đủ năm đóng bảo hiểm"
+  text: "Bạn đã đến tuổi nghỉ theo quy định, nhưng số năm đóng bảo hiểm chưa đủ để lĩnh lương hưu. Nghỉ thì từ nay chỉ còn trông vào tiền dành dụm và con cháu."
+  when: 'occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && age >= retire_age && age < retire_age + 15 && pension && !pension_due'
+  scene: [desk, day]
+  weight: 10000
+  once: true
+  choices:
+    - id: retire
+      label: "Vẫn nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả lại bàn làm việc rồi về nhà. Không có sổ hưu, mỗi khoản chi từ nay đều phải tính trước."
+          effects: { happiness: -1 }
+          retire: retire
+          facts: { set_values: { retired_because: legal }, clear: [part_time] }
+    - id: keep
+      label: "Làm tiếp cho đủ năm"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin làm thêm để đóng cho đủ số năm. Nơi làm việc vẫn giữ chỗ cho bạn."
+          plan: { event: retire_again, in_years: 3 }
+
 - id: retire_early
   status: reviewed
   title: "Nghỉ hưu sớm"
   text: "Bạn có đủ tiền dành dụm để nghỉ sớm vài năm trước tuổi quy định. Lương hưu sẽ thấp hơn, nhưng thời gian là thứ không mua lại được."
-  when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 1 && pension'
+  when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 1 && pension_due'
   scene: [desk, day]
   weight: 30
   once: true
@@ -154,7 +179,7 @@
   once: true
   choices:
     - id: accept
-      label: "Nghỉ hẳn và nhận lương hưu"
+      label: "Nghỉ hẳn"
       outcomes:
         - weight: 1
           text: "Bạn nhận quyết định nghỉ việc, ghi rõ lý do là hết hợp đồng."
@@ -179,8 +204,11 @@
   weight: 8
   once: true
   choices:
+    # A Life abroad whose parents stayed at home cannot take them in or drop by on weekends (2026-12-01 playtest): it
+    # sends money home or leaves the care to siblings.
     - id: together
       label: "Đón cha mẹ về sống cùng"
+      when: '(!abroad || home.parents > 0)'
       outcomes:
         - weight: 3
           text: "Cha mẹ dọn về ở cùng. Nhà chật hơn, nhưng bữa cơm đông vui và bạn yên tâm khi cha mẹ ở ngay bên cạnh."
@@ -193,6 +221,7 @@
           facts: { set_values: { parent_care: together } }
     - id: visits
       label: "Về thăm thường xuyên và gửi tiền chăm sóc"
+      when: '(!abroad || home.parents > 0)'
       outcomes:
         - weight: 1
           text: "Bạn sắp xếp cuối tuần nào cũng về thăm, gửi tiền cho người trông nom cha mẹ mỗi ngày."
@@ -200,7 +229,7 @@
           facts: { set_values: { parent_care: visits } }
     - id: care_home
       label: "Gửi cha mẹ vào viện dưỡng lão"
-      when: '(territory in ["uk", "usa"] && year >= 1930) || (territory == "russia" && year >= 1960) || (territory == "china" && year >= 1990) || (territory == "india" && year >= 2000) || (territory startsWith "vietnam" && year >= 1995)'
+      when: '(!abroad || home.parents > 0) && ((territory in ["uk", "usa"] && year >= 1930) || (territory == "russia" && year >= 1960) || (territory == "china" && year >= 1990) || (territory == "india" && year >= 2000) || (territory startsWith "vietnam" && year >= 1995))'
       outcomes:
         - weight: 2
           text: "Viện sạch sẽ, có người chăm sóc suốt ngày. Lúc đầu cha mẹ bạn lặng đi, rồi dần quen."
@@ -223,9 +252,17 @@
           text: "Anh chị em cãi nhau chuyện ai làm nhiều hơn ai. Việc trông nom vẫn có người lo, chỉ là bữa cơm chung nặng nề hẳn."
           effects: { relations: -3 }
           facts: { set_values: { parent_care: siblings } }
+    - id: remit
+      label: "Gửi tiền về nhờ người ở quê trông nom"
+      when: 'abroad && home.parents == 0'
+      outcomes:
+        - weight: 1
+          text: "Tháng nào bạn cũng gửi tiền về, nhờ người ở quê sáng tối ghé qua. Lá thư nào từ quê gửi sang cũng hỏi bao giờ bạn về."
+          effects: { happiness: -1 }
+          facts: { set_values: { parent_care: visits } }
     - id: quit_work
       label: "Nghỉ việc để chăm cha mẹ"
-      when: 'occupation != "" && !retired'
+      when: 'occupation != "" && !retired && (!abroad || home.parents > 0)'
       outcomes:
         - weight: 1
           text: "Bạn xin nghỉ việc để ở bên cha mẹ. Hồ sơ ghi lý do nghỉ là chăm sóc người thân."

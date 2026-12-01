@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 # Hiềm nghi that stays high brings the law to the door. Before this card a Life could keep Heat at 60-99 for thirty
 # years without one arrest (2026-11-30 playtest, gang boss): only `heat_close` (weight 8) and a few path cards read
-# Heat. An ordinary repeatable card with a weight that dominates the draw while Heat is 70 or more: in most years that
-# draw a card the law comes, and it keeps coming while Heat stays up. (A passage card with self-plans came on top of the
+# Heat. A repeatable pressing card (salience: pressing) while Heat is 70 or more: in every year that draws a card the
+# law comes, and it keeps coming while Heat stays up. (A passage card with self-plans came on top of the
 # year's card and pushed the dark paths past their pacing gate, one decision card per 2-3 years.)
 # Wording is neutral in era, Territory and the kind of wrongdoing. Draft until a human reviews it.
 
@@ -10,12 +10,15 @@
   status: reviewed
   title: "Có người đang lập hồ sơ"
   text: "Một người quen trong giới có chức trách nhắn riêng: tên bạn đã nằm trên bàn của người ta. Mấy tuần nay có kẻ lạ hỏi han hàng xóm về giờ giấc đi về của bạn."
-  when: 'heat >= 70 && age >= 16 && !in_prison && !in_service && pursuit != "corrupt" && occupation != "corrupt_office"' # an official meets its own inspection cards (path_corrupt.yml)
+  # Officials too: their inspection cards (path_corrupt.yml) read Hiềm nghi from 20 at an ordinary weight, and a
+  # director at 89-98 for six years met nothing (third playtest of 2026-12-01).
+  when: 'heat >= 70 && age >= 16 && !in_prison && !in_service'
   scene: [desk, night]
-  # 35 no longer dominated the draw once the history buckets grew (2026-12-01 playtest: a kingpin at Hiềm nghi 71-99
-  # for fourteen years met it not once); 120 still missed a gang boss at 70-100 for twelve years (second playtest of
-  # 2026-12-01), so it now outweighs a year's other cards.
-  weight: 400
+  # No weight dominated the draw once the history buckets grew: 35, 120 and then 400 each left a gang boss at 70-100
+  # for twelve to thirty years with one to three visits (playtests of 2026-12-01). A pressing card is taken before
+  # the ordinary ones in any year the event-chance roll draws a card, and each answer but carry_on lowers Hiềm nghi.
+  salience: pressing
+  weight: 1
   # Full weight every time (fourth playtest of 2026-11-30: a gang boss held Hiềm nghi at 81-99 for eight years and
   # met the law once; after the first meeting the card fell to a third of its weight).
   recurring: true

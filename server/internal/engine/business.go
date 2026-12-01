@@ -751,6 +751,18 @@ func (l *Life) bizScale() float64 {
 	return top
 }
 
+// bizValue is the value of the most valuable business the Life holds, in years of its market's median income.
+func (l *Life) bizValue() float64 {
+	top := 0.0
+	for i := range l.investment.businesses {
+		b := &l.investment.businesses[i]
+		if m := l.bizMedian(b); m > 0 {
+			top = max(top, b.Value/m)
+		}
+	}
+	return top
+}
+
 // bizMedian is the median income of the market a business works in this year.
 func (l *Life) bizMedian(b *ownedBusiness) float64 {
 	if b.terr == nil || b.terr == l.terr {
@@ -830,6 +842,9 @@ func (l *Life) advanceBusinesses() []Entry {
 			continue
 		}
 		shrunk := failed && b.Scale >= r.ShrinkFrom || laidOff
+		// struck: the year already brought the business a hard line (shrunk, in trouble); it is not also a good year
+		// (2026-12-01 playtest: "hụt hơi, phải cho bớt người nghỉ" and "đắt hàng" in the same year).
+		struck := shrunk
 		if failed && b.Scale >= r.ShrinkFrom {
 			// A large business does not close on one bad roll: it shrinks to fit the custom it still has, and is in
 			// trouble: a second failed roll in a row is a bankruptcy.
@@ -840,7 +855,7 @@ func (l *Life) advanceBusinesses() []Entry {
 				MoneyChange: back - lost, Kind: KindSystem, Tone: content.ToneHard})
 		} else if failed && b.Years > 1 && !b.Trouble && len(r.Trouble) > 0 {
 			// A first failed roll is a warning: one more year to turn things round or to sell.
-			b.Trouble, failed = true, false
+			b.Trouble, failed, struck = true, false, true
 			entries = append(entries, Entry{EventID: "business_trouble", Title: b.Title, Text: l.bizLine(r.Trouble, b.Title, 4),
 				Kind: KindSystem, Tone: content.ToneHard})
 		} else if !failed && b.Trouble {
@@ -914,7 +929,7 @@ func (l *Life) advanceBusinesses() []Entry {
 			hard = b.def.HardYear
 		}
 		switch {
-		case net > 0 && q >= 0.62:
+		case net > 0 && q >= 0.62 && !struck:
 			b.Tone = content.ToneGood
 			entries = append(entries, Entry{EventID: "business_year", Title: b.Title, Text: l.bizLine(good, b.Title, 1),
 				Kind: KindSystem, Tone: content.ToneGood})

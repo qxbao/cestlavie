@@ -4,6 +4,8 @@
 # the South Korean chaebol cards by period (state-directed credit, heavy industry, the 1980 restructuring, the 1997
 # crisis, cross-shareholdings, pardons, the owner-family scandal, reform) and Vietnam cards from 2007. No real names of
 # companies or people. Money is in years of the median income; wording never implies the player's gender. Draft.
+# Each card also needs a firm worth what it pays out (`biz_value`, years of the median income: 20 for a leading firm, 60
+# for a group and a listing; 2026-12-01 playtest: a Scale-22 firm worth 59,000 sold a stake for three times that).
 
 # --- General: any market economy -------------------------------------------------------------------------------------
 
@@ -11,7 +13,7 @@
   status: reviewed
   title: "Mở thêm một ngành mới"
   text: "Hãng của bạn đã đứng vững ở ngành cũ, nhưng ban điều hành bắt đầu bàn chuyện đặt thêm một chân kiềng nữa, để lỡ ngành cũ gặp năm xấu thì còn có chỗ dựa."
-  when: 'biz_scale >= 12 && age >= 30 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && !in_prison && !state_jobs'
   scene: [ledger, desk]
   weight: 8
   once: true
@@ -53,7 +55,7 @@
   status: reviewed
   title: "Một ngành khác cần vốn"
   text: "Một người bạn làm ăn lâu năm tìm đến, nói về một cơ sở sắp bán với giá dễ chịu. Làm tốt thì nó sẽ nuôi lại chính hãng bạn."
-  when: 'biz_scale >= 12 && age >= 30 && !in_prison && !state_jobs && !businesses["print_shop"]'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && !in_prison && !state_jobs && !businesses["print_shop"]'
   scene: [desk, ledger]
   weight: 6
   once: true
@@ -88,7 +90,7 @@
   status: reviewed
   title: "Đưa hãng lên sàn chứng khoán"
   text: "Các ngân hàng đầu tư nói hãng của bạn đã đủ lớn để chào bán cổ phiếu ra công chúng. Tiền thu về sẽ rất lớn, nhưng từ đó mọi quyết định đều phải giải trình với người ngoài."
-  when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 60 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
   scene: [ledger, desk]
   weight: 8
   once: true
@@ -122,7 +124,7 @@
   status: reviewed
   title: "Có kẻ gom cổ phần của hãng"
   text: "Phòng tài chính báo rằng một tập đoàn khác đang lặng lẽ mua gom cổ phần của hãng bạn, mỗi ngày một ít. Nếu không ngăn, vài tháng nữa họ sẽ đòi một ghế quyết định."
-  when: 'biz_scale >= 40 && age >= 30 && year >= 1950 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 40 && biz_value >= 60 && age >= 30 && year >= 1950 && !in_prison && !state_jobs'
   scene: [night, desk]
   weight: 7
   once: true
@@ -154,7 +156,7 @@
   status: reviewed
   title: "Cơ quan thuế kiểm tra sổ sách"
   text: "Một đoàn kiểm tra của cơ quan thuế dọn vào văn phòng hãng, đòi xem sổ sách nhiều năm. Họ khá lịch sự, nhưng ai cũng hiểu họ không đến để uống trà."
-  when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
   scene: [ledger, desk]
   weight: 8
   once: true
@@ -198,7 +200,7 @@
   status: reviewed
   title: "Một chính khách xin tài trợ"
   text: "Một chính khách đang lên đến thăm văn phòng của bạn. Người ấy nói chuyện rất khéo, và cuối buổi nhắc rằng chiến dịch tranh cử đang cần những người bạn hào phóng."
-  when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
   scene: [desk, envelope]
   weight: 7
   once: true
@@ -232,7 +234,7 @@
   status: reviewed
   title: "Báo chí đăng loạt bài về hãng"
   text: "Một tờ báo điều tra đăng loạt bài về chuyện hãng ép giá nhà cung cấp và chậm trả lương công nhân ở các xưởng vệ tinh. Tên bạn nằm ngay dòng đầu."
-  when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
   scene: [desk, day]
   weight: 7
   once: true
@@ -265,7 +267,7 @@
   status: reviewed
   title: "Tai nạn ở xưởng lớn"
   text: "Một vụ tai nạn xảy ra ở xưởng lớn nhất của hãng, có người làm bị thương nặng. Cơ quan chức năng hỏi ai chịu trách nhiệm, và ban điều hành nhìn về phía bạn."
-  when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
   scene: [night, fire]
   heavy: [violence]
   weight: 6
@@ -299,7 +301,7 @@
   status: reviewed
   title: "Công nhân đình công"
   text: "Mấy nghìn công nhân của hãng ngừng việc, đứng trước cổng nhà máy đòi tăng lương và giảm giờ làm. Mỗi ngày dây chuyền đứng là một ngày hãng thua lỗ."
-  when: 'biz_scale >= 12 && age >= 30 && year >= 1880 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1880 && !in_prison && !state_jobs'
   scene: [day, market]
   weight: 7
   once: true
@@ -332,7 +334,7 @@
   status: reviewed
   title: "Lập quỹ từ thiện"
   text: "Nhìn lại cả quãng đường, bạn thấy mình có thể làm gì đó với phần tài sản đã vượt xa nhu cầu của gia đình. Các cố vấn đề nghị lập quỹ riêng, có người lo và có tên."
-  when: 'biz_scale >= 40 && age >= 40 && year >= 1880 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 40 && biz_value >= 60 && age >= 40 && year >= 1880 && !in_prison && !state_jobs'
   scene: [desk, day]
   weight: 7
   once: true
@@ -363,7 +365,7 @@
   status: reviewed
   title: "Mua câu lạc bộ thể thao"
   text: "Câu lạc bộ thể thao của thành phố sắp phá sản, hàng nghìn người hâm mộ mong có người đứng ra cứu. Có người đề nghị bạn đứng tên, và nói thêm rằng việc ấy sẽ làm thương hiệu của hãng lên thật nhiều."
-  when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
   scene: [day, market]
   weight: 6
   once: true
@@ -395,7 +397,7 @@
   status: reviewed
   title: "Đối thủ chơi đòn bẩn"
   text: "Một đối thủ lớn trong ngành cho người mua chuộc cấp dưới của bạn, tuồn công thức và bảng giá ra ngoài, rồi tung tin hãng bạn sắp mất khả năng thanh toán."
-  when: 'biz_scale >= 12 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
   scene: [night, desk]
   weight: 7
   once: true
@@ -436,7 +438,7 @@
   status: reviewed
   title: "Bác sĩ khuyên bạn nghỉ bớt"
   text: "Năm nào bạn cũng bay họp ở hết nơi này đến nơi khác, ăn vội ngủ vội. Lần khám sức khỏe này, bác sĩ nói thẳng rằng cơ thể bạn không còn trẻ như công việc đòi hỏi."
-  when: 'biz_scale >= 12 && age >= 55 && !in_prison'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 55 && !in_prison'
   scene: [night, desk]
   weight: 8
   once: true
@@ -470,7 +472,7 @@
   status: reviewed
   title: "Chọn người kế nghiệp"
   text: "Con của bạn đã trưởng thành, ai cũng biết một ngày nào đó hãng phải về tay một người. Cả họ lẫn ban điều hành đều chờ bạn nói trước."
-  when: 'biz_scale >= 12 && age >= 45 && kin.eldest >= 20 && alive.child >= 1 && !in_prison'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 45 && kin.eldest >= 20 && alive.child >= 1 && !in_prison'
   scene: [desk, throne]
   weight: 9
   once: true
@@ -502,7 +504,7 @@
   status: reviewed
   title: "Các con tranh nhau"
   text: "Từ ngày bạn nói chuyện chia hãng, các con chẳng còn ngồi chung một bàn ăn. Mỗi người có phe cánh trong ban điều hành, và các cuộc họp đầy những lời nói khéo."
-  when: 'biz_scale >= 12 && age >= 50 && kin.eldest >= 22 && alive.child >= 2 && !in_prison'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 50 && kin.eldest >= 22 && alive.child >= 2 && !in_prison'
   scene: [desk, night]
   weight: 8
   once: true
@@ -534,7 +536,7 @@
   status: reviewed
   title: "Người nhà con muốn vào hãng"
   text: "Người bạn đời của một người con muốn vào làm trong hãng, và có vẻ rất có năng lực. Nhưng nếu bạn nhận, những người lâu năm sẽ xì xào về chuyện ưu ái người nhà."
-  when: 'biz_scale >= 12 && age >= 45 && kin.eldest >= 24 && alive.child >= 1 && !in_prison'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 45 && kin.eldest >= 24 && alive.child >= 1 && !in_prison'
   scene: [desk, day]
   weight: 6
   once: true
@@ -560,7 +562,7 @@
   status: reviewed
   title: "Một thương vụ nhập nhằng"
   text: "Một thương vụ sáp nhập lớn của hãng bị nghi có dấu vết lót tay quan chức. Công tố viên gửi giấy mời lên làm việc, còn báo chí đã nhắc chuyện này từ mấy tuần trước."
-  when: 'biz_scale >= 40 && age >= 35 && year >= 1950 && power >= 30 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 40 && biz_value >= 60 && age >= 35 && year >= 1950 && power >= 30 && !in_prison && !state_jobs'
   scene: [desk, night]
   weight: 6
   once: true
@@ -598,7 +600,7 @@
   status: reviewed
   title: "Cho vay ưu đãi theo kế hoạch của nhà nước"
   text: "Ban kế hoạch của chính phủ gọi các nhà kinh doanh lớn đến. Ngân hàng do nhà nước nắm sẽ cho vay lãi rất thấp, đổi lại hãng phải đạt chỉ tiêu xuất khẩu mà họ đề ra mỗi năm."
-  when: 'territory == "korea_south" && year >= 1962 && year <= 1979 && biz_scale >= 12 && age >= 25 && !in_prison'
+  when: 'territory == "korea_south" && year >= 1962 && year <= 1979 && biz_scale >= 12 && biz_value >= 20 && age >= 25 && !in_prison'
   scene: [desk, korean_town]
   weight: 9
   once: true
@@ -632,7 +634,7 @@
   status: reviewed
   title: "Làn sóng công nghiệp nặng"
   text: "Chính phủ công bố kế hoạch xây dựng nhà máy đóng tàu, luyện thép và hóa chất, kêu gọi vài tập đoàn lớn nhận lấy những dự án đồ sộ. Khoản vay khổng lồ, và rủi ro cũng khổng lồ."
-  when: 'territory == "korea_south" && year >= 1973 && year <= 1979 && biz_scale >= 40 && age >= 30 && !in_prison'
+  when: 'territory == "korea_south" && year >= 1973 && year <= 1979 && biz_scale >= 40 && biz_value >= 60 && age >= 30 && !in_prison'
   scene: [desk, korean_town]
   weight: 9
   once: true
@@ -664,7 +666,7 @@
   status: reviewed
   title: "Cuộc sắp xếp lại các ngành"
   text: "Chính quyền mới yêu cầu các tập đoàn lớn chia lại ngành nghề: ai giữ ngành nào, ai phải nhượng lại. Quyết định đến từ trên xuống, và không ai được hỏi ý kiến."
-  when: 'territory == "korea_south" && year >= 1980 && year <= 1981 && biz_scale >= 40 && age >= 30 && !in_prison'
+  when: 'territory == "korea_south" && year >= 1980 && year <= 1981 && biz_scale >= 40 && biz_value >= 60 && age >= 30 && !in_prison'
   scene: [desk, night]
   weight: 9
   once: true
@@ -697,7 +699,7 @@
   status: reviewed
   title: "Khủng hoảng ngoại tệ"
   text: "Dự trữ ngoại tệ cạn, ngân hàng ngừng cho vay, nhiều tập đoàn lớn đã sụp. Trong các cuộc họp, ai cũng thôi nói 'lớn quá không thể đổ', vì thực tế đã chứng minh điều ngược lại."
-  when: 'territory == "korea_south" && year >= 1997 && year <= 1999 && biz_scale >= 40 && age >= 30 && !in_prison'
+  when: 'territory == "korea_south" && year >= 1997 && year <= 1999 && biz_scale >= 40 && biz_value >= 60 && age >= 30 && !in_prison'
   scene: [night, ledger]
   weight: 10
   once: true
@@ -731,7 +733,7 @@
   status: reviewed
   title: "Sợi dây cổ phần chéo"
   text: "Cả tập đoàn đứng vững nhờ vòng cổ phần chéo: công ty này giữ cổ phần công ty kia, và gia đình bạn chỉ cần nắm một phần nhỏ là điều khiển được tất cả. Cổ đông nhỏ bắt đầu hỏi cho ra lẽ."
-  when: 'territory == "korea_south" && year >= 1987 && biz_scale >= 40 && age >= 35 && !in_prison'
+  when: 'territory == "korea_south" && year >= 1987 && biz_scale >= 40 && biz_value >= 60 && age >= 35 && !in_prison'
   scene: [desk, ledger]
   weight: 8
   once: true
@@ -759,7 +761,7 @@
   status: reviewed
   title: "Ân xá cho ông chủ tập đoàn"
   text: "Một ông chủ tập đoàn bị tòa kết tội hối lộ vừa được ân xá, với lý do cần ông ấy lo cho nền kinh tế. Người dân phẫn nộ, còn những người cùng giới kinh doanh thì lặng lẽ đếm xem khi nào đến lượt mình."
-  when: 'territory == "korea_south" && year >= 1995 && year <= 2020 && biz_scale >= 40 && age >= 35 && !in_prison'
+  when: 'territory == "korea_south" && year >= 1995 && year <= 2020 && biz_scale >= 40 && biz_value >= 60 && age >= 35 && !in_prison'
   scene: [desk, day]
   weight: 7
   once: true
@@ -788,7 +790,7 @@
   status: reviewed
   title: "Người nhà chủ tịch quát nạt nhân viên"
   text: "Một đoạn ghi âm lan khắp mạng: một người trong gia đình chủ hãng quát tháo, bắt nhân viên làm việc riêng cho mình. Báo chí gọi đó là thói quen của dòng họ chủ sở hữu."
-  when: 'territory == "korea_south" && year >= 2010 && biz_scale >= 40 && age >= 35 && !in_prison'
+  when: 'territory == "korea_south" && year >= 2010 && biz_scale >= 40 && biz_value >= 60 && age >= 35 && !in_prison'
   scene: [desk, day]
   weight: 8
   once: true
@@ -819,7 +821,7 @@
   status: reviewed
   title: "Tiếng gọi cải cách tập đoàn"
   text: "Quốc hội bàn một đạo luật hạn chế cổ phần chéo, siết giao dịch nội bộ giữa các công ty con và buộc các tập đoàn công khai thêm thông tin. Hội thương mại gọi bạn đến để chọn lập trường chung."
-  when: 'territory == "korea_south" && year >= 2012 && biz_scale >= 40 && age >= 35 && !in_prison'
+  when: 'territory == "korea_south" && year >= 2012 && biz_scale >= 40 && biz_value >= 60 && age >= 35 && !in_prison'
   scene: [desk, ledger]
   weight: 8
   once: true
@@ -854,7 +856,7 @@
   status: reviewed
   title: "Dự án đất của tập đoàn"
   text: "Một quan chức cấp tỉnh gợi ý rằng tập đoàn của bạn nhận một khu đất lớn ven đô để làm khu đô thị, với giá khá mềm. Vị ấy nói thêm: những chuyện như vậy nên có 'sự cảm ơn' thích hợp."
-  when: 'territory startsWith "vietnam" && year >= 2007 && biz_scale >= 40 && age >= 30 && !in_prison'
+  when: 'territory startsWith "vietnam" && year >= 2007 && biz_scale >= 40 && biz_value >= 60 && age >= 30 && !in_prison'
   scene: [desk, envelope]
   weight: 8
   once: true
@@ -894,7 +896,7 @@
   status: reviewed
   title: "Phát hành trái phiếu doanh nghiệp"
   text: "Công ty chứng khoán đề nghị tập đoàn phát hành trái phiếu riêng lẻ, lãi suất cao, bán cho nhiều nhà đầu tư. Tiền về nhanh để đổ vào các dự án dở dang, nhưng cơ chế kiểm soát còn lỏng."
-  when: 'territory startsWith "vietnam" && year >= 2015 && biz_scale >= 40 && age >= 30 && !in_prison'
+  when: 'territory startsWith "vietnam" && year >= 2015 && biz_scale >= 40 && biz_value >= 60 && age >= 30 && !in_prison'
   scene: [ledger, desk]
   weight: 8
   once: true
@@ -928,7 +930,7 @@
   status: reviewed
   title: "Một chủ tịch tập đoàn bị bắt"
   text: "Một chủ tịch tập đoàn bất động sản lớn bị bắt vì thao túng thị trường trái phiếu. Cả giới kinh doanh rục rịch, ai cũng nhìn lại sổ sách của mình."
-  when: 'territory startsWith "vietnam" && year >= 2022 && year <= 2025 && biz_scale >= 40 && age >= 30 && !in_prison'
+  when: 'territory startsWith "vietnam" && year >= 2022 && year <= 2025 && biz_scale >= 40 && biz_value >= 60 && age >= 30 && !in_prison'
   scene: [night, ledger]
   weight: 9
   once: true

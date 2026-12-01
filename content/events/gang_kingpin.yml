@@ -4,6 +4,7 @@
 # laundering, bribed officials, a lieutenant who wants the throne, succession, children, a journalist, a funeral.
 # Wording is neutral in era and Territory and never implies the player's gender. Every card is a draft until a human
 # reviews it. Cards that can lead to prison use `then: arrest` (paths_shared.yml); each `when` keeps `!in_prison`.
+# Weight 20 like the gang path cards (2026-12-01 playtest: at 3 a kingpin of twenty years met none of the sixteen).
 
 # --- Rank cards: boss (Trùm một vùng) -------------------------------------------------------
 
@@ -14,7 +15,7 @@
   text: "Mấy đầu mối lớn trong vùng gửi lời mời. Họ muốn ngồi lại vạch ranh giới mới, và ai cũng biết chiếc ghế của bạn nằm gần chỗ trống nhất."
   when: "!in_prison"
   scene: [night]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: take_more
@@ -52,7 +53,7 @@
   text: "Tiền mặt chất nhiều quá mà không đem ra tiêu được. Người kế toán lâu năm đề nghị lập một cơ sở làm ăn đàng hoàng để tiền chảy qua đó cho sạch."
   when: "!in_prison"
   scene: [day, ledger]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: laundry
@@ -92,7 +93,7 @@
   text: "Một người có chức vụ ở địa phương nhắn rằng cuối tháng họ cần một khoản thiết thực. Đổi lại, các đợt kiểm tra sẽ biết đường tránh nhà bạn."
   when: "!in_prison"
   scene: [day, envelope]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: pay
@@ -134,7 +135,7 @@
   text: "Đến lúc này, người ta đến xin gặp bạn không phải để hỏi việc mà để được nhận ra. Có người mang quà, có người chỉ cúi đầu đứng chờ ngoài cửa."
   when: "!in_prison"
   scene: [night]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: receive
@@ -162,7 +163,7 @@
   text: "Một đường dây vận chuyển chạy qua nhiều vùng đang cần một người đứng ra bảo kê toàn tuyến. Lời lãi lớn, nhưng chỉ cần một khâu đứt là cả tuyến lộ."
   when: "!in_prison"
   scene: [night]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: take_whole
@@ -198,7 +199,7 @@
   text: "Người từng cùng bạn chạy việc những ngày đầu giờ cơ cực lắm. Họ đứng trước cửa, không đòi hỏi gì, chỉ nói đã hết cách rồi."
   when: "!in_prison"
   scene: [day]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: help
@@ -229,7 +230,7 @@
   when: 'occupation == "gang_network" && occupation_years >= 6 && underworld >= 40 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [night, fire]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: crush
@@ -280,7 +281,7 @@
   when: 'occupation == "gang_network" && occupation_years >= 5 && heat >= 30 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [night]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: hunt
@@ -325,7 +326,7 @@
   when: 'occupation == "gang_network" && occupation_years >= 6 && heat >= 55 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [night]
-  weight: 4
+  weight: 20
   once: true
   choices:
     - id: scrub
@@ -379,7 +380,7 @@
   when: 'occupation == "gang_network" && occupation_years >= 6 && alive.accomplice >= 1 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [night]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: promote
@@ -430,7 +431,7 @@
   when: 'occupation == "gang_network" && occupation_years >= 8 && age >= 50 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [night]
-  weight: 4
+  weight: 20
   once: true
   choices:
     - id: loyal
@@ -478,7 +479,7 @@
   when: 'occupation == "gang_network" && occupation_years >= 10 && age >= 55 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [day]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: retire
@@ -508,7 +509,7 @@
   when: 'occupation == "gang_network" && alive.child > 0 && occupation_years >= 5 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [night, hearth]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: honest
@@ -556,7 +557,7 @@
   when: 'occupation == "gang_network" && occupation_years >= 5 && underworld >= 50 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [day]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: pay
@@ -608,7 +609,7 @@
   when: 'occupation == "gang_network" && occupation_years >= 8 && age >= 45 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [day, altar]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: lead
@@ -645,7 +646,7 @@
   when: 'occupation == "gang_network" && occupation_years >= 6 && alive.enemy >= 1 && !in_prison'
   still: "!in_prison && !in_service"
   scene: [night]
-  weight: 3
+  weight: 20
   once: true
   choices:
     - id: meet

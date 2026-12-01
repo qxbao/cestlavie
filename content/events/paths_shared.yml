@@ -191,7 +191,7 @@
   status: reviewed
   title: Chuyện mưu sinh
   text: Công việc hằng ngày không đủ trang trải, bạn tính tìm lối rẽ mới.
-  when: age >= 18 && age <= 60
+  when: age >= 18 && age <= 60 && wealth < 50
   weight: 4
   choices:
     - id: steady
@@ -373,10 +373,16 @@
     - id: flee
       label: Trốn khỏi nơi giam giữ
       outcomes:
+        # Fleeing leaves the post and the work behind and puts the Life on the run (the fugitive card of the courts arc
+        # takes it from there); 2026-12-01 playtest: a fled director kept the office, the pay and the graft rows.
         - weight: 2
-          text: Bạn lẩn vào màn đêm, đổi tên họ làm lại từ đầu ở xứ khác.
+          text: Bạn lẩn vào màn đêm, bỏ lại chức vụ lẫn công việc, sống chui lủi dưới một cái tên khác.
           effects: { heat: -20, money: -2.5, power: -15, relations: -6, underworld: -3 }
           skills: { stealth: 1 }
+          employment: dismiss
+          office: { do: lose }
+          facts: { set: [on_the_run], set_values: { case: charged } }
+          plan: { event: trial_fugitive, in_years: 3 }
           odds:
             - { when: "skills.stealth >= 30", mult: 2.0, why: bạn lẩn tránh rất khéo }
             - { when: "relations >= 50", mult: 1.4, why: có người sẵn sàng che giấu bạn }
