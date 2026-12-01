@@ -5,10 +5,10 @@
 # arrest (paths_shared.yml). Wording is neutral in era and Territory. Draft until a human reviews it.
 
 - id: graft_audit
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Đoàn kiểm toán"
-  text: "Đoàn kiểm toán về làm việc, xin xem lại sổ sách mấy năm gần đây. Người trưởng đoàn lật từng trang rất chậm, thỉnh thoảng dừng lại ghi chép."
+  text: "Đoàn kiểm toán về làm việc, đòi xem sổ sách mấy năm gần đây. Trưởng đoàn lật từng trang chậm rãi, thỉnh thoảng dừng bút ghi chép."
   when: "false"
   still: '!in_prison'
   scene: [ledger, desk]
@@ -18,7 +18,7 @@
       label: "Lo lót đoàn kiểm toán"
       outcomes:
         - weight: 3
-          text: "Một phong bì dày đổi lấy vài dòng nhận xét nhẹ nhàng. Đoàn rút đi, sổ sách của bạn được ghi là chỉ có sai sót nhỏ."
+          text: "Một phong bì dày đổi lấy vài dòng nhận xét nhẹ tay. Đoàn rút đi, sổ sách chỉ bị ghi sai sót nhỏ."
           effects: { money: -0.3, heat: -3 }
           deeds: [bribery]
           odds:
@@ -26,7 +26,7 @@
             - { when: "skills.deception >= 30", mult: 1.3, why: "sổ sách bạn làm kín không kẽ hở" }
         - weight: 1.5
           bad: true
-          text: "Người trưởng đoàn đẩy phong bì lại, ghi thêm cả chuyện ấy vào biên bản. Hồ sơ của bạn được chuyển sang cơ quan điều tra."
+          text: "Trưởng đoàn đẩy phong bì lại, ghi thẳng chuyện ấy vào biên bản rồi chuyển hồ sơ sang cơ quan điều tra."
           effects: { power: -20, happiness: -10, heat: 15 }
           odds:
             - { when: "heat >= 50", mult: 2, why: "bạn đã lọt vào tầm ngắm từ lâu" }
@@ -36,19 +36,19 @@
       label: "Tự xin khắc phục, nộp trả cả gốc lẫn phạt"
       outcomes:
         - weight: 1
-          text: "Bạn tự xin khắc phục, nộp lại một khoản lớn hơn số đã lấy. Biên bản ghi là sai phạm đã được sửa, nhưng tên bạn từ nay nằm trong một danh sách."
+          text: "Bạn tự xin khắc phục, nộp lại khoản tiền lớn hơn số đã lấy. Biên bản ghi đã sửa sai phạm, nhưng tên bạn từ nay đã lọt vào danh sách."
           effects: { money: -1.0, heat: -6, power: -3, happiness: -3 }
     - id: deny
       label: "Chối, đổ cho người cấp dưới"
       outcomes:
         - weight: 2
-          text: "Bạn nói người kế toán tự ý làm sai. Đoàn ghi nhận. Người ấy mất việc, còn bạn vẫn ngồi chỗ cũ, tránh nhìn vào mắt ai."
+          text: "Bạn đổ cho người kế toán tự ý làm sai. Đoàn ghi nhận. Người ấy mất việc, còn bạn vẫn ngồi yên vị."
           effects: { heat: 2, relations: -4 }
           karma: { add: scapegoat }
           odds:
             - { when: "power >= 50", mult: 1.4, why: "ở chỗ này lời của bạn nặng ký hơn" }
         - weight: 1.5
           bad: true
-          text: "Người cấp dưới đem nộp một cuốn sổ ghi tay, từng khoản, từng ngày. Lời chối của bạn không đứng vững."
+          text: "Người cấp dưới đem nộp cuốn sổ ghi tay từng khoản, từng ngày. Lời chối cãi của bạn đổ bể."
           effects: { power: -25, happiness: -12, heat: 18, renown: -5 }
           then: arrest

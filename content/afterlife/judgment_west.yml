@@ -162,11 +162,14 @@ judgment:
       - when: 'death_cause == "battle"'
         realm: valhalla
         text: Bạn ngã xuống nơi chiến trận. Một Valkyrie đến đón bạn về đại sảnh của Odin.
-      - when: "deeds.violence >= 1"
+      - when: "deeds.violence >= 1 || facts.war_veteran"
         realm: valhalla
         text: Bạn sống bằng gươm giáo, chưa từng lùi bước. Một Valkyrie cưỡi ngựa tới bên gọi tên, rồi đưa bạn lên đại sảnh của Odin.
-      - when: "devotion >= 50 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 3"
+      # Balance 2026-12-01: Devotion 50 and three good Deeds sent no Ásatrú Soul of the 6,000 sampled (the Valkyrie
+      # ladder was never entered); a Life that kept the old gods with some faith is enough, if it did not die in bed:
+      # a death of sickness or age goes to Hel, as the Norse held (TestDeathCauseJudgment).
+      - when: 'devotion >= 20 && death_cause in ["war", "homicide", "road_accident", "other_accident", "execution", "end_of_worlds"]'
         realm: valhalla
-        text: Bạn giữ trọn lời thề, hào phóng với dân làng. Các Valkyrie nhìn xuống, thấy bạn xứng đáng ngồi trong đại sảnh.
+        text: Bạn giữ trọn lời thề với các vị thần xưa. Các Valkyrie nhìn xuống, thấy bạn xứng đáng ngồi trong đại sảnh.
       - realm: hel
         text: Bạn bước xuống con đường dài lạnh lẽo dẫn tới vương quốc Hel. Nơi đây chẳng có hình phạt nào chờ bạn.

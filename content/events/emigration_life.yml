@@ -675,7 +675,7 @@
             - { when: 'age > 45', mult: 0.5, why: "tuổi của bạn không hợp với những chặng đường dài" }
         - weight: 2
           bad: true
-          text: "Bạn đến được nơi cần đến, nhưng chưa kịp thở đã bị bắt làm trả nợ. Khoản tiền đường dây ghi trong sổ lớn hơn nhiều so với lời hứa ban đầu."
+          text: "Bạn vừa đặt chân tới nơi đã bị bắt làm trừ nợ. Con số đường dây ghi trong sổ lớn gấp bội lời hứa ban đầu."
           effects: { money: -0.1, happiness: -4 }
           facts: { set: [smuggler_debt] }
           then: abroad_arrive
@@ -684,7 +684,7 @@
             - { when: 'wealth < 30', mult: 2.5, why: "bạn không đủ tiền trả trước nên phải vay đường dây" }
         - weight: 1.5
           bad: true
-          text: "Bạn bị chặn lại ở biên giới và bị đưa về, trắng tay và mang theo một dòng ghi trong hồ sơ."
+          text: "Bạn bị chặn lại ở biên giới rồi đưa về, tay trắng cùng một vết ghi trong hồ sơ."
           effects: { money: -0.12, happiness: -5, heat: 6 }
           facts: { set: [deported], clear: [abroad_route] }
           odds:
@@ -698,7 +698,7 @@
           odds:
             - { when: 'territory startsWith "vietnam" && year <= 1989', mult: 2, why: "những chuyến vượt biển cuối thập niên 1970 và 1980 có rất nhiều rủi ro" }
     - id: pay_manage
-      label: "Trả tiền cho đường dây, nhờ người trông coi cơ nghiệp ở lại"
+      label: "Trả tiền đường dây, thuê người trông cơ nghiệp"
       when: 'len(businesses) > 0'
       business: { manage: true }
       outcomes: *irregular_pay_outcomes
@@ -790,10 +790,10 @@
 # Marrying where one lives opens a way to papers (playtest 2026-12-01: an undocumented Life married a local and stayed
 # undocumented for thirty years).
 - id: abroad_irregular_spouse_petition
-  status: draft
+  status: reviewed
   sensitive: true
-  title: "Lá đơn bảo lãnh của người bạn đời"
-  text: "Người bạn đời của bạn hỏi sao không làm giấy tờ theo diện vợ chồng. Phải ra trình diện, khai hết những năm sống không giấy tờ, rồi chờ người ta xét."
+  title: "Đơn bảo lãnh vợ chồng"
+  text: "Bạn đời giục bạn làm giấy tờ theo diện vợ chồng. Muốn vậy phải ra trình diện, khai hết những năm sống chui, rồi chờ họ xét."
   when: 'abroad && facts.status_abroad == "irregular" && home.partner == "spouse" && age >= 18'
   scene: [desk, day]
   weight: 20
@@ -803,7 +803,7 @@
       label: "Cùng nhau nộp đơn"
       outcomes:
         - weight: 3
-          text: "Buổi phỏng vấn dài cả buổi sáng, người ta hỏi đủ chuyện từ ngày quen nhau tới màu rèm cửa. Mấy tháng sau, thư báo đến: bạn được ở lại theo diện vợ chồng."
+          text: "Buổi phỏng vấn kéo dài suốt sáng, họ hỏi từ ngày quen nhau tới màu rèm cửa. Vài tháng sau thư báo tới: bạn được ở lại theo diện vợ chồng."
           effects: { happiness: 5, money: -0.05, relations: 2 }
           facts: { set_values: { status_abroad: spouse } }
           plan: { event: abroad_residence, in_years: 3 }
@@ -812,7 +812,7 @@
             - { when: 'years_here >= 10', mult: 1.3, why: "bạn đã gắn bó với nơi này nhiều năm" }
         - weight: 1
           bad: true
-          text: "Hồ sơ bị bác vì những năm ở quá hạn. Người ta cho bạn về nước rồi nộp lại từ đầu."
+          text: "Hồ sơ bị bác vì những năm ở quá hạn. Họ buộc bạn về nước, muốn thì nộp lại từ đầu."
           effects: { happiness: -6, money: -0.05 }
           move_to: origin
           facts: { set: [deported], clear: [migrated, status_abroad] }
@@ -822,7 +822,7 @@
       label: "Chưa dám, cứ để vậy đã"
       outcomes:
         - weight: 1
-          text: "Bạn gạt chuyện ấy đi. Người bạn đời không nói gì thêm, chỉ thở dài."
+          text: "Bạn gạt đi. Người bạn đời không nói thêm lời nào, chỉ thở dài."
           effects: { happiness: -1 }
 
 - id: abroad_return_home

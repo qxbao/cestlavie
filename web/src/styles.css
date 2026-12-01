@@ -150,6 +150,27 @@
   color: var(--skin-fg);
 }
 
+/* Scrollbars (docs/ui-design.md "Scrollbars"): one thin bar everywhere, a rounded thumb in the skin's own ink on a clear
+   track, no arrow buttons; the lacquer screens tint it gold. Chromium and Safari take the ::-webkit-scrollbar rules
+   (a scrollbar-width or scrollbar-color anywhere makes Chromium ignore them and draw its arrows again, so neither is
+   set outside the Firefox block). */
+:root { --scroll-thumb: color-mix(in srgb, light-dark(var(--color-ink-2), var(--color-eggshell-2)) 55%, transparent); }
+.game-shell { --scroll-thumb: color-mix(in srgb, var(--skin-fg) 30%, transparent); }
+:root:has(.landing), .landing, .game-shell[data-skin="afterlife"] { --scroll-thumb: rgb(201 162 76 / 0.4); }
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { border-width: 2px; }
+@supports (-moz-appearance: none) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+}
+
 /* Alegreya draws old-style figures, whose zero reads as an "o" in amounts ("0 Đồng obol"); lining figures
    everywhere keep numbers legible (inherited by every element). */
 :root {

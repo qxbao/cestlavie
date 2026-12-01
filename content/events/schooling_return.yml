@@ -191,9 +191,9 @@
 # card as the young route's. Abroad, the degree is then re-licensed by abroad_licence_care (emigration_arc_b.yml).
 
 - id: school_mature_medicine
-  status: draft
-  title: "Thi vào trường y khi đã đi làm"
-  text: "Giấc mơ làm thầy thuốc vẫn chưa buông tha bạn. Trường y có tuyển người đã đi làm, nhưng phải học sáu năm, ngày đi làm, tối vùi đầu vào sách."
+  status: reviewed
+  title: "Thi y khi đã đi làm"
+  text: "Mơ ước làm thầy thuốc vẫn chưa nguôi. Trường y có nhận người đã đi làm, nhưng phải theo học sáu năm, ngày đi làm, tối vùi đầu vào sách."
   when: 'age >= 22 && age <= 38 && year >= 1920 && !in_school && !in_prison && !in_service && !held.bachelor_medicine && facts.edu in ["upper", "vocational", "bachelor"] && skills.scholarship >= 30 && facts.status_abroad != "irregular" && (pursuit == "healer" || secondary == "healer" || occupation in ["nurse", "laboratory_tech", "care_worker"])'
   scene: [desk]
   weight: 6
@@ -215,7 +215,7 @@
             - { when: "abroad && skills.scholarship < 40", mult: 0.6, why: "học y bằng tiếng nước người còn quá sức bạn" }
         - weight: 2
           bad: true
-          text: "Bạn trượt, thiếu mấy điểm. Người ta bảo năm sau thi lại vẫn được, nếu bạn còn sức."
+          text: "Bạn trượt, thiếu vài điểm. Năm sau vẫn có thể thi lại, nếu còn đủ sức."
           effects: { happiness: -2, money: -0.02 }
           plan: { event: school_mature_medicine, in_years: 1 }
           odds:

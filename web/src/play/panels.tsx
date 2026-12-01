@@ -1,10 +1,10 @@
-import type { Figure, ImprintEffect, ImprintView, LifeView, WorkView, KarmaLine } from "../gen/cestlavie/v1/life_pb";
-import { imprintEffectLines } from "./imprintEffects";
+import type { Figure, ImprintView, LifeView, WorkView, KarmaLine } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
 import type { Roster } from "../useLifeRun";
 import { play } from "./strings";
 import { Notice } from "../ui/Notice";
 import { Icon } from "../ui/icons";
+import { ImprintDetail, ImprintSeal, ImprintTags } from "../ui/ImprintMarks";
 
 export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, owns = [] }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
@@ -70,67 +70,30 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
   );
 }
 
-export const KIND_STYLE: Record<string, string> = {
-  positive: "bg-emerald-900 text-emerald-200",
-  negative: "bg-red-900 text-red-200",
-  mixed: "bg-yellow-900 text-yellow-200",
-};
-
-/** The rarity of an Imprint (ADR 0033): how hard it is to get, and so how strong it may be. */
-export const RARITY_STYLE: Record<string, string> = {
-  common: "border border-line text-fg-2",
-  rare: "bg-sky-900 text-sky-200",
-  legendary: "bg-amber-700 text-amber-100",
-};
-
-export function RarityBadge({ rarity, className = "" }: { rarity?: string; className?: string }) {
-  if (!rarity) return null;
-  return (
-    <span className={`rounded px-1.5 py-0.5 text-xs ${RARITY_STYLE[rarity] ?? ""} ${className}`} data-rarity={rarity}>
-      {label(vi.afterlife.rarities, rarity)}
-    </span>
-  );
-}
-
 export function ImprintList({ imprints, pending = [] }: { imprints: ImprintView[]; pending?: ImprintView[] }) {
   if (imprints.length === 0 && pending.length === 0) return null;
+  const row = (im: ImprintView, sub: string, origin: string, key: string) => (
+    <li key={key}>
+      <details className="fold im-fold">
+        <summary>
+          <ImprintSeal kind={im.kind} rarity={im.rarity} size="sm" />
+          <span className="im-fold-head">
+            <span className="im-fold-name">{im.name}</span>
+            <ImprintTags kind={im.kind} rarity={im.rarity} />
+            <span className="im-fold-sub">{sub}</span>
+          </span>
+        </summary>
+        <ImprintDetail text={im.text} effects={im.effects} origin={origin} />
+      </details>
+    </li>
+  );
   return (
     <section aria-label={vi.afterlife.imprintsTitle} className="panel space-y-3 p-4">
       <h2 className="panel-title"><Icon name="imprints" className="panel-icon" />{vi.afterlife.imprintsTitle}</h2>
       <ul className="space-y-1 text-sm">
-        {imprints.map((im) => (
-          <li key={im.id}>
-            <details className="fold">
-              <summary>
-                <span className="font-medium">{im.name}</span>{" "}
-                <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
-                  {label(vi.afterlife.kinds, im.kind)}
-                </span>{" "}
-                <RarityBadge rarity={im.rarity} />
-                <span className="block text-xs text-fg-2">
-                  {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
-                </span>
-              </summary>
-              <ImprintDetail text={im.text} effects={im.effects}
-                origin={im.earned ? vi.afterlife.imprintEarned(im.lifeNo) : im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart} />
-            </details>
-          </li>
-        ))}
-        {pending.map((im) => (
-          <li key={`pending/${im.id}`}>
-            <details className="fold">
-              <summary>
-                <span className="font-medium">{im.name}</span>{" "}
-                <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
-                  {label(vi.afterlife.kinds, im.kind)}
-                </span>{" "}
-                <RarityBadge rarity={im.rarity} />
-                <span className="block text-xs text-fg-2">{vi.afterlife.imprintPending}</span>
-              </summary>
-              <ImprintDetail text={im.text} effects={im.effects} origin={vi.afterlife.imprintEarned(im.lifeNo)} />
-            </details>
-          </li>
-        ))}
+        {imprints.map((im) => row(im, `${vi.afterlife.imprintLeft} ${im.left} ${vi.afterlife.imprintLives}`,
+          im.earned ? vi.afterlife.imprintEarned(im.lifeNo) : im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart, im.id))}
+        {pending.map((im) => row(im, vi.afterlife.imprintPending, vi.afterlife.imprintEarned(im.lifeNo), `pending/${im.id}`))}
       </ul>
     </section>
   );
@@ -153,20 +116,6 @@ export function KarmaList({ lines, forgotten }: { lines: readonly KarmaLine[]; f
       </ul>
       {forgotten > 0 && <p className="text-sm italic text-fg-2">{labels.forgotten(forgotten)}</p>}
     </section>
-  );
-}
-
-/** What an Imprint is and does: its text, one line per effect, and where it came from (ADR 0022). */
-export function ImprintDetail({ text, effects, origin }: { text: string; effects?: readonly ImprintEffect[]; origin?: string }) {
-  const lines = imprintEffectLines(effects ?? []);
-  return (
-    <div className="mt-1 space-y-1 text-xs">
-      <p>{text}</p>
-      {lines.length > 0 ? (
-        <ul className="list-disc pl-4">{lines.map((line) => <li key={line}>{line}</li>)}</ul>
-      ) : <p className="text-fg-2">{vi.afterlife.book.noEffects}</p>}
-      {origin && <p className="text-fg-2">{origin}</p>}
-    </div>
   );
 }
 
