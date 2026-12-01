@@ -327,6 +327,9 @@ type GateOption struct {
 	// Residence, if set ("rural" or "urban"), is where in the Territory the next Life is born: "a village with an
 	// old temple" is not a city (playtest 2026-12-01).
 	Residence string `yaml:"residence"`
+	// ParentWork, if set, is the Occupation the father takes as his first job when it is open to him: "a military
+	// family" is not a family of farmers (2026-12-02 playtest).
+	ParentWork string `yaml:"parent_work"`
 
 	program *vm.Program
 }
@@ -1107,6 +1110,26 @@ func (b *Bundle) checkGateOption(a *Afterlife, o *GateOption, seen map[string]bo
 	}
 	o.program = compileWhen(o.When, of)
 	return o.When == "" && GradeRank(o.Grade) == 0
+}
+
+// checkGateParentWork checks, once the Occupations are loaded, that every Rebirth Gate option's parent_work names one.
+func (b *Bundle) checkGateParentWork(bad func(error)) {
+	if b.Afterlife == nil || len(b.Occupations) == 0 { // a stripped sandbox without occupations.yml
+		return
+	}
+	check := func(opts []GateOption) {
+		for _, o := range opts {
+			if o.ParentWork != "" && b.Occupation(o.ParentWork) == nil {
+				bad(fmt.Errorf("gate option %q: broken reference parent_work=%q", o.ID, o.ParentWork))
+			}
+		}
+	}
+	for _, r := range b.Afterlife.Realms {
+		check(r.Gate)
+	}
+	for _, im := range b.Afterlife.Imprints {
+		check(im.GateOptions)
+	}
 }
 
 func (b *Bundle) checkJudgment(a *Afterlife, j *Judgment, covered map[string]bool, bad func(error)) {

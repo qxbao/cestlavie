@@ -85,11 +85,17 @@ func (l *Life) drawDeathCause(mix []float64, scenarios []*content.Scenario) stri
 		}
 	}
 	if age < adultAge {
+		// The illnesses of a long adult life do not name a child's death (2026-12-02 playtest: a two-year-old died
+		// "of heart disease"); a child's cancer stays, it is real.
 		switch cause {
 		case "battle":
 			return "war"
-		case "lung_cancer":
+		case "lung_cancer", "cardiovascular", "liver_disease":
 			return "other"
+		case "overdose":
+			if age < 14 {
+				return "other"
+			}
 		}
 	}
 	return cause

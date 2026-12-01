@@ -70,7 +70,7 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 		r.Failure.Debt < 0 || r.Failure.DebtText == "" || len(r.Failure.Bankrupt) == 0 || !(0 <= r.Layoff.Odds && r.Layoff.Odds <= 1) || len(r.Layoff.Lines) == 0 ||
 		len(r.ClosedAfter.Good) == 0 || len(r.ClosedAfter.Hard) == 0 || len(r.ClosedAfter.Plain) == 0 || r.RefundText == "" ||
 		r.Locked.ScaledThisYear == "" || r.Locked.NoSavings == "" || r.Locked.Smallest == "" || r.Locked.Pledged == "" ||
-		r.Locked.NoLender == "" || r.Locked.StakesFull == "" || !ventureValid(&r.Venture) ||
+		r.Locked.NoLender == "" || r.Locked.InDebt == "" || r.Locked.StakesFull == "" || !ventureValid(&r.Venture) ||
 		!(0 <= r.Manager.Fee && r.Manager.Fee < 1) || !(0 <= r.Manager.QualityCut && r.Manager.QualityCut < 1) ||
 		r.Manager.Hired == "" || r.Manager.Returned == "" || !(r.Founder.Scale > 1) || r.Founder.Renown < 1 || r.Founder.Line == "" ||
 		!positiveFinite(r.FirstYearClosure) || !positiveFinite(r.RecessionClosure) || !positiveFinite(r.LeadingClosure) ||

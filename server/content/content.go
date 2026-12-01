@@ -650,6 +650,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadInvestment(files["investment.yml"], func(err error) { add("investment.yml", err) })
 	b.loadOffices(files["offices.yml"], func(err error) { add("offices.yml", err) })
 	b.checkOfficeGates(func(err error) { add("offices.yml", err) })
+	b.checkGateParentWork(func(err error) { add("afterlife/", err) })
 	b.checkScene(add)
 	for _, id := range StandingIDs {
 		if m, ok := b.Life.Modifiers.Standing[id]; !ok || m <= 0 {

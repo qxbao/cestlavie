@@ -123,8 +123,8 @@ type worldFile struct {
 		NameVI   string    `yaml:"name_vi"`
 		EraNames []EraName `yaml:"era_names"` // later names, in year order
 		// Qualify adds the Country's name after the Territory's ("Nam Kỳ (Việt Nam)") wherever it is shown.
-		Qualify bool `yaml:"qualify"`
-		Polities []Polity  `yaml:"polities"`
+		Qualify  bool     `yaml:"qualify"`
+		Polities []Polity `yaml:"polities"`
 		// DefaultFaith is what "no religion" at birth means in this Territory.
 		DefaultFaith string `yaml:"default_faith"`
 		// Branches splits a Faith into denominations: the share of each branch among the Territory's

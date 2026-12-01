@@ -143,12 +143,13 @@ func (l *Life) schedule(h *content.PlanHook, from int, by string) {
 	}
 }
 
-// duePlan takes the first scheduled card that is due; one that can no longer be drawn here is dropped.
-func (l *Life) duePlan(jobID string) *content.Event {
+// duePlan takes the first scheduled card that is due (only one already a year late when overdue is set); one that
+// can no longer be drawn here is dropped.
+func (l *Life) duePlan(jobID string, overdue bool) *content.Event {
 	place := l.confinement()
 	for i := 0; i < len(l.plans); {
 		p := l.plans[i]
-		if p.year > l.year {
+		if p.year > l.year || overdue && p.year >= l.year {
 			i++
 			continue
 		}

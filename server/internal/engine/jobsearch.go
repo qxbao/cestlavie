@@ -205,6 +205,23 @@ func (l *Life) drawOffers(year int) []JobOffer {
 			take(picks[rng.IntN(len(picks))])
 		}
 	}
+	// One offer in the trade of the main Pursuit when one is open: a Life that set out on a path is told where it
+	// leads (2026-12-02 playtest: a gang Pursuit of fifty years never saw the gang on its board).
+	if p := l.c.Pursuit(l.main); p != nil && len(offers) < limit {
+		var picks []int
+		for i, d := range pool {
+			if d.offer.Pursuit == p.ID {
+				picks = append(picks, i)
+			}
+		}
+		if len(picks) != 0 {
+			i := picks[rng.IntN(len(picks))]
+			if pool[i].offer.Reason == "" {
+				pool[i].offer.Reason = strings.ReplaceAll(l.c.JobSearch.Reasons.Pursuit, "{pursuit}", strings.ToLower(p.Name))
+			}
+			take(i)
+		}
+	}
 	s := l.terr.At(year).Sectors
 	shares := [3]float64{s.Agriculture, s.Industry, s.Services}
 	lean := sectorLean(l.residenceKind, l.kindChosen)

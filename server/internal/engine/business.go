@@ -575,7 +575,8 @@ func (l *Life) businessActions(b ownedBusiness) []BusinessAction {
 	lender := l.businessLender()
 	apart := l.apartRoles()
 	loanable := b.Value * r.BorrowRatio
-	out = append(out, locked(act("borrow", "Vay thế chấp", loanable, true, true), when(l.pledged(&b), r.Locked.Pledged), when(lender == nil, r.Locked.NoLender)))
+	out = append(out, locked(act("borrow", "Vay thế chấp", loanable, true, true), when(l.pledged(&b), r.Locked.Pledged),
+		when(l.money.Debt != 0 || l.pendingDebt != "", r.Locked.InDebt), when(lender == nil, r.Locked.NoLender)))
 	if b.Managed && l.farAway(&b) {
 		out = append(out, locked(act("manage", "Tự trông coi lại", 0, false, true), r.Locked.FarAway))
 	} else if b.Managed {

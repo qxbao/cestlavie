@@ -42,6 +42,7 @@ type JobReasons struct {
 	RankUp     string `yaml:"rank_up"`
 	Sector     string `yaml:"sector"` // {sector}: the largest employment sector of the Territory-year
 	Vacancy    string `yaml:"vacancy"`
+	Pursuit    string `yaml:"pursuit"` // {pursuit}: an offer in the trade of the Life's main Pursuit
 }
 
 // Chance returns the odds of a search finding work in env and the reason a failure names.
@@ -73,7 +74,7 @@ func (b *Bundle) checkJobSearch(j *JobSearch, bad func(error)) {
 		"start_text": j.StartText, "fail_title": j.FailTitle, "fail_text": j.FailText, "fail_why": j.FailWhy,
 		"no_better_why": j.NoBetterWhy, "none_why": j.NoneWhy, "reasons.experience": r.Experience,
 		"reasons.credential": r.Credential, "reasons.referral": r.Referral, "reasons.rank_up": r.RankUp,
-		"reasons.sector": r.Sector, "reasons.vacancy": r.Vacancy,
+		"reasons.sector": r.Sector, "reasons.vacancy": r.Vacancy, "reasons.pursuit": r.Pursuit,
 	} {
 		if strings.TrimSpace(text) == "" {
 			bad(fmt.Errorf("job_search: %s is missing", name))

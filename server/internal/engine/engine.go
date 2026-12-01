@@ -197,6 +197,7 @@ type Life struct {
 	identity        Identity
 	terr            *content.Territory
 	residenceKind   string
+	parentWork      string // the Occupation a Rebirth Gate option gives the father (Mods.ParentWork), until his first job
 	disaster        *content.Disaster // the hard year where the Life lives (disaster.go), nil in a normal year
 	disasterYear    int               // the year disaster was found for
 	disasterHit     bool              // the hard year cut this Life's income
@@ -323,6 +324,9 @@ type Mods struct {
 	// Residence ("rural" or "urban", "" to draw it) is the home a Rebirth Gate option names: "a village with an old
 	// temple" is not born in a city (playtest 2026-12-01).
 	Residence string
+	// ParentWork is the Occupation a Rebirth Gate option names for the father ("a military family"), taken as his
+	// first job when it is open to him; "" leaves it to the draw (2026-12-02 playtest).
+	ParentWork string
 	// Imprints are the ids of the Imprints the Soul carries into the Life: their lasting effects act through it
 	// (ADR 0022) and cards read them as `imprint.<id>`.
 	Imprints []string
@@ -371,6 +375,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		origin:        o,
 		terr:          t,
 		residenceKind: kind,
+		parentWork:    m.ParentWork,
 		faith:         o.Faith,
 		branch:        o.Branch,
 		hazard:        hazard,
@@ -874,6 +879,12 @@ func (l *Life) pickEvent() *content.Event {
 	}
 	var env any = l.env() // boxed once for the whole scan
 	place := l.confinement()
+	// A plan that a defining event or a passage already pushed back a year comes first now: its card says "next year",
+	// and in decades thick with major cards it waited three to five (2026-12-02 playtest: a party application, a
+	// visit home, a language course).
+	if e := l.duePlan(jobID, true); e != nil {
+		return e
+	}
 	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll. It
 	// reaches a confined Life too (ADR 0013 decision 12 over ADR 0015): a war or a lockdown touches the cell and the
 	// barracks as well; a major card that cannot happen there guards itself with !in_prison or !in_service.
@@ -886,7 +897,7 @@ func (l *Life) pickEvent() *content.Event {
 	if e := l.pickPassage(env, jobID, place); e != nil {
 		return e
 	}
-	if e := l.duePlan(jobID); e != nil {
+	if e := l.duePlan(jobID, false); e != nil {
 		return e
 	}
 	if l.rng.Float64() >= l.c.Life.EventChance {

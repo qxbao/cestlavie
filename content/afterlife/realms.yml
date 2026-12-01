@@ -90,7 +90,8 @@ realms:
         years: [1950, 2000]
         territories: [usa]
         start: { happiness: -3 }
-      - id: jp_courts_tokyo
+      - &g_jp_tokyo
+        id: jp_courts_tokyo
         label: Một gia đình thợ thủ công ở khu phố cũ của Tokyo
         cost_text: Cái giá là căn nhà gỗ chật và những đêm thức làm hàng.
         when: origin == "japan"
@@ -104,7 +105,8 @@ realms:
         years: [1880, 2026]
         territories: [norway]
         start: { health: 1, happiness: -2 }
-      - id: fr_courts_paris
+      - &g_fr_paris
+        id: fr_courts_paris
         label: Một gia đình công nhân ở Paris
         cost_text: Cái giá là căn hộ chật và đồng lương ít ỏi.
         when: origin == "france"
@@ -211,9 +213,19 @@ realms:
       - { id: "terrace_pray", name: "Cầu nguyện cho người ở lại", growth: { merit: 2 } }
       - { id: "terrace_rest", name: "Ngồi lặng lẽ cạnh những linh hồn khác", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
     gate_options:
+      # Every homeland the Ten Courts know comes back here too: the Terrace of the homesick must not send a Soul of
+      # China or India to a Vietnamese village because those come first among the low-grade options (2026-12-02
+      # playtest: a cadre born in China saw only Bắc Kỳ and Nam Kỳ).
       - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
+      - *g_home_china
+      - *g_home_india
+      - *g_home_russia
+      - *g_home_uk
+      - *g_home_usa
+      - *g_jp_tokyo
+      - *g_fr_paris
       - id: no_homeward_fjord
         label: Một mái nhà ven vịnh ở miền tây Na Uy
         cost_text: Bạn sẽ nhớ tiếng chân người thân mỗi khi căn nhà vắng.

@@ -111,12 +111,14 @@ func (l *Life) bornInto(family BirthFamily) {
 	l.identity.Sex = l.origin.Sex
 	// An elder sibling was born when the mother was at least 16 and the father at least 18.
 	eldest := min(14, l.figures[0].Age-16, l.figures[1].Age-18)
+	// Each elder sibling's age is drawn within what the parents' ages allow, so a young mother's children are not
+	// all clamped to the same age (2026-12-02 playtest: three siblings of 8 beside a mother of 24).
 	for n := l.rng.IntN(4); n > 0; n-- {
-		age := 1 + l.rng.IntN(14)
+		age := 1 + l.rng.IntN(max(1, min(14, eldest)))
 		if eldest < 1 {
 			continue
 		}
-		l.newFigure(content.RoleSibling, min(age, eldest), 50+l.rng.IntN(20), 60)
+		l.newFigure(content.RoleSibling, age, 50+l.rng.IntN(20), 60)
 	}
 	if l.twinBorn(0) { // a twin of the Life, born in the same year
 		l.newFigure(content.RoleSibling, 0, 75, 60).Twin = true

@@ -183,6 +183,12 @@ func (l *Life) drawJob(f *Figure, r *rand.Rand) {
 	}
 	f.Work = pool[sector][o].ID
 	f.PayMult = 1 + (2*r.Float64()-1)*w.PaySpread
+	if f.Role == content.RoleFather && l.parentWork != "" { // after the draws, so the stream stays the same
+		if job := l.c.Occupation(l.parentWork); job != nil && job.OpenTo(env) {
+			f.Work = job.ID
+		}
+		l.parentWork = ""
+	}
 	l.setRank(f)
 }
 

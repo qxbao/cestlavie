@@ -324,6 +324,7 @@ type BusinessLocks struct {
 	Smallest       string `yaml:"smallest"`
 	Pledged        string `yaml:"pledged"`
 	NoLender       string `yaml:"no_lender"`
+	InDebt         string `yaml:"in_debt"` // another loan is still owed: one pledge at a time
 	StakesFull     string `yaml:"stakes_full"`
 	FarAway        string `yaml:"far_away"` // a managed business in a Territory the owner has left
 }

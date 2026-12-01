@@ -65,6 +65,29 @@ realms:
         years: [1850, 1970]
         territories: [france]
         start: { health: -4, money: -0.5 }
+      # The homelands without a hard home of their own here went to the London slum (2026-12-02 playtest: a gangster
+      # born in the United States was offered nothing else).
+      - id: h_usa_mill_town
+        label: Một căn nhà thuê ở một thị trấn nhà máy đã đóng cửa của nước Mỹ
+        cost_text: Cái giá là cha mẹ mất việc và những con phố vắng tiếng người.
+        when: origin == "usa"
+        years: [1920, 2010]
+        territories: [usa]
+        start: { money: -0.4, happiness: -3 }
+      - id: h_china_migrant
+        label: Một gia đình đi làm thuê xa quê ở Trung Quốc
+        cost_text: Cái giá là những năm đầu đời ở với ông bà, ít khi thấy mặt cha mẹ.
+        when: origin == "china"
+        years: [1985, 2015]
+        territories: [china]
+        start: { money: -0.3, relations: -4 }
+      - id: h_india_slum
+        label: Một căn chòi trong khu ổ chuột của một thành phố Ấn Độ
+        cost_text: Cái giá là nước sạch phải xếp hàng xin và mùa mưa ngập tới gối.
+        when: origin == "india"
+        years: [1950, 2010]
+        territories: [india]
+        start: { health: -4, money: -0.5 }
       - id: h_slum_london
         label: Một khu ổ chuột ở London
         cost_text: Cái giá là tuổi thơ đói khát, rét mướt.
