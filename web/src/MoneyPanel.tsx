@@ -1,3 +1,4 @@
+import { RiskMark } from "./ui/RiskMark";
 import type { AfterlifeIncome, AfterlifeMoney, InvestmentView, Money, MoneyAmount } from "./gen/cestlavie/v1/life_pb";
 import type { ReactNode } from "react";
 import { RiskChip } from "./BusinessDialog";
@@ -17,14 +18,17 @@ function incomeRankWords(rank: number): string {
   return rank >= 90 ? r.top : rank >= 70 ? r.high : rank >= 40 ? r.middle : rank >= 20 ? r.low : r.bottom;
 }
 
-function Figure({ name, amount, unit, children }: { name: string; amount?: MoneyAmount; unit: string; children?: ReactNode }) {
+/** A headline figure: its name, the amount, then one short line per note (never one run-on line joined by dots). */
+function Figure({ name, amount, unit, notes = [] }: { name: string; amount?: MoneyAmount; unit: string; notes?: string[] }) {
   if (!amount) return null;
   return (
     <div>
-      <dt className="text-[0.8125rem] text-fg-2">{name}</dt>
+      <dt className="money-name">{name}</dt>
       <dd>
         <span className="money-figure block" title={nominalMoney(amount.nominal, unit)}>{compactMoney(amount.nominal, unit)}</span>
-        <small className="block text-xs text-fg-2">{vi.money.realDollars(compactNumber(amount.real))}{children}</small>
+        {[vi.money.realDollars(compactNumber(amount.real)), ...notes].map((note) => (
+          <small key={note} className="money-note">{note}</small>
+        ))}
       </dd>
     </div>
   );
@@ -71,22 +75,24 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
     <section aria-label={v.title} className="panel p-4">
       <h2 className="panel-title mb-2 tone-money"><Icon name="money" className="panel-icon" />{v.title}</h2>
       <ContextHint topic="money" />
-      <dl className="grid grid-cols-2 gap-x-3 gap-y-4 text-sm">
+      <dl className="money-figures text-sm">
         {own ? <Figure name={m.netWorth} amount={money.netWorth} unit={unit} /> : (
           <div>
-            <dt className="text-[0.8125rem] text-fg-2">{m.netWorth}</dt>
+            <dt className="money-name">{m.netWorth}</dt>
             <dd>
               <span className="money-figure block"><span aria-hidden="true">—</span><span className="sr-only">{m.noOwnMoney}</span></span>
-              <small className="block text-xs text-fg-2">{m.livesWithParents}</small>
+              <small className="money-note">{m.livesWithParents}</small>
             </dd>
           </div>
         )}
         <Figure
-          name={own ? money.householdIncome ? m.householdIncome : m.yearlyIncome : m.householdGroup(Math.min(5, Math.max(1, Math.ceil(money.incomeRank / 20))))}
+          name={own ? money.householdIncome ? m.householdIncome : m.yearlyIncome : m.householdGroup}
           amount={money.yearlyIncome} unit={unit}
-        >
-          {` · ${m.monthly(compactMoney((money.yearlyIncome?.nominal ?? 0) / 12, unit))}`}
-        </Figure>
+          notes={[
+            m.monthly(compactMoney((money.yearlyIncome?.nominal ?? 0) / 12, unit)),
+            ...(own ? [] : [m.incomeGroup(Math.min(5, Math.max(1, Math.ceil(money.incomeRank / 20))))]),
+          ]}
+        />
         {own && debt > 0 && (
           <div>
             <dt className="text-[0.8125rem] text-fg-2">{m.debt}</dt>
@@ -94,7 +100,7 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
           </div>
         )}
         {partner > 0 && (
-          <div className={own && debt > 0 ? "" : "col-span-2"}>
+          <div>
             <dt className="text-[0.8125rem] text-fg-2">{m.partnerIncome}</dt>
             <dd title={nominalMoney(partner, unit)}>
               <span className="font-semibold">{compactMoney(partner, unit)}</span>
@@ -102,7 +108,7 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
             </dd>
           </div>
         )}
-        <div className="col-span-2">
+        <div>
           <dt className="text-[0.8125rem] text-fg-2">{money.householdIncome ? m.familyStanding : m.rankLabel}</dt>
           <dd className="font-display text-lg font-bold leading-snug">{incomeRankWords(money.incomeRank)}</dd>
         </div>
@@ -135,7 +141,7 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
       {action && <div className="money-action mt-4 flex">{action}</div>}
       {total > 0 && (
         <div className="mt-4">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-fg-2">{m.where}</h3>
+          <h3 className="text-[0.8125rem] font-semibold text-fg-2">{m.where}</h3>
           <div className="money-bar mt-2" role="img" aria-label={m.where}>
             {lines.map(({ key, amount }) => (
               <span key={key} style={{ width: `${(100 * amount.nominal) / total}%`, background: BUDGET_COLOURS[key] }} />
@@ -197,7 +203,7 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onOpen
                     {business.lastProfit >= 0 ? "+" : ""}{compactMoney(business.lastProfit * factor, unit)}
                   </span>
                   <span className="mt-1 block">
-                    {business.trouble ? <span className="biz-risk-chip" data-level="high">{vi.biz.troubleShort}</span> : <RiskChip risk={business.closureRisk} />}
+                    {business.trouble ? <RiskMark level="high">{vi.biz.troubleShort}</RiskMark> : <RiskChip risk={business.closureRisk} />}
                   </span>
                 </span>
               </li>

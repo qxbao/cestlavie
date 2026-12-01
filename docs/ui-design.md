@@ -250,6 +250,15 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
 - Never a filled coloured chip or badge for kind or rarity (the user rejected stock chips as generic), and no marker glyph before the first word: every line of an entry starts on the same edge.
 - In a picker, a tap only brings an Imprint into focus; a button at the foot takes it. On a phone the focused Imprint sits on top and the grid scrolls under it.
 
+### Risk marks and labels (settled 2026-12-02)
+- A risk (a choice's odds, a spend row, a business's closure) is drawn with `ui/RiskMark.tsx`: four small lozenges, as many inked as the risk is high (low 1, medium 2, high 3, reckless 4), then its word, all in the risk's colour. Never a filled chip.
+- The same rule holds for every label of the play screen: a Pursuit is named as a small accent heading ("Định hướng"), a blessing or haunting is coloured words, a group heading is sentence case (no uppercase, no tracking). Lists of names or facts keep each item whole and wrap only between items ("Name age" under the scene, the facts of the Sổ Nam Tào page, the Focus effects).
+
+### Play screen on a phone (settled 2026-12-02)
+- The HUD is two rows: age, name and "⋯"; then play, the speed steps, next decision and auto on one line (auto shows its icon only, its name stays for screen readers).
+- The Sổ đời tab runs scene → Focus chips → Định hướng (its Occupation and Skills folded) → the record; the other tabs drop the scene so their content starts at the top. The record has no scroll box of its own on a phone (the page scrolls), and its "+"/"−" sign sits in the margin under the age.
+- Modal cards are opaque; a sheet's close is a round × at the header's end, and the sheet takes the focus when it opens.
+
 ### Scrollbars (settled 2026-12-02)
 - One thin rounded bar everywhere, no arrow buttons, a clear track; the thumb is the skin's ink (`--scroll-thumb`, gold on lacquer). It lives only in `styles.css`; a component never sets `scrollbar-width` or `scrollbar-color`, because either makes Chromium drop the styled bar and draw its arrows again.
 

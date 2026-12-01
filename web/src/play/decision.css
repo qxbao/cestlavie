@@ -70,12 +70,6 @@
   animation: decision-countdown 2s linear both;
 }
 
-.risk-chip { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-medium; flex: none; align-self: center; }
-.risk-chip[data-risk="low"] { @apply bg-la text-white; }
-.risk-chip[data-risk="medium"] { @apply bg-hoe text-ink; }
-.risk-chip[data-risk="high"] { @apply bg-son text-white; }
-.risk-chip[data-risk="reckless"] { @apply bg-ink text-eggshell border border-son; }
-
 /* The exit clone: a faded copy of the backdrop that shrinks away while the next state is already live. */
 .modal-leaving { pointer-events: none; animation: modal-fade-out 200ms ease-in both; background: transparent; backdrop-filter: none; }
 .modal-leaving .modal-card { animation: modal-drop 200ms cubic-bezier(0.4, 0, 1, 1) both; }
@@ -164,3 +158,14 @@ button.spend-option:enabled:hover { filter: brightness(1.12); }
 .decision-card { position: relative; }
 .decision-card .decision-kicker { padding-right: 5rem; }
 .decision-scene > .decision-title { padding-right: 5rem; }
+
+/* The close of a sheet: a round × at the header's end (its name "Đóng" for screen readers); the sheet itself takes
+   the focus when it opens. */
+.btn.dialog-close { flex: none; width: 2.25rem; min-height: 2.25rem; padding: 0; }
+.game-shell .play-root dialog:focus-visible, .spend-dialog:focus { outline: none; }
+
+/* A spend row's price: the amount stays on one line, its value in today's dollars wraps under it, and the column
+   never takes more than a third of the row (on a phone it squeezed the title into a narrow strip). */
+.spend-price { flex: 0 1 auto; max-width: min(9.5rem, 34%); text-align: right; }
+.spend-price > :first-child { white-space: nowrap; }
+.spend-price > .text-xs { text-wrap: balance; }

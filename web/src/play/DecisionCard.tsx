@@ -1,3 +1,4 @@
+import { RiskMark } from "../ui/RiskMark";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { ChoiceOption, Decision, JobOffer, LifeView, MortalView } from "../gen/cestlavie/v1/life_pb";
@@ -80,7 +81,7 @@ function Option({ choice, index, busy, auto, picked, previous, extra, prefix, un
         {note && <span className="decision-effects">{note}</span>}
       </span>
       {choice.risk && (
-        <span className="risk-chip" data-risk={choice.risk}>{label(vi.risk, choice.risk)}</span>
+        <RiskMark level={choice.risk}>{label(vi.risk, choice.risk)}</RiskMark>
       )}
     </button>
   );

@@ -168,11 +168,13 @@
 }
 .ledger-age { padding-top: 0.05rem; font-size: 0.75rem; color: var(--skin-fg-2); font-variant-numeric: tabular-nums; }
 
-/* The life record has a maximum height and scrolls inside, like 1in8b's; newest lines stay at the top. */
-.ledger-scroll {
-  max-height: min(36rem, 70vh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+/* On a desktop the life record has a maximum height and scrolls inside, like 1in8b's; newest lines stay at the top.
+   On a phone the page itself scrolls: a scroll box inside a scrolling page traps the thumb. */
+@media (min-width: 1024px) {
+  .ledger-scroll { max-height: min(36rem, 70vh); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 1023px) {
+  .ledger-row { grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.6rem; padding-inline: 0.85rem; }
 }
 
 /* SpeedSwitch: one track as tall as the buttons beside it (.btn, 2.5rem), one accent thumb that slides to the choice. */
@@ -192,3 +194,53 @@
 .money-line { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 0.375rem 0; }
 .money-line dd { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .money-action > * { flex: 1 1 auto; justify-content: center; }
+
+/* "Định hướng": the Pursuit's name as a small heading in the accent ink. */
+.path-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; color: var(--skin-accent); }
+
+/* A modal card is opaque: the page behind it never shows through its words (the blur only dims the page). */
+.modal-card.panel { background: var(--skin-surface-2); }
+
+/* "Định hướng": the Pursuit's name as a small heading in the accent ink. */
+.path-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; color: var(--skin-accent); }
+
+/* A modal card is opaque: the page behind it never shows through its words (the blur only dims the page). */
+.modal-card.panel { background: var(--skin-surface-2); }
+
+/* The HUD on a phone: the four controls stay on one row under the age and name (play, speed, next, auto); auto
+   keeps only its icon there and its name for screen readers, and the speed steps tighten. */
+@media (max-width: 1023px) {
+  .hud-controls { flex-wrap: nowrap; justify-content: space-between; }
+  .hud-controls .switch-track { flex: 1 1 auto; justify-content: space-between; }
+  .hud-controls .switch-option { flex: 1 1 0; justify-content: center; padding: 0 0.4rem; }
+  .hud-controls .hud-btn { min-width: 2.5rem; padding: 0.375rem 0.6rem; }
+  .hud-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.path-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.btn.path-change { flex: none; min-height: 2.25rem; padding: 0.375rem 0.9rem; font-size: 0.875rem; white-space: nowrap; }
+
+/* The household under the scene: "Name age" stays whole, the gaps between members wrap. */
+.stage-household { display: flex; flex-wrap: wrap; gap: 0 0.9rem; font-size: 0.75rem; line-height: 1.5; color: var(--skin-fg-2); }
+.stage-household > span:not(.sr-only) { white-space: nowrap; }
+
+/* Focus chips: the effects as whole words that wrap only between them; a note wraps as balanced text. */
+.focus-chip { justify-content: flex-start; }
+.focus-effects { display: flex; flex-wrap: wrap; gap: 0 0.6rem; }
+.focus-effects > span { white-space: nowrap; }
+.focus-note { text-wrap: balance; }
+.ledger-mark { display: block; margin-top: 0.1rem; font-weight: 700; font-size: 0.875rem; line-height: 1; }
+.money-name { font-size: 0.8125rem; color: var(--skin-fg-2); text-wrap: balance; }
+.money-note { display: block; font-size: 0.75rem; line-height: 1.4; color: var(--skin-fg-2); text-wrap: balance; }
+
+/* The Can Chi watermark sits mostly past the card's corner, so it never lies under the words of the page. */
+.id-seal-mark { right: -2.75rem; bottom: -2.75rem; opacity: 0.12; }
+.game-shell[data-skin="afterlife"] .id-seal-mark, :root[data-theme="dark"] .id-seal-mark { opacity: 0.14; }
+
+/* The money figures: one under another, each with its notes on their own short lines (two columns of a 340 px
+   panel broke every note in half). */
+.money-figures { display: grid; gap: 0.9rem; }
+.id-facts { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+.id-facts > span { white-space: nowrap; }
+
+/* A card's heading takes the focus when it opens (for screen readers); it never draws a ring for that. */
+.game-shell .play-root .decision-card h2:focus-visible { outline: none; }

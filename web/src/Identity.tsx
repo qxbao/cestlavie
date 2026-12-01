@@ -99,7 +99,8 @@ export function LifeIdentity({ identity, portrait, birth, residence, work, faith
     work?.office ? [f.office, work.office.title] : undefined,
     [f.temperament, label(vi.identity.temperaments, identity.temperament)],
     [f.gifts, identity.gifts.map((gift) => label(vi.skills, gift)).join(", ") || vi.identity.noGifts],
-    shownFacts.length ? [f.facts, shownFacts.map((fact) => fact.label).join(" · ")] : undefined,
+    // Each fact stays whole; only the gaps between them wrap.
+    shownFacts.length ? [f.facts, <span className="id-facts">{shownFacts.map((fact) => <span key={fact.label}>{fact.label}</span>)}</span>] : undefined,
   ] as ([string, ReactNode] | undefined)[]).filter((row): row is [string, ReactNode] => !!row);
   // The Can Chi seal sits in the page like red ink pressed into the paper: large, faint, behind the text.
   const stamp = seal && (

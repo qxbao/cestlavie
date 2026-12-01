@@ -1,3 +1,4 @@
+import { RiskMark } from "./ui/RiskMark";
 import { useEffect, useRef, useState } from "react";
 import type { BusinessAction, BusinessHolding, Entry, SpendOption } from "./gen/cestlavie/v1/life_pb";
 import { vi } from "./i18n";
@@ -25,7 +26,7 @@ export function riskLevel(risk: number): "low" | "medium" | "high" {
 
 export function RiskChip({ risk }: { risk: number }) {
   const level = riskLevel(risk);
-  return <span className="biz-risk-chip" data-level={level}>{vi.biz.riskLevel[level]} · {Math.round(risk * 100)}%</span>;
+  return <RiskMark level={level}>{`${vi.biz.riskLevel[level]} ${Math.round(risk * 100)}%`}</RiskMark>;
 }
 
 /** The owner's profit of the last years as bars around a zero line, gains above and losses below. */
@@ -128,7 +129,7 @@ function Detail({ business, unit, factor, busy, asking, onPress }: {
         if (!rows.length) return null;
         return (
           <section key={group.key} aria-label={b.groups[group.key]} className="space-y-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-fg-2">{b.groups[group.key]}</h4>
+            <h4 className="text-[0.8125rem] font-semibold text-fg-2">{b.groups[group.key]}</h4>
             <ul className={`grid gap-2 ${rows.length > 1 ? "sm:grid-cols-2" : ""}`}>
               {rows.map((action) => (
                 <ActionRow key={action.choiceId} action={action} unit={unit} busy={busy} asking={asking === action.choiceId} onPress={() => onPress(action)} />
@@ -172,6 +173,8 @@ export function BusinessDialog({ businesses, maxStakes, unit, factor, saved, exp
       return;
     }
     dialog.showModal();
+    // The sheet takes the focus itself: no ring lights up on its close button when it opens by pointer.
+    dialog.focus();
     return () => dialog.close();
   }, []);
   useEffect(() => {
@@ -195,6 +198,7 @@ export function BusinessDialog({ businesses, maxStakes, unit, factor, saved, exp
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-label={b.title}
       aria-modal="true"
       className="spend-dialog biz-dialog modal-card panel m-auto break-words"
@@ -206,7 +210,7 @@ export function BusinessDialog({ businesses, maxStakes, unit, factor, saved, exp
     >
       <header className="spend-header">
         <p className="decision-kicker inline-flex items-center gap-2 font-semibold text-accent"><Icon name="business" />{b.title}</p>
-        <button type="button" autoFocus onClick={onClose} className="spend-close">{vi.money.close}</button>
+        <button type="button" onClick={onClose} className="btn btn-ghost dialog-close" aria-label={vi.money.close} title={vi.money.close}><Icon name="close" /></button>
       </header>
       <div className="spend-body">
         <dl className="biz-summary">
@@ -239,7 +243,7 @@ export function BusinessDialog({ businesses, maxStakes, unit, factor, saved, exp
                     <span className={`tabular-nums ${business.lastProfit < 0 ? "tone-hardship" : "tone-fortune"}`}>
                       {business.lastProfit >= 0 ? "+" : ""}{compactMoney(business.lastProfit * factor, unit)}
                     </span>
-                    {business.trouble ? <span className="biz-risk-chip" data-level="high">{b.troubleShort}</span> : <RiskChip risk={business.closureRisk} />}
+                    {business.trouble ? <RiskMark level="high">{b.troubleShort}</RiskMark> : <RiskChip risk={business.closureRisk} />}
                   </span>
                 </button>
               ))}

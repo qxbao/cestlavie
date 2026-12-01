@@ -156,10 +156,10 @@ export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRu
       {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
     </PathCard>
   );
-  // "Định hướng" matters every year, so on a phone it sits on the Sổ đời tab, between the scene and the Focus chips
+  // "Định hướng" matters every year, so on a phone it sits on the Sổ đời tab under the Focus chips, before the record
   // (the columns are `display: contents` there, so `order` moves it); on a desktop it leads the right column.
   const pathPane = (
-    <div className={`max-lg:order-1 lg:col-span-2 xl:col-span-1 ${active === "feed" ? "" : "hidden lg:block"}`}>{pathCard}</div>
+    <div className={`max-lg:order-2 lg:col-span-2 xl:col-span-1 ${active === "feed" ? "" : "hidden lg:block"}`}>{pathCard}</div>
   );
   const menu = (
     <>
@@ -188,7 +188,7 @@ export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRu
         <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           <RunNotice notice={run.notice} onDismiss={run.dismissNotice} />
           <ImprintToasts notices={life.notices} />
-          <Stage picture={scenePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
+          <Stage className={active === "feed" ? "" : "max-lg:hidden"} picture={scenePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
             worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
           {inAfterlife && <ContextHint topic="afterlife" />}
           {!inAfterlife && life.livesLived === 1 && <ContextHint topic="firstLife" />}
@@ -203,7 +203,7 @@ export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRu
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
           {run.scene && run.stage === "judgment" && <DeedsPanel deeds={life.deeds ?? []} />}
           {work && (
-            <div className={`panel px-4 py-3 max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
+            <div className={`panel px-4 py-3 max-lg:order-1 ${active === "feed" ? "" : "hidden lg:block"}`}>
               {!inAfterlife && age >= 6 && <ContextHint topic="focus" />}
               <FocusChips work={work} age={age} place={place} auto={run.auto} locked={!!investmentCard} pending={run.pendingFocus} onFocus={run.setFocus} />
               {/* 1in8b keeps "Spend & invest" under the Focus pills: the year's two choices sit together. */}
@@ -214,7 +214,7 @@ export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRu
               )}
             </div>
           )}
-          <div className={`max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
+          <div className={`max-lg:order-3 ${active === "feed" ? "" : "hidden lg:block"}`}>
             <Feed feed={currentFeed} showNotes={showHistoryNotes} revealed={run.revealed} kept={run.kept} onStar={online ? run.toggleMoment : undefined} />
           </div>
         </div>

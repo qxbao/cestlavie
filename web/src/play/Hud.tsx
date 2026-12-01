@@ -61,7 +61,7 @@ export function Hud({ run, inAfterlife, age, year, name, realmName, kalpa, place
           )}
           {kalpa > 1 && <p className="text-xs text-fg-2">{vi.cycle.kalpa} {kalpa}</p>}
         </div>
-        <div className="order-4 flex basis-full flex-wrap items-center gap-2 lg:order-3 lg:basis-auto">
+        <div className="hud-controls order-4 flex basis-full items-center gap-2 lg:order-3 lg:basis-auto">
           <button type="button" className="btn btn-ghost hud-icon" aria-label={run.paused ? play.hud.resume : play.hud.pause} aria-keyshortcuts="Space"
             title={play.shortcuts.hint(run.paused ? play.hud.resume : play.hud.pause, "Space")} onClick={run.togglePause}>
             <Icon name={run.paused ? "play" : "pause"} filled />
@@ -74,12 +74,12 @@ export function Hud({ run, inAfterlife, age, year, name, realmName, kalpa, place
           {/* Releasing the stop button after pointerdown cancels auto without activating its replacement. */}
           {run.auto ? (
             <button key="stop-auto" type="button" className="btn btn-primary hud-btn" aria-keyshortcuts="A" title={play.shortcuts.hint(vi.controls.stopAuto, "A")} onClick={run.stopAuto}>
-              <Icon name="stop" filled />{vi.controls.stopAuto}
+              <Icon name="stop" filled /><span className="hud-label">{vi.controls.stopAuto}</span>
             </button>
           ) : (
             <button key="start-auto" type="button" className="btn btn-ghost hud-btn" disabled={!run.canStartAuto} aria-keyshortcuts="A"
               title={play.shortcuts.hint(vi.controls.auto, "A")} onClick={run.startAuto}>
-              <Icon name="auto" />{vi.controls.auto}
+              <Icon name="auto" /><span className="hud-label">{vi.controls.auto}</span>
             </button>
           )}
         </div>

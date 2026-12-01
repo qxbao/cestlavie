@@ -15,6 +15,7 @@ export function PathCard({ life, open, age, busy, onChange, onChoosing, children
   children?: ReactNode;
 }) {
   const [choosing, setChoosingState] = useState(false);
+  const [wide] = useState(() => typeof window === "undefined" || !window.matchMedia || window.matchMedia("(min-width: 1024px)").matches);
   const setChoosing = (value: boolean) => {
     setChoosingState(value);
     onChoosing?.(value);
@@ -28,16 +29,20 @@ export function PathCard({ life, open, age, busy, onChange, onChoosing, children
   return (
     <section aria-label={play.path.title} className="panel space-y-3 p-4">
       <h2 className="panel-title"><Icon name="path" className="panel-icon" />{play.path.title}</h2>
-      <p className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-accent/15 px-3 py-1 text-sm font-semibold text-accent">{main?.name ?? life.pursuitMain}</span>
-        {second && <span className="text-sm text-fg-2">{s.alongside(second.name.toLocaleLowerCase("vi"))}</span>}
-      </p>
+      {/* The Pursuit is named like a small heading in the accent ink, never as a chip; the change button sits beside it. */}
+      <div className="path-head">
+        <div className="min-w-0">
+          <p className="path-name">{main?.name ?? life.pursuitMain}</p>
+          {second && <p className="text-sm text-fg-2">{s.alongside(second.name.toLocaleLowerCase("vi"))}</p>}
+        </div>
+        <button type="button" className="btn btn-outline path-change" disabled={busy} onClick={() => setChoosing(true)}>
+          {s.change}
+        </button>
+      </div>
       {main?.summary && <p className="text-sm">{main.summary}</p>}
-      <button type="button" className="btn btn-outline w-full" disabled={busy} onClick={() => setChoosing(true)}>
-        {s.change}
-      </button>
       {children && (
-        <details className="fold sub-block" open>
+        // Open on a desktop column; folded on a phone, where the card sits on the Sổ đời tab above the record.
+        <details className="fold sub-block" open={wide}>
           <summary><span className="text-sm font-semibold">{s.details}</span></summary>
           <div className="mt-3 space-y-0">{children}</div>
         </details>

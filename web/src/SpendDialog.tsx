@@ -1,3 +1,5 @@
+import { RiskMark } from "./ui/RiskMark";
+import { Icon } from "./ui/icons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AfterlifeSpendOption, AutoSpend, Entry, LifestyleGroup, SpendOption } from "./gen/cestlavie/v1/life_pb";
 import { vi } from "./i18n";
@@ -102,7 +104,7 @@ function Marks({ option }: { option: Option }) {
   if (!risk && !isDark(option)) return null;
   return (
     <span className="flex flex-wrap items-center gap-x-2 text-xs">
-      {risk && <span className="risk-chip !ml-0" data-risk={riskId}>{risk}</span>}
+      {risk && riskId && <RiskMark level={riskId}>{risk}</RiskMark>}
       {isDark(option) && <span className="font-medium text-son">{decisionStrings.dark}</span>}
     </span>
   );
@@ -128,11 +130,12 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
   const affordable = taken || Boolean(locked) || groupAffordable(group);
   const single = group.options.length === 1;
   const hint = taken ? vi.work.searched : locked || ("hint" in first && first.hint ? first.hint : "");
-  const lines = [single ? describe(first) : "", affordable ? "" : `· ${unaffordableLine(group, unit)}`].filter(Boolean).join(" ");
+  // What it does and why it cannot be bought yet, each on its own line (never one line led by a stray dot).
+  const lines = [single ? describe(first) : "", affordable ? "" : unaffordableLine(group, unit)].filter(Boolean);
   const description = (
     <>
       {(single ? hint : group.text) && <span className="block text-xs text-fg-2">{single ? hint : group.text}</span>}
-      {lines && <span className="block text-xs text-fg-2">{lines}</span>}
+      {lines.map((line) => <span key={line} className="block text-xs text-fg-2">{line}</span>)}
     </>
   );
   if (single && isNote(head.option)) {
@@ -167,7 +170,7 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
             <Marks option={option} />
           </span>
           {(price.text || price.free) && (
-            <span className="shrink-0 text-right" title={price.exact || undefined}>
+            <span className="spend-price" title={price.exact || undefined}>
               <span className="block font-semibold tabular-nums">{price.free ? vi.money.free : price.text}</span>
               {price.real && <span className="block text-xs text-fg-2">{price.real}</span>}
             </span>
@@ -354,6 +357,8 @@ export function SpendDialog({
       return;
     }
     dialog.showModal();
+    // The sheet takes the focus itself: no ring lights up on its close button when it opens by pointer.
+    dialog.focus();
     return () => dialog.close();
   }, []);
 
@@ -391,6 +396,7 @@ export function SpendDialog({
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-label={vi.money.spend}
       aria-modal="true"
       className="spend-dialog modal-card panel m-auto wrap-anywhere"
@@ -402,7 +408,7 @@ export function SpendDialog({
     >
       <header className="spend-header">
         <p className="decision-kicker font-semibold text-accent">{vi.money.spendKicker}</p>
-        <button type="button" autoFocus onClick={onClose} className="spend-close">{vi.money.close}</button>
+        <button type="button" onClick={onClose} className="btn btn-ghost dialog-close" aria-label={vi.money.close} title={vi.money.close}><Icon name="close" /></button>
       </header>
       <div className="spend-body">
         <h2 className="decision-title spend-title" title={nominalMoney(saved, unit)}>

@@ -333,7 +333,8 @@ export const vi = {
       const end = upper === undefined ? "" : ` đến ${upper}`;
       return `${start}${end} đơn vị tiền cũ được đổi theo tỷ lệ ${rate} đổi 1.`;
     },
-    realDollars: (amount: string) => `${amount} đô la theo giá hiện nay`,
+    // No-break spaces keep "<amount> đô la" whole when a narrow column wraps it.
+    realDollars: (amount: string) => `${amount}\u00a0đô\u00a0la theo giá hiện nay`,
     spend: "Chi tiêu và đầu tư",
     close: "Đóng",
     spendKicker: "Chi tiêu · đầu tư",

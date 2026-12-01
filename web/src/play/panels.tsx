@@ -174,11 +174,11 @@ export function LivingList({ living, starving, text }: { living: Figure[]; starv
           <li key={f.id} className={f.alive ? "" : "text-fg-2 line-through"}>
             <span className="font-medium">{f.name}</span>{" "}
             <span className="text-fg-2">
-              {f.generation > 0 ? (vi.living.generations[f.generation] || ` `) : label(vi.roles, f.role)}, {f.age} {vi.figures.age}
-              {f.alive ? "" : ` ()`}
+              {f.generation > 0 ? (vi.living.generations[f.generation] || `${vi.living.generation} ${f.generation}`) : label(vi.roles, f.role)}, {f.age} {vi.figures.age}
+              {f.alive ? "" : ` (${vi.figures.dead})`}
             </span>
             {f.alive && f.blessing !== 0 && (
-              <span className={`ml-2 rounded px-1.5 py-0.5 text-xs `}>
+              <span className={`ml-2 text-xs font-semibold ${f.blessing > 0 ? "tone-fortune" : "tone-hardship"}`}>
                 {f.blessing > 0 ? vi.living.blessed : vi.living.haunted}
               </span>
             )}

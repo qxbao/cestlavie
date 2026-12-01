@@ -63,15 +63,19 @@ const TONE_CLASS: Record<Tone, string> = {
   plain: "",
 };
 
+/** The sign of a line for those who do not see its colour: "+" or "−", shown in the margin under the age. */
+function markOf(entry: Entry, milestone: boolean): "fortune" | "hardship" | "" {
+  if (entry.conversion) return "";
+  const tones = toneOf(entry, milestone);
+  return tones.includes("fortune") ? "fortune" : tones.includes("hardship") ? "hardship" : "";
+}
+
 function EntryText({ entry, milestone }: { entry: Entry; milestone: boolean }) {
   if (entry.conversion) return <ConversionLine text={entry.text} conversion={entry.conversion} />;
   const cls = toneOf(entry, milestone).map((t) => TONE_CLASS[t]).join(" ");
-  const tones = toneOf(entry, milestone);
-  const mark = tones.includes("fortune") ? "+" : tones.includes("hardship") ? "−" : "";
   return (
     <span className={`block ${cls}`}>
       {entry.text}
-      {mark && <span aria-hidden="true" className="ml-1 text-xs opacity-70">{mark}</span>}
       {entry.explanation && <span className="block text-sm font-normal text-fg-2">{entry.explanation}</span>}
     </span>
   );
@@ -161,7 +165,14 @@ const RowLine = memo(function RowLine({ row, starred, full, onStar }: {
   const moment = row.kind === "entry" ? row.moment : undefined;
   return (
     <li className="ledger-row ink-in" data-year={"year" in row && row.year ? row.year : undefined}>
-      <span className="ledger-age" title={"year" in row && row.year ? String(row.year) : undefined}>{row.age}</span>
+      <span className="ledger-age" title={"year" in row && row.year ? String(row.year) : undefined}>
+        {row.age}
+        {row.kind === "entry" && markOf(row.entry, row.milestone) && (
+          <span aria-hidden="true" className={`ledger-mark tone-${markOf(row.entry, row.milestone)}`}>
+            {markOf(row.entry, row.milestone) === "fortune" ? "+" : "−"}
+          </span>
+        )}
+      </span>
       <span className="min-w-0 ledger-body">
         {moment && onStar && <StarButton starred={starred} disabled={full} onClick={() => onStar(moment)} />}
         {row.kind === "entry" && <EntryText entry={row.entry} milestone={row.milestone} />}

@@ -51,13 +51,15 @@ export function FocusChips({ work, age, place, auto, locked, pending, onFocus }:
       {options.length > 0 && (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {options.map((option) => {
-            const hint = optionHint(option)
-              || (option.default ? focusStrings.neutralHint : option.id === "work" ? focusStrings.needsJob : "");
+            // Effects ("Sức khỏe↓", "Tay nghề↑") each stay whole and only the gaps wrap; a sentence wraps as text.
+            const effects = optionHint(option);
+            const note = effects ? "" : option.default ? focusStrings.neutralHint : option.id === "work" ? focusStrings.needsJob : "";
             return (
               <button key={option.id} type="button" className="focus-chip" aria-pressed={value === option.id} disabled={locked}
                 onClick={() => onFocus(option.id)}>
                 <span className="text-sm font-semibold leading-tight">{option.name}</span>
-                {hint && <small>{hint}</small>}
+                {effects && <small className="focus-effects">{effects.split(" · ").map((part) => <span key={part}>{part}</span>)}</small>}
+                {note && <small className="focus-note">{note}</small>}
               </button>
             );
           })}

@@ -1,0 +1,25 @@
+/* Risk marks (RiskMark.tsx): pips and a word in the risk's colour, on paper and lacquer; nothing is filled behind it. */
+.risk-mark {
+  --risk: light-dark(var(--color-la), #9bcb82);
+  flex: none;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--risk);
+}
+.risk-mark[data-risk="medium"] { --risk: light-dark(#8a6208, #e3b94f); }
+.risk-mark[data-risk="high"] { --risk: light-dark(#a02419, #ec8a76); }
+.risk-mark[data-risk="reckless"] { --risk: light-dark(#7a1309, #ff7a5c); }
+.risk-pips { display: inline-flex; gap: 3px; }
+.risk-pips > span {
+  width: 0.42rem;
+  height: 0.42rem;
+  transform: rotate(45deg) scale(0.82);
+  border: 1px solid color-mix(in srgb, var(--risk) 55%, transparent);
+}
+.risk-pips > span[data-on] { background: var(--risk); border-color: var(--risk); }
