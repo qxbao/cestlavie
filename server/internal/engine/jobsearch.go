@@ -190,7 +190,8 @@ func (l *Life) drawOffers(year int) []JobOffer {
 	for _, kind := range []int{offerTrade, offerField} {
 		var picks []int
 		for i, d := range pool {
-			if d.kind != kind {
+			// The field slot takes any offer a held Credential opens, a related trade's included.
+			if d.kind != kind && !(kind == offerField && d.level > 0) {
 				continue
 			}
 			if len(picks) != 0 && d.level > pool[picks[0]].level {
@@ -278,6 +279,21 @@ func (l *Life) offerReason(o *content.Occupation, d *offerDraft, env content.Env
 		d.kind, d.offer.Reason = offerTrade, r.RankUp
 		return
 	}
+	needs := slices.Clone(o.Credentials)
+	for _, rank := range o.Ranks {
+		needs = append(needs, rank.Credentials...)
+	}
+	best := ""
+	for _, id := range needs {
+		if _, held := l.credentials[id]; held && env.Credentials[id] && (best == "" || l.c.Credential(id).Level > l.c.Credential(best).Level) {
+			best = id
+		}
+	}
+	if best != "" {
+		// Kept on a related trade too, so the board's field slot still sees it (2026-12-01 playtest: a conscript who
+		// had graduated from officer school was never offered the officer's post, a trade related to its service).
+		d.level = l.c.Credential(best).Level
+	}
 	var past *content.Occupation
 	for _, p := range l.c.Occupations {
 		if y := l.investment.tradeYears[p.ID]; y > 0 && related(o, p) && (past == nil || y > l.investment.tradeYears[past.ID]) {
@@ -289,16 +305,6 @@ func (l *Life) offerReason(o *content.Occupation, d *offerDraft, env content.Env
 		d.offer.Reason = strings.NewReplacer("{years}", strconv.Itoa(l.investment.tradeYears[past.ID]),
 			"{job}", lowerFirst(past.Name)).Replace(r.Experience)
 		return
-	}
-	needs := slices.Clone(o.Credentials)
-	for _, rank := range o.Ranks {
-		needs = append(needs, rank.Credentials...)
-	}
-	best := ""
-	for _, id := range needs {
-		if _, held := l.credentials[id]; held && env.Credentials[id] && (best == "" || l.c.Credential(id).Level > l.c.Credential(best).Level) {
-			best = id
-		}
 	}
 	if best != "" {
 		name := l.c.JobSearch.CredentialNames[best]
