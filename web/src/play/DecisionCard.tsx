@@ -79,10 +79,11 @@ function Option({ choice, index, busy, auto, picked, previous, extra, prefix, un
           </span>
         )}
         {note && <span className="decision-effects">{note}</span>}
+        {/* The risk sits under the words, so they keep the card's full width; a low risk is the norm and goes unsaid. */}
+        {choice.risk && choice.risk !== "low" && (
+          <RiskMark level={choice.risk} className="decision-risk">{label(vi.risk, choice.risk)}</RiskMark>
+        )}
       </span>
-      {choice.risk && (
-        <RiskMark level={choice.risk}>{label(vi.risk, choice.risk)}</RiskMark>
-      )}
     </button>
   );
 }

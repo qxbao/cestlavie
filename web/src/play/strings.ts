@@ -56,6 +56,8 @@ export const play = {
     page: "Trang sổ Nam Tào",
     born: (year: number, place: string) => place ? `Sinh năm ${year} tại ${place}` : `Sinh năm ${year}`,
     seal: (canChi: string) => `Con dấu năm sinh ${canChi}`,
+    rollUp: "Cuộn sổ lại",
+    unroll: "Mở sổ ra",
     soulPage: "Trang sổ Linh hồn",
     book: "Sổ Nam Tào",
     soulBook: "Sổ Linh hồn",
@@ -89,6 +91,8 @@ export const play = {
   feed: {
     title: "Ghi chép cuộc đời",
     newestFirst: "Mới nhất ở trên",
+    newest: "Mới nhất",
+    fresh: (n: number) => `${n} dòng mới`,
     decided: "Quyết định",
     empty: "Chưa có dòng nào. Năm đầu tiên sắp được ghi.",
     older: "Xem các năm trước",
@@ -177,7 +181,7 @@ export const play = {
     } as Record<string, string>,
     savingsItem: (amount: string) => `tiền để dành ${amount}`,
     howCalculated: "Số tiền được tính thế nào?",
-    howCalculatedBody: "Số tiền ghi bằng đơn vị tiền của lãnh thổ vào thời kỳ bạn sống. Số đô la tính theo giá cả ngày nay, để so sánh được giữa các thời.",
+    howCalculatedBody: "Số tiền ghi bằng đơn vị tiền của lãnh thổ vào thời kỳ bạn sống. Số USD (≈) tính theo giá cả ngày nay, để so sánh được giữa các thời.",
     monthly: (amount: string) => `${amount} mỗi tháng`,
     where: "Thu nhập một năm được chi vào đâu (ước tính)",
     rank: {

@@ -140,8 +140,11 @@
 
 :root:has(.game-shell) {
   color-scheme: light dark;
-  background: var(--skin-surface, var(--color-paper));
+  /* The skin tokens live on .game-shell, not here: the page ground (and so the track of the page's scrollbar) follows
+     the theme and the Afterlife skin by itself, never paper under a dark page. */
+  background: light-dark(var(--color-paper), var(--color-lacquer));
 }
+:root:has(.game-shell[data-skin="afterlife"]), :root:has(.landing) { background: var(--color-lacquer); }
 
 .game-shell {
   background:
@@ -156,7 +159,7 @@
    set outside the Firefox block). */
 :root { --scroll-thumb: color-mix(in srgb, light-dark(var(--color-ink-2), var(--color-eggshell-2)) 55%, transparent); }
 .game-shell { --scroll-thumb: color-mix(in srgb, var(--skin-fg) 30%, transparent); }
-:root:has(.landing), .landing, .game-shell[data-skin="afterlife"] { --scroll-thumb: rgb(201 162 76 / 0.4); }
+:root:has(.landing), :root:has(.game-shell[data-skin="afterlife"]), .landing, .game-shell[data-skin="afterlife"] { --scroll-thumb: rgb(201 162 76 / 0.4); }
 ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
 ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }

@@ -254,3 +254,35 @@
   .dissolve-text { animation: death-in 150ms both; }
   .burn-page, .burn-glow { animation: none; }
 }
+
+/* ---- Hồ sơ của Kiếp: a page of the Sổ, not a grid of boxes ----
+   The name and years head the page; facts are ruled ledger lines (name left, fact right); section titles are ink
+   Alegreya with a small son lozenge; the moments carry their year in Alegreya, never in pixel digits. */
+.record { display: grid; gap: 2.25rem; padding: clamp(1.25rem, 4vw, 2.75rem); }
+.record-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem;
+  padding-bottom: 1rem; border-bottom: 2px solid var(--color-son); }
+.record-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; }
+.record-years { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--color-son); white-space: nowrap; }
+.record-section { display: grid; gap: 0.9rem; }
+.record-title { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; }
+.record-title::before { content: ""; flex: none; width: 0.55rem; height: 0.55rem; transform: rotate(45deg); background: var(--color-son); }
+.record-facts { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; }
+@media (min-width: 720px) { .record-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.record-fact { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline;
+  padding: 0.6rem 0; border-bottom: 1px solid color-mix(in srgb, var(--skin-line) 80%, transparent); }
+.record-fact dt { font-size: 0.8125rem; color: var(--skin-fg-2); }
+.record-fact dd { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1.35; text-wrap: pretty; }
+.record-note { display: block; font-family: var(--font-sans); font-weight: 400; font-size: 0.75rem; color: var(--skin-fg-2); }
+.record-moments { display: grid; gap: 1rem; }
+.record-moments > li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+.record-when { display: grid; justify-items: start; }
+.record-year { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.2; color: var(--color-son); }
+.record-age { font-size: 0.75rem; color: var(--skin-fg-2); }
+.record-kept { margin-top: 0.2rem; color: var(--color-hoe); }
+.record-line { font-family: var(--font-display); font-size: calc(1.1rem * var(--reading-scale)); line-height: 1.5; text-wrap: pretty; }
+.record-list { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; }
+@media (min-width: 720px) { .record-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.record-list > li { padding: 0.45rem 0; border-bottom: 1px solid color-mix(in srgb, var(--skin-line) 80%, transparent); font-size: 0.9375rem; }
+.record-people > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; }
+/* The record draws its own rules under each line; the sheet's notebook ruling would run beside them out of step. */
+.paper-sheet:has(.record) { background: radial-gradient(ellipse at 20% 0%, var(--color-paper-sheen), var(--color-paper) 70%); }

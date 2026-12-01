@@ -480,7 +480,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(amount("60 đồng")).toHaveLength(1);
   expect(within(moneyPanel).getByText(/^10 đồng mỗi tháng$/)).toBeTruthy();
   expect(within(moneyPanel).getAllByTitle(/^36 đồng/)).toHaveLength(1);
-  expect(within(moneyPanel).getByTitle("36 đồng · 144 đô la theo giá hiện nay")).toBeTruthy();
+  expect(within(moneyPanel).getByTitle("36 đồng · ≈ 144 USD")).toBeTruthy();
   expect(screen.getAllByText("Miền Bắc · Nông thôn").length).toBeGreaterThan(0);
   const facts = within(screen.getByRole("region", { name: "Dữ kiện địa phương" }));
   expect(facts.getByText("5.000.000")).toBeTruthy();
@@ -492,12 +492,12 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(screen.getByText("Các làng ven sông góp công đắp đê.")).toBeTruthy();
   fireEvent.click(screen.getAllByRole("button", { name: "Chi tiêu và đầu tư" })[0]!);
   const spending = screen.getByRole("dialog", { name: "Chi tiêu và đầu tư" });
-  expect(within(spending).getByText(/^Số tiền tính theo/)).toBeTruthy();
+  expect(within(spending).getByText(/^Năm nay bạn có thu nhập/)).toBeTruthy();
   await expectAccessible(container);
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 200)); });
   expect(screen.queryByText("Vì vận may.")).toBeNull();
   expect(amount("60 đồng")).toHaveLength(1);
-  expect(within(spending).getByText("60 đô la theo giá hiện nay")).toBeTruthy();
+  expect(within(spending).getByText("≈ 60 USD")).toBeTruthy();
   fireEvent.click(within(spending).getByRole("button", { name: /Xe đạp/ }));
   expect(await within(spending).findByText("Bạn mua xe đạp.")).toBeTruthy();
   expect(lifeMap.getByLabelText("1900 · Hạnh phúc 52")).toBeTruthy();

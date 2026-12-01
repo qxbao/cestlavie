@@ -6,14 +6,13 @@ import { Notice } from "../ui/Notice";
 import { Icon } from "../ui/icons";
 import { ImprintDetail, ImprintSeal, ImprintTags } from "../ui/ImprintMarks";
 
-export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, owns = [] }: {
+export function WorkPanel({ work, age, busy, error, onSearch, owns = [] }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
-  hasOfferCard: boolean; onAccept: (id: string) => void; onSearch: () => void;
+  onSearch: () => void;
   /** The businesses the Life owns: an owner without a job is not "without work" (2026-11-30 playtest). */
   owns?: readonly string[];
 }) {
   const v = vi.work;
-  const offers = work.offers ?? [];
   return (
     <section aria-label={v.occupation} className="sub-block text-sm">
       <h3 className="mb-1 font-semibold">{v.occupation}</h3>
@@ -43,21 +42,9 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
           </dd>
         </dl>
       )}
-      {!hasOfferCard && offers.length > 0 && (
-        <div className="mt-3">
-          <h4 className="font-medium">{v.offers}</h4>
-          <ul className="mt-1 space-y-1">
-            {offers.map((offer) => (
-              <li key={offer.id}>
-                <button type="button" className="btn btn-ghost w-full justify-start" disabled={busy} onClick={() => onAccept(offer.id)}>
-                  {offer.name}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {age >= 18 && !work.retired && offers.length === 0 && (
+      {/* A job is taken only on the offer card (the modal), never from this panel: one place to answer an offer
+          (settled with the user 2026-12-02). The search button stays. */}
+      {age >= 18 && !work.retired && (
         <div className="mt-2 flex flex-wrap items-center gap-x-2">
           <button type="button" className="btn btn-ghost" disabled={busy || work.searched} onClick={onSearch}>
             <Icon name="search" />{v.search}
@@ -76,11 +63,14 @@ export function ImprintList({ imprints, pending = [] }: { imprints: ImprintView[
     <li key={key}>
       <details className="fold im-fold">
         <summary>
-          <ImprintSeal kind={im.kind} rarity={im.rarity} size="sm" />
+          <ImprintSeal kind={im.kind} rarity={im.rarity} />
+          {/* Two lines: the name with how long it lasts at its end, then its kind and rarity. */}
           <span className="im-fold-head">
-            <span className="im-fold-name">{im.name}</span>
+            <span className="im-fold-top">
+              <span className="im-fold-name">{im.name}</span>
+              <span className="im-fold-sub">{sub}</span>
+            </span>
             <ImprintTags kind={im.kind} rarity={im.rarity} />
-            <span className="im-fold-sub">{sub}</span>
           </span>
         </summary>
         <ImprintDetail text={im.text} effects={im.effects} origin={origin} />
@@ -90,7 +80,7 @@ export function ImprintList({ imprints, pending = [] }: { imprints: ImprintView[
   return (
     <section aria-label={vi.afterlife.imprintsTitle} className="panel space-y-3 p-4">
       <h2 className="panel-title"><Icon name="imprints" className="panel-icon" />{vi.afterlife.imprintsTitle}</h2>
-      <ul className="space-y-1 text-sm">
+      <ul className="im-list text-sm">
         {imprints.map((im) => row(im, `${vi.afterlife.imprintLeft} ${im.left} ${vi.afterlife.imprintLives}`,
           im.earned ? vi.afterlife.imprintEarned(im.lifeNo) : im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart, im.id))}
         {pending.map((im) => row(im, vi.afterlife.imprintPending, vi.afterlife.imprintEarned(im.lifeNo), `pending/${im.id}`))}

@@ -80,7 +80,7 @@ export const vi = {
       dismiss: "Đã hiểu gợi ý về Chi tiêu",
     },
     risk: {
-      text: "Nhãn bên cạnh một lựa chọn cho biết độ liều của nó. Lựa chọn càng liều, kết quả càng khó đoán.",
+      text: "Lựa chọn nào có rủi ro sẽ mang một nhãn ở dưới cho biết độ liều. Lựa chọn càng liều, kết quả càng khó đoán.",
       dismiss: "Đã hiểu gợi ý về độ rủi ro",
     },
   },
@@ -333,9 +333,10 @@ export const vi = {
       const end = upper === undefined ? "" : ` đến ${upper}`;
       return `${start}${end} đơn vị tiền cũ được đổi theo tỷ lệ ${rate} đổi 1.`;
     },
-    // No-break spaces keep "<amount> đô la" whole when a narrow column wraps it.
-    realDollars: (amount: string) => `${amount}\u00a0đô\u00a0la theo giá hiện nay`,
+    // The value in today's US dollars, short (the user asked for "~x USD"); no-break spaces keep it whole.
+    realDollars: (amount: string) => `≈\u00a0${amount}\u00a0USD`,
     spend: "Chi tiêu và đầu tư",
+    spendShort: "Chi tiêu",
     close: "Đóng",
     spendKicker: "Chi tiêu · đầu tư",
     savedTitle: (amount: string) => `Tiền để dành ${amount}`,
@@ -343,13 +344,14 @@ export const vi = {
     spendIncome: (amount: string) => `Năm nay bạn có thu nhập ${amount}.`,
     seeMore: (count: number) => `Xem thêm (${count})`,
     free: "Miễn phí",
-    spendIntro: "Số tiền tính theo đơn vị tiền tệ nơi bạn sống. Mỗi khoản chi đều ảnh hưởng đến hạnh phúc, các mối quan hệ, sức khỏe và tương lai của bạn. Thời gian sẽ tạm dừng trong lúc bạn chọn.",
     // Under an Afterlife spending (a bribe, a rank bought), next to its risk chip: the price is spent even when it fails.
     afterlifeLoss: "Không thành thì tiền vẫn mất.",
-    spendIntroAfterlife: "Tiền ở cõi này đến từ đồ cúng của người sống và bổng lộc của vai trò. Mỗi khoản chi đều ảnh hưởng đến hồn bạn. Thời gian sẽ tạm dừng trong lúc bạn chọn.",
+    spendIntroAfterlife: "Tiền ở cõi này đến từ đồ cúng của người sống và bổng lộc của vai trò.",
     noOptionsAfterlife: "Ở cõi này chưa có khoản nào để chi.",
     worthIt: "Nên làm lúc này",
     waysOfLiving: "Lối sống",
+    lifestyleEdit: "Điều chỉnh",
+    lifestyleDone: "Xong",
     noOptions: "Hiện chưa có khoản nào để chi.",
     unaffordable: "Chưa đủ tiền",
     shortBy: (amount: string) => `Chưa đủ tiền, còn thiếu ${amount}`,

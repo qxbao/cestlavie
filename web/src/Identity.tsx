@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import { Fragment, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Identity, LifeFact, RealmView, Residence, RoleView, WorkView } from "./gen/cestlavie/v1/life_pb";
 import { label, vi } from "./i18n";
 import { blit } from "./scene/blit";
@@ -24,25 +24,46 @@ function Portrait({ frame, alt, stamp }: { frame: IndexedFrame; alt: string; sta
   );
 }
 
-/** The passport page frame: a coloured strip (son on paper, gold on lacquer), the portrait and name, then a label/value grid. */
-function BookPage({ label: pageLabel, title, strip, portrait, name, sub, rows, watermark }: {
+const ROLLED_KEY = "clv.identityRolled";
+
+/** Whether the player rolled the page up last time (a per-device convenience; storage may be unavailable). */
+function readRolled(): boolean {
+  try { return window.localStorage.getItem(ROLLED_KEY) === "1"; } catch { return false; }
+}
+
+/** The page as a hanging scroll between two wooden rods, like Nam Tào's page at birth (paper for a Life, lacquer for a
+ *  Soul). Its head rolls it up to one line (the name and the strip) and down again; the choice is remembered. The
+ *  seal, when there is one, is stamped beside the name, never under the words. */
+function BookPage({ label: pageLabel, title, strip, portrait, name, sub, rows, seal, kind = "life" }: {
   label: string; title: string; strip?: string; portrait: ReactNode; name: string; sub?: string; rows: [string, ReactNode][];
-  watermark?: ReactNode;
+  seal?: ReactNode; kind?: "life" | "soul";
 }) {
+  const [rolled, setRolled] = useState(readRolled);
+  const toggle = () => {
+    setRolled((was) => {
+      try { window.localStorage.setItem(ROLLED_KEY, was ? "0" : "1"); } catch { /* the page still rolls */ }
+      return !was;
+    });
+  };
   return (
-    <section aria-label={pageLabel} className="panel relative overflow-hidden">
-      <div className="flex items-baseline justify-between gap-3 bg-accent px-4 py-1.5 text-accent-fg">
-        <span className="font-display text-[0.9375rem] font-bold tracking-wide">{title}</span>
-        {strip && <span className="min-w-0 truncate text-right text-sm font-semibold">{strip}</span>}
-      </div>
-      {watermark}
-      <div className="relative space-y-3 p-4">
+    <section aria-label={pageLabel} className="id-scroll" data-kind={kind} data-rolled={rolled || undefined}>
+      <div className="id-rod" aria-hidden="true" />
+      <button type="button" className="id-scroll-head" aria-expanded={!rolled} onClick={toggle}
+        title={rolled ? play.identity.unroll : play.identity.rollUp}>
+        <span className="id-scroll-title">{rolled ? name : title}</span>
+        {strip && <span className="id-scroll-strip">{strip}</span>}
+        <span className="id-scroll-chevron" aria-hidden="true" />
+        <span className="sr-only">{rolled ? play.identity.unroll : play.identity.rollUp}</span>
+      </button>
+      <div className="id-unroll">
+      <div className="id-paper">
         <div className="flex items-start gap-3">
           {portrait}
           <div className="min-w-0 flex-1 pt-1">
             <p className="font-display text-xl font-bold leading-tight [text-wrap:balance] line-clamp-2 break-words">{name}</p>
             {sub && <p className="mt-1 text-xs text-fg-2">{sub}</p>}
           </div>
+          {seal}
         </div>
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
           {rows.map(([name, value]) => (
@@ -53,6 +74,8 @@ function BookPage({ label: pageLabel, title, strip, portrait, name, sub, rows, w
           ))}
         </dl>
       </div>
+      </div>
+      <div className="id-rod" aria-hidden="true" />
     </section>
   );
 }
@@ -99,17 +122,17 @@ export function LifeIdentity({ identity, portrait, birth, residence, work, faith
     work?.office ? [f.office, work.office.title] : undefined,
     [f.temperament, label(vi.identity.temperaments, identity.temperament)],
     [f.gifts, identity.gifts.map((gift) => label(vi.skills, gift)).join(", ") || vi.identity.noGifts],
-    // Each fact stays whole; only the gaps between them wrap.
+    // One fact a line: a list read down, never a ragged mix of lines and runs.
     shownFacts.length ? [f.facts, <span className="id-facts">{shownFacts.map((fact) => <span key={fact.label}>{fact.label}</span>)}</span>] : undefined,
   ] as ([string, ReactNode] | undefined)[]).filter((row): row is [string, ReactNode] => !!row);
-  // The Can Chi seal sits in the page like red ink pressed into the paper: large, faint, behind the text.
+  // The Can Chi seal is stamped in son ink beside the name, clear of the words.
   const stamp = seal && (
-    <span className="id-seal-mark" role="img" aria-label={play.identity.seal(seal)}>{seal}</span>
+    <span className="id-seal" role="img" aria-label={play.identity.seal(seal)}>{seal}</span>
   );
   return (
     <BookPage label={play.identity.page} title={play.identity.book} name={identity.name} rows={rows}
       strip={birth ? `${play.identity.bornYear(birth.year)} · ${seal}` : undefined}
-      watermark={stamp}
+      seal={stamp}
       portrait={image && age !== undefined ? <Portrait frame={image} alt={vi.identity.lifePortrait(age)} /> : null} />
   );
 }
@@ -140,7 +163,7 @@ export function SoulIdentity({ name, soul, fallbackRole, realm, ghostly }: {
     rankName ? [f.rank, rankName] : undefined,
   ] as ([string, ReactNode] | undefined)[]).filter((row): row is [string, ReactNode] => !!row);
   return (
-    <BookPage label={play.identity.soulPage} title={play.identity.soulBook} sub={[cosmology, realm?.name].filter(Boolean).join(" · ")} name={name} rows={rows}
+    <BookPage kind="soul" label={play.identity.soulPage} title={play.identity.soulBook} sub={[cosmology, realm?.name].filter(Boolean).join(" · ")} name={name} rows={rows}
       portrait={<Portrait frame={image} alt={alt} />} />
   );
 }

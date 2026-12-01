@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { CurrencyConversion, Entry, HistoryNote, Year } from "../gen/cestlavie/v1/life_pb";
 import { vi } from "../i18n";
 import { moneyNumber } from "../money";
@@ -220,21 +220,58 @@ export function Feed({ feed, showNotes, revealed, kept = [], onStar }: {
   const keptKeys = useMemo(() => new Set(kept.map(momentKey)), [kept]);
   const lifeNo = feed.findLast((item) => item.kind === "year")?.lifeNo ?? 0;
   const keptHere = kept.filter((m) => m.lifeNo === lifeNo).length;
+  const section = useRef<HTMLElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+  const top = useRef<HTMLLIElement>(null);
+  // "Mới nhất": the newest line scrolled away above (inside the record's box on a desktop, with the page on a phone).
+  // `since` is the newest row when it went away, so the bubble can count the lines written since.
+  const [since, setSince] = useState<string | null>(null);
+  const newest = rows[0]?.key ?? "";
+  const newestRef = useRef(newest);
+  useEffect(() => { newestRef.current = newest; }, [newest]);
+  useEffect(() => {
+    const mark = top.current;
+    if (!mark || typeof IntersectionObserver !== "function") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      const box = list.current?.getBoundingClientRect().top ?? 0;
+      const above = entry.boundingClientRect.top < Math.max(0, box);
+      setSince(!entry.isIntersecting && above ? newestRef.current : null);
+    }, { rootMargin: "-112px 0px 0px 0px" });
+    observer.observe(mark);
+    return () => observer.disconnect();
+  }, []);
+  const fresh = since === null ? 0 : Math.max(0, rows.findIndex((row) => row.key === since));
+  const toNewest = () => {
+    list.current?.scrollTo({ top: 0, behavior: "smooth" });
+    const head = section.current?.getBoundingClientRect().top ?? 0;
+    if (head < 112) section.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
   return (
-    <section className="panel min-w-0 overflow-hidden">
+    <section ref={section} className="panel ledger-panel min-w-0 overflow-hidden">
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 pb-2 pt-3">
         <h2 className="panel-title"><Icon name="feed" className="panel-icon" />{play.feed.title}</h2>
         <span className="text-xs text-fg-2">
           {onStar && keptHere > 0 && <>{play.feed.kept(keptHere, MAX_KEPT_MOMENTS)} · </>}{play.feed.newestFirst}
         </span>
       </div>
-      <ol aria-label="Dòng năm" tabIndex={0} className="ledger-scroll wrap-anywhere">
+      <div className="ledger-box">
+      {since !== null && (
+        <button type="button" className="ledger-newest" onClick={toNewest}>
+          <Icon name="back" className="ledger-newest-icon" />
+          {play.feed.newest}
+          {fresh > 0 && <span className="ledger-newest-count">{play.feed.fresh(fresh)}</span>}
+        </button>
+      )}
+      <ol ref={list} aria-label="Dòng năm" tabIndex={0} className="ledger-scroll wrap-anywhere">
+        <li ref={top} aria-hidden="true" className="ledger-top" />
         {rows.slice(0, limit).map((row) => (
           <RowLine key={row.key} row={row} onStar={onStar} full={keptHere >= MAX_KEPT_MOMENTS}
             starred={row.kind === "entry" && !!row.moment && keptKeys.has(momentKey(row.moment))} />
         ))}
         {rows.length === 0 && <li className="px-4 pb-4 text-fg-2">{play.feed.empty}</li>}
       </ol>
+      </div>
       {more && (
         <button type="button" className="btn btn-ghost m-4" onClick={() => setLimit((n) => n + PAGE)}><Icon name="more" />{play.feed.older}</button>
       )}

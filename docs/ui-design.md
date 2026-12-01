@@ -258,6 +258,15 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
 - The HUD is two rows: age, name and "⋯"; then play, the speed steps, next decision and auto on one line (auto shows its icon only, its name stays for screen readers).
 - The Sổ đời tab runs scene → Focus chips → Định hướng (its Occupation and Skills folded) → the record; the other tabs drop the scene so their content starts at the top. The record has no scroll box of its own on a phone (the page scrolls), and its "+"/"−" sign sits in the margin under the age.
 - Modal cards are opaque; a sheet's close is a round × at the header's end, and the sheet takes the focus when it opens.
+- "Năm nay dồn sức cho" (second pass, 2026-12-02): a head row (title, what the Life does now, the "Chi tiêu" button at its end), short Focus buttons (names only, effects in the tooltip; one sideways-scrolling row on a phone, the chosen one kept in view), then one line for what the chosen Focus does.
+- The tab bar: icon over a short label; the chosen tab sits in a soft accent capsule with its label in full ink; no bar on top, no coloured words.
+- The record: a "Mới nhất" bubble (with the count of lines written since) appears once its newest line has scrolled away above, and brings it back.
+- The household is named in the caption by role only ("sống cùng cha mẹ và 3 anh chị em"), never listed by name.
+- A job offer is answered only on its card (the modal); the Occupation panel keeps "Tìm việc" and never lists offers to take (settled with the user 2026-12-02, so the two never disagree).
+- Decision options: rounded panels (not pills), the label's first line centred on the number, details under it, the risk mark under them; a low risk is not shown.
+- Spend: the title, one line of income, the rows; "Lối sống" is a short two-column ledger of the settings with "Điều chỉnh" to open the choices; values in today's dollars read "≈ 39 USD".
+- Sổ Nam Tào on the play screen is a hanging scroll between two wooden rods (paper for a Life in either theme, lacquer for a Soul); its head rolls it up to one line (name and Can Chi year) and down again, remembered per device; the Can Chi seal is stamped beside the name, never under the words.
+- Hồ sơ của Kiếp (after death) is a page of the Sổ: name and years at its head, facts as ruled ledger lines, Alegreya years for the moments, no boxes and no pixel digits in labels.
 
 ### Scrollbars (settled 2026-12-02)
 - One thin rounded bar everywhere, no arrow buttons, a clear track; the thumb is the skin's ink (`--scroll-thumb`, gold on lacquer). It lives only in `styles.css`; a component never sets `scrollbar-width` or `scrollbar-color`, because either makes Chromium drop the styled bar and draw its arrows again.

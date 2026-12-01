@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { Children, useEffect, useState, type ReactNode } from "react";
 import type { LifeView } from "../gen/cestlavie/v1/life_pb";
 import { stageOf } from "../useLifeRun";
 import { PursuitDialog } from "./PursuitDialog";
@@ -40,7 +40,8 @@ export function PathCard({ life, open, age, busy, onChange, onChoosing, children
         </button>
       </div>
       {main?.summary && <p className="text-sm">{main.summary}</p>}
-      {children && (
+      {/* The fold only when something is in it: in the Afterlife every child is `false` and the fold stood empty. */}
+      {Children.toArray(children).length > 0 && (
         // Open on a desktop column; folded on a phone, where the card sits on the Sổ đời tab above the record.
         <details className="fold sub-block" open={wide}>
           <summary><span className="text-sm font-semibold">{s.details}</span></summary>
