@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ImprintBookEntry } from "../gen/cestlavie/v1/life_pb";
-import { label, vi } from "../i18n";
-import { ImprintDetail, KIND_STYLE, RarityBadge } from "../play/panels";
+import { vi } from "../i18n";
 import { Icon } from "../ui/icons";
+import { ImprintDetail, ImprintSeal, ImprintTags } from "../ui/ImprintMarks";
 
-/** The starting-Imprint choice of Tùy chọn (ADR 0022): one button naming the choice, which opens an inventory of the
- *  pickable Imprints the account has met, a grid of tiles beside the chosen one in full. Picking one closes it. */
+/** The starting-Imprint choice of Tùy chọn (ADR 0022): one row naming the choice, which opens an inventory of the
+ *  pickable Imprints the account has met: a grid of seals beside the one in focus in full. A tap only brings an
+ *  Imprint into focus (a phone has no hover, and the player should read it before taking it); the button at the foot,
+ *  or a double click, takes it. */
 export function ImprintPicker({ imprints, value, onChange }: {
   imprints: readonly ImprintBookEntry[]; value: string; onChange: (id: string) => void;
 }) {
@@ -19,6 +21,9 @@ export function ImprintPicker({ imprints, value, onChange }: {
     if (open && !dialog.open) {
       if (dialog.showModal) dialog.showModal();
       else dialog.open = true;
+      // The sheet itself takes the focus, not its close button: no ring lights up on a pointer open, and Tab
+      // still reaches every control in order.
+      dialog.focus();
     } else if (!open && dialog.open) dialog.close?.();
   }, [open]);
   const chosen = imprints.find((im) => im.id === value);
@@ -27,53 +32,72 @@ export function ImprintPicker({ imprints, value, onChange }: {
     onChange(id);
     setOpen(false);
   };
+  const tile = (id: string, name: string, seal: ReactNode, tags?: ReactNode) => (
+    <li key={id || "none"}>
+      <button type="button" role="option" aria-selected={focus === id} className="imprint-tile"
+        data-chosen={value === id || undefined} onClick={() => setFocus(id)} onDoubleClick={() => pick(id)}>
+        {seal}
+        <span className="imprint-tile-name">{name}</span>
+        {tags}
+        {value === id && <Icon name="check" className="imprint-tile-check" />}
+      </button>
+    </li>
+  );
   return (
     <div className="choice-group">
       <p className="choice-legend">{vi.afterlife.startImprint}</p>
       <button type="button" className="imprint-pick-open" aria-haspopup="dialog" onClick={() => { setFocus(value); setOpen(true); }}>
-        <Icon name="imprints" className="imprint-pick-icon" />
-        <span className="imprint-pick-label">{chosen ? chosen.name : vi.afterlife.noStartImprint}</span>
-        <span className="imprint-pick-count">{t.count(imprints.length)}</span>
+        {chosen ? <ImprintSeal kind={chosen.kind} rarity={chosen.rarity} /> : <ImprintSeal kind="none" />}
+        <span className="imprint-pick-text">
+          <span className="imprint-pick-label">{chosen ? chosen.name : vi.afterlife.noStartImprint}</span>
+          {chosen ? <ImprintTags kind={chosen.kind} rarity={chosen.rarity} lives={chosen.lives} />
+            : <span className="imprint-pick-count">{t.count(imprints.length)}</span>}
+        </span>
+        <span className="imprint-pick-change">{t.change}<Icon name="next" /></span>
       </button>
-      <dialog ref={ref} className="imprint-inventory" aria-label={t.title}
+      <dialog ref={ref} tabIndex={-1} className="imprint-inventory" aria-labelledby="imprint-inventory-title"
         onClose={(event) => { event.stopPropagation(); setOpen(false); }}
         onClick={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
-        <header className="options-head">
-          <h3 className="options-title">{t.title}</h3>
+        <header className="options-head imprint-inventory-head">
+          <h3 id="imprint-inventory-title" className="options-title">{t.title}</h3>
           <button type="button" className="btn btn-ghost options-close" aria-label={t.close} onClick={() => setOpen(false)}>
             <Icon name="close" />
           </button>
         </header>
         <div className="imprint-inventory-body">
           <ul role="listbox" aria-label={t.title} className="imprint-grid">
-            <li>
-              <button type="button" role="option" aria-selected={value === ""} className="imprint-tile" data-focus={focus === "" || undefined}
-                onMouseEnter={() => setFocus("")} onFocus={() => setFocus("")} onClick={() => pick("")}>
-                <span className="imprint-tile-name">{vi.afterlife.noStartImprint}</span>
-              </button>
-            </li>
-            {imprints.map((im) => (
-              <li key={im.id}>
-                <button type="button" role="option" aria-selected={value === im.id} className="imprint-tile" data-focus={focus === im.id || undefined}
-                  onMouseEnter={() => setFocus(im.id)} onFocus={() => setFocus(im.id)} onClick={() => pick(im.id)}>
-                  <Icon name="imprints" className="imprint-tile-icon" />
-                  <span className="imprint-tile-name">{im.name}</span>
-                  <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>{label(vi.afterlife.kinds, im.kind)}</span>
-                  <RarityBadge rarity={im.rarity} />
-                </button>
-              </li>
-            ))}
+            {tile("", vi.afterlife.noStartImprint, <ImprintSeal kind="none" size="lg" />)}
+            {imprints.map((im) => tile(im.id, im.name, <ImprintSeal kind={im.kind} rarity={im.rarity} size="lg" />,
+              <ImprintTags kind={im.kind} rarity={im.rarity} className="imprint-tile-tags" />))}
           </ul>
           <aside className="imprint-inventory-detail" aria-live="polite">
             {shown ? (
               <>
-                <p className="font-semibold">{shown.name}</p>
-                <p className="text-xs text-fg-2">{vi.afterlife.imprintLasts(shown.lives)}</p>
+                <div className="imprint-detail-head">
+                  <ImprintSeal kind={shown.kind} rarity={shown.rarity} size="lg" />
+                  <div>
+                    <p className="imprint-detail-name">{shown.name}</p>
+                    <ImprintTags kind={shown.kind} rarity={shown.rarity} lives={shown.lives} />
+                  </div>
+                </div>
                 <ImprintDetail text={shown.text} effects={shown.effects} />
               </>
-            ) : <p className="text-sm text-fg-2">{t.none}</p>}
+            ) : (
+              <>
+                <div className="imprint-detail-head">
+                  <ImprintSeal kind="none" size="lg" />
+                  <p className="imprint-detail-name">{vi.afterlife.noStartImprint}</p>
+                </div>
+                <p className="im-detail-quiet">{t.none}</p>
+              </>
+            )}
           </aside>
         </div>
+        <footer className="imprint-inventory-foot">
+          <button type="button" className="btn btn-primary imprint-inventory-take" onClick={() => pick(shown ? shown.id : "")}>
+            {shown ? t.confirm : t.confirmNone}
+          </button>
+        </footer>
       </dialog>
     </div>
   );

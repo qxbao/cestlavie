@@ -44,10 +44,13 @@ export function Options({ open, onToggle, name, onName, era, onEra, minutes, onM
     if (open && !dialog.open) {
       if (dialog.showModal) dialog.showModal();
       else dialog.open = true;
+      // The sheet itself takes the focus, not its close button: no ring lights up on a pointer open, and Tab
+      // still reaches every control in order.
+      dialog.focus();
     } else if (!open && dialog.open) dialog.close?.();
   }, [open]);
   return (
-    <dialog ref={ref} id="landing-options" className="options-sheet" aria-labelledby="landing-options-title"
+    <dialog ref={ref} tabIndex={-1} id="landing-options" className="options-sheet" aria-labelledby="landing-options-title"
       // React passes a nested dialog's close up the component tree although the DOM event does not bubble: closing
       // the Imprint inventory closed Tùy chọn with it. Only this dialog's own close counts.
       onClose={(event) => { if (event.target === event.currentTarget) onToggle(false); }}

@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import type { ImprintNotice } from "../gen/cestlavie/v1/life_pb";
-import { label, vi } from "../i18n";
+import { vi } from "../i18n";
 import { Icon } from "../ui/icons";
-import { KIND_STYLE, RarityBadge } from "./panels";
+import { ImprintSeal, ImprintTags } from "../ui/ImprintMarks";
 
 const showMs = 6_500;
 
@@ -32,16 +32,12 @@ export function ImprintToasts({ notices }: { notices: readonly ImprintNotice[] |
   const line = shown.kind === "line";
   return createPortal(
     <div role="status" aria-live="polite" className="imprint-toast" key={shown.id}>
-      <span className="imprint-toast-mark" aria-hidden="true"><Icon name="imprints" /></span>
+      {line ? <span className="imprint-toast-mark" aria-hidden="true"><Icon name="imprints" /></span>
+        : <ImprintSeal kind={shown.mood || "mixed"} rarity={shown.rarity} size="lg" />}
       <span className="imprint-toast-body">
         <span className="imprint-toast-head">{line ? t.line : t.imprint}</span>
-        <span className="imprint-toast-name">
-          {shown.name}
-          {!line && shown.mood && (
-            <span className={`ml-2 rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[shown.mood] ?? ""}`}>{label(vi.afterlife.kinds, shown.mood)}</span>
-          )}
-          {!line && <RarityBadge rarity={shown.rarity} className="ml-2" />}
-        </span>
+        <span className="imprint-toast-name">{shown.name}</span>
+        {!line && <ImprintTags kind={shown.mood} rarity={shown.rarity} />}
         <span className="imprint-toast-sub">{line ? t.lineOf(shown.imprintName) : shown.pending ? t.pending : t.held}</span>
       </span>
       <button type="button" aria-label={vi.dismissHint} className="btn btn-ghost notice-button notice-close" onClick={next}>
