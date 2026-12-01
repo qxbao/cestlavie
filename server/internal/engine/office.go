@@ -385,6 +385,12 @@ func (l *Life) bidOffice(action, id string) ([]Entry, error) {
 		l.deeds = append(l.deeds, Deed{Year: year, Age: year - l.birthYear, Kind: dark.Deed, EventID: action})
 	}
 	if l.workRand(year, officeBidStream).Float64() >= odds {
+		// Part of a failed bid comes back: with the whole price lost, a district chief needed years of savings for
+		// each try and never climbed a second rung (2026-12-01 and 2026-12-02 playtests).
+		if back := price * book.Rules.FailedRefund; back > 0 {
+			l.changeMoney(back)
+			entry.MoneyChange += back
+		}
 		entry.Text = joinLines(verb.Text, book.Rules.Lines.Failed)
 		entry.Explanation = book.Rules.Lines.FailedWhy
 	} else {

@@ -40,13 +40,16 @@ rules:
     value: citizen
     text: "Ở xứ người, phải nhập quốc tịch rồi mới ra tranh cử hay nhận chức được."
   price_step: 0.3
+  # The share of a failed bid's price that comes back (2026-12-02 playtest: seven failed bids of a year's pay each
+  # kept a county head from ever reaching the province).
+  failed_refund: 0.5
   # Who may attempt a Coup where a row sets coup: true (content/events/office_coup.yml): a general (army rung 2 or
   # above) or a holder of politics rung 4 or above with Power 50 or more.
   coup: { army_rank: 2, politics_rank: 4, power: 50 }
   locked: Thời này chưa có chỗ cho phụ nữ ở chốn quan trường.
   lines:
     won: "Bạn nhận chức %s."
-    failed: Lần này không thành, tiền đã bỏ ra thì không lấy lại được.
+    failed: Lần này không thành. Bạn chỉ đòi lại được một nửa số tiền đã bỏ ra.
     failed_why: Quyền lực, Thanh danh, các mối quan hệ và người đỡ đầu làm tăng cơ hội; Hiềm nghi làm giảm.
     reelected: "Bạn được bầu lại vào chức %s."
     voted_out: "Bạn thua cuộc bầu cử và rời chức %s."

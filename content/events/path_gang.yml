@@ -129,6 +129,50 @@
           text: Đàn anh chê bạn yếu tay.
           effects: { underworld: -3, relations: -2 }
 
+# The boss rung the header promises (Underworld 55 and up): a gang Life past its enforcer years had no card of its
+# own unless it was rich or had an accomplice (2026-12-02 playtest: ten years without a decision at 36-45).
+- id: gang_boss_cut
+  status: draft
+  title: Phần chia cuối tháng
+  text: Các toán dưới quyền mang phần tiền thu được đến nộp. Ai cũng đứng chờ xem năm nay bạn chia thế nào.
+  when: age >= 25 && underworld >= 55 && !in_prison
+  scene: [night, ledger]
+  pursuits: [gang]
+  weight: 20
+  choices:
+    - id: take_more
+      label: Giữ phần lớn cho mình
+      outcomes:
+        - weight: 3
+          text: Không ai dám cãi. Túi bạn dày thêm, nhưng vài cái nhìn bắt đầu lạnh đi.
+          effects: { money: 0.6, relations: -3, heat: 3 }
+        - weight: 2
+          bad: true
+          text: Một toán bất mãn bỏ sang phe khác, mang theo cả địa bàn bạn dày công giữ.
+          effects: { money: 0.2, underworld: -6, power: -2 }
+          odds:
+            - { when: "relations <= 30", mult: 1.6, why: đàn em vốn đã không phục bạn }
+    - id: share
+      label: Chia đều cho anh em
+      outcomes:
+        - weight: 1
+          text: Anh em nhận phần, gật đầu với nhau. Lời bạn nói ra từ đó có thêm sức nặng.
+          effects: { money: 0.2, relations: 3, underworld: 3, power: 1 }
+    - id: settle
+      label: Đứng ra phân xử hai toán đang tranh địa bàn
+      outcomes:
+        - weight: 2
+          text: Bạn chia lại địa bàn, cả hai bên đều phải nghe. Ngoài phố, người ta nhắc tên bạn nhiều hơn.
+          effects: { power: 2, underworld: 4, heat: 4 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: bạn nói một câu là cả hai bên phải nghe }
+        - weight: 1
+          bad: true
+          text: Hai toán vẫn đánh nhau giữa phố, và tai mắt nhà chức trách đổ dồn về phía bạn.
+          effects: { heat: 12, underworld: -2 }
+          deeds: [violence]
+
 - id: gang_front_business
   status: reviewed
   title: Vỏ bọc làm ăn

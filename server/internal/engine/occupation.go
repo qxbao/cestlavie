@@ -93,6 +93,11 @@ func (l *Life) Work() WorkView {
 		w.Occupation, w.OccupationName = held.ID, job.Name
 		w.Outfit = job.Outfit
 		w.Rank, w.RankName = held.Rank, job.Ranks[l.work.rank].Name
+		// A soldier who holds an army Office goes by it: a Chief of Staff is not a major (2026-12-02 playtest: the
+		// officer's ladder tops out at Thiếu tá, the army Offices begin at colonel or a division).
+		if l.office.held() && l.office.track == content.TrackArmy && (job.ID == "army_service" || job.ID == "military_officer") {
+			w.RankName = l.office.office().Title
+		}
 	} else if last := l.work.lastJob; l.work.retired && last != nil {
 		w.OccupationName, w.RankName = last.Name, last.Ranks[l.work.lastRank].Name // shown as retired from it
 	}
