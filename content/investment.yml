@@ -571,6 +571,14 @@ businesses:
     raid: 0.05
     trades: [illicit_gambler, underground_bookmaker]
     dark: true
+    # A dark trade has no customers to come back or goods that sell slowly (2026-12-02 playtest: a protection racket
+    # "sold well" and "had a regular customer"); every dark business shares these yearly lines.
+    good_year: &dark_good_year
+      - "Năm nay {title} trót lọt, tiền vào đều mà không ai hỏi han."
+      - "Một năm êm ả: {title} làm ăn suôn sẻ, các mối đều giữ kín miệng."
+    hard_year: &dark_hard_year
+      - "Năm nay {title} phải nằm im mấy tháng vì bị để ý, tiền vào chẳng bõ tiền lo lót."
+      - "Một năm chật vật: mối quen bỏ đi, {title} phải chia thêm phần cho kẻ khác."
     risk: high
     when: 'age >= 18'
   - id: smuggling_ring
@@ -584,6 +592,8 @@ businesses:
     raid: 0.06
     trades: [smuggling_broker, black_market_dealer]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: loan_sharking
@@ -597,6 +607,8 @@ businesses:
     raid: 0.04
     trades: [unlicensed_lender, pawn_agent]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: bootleg_distillery
@@ -610,6 +622,8 @@ businesses:
     raid: 0.06
     trades: [bootleg_distiller]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: illicit_pawnshop
@@ -623,6 +637,8 @@ businesses:
     raid: 0.05
     trades: [pawn_agent]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: forgery_shop
@@ -636,6 +652,8 @@ businesses:
     raid: 0.06
     trades: [document_fraud]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: stolen_goods
@@ -649,6 +667,8 @@ businesses:
     raid: 0.05
     trades: [scrap_fence]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: counterfeit_goods
@@ -662,6 +682,8 @@ businesses:
     raid: 0.06
     trades: [counterfeit_workshop]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: illegal_logging
@@ -675,6 +697,8 @@ businesses:
     raid: 0.07
     trades: [illegal_logger, forestry_worker]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: protection_racket
@@ -688,6 +712,8 @@ businesses:
     raid: 0.05
     trades: [gang_network]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: false_investment
@@ -701,6 +727,8 @@ businesses:
     raid: 0.06
     trades: [confidence_trickster, bookkeeper]
     dark: true
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
 
@@ -1347,7 +1375,7 @@ spends:
   # home is shut (a closure of homesick.yml), with the closure's reason.
   - id: visit_home_ship
     title: "Về thăm quê"
-    text: "Bạn xin nghỉ dài ngày, đi mấy tuần đường xa về quê, ở lại ít lâu rồi lại lên đường quay về."
+    text: "Bạn thu xếp một chuyến đi dài, mất mấy tuần đường xa mới về tới quê, ở lại ít lâu rồi lại lên đường quay về."
     hint: "Nỗi nhớ quê lắng xuống được vài năm."
     status: reviewed
     scene: [village]
@@ -1395,7 +1423,7 @@ spends:
     variant: "về thăm"
   - id: visit_home_flight_cheap
     title: "Về thăm quê"
-    text: "Bạn đặt vé từ sớm cho rẻ, về quê vài tuần rồi quay lại với công việc."
+    text: "Bạn đặt vé từ sớm cho rẻ, về quê vài tuần rồi quay lại nơi mình đang sống."
     hint: "Nỗi nhớ quê lắng xuống được vài năm."
     status: reviewed
     scene: [village]
@@ -1554,7 +1582,7 @@ spends:
     auto_every: 2
   - id: bribe
     title: "Lót tay cho xong giấy tờ"
-    hint: "Giấy tờ của bạn nằm chờ mãi chưa ai ký. Một phong bì sẽ khiến nó được xét sớm."
+    hint: "Khi cần xin một chữ ký hay một con dấu, một phong bì có thể khiến hồ sơ được xét sớm hơn."
     text: "Bạn kẹp tiền vào tập giấy tờ. Ít hôm sau đã có chữ ký, nhưng chuyện này đến tai một người khác."
     status: reviewed
     scene: [desk, envelope]
@@ -1693,7 +1721,7 @@ spends:
     text: "Bạn nộp đơn và đóng lệ phí. Tòa sẽ hẹn ngày xét vào năm sau."
     status: reviewed
     scene: [desk]
-    when: 'age >= 18 && alive.spouse > 0 && facts.married && ((territory == "uk" && year >= 1858) || territory == "usa" || territory == "japan" || (territory == "france" && year >= 1884) || (territory == "norway" && year >= 1909) || (territory == "russia" && year >= 1918) || (territory == "china" && year >= 1931) || (territory == "india" && year >= 1955) || (territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && year >= 1950))'
+    when: 'age >= 18 && alive.spouse > 0 && facts.married && fact_age.married >= 1 && ((territory == "uk" && year >= 1858) || territory == "usa" || territory == "japan" || (territory == "france" && year >= 1884) || (territory == "norway" && year >= 1909) || (territory == "russia" && year >= 1918) || (territory == "china" && year >= 1931) || (territory == "india" && year >= 1955) || (territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && year >= 1950))'
     price: 0.03
     max_per_year: 1
     plan: { event: love_divorce_hearing, in_years: 1 }

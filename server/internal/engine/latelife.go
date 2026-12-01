@@ -89,6 +89,9 @@ func (l *Life) applyFactUpkeep() {
 		}
 		if alive {
 			l.money.YearlyIncome -= cost * l.market.medianIncome
+		} else if len(while) > 0 { // the care ends with the last of those it was for (2026-12-02 playtest: "Cha mẹ
+			// sống cùng bạn" stayed on the record years after the mother died)
+			l.setFacts(&content.FactHook{Clear: []string{def.ID}})
 		}
 	}
 }

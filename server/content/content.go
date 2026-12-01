@@ -60,6 +60,9 @@ type Env struct {
 	// BizScale is the Scale of the largest business the Life holds (0 without one): 12 a leading firm, 40 a group,
 	// 200 a multinational (investment.yml business_rules.stages).
 	BizScale float64 `expr:"biz_scale"`
+	// BrightBusinesses counts the businesses held that are not dark: a card about customers and staff does not fit a
+	// protection racket (2026-12-02 playtest).
+	BrightBusinesses int `expr:"bright_businesses"`
 	// BizValue is the value of the Life's most valuable business in years of its market's median income (0 without
 	// one): a card that pays out of a sale of shares reads it, since a high Scale can sit on a firm worth little
 	// (2026-12-01 playtest: a Scale-22 firm worth 59,000 was offered a listing that paid three times that).

@@ -465,6 +465,9 @@ func (l *Life) askBizStaff(def *content.Business) {
 	alone := bizProfit(def, q) * own
 	withStaff := bizProfit(def, q)*(own+r.StaffCapacity) - r.StaffWage
 	text := "Bạn tự làm một mình thì vừa sức, nhưng có người phụ thì bán được nhiều hơn. Người làm phải trả lương mỗi năm, dù năm ấy ế hay đắt hàng."
+	if def.Dark { // a racket has hands to pay, not shop help (2026-12-02 playtest)
+		text = "Bạn tự lo một mình thì vừa sức, nhưng có thêm tay chân thì kiếm được nhiều hơn. Người theo bạn phải được trả công mỗi năm, dù năm ấy êm hay động."
+	}
 	if len(l.investment.businesses) > 0 {
 		text = "Bạn còn phải chia thời gian cho những cơ nghiệp đang có. " + text
 	}
@@ -762,6 +765,17 @@ func (l *Life) bizValue() float64 {
 		}
 	}
 	return top
+}
+
+// brightBusinesses counts the businesses the Life holds that are not dark.
+func (l *Life) brightBusinesses() int {
+	n := 0
+	for i := range l.investment.businesses {
+		if def := l.businessDef(l.investment.businesses[i].ID); def != nil && !def.Dark {
+			n++
+		}
+	}
+	return n
 }
 
 // bizMedian is the median income of the market a business works in this year.

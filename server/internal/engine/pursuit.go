@@ -137,7 +137,11 @@ func (l *Life) officeKeeps(p *content.Pursuit, env content.Env) bool {
 
 // pursue applies one year of a Pursuit: stats, Skills and chance meetings.
 func (l *Life) pursue(p *content.Pursuit) []Entry {
+	jailed := l.confinement() == content.FactInPrison
 	for _, s := range sortedKeys(p.Growth.Stats) {
+		if jailed && s == content.StatHeat && p.Growth.Stats[s] > 0 { // a cell earns no Hiềm nghi of the street
+			continue // (2026-12-02 playtest: a gang boss's Hiềm nghi climbed 68 to 82 through a four-year sentence)
+		}
 		l.apply(s, p.Growth.Stats[s])
 	}
 	for _, s := range sortedKeys(p.Growth.Skills) {

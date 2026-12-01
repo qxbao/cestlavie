@@ -197,7 +197,7 @@ type Life struct {
 	identity        Identity
 	terr            *content.Territory
 	residenceKind   string
-	parentWork      string // the Occupation a Rebirth Gate option gives the father (Mods.ParentWork), until his first job
+	parentWork      string            // the Occupation a Rebirth Gate option gives the father (Mods.ParentWork), until his first job
 	disaster        *content.Disaster // the hard year where the Life lives (disaster.go), nil in a normal year
 	disasterYear    int               // the year disaster was found for
 	disasterHit     bool              // the hard year cut this Life's income
@@ -837,7 +837,7 @@ func (l *Life) envAt(year int) content.Env {
 	}
 	env := content.Env{
 		Imprint: l.imprintFx.held,
-		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses, BizScale: l.bizScale(), BizValue: l.bizValue(),
+		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses, BizScale: l.bizScale(), BrightBusinesses: l.brightBusinesses(), BizValue: l.bizValue(),
 		Age: year - l.birthYear, Year: year,
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
@@ -886,9 +886,9 @@ func (l *Life) pickEvent() *content.Event {
 		return e
 	}
 	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll. It
-	// reaches a confined Life too (ADR 0013 decision 12 over ADR 0015): a war or a lockdown touches the cell and the
-	// barracks as well; a major card that cannot happen there guards itself with !in_prison or !in_service.
-	if e := l.pickMajor(env, jobID, ""); e != nil {
+	// reaches a confined Life only when its `when` names the confinement, as every card does (ADR 0015, amended
+	// 2026-12-02: most major cards did not guard themselves and offered civilian choices in a cell).
+	if e := l.pickMajor(env, jobID, place); e != nil {
 		return e
 	}
 	// A rite of passage (a school entrance, an exam) comes in the first year its window opens, without the roll either.
@@ -1010,7 +1010,7 @@ func (l *Life) majorDue() bool {
 	}
 	var env any = l.env()
 	for _, e := range l.c.Majors() {
-		if l.drawable(e, env, jobID, "") {
+		if l.drawable(e, env, jobID, l.confinement()) {
 			return true
 		}
 	}

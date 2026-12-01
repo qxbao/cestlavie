@@ -500,13 +500,14 @@
           text: "Nhân viên của bạn giữ được việc. Lợi nhuận tăng chậm hơn đối thủ."
           effects: { money: 1, relations: 1 }
 
-# --- Heads of the army (top of the army track) -------------------------------------------------------------------------
+# --- Heads of the army (army rung 3 and up (1-based): a regional commander can stage or stop a border clash; the top alone was
+# out of reach of most Lives inside the scenario's years, 2026-12-02 playtest) ---
 
 - id: ws_general_call
   status: reviewed
   title: "Cuộc gọi bên kia chiến tuyến"
   text: "Vị tướng chỉ huy phía bên kia gọi riêng cho bạn. Cả hai đều biết cuộc chiến này không ai thắng nổi."
-  when: 'office.top && office.track == "army" && world_now.regional_war && !in_prison && year >= 2026'
+  when: 'office.track == "army" && office.rank >= 3 && world_now.regional_war && !in_prison && year >= 2026'
   scene: [modern, rifle, night]
   weight: 30
   once: true
@@ -535,7 +536,7 @@
   status: reviewed
   title: "Một tiếng súng ở biên giới"
   text: "Ngân sách quân đội bị cắt năm này qua năm khác. Một sĩ quan thân tín đề nghị gây ra một vụ đụng độ nhỏ ở biên giới, đủ để cả nước nhớ ra họ cần quân đội."
-  when: 'office.top && office.track == "army" && territory in ["china", "india", "russia", "japan"] && !world_now.regional_war && !world_ahead.regional_war && !in_prison && year >= 2027 && year <= 2036'
+  when: 'office.track == "army" && office.rank >= 3 && territory in ["china", "india", "russia", "japan"] && !world_now.regional_war && !world_ahead.regional_war && !in_prison && year >= 2027 && year <= 2036'
   scene: [modern, rifle, night]
   weight: 30
   once: true
@@ -565,7 +566,7 @@
   status: reviewed
   title: "Tập trận ở vùng biên"
   text: "Tình báo quân đội báo rằng nước láng giềng đang chuẩn bị gây hấn. Một cuộc phô trương lực lượng thật lớn có thể khiến họ chùn tay, nhưng cũng có thể chính nó châm ngòi."
-  when: 'office.top && office.track == "army" && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
+  when: 'office.track == "army" && office.rank >= 3 && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
   scene: [modern, rifle]
   weight: 30
   once: true

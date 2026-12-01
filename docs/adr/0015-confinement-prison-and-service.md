@@ -24,9 +24,11 @@ not confined.
 - the job board is closed (no offers, no applications);
 - the random draw and the Moments take only the cards whose `when` names the confinement condition (`in_prison` /
   `in_service`, or the fact of the same name);
-- defining (major) events still reach a confined Life, because a defining event must reach every Life it touches
-  (ADR 0013 decision 12): a war or a lockdown reaches the cell and the barracks too. A major card that cannot happen
-  there guards itself with `!in_prison` or `!facts.in_service`;
+- defining (major) events follow the same rule: one reaches a confined Life only when its `when` names the
+  confinement (an amnesty reads `in_prison`). Amended 2026-12-02: they used to reach the cell and the barracks unless
+  guarded with `!in_prison`/`!in_service`, and 129 of 168 major cards were not (a prisoner was told to drive to
+  another state for work in the 1981 recession; a conscript queued at the ration shop). A war card written for the
+  barracks names `in_service`;
 - a plan that comes due for a card written for the outside waits until the Life is free.
 
 The engine finds the condition in a card's `when` once, at load, so a confined year costs no more than a free one.

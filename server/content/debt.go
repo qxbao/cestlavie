@@ -123,6 +123,8 @@ type Default struct {
 	Facts      *FactHook `yaml:"facts"`
 	Plan       *PlanHook `yaml:"plan"`
 	Employment string    `yaml:"employment"`
+	// Karma writes a debt into the Karma Ledger (ADR 0028): running from the creditors is a debt left unpaid.
+	Karma *KarmaHook `yaml:"karma"`
 }
 
 // DebtCollection sets the terms of the debt that changes hands.

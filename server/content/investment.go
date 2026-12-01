@@ -755,6 +755,9 @@ func (b *Bundle) checkDebtHooks(add func(file string, err error)) {
 		if o.Employment != "" && o.Employment != "dismiss" {
 			errs = append(errs, fmt.Errorf("%s: employment must be dismiss or empty", at))
 		}
+		if err := b.checkKarmaHook(o.Karma, false); err != nil {
+			errs = append(errs, fmt.Errorf("%s: %w", at, err))
+		}
 		for _, err := range errs {
 			add("life.yml", err)
 		}

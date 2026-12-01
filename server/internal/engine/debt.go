@@ -246,6 +246,7 @@ func (l *Life) chooseDebt(id string) (Entry, error) {
 			l.changeEmployment(option.Employment, &e)
 			l.setFacts(option.Facts)
 			l.schedule(option.Plan, l.year, "")
+			l.hookKarma(option.Karma)
 			return e, nil
 		}
 	}

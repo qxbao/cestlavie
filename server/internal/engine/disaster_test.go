@@ -46,7 +46,7 @@ func TestHardYearReachesLedgerCardsAndResidence(t *testing.T) {
 	}
 	told := slices.ContainsFunc(s.PlayedYears(), func(y engine.Year) bool {
 		return y.Year == 1944 && slices.ContainsFunc(y.Entries, func(e engine.Entry) bool {
-			return e.EventID == "disaster_famine" && e.Title == "Nạn đói năm Ất Dậu"
+			return e.EventID == "disaster_famine" && e.Title == "Nạn đói năm Giáp Thân – Ất Dậu"
 		})
 	})
 	if !told {
