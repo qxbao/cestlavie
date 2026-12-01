@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Signature customs of Norway across its periods: the Lofoten cod season, the 17 May children's parade, Antarctic
+# whaling, the South Pole news, building together (dugnad), the right to roam, the 1993 minke hunt, the russ year
+# and the cod moving north. Sources are in the facts of the briefs each card names.
+
+- id: hist_norway_sig_lofoten_season
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, winter, snow]
+  title: "Mùa cá tuyết ở Lofoten"
+  text: "Từ khi luật mới cho mọi thuyền được thả lưới ở Lofoten, cuối đông nào người trong làng cũng kéo nhau ra bắc đón đàn cá tuyết về đẻ. Một chủ thuyền còn thiếu người chèo, hỏi bạn có đi mùa này không."
+  when: 'year >= 1859 && year <= 1899 && age >= 16 && age <= 50 && (residence == "rural" || occupation == "fisher") && !in_school'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xuống thuyền đi Lofoten"
+      outcomes:
+        - weight: 3
+          text: "Ba tháng ngủ chen trong căn chòi ven bến, tay nứt vì nước muối. Về nhà, phần cá khô chia được đủ trả nợ cửa hàng cả năm."
+          effects: { money: 0.2, health: -2, relations: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: "Một trận bão quét qua bãi cá giữa mùa. Thuyền bạn kịp vào bờ, nhưng lưới mất gần hết và phần chia chẳng còn bao nhiêu."
+          effects: { health: -3, happiness: -2 }
+    - id: b
+      label: "Ở nhà lo việc đồng"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại dọn chuồng, đốn củi. Tháng tư, người ta về kể chuyện bãi cá dày đến mức lưới nặng không kéo nổi."
+          effects: { relations: 1 }
+
+- id: hist_norway_sig_children_parade
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, spring, day]
+  title: "Đoàn trẻ ngày 17 tháng 5"
+  text: "Sáng ngày Hiến pháp, học trò các trường xếp hàng đi qua phố chính, có ban nhạc kèn dẫn đầu. Thầy giáo phát cho mỗi đứa một lá cờ giấy."
+  when: 'year >= 1889 && year <= 1899 && age >= 7 && age <= 13 && in_school && residence == "urban"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi gần cuối hàng, giơ lá cờ cao đến mỏi tay. Người lớn hai bên đường hô vang, có ông cụ lấy mũ vẫy theo."
+      effects: { happiness: 3, relations: 1 }
+
+- id: hist_norway_sig_whaling_south
+  status: draft
+  brief: norway/1900-1945
+  scene: [nordic_harbor, autumn, day]
+  title: "Tàu đi biển Nam Cực"
+  text: "Các hãng săn cá voi ở Vestfold đang tuyển người cho mùa săn ở biển Nam Cực. Đi từ mùa thu, gần nửa năm sau mới về, nhưng lương một mùa bằng cả năm làm trên bờ."
+  when: 'year >= 1908 && year <= 1939 && age >= 18 && age <= 45 && !in_school && (occupation in ["fisher", "dock_worker", "boat_operator"] || occupation == "")'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Ký hợp đồng một mùa"
+      outcomes:
+        - weight: 3
+          text: "Bạn quen dần mùi mỡ cá voi trên tàu chế biến và những ca làm không có đêm. Về đến bến, bạn mang theo một khoản tiền chưa từng cầm."
+          effects: { money: 0.3, health: -2, relations: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: "Tời cáp đứt giữa ca, cánh tay bạn bị kẹp. Hết mùa bạn về với một bên vai cứng và nửa số tiền đã hứa."
+          effects: { money: 0.1, health: -6 }
+    - id: b
+      label: "Ở lại bến nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận việc trên bờ. Mùa xuân, cả phố ra bến đón tàu về, ai cũng hỏi chuyện băng trôi ở cực nam."
+          effects: { relations: 1, happiness: 1 }
+
+- id: hist_norway_sig_pole_news
+  status: draft
+  brief: norway/1900-1945
+  scene: [western_street, spring, day]
+  title: "Tin từ Nam Cực"
+  text: "Bức điện từ Úc truyền về: đoàn của Amundsen đã đặt chân lên Nam Cực từ tháng mười hai năm trước. Người ta treo cờ ở cửa sổ, báo in thêm số phụ."
+  when: 'year == 1912 && age >= 8'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chen vào đám đông trước bảng tin, đọc đi đọc lại tên năm người trong đoàn. Tối đó, cả nhà ngồi tính xem chó kéo xe phải chạy bao xa."
+      effects: { happiness: 2, knowledge: 1 }
+
+- id: hist_norway_sig_house_dugnad
+  status: draft
+  brief: norway/1945-1975
+  scene: [village, summer, day]
+  title: "Dựng nhà bằng tay cả xóm"
+  text: "Sau chiến tranh, vật liệu hiếm, thợ lại càng hiếm. Hàng xóm rủ nhau làm chung để dựng nhà cho từng gia đình, kiểu dugnad: nhà nào cũng góp người, chủ nhà lo bữa ăn."
+  when: 'year >= 1946 && year <= 1965 && age >= 16 && age <= 60'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Góp mọi ngày cuối tuần"
+      outcomes:
+        - weight: 1
+          text: "Cả mùa hè, chiều thứ bảy nào bạn cũng trên giàn giáo. Lúc lợp xong mái, chủ nhà mở bữa tiệc nhỏ và gọi tên từng người."
+          effects: { relations: 3, health: -1 }
+          skills: { craft: 2 }
+    - id: b
+      label: "Nhận góp tiền thay công"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi ít tiền mua đinh và giấy dầu. Hàng xóm cảm ơn, nhưng ở bữa tiệc lợp mái chẳng ai nhắc tới bạn."
+          effects: { money: -0.05, relations: 1 }
+
+- id: hist_norway_sig_right_to_roam
+  status: draft
+  brief: norway/1945-1975
+  scene: [village, summer, clear]
+  title: "Lều trên đất người ta"
+  text: "Bạn dựng lều bên hồ, giữa vùng đồi không ai cày cấy. Chủ đất đi ngang, cau mày bảo bạn dọn đi."
+  when: 'year >= 1957 && year <= 1975 && age >= 15 && age <= 60'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Nói về luật ngoài trời mới"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhắc rằng luật năm 1957 cho mọi người được đi lại và cắm trại trên đất hoang, miễn là cách nhà ở đủ xa. Ông ta lẩm bẩm rồi đi, sáng hôm sau còn ghé hỏi bạn câu được cá gì."
+          effects: { happiness: 2 }
+          skills: { persuasion: 1 }
+    - id: b
+      label: "Nhổ lều sang bờ bên kia"
+      outcomes:
+        - weight: 1
+          text: "Bạn chèo sang bờ bên kia hồ. Chỗ mới gió hơn, nhưng đêm ấy trời không tối hẳn và bạn ngồi xem mặt nước đến tận khuya."
+          effects: { happiness: 1 }
+
+- id: hist_norway_sig_minke_1993
+  status: draft
+  brief: norway/1975-2000
+  scene: [nordic_harbor, summer, day]
+  title: "Thịt cá voi ở chợ cá"
+  text: "Năm 1993, Na Uy săn cá voi minke trở lại dù lệnh cấm quốc tế vẫn còn. Ở chợ cá, quầy thịt cá voi đông người mua, còn ngoài bến có một nhóm người nước ngoài giương biểu ngữ phản đối."
+  when: 'year >= 1993 && year <= 1999 && age >= 14 && (residence == "rural" || occupation in ["fisher", "dock_worker", "boat_operator"])'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Mua một miếng về nấu"
+      outcomes:
+        - weight: 1
+          text: "Món thịt sẫm màu nấu với hành, vị như ở nhà ông bà ngày trước. Cả nhà ăn và cãi nhau về đám người ngoài bến."
+          effects: { happiness: 1, relations: 1 }
+    - id: b
+      label: "Ra bến nghe họ nói"
+      outcomes:
+        - weight: 1
+          text: "Một cô gái đưa bạn tờ rơi in hình cá voi bị bắn. Bạn đọc đến hết, không mua thịt, nhưng cũng không biết nói gì với người bán quen."
+          effects: { knowledge: 1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_sig_spring_dugnad
+  status: draft
+  brief: norway/2000-2025
+  scene: [western_street, spring, day]
+  title: "Ngày dọn dẹp chung của khu nhà"
+  text: "Ban quản trị dán thông báo ở cầu thang: tối thứ năm cả khu làm dugnad mùa xuân, quét sỏi mùa đông, sơn lại hàng rào, xong thì nướng xúc xích ở sân. Nhà nào vắng phải đóng tiền phạt."
+  when: 'year >= 2000 && year <= 2025 && age >= 18 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Cầm chổi xuống sân"
+      outcomes:
+        - weight: 1
+          text: "Bạn quét được một xe sỏi và làm quen với nhà tầng trên mà ba năm chỉ gật đầu chào. Xúc xích hơi cháy, nhưng ai cũng ở lại đến tối."
+          effects: { relations: 3, happiness: 1 }
+    - id: b
+      label: "Đóng tiền phạt cho xong"
+      outcomes:
+        - weight: 1
+          text: "Bạn chuyển tiền rồi ở trong nhà. Qua cửa sổ, tiếng cười dưới sân nghe có phần xa lạ."
+          effects: { money: -0.02, relations: -1 }
+
+- id: hist_norway_sig_russ
+  status: draft
+  brief: norway/2000-2025
+  scene: [city, spring, night]
+  title: "Bộ áo liền quần màu đỏ"
+  text: "Năm cuối cấp ba, cả lớp mặc áo liền quần màu đỏ suốt mấy tuần trước ngày 17 tháng 5. Nhóm bạn đang góp tiền thuê một chiếc xe buýt để chạy khắp thị trấn, phần mỗi người không nhỏ."
+  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 19 && in_school'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Góp tiền lên xe buýt"
+      outcomes:
+        - weight: 1
+          text: "Những đêm trên xe buýt ồn đến ù tai. Bạn thức trắng mấy đêm liền, bài kiểm tra cuối kỳ làm qua loa, nhưng ảnh cả nhóm thì giữ mãi."
+          effects: { money: -0.05, relations: 3, knowledge: -1 }
+    - id: b
+      label: "Chỉ mặc áo, đi bộ"
+      outcomes:
+        - weight: 1
+          text: "Bạn mặc áo đỏ đi học, tối về sớm ôn bài. Đứa em hàng xóm xin bạn tấm thẻ tên, theo lệ của những người mặc áo đỏ."
+          effects: { knowledge: 1, happiness: 1 }
+
+- id: hist_norway_sig_cod_north
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, winter, fog]
+  title: "Đàn cá tuyết dạt lên bắc"
+  text: "Biển ấm dần, mấy năm nay đàn cá tuyết về đẻ ngày càng dạt lên phía bắc, qua khỏi Lofoten. Hợp tác xã cá ở làng bàn chuyện chuyển cả bến lên Finnmark."
+  when: 'year >= 2035 && year <= 2075 && age >= 18 && (residence == "rural" || occupation in ["fisher", "dock_worker", "boat_operator"])'
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Theo đàn cá lên bắc"
+      outcomes:
+        - weight: 1
+          text: "Bến mới lạnh hơn, đêm vùng cực dài hơn. Mẻ lưới đầu tiên ở đó nặng tay như chuyện người già kể về Lofoten xưa."
+          effects: { money: 0.1, relations: -1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Ở lại, chuyển sang nuôi tảo"
+      outcomes:
+        - weight: 1
+          text: "Bạn cùng mấy nhà ở lại thả dây nuôi tảo ngoài vịnh. Tiền vào ít hơn, nhưng tối nào cũng được về nhà."
+          effects: { happiness: 1, relations: 1 }

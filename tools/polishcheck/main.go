@@ -338,7 +338,8 @@ var (
 		"Na Uy", "Thụy Điển", "Bergen", "Eidsvoll", "Ekofisk", "Finnmark", "Finse", "Fosen", "Hovedbanen",
 		"Lågheller", "Oslo", "Sámi", "Troms", "Utøya", "Biển Bắc", "Biển Barents", "Đại Tây Dương",
 		"Alexander L. Kielland", "Kven", "Lillehammer", "Thế vận hội",
-		"Bifrost", "Biển Trắng", "Christiania", "Hardanger", "Kola", "Lofoten", "Tromsø", "Trondheim", "Vesleofsen", "Voss"}
+		"Bifrost", "Biển Trắng", "Christiania", "Hardanger", "Kola", "Lofoten", "Tromsø", "Trondheim", "Vesleofsen", "Voss",
+		"Amundsen", "Nam Cực", "Vestfold"}
 	lowerOK = map[string]bool{"Sơn Thần": true, "Hà Bá": true, "Thổ Địa": true}
 	nameRe  = func() map[string]*regexp.Regexp {
 		m := map[string]*regexp.Regexp{}
