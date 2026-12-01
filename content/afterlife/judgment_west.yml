@@ -166,8 +166,9 @@ judgment:
         realm: valhalla
         text: Bạn sống bằng gươm giáo, chưa từng lùi bước. Một Valkyrie cưỡi ngựa tới bên gọi tên, rồi đưa bạn lên đại sảnh của Odin.
       # Balance 2026-12-01: Devotion 50 and three good Deeds sent no Ásatrú Soul of the 6,000 sampled (the Valkyrie
-      # ladder was never entered); a Life that kept the old gods with some faith is enough.
-      - when: "devotion >= 20"
+      # ladder was never entered); a Life that kept the old gods with some faith is enough, if it did not die in bed:
+      # a death of sickness or age goes to Hel, as the Norse held (TestDeathCauseJudgment).
+      - when: 'devotion >= 20 && death_cause in ["war", "homicide", "road_accident", "other_accident", "execution", "end_of_worlds"]'
         realm: valhalla
         text: Bạn giữ trọn lời thề với các vị thần xưa. Các Valkyrie nhìn xuống, thấy bạn xứng đáng ngồi trong đại sảnh.
       - realm: hel
