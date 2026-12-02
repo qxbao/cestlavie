@@ -167,10 +167,13 @@
   color: transparent;
   animation: hero-ink 1.2s var(--ease-out) both;
   animation-delay: calc(var(--c) * 70ms + 200ms);
+  will-change: opacity, transform;
 }
+/* Opacity and transform only: a blur on these large clipped glyphs repainted the whole title (and its drop
+   shadow) every frame on the main thread, which the diorama painting keeps busy, so the ink-in stuttered. */
 @keyframes hero-ink {
-  from { opacity: 0; transform: translateY(0.25em); filter: blur(10px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: translateY(0.25em) scale(1.04); }
+  to { opacity: 1; transform: none; }
 }
 /* The gold sheen: the same letters again, a band of light passing over them every 12 s. */
 .hero-title::after {
