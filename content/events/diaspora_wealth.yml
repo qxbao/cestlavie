@@ -139,7 +139,8 @@
   status: reviewed
   title: "Một việc cho quê hương"
   text: "Về quê, bạn thấy ngôi trường dột và con đường lầy lội mỗi mùa mưa, trẻ con đi học phải xách dép. Người trong xã gợi ý nhẹ nhàng rằng quê mình cần một người có lòng và có của."
-  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1995 && age >= 40 && wealth >= 80'
+  # "Về quê, bạn thấy…": a Life that can go home (2026-12-03 replay: an undocumented Life drew it)
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1995 && age >= 40 && wealth >= 80 && home_closed == "" && facts.status_abroad != "irregular"'
   scene: [village, day]
   weight: 10
   once: true
@@ -326,10 +327,10 @@
           odds:
             - { when: 'alive.sibling > 0', mult: 0.7, why: "anh chị em bạn biết rõ chuyện này và đứng ra làm chứng" }
     - id: rent
-      label: "Cứ thuê khi về, không buộc mình vào đất"
+      label: "Không mua, chẳng buộc mình vào đất ở quê"
       outcomes:
         - weight: 1
-          text: "Bạn quen với một căn nhà thuê nhỏ ở mỗi chuyến về. Giá nhà tăng bao nhiêu thì bạn cũng chỉ ngồi nghe người khác kể."
+          text: "Bạn để tiền lại ở nơi đang sống. Giá nhà ở quê tăng bao nhiêu thì bạn cũng chỉ ngồi nghe người khác kể."
           effects: { happiness: 0 }
 
 - id: dw_vn_land_dispute
@@ -417,6 +418,7 @@
   choices:
     - id: accept
       label: "Nhận lời, về dự buổi gặp mặt"
+      when: 'home_closed == "" && facts.status_abroad != "irregular"' # a trip home (2026-12-03 replay)
       outcomes:
         - weight: 3
           text: "Bạn bước lên bục trong tiếng nhạc nghi lễ, nhận tờ bằng khen đóng khung đỏ. Người nhà ngồi ở hàng ghế dưới, mắt đỏ hoe, còn cả xã sẽ kể câu chuyện này đến nhiều năm sau."
