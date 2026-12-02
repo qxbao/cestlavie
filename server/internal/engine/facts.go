@@ -42,6 +42,11 @@ func factViews(c *content.Bundle, state map[string]string) []FactView {
 		if !set {
 			continue
 		}
+		// An illness not yet diagnosed is not named beside "Đã có triệu chứng, chưa rõ bệnh" (2026-12-02 playtest:
+		// "Mắc bệnh tim" showed with it).
+		if def.ID == content.FactIllness && state[content.FactIllnessStage] == "symptoms" {
+			continue
+		}
 		view := FactView{ID: def.ID, Label: def.Label}
 		if len(def.Values) > 0 {
 			fv := def.Value(v)

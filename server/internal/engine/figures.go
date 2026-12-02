@@ -113,11 +113,18 @@ func (l *Life) bornInto(family BirthFamily) {
 	eldest := min(14, l.figures[0].Age-16, l.figures[1].Age-18)
 	// Each elder sibling's age is drawn within what the parents' ages allow, so a young mother's children are not
 	// all clamped to the same age (2026-12-02 playtest: three siblings of 8 beside a mother of 24).
+	// Two elder siblings are never the same age: they are not twins (2026-12-02 playtest: two brothers turned 10 in
+	// the same year); an age already taken is drawn again, and a sibling whose age keeps colliding is not born.
+	taken := map[int]bool{}
 	for n := l.rng.IntN(4); n > 0; n-- {
 		age := 1 + l.rng.IntN(max(1, min(14, eldest)))
-		if eldest < 1 {
+		for try := 0; try < 3 && taken[age]; try++ {
+			age = 1 + l.rng.IntN(max(1, min(14, eldest)))
+		}
+		if eldest < 1 || taken[age] {
 			continue
 		}
+		taken[age] = true
 		l.newFigure(content.RoleSibling, age, 50+l.rng.IntN(20), 60)
 	}
 	if l.twinBorn(0) { // a twin of the Life, born in the same year
@@ -360,6 +367,7 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 	m := &l.terr.At(l.year).Mortality
 	var out []Entry
 	l.fadeApart()
+	l.endChildcare()
 	apart, focus := l.apartRoles(), ""
 	if f := l.activeFocus(l.year); f != nil {
 		focus = f.ID
@@ -564,3 +572,22 @@ func (l *Life) newChildWith(attachment, loyalty int) *Figure {
 	}
 	return &l.figures[first-1]
 }
+
+// endChildcare clears the `childcare` arrangement once no living child is young enough to need it (2026-12-02
+// playtest: "Ông bà trông cháu" still showed with the child 36).
+func (l *Life) endChildcare() {
+	if _, ok := l.facts[factChildcare]; !ok {
+		return
+	}
+	if slices.ContainsFunc(l.figures, func(f Figure) bool {
+		return f.Alive && f.Role == content.RoleChild && f.Age < childcareAge
+	}) {
+		return
+	}
+	l.setFacts(&content.FactHook{Clear: []string{factChildcare}})
+}
+
+const (
+	factChildcare = "childcare"
+	childcareAge  = 13 // a child this old goes to school and home alone
+)

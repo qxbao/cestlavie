@@ -463,7 +463,8 @@ func (l *Life) quitJob() {
 // may come back to it later at the same rank. Evening classes and open universities are taken beside a job.
 func (l *Life) leaveJobForSchool(eventID string, entry *Entry) {
 	if l.work.job == nil || l.Age() < adultAge-1 ||
-		strings.HasPrefix(eventID, "school_open") || strings.HasPrefix(eventID, "school_back") || strings.HasPrefix(eventID, "adult_") {
+		strings.HasPrefix(eventID, "school_open") || strings.HasPrefix(eventID, "school_back") || strings.HasPrefix(eventID, "adult_") ||
+		strings.HasSuffix(eventID, "_parttime") { // an evening master's for employees (2026-12-02 playtest)
 		return
 	}
 	l.resume = resumeRank{job: l.work.job.ID, rank: l.work.rank}

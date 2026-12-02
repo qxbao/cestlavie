@@ -199,7 +199,7 @@ def cmd_status(st):
     if locked:
         print("pursuits locked:", ", ".join(locked))
     focus = (life.get("work") or {}).get("focusOptions") or []
-    if focus:
+    if focus and life.get("stage") != "afterlife":  # the focus of the Life just ended, as with the work view
         print("focus options:", ", ".join(f"{f.get('id')} ({f.get('name')})" for f in focus))
     print("figures:", [(f.get("name"), f.get("role"), f.get("age"), "alive" if f.get("alive") else "dead")
                        for f in life.get("figures", [])])
