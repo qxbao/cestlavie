@@ -25,7 +25,7 @@ export GOGC ?= 400
 export GOCOMPILEDEBUG = fmahash=qn
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
-.PHONY: golden balance-gates approve-all polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data assets build dev-db dev-db-down
+.PHONY: golden balance-gates approve-all polish-todo refine-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data assets build dev-db dev-db-down
 
 check:
 	@busy=$$(sh scripts/cpu-busy.sh); start=$$(date +%s); status=0; \
@@ -88,6 +88,10 @@ polish-check:
 # Text units the voice pass has not polished yet (or whose wording changed since): see the ledger.
 polish-todo:
 	cd tools && go run ./polishcheck -todo
+
+# Text units the literary second pass (.agents/skills/vi-voice-refine) has not refined yet: its own ledger.
+refine-todo:
+	cd tools && go run ./polishcheck -pass refine -todo
 
 # Coverage report for the content-coverage skill: cards per Territory, period, Pursuit, Occupation, Faith, Realm…
 # against each catalog. COVERAGE_LANG=en for English labels.

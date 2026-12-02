@@ -178,7 +178,7 @@ func TestLedgerSkipsWhatWasPolished(t *testing.T) {
 	due := func() string {
 		t.Helper()
 		var b strings.Builder
-		if err := todo(dir, nil, &b); err != nil {
+		if err := todo(dir, "polish", nil, &b); err != nil {
 			t.Fatal(err)
 		}
 		return b.String()
@@ -189,8 +189,16 @@ func TestLedgerSkipsWhatWasPolished(t *testing.T) {
 
 	// Polish the card (or read it and leave it as is), then record the file: it is no longer due.
 	var b strings.Builder
-	if err := record(dir, []string{"../content/events/a.yml"}, &b); err != nil {
+	if err := record(dir, "polish", []string{"../content/events/a.yml"}, nil, &b); err != nil {
 		t.Fatal(err)
+	}
+	// The refine pass keeps its own ledger: the polished card is still due there until refined.
+	var rb strings.Builder
+	if err := todo(dir, "refine", []string{"content/events/a.yml"}, &rb); err != nil || !strings.Contains(rb.String(), "  bribe\n") {
+		t.Fatalf("the refine ledger must not see the polish record: %v\n%s", err, rb.String())
+	}
+	if err := record(dir, "refine", []string{"content/events/a.yml"}, []string{"nope"}, &rb); err == nil {
+		t.Fatal("-only with an unknown card must fail")
 	}
 	if got := due(); strings.Contains(got, "  bribe\n") || !strings.Contains(got, "web/src/i18n.ts") {
 		t.Fatalf("a recorded card must be skipped, the rest stays due:\n%s", got)
@@ -213,7 +221,7 @@ func TestLedgerSkipsWhatWasPolished(t *testing.T) {
 	if got := due(); !strings.Contains(got, "  history-uk-bus\n") {
 		t.Fatalf("a history note must be due before polish:\n%s", got)
 	}
-	if err := record(dir, []string{briefPath}, &b); err != nil {
+	if err := record(dir, "polish", []string{briefPath}, nil, &b); err != nil {
 		t.Fatal(err)
 	}
 	p = filepath.Join(dir, briefPath)

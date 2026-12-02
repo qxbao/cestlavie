@@ -18,7 +18,7 @@ Read `AGENTS.md` (section "Player-facing Vietnamese text") and `GLOSSARY.md` onc
 Only the **string value** of player-facing keys in these files:
 
 - `content/events/*.yml`, `content/afterlife/*.yml`, `content/pursuits.yml`, `content/life.yml`
-  - keys: `title`, `name`, `names`, `text`, `label`, `why`, and any key ending in `_text`, `_title`,
+  - keys: `title`, `name`, `names`, `text`, `label`, `why`, `hint`, and any key ending in `_text`, `_title`,
     `_continue`, `_stay`, `_label` (e.g. `cost_text`, `figure_text`, `gate_title`), plus `prefix`, `luck`,
     `death`, `betrayal`, `child`, `meet`, `dissolution`
 - `content/briefs/<territory>/<period>.yml`: only `facts[].note.text`, the Vietnamese History Note a
