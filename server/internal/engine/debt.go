@@ -236,9 +236,12 @@ func (l *Life) chooseDebt(id string) (Entry, error) {
 				l.loan.working = true
 			default:
 				l.loan.rate, l.loan.collection = 0, nil
-				e.MoneyChange = l.money.Debt - payment
+				written := l.money.Debt - payment
 				l.money.Debt = 0
-				l.changeMoney(e.MoneyChange)
+				l.changeMoney(written)
+				// The chip shows the cash taken, not the debt written off: a positive "money" right after "your
+				// money is taken" read as a gain (2026-12-03 playtest).
+				e.MoneyChange = -payment
 			}
 			for _, stat := range sortedKeys(option.Effects) {
 				l.apply(stat, option.Effects[stat])

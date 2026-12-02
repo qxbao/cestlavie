@@ -172,7 +172,11 @@ func (l *Life) occupationLine(cfg *content.SystemLines) []Entry {
 	if !slices.Contains(cfg.Occupation.Years, years) {
 		return nil
 	}
-	text := strings.NewReplacer("{job}", lowerFirst(job.Name), "{rank}", lowerFirst(job.Ranks[l.work.rank].Name),
+	rank := job.Ranks[l.work.rank].Name
+	if l.office.held() { // the Office is the post the Life holds now, above the Occupation's rank
+		rank = l.officeTitle()
+	}
+	text := strings.NewReplacer("{job}", lowerFirst(job.Name), "{rank}", lowerFirst(rank),
 		"{years}", fmt.Sprint(years)).Replace(cfg.Occupation.Text)
 	return []Entry{{EventID: "occupation_years", Text: text, Kind: KindSystem, Tone: content.TonePlain}}
 }
