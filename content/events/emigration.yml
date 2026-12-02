@@ -9,7 +9,7 @@
 - id: abroad_scout
   status: reviewed
   sensitive: true
-  title: "Những con đường ra nước ngoài"
+  title: "Những nơi có thể đến"
   text: "Hỏi han mấy tháng trời, bạn đã rõ cánh cửa nào còn mở với mình, mỗi nơi đòi hỏi những gì."
   when: "false"
   scene: [desk, envelope]
@@ -17,7 +17,7 @@
   choices:
     - id: reunion
       label: "Đoàn tụ với người thân ở nước ngoài"
-      when: 'facts.kin_abroad != "" && (facts.kin_abroad != "korea_north" || year <= 1949)'
+      when: 'facts.kin_abroad != "" && (facts.kin_abroad != "korea_north" || year <= 1949) && (facts.kin_abroad != "germany_east" || year >= 1990) && !(facts.kin_abroad in ["germany_east", "germany_west"] && facts.kin_abroad == territory)'
       outcomes:
         - weight: 1
           text: "Người thân nhận đứng ra bảo lãnh. Bạn gom đủ giấy tờ gia đình rồi nộp hồ sơ."
@@ -55,6 +55,8 @@
           then: abroad_visa
           odds:
             - { when: '(polity in ["ussr", "dprk"] || (polity == "prc" && year < 1986) || (territory startsWith "vietnam" && (polity == "drv" || (year >= 1976 && year < 1990))))', mult: 0.35, why: "nhà nước nơi bạn sống chỉ cho một số ít người ra đi" }
+            - { when: 'facts.abroad_route in ["gdr_contract_work", "frg_korean_mining", "frg_korean_nursing"]', mult: 3, why: "đợt tuyển có danh sách do hai bên thỏa thuận" }
+            - { when: 'facts.abroad_route == "frg_korean_mining" && health < 45', mult: 0.35, why: "sức khỏe của bạn chưa đạt yêu cầu làm việc dưới hầm" }
             - { when: 'facts.abroad_route == "ussr_labour"', mult: 3, why: "danh sách lao động theo hiệp định đã có chỉ tiêu cho mỗi địa phương" }
             - { when: 'facts.abroad_route == "ussr_labour" && relations >= 40', mult: 1.5, why: "đơn vị địa phương giới thiệu bạn" }
             - { when: 'facts.abroad_route == "ussr_labour" && power >= 25', mult: 1.4, why: "có người trong bộ máy đỡ lời cho bạn" }
@@ -63,7 +65,7 @@
             - { when: 'facts.abroad_route == "japan_usa_labour" && year >= 1900', mult: 0.5, why: "chính phủ Nhật đã hạn chế hộ chiếu của lao động đi thẳng sang đất liền nước Mỹ vì phong trào bài Nhật" }
             - { when: 'facts.abroad_route == "japan_usa_labour" && year >= 1907', mult: 0.3, why: "thỏa ước giữa hai chính phủ năm 1907 chấm dứt việc cấp hộ chiếu cho lao động" }
             - { when: 'facts.abroad_route == "japan_trainee" || facts.abroad_route == "japan_skill_dev"', mult: 1.5, why: "công ty phái cử đã lo trọn bộ hồ sơ xuất cảnh cho bạn" }
-            - { when: 'knowledge >= 50 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china", "study_japan", "study_korea"]', mult: 1.6, why: "điểm thi và học bạ của bạn tốt" }
+            - { when: 'knowledge >= 50 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china", "study_japan", "study_korea", "study_germany_east", "study_germany_west"]', mult: 1.6, why: "điểm thi và học bạ của bạn tốt" }
             - { when: 'territory == "india" && year >= 1983 && knowledge < 30', mult: 0.7, why: "người ít học muốn đi làm xa phải qua bước kiểm tra riêng của nhà nước" }
             - { when: 'heat >= 40', mult: 0.3, why: "hồ sơ của bạn từng bị chú ý" }
             - { when: 'facts.deported', mult: 0.5, why: "lần bị trục xuất trước còn ghi trong hồ sơ" }
@@ -119,6 +121,8 @@
           effects: { money: -0.02 }
           then: abroad_arrive
           odds:
+            - { when: 'facts.abroad_route in ["gdr_contract_work", "frg_korean_mining", "frg_korean_nursing"]', mult: 4, why: "đơn vị tiếp nhận đã báo tên bạn theo đợt tuyển" }
+            - { when: 'facts.abroad_route in ["germany_east_skilled_work", "germany_west_skilled_work", "germany_uk_skilled_work"]', mult: 1.8, why: "nơi tuyển dụng đã gửi hợp đồng và giấy tờ công nhận bằng cấp" }
             - { when: 'facts.abroad_route == "ussr_labour"', mult: 4, why: "hợp đồng giữa hai nước đã lo thủ tục nhập cảnh cho người lao động" }
             - { when: 'facts.abroad_route == "rok_eps" && skills.scholarship >= 25', mult: 1.6, why: "bạn đã chuẩn bị kỹ cho kỳ kiểm tra tiếng Hàn" }
             - { when: 'facts.abroad_route in ["dprk_exchange", "dprk_vietnam_training", "dprk_russia_labour"]', mult: 2.2, why: "hồ sơ của bạn nằm trong đợt tuyển theo thỏa thuận giữa hai nước" }
@@ -145,8 +149,8 @@
             - { when: 'facts.abroad_route == "china_work" && year <= 1991', mult: 0.5, why: "Trung Quốc mới mở cửa, còn rất ít chỗ cho người nước ngoài" }
             - { when: 'facts.abroad_route == "china_work" && year >= 1992', mult: 1.6, why: "sau năm 1992 Trung Quốc mở cửa cần người nước ngoài sang dạy học, làm ăn" }
             - { when: 'facts.abroad_route == "china_work" && occupation == "school_teacher"', mult: 2, why: "một trường sẵn sàng bảo lãnh cho bạn" }
-            - { when: 'knowledge >= 60 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china", "study_japan", "study_korea"]', mult: 2, why: "hồ sơ học tập của bạn nổi bật" }
-            - { when: 'knowledge < 35 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china", "study_japan", "study_korea"]', mult: 0.4, why: "hồ sơ học tập của bạn chưa đủ mạnh" }
+            - { when: 'knowledge >= 60 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china", "study_japan", "study_korea", "study_germany_east", "study_germany_west"]', mult: 2, why: "hồ sơ học tập của bạn nổi bật" }
+            - { when: 'knowledge < 35 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china", "study_japan", "study_korea", "study_germany_east", "study_germany_west"]', mult: 0.4, why: "hồ sơ học tập của bạn chưa đủ mạnh" }
             - { when: 'wealth < 30 && facts.abroad_route in ["study_usa", "study_uk"]', mult: 0.5, why: "bạn chưa chứng minh được học phí và sinh hoạt phí" }
             - { when: 'facts.abroad_route == "study_russia" && territory startsWith "vietnam" && year <= 1991', mult: 2.5, why: "học bổng theo hiệp định giữa hai nhà nước" }
             - { when: 'facts.abroad_route in ["marriage_usa", "marriage_uk"] && relations >= 50', mult: 1.4, why: "hồ sơ quan hệ của bạn và người bảo lãnh thuyết phục" }
@@ -171,6 +175,7 @@
           then: abroad_visa_appeal
           odds:
             - { when: 'wealth < 30', mult: 4, why: "tài sản của bạn chưa đủ để chứng minh khả năng tự lo" }
+            - { when: 'facts.abroad_route in ["gdr_contract_work", "frg_korean_mining", "frg_korean_nursing"]', mult: 0.05, why: "đơn vị tiếp nhận đã lo chỗ ở và có hợp đồng trả lương" }
             - { when: 'facts.abroad_route == "ussr_labour"', mult: 0.05, why: "người lao động theo hiệp định không phải chứng minh tài chính" }
             - { when: 'facts.abroad_route == "japan_trainee" || facts.abroad_route == "japan_skill_dev"', mult: 0.1, why: "xí nghiệp tiếp nhận lo chỗ ở và lương nên không đòi bạn chứng minh tài chính" }
             - { when: 'facts.abroad_route in ["usa_eb5", "uk_investor", "japan_business_manager"]', mult: 0.2, why: "vốn đầu tư đã nằm sẵn trong hồ sơ" }
@@ -190,6 +195,7 @@
           then: abroad_visa_appeal
           odds:
             - { when: 'skills.scholarship < 25', mult: 3.5, why: "vốn ngoại ngữ của bạn còn yếu" }
+            - { when: 'facts.abroad_route == "gdr_contract_work"', mult: 0.2, why: "đợt tuyển có bố trí học tiếng sau khi tới nơi" }
             - { when: 'facts.abroad_route == "ussr_labour"', mult: 0.2, why: "người lao động theo hiệp định được học tiếng sau khi tới nơi" }
             - { when: 'facts.abroad_route in ["usa_eb5", "uk_investor", "japan_business_manager"]', mult: 0.05, why: "nhà đầu tư không phải qua bài kiểm tra ngoại ngữ, có thông dịch viên lo hộ" }
             - { when: '(territory == "uk" || territory == "usa") && facts.abroad_route in ["uk_work", "usa_work", "study_usa", "study_uk", "marriage_usa", "marriage_uk"]', mult: 0.05, why: "bạn đã nói sẵn thứ tiếng của nước đó" }
@@ -274,6 +280,188 @@
   scene: [city, night]
   weight: 1
   outcomes:
+    - weight: 1
+      text: "Tàu tới ga sau khi trời đã tối. Bạn xuống cùng một nhóm người ôm túi vải rồi hỏi nhà tiếp nhận còn chỗ nằm không."
+      effects: { money: -0.08 }
+      move_to: germany_west
+      facts: { set_values: { migrated: germany_west }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "allied_zone_west"', mult: 1000000, why: "bạn đã có giấy thông hành đi sang vùng chiếm đóng phía tây" }
+    - weight: 1
+      text: "Ra khỏi ga, bạn thấy người nhà đợi bên hàng rào. Họ bảo giường còn thiếu chăn nhưng tối nay cả nhà đã có thể ngồi ăn cùng nhau."
+      effects: { money: -0.08 }
+      move_to: germany_east
+      facts: { set_values: { migrated: germany_east }, clear: [abroad_route] }
+      then: abroad_first_year_germany_east
+      odds:
+        - { when: 'facts.abroad_route == "allied_zone_east"', mult: 1000000, why: "bạn đã có giấy thông hành đi sang vùng chiếm đóng phía đông" }
+    - weight: 1
+      text: "Đến Hamhŭng, bạn nhận bản vẽ và chỗ nằm trong khu ở của đội. Tối ấy, cả nhóm ngồi đối chiếu tên phố trên bản vẽ với tên người dẫn đường đã chỉ."
+      move_to: korea_north
+      effects: { money: -0.08, relations: 1 }
+      facts: { set_values: { migrated: korea_north, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_gdr_hamhung
+      odds:
+        - { when: 'facts.abroad_route == "gdr_hamhung_reconstruction"', mult: 1000000, why: "bạn được cử sang theo đội xây dựng" }
+    - weight: 1
+      text: "Bạn xuống tàu ở ga gần nơi làm. Trong túi có địa chỉ phòng trọ và mảnh giấy ghi tên người sẽ đón bạn sáng hôm sau."
+      move_to: uk
+      effects: { money: -0.12 }
+      facts: { set_values: { migrated: uk, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_uk
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "germany_uk_skilled_work"', mult: 1000000, why: "bạn đã được cấp thị thực làm việc" }
+        - { when: 'facts.abroad_route == "germany_uk_free_movement"', mult: 1000000, why: "bạn được sang nhận việc theo quyền tự do đi lại" }
+    - weight: 1
+      text: "Xe của xí nghiệp đưa bạn về khu nhà tập thể. Người phụ trách phát chìa khóa rồi đọc giờ tập trung cho ca làm đầu tiên."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_east
+      facts: { set_values: { migrated: germany_east, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_gdr_contract
+      odds:
+        - { when: 'facts.abroad_route == "gdr_contract_work"', mult: 1000000, why: "bạn có tên trong danh sách lao động hợp đồng" }
+    - weight: 1
+      text: "Người phiên dịch đón bạn ở nơi tiếp nhận. Trước khi dẫn bạn đến phòng, họ hỏi bạn có muốn nhắn tin cho ai còn ở nơi tạm trú không."
+      effects: { relations: -3, happiness: -2 }
+      move_to: germany_west
+      facts: { set: [exile], set_values: { migrated: germany_west, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "frg_vietnam_refugee"', mult: 1000000, why: "bạn được nhận định cư theo diện tị nạn" }
+    - weight: 1
+      text: "Bạn nhận chìa khóa ở khu nhà dành cho thợ mỏ. Trên bảng gần cửa đã có tên bạn và giờ tập trung để nhận quần áo bảo hộ."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_west
+      facts: { set_values: { migrated: germany_west, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "frg_korean_mining"', mult: 1000000, why: "bạn được nhận theo hợp đồng thợ mỏ" }
+    - weight: 1
+      text: "Y tá trực dẫn bạn qua các phòng bệnh rồi chỉ chỗ thay áo. Tối về, bạn ghi lại những từ đã nghe trong buổi giao ca."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_west
+      facts: { set_values: { migrated: germany_west, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "frg_korean_nursing"', mult: 1000000, why: "bệnh viện đã tiếp nhận bạn theo hợp đồng y tá" }
+    - weight: 1
+      text: "Tới địa chỉ đã ghi, bạn gõ cửa rồi đứng đợi với chiếc túi nhỏ. Khi người bên trong hỏi định ở bao lâu, bạn chỉ biết nói qua đêm nay đã."
+      effects: { relations: -3, happiness: -2 }
+      move_to: germany_west
+      facts: { set: [exile], set_values: { migrated: germany_west }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "gdr_west_departure"', mult: 1000000, why: "bạn rời Đông Đức trong những năm còn có thể sang phía tây" }
+    - weight: 1
+      text: "Đến nơi ở tạm bên phía tây, bạn mới lấy tờ giấy cho phép ra đi ra khỏi túi áo. Mép giấy đã nhàu vì bạn cứ sờ xem nó còn đó không."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_west
+      facts: { set_values: { migrated: germany_west }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "gdr_west_permission"', mult: 1000000, why: "đơn xin đi hẳn của bạn đã được duyệt" }
+    - weight: 1
+      text: "Bạn đến căn phòng đã hẹn thuê bên phía tây. Lần này, thay vì hỏi giờ xe về, bạn hỏi chủ nhà phải đến đâu để đăng ký địa chỉ mới."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_west
+      facts: { set_values: { migrated: germany_west }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "gdr_west_open_border"', mult: 1000000, why: "biên giới đã mở và bạn đã có chỗ ở bên phía tây" }
+    - weight: 1
+      text: "Ở nơi tiếp nhận, một người ghi lại tên bạn rồi chỉ địa chỉ nhà trọ. Bạn cất tờ giấy vào túi và hỏi từ đây đi bộ mất bao lâu."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_east
+      facts: { set_values: { migrated: germany_east }, clear: [abroad_route] }
+      then: abroad_first_year_germany_east
+      odds:
+        - { when: 'facts.abroad_route == "frg_east_resettlement"', mult: 1000000, why: "bạn đã thu xếp chỗ ở tại Đông Đức" }
+    - weight: 1
+      text: "Người cho thuê trao chìa khóa bên cầu thang. Bạn đặt thùng đồ xuống rồi ghi lại giờ mở cửa của nơi đăng ký địa chỉ."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_west
+      facts: { set_values: { migrated: germany_west }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "german_move_west"', mult: 1000000, why: "bạn đã thuê được nhà ở miền tây" }
+    - weight: 1
+      text: "Bạn tìm thấy họ của mình trên chuông cửa căn nhà ở miền đông. Đồ đạc còn trong thùng, nhưng bạn đã biết mai phải mang giấy tờ gì đi đăng ký địa chỉ."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_east
+      facts: { set_values: { migrated: germany_east }, clear: [abroad_route] }
+      then: abroad_first_year_germany_east
+      odds:
+        - { when: 'facts.abroad_route == "german_move_east"', mult: 1000000, why: "bạn đã thuê được nhà ở miền đông" }
+    - weight: 1
+      text: "Từ phòng trọ, bạn lên chuyến tàu sẽ đi mỗi sáng. Đến nơi, bạn dò tên mình trên lịch nhận việc dán bên cửa."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_west
+      facts: { set_values: { migrated: germany_west, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "germany_west_free_movement"', mult: 1000000, why: "bạn sang nhận việc theo quyền tự do đi lại" }
+    - weight: 1
+      text: "Đến miền đông, bạn mang túi gửi ở nơi làm rồi quay lại ga đón người dẫn đi xem nhà. Họ đã ghi sẵn mấy địa chỉ trọ cho bạn."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_east
+      facts: { set_values: { migrated: germany_east, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_germany_east
+      odds:
+        - { when: 'facts.abroad_route == "germany_east_free_movement"', mult: 1000000, why: "bạn sang nhận việc theo quyền tự do đi lại" }
+    - weight: 1
+      text: "Bạn gặp người phụ trách hồ sơ ở nơi làm mới. Hai người đối chiếu giấy phép với hợp đồng, rồi hẹn sáng mai quay lại nhận việc."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_west
+      facts: { set_values: { migrated: germany_west, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "germany_west_skilled_work"', mult: 1000000, why: "bạn có hợp đồng và giấy phép làm việc" }
+    - weight: 1
+      text: "Người tuyển dụng đón bạn tại nơi làm mới. Bạn lấy bản dịch bằng cấp ra, còn họ lấy lịch làm việc của tuần đầu."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_east
+      facts: { set_values: { migrated: germany_east, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_germany_east
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "germany_east_skilled_work"', mult: 1000000, why: "bạn có hợp đồng và giấy phép làm việc" }
+    - weight: 1
+      text: "Bạn nhận thẻ sinh viên rồi mở bản đồ của trường. Người ngồi cạnh chỉ một lối tắt đến thư viện và bảo đem thẻ theo."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_west
+      facts: { set: [studied_abroad], set_values: { migrated: germany_west, status_abroad: student }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      plan: { event: abroad_study_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "study_germany_west"', mult: 1000000, why: "trường đã nhận bạn vào học" }
+    - weight: 1
+      text: "Bạn nhận chìa khóa ký túc xá và một xấp giấy ghi lịch học. Tờ trên cùng hẹn cả nhóm sinh viên mới đến thư viện sáng mai."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_east
+      facts: { set: [studied_abroad], set_values: { migrated: germany_east, status_abroad: student }, clear: [abroad_route] }
+      then: abroad_first_year_germany_east
+      plan: { event: abroad_study_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "study_germany_east"', mult: 1000000, why: "trường đã nhận bạn vào học" }
+    - weight: 1
+      text: "Người thân đón bạn ở ga rồi dẫn về nhà. Họ lấy chiếc chìa khóa đã đánh thêm, đặt vào tay bạn và chỉ chỗ để va li."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_east
+      facts: { set_values: { migrated: germany_east, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_germany_east
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "germany_east"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở miền đông nước Đức" }
+    - weight: 1
+      text: "Người thân đón bạn ở ga rồi dẫn về nhà. Họ lấy chiếc chìa khóa đã đánh thêm, đặt vào tay bạn và chỉ chỗ để va li."
+      effects: { money: -0.12, relations: 1 }
+      move_to: germany_west
+      facts: { set_values: { migrated: germany_west, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_germany_west
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "germany_west"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở miền tây nước Đức" }
     - weight: 1
       text: "Bạn tới một bến buôn ở Đông Ấn. Qua người dẫn mối, bạn biết chủ hiệu nào trả công theo ngày."
       effects: { relations: -1 }
