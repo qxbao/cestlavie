@@ -4,14 +4,14 @@
 # the one before it (`plan`). Every line has an exit that drops it. Every card is a draft.
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Ấn tín kiếp trước (Imprint quan_khi)
+# Ấn tín (Imprint quan_khi)
 # ---------------------------------------------------------------------------------------------------------------------
 
 - id: line_seal_1
   status: reviewed
   scene: [night, old, desk]
-  title: "Tiếng quen của người đứng đầu"
-  text: "Có những lúc bạn ngồi giữa đám đông mà tự nhiên biết nên nói gì để cả phòng yên lặng. Một cảm giác lạ lùng: như đã từng ngồi ở chiếc ghế cao nhất, nghe cả một nước chờ mình mở lời."
+  title: "Cái uy của hổ"
+  text: "Có những lúc bạn ngồi giữa đám đông mà tự nhiên biết nên nói gì để tất cả yên lặng. Một cảm giác lạ lùng: như đã từng ngồi ở chiếc ghế cao nhất, trông cả một đất nước ngóng chờ mình mở lời."
   when: "imprint.quan_khi && age >= 20 && age <= 55 && !in_prison && !in_service"
   weight: 1.1
   once: true
@@ -20,21 +20,21 @@
       label: "Lần theo cảm giác ấy"
       outcomes:
         - weight: 1
-          text: "Bạn bắt đầu để ý cách người ta tranh luận, cách một quyết định được đẩy đi. Mọi thứ quen đến mức bạn thấy chột dạ."
+          text: "Bạn bắt đầu để ý cách người ta tranh luận, cách một quyết định được đẩy đi. Mọi thứ quen đến mức bạn cảm thấy chột dạ."
           effects: { knowledge: 2, power: 1 }
           plan: { event: line_seal_2, in_years: 2 }
     - id: shrug
       label: "Cho là mình tưởng tượng"
       outcomes:
         - weight: 1
-          text: "Bạn cười thầm, tự nhủ chỉ là máu ham nói. Cảm giác tan đi như hơi thở trên kính."
+          text: "Bạn cười thầm, tự nhủ chỉ là cái máu ham nói. Cảm giác tan đi như làn hơi trên kính."
           effects: { happiness: 1 }
 
 - id: line_seal_2
   status: reviewed
   scene: [day, old, desk]
   title: "Con dấu trong tiệm đồ cũ"
-  text: "Trong tiệm đồ cổ bụi bặm, mắt bạn dừng lại ở chiếc ấn đá khắc chữ đã mờ. Tay tự đưa ra cầm lấy, vừa khít lòng bàn, như thể nó nằm đó đợi bạn từ lâu."
+  text: "Trong tiệm đồ cổ bụi bặm, mắt bạn dừng lại ở chiếc ấn đá khắc chữ đã mờ. Bạn cầm lấy, vừa khít lòng bàn tay, như thể nó đã nằm đó đợi bạn từ lâu."
   when: "imprint.quan_khi && !in_prison && !in_service"
   planned: true
   once: true
@@ -64,13 +64,13 @@
       label: "Đặt xuống, bước ra cửa"
       outcomes:
         - weight: 1
-          text: "Bạn đặt chiếc ấn lại chỗ cũ rồi đi thẳng. Ra đến đường vẫn thấy lòng bàn tay còn ấm."
+          text: "Bạn đặt chiếc ấn lại chỗ cũ rồi đi thẳng. Ra tới đường bạn vẫn thấy lòng bàn tay còn ấm."
           effects: { happiness: -1 }
 
 - id: line_seal_3
   status: reviewed
   scene: [day, city, throne]
-  title: "Người ta mời bạn lên ghế"
+  title: "Cám dỗ quyền lực"
   text: "Một nhóm người có thế lực trong vùng tìm đến, ngỏ ý mời bạn đứng ra nhận chức lớn. Họ bảo bạn có dáng người cầm cân nảy mực, sẵn lòng hậu thuẫn, chỉ kèm vài điều kiện kín."
   when: "imprint.quan_khi && !in_prison && !in_service"
   planned: true
@@ -87,64 +87,64 @@
           plan: { event: line_seal_4, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Một điều kiện kín bị lộ trước khi bạn kịp nhậm chức. Tiếng xì xào theo bạn một thời gian dài."
+          text: "Một điều kiện kín bại lộ trước ngày bạn kịp nhậm chức. Tiếng xì xào, bàn tán bám theo bạn một thời gian dài."
           effects: { power: 2, heat: 10, happiness: -3 }
           plan: { event: line_seal_4, in_years: 3 }
     - id: clean_terms
       label: "Nhận lời, nhưng đòi làm công khai"
       outcomes:
         - weight: 1
-          text: "Họ ngần ngừ rồi chấp nhận, vì ai cũng thấy bạn nói đúng. Con đường chậm hơn nhưng bước chân vững."
+          text: "Họ ngần ngừ rồi chấp nhận, vì ai cũng thấy bạn nói đúng. Con đường chậm hơn nhưng bước chân càng thêm vững chắc."
           effects: { power: 3, renown: 3, knowledge: 1 }
           skills: { persuasion: 2 }
           plan: { event: line_seal_4, in_years: 2 }
     - id: decline
-      label: "Từ chối, sống đời bình thường"
+      label: "Từ chối, sống cuộc đời bình thường"
       outcomes:
         - weight: 1
-          text: "Bạn cảm ơn rồi tiễn họ ra cổng. Đêm ấy người nhẹ nhõm, nhưng vẫn thoáng chút tiếc nuối."
+          text: "Bạn cảm ơn rồi tiễn họ ra cổng. Đêm ấy người nhẹ nhõm hẳn, nhưng trong đầu vẫn thoáng chút tiếc nuối."
           effects: { happiness: 2 }
 
 - id: line_seal_4
   status: reviewed
   scene: [day, city, old]
-  title: "Cái ấn nặng hơn quyền"
-  text: "Chiếc ghế đã vững dưới bạn. Giờ là lúc quyết định bạn dùng nó để làm gì: dựng một thể chế biết nghe dân, hay giữ chặt phần quyền vừa nắm. Cảm giác này bạn thuộc đến từng nhịp, như một bài học nhớ từ kiếp trước."
+  title: "Cán cân quyền lực"
+  text: "Chiếc ghế đã vững dưới bạn. Giờ là lúc quyết định bạn dùng nó để làm gì: dựng một thể chế biết nghe dân, hay giữ chặt lấy phần quyền lực vừa có được. Cảm giác này bạn thuộc đến từng nhịp, như một bài học đọng lại từ kiếp trước."
   when: "imprint.quan_khi && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: serve
-      label: "Lập quy chế, trao bớt quyền cho người tài"
+      label: "Lập quy chế, trao quyền cho người tài"
       outcomes:
         - weight: 3
-          text: "Bạn soạn lại phép tắc, mở cửa cho người có tài có đức. Nhiều năm sau, người đời vẫn nhắc bộ quy chế ấy gắn với tên bạn."
+          text: "Bạn soạn lại phép tắc, mở cửa cho người có tài có đức. Nhiều năm sau, người đời vẫn nhắc bộ cái tên bạn khi nói về bộ quy chế ấy."
           effects: { renown: 12, power: 6, happiness: 8, relations: 4 }
           skills: { persuasion: 3 }
           deeds: [honest_service]
         - weight: 1
           bad: true
-          text: "Quy chế mới bị một nhóm lợi ích cản trở nhiều tháng. Bạn thắng được, nhưng người rã rượi."
+          text: "Quy chế mới bị một nhóm lợi ích cản trở nhiều tháng. Bạn chiến thắng, nhưng người mệt mỏi rã rượi."
           effects: { renown: 7, power: 3, happiness: 3, health: -3 }
           deeds: [honest_service]
     - id: grasp
-      label: "Siết chặt quyền trong tay"
+      label: "Siết chặt quyền lực trong tay"
       outcomes:
         - weight: 1
-          text: "Bạn gạt những tiếng nói trái ý. Quyền lớn thêm, nhưng người quanh bạn bắt đầu thưa dần."
+          text: "Bạn gạt phăng những tiếng nói trái ý. Quyền lực lớn dần, và những người quanh bạn bắt đầu thưa dần."
           effects: { power: 10, heat: 10, relations: -6, happiness: -3 }
           skills: { deception: 2 }
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Lá cờ cũ (Imprint tuong_hon)
+# Chiến kỳ (Imprint tuong_hon)
 # ---------------------------------------------------------------------------------------------------------------------
 
 - id: line_banner_1
   status: reviewed
   scene: [day, village, old]
-  title: "Bãi đất quen lạ"
-  text: "Đi qua một triền đồi bỏ không, bạn khựng lại. Bạn biết chỗ nào đặt được ụ chắn, chỗ nào quân sẽ tràn xuống, dù chưa ai chỉ cho. Tim bạn đập mạnh như trước một trận đánh."
+  title: "Gò đất quen"
+  text: "Đi qua một triền đồi bỏ không, bạn bỗng khựng lại. Bạn biết chỗ nào đặt được ụ chắn, chỗ nào quân sẽ tràn xuống, dù chưa ai chỉ cho. Tim bạn đập mạnh như trước một trận đánh."
   when: "imprint.tuong_hon && age >= 18 && age <= 55 && !in_prison && !in_service"
   weight: 1.1
   once: true
@@ -153,7 +153,7 @@
       label: "Đi hết triền đồi, xem địa thế"
       outcomes:
         - weight: 1
-          text: "Bạn vạch sơ đồ trong đầu, thấy rõ chỗ mạnh chỗ yếu của cả vùng. Khi về, hai bàn tay vẫn còn run nhè nhẹ."
+          text: "Bạn vạch sơ đồ trong đầu, thấy rõ chỗ mạnh, chỗ yếu của cả vùng. Khi về, hai bàn tay vẫn còn run nhè nhẹ."
           effects: { knowledge: 1, power: 1 }
           skills: { combat: 1 }
           plan: { event: line_banner_2, in_years: 2 }
@@ -161,51 +161,51 @@
       label: "Quay lưng, không muốn nghĩ nữa"
       outcomes:
         - weight: 1
-          text: "Bạn bước đi thật nhanh, như muốn bỏ lại sau lưng điều gì đó. Mãi tối mới hết nhói trong ngực."
+          text: "Bạn bước đi thật nhanh, như đã bỏ lại sau lưng điều gì đó. Mãi đến tối mới bớt đi cơn nhói trong lồng ngực."
           effects: { happiness: -1 }
 
 - id: line_banner_2
   status: reviewed
   scene: [day, village, old]
   title: "Lá cờ ở góc kho"
-  text: "Dọn gian kho cho người quen, bạn bắt gặp lá cờ trận cũ đã mục nửa góc. Đường chỉ thêu, cách buộc cán, bạn đọc vanh vách như chữ quen; một tiếng lệnh chợt vang lên trong đầu."
+  text: "Dọn gian kho cho người quen, bạn bắt gặp lá trận kỳ cũ đã mục nửa góc. Đường chỉ thêu, cách buộc cán, bạn đọc vanh vách; một tiếng hiệu lệnh chợt vang lên trong đầu."
   when: "imprint.tuong_hon && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: keep
-      label: "Xin lại lá cờ, treo trong nhà"
+      label: "Xin lá cờ về treo trong nhà"
       outcomes:
         - weight: 1
-          text: "Chủ kho vui vẻ cho bạn. Đêm đêm bạn nhìn lá cờ, mơ thấy tiếng trống thúc quân."
+          text: "Chủ kho vui vẻ cho bạn. Mỗi đêm bạn nhìn lá cờ là một đêm mơ thấy tiếng trống thúc quân."
           effects: { renown: 1, happiness: -1 }
           skills: { combat: 1 }
           plan: { event: line_banner_3, in_years: 2 }
     - id: study
-      label: "Nghiền ngẫm cách bày trận trên cờ"
+      label: "Nghiền ngẫm cách bày trận"
       outcomes:
         - weight: 3
-          text: "Bạn vẽ thế trận ra giấy, sửa đi sửa lại, chợt nhận ra vài chỗ nay mình sẽ bày khác xưa."
+          text: "Bạn vẽ thế trận ra giấy, sửa đi sửa lại, chợt nhận ra vài chỗ nay mình sẽ làm khác xưa."
           effects: { knowledge: 2 }
           skills: { combat: 2, scholarship: 1 }
           plan: { event: line_banner_3, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Thức khuya miệt mài khiến bạn đau đầu, thế trận vẽ ra rối như tơ."
+          text: "Thức khuya miệt mài khiến bạn đau đầu, thế trận vẽ ra rối như tơ vò."
           effects: { health: -2 }
           plan: { event: line_banner_3, in_years: 2 }
     - id: burn
       label: "Bỏ lại, không muốn dính tới"
       outcomes:
         - weight: 1
-          text: "Bạn gấp lá cờ trả về góc kho. Việc đó nhẹ nhàng mà lòng lại chẳng nhẹ."
+          text: "Bạn gấp lá cờ trả về góc kho. Việc thì nhẹ nhàng, nhưng lòng lại nặng thêm."
           effects: { happiness: -1 }
 
 - id: line_banner_3
   status: reviewed
   scene: [day, village, rifle]
-  title: "Những người trẻ cần một người dẫn"
+  title: "Nhiệt huyết tuổi trẻ"
   text: "Nghe tiếng bạn am hiểu binh pháp, một nhóm thanh niên trong vùng tìm đến. Người muốn học tự vệ, kẻ háo hức mong ngày ra trận. Nhìn những gương mặt sáng rực ấy, bạn chợt nhớ tới những gương mặt khác."
   when: "imprint.tuong_hon && !in_prison && !in_service"
   planned: true
@@ -216,20 +216,20 @@
       label: "Dạy họ kỷ luật và cách tự bảo vệ"
       outcomes:
         - weight: 3
-          text: "Bạn rèn cho họ cách đứng, bước đi, giữ nhịp thở, cả cách biết lúc nào không nên động thủ. Vài tháng sau cả nhóm đã ra dáng hẳn."
+          text: "Bạn rèn cho họ cách đứng, bước đi, giữ nhịp thở, cả cái cách biết lúc nào không nên động thủ. Vài tháng sau cả nhóm đã ra dáng hẳn."
           effects: { renown: 3, relations: 3, health: 1 }
           skills: { combat: 2, persuasion: 1 }
           plan: { event: line_banner_4, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Vài người học nóng vội, gây chuyện ngoài phố, tiếng xấu quay về tận bạn."
+          text: "Vài người học nóng vội, gây chuyện ngoài phố, tiếng xấu lan về bạn."
           effects: { renown: -1, heat: 4, happiness: -2 }
           plan: { event: line_banner_4, in_years: 3 }
     - id: urge_war
-      label: "Hứa dẫn họ ra trận mưu việc lớn"
+      label: "Hứa dẫn họ cách đánh trận"
       outcomes:
         - weight: 1
-          text: "Máu nóng của họ bốc lên, của bạn cũng vậy. Quyền thế đến theo tiếng hô hào, kéo theo những ánh mắt dè chừng bên ngoài."
+          text: "Máu nóng của họ bốc lên, của bạn cũng vậy. Quyền thế đến theo tiếng hô hào, kéo theo những ánh mắt dè chừng."
           effects: { power: 5, heat: 8, relations: -2 }
           plan: { event: line_banner_4, in_years: 2 }
     - id: refuse
@@ -242,8 +242,8 @@
 - id: line_banner_4
   status: reviewed
   scene: [day, village, old]
-  title: "Lá cờ phất lại"
-  text: "Một ngày vùng đất nổi biến động, mọi người kéo tới tìm bạn như tìm chiếc la bàn. Trước mặt là lá cờ cũ, những người do tay bạn rèn, và quyền chọn xem lá cờ ấy dùng để che chở hay thúc quân."
+  title: "Khi cờ gặp gió"
+  text: "Một ngày, vùng đất nổi biến động. Mọi người kéo tới tìm bạn như tìm chiếc la bàn. Trước mặt là lá cờ cũ, là những người do chính tay bạn rèn giũa, và quyền chọn xem lá cờ ấy dùng để che chở họ hay để điều binh."
   when: "imprint.tuong_hon && !in_prison && !in_service"
   planned: true
   once: true
@@ -253,20 +253,20 @@
       label: "Dẫn họ giữ làng, giữ đường, không đánh ra ngoài"
       outcomes:
         - weight: 3
-          text: "Bạn bày thế phòng thủ gọn ghẽ. Biến động qua đi hầu như không đổ máu, người trong vùng gọi bạn là người giữ yên cả vùng."
+          text: "Bạn bày thế phòng thủ gọn ghẽ. Biến động qua đi song hầu như máu không đổ, người trong vùng gọi coi bạn là kim chỉ Nam."
           effects: { renown: 12, power: 5, happiness: 7, health: 3, relations: 3 }
           skills: { combat: 3, persuasion: 2 }
           deeds: [honest_service]
         - weight: 1
           bad: true
-          text: "Thế trận giữ được nhưng có người bị thương nặng. Bạn ngồi bên họ rất lâu, thấm thía cái giá của mỗi quyết định."
+          text: "Trận thế giữ được nhưng có người bị thương nặng. Bạn ngồi bên họ rất lâu, thấm thía cái giá của mỗi quyết định."
           effects: { renown: 7, happiness: 2, health: -4 }
           skills: { combat: 2 }
     - id: lay_down
       label: "Cất lá cờ đi, dạy họ cách giải quyết bằng lời"
       outcomes:
         - weight: 1
-          text: "Bạn cuốn lá cờ lại, ngồi xuống giữa họ và hòa giải. Không ai ngờ một người từng thấm mùi trận mạc lại chọn ngồi nói chuyện."
+          text: "Bạn cuốn lá cờ lại, ngồi xuống giữa họ và hòa giải. Không ai ngờ một người từng thấm mùi trận mạc lại chọn ngồi xuống nói chuyện."
           effects: { renown: 6, relations: 5, happiness: 6, devotion: 2 }
           skills: { persuasion: 3 }
 
@@ -279,7 +279,7 @@
   sensitive: true
   scene: [night, old, throne]
   title: "Những cái tên trong đêm"
-  text: "Nhiều đêm bạn tỉnh giấc vì tiếng ai đó đọc to một danh sách tên người, giọng lạnh như chính bạn đã đọc. Sáng ra bạn không nhớ nổi tên nào, chỉ nhớ nỗi nặng nề đè lên ngực."
+  text: "Nhiều đêm bạn tỉnh giấc vì tiếng ai đó đọc to một danh sách tên người, giọng lạnh như băng. Sáng ra bạn không nhớ nổi cái tên nào, chỉ vẫn cảm nhận được lồng ngực nặng trĩu."
   when: "imprint.ba_khi && age >= 20 && age <= 55 && !in_prison && !in_service"
   weight: 1.1
   once: true
@@ -288,14 +288,14 @@
       label: "Ngồi dậy, cố nhớ cho ra từng cái tên"
       outcomes:
         - weight: 1
-          text: "Bạn chép vội những âm vừa nghe được vào một mẩu giấy. Chữ nguệch ngoạc, nhưng lòng bạn biết đó là điều không thể quên."
+          text: "Bạn chép vội những âm thanh vừa nghe được vào một mẩu giấy. Chữ nguệch ngoạc, nhưng lòng bạn biết đó là điều không được quên."
           effects: { knowledge: 1, happiness: -2, devotion: 1 }
           plan: { event: line_throne_2, in_years: 2 }
     - id: drink
-      label: "Nốc chén rượu cho trôi giấc mơ"
+      label: "Nốc chén rượu cho nhạt giấc mơ"
       outcomes:
         - weight: 1
-          text: "Rượu làm đêm êm hơn một chút. Nhưng những cái tên vẫn đợi sẵn ở đáy giấc ngủ."
+          text: "Rượu làm bóng đêm êm hơn một chút. Nhưng những cái tên ấy vẫn đợi bạn tại giấc mơ."
           effects: { happiness: -1, health: -1 }
 
 - id: line_throne_2
