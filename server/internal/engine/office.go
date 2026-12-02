@@ -471,9 +471,9 @@ func (l *Life) advanceOffice() []Entry {
 		l.leaveOffice(lines.Retired, &e)
 		// The line says the holder retires: the trade under the Office ends too (2026-12-01 playtest: a Politburo
 		// member sent home at 75 worked on to 95, past every retirement card's window).
-		if l.work.job != nil {
-			l.hookRetire(content.RetireFull, &e)
-		}
+		// A holder with no trade under the Office retires too, so the retirement card and pension follow
+		// (2026-12-02 playtest: the retirement card of a General Secretary came two years after the line).
+		l.hookRetire(content.RetireFull, &e)
 	}
 	if !o.held() {
 		return []Entry{e}

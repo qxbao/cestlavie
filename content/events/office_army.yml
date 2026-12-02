@@ -814,3 +814,28 @@
           bad: true
           text: "Chuyện lợi dụng ân tình bị đàm tiếu khắp nơi, người ta bảo bạn làm phúc chỉ để mua danh."
           effects: { renown: -4, power: -2 }
+
+# South Korea's row ends coups with 1987 (the June democratisation): a senior officer is told so instead of meeting a
+# silent rule (2026-12-02 playtest: a general's goal of a coup closed without a word).
+- id: office_army_rok_barracks
+  status: draft
+  title: "Quân đội đứng ngoài chính trường"
+  text: "Từ sau cuộc tuần hành tháng Sáu năm 1987, tổng thống do dân bầu trực tiếp. Các tướng lĩnh được nhắc rằng thời quân đội nắm chính quyền đã qua: muốn bước vào chính trường thì phải cởi quân phục mà ra tranh cử."
+  when: 'polity == "rok" && year >= 1988 && office.track == "army" && office.rank >= 2 && !in_prison'
+  scene: [day, desk]
+  weight: 12
+  once: true
+  choices:
+    - id: accept
+      label: "Giữ quân đội đứng ngoài chuyện chính trị"
+      outcomes:
+        - weight: 1
+          text: "Bạn dặn cấp dưới chỉ lo việc của nhà binh. Có người trong bộ chỉ huy tiếc thời trước, nhưng không ai dám nói ra."
+          effects: { renown: 2 }
+          deeds: [honest_service]
+    - id: grumble
+      label: "Âm thầm tiếc những ngày tướng lĩnh còn quyết việc nước"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ than thở trong vài bữa rượu với người cùng khóa. Lời ấy lọt ra ngoài, và bạn bị để mắt tới một thời gian."
+          effects: { heat: 3, power: -1 }

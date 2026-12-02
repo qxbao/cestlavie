@@ -65,6 +65,8 @@
           bad: true
           text: "Cuộc điều tra khép lại bằng một lệnh bắt."
           effects: { heat: 5 }
+          # 95+ adds a step: a gang boss at 98-100 escaped four calls in a row at 50-60% each (2026-12-02 playtest)
           odds:
             - { when: "heat >= 85", mult: 1.5, why: "hồ sơ của bạn đã quá dày" }
+            - { when: "heat >= 95", mult: 1.6, why: "người ta đã gom đủ chứng cứ, chỉ còn chờ lệnh" }
           then: arrest

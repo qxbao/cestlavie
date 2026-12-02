@@ -121,7 +121,8 @@ def print_decision(d, header=">>> DECISION"):
 
 def print_year(y):
     stats = y.get("stats") or y.get("realmStats") or {}
-    s = " ".join(f"{k[:5]}={v}" for k, v in stats.items())
+    # the hell depth is 0 outside the Hell and the web hides it then (bars.tsx): so does the CLI
+    s = " ".join(f"{k[:5]}={v}" for k, v in stats.items() if not (k == "depth" and not v))
     extra = ""
     if y.get("realmId"):
         extra += f" realm={y['realmId']}"
@@ -184,11 +185,14 @@ def cmd_status(st):
             "pursuitSecondary", "facts", "residence", "kalpa", "livesLived", "realm", "role", "judgment", "gate",
             "imprints", "starving", "heirs", "afterlifeMoney")
     out = {k: life.get(k) for k in keys if life.get(k) not in (None, [], {})}
+    if isinstance(out.get("stats"), dict) and not out["stats"].get("depth"):
+        out["stats"] = {k: v for k, v in out["stats"].items() if k != "depth"}  # hidden at 0, as in the web
     m = life.get("money") or {}
     out["money"] = {k: m.get(k) for k in ("currencyUnit", "netWorth", "savings", "yearlyIncome", "debt", "incomeRank") if m.get(k)}
     w = dict(life.get("work") or {})
     w.pop("focusOptions", None)
-    out["work"] = w
+    if life.get("stage") != "afterlife":  # the work view of the Life just ended means nothing in the Afterlife
+        out["work"] = w
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("pursuits open:", [p["id"] for p in life.get("pursuits", []) if p.get("available")])
     locked = [f"{p['id']} ({p.get('lockedReason', '')})" for p in life.get("pursuits", []) if not p.get("available")]

@@ -1120,7 +1120,9 @@ job_search:
     - { when: 'recession', mult: 0.65, why: "kinh tế đang khó, nhiều nơi còn đang cắt bớt người" }
     - { when: 'age > 50', mult: 0.7, why: "người tuyển thường chuộng người trẻ hơn" }
     - { when: 'facts.reeducation || facts.class_label', mult: 0.6, why: "lý lịch của bạn bị soi kỹ, nhiều nơi ngại nhận" }
-    - { when: 'heat >= 50', mult: 0.6, why: "người tuyển đã nghe những lời đồn không hay về bạn" }
+    # not for a Life known in the underworld: its own world hires on that name (2026-12-02 playtest: a released
+    # gang kingpin found no work for twenty years)
+    - { when: 'heat >= 50 && underworld < 50', mult: 0.6, why: "người tuyển đã nghe những lời đồn không hay về bạn" }
     - { when: 'relations < 15', mult: 0.8, why: "bạn ít người quen để hỏi thăm chỗ làm" }
     - { when: 'relations >= 50', mult: 1.2, why: "bạn quen nhiều người sẵn lòng nói giúp" }
     - { when: 'facts.edu in ["vocational", "bachelor", "master", "doctorate"]', mult: 1.15, why: "bạn có bằng cấp để trình ra" }
