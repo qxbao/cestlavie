@@ -115,6 +115,14 @@ func TestEconomicWorldData(t *testing.T) {
 			{[]string{"korea_north", "korea_south"}, 2009, 2020, "won"},
 			{[]string{"norway"}, 1850, 1874, "speciedaler"},
 			{[]string{"norway"}, 1875, 2010, "krone"},
+			{[]string{"germany_east", "germany_west"}, 1850, 1870, "thaler"},
+			{[]string{"germany_east", "germany_west"}, 1871, 1922, "mác Đức"},
+			{[]string{"germany_east", "germany_west"}, 1923, 1923, "Rentenmark"},
+			{[]string{"germany_east", "germany_west"}, 1924, 1947, "Reichsmark"},
+			{[]string{"germany_east"}, 1948, 1989, "mác Đông Đức"},
+			{[]string{"germany_west"}, 1948, 1989, "mác Đức"},
+			{[]string{"germany_east", "germany_west"}, 1990, 2001, "mác Đức"},
+			{[]string{"germany_east", "germany_west"}, 2002, 2075, "euro"},
 		} {
 			for _, id := range era.territories {
 				t.Run(id+"/"+strconv.Itoa(era.start), func(t *testing.T) {
@@ -198,6 +206,17 @@ func TestEconomicWorldData(t *testing.T) {
 			{"indonesia", 1965, 1000},
 			{"korea_north", 1959, 100},
 			{"korea_north", 2009, 100},
+			{"germany_east", 1871, 1.0 / 3},
+			{"germany_west", 1871, 1.0 / 3},
+			{"germany_east", 1923, 1e12},
+			{"germany_west", 1923, 1e12},
+			{"germany_east", 1924, 1},
+			{"germany_west", 1924, 1},
+			{"germany_east", 1948, 10},
+			{"germany_west", 1948, 10},
+			{"germany_east", 1990, 2},
+			{"germany_east", 2002, 1.95583},
+			{"germany_west", 2002, 1.95583},
 		} {
 			rates := reformRates(tables[reform.territory], reform.year)
 			if len(rates) != 1 || !near(rates[0], reform.oldPerNew) {

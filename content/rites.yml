@@ -6,6 +6,15 @@
 # `neglects_rites`). Costs are project estimates: a modest offering, not a feast.
 
 rites:
+  - id: german_november_remembrance
+    territories: [germany_east, germany_west]
+    when: 'faith == "christian" && age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !in_service'
+    cost: 0.01
+    every: 10
+    text: "Tháng Mười Một, bạn mang hoa ra nghĩa trang, dọn lá rụng trên mộ và ngồi lại một lúc."
+    neglect: 'facts.neglects_rites'
+    neglect_text: "Tháng Mười Một đi qua mà bạn vẫn chưa ghé nghĩa trang. Bó hoa đã mua còn nằm trên bàn."
+    neglect_effects: { relations: -1 }
   - id: gio_parents
     territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south, china, korea_north, korea_south, japan]
     when: 'age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !in_service'

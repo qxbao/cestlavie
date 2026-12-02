@@ -10,6 +10,7 @@
 
 # Life expectancy at birth, years, before 1950. Dips mark famines, epidemics, wars.
 e0:
+  germany: {1850: 38, 1871: 39, 1900: 46, 1913: 51, 1918: 38, 1925: 58, 1938: 62, 1943: 51, 1945: 42, 1949: 66}
   indonesia: {1850: 29, 1875: 29, 1900: 31, 1918: 24, 1920: 31, 1935: 36, 1942: 33, 1945: 30, 1949: 38}
   korea_north: {1850: 29, 1890: 30, 1910: 32, 1918: 27, 1925: 34, 1935: 39, 1944: 37, 1949: 43}
   korea_south: {1850: 29, 1890: 30, 1910: 32, 1918: 27, 1925: 35, 1935: 40, 1944: 38, 1949: 45}
@@ -25,6 +26,7 @@ e0:
 
 # Probability of dying before age 5, before 1950.
 u5:
+  germany: {1850: 0.31, 1871: 0.30, 1900: 0.26, 1913: 0.18, 1918: 0.21, 1930: 0.091, 1938: 0.070, 1945: 0.134, 1949: 0.066}
   indonesia: {1850: 0.42, 1900: 0.38, 1918: 0.44, 1930: 0.34, 1945: 0.38, 1949: 0.30}
   korea_north: {1850: 0.40, 1900: 0.37, 1918: 0.39, 1935: 0.29, 1949: 0.24}
   korea_south: {1850: 0.40, 1900: 0.37, 1918: 0.39, 1935: 0.28, 1949: 0.22}
@@ -40,6 +42,7 @@ u5:
 
 # Income inequality (Gini, 0-1) before the first published point; published points take over.
 gini:
+  germany: {1850: 0.44, 1900: 0.47, 1925: 0.42, 1945: 0.37, 1960: 0.31}
   indonesia: {1850: 0.42, 1900: 0.47, 1930: 0.49, 1950: 0.39, 1960: 0.35}
   korea_north: {1850: 0.45, 1900: 0.45, 1945: 0.46, 1960: 0.27, 1990: 0.29, 2000: 0.34, 2025: 0.36, 2075: 0.36}
   korea_south: {1850: 0.45, 1900: 0.45, 1945: 0.46, 1960: 0.34, 1980: 0.38, 2000: 0.33}
@@ -56,6 +59,7 @@ gini:
 # GDP-per-capita growth per year after the last published year: [first year, 2075], linear decline.
 # A neutral baseline extrapolation, not a forecast (authored futures belong to the World Line).
 gdp_growth:
+  germany: [0.011, 0.008]
   indonesia: [0.031, 0.017]
   korea_north: [0.005, 0.007]
   korea_south: [0.023, 0.009]
@@ -71,6 +75,25 @@ gdp_growth:
 
 # Faith shares at anchor years (linear in between, held outside). Categories as in the engine.
 faith:
+  # Registration in a church is an input for these birth estimates, not identical to it.
+  germany_east:
+    1850: {christian: 0.986, jewish: 0.012, muslim: 0, hindu: 0, buddhist: 0, folk: 0, none: 0.002, other: 0, shinto: 0}
+    1910: {christian: 0.977, jewish: 0.012, muslim: 0, hindu: 0, buddhist: 0, folk: 0, none: 0.010, other: 0.001, shinto: 0}
+    1933: {christian: 0.941, jewish: 0.009, muslim: 0, hindu: 0, buddhist: 0, folk: 0, none: 0.049, other: 0.001, shinto: 0}
+    1945: {christian: 0.910, jewish: 0.001, muslim: 0, hindu: 0, buddhist: 0, folk: 0, none: 0.088, other: 0.001, shinto: 0}
+    1960: {christian: 0.660, jewish: 0.001, muslim: 0, hindu: 0, buddhist: 0, folk: 0, none: 0.338, other: 0.001, shinto: 0}
+    1989: {christian: 0.295, jewish: 0.001, muslim: 0.002, hindu: 0, buddhist: 0.001, folk: 0, none: 0.697, other: 0.004, shinto: 0}
+    2022: {christian: 0.269, jewish: 0.002, muslim: 0.040, hindu: 0.001, buddhist: 0.003, folk: 0, none: 0.675, other: 0.010, shinto: 0}
+    2075: {christian: 0.190, jewish: 0.003, muslim: 0.073, hindu: 0.003, buddhist: 0.005, folk: 0, none: 0.710, other: 0.016, shinto: 0}
+  germany_west:
+    1850: {christian: 0.983, jewish: 0.015, muslim: 0, hindu: 0, buddhist: 0, folk: 0, none: 0.002, other: 0, shinto: 0}
+    1910: {christian: 0.978, jewish: 0.012, muslim: 0, hindu: 0, buddhist: 0, folk: 0, none: 0.009, other: 0.001, shinto: 0}
+    1933: {christian: 0.953, jewish: 0.008, muslim: 0, hindu: 0, buddhist: 0, folk: 0, none: 0.038, other: 0.001, shinto: 0}
+    1945: {christian: 0.950, jewish: 0.001, muslim: 0, hindu: 0, buddhist: 0, folk: 0, none: 0.048, other: 0.001, shinto: 0}
+    1960: {christian: 0.950, jewish: 0.001, muslim: 0.001, hindu: 0, buddhist: 0, folk: 0, none: 0.047, other: 0.001, shinto: 0}
+    1989: {christian: 0.823, jewish: 0.001, muslim: 0.036, hindu: 0.001, buddhist: 0.002, folk: 0, none: 0.130, other: 0.007, shinto: 0}
+    2022: {christian: 0.529, jewish: 0.002, muslim: 0.076, hindu: 0.002, buddhist: 0.004, folk: 0, none: 0.372, other: 0.015, shinto: 0}
+    2075: {christian: 0.330, jewish: 0.003, muslim: 0.135, hindu: 0.006, buddhist: 0.008, folk: 0, none: 0.493, other: 0.025, shinto: 0}
   indonesia:
     1850: {christian: 0.025, muslim: 0.78, hindu: 0.035, buddhist: 0.005, folk: 0.15, jewish: 0, none: 0, other: 0.005, shinto: 0}
     1900: {christian: 0.045, muslim: 0.80, hindu: 0.03, buddhist: 0.005, folk: 0.115, jewish: 0, none: 0, other: 0.005, shinto: 0}
@@ -187,6 +210,10 @@ faith:
 # by the end anchors); `free` is the remainder. Categories not listed for a Territory are 0.
 # persecuted = a group under legal discrimination or organised persecution at that time.
 standing:
+  germany_east:
+    persecuted: {1932: 0, 1933: 0.012, 1944: 0.007, 1945: 0}
+  germany_west:
+    persecuted: {1932: 0, 1933: 0.011, 1944: 0.006, 1945: 0}
   indonesia:
     slave: {1850: 0.009, 1859: 0.009, 1860: 0.003, 1910: 0}
     persecuted: {1850: 0.005, 1941: 0.012, 1942: 0.021, 1945: 0.009, 1964: 0.009, 1965: 0.025, 1967: 0.021, 1997: 0.015, 1998: 0.020, 2000: 0.004, 2025: 0.002, 2075: 0.002}
@@ -239,6 +266,8 @@ vietnam_split:
   2075: {north: 0.38, north_central: 0.09, south_central: 0.19, south: 0.34}
 # Project estimates. Historical and future knots use the same [0,1] scale as the world tables.
 urban_share:
+  germany_east: {1850: 0.27, 1871: 0.38, 1900: 0.55, 1939: 0.68, 1950: 0.65, 1970: 0.71, 1990: 0.75, 2025: 0.78, 2075: 0.81}
+  germany_west: {1850: 0.21, 1871: 0.33, 1900: 0.53, 1939: 0.67, 1950: 0.69, 1970: 0.75, 1990: 0.77, 2025: 0.79, 2075: 0.83}
   indonesia: {1850: 0.04, 1900: 0.06, 1950: 0.12, 1960: 0.146, 1980: 0.221, 2000: 0.420, 2010: 0.498, 2024: 0.591, 2050: 0.73, 2075: 0.82}
   korea_north: {1850: 0.05, 1900: 0.07, 1945: 0.20, 1960: 0.40, 1980: 0.56, 2000: 0.59, 2025: 0.63, 2075: 0.71}
   korea_south: {1850: 0.05, 1900: 0.07, 1945: 0.17, 1960: 0.28, 1980: 0.57, 2000: 0.80, 2025: 0.82, 2075: 0.87}
@@ -254,3 +283,19 @@ urban_share:
   vietnam_north_central: {1850: 0.03, 1900: 0.04, 1950: 0.06, 1975: 0.11, 2000: 0.18, 2020: 0.28, 2075: 0.53}
   vietnam_south_central: {1850: 0.04, 1900: 0.05, 1950: 0.08, 1975: 0.15, 2000: 0.23, 2020: 0.34, 2075: 0.59}
   vietnam_south: {1850: 0.06, 1900: 0.09, 1950: 0.18, 1975: 0.30, 2000: 0.35, 2020: 0.49, 2075: 0.72}
+# Approximate regional allocation within today's borders. The western shares are
+# the complements. The final column compares eastern GDP per person with Germany's.
+germany_split:
+  1850: {east_population: 0.29, east_births: 0.295, east_gdp_ratio: 1.00}
+  1871: {east_population: 0.29, east_births: 0.29, east_gdp_ratio: 1.00}
+  1900: {east_population: 0.29, east_births: 0.28, east_gdp_ratio: 1.00}
+  1939: {east_population: 0.28, east_births: 0.27, east_gdp_ratio: 1.00}
+  1950: {east_population: 0.27, east_births: 0.26, east_gdp_ratio: 0.81}
+  1960: {east_population: 0.24, east_births: 0.23, east_gdp_ratio: 0.72}
+  1970: {east_population: 0.23, east_births: 0.19, east_gdp_ratio: 0.69}
+  1980: {east_population: 0.22, east_births: 0.24, east_gdp_ratio: 0.65}
+  1989: {east_population: 0.21, east_births: 0.19, east_gdp_ratio: 0.53}
+  1992: {east_population: 0.20, east_births: 0.11, east_gdp_ratio: 0.51}
+  2000: {east_population: 0.19, east_births: 0.15, east_gdp_ratio: 0.72}
+  2024: {east_population: 0.19, east_births: 0.18, east_gdp_ratio: 0.80}
+  2075: {east_population: 0.18, east_births: 0.17, east_gdp_ratio: 0.88}

@@ -41,6 +41,12 @@ kinds:
 
 # Bad seasons: in each year, the hazards that hold are laid end to end in this order and one draw decides.
 seasons:
+  germany_east:
+    - { kind: flood, chance: 0.035 }
+    - { kind: drought, chance: 0.045 }
+  germany_west:
+    - { kind: flood, chance: 0.035 }
+    - { kind: drought, chance: 0.035 }
   vietnam_north:
     - { kind: flood, chance: 0.06 }
     - { kind: typhoon, chance: 0.04 }
@@ -94,6 +100,27 @@ seasons:
 
 # Sourced disasters, checked before the seasons. The first listed wins when two overlap.
 events:
+  - id: german_elbe_flood_2002
+    kind: flood
+    territories: [germany_east]
+    from: 2002
+    to: 2002
+    name: Trận lũ sông Elbe
+    source: "Deutscher Wetterdienst, Klimastatusbericht 2002: https://www.dwd.de/DE/leistungen/klimastatusbericht/publikationen/ksb_2002.pdf"
+  - id: german_drought_2018
+    kind: drought
+    territories: [germany_east, germany_west]
+    from: 2018
+    to: 2018
+    name: Hạn hán năm 2018
+    source: "Deutscher Wetterdienst, Deutschlandwetter im Jahr 2018: https://www.dwd.de/DE/presse/pressemitteilungen/DE/2018/20181228_deutschlandwetter_jahr2018_news.html"
+  - id: german_west_floods_2021
+    kind: flood
+    territories: [germany_west]
+    from: 2021
+    to: 2021
+    name: Trận lũ ở miền tây nước Đức
+    source: "Deutscher Wetterdienst, Annual Bulletin on the Climate in WMO Region VI: https://www.dwd.de/EN/ourservices/ravibulletinjahr/bulletin_2021.pdf"
   # Norway
   - id: flood_vesleofsen_1995
     kind: flood

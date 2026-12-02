@@ -85,7 +85,25 @@ func TestPeriodCurrencyIncome(t *testing.T) {
 				fmt.Fprintf(&baseline, "%s %d %.12g %.12g\n", territory.ID, y, row.GDP, row.Gini)
 			}
 		}
-		checkNominalFingerprint(t, baseline.String(), "1e9da2a9dcf94834e093df9220ae55bfad8c0b2c6eee0ae9094b88c116b3bd26")
+		checkNominalFingerprint(t, baseline.String(), "8c734b8ee3810bafaab1c557f42cac03cd8104b92b07af702f63ed7ead26e981")
+	})
+
+	t.Run("GermanRegionalDemography", func(t *testing.T) {
+		east := bundle.World.Territory("germany_east")
+		west := bundle.World.Territory("germany_west")
+		// Destatis' 2024 population is about 84 million. Allow the different WPP
+		// population base while detecting an unscaled or missing regional series.
+		total := east.At(2024).Pop + west.At(2024).Pop
+		if total < 82e6 || total > 86e6 {
+			t.Errorf("combined 2024 German population = %.0f", total)
+		}
+		// The former East recorded a large drop in births in the early 1990s.
+		// The birth allocation must track that independently of the population.
+		birthShare := east.At(1992).Births / (east.At(1992).Births + west.At(1992).Births)
+		populationShare := east.At(1992).Pop / (east.At(1992).Pop + west.At(1992).Pop)
+		if birthShare >= 0.7*populationShare {
+			t.Errorf("1992 eastern births share %.3f should be below its population share %.3f", birthShare, populationShare)
+		}
 	})
 
 	anchors := readIncomeEvidence(t, bundle)
@@ -341,6 +359,7 @@ func writeIncomeBuildSources(t *testing.T, cache string, bundle *content.Bundle)
 	gini.WriteString("geo,time,inequality_index_gini\n")
 	population.WriteString("geo,time,population_total\n")
 	births.WriteString("geo,time,crude_birth_rate_births_per_1000_population\n")
+	west := bundle.World.Territory("germany_west")
 	for _, country := range []struct{ id, iso, geo string }{
 		{"china", "CHN", "chn"}, {"russia", "RUS", "rus"}, {"vietnam_north", "VNM", "vnm"},
 		{"usa", "USA", "usa"}, {"uk", "GBR", "gbr"}, {"india", "IND", "ind"},
@@ -349,12 +368,23 @@ func writeIncomeBuildSources(t *testing.T, cache string, bundle *content.Bundle)
 		{"korea_north", "PRK", "prk"}, {"korea_south", "KOR", "kor"},
 		{"indonesia", "IDN", "idn"},
 		{"norway", "NOR", "nor"},
+		{"germany_east", "DEU", "deu"},
 	} {
 		territory := bundle.World.Territory(country.id)
-		fmt.Fprintf(&population, "%s,1850,%.12g\n", country.geo, territory.At(1850).Pop)
+		sourceRow := func(y int) content.TerritoryYear {
+			row := *territory.At(y)
+			if country.iso == "DEU" {
+				other := west.At(y)
+				row.GDP = (row.GDP*row.Pop + other.GDP*other.Pop) / (row.Pop + other.Pop)
+				row.Pop += other.Pop
+				row.Births += other.Births
+			}
+			return row
+		}
+		fmt.Fprintf(&population, "%s,1850,%.12g\n", country.geo, sourceRow(1850).Pop)
 		fmt.Fprintf(&births, "%s,1850,35\n", country.geo)
 		for y := bundle.World.From; y <= bundle.World.To; y++ {
-			row := territory.At(y)
+			row := sourceRow(y)
 			fmt.Fprintf(&gdp, "%s,%d,%.12g\n", country.geo, y, row.GDP)
 			fmt.Fprintf(&gini, "%s,%d,%.12g\n", country.geo, y, 100*row.Gini)
 			if y >= 1950 {

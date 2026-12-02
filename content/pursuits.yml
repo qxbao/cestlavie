@@ -172,7 +172,7 @@
   locked: Chưa có nghề này ở nơi và thời của bạn
   min_age: 18
   max_age: 72
-  when: year >= 1900 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["uk", "usa", "russia", "china", "france", "japan", "indonesia", "norway"])
+  when: year >= 1900 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["uk", "usa", "russia", "china", "france", "japan", "indonesia", "norway"] || (territory startsWith "germany_" && (year < 1933 || year >= 1945)))
   growth:
     stats: { heat: 3, underworld: 1 }
     skills: { stealth: 2, deception: 1 }
@@ -204,7 +204,7 @@
   locked: Chưa có nghề này ở nơi và thời của bạn
   min_age: 16
   max_age: 95
-  when: year >= 1880 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["china", "india", "russia", "uk", "usa", "france", "japan", "indonesia", "norway"])
+  when: year >= 1880 && (territory startsWith "vietnam" || territory startsWith "korea" || territory startsWith "germany_" || territory in ["china", "india", "russia", "uk", "usa", "france", "japan", "indonesia", "norway"])
   growth:
     stats: { knowledge: 1 }
     skills: { craft: 2, persuasion: 1 }
@@ -220,7 +220,7 @@
   locked: Chưa có phong trào này ở nơi và thời của bạn
   min_age: 17
   max_age: 75
-  when: year >= 1880 && year < 2025 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["china", "russia", "india", "usa", "france", "japan", "indonesia"]) || (year >= 1940 && year <= 1945 && territory == "norway")
+  when: year >= 1880 && year < 2025 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["china", "russia", "india", "usa", "france", "japan", "indonesia"]) || (year >= 1940 && year <= 1945 && territory == "norway") || (territory startsWith "germany_" && year >= 1880 && year < 1945) || (territory == "germany_east" && year >= 1949 && year < 1990)
   growth:
     stats: { heat: 2 }
     skills: { persuasion: 2, scholarship: 1 }
@@ -237,7 +237,7 @@
   locked: Chưa có nghề này ở nơi và thời của bạn
   min_age: 16
   max_age: 85
-  when: year >= 1880 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["india", "uk", "usa", "france", "japan", "indonesia", "norway"])
+  when: year >= 1880 && (territory startsWith "vietnam" || territory startsWith "korea" || territory startsWith "germany_" || territory in ["india", "uk", "usa", "france", "japan", "indonesia", "norway"])
   growth:
     stats: { knowledge: 1 }
     skills: { craft: 2, scholarship: 1 }

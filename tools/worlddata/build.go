@@ -58,6 +58,15 @@ type anchors struct {
 	Faith     map[string]map[int]map[string]float64 `yaml:"faith"`
 	Standing  map[string]map[string]map[int]float64 `yaml:"standing"`
 	Split     map[int]map[string]float64            `yaml:"vietnam_split"`
+	Germany   map[int]germanRegion                  `yaml:"germany_split"`
+}
+
+// germanRegion apportions today's German borders. East GDP is a ratio to the
+// national per-capita series, while population and births are shares of totals.
+type germanRegion struct {
+	Population float64 `yaml:"east_population"`
+	Births     float64 `yaml:"east_births"`
+	GDP        float64 `yaml:"east_gdp_ratio"`
 }
 
 // country identifies a national series in the raw sources.
@@ -69,7 +78,8 @@ var countries = map[string]country{
 	"france": {"FRA", "fra"}, "japan": {"JPN", "jpn"},
 	"indonesia":   {"IDN", "idn"},
 	"korea_north": {"PRK", "prk"}, "korea_south": {"KOR", "kor"},
-	"norway": {"NOR", "nor"},
+	"norway":  {"NOR", "nor"},
+	"germany": {"DEU", "deu"},
 }
 
 // val is one sourced number.
@@ -591,6 +601,22 @@ func territoryRows(id string, nation map[int]*yearData, from, to int, a *anchors
 	standing := standingCurves(a.Standing[id])
 
 	var split func(int) float64
+	german := id == "germany_east" || id == "germany_west"
+	var germanyPopulation, germanyBirths, germanyGDP curve
+	if german {
+		pop, births, gdp := map[int]float64{}, map[int]float64{}, map[int]float64{}
+		for year, row := range a.Germany {
+			if !positive(row.Population) || row.Population >= 1 || !positive(row.Births) || row.Births >= 1 ||
+				!positive(row.GDP) || row.GDP > 1 {
+				return nil, fmt.Errorf("germany_split %d has an invalid population share, birth share or GDP ratio", year)
+			}
+			pop[year], births[year], gdp[year] = row.Population, row.Births, row.GDP
+		}
+		if !positive(pop[from]) || !positive(pop[min(to, anchorHorizon)]) {
+			return nil, fmt.Errorf("germany_split must cover %d–%d", from, min(to, anchorHorizon))
+		}
+		germanyPopulation, germanyBirths, germanyGDP = newCurve(pop), newCurve(births), newCurve(gdp)
+	}
 	if strings.HasPrefix(id, "vietnam_") {
 		part := strings.TrimPrefix(id, "vietnam_")
 		pts := map[int]float64{}
@@ -608,14 +634,29 @@ func territoryRows(id string, nation map[int]*yearData, from, to int, a *anchors
 	out := map[int]*yearData{}
 	for y := from; y <= to; y++ {
 		d := *nation[y]
-		if split != nil {
-			share := split(y)
+		if split != nil || german {
+			var popShare, birthShare float64
+			gdpRatio := 1.0
+			if german {
+				popShare = germanyPopulation.at(y, false)
+				birthShare = germanyBirths.at(y, false)
+				gdpRatio = germanyGDP.at(y, false)
+				if id == "germany_west" {
+					// Preserve national GDP when the two estimates are recombined.
+					gdpRatio = (1 - popShare*gdpRatio) / (1 - popShare)
+					popShare, birthShare = 1-popShare, 1-birthShare
+				}
+			} else {
+				popShare = split(y)
+				birthShare = popShare
+			}
 			// Regional values are the national values scaled or inherited: always estimates.
 			for _, p := range []*val{&d.u5, &d.adult, &d.old, &d.e0, &d.gdp, &d.gini, &d.maleBirthShare} {
 				p.est = true
 			}
-			d.pop = val{d.pop.v * share, d.pop.src, true}
-			d.births = val{d.births.v * share, d.births.src, true}
+			d.pop = val{d.pop.v * popShare, d.pop.src, true}
+			d.births = val{d.births.v * birthShare, d.births.src, true}
+			d.gdp.v *= gdpRatio
 		}
 		d.faith = shr{srcEstimate, true, roundShares(faith(y))}
 		st := map[string]float64{}

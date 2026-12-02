@@ -152,6 +152,12 @@ func westernMarriage(territory string, year int, seed uint64) bool {
 	if territory == "japan" {
 		return year >= 1898
 	}
+	if territory == "germany_east" && year >= 1966 && year < 1990 {
+		return newRand(seed).IntN(4) != 0
+	}
+	if territory == "germany_east" || territory == "germany_west" {
+		return year < 1976 || newRand(seed).IntN(4) != 0
+	}
 	return (territory == "uk" || territory == "usa" || territory == "france") && (year < 1970 || newRand(seed).IntN(4) != 0)
 }
 
