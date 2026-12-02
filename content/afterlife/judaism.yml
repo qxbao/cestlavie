@@ -17,7 +17,7 @@ cosmologies:
     vital: spirit
     # The Afterlife Record (ADR 0022): a high grade opens 3 Gate options, a middle 2, a low 1.
     grades: { high: "soul.mitzvah >= 60 && soul.stain <= 25 || peak >= 4", middle: "soul.mitzvah >= 35 && soul.stain <= 45 || peak >= 2" }
-    second_death_text: Linh hồn bạn mờ dần như ngọn nến cháy tới chân. Cửa tái sinh cuốn bạn đi trước khi kịp đọc xong lời cầu nguyện.
+    second_death_text: Linh hồn bạn mờ dần như ngọn nến đã cháy tới chân. Cửa tái sinh cuốn bạn đi trước khi bạn kịp đọc xong lời cầu nguyện.
     gate_text: Một cánh cửa hé mở, ánh nến lung linh phía bên kia; tiếng ai đó gọi bạn về một kiếp người mới.
     second_death_imprint: shattered
 
@@ -91,7 +91,7 @@ realms:
   - id: gan_eden
     cosmology: judaism
     name: Gan Eden – Vườn Địa Đàng
-    text: Khu vườn yên tĩnh dưới ánh sáng dịu như buổi chiều ngày Sabbath. Các bậc hiền nhân ngồi đọc sách thánh dưới bóng cây; người thân đã khuất chờ bạn bên bàn ăn.
+    text: Khu vườn yên tĩnh dưới ánh sáng dịu dàng như buổi chiều ngày Sabbath. Các bậc hiền nhân ngồi đọc sách thánh dưới bóng cây; người thân đã khuất chờ bạn bên bàn ăn.
     imprint: blessing
     pursuits:
       - { id: "ged_study", name: "Học sách thánh cùng các bậc hiền nhân", default: true, growth: { mitzvah: 1, spirit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
@@ -131,7 +131,7 @@ realms:
     cosmology: judaism
     name: Sheol – Cõi lặng
     imprint: sheol_silence
-    text: Cõi đất xám dưới lòng sâu, nơi những bóng người ngồi lặng lẽ, chẳng vui cũng chẳng buồn. Không ai phán xét ai, chỉ có sự im lặng và những ký ức đang phai dần.
+    text: Cõi đất xám ngắt dưới lòng sâu, nơi những bóng người ngồi lặng lẽ, chẳng vui cũng chẳng buồn. Không ai phán xét ai, chỉ có sự im lặng và những ký ức đang phai dần.
     pursuits:
       - { id: "she_rest", name: "Ngồi yên giữa những bóng người", default: true, growth: { stain: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "she_prayers", name: "Nhớ lại những lời cầu nguyện thuở nhỏ", growth: { mitzvah: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
@@ -178,7 +178,7 @@ judgment:
         text: Bạn sống ngay thẳng, giữ các điều răn và luôn mở cửa cho người nghèo. Các bậc hiền nhân đứng dậy đón bạn vào Vườn Địa Đàng.
       - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 3"
         realm: gehinnom
-        text: Những lỗi bạn gây ra còn hằn trên linh hồn. Bạn bước vào thung lũng mờ khói, nơi lửa rửa sạch vết nhơ trước khi cho bạn đi tiếp.
+        text: Những lỗi lầm bạn gây ra vẫn còn hằn sâu trên linh hồn. Bạn bước vào thung lũng mờ khói, nơi lửa rửa sạch vết nhơ trước khi cho bạn đi tiếp.
       - when: "devotion < 20"
         realm: sheol
         text: Bạn sống xa lời cầu nguyện và các điều răn. Không ai kết tội bạn; bạn chìm xuống cõi lặng, nơi những bóng người ngồi chờ.

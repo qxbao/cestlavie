@@ -478,9 +478,9 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   // Each amount is a figure plus the currency name, inside one <dd>, or a small line.
   const amount = (text: string) => within(moneyPanel).getAllByText((_, el) => ["DD", "SMALL"].includes(el?.tagName ?? "") && (el?.textContent ?? "").startsWith(text));
   expect(amount("60 đồng")).toHaveLength(1);
-  expect(within(moneyPanel).getByText(/· 10 đồng mỗi tháng$/)).toBeTruthy();
+  expect(within(moneyPanel).getByText(/^10 đồng mỗi tháng$/)).toBeTruthy();
   expect(within(moneyPanel).getAllByTitle(/^36 đồng/)).toHaveLength(1);
-  expect(within(moneyPanel).getByTitle("36 đồng · 144 đô la theo giá hiện nay")).toBeTruthy();
+  expect(within(moneyPanel).getByTitle("36 đồng · ≈ 144 USD")).toBeTruthy();
   expect(screen.getAllByText("Miền Bắc · Nông thôn").length).toBeGreaterThan(0);
   const facts = within(screen.getByRole("region", { name: "Dữ kiện địa phương" }));
   expect(facts.getByText("5.000.000")).toBeTruthy();
@@ -492,12 +492,12 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(screen.getByText("Các làng ven sông góp công đắp đê.")).toBeTruthy();
   fireEvent.click(screen.getAllByRole("button", { name: "Chi tiêu và đầu tư" })[0]!);
   const spending = screen.getByRole("dialog", { name: "Chi tiêu và đầu tư" });
-  expect(within(spending).getByText(/^Số tiền tính theo/)).toBeTruthy();
+  expect(within(spending).getByText(/^Năm nay bạn có thu nhập/)).toBeTruthy();
   await expectAccessible(container);
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 200)); });
   expect(screen.queryByText("Vì vận may.")).toBeNull();
   expect(amount("60 đồng")).toHaveLength(1);
-  expect(within(spending).getByText("60 đô la theo giá hiện nay")).toBeTruthy();
+  expect(within(spending).getByText("≈ 60 USD")).toBeTruthy();
   fireEvent.click(within(spending).getByRole("button", { name: /Xe đạp/ }));
   expect(await within(spending).findByText("Bạn mua xe đạp.")).toBeTruthy();
   expect(lifeMap.getByLabelText("1900 · Hạnh phúc 52")).toBeTruthy();
@@ -619,7 +619,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     expect(screen.getAllByText("Tay nghề").length).toBeGreaterThan(0);
     expect(screen.getByRole("region", { name: "Di sản" })).toBeTruthy();
     expect(screen.getByText("Dấu ấn lịch sử")).toBeTruthy();
-    expect(within(judgment).getByText(/^Tôn giáo khi qua đời/)).toBeTruthy();
+    expect(within(judgment).getByText(/^Tôn giáo bạn theo khi qua đời/)).toBeTruthy();
     expect(judgment.textContent).toContain("Cõi giới: Cõi Âm");
     await act(() => clock.advanceTimersByTimeAsync(1_999));
     expect(fake.chosen).toEqual([...beforeAuto, "job:potter"]);
@@ -640,7 +640,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   // The Afterlife runs on the same clock with the Realm's stats and Realm Pursuits; the Pursuit that
   // opens the Rebirth Gate can be picked while the clock runs.
-  expect(screen.getByText(/^Ở Hậu kiếp, thời gian/)).toBeTruthy();
+  expect(screen.getByText(/^Hậu kiếp tính từ năm bạn đặt chân/)).toBeTruthy();
   expect(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" }).textContent).toContain("12 Tiền âm phủ");
   let loseBatchResponse: () => void = () => {};
   fake.cappedBatchResponse = new Promise<void>((resolve) => { loseBatchResponse = resolve; });
@@ -727,5 +727,5 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
       <App api={kalpaApi} initialLifeId="kalpa-life" />
     </QueryClientProvider>,
   );
-  expect(await screen.findByRole("img", { name: "Đại kiếp", description: /ba cõi vừa tàn.*thế giới mới/i })).toBeTruthy();
+  expect(await screen.findByRole("img", { name: "Đại kiếp", description: /ba cõi vừa lụi tàn.*thế giới mới/i })).toBeTruthy();
 }, 60_000 * Number(import.meta.env.CLV_TIMEOUT_SCALE ?? 1)); // two real-clock waits for a year to pass on a slow CI runner

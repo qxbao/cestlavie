@@ -508,7 +508,7 @@
 
 - id: wa_arr_resist
   status: reviewed
-  title: "Bạn chưa muốn lấy chồng"
+  title: "Lời từ chối"
   text: "Gia đình đã nhận tráp lễ của một nhà tử tế, coi như ván đã đóng thuyền. Nhưng bạn còn bao dự định chưa kịp làm, trong khi ngày định cứ đến gần."
   when: 'sex == "female" && age >= 16 && age <= 27 && alive.spouse == 0 && alive.partner == 0 && !facts.married && !facts.refused_match && ((territory == "china" && year < 1950) || (territory startsWith "vietnam" && (year < 1960 || (residence == "rural" && year < 1975))) || (territory == "india" && year < 1990) || (territory in ["korea_north", "korea_south"] && year < 1960) || (territory == "japan" && year < 1945))'
   scene: [hearth]
@@ -556,7 +556,7 @@
 
 - id: wa_arr_elope
   status: reviewed
-  title: "Hai nhà không thuận"
+  title: "Đêm bỏ trốn"
   text: "Bạn đã trót thương một người, nhưng hai họ đều ngăn cản: kẻ chê nghèo, người ngại khác dòng, hoặc đã nhận lời nhà khác. Người ấy khẽ hỏi bạn có dám theo nhau đi trốn không."
   when: 'sex == "female" && facts.dating && alive.partner > 0 && alive.spouse == 0 && age >= 16 && age <= 30 && ((territory == "china" && year < 1955) || (territory startsWith "vietnam" && (year < 1960 || (residence == "rural" && year < 1975))) || (territory == "india" && year < 1990) || (territory in ["korea_north", "korea_south"] && year < 1965) || (territory == "japan" && year < 1950))'
   still: 'alive.partner > 0 && alive.spouse == 0'
@@ -989,7 +989,7 @@
 - id: wa_wid_inlaws_claim
   status: reviewed
   sensitive: true
-  title: "Họ hàng nhà chồng đòi tài sản"
+  title: "Bàn tay họ hàng"
   text: "Chưa nguôi tang, họ hàng nhà chồng đã kéo đến, bảo gia sản phải về tay người nối dõi trong họ chứ đàn bà góa không được giữ. Lời lẽ tuy nhã nhặn, nhưng tay họ đã đặt sẵn lên cánh cửa."
   when: 'sex == "female" && facts.widowed && alive.spouse == 0 && (facts.widow_estate || fact_age.widowed <= 5) && age <= 65 && ((territory == "china" && year < 1950) || (territory startsWith "vietnam" && year < 1960) || (territory == "india" && year < 1980) || (territory in ["korea_north", "korea_south"] && year < 1960) || (territory == "japan" && year < 1948))'
   scene: [desk]
@@ -1176,7 +1176,7 @@
 - id: wa_ban_exam
   status: reviewed
   sensitive: true
-  title: "Cửa khoa cử đóng với bạn"
+  title: "Cửa trường thi đóng kín"
   text: "Khắp vùng đang xôn xao chuyện khoa cử, nhưng lệ nước cấm nữ giới vào trường thi. Ông đồ già biết sức học của bạn hơn hẳn đám nam sinh, chỉ khẽ thở dài chứ không khuyên bạn bỏ cuộc."
   when: 'sex == "female" && !facts.passing_as_man && !facts.ban_broken && age >= 16 && age <= 26 && ((territory == "china" && year < 1905) || (territory == "vietnam_north" && year <= 1915) || (territory in ["vietnam_north_central", "vietnam_south_central"] && year <= 1918))'
   scene: [desk]
@@ -1223,7 +1223,7 @@
 - id: wa_ban_uni
   status: reviewed
   sensitive: true
-  title: "Giảng đường không nhận phụ nữ"
+  title: "Cánh cửa giảng đường"
   text: "Bạn đọc sách nhanh hơn hầu hết đám đàn ông quanh mình, nhưng đại học không nhận nữ sinh; các bác sĩ, luật sư đều cười xòa khi nghe bạn xin dự giảng. Một người bạn khẽ mách từng có người mượn tên nam để lọt vào."
   when: 'sex == "female" && !facts.passing_as_man && !facts.ban_broken && age >= 17 && age <= 32 && ((territory == "uk" && year < 1878) || (territory == "france" && year < 1870) || (territory == "usa" && year < 1875))'
   scene: [desk]
@@ -1275,7 +1275,7 @@
 - id: wa_ban_trade
   status: reviewed
   sensitive: true
-  title: "Phường hội chỉ nhận đàn ông"
+  title: "Cửa phường hội"
   text: "Bạn có tay nghề vững vàng, từ in ấn, chạm khắc đến giữ sổ sách. Nhưng phường hội và các xưởng lớn chỉ tuyển đàn ông; bao kẻ kém tay hơn vẫn được nhận chỉ vì khoác tấm áo nam."
   when: 'sex == "female" && !facts.passing_as_man && !facts.ban_broken && age >= 16 && age <= 40 && year <= 1915'
   scene: [market]
@@ -1316,7 +1316,7 @@
 - id: wa_ban_post
   status: reviewed
   sensitive: true
-  title: "Chức việc chỉ dành cho nam"
+  title: "Ghế chức việc"
   text: "Có một chỗ trống đang tuyển người: thư lại, thủy thủ tàu buôn hay giữ sổ cho hãng lớn. Chức việc ấy chỉ dành cho đàn ông, nhưng bạn biết thừa mình đủ sức kham."
   when: 'sex == "female" && !facts.passing_as_man && !facts.ban_broken && age >= 17 && age <= 40 && year <= 1920'
   scene: [desk]
@@ -1498,7 +1498,7 @@
 - id: wa_ban_suspicion
   status: reviewed
   sensitive: true
-  title: "Có người bắt đầu nghi"
+  title: "Ánh mắt nghi ngờ"
   text: "Có người để ý bạn đủ lâu để nhận ra nét gượng gạo: cách bạn né vài việc nặng, dáng đi, cả những lúc vội lảng tránh khi có người tới gần. Họ chưa nói thẳng, nhưng ánh mắt dò xét đã nói thay tất cả."
   when: 'sex == "female" && facts.passing_as_man && age <= 55'
   still: 'facts.passing_as_man'
@@ -1613,7 +1613,7 @@
 
 - id: wa_ban_resolve
   status: reviewed
-  title: "Đã đến lúc chọn"
+  title: "Ngã rẽ của sự thật"
   text: "Nhiều năm đã trôi qua, bạn không còn là kẻ bỡ ngỡ ngày đầu bước chân vào đây. Mọi người đều tin cậy bạn, nhưng cái tên mượn cứ như sợi dây thòng lọng, buộc bạn phải tự chọn cách khép lại câu chuyện này."
   when: 'sex == "female" && facts.passing_as_man && !facts.ban_exposed'
   still: 'facts.passing_as_man && !facts.ban_exposed'
@@ -1662,7 +1662,7 @@
 
 - id: wa_ban_aged_out
   status: reviewed
-  title: "Bao nhiêu năm đã đủ"
+  title: "Năm tháng đã đủ"
   text: "Bạn đã sống dưới cái tên mượn ròng rã nhiều năm, lâu đến mức chẳng mấy ai nhớ ngày bạn mới đến. Tuổi tác giờ đã giúp bạn tránh được ánh mắt tò mò, nhưng gánh nặng giấu giếm ngày một trĩu vai."
   when: 'sex == "female" && facts.passing_as_man && age >= 55'
   scene: [hearth]
@@ -1829,7 +1829,7 @@
 
 - id: wa_chg_vote_postwar
   status: reviewed
-  title: "Lần đầu phụ nữ đi bầu"
+  title: "Lá phiếu đầu tiên"
   text: "Năm nay lần đầu tiên phụ nữ cả nước được bước vào phòng bỏ phiếu. Sau chiến tranh, ai cũng mong dựng lại một đất nước mới, và lá phiếu của bạn cũng góp một phần trong đó."
   when: 'sex == "female" && ((territory == "france" && year >= 1945 && year <= 1950 && age >= 21) || (territory == "japan" && year >= 1946 && year <= 1950 && age >= 20))'
   scene: [city]

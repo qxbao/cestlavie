@@ -1,3 +1,5 @@
+import { RiskMark } from "./ui/RiskMark";
+import { Icon } from "./ui/icons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AfterlifeSpendOption, AutoSpend, Entry, LifestyleGroup, SpendOption } from "./gen/cestlavie/v1/life_pb";
 import { vi } from "./i18n";
@@ -102,7 +104,7 @@ function Marks({ option }: { option: Option }) {
   if (!risk && !isDark(option)) return null;
   return (
     <span className="flex flex-wrap items-center gap-x-2 text-xs">
-      {risk && <span className="risk-chip !ml-0" data-risk={riskId}>{risk}</span>}
+      {risk && riskId && <RiskMark level={riskId}>{risk}</RiskMark>}
       {isDark(option) && <span className="font-medium text-son">{decisionStrings.dark}</span>}
     </span>
   );
@@ -128,11 +130,12 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
   const affordable = taken || Boolean(locked) || groupAffordable(group);
   const single = group.options.length === 1;
   const hint = taken ? vi.work.searched : locked || ("hint" in first && first.hint ? first.hint : "");
-  const lines = [single ? describe(first) : "", affordable ? "" : `· ${unaffordableLine(group, unit)}`].filter(Boolean).join(" ");
+  // What it does and why it cannot be bought yet, each on its own line (never one line led by a stray dot).
+  const lines = [single ? describe(first) : "", affordable ? "" : unaffordableLine(group, unit)].filter(Boolean);
   const description = (
     <>
       {(single ? hint : group.text) && <span className="block text-xs text-fg-2">{single ? hint : group.text}</span>}
-      {lines && <span className="block text-xs text-fg-2">{lines}</span>}
+      {lines.map((line) => <span key={line} className="block text-xs text-fg-2">{line}</span>)}
     </>
   );
   if (single && isNote(head.option)) {
@@ -167,7 +170,7 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
             <Marks option={option} />
           </span>
           {(price.text || price.free) && (
-            <span className="shrink-0 text-right" title={price.exact || undefined}>
+            <span className="spend-price" title={price.exact || undefined}>
               <span className="block font-semibold tabular-nums">{price.free ? vi.money.free : price.text}</span>
               {price.real && <span className="block text-xs text-fg-2">{price.real}</span>}
             </span>
@@ -258,8 +261,8 @@ function Lifestyle({ groups, autos, busy, onSpend }: {
               </button>
             ))}
           </div>
+          {/* One line for the choice held (the group's long explanation stays out: the pills carry their own tooltips). */}
           <p className="text-xs text-fg-2">{group.options.find((option) => option.selected)?.text}</p>
-          <p className="text-xs text-fg-2">{group.text}</p>
           {group.options.some((option) => option.selected && option.effects.length > 0) && (
             <p className="text-xs text-fg-2">
               {vi.money.lifestyleEffects(effectHint(group.options.find((option) => option.selected)?.effects ?? []),
@@ -292,14 +295,12 @@ function Lifestyle({ groups, autos, busy, onSpend }: {
   );
 }
 
-/** "Giữ tiền ở: Tiền gửi ngân hàng · Tiền hiếu hỉ: Chu đáo": the current settings in one line. */
-function summaryOf(groups: readonly LifestyleGroup[]): string {
-  return groups
-    .flatMap((group) => {
-      const held = group.options.find((option) => option.selected);
-      return held ? [`${group.title}: ${held.title}`] : [];
-    })
-    .join(" · ");
+/** The current lifestyle settings as [setting, choice] pairs ("Giữ tiền ở", "Tiền gửi ngân hàng"). */
+function settingsOf(groups: readonly LifestyleGroup[]): [string, string][] {
+  return groups.flatMap((group) => {
+    const held = group.options.find((option) => option.selected);
+    return held ? [[group.title, held.title] as [string, string]] : [];
+  });
 }
 
 export function SpendDialog({
@@ -326,6 +327,7 @@ export function SpendDialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [asking, setAsking] = useState("");
+  const [editing, setEditing] = useState(false);
   const [placement, setPlacement] = useState<ReadonlyMap<string, { more: boolean; rank: number }>>(new Map());
   // The row just pressed says it is being handled while the purchase is on its way (a few hundred ms on a real network).
   const [sent, setSent] = useState("");
@@ -354,6 +356,8 @@ export function SpendDialog({
       return;
     }
     dialog.showModal();
+    // The sheet takes the focus itself: no ring lights up on its close button when it opens by pointer.
+    dialog.focus();
     return () => dialog.close();
   }, []);
 
@@ -391,6 +395,7 @@ export function SpendDialog({
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-label={vi.money.spend}
       aria-modal="true"
       className="spend-dialog modal-card panel m-auto wrap-anywhere"
@@ -402,16 +407,16 @@ export function SpendDialog({
     >
       <header className="spend-header">
         <p className="decision-kicker font-semibold text-accent">{vi.money.spendKicker}</p>
-        <button type="button" autoFocus onClick={onClose} className="spend-close">{vi.money.close}</button>
+        <button type="button" onClick={onClose} className="btn btn-ghost dialog-close" aria-label={vi.money.close} title={vi.money.close}><Icon name="close" /></button>
       </header>
       <div className="spend-body">
         <h2 className="decision-title spend-title" title={nominalMoney(saved, unit)}>
           {vi.money.savedTitle(compactMoney(saved, unit))}
           {debt > 0 && <span className="text-son"> · {vi.money.savedDebt(compactMoney(debt, unit))}</span>}
         </h2>
-        <p className="mt-2 text-sm text-fg-2">
-          {income === undefined ? vi.money.spendIntroAfterlife : vi.money.spendIntro}
-          {income !== undefined && ` ${vi.money.spendIncome(compactMoney(income, unit))}`}
+        {/* One line under the title: what came in this year (or where Afterlife money comes from). */}
+        <p className="mt-1 text-sm text-fg-2">
+          {income === undefined ? vi.money.spendIntroAfterlife : vi.money.spendIncome(compactMoney(income, unit))}
         </p>
         {error && <div className="mt-3"><Notice>{vi.money.spendError}</Notice></div>}
         {outcome.length > 0 && (
@@ -435,22 +440,34 @@ export function SpendDialog({
               </details>
             )}
             {(ways.length > 0 || hasLifestyle) && (
-              <details className="spend-more mt-3">
-                <summary>
-                  {vi.money.waysOfLiving}
-                  {lifestyle.length > 0 && <span className="ml-2 font-normal">{summaryOf(lifestyle)}</span>}
-                </summary>
-                <div className="mt-2 space-y-4">
-                  {hasLifestyle && <Lifestyle groups={lifestyle} autos={autos} busy={busy} onSpend={onSpend} />}
-                  {ways.length > 0 && rows(ways)}
-                </div>
-              </details>
+              // Lối sống: the current settings as a short ledger; "Điều chỉnh" opens the choices in place.
+              <section aria-label={vi.money.waysOfLiving} className="spend-lifestyle">
+                <header className="spend-lifestyle-head">
+                  <h3 className="spend-section-title">{vi.money.waysOfLiving}</h3>
+                  {hasLifestyle && (
+                    <button type="button" className="btn btn-ghost spend-lifestyle-edit" aria-expanded={editing}
+                      onClick={() => setEditing((on) => !on)}>
+                      {editing ? vi.money.lifestyleDone : vi.money.lifestyleEdit}
+                    </button>
+                  )}
+                </header>
+                {hasLifestyle && !editing && (
+                  <dl className="spend-settings">
+                    {settingsOf(lifestyle).map(([name, value]) => (
+                      <div key={name}><dt>{name}</dt><dd>{value}</dd></div>
+                    ))}
+                  </dl>
+                )}
+                {(editing || !hasLifestyle) && (
+                  <div className="mt-2 space-y-4">
+                    {editing && <Lifestyle groups={lifestyle} autos={autos} busy={busy} onSpend={onSpend} />}
+                    {ways.length > 0 && rows(ways)}
+                  </div>
+                )}
+              </section>
             )}
           </>
         )}
-        <div className="mt-4 flex justify-center">
-          <button type="button" onClick={onClose} className="btn btn-ghost">{vi.money.close}</button>
-        </div>
       </div>
     </dialog>
   );

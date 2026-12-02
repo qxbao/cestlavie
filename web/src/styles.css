@@ -18,6 +18,17 @@
 @import "@fontsource/vt323/vietnamese-400.css";
 @import "@fontsource/vt323/latin-400.css";
 
+/* Tailwind v4's preflight resets buttons to the default cursor; every live control shows the hand again. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled),
+  label:has(> input:not(:disabled)) {
+    cursor: pointer;
+  }
+}
+
 /* Phase 9c design system (docs/ui-design.md). Life skin: giấy điệp paper in Đông Hồ colours;
    Afterlife skin (and a Life's dark theme): sơn mài lacquer with gold leaf. */
 @theme {
@@ -140,14 +151,38 @@
 
 :root:has(.game-shell) {
   color-scheme: light dark;
-  background: var(--skin-surface, var(--color-paper));
+  /* The skin tokens live on .game-shell, not here: the page ground (and so the track of the page's scrollbar) follows
+     the theme and the Afterlife skin by itself, never paper under a dark page. */
+  background: light-dark(var(--color-paper), var(--color-lacquer));
 }
+:root:has(.game-shell[data-skin="afterlife"]), :root:has(.landing) { background: var(--color-lacquer); }
 
 .game-shell {
   background:
     radial-gradient(ellipse at 20% 0%, light-dark(var(--color-paper-sheen), #1c1410) 0%, transparent 60%),
     var(--skin-surface);
   color: var(--skin-fg);
+}
+
+/* Scrollbars (docs/ui-design.md "Scrollbars"): one thin bar everywhere, a rounded thumb in the skin's own ink on a clear
+   track, no arrow buttons; the lacquer screens tint it gold. Chromium and Safari take the ::-webkit-scrollbar rules
+   (a scrollbar-width or scrollbar-color anywhere makes Chromium ignore them and draw its arrows again, so neither is
+   set outside the Firefox block). */
+:root { --scroll-thumb: color-mix(in srgb, light-dark(var(--color-ink-2), var(--color-eggshell-2)) 55%, transparent); }
+.game-shell { --scroll-thumb: color-mix(in srgb, var(--skin-fg) 30%, transparent); }
+:root:has(.landing), :root:has(.game-shell[data-skin="afterlife"]), .landing, .game-shell[data-skin="afterlife"] { --scroll-thumb: rgb(201 162 76 / 0.4); }
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { border-width: 2px; }
+@supports (-moz-appearance: none) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
 }
 
 /* Alegreya draws old-style figures, whose zero reads as an "o" in amounts ("0 Đồng obol"); lining figures

@@ -3,11 +3,11 @@
 
 # State Housing Bank and cooperative building.
 - id: hist_norway_postwar_housebank_budget
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [village, desk]
-  title: "Một phòng để sau"
-  text: "Khoản vay của Ngân hàng Nhà ở đủ dựng căn nhà vừa phải. Bản vẽ bạn mang tới xã lại có gian bên hông dành để làm việc."
+  title: "Gian nhà để sau"
+  text: "Khoản vay của Ngân hàng Nhà ở vừa đủ dựng một căn nhà vừa phải. Bản vẽ bạn mang tới xã lại có thêm gian bên hông dành để làm việc."
   when: 'year >= 1946 && year <= 1953 && age >= 24 && age <= 64 && residence == "rural"'
   weight: 3
   once: true
@@ -16,21 +16,21 @@
       label: "Để gian bên hông xây sau"
       outcomes:
         - weight: 1
-          text: "Bạn bớt được tiền gỗ, chấp nhận kê bàn làm việc sát bếp."
+          text: "Bạn bớt được một khoản tiền gỗ, đành kê bàn làm việc sát bên bếp."
           effects: { money: 0.1 }
     - id: save_first
       label: "Chờ dành đủ tiền"
       outcomes:
         - weight: 1
-          text: "Bạn cất bản vẽ vào ngăn kéo, nhẹ lòng vì vẫn giữ được chỗ làm việc trong căn nhà sau này."
+          text: "Bạn cất bản vẽ vào ngăn kéo, yên tâm vì căn nhà sau này vẫn giữ được chỗ làm việc."
           effects: { happiness: 2 }
 
 - id: hist_norway_postwar_housebank_shared_plans
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [village, desk]
   title: "Bản vẽ chuyền tay"
-  text: "Xã có mấy bản vẽ nhà mẫu của Cục Nhà ở để người vay tiền tham khảo. Một người đóng móng hỏi bạn xem mẫu nào có chỗ cất củi cạnh cửa."
+  text: "Xã có mấy bản vẽ nhà mẫu của Cục Nhà ở để người vay tiền tham khảo. Một người đang đóng móng hỏi bạn xem mẫu nào có chỗ cất củi ngay cạnh cửa."
   when: 'year >= 1947 && year <= 1957 && age >= 19 && age <= 66 && residence == "rural" && occupation in ["carpenter", "civil_office", "mason"]'
   weight: 3
   once: true
@@ -40,7 +40,7 @@
       skills: { craft: 1, scholarship: 1 }
 
 - id: hist_norway_postwar_housing_waitlist
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, envelope]
   title: "Tên trong sổ hội"
@@ -53,21 +53,21 @@
       label: "Đến xem căn ngoại ô"
       outcomes:
         - weight: 1
-          text: "Bạn đi thử từ bến xe đến khu nhà, thấy yên tâm vì đường về còn người qua lại lúc tối."
+          text: "Bạn đi thử một lượt từ bến xe vào khu nhà; đường về lúc tối trời vẫn còn người qua lại nên lòng cũng yên tâm."
           effects: { happiness: 2 }
     - id: stay_waitlisted
       label: "Giữ lượt, chờ căn gần hơn"
       outcomes:
         - weight: 1
-          text: "Người bạn vẫn ghé qua ăn tối nói sẽ cho bạn biết nếu có căn gần khu này bỏ trống."
+          text: "Người bạn vẫn hay ghé qua ăn tối dặn sẽ báo cho bạn ngay nếu có căn nào gần khu này bỏ trống."
           effects: { relations: 2 }
 
 - id: hist_norway_postwar_coop_entry
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, snow]
-  title: "Bậc cửa lúc đóng băng"
-  text: "Trong buổi họp của hợp tác xã nhà ở, một cư dân lớn tuổi kể đã hai lần ngã ở bậc cửa. Mọi người đang bàn dùng quỹ chung để xử lý."
+  title: "Bậc cửa đóng băng"
+  text: "Trong buổi họp hợp tác xã nhà ở, một cụ già kể đã hai lần trượt ngã ngoài bậc cửa. Cả khu đang bàn chuyện trích quỹ chung ra sửa."
   when: 'year >= 1954 && year <= 1975 && age >= 24 && age <= 76 && residence == "urban"'
   weight: 3
   once: true
@@ -76,7 +76,7 @@
       label: "Góp tiền lắp tay vịn"
       outcomes:
         - weight: 1
-          text: "Bạn đóng thêm một khoản nhỏ, tuần sau gặp người ấy bám tay vịn bước xuống sân."
+          text: "Bạn đóng thêm một khoản nhỏ, tuần sau đã thấy cụ già bám tay vịn bước xuống sân."
           effects: { money: -0.1, relations: 2 }
     - id: clear_step
       label: "Nhận lượt dọn bậc cửa"
@@ -86,11 +86,11 @@
           effects: { relations: 3 }
 
 - id: hist_norway_postwar_satellite_child
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, day]
-  title: "Dãy nhà giống nhau"
-  text: "Đến chơi ở khu nhà mới ngoài Oslo, bạn đi nhầm vào một cầu thang. Cửa nào trông cũng giống cửa ban nãy."
+  title: "Những dãy nhà giống nhau"
+  text: "Đến chơi ở khu nhà mới ngoài Oslo, bạn đi nhầm vào một cầu thang lạ. Cửa nào trông cũng giống hệt cửa ban nãy."
   when: 'year >= 1960 && year <= 1975 && age >= 5 && age <= 11 && residence == "urban"'
   weight: 3
   once: true
@@ -100,23 +100,23 @@
       skills: { scholarship: 1 }
 
 - id: hist_norway_postwar_metro_first_ride
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, day]
   title: "Từ hầm ra nắng"
-  text: "Bạn ghé Oslo đi thử tuyến tàu điện mới qua Lambertseter. Cứ tưởng sẽ ngồi dưới đất suốt đường, đến lúc ngẩng lên đã thấy sân phơi và dãy mái đỏ ngoài cửa kính."
+  text: "Bạn ghé Oslo đi thử tuyến tàu điện mới qua Lambertseter. Cứ tưởng sẽ ngồi dưới lòng đất suốt đường, đến lúc ngẩng lên đã thấy sân phơi và dãy mái đỏ hiện ra ngoài cửa kính."
   when: 'year >= 1966 && year <= 1971 && age >= 7 && age <= 78 && residence == "urban"'
   weight: 2
   once: true
   outcomes:
     - weight: 1
-      text: "Bạn đi thêm một trạm mới xuống, chỉ để xem đường ray còn chạy qua những đâu."
+      text: "Bạn ngồi thêm một trạm nữa mới xuống, chỉ để xem đường ray còn chạy qua những đâu."
       effects: { happiness: 1 }
       skills: { scholarship: 1 }
 
 # School reform, student loans, and preschool provision.
 - id: hist_norway_postwar_village_school_unified
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [village, desk]
   title: "Hai thời khóa biểu"
@@ -130,11 +130,11 @@
       skills: { scholarship: 2 }
 
 - id: hist_norway_postwar_school_bus
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [village, snow]
   title: "Đợi xe ngoài dốc"
-  text: "Lớp trên học ở trường chung của mấy làng. Xe đón sớm đến nỗi sáng đầu tiên bạn đứng đợi mà chưa thấy rõ mặt đường."
+  text: "Lên lớp trên phải sang học trường chung của mấy làng. Chuyến xe đón sớm đến nỗi sáng đầu tiên đứng đợi, bạn còn chưa nhìn rõ mặt đường dưới chân."
   when: 'year >= 1963 && year <= 1975 && age >= 12 && age <= 16 && in_school && residence == "rural"'
   weight: 3
   once: true
@@ -144,11 +144,11 @@
       effects: { relations: 2 }
 
 - id: hist_norway_postwar_school_levels
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, desk]
   title: "Ba mức bài toán"
-  text: "Trường thử chia môn toán thành ba mức. Bạn làm xong bài quen rất nhanh, nhưng cuốn đề của nhóm khó đầy những dấu chưa từng gặp."
+  text: "Trường thử chia môn toán thành ba mức. Bạn làm xong bài quen rất nhanh, nhưng cuốn đề của nhóm khó thì đầy những dấu chưa từng gặp."
   when: 'year >= 1962 && year <= 1970 && age >= 13 && age <= 15 && in_school'
   weight: 3
   once: true
@@ -157,7 +157,7 @@
       label: "Xin làm thử đề khó"
       outcomes:
         - weight: 1
-          text: "Tối đó bạn làm được một câu, mất cả trang để gạch những chỗ tính nhầm."
+          text: "Tối đó bạn giải được một câu, mất cả trang giấy để gạch những chỗ tính nhầm."
           skills: { scholarship: 3 }
     - id: stay_group
       label: "Học tiếp cùng nhóm cũ"
@@ -168,7 +168,7 @@
           skills: { scholarship: 1 }
 
 - id: hist_norway_postwar_nine_years_work
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, desk]
   title: "Thêm hai năm đến trường"
@@ -191,11 +191,11 @@
           skills: { craft: 3 }
 
 - id: hist_norway_postwar_student_fund
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, envelope]
   title: "Đơn vay tiền học"
-  text: "Quỹ cho vay học tập đã nhận đơn cho năm học tới. Bạn cộng tiền phòng trọ với tiền sách rồi mới biết khó lòng theo học xa nhà bằng tiền dành dụm."
+  text: "Quỹ cho vay học tập bắt đầu nhận đơn cho năm học mới. Cộng tiền phòng trọ với tiền sách vở xong, bạn mới thấy khó lòng học xa nhà nếu chỉ trông vào tiền dành dụm."
   when: 'year >= 1947 && year <= 1959 && age >= 18 && age <= 27 && in_school'
   weight: 3
   once: true
@@ -204,7 +204,7 @@
       label: "Hỏi thủ tục xin vay"
       outcomes:
         - weight: 1
-          text: "Bạn về với danh sách giấy tờ cần nộp, lần đầu tính được năm học sẽ tốn bao nhiêu."
+          text: "Bạn cầm về danh sách giấy tờ cần nộp, lần đầu tính được cả năm học sẽ tốn bao nhiêu."
           skills: { scholarship: 2 }
     - id: shared_lodging
       label: "Tìm người ở ghép"
@@ -214,11 +214,11 @@
           effects: { relations: 2, money: 0.1 }
 
 - id: hist_norway_postwar_teacher_training
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, desk]
   title: "Một giờ dạy thử"
-  text: "Sau đợt đổi quy định đào tạo giáo viên năm 1973, trường sư phạm mời bạn góp ý về một giờ dạy thử. Người tập giảng đọc hết cả trang mà ít ngẩng đầu lên."
+  text: "Sau đợt đổi quy định đào tạo giáo viên năm 1973, trường sư phạm mời bạn góp ý về một giờ dạy thử. Người tập giảng đọc hết cả trang mà chẳng mấy khi ngẩng đầu lên."
   when: 'year >= 1973 && year <= 1975 && age >= 24 && age <= 63 && occupation == "school_teacher"'
   weight: 3
   once: true
@@ -229,7 +229,7 @@
       effects: { relations: 1 }
 
 - id: hist_norway_postwar_kindergarten_hooks
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, day]
   title: "Móc áo ngang tầm tay"
@@ -243,11 +243,11 @@
       effects: { happiness: 1, relations: 1 }
 
 - id: hist_norway_postwar_kindergarten_hours
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, desk]
   title: "Tan ca, tan buổi"
-  text: "Tin về luật nhà trẻ mới làm cả xóm bàn chuyện gửi trẻ. Chỗ gần nhà bạn chỉ trông nửa ngày, còn ca làm kéo dài tới chiều."
+  text: "Nghe tin sắp có luật nhà trẻ mới, cả xóm rôm rả chuyện gửi con. Điểm gần nhà bạn chỉ giữ trẻ nửa buổi, trong khi ca làm thì kéo dài tới tận chiều."
   when: 'year == 1975 && age >= 21 && age <= 50 && home.children_here > 0 && kin.eldest >= 2 && kin.eldest <= 6 && occupation != "" && residence == "urban"'
   weight: 3
   once: true
@@ -268,21 +268,21 @@
 
 # The reach of broadcast and library services.
 - id: hist_norway_postwar_sami_radio
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [nordic_harbor, hearth]
   title: "Mười lăm phút tiếng Sámi"
-  text: "Ở quán gần bến Tromsø, người coi quán vặn đài lên khi nghe báo đến giờ phát tiếng Bắc Sámi. Một người đi ngang dừng hẳn lại ngoài cửa."
+  text: "Ở quán nhỏ gần bến Tromsø, chủ quán vặn lớn chiếc đài khi sắp tới giờ phát sóng tiếng Bắc Sámi. Một người khách đi ngang bỗng dừng hẳn bước chân ngoài cửa."
   when: 'year >= 1946 && year <= 1958 && age >= 8 && age <= 80'
   weight: 2
   once: true
   outcomes:
     - weight: 1
-      text: "Bạn giữ cửa cho người ấy vào nghe, đến lúc người dẫn chào hết buổi thì quanh đài đã có thêm mấy chiếc ghế."
+      text: "Bạn mở cửa giữ giúp cho người ấy vào nghe, đến lúc người dẫn chào hết buổi thì quanh đài đã có thêm mấy chiếc ghế."
       effects: { relations: 2 }
 
 - id: hist_norway_postwar_sami_class
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [village, desk]
   title: "Tên ấy có dấu"
@@ -292,15 +292,15 @@
   once: true
   outcomes:
     - weight: 1
-      text: "Bạn chép lại cách viết họ chỉ, lần sau thấy tên ấy trên bản đồ thì nhận ra ngay."
+      text: "Bạn chép lại cách viết mà họ chỉ, lần sau thấy tên ấy trên bản đồ thì nhận ra ngay."
       skills: { scholarship: 2 }
 
 - id: hist_norway_postwar_nrk_opening
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, day]
   title: "Vua trong ô kính"
-  text: "Chủ tiệm ở phố xoay máy ra cửa để người đi ngang xem Vua Olav khai mạc chương trình phát sóng của đài NRK. Đứng ngoài cùng, bạn chỉ thấy gáy những người đến trước."
+  text: "Chủ tiệm ngoài phố xoay chiếc máy thu hình ra cửa cho người đi đường xem Vua Olav khai mạc đài NRK. Đứng tuốt ngoài rìa, bạn chỉ thấy toàn gáy của người đứng trước."
   when: 'year == 1960 && age >= 7 && age <= 78 && residence == "urban"'
   weight: 3
   once: true
@@ -310,7 +310,7 @@
       effects: { happiness: 2 }
 
 - id: hist_norway_postwar_tv_child_story
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [hearth, night]
   title: "Đến giờ tàu Mathilde"
@@ -324,11 +324,11 @@
       effects: { happiness: 2 }
 
 - id: hist_norway_postwar_tv_colours
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, day]
   title: "Chiếc áo xanh đậm"
-  text: "Đài NRK chuyển sang phát màu thường xuyên. Qua kính tiệm, bạn nhìn thấy chiếc áo xanh đậm của người dẫn chương trình mà máy đen trắng vẫn hiện thành màu xám."
+  text: "Đài NRK bắt đầu phát hình màu thường xuyên. Qua ô kính cửa tiệm, bạn thấy chiếc áo xanh đậm của người dẫn chương trình—thứ màu trên máy đen trắng xưa nay chỉ hiện lên một màu xám."
   when: 'year == 1975 && age >= 7 && age <= 82 && residence == "urban"'
   weight: 2
   once: true
@@ -338,11 +338,11 @@
       effects: { happiness: 1 }
 
 - id: hist_norway_postwar_bookboat_child
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [nordic_harbor, desk]
   title: "Cuốn sách lên bờ"
-  text: "Tàu thư viện Epos ghé một làng ven vịnh ở miền tây Na Uy. Trên tàu có cuốn truyện bạn muốn đọc mãi, nhưng đứa đi cùng chưa chọn được gì."
+  text: "Tàu thư viện Epos ghé một làng ven vịnh ở miền tây Na Uy. Trên tàu có cuốn truyện bạn muốn đọc mãi, nhưng đứa đi cùng thì chưa chọn được gì."
   when: 'year >= 1963 && year <= 1975 && age >= 7 && age <= 14 && residence == "rural"'
   weight: 3
   once: true
@@ -362,7 +362,7 @@
           skills: { scholarship: 2 }
 
 - id: hist_norway_postwar_bookboat_large_type
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [nordic_harbor, desk]
   title: "Chữ trong bóng cửa tàu"
@@ -372,13 +372,13 @@
   once: true
   outcomes:
     - weight: 1
-      text: "Bạn ngồi cạnh cửa lật vài cuốn, mang về một tập truyện có chữ đủ thưa để đọc bên lò sưởi."
+      text: "Bạn ngồi cạnh cửa lật xem vài cuốn, mang về một tập truyện có chữ đủ thưa để đọc bên lò sưởi."
       effects: { happiness: 2 }
       skills: { scholarship: 1 }
 
 # Working hours, leisure, and changes in everyday transport.
 - id: hist_norway_postwar_rationed_auto
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [village, desk]
   title: "Đơn xin mua ô tô"
@@ -401,7 +401,7 @@
           effects: { relations: 2, money: 0.1 }
 
 - id: hist_norway_postwar_unrationed_auto
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, day]
   title: "Tờ giấy dán kính xe"
@@ -415,7 +415,7 @@
       skills: { scholarship: 2 }
 
 - id: hist_norway_postwar_weekend_fuel_ban
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, snow]
   title: "Cuối tuần đường vắng"
@@ -434,11 +434,11 @@
       label: "Dời hẹn sang ngày thường"
       outcomes:
         - weight: 1
-          text: "Bạn nhờ chuyển lời, để dành buổi nghỉ cho một giấc ngủ dài."
+          text: "Bạn nhờ chuyển lời, để dành cả buổi nghỉ cho một giấc ngủ thật dài."
           effects: { health: 2 }
 
 - id: hist_norway_postwar_fourth_holiday_week
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, desk]
   title: "Tuần nghỉ thứ tư"
@@ -461,7 +461,7 @@
           effects: { relations: 3 }
 
 - id: hist_norway_postwar_shorter_week_roster
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, ledger]
   title: "Sửa bảng giờ công"
@@ -474,7 +474,7 @@
       label: "Xin về sớm hơn mỗi ngày"
       outcomes:
         - weight: 1
-          text: "Nhóm làm cùng ủng hộ vì về sớm thì còn kịp chuyến xe cuối qua cầu."
+          text: "Cả tổ ủng hộ ngay, vì về sớm thì còn kịp chuyến xe cuối qua cầu."
           effects: { relations: 2 }
     - id: shorter_saturday
       label: "Xin rút ngắn buổi thứ Bảy"
@@ -485,7 +485,7 @@
           skills: { scholarship: 1 }
 
 - id: hist_norway_postwar_alternate_saturdays
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, ledger]
   title: "Thứ Bảy xen kẽ"
@@ -500,7 +500,7 @@
 
 # Welfare changes, public health, and municipal mergers.
 - id: hist_norway_postwar_second_child_allowance
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [hearth, envelope]
   title: "Tiền cho đứa thứ hai"
@@ -513,7 +513,7 @@
       label: "Mua ủng trước mùa lạnh"
       outcomes:
         - weight: 1
-          text: "Đôi ủng mới vừa chân, đứa nhỏ mang cả vào nhà đi thử."
+          text: "Đôi ủng mới vừa khít chân, đứa nhỏ mang cả vào nhà đi thử."
           effects: { happiness: 2, relations: 1 }
     - id: set_aside
       label: "Cất tiền cho lúc cần"
@@ -523,11 +523,11 @@
           effects: { money: 0.15 }
 
 - id: hist_norway_postwar_first_child_allowance
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [hearth, envelope]
   title: "Lần đầu được tính"
-  text: "Năm nay nhà có một con cũng được trợ cấp nuôi trẻ. Tờ báo lĩnh tiền đến nhà bạn lần đầu."
+  text: "Từ năm nay, nhà có một con cũng được nhận trợ cấp nuôi trẻ. Giấy báo lĩnh tiền lần đầu gửi tới nhà bạn."
   when: 'year == 1970 && age >= 19 && age <= 55 && home.children_here == 1 && alive.child == 1 && kin.eldest >= 0 && kin.eldest < 16 && home.partner == "spouse"'
   weight: 3
   once: true
@@ -537,7 +537,7 @@
       effects: { money: 0.15 }
 
 - id: hist_norway_postwar_pension_age
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, envelope]
   title: "Ba năm tính lại"
@@ -550,7 +550,7 @@
       label: "Hỏi cách giảm giờ làm"
       outcomes:
         - weight: 1
-          text: "Người phụ trách đưa bạn bảng tính theo số giờ. Bạn về nhà nhẹ lòng vì đã biết phải cân nhắc những khoản nào."
+          text: "Người phụ trách đưa cho bạn bảng tính theo số giờ. Về đến nhà, bạn thở phào vì đã nắm rõ những khoản cần tính."
           effects: { happiness: 2 }
           skills: { scholarship: 1 }
     - id: keep_hours
@@ -562,11 +562,11 @@
           skills: { craft: 1 }
 
 - id: hist_norway_postwar_polio_school_visit
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, desk]
   title: "Kéo tay áo lên"
-  text: "Đội y tế tới trường trong đợt tiêm phòng bại liệt đầu tiên. Cả hàng đang nói râm ran, đến lúc người y tá mở cửa thì ai cũng im."
+  text: "Đội y tế tới trường trong đợt tiêm phòng bại liệt đầu tiên. Cả hàng đang nói chuyện râm ran, đến lúc người y tá mở cửa thì ai nấy đều im bặt."
   when: 'year >= 1956 && year <= 1959 && age >= 7 && age <= 14 && in_school'
   weight: 3
   once: true
@@ -576,22 +576,22 @@
       effects: { health: 1 }
 
 - id: hist_norway_postwar_child_health_clinic
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [western_street, desk]
   title: "Chấm mực trên đường cân"
-  text: "Hôm đưa con đến cân ở trạm y tế của hội phụ nữ, bạn mang cả hai quyển sổ. Hai nơi ghi cân nặng riêng, đường theo dõi bị đứt giữa chừng."
+  text: "Hôm đưa con đến cân ở trạm y tế của hội phụ nữ, bạn mang theo cả hai quyển sổ. Hai nơi ghi cân nặng riêng, khiến đường theo dõi bị đứt giữa chừng."
   when: 'year >= 1954 && year <= 1975 && age >= 19 && age <= 52 && home.children_here == 1 && alive.child == 1 && kin.eldest >= 0 && kin.eldest <= 3'
   weight: 3
   once: true
   outcomes:
     - weight: 1
-      text: "Y tá nối hai đoạn cân nặng, chỉ cho bạn cách tìm lần ghi gần nhất trong sổ."
+      text: "Y tá nối hai đoạn cân nặng lại với nhau, rồi chỉ cho bạn cách tìm lần ghi gần nhất trong sổ."
       skills: { scholarship: 1 }
       effects: { happiness: 1 }
 
 - id: hist_norway_postwar_merger_seal
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [village, ledger]
   title: "Dấu tròn mới ở xã"
@@ -606,7 +606,7 @@
       effects: { renown: 1 }
 
 - id: hist_norway_postwar_merger_ride
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [village, rain]
   title: "Trụ sở bên kia đèo"
@@ -625,15 +625,15 @@
       label: "Dán địa chỉ ở cửa cũ"
       outcomes:
         - weight: 1
-          text: "Bạn viết tên trụ sở mới bằng chữ thật to, người trong xóm đến sau đã biết đường hỏi."
+          text: "Bạn viết tên trụ sở mới bằng nét chữ thật to, người trong xóm đến sau đã biết đường mà hỏi."
           effects: { renown: 1, relations: 1 }
 
 - id: hist_norway_postwar_holiday_home
-  status: checked
+  status: reviewed
   brief: norway/1945-1975
   scene: [village, day]
   title: "Ba tuần hè"
-  text: "Luật nghỉ phép năm 1947 cho người làm công ba tuần nghỉ. Ở nhà bạn, người lớn đánh dấu một quãng liền nhau trên lịch để tính chuyện đi thăm họ hàng."
+  text: "Luật nghỉ phép năm 1947 cho người làm công được nghỉ ba tuần mỗi năm. Ở nhà, người lớn khoanh liền một quãng dài trên lịch để tính chuyện về thăm họ hàng."
   when: 'year >= 1947 && year <= 1954 && age >= 8 && age <= 16 && home.parents > 0'
   weight: 2
   once: true

@@ -8,7 +8,7 @@
 
 - id: love_meet_friends
   status: reviewed
-  title: "Người quen của bạn bè"
+  title: "Ánh mắt giữa đám đông"
   text: "Một người bạn rủ bạn đi chơi cùng nhóm. Giữa đám đông có một người cứ nhìn về phía bạn và bắt chuyện rất tự nhiên."
   when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && (pursuit not in [\"gang\", \"corrupt\", \"con\"])"
   still: 'alive.partner == 0 && alive.spouse == 0' # a meeting planned by a spend row comes only to a Life still single
@@ -76,7 +76,7 @@
 
 - id: love_meet_circle
   status: reviewed
-  title: "Quen rộng, gặp nhiều"
+  title: "Mối duyên tình cờ"
   text: "Bạn quen biết khắp nơi, đi đâu cũng có người chào. Hôm nay có người được giới thiệu cho bạn, và cả hai nói chuyện hợp đến lạ."
   when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && ((relations >= 45) && pursuit not in [\"gang\", \"corrupt\", \"con\"])"
   scene: [hearth]
@@ -210,7 +210,7 @@
 
 - id: love_meet_study
   status: reviewed
-  title: "Bạn cùng đèn sách"
+  title: "Dưới ánh đèn sách"
   text: "Bạn học cùng một người, hay mượn sách của nhau và ngồi bàn luận đến tận khuya. Dạo này bạn nhận ra mình mong gặp người ấy hơn cả mong giờ học."
   when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
   pursuits: [study, civil]
@@ -278,9 +278,9 @@
 
 - id: love_meet_market
   status: reviewed
-  title: "Khách quen ở quầy"
+  title: "Vị khách quen"
   text: "Một người ghé quầy bạn đều đặn mỗi tuần, lúc nào cũng mua ít mà nán lại lâu. Hôm nay người ấy hỏi thẳng bạn có rảnh buổi chiều không."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && !(businesses[\"software\"] || businesses[\"online_marketplace\"])" # a counter to stand at: not a software or online firm's owner (2026-12-02 playtest)
   pursuits: [trade]
   scene: [market]
   weight: 39.6
@@ -346,7 +346,7 @@
 
 - id: love_meet_matched
   status: reviewed
-  title: "Họ hàng giới thiệu"
+  title: "Lời mai mối"
   text: "Một người thân trong họ nhắc đến một người đáng gặp và nằng nặc rủ bạn qua chơi. Bạn bị kéo đi, nửa ngại nửa tò mò."
   when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
   pursuits: [family]
@@ -400,7 +400,7 @@
 
 - id: love_meet_gang
   status: reviewed
-  title: "Người ngoài vòng"
+  title: "Người ngoài cuộc"
   text: "Giữa những chuyến đi đêm, bạn gặp một người chẳng hỏi chuyện làm ăn của bạn. Cuộc trò chuyện ngắn ngủi ấy lại kéo dài hơn bạn tưởng."
   when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
   pursuits: [gang, corrupt, con]
@@ -741,7 +741,7 @@
 
 - id: love_meet_second_chance
   status: reviewed
-  title: "Một khởi đầu khác"
+  title: "Khởi đầu mới"
   text: "Sau bao nhiêu chuyện, bạn tưởng mình đã quen sống một mình. Nhưng một người mới xuất hiện, kiên nhẫn và dịu dàng, khiến bạn bắt đầu nghĩ khác."
   when: "age >= 25 && age <= 55 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (facts.widowed || facts.divorced)"
   scene: [hearth]
@@ -887,7 +887,7 @@
 - id: love_arranged_family
   status: reviewed
   title: "Gia đình đã chọn"
-  text: "Cha mẹ gọi bạn ngồi xuống và nói rằng họ đã tìm được người phù hợp, nhà tử tế, chuyện hai bên đã bàn gần xong. Họ chỉ còn chờ bạn gật đầu."
+  text: "{Parents} gọi bạn ngồi xuống và nói đã tìm được người phù hợp, nhà tử tế, chuyện hai bên đã bàn gần xong. Giờ chỉ còn chờ bạn gật đầu."
   when: "age >= 16 && age <= 32 && (alive.mother > 0 || alive.father > 0) && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && (((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || territory == \"india\") "
   scene: [hearth]
   weight: 12
@@ -940,7 +940,7 @@
 
 - id: love_arranged_again
   status: reviewed
-  title: "Hết thời gian chờ"
+  title: "Lời hẹn đã tới"
   text: "Thời gian bạn xin đã hết. Gia đình hỏi lại, lần này giọng nghiêm hơn, và chuyện đã không thể kéo dài thêm nữa."
   when: "age >= 16 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && facts.matchmade && !facts.refused_match"
   scene: [hearth]
@@ -1253,7 +1253,7 @@
 
 - id: love_child_again
   status: reviewed
-  title: "Có con? Hỏi lại"
+  title: "Lại chuyện con cái"
   text: "Câu hỏi về con cái lại đến. Thời gian đã qua, và hai người đã khác ít nhiều."
   when: "alive.spouse > 0 && alive.child == 0 && !facts.childfree && age <= 45"
   scene: [hearth]
@@ -1335,7 +1335,7 @@
 
 - id: love_child_more_again
   status: reviewed
-  title: "Có thêm con? Hỏi lại"
+  title: "Thêm một tiếng cười?"
   text: "Vài năm đã qua kể từ lần hai người bàn chuyện con cái. Câu hỏi quay lại."
   when: "alive.spouse > 0 && alive.child >= 1 && alive.child <= 4 && !facts.childfree && !facts.family_complete && age <= 44"
   scene: [hearth]
@@ -1374,7 +1374,7 @@
 
 - id: love_quarrel
   status: reviewed
-  title: "Một trận cãi vã"
+  title: "Sóng gió trong nhà"
   text: "Chuyện bắt đầu từ một việc rất nhỏ trong nhà, rồi cuốn theo cả những điều cũ chưa nói hết. Tiếng hai người lớn dần."
   when: "alive.spouse > 0 && age >= 18"
   scene: [hearth]
@@ -1452,7 +1452,7 @@
 
 - id: love_work_vs_home
   status: reviewed
-  title: "Việc nhà và việc đời"
+  title: "Việc nhà, việc đời"
   text: "Cuối năm việc nhiều như nước. Người ấy bảo bạn về sớm ăn cơm một bữa, còn người ở chỗ làm lại bảo bạn ở thêm."
   when: "alive.spouse > 0 && occupation != \"\" && age >= 20"
   scene: [hearth]
@@ -1550,7 +1550,7 @@
 
 - id: love_make_time
   status: reviewed
-  title: "Dành thời gian cho nhau"
+  title: "Khoảng riêng cho hai người"
   text: "Nhiều tháng rồi, hai người chỉ nói với nhau về việc nhà và hạn đóng tiền. Bạn nhận ra đã lâu không có buổi nào chỉ dành cho nhau."
   when: "alive.spouse > 0 && bond < 75 && age >= 20"
   scene: [hearth]
@@ -1580,7 +1580,7 @@
 
 - id: love_sick_spouse
   status: reviewed
-  title: "Người ấy ốm"
+  title: "Bên giường bệnh"
   text: "Người bạn đời đổ bệnh, ban đầu chỉ là mệt, rồi nằm hẳn mấy ngày. Căn nhà bỗng vắng hẳn tiếng nói quen thuộc."
   when: "alive.spouse > 0 && age >= 25"
   scene: [hearth]
@@ -1610,7 +1610,7 @@
 
 - id: love_affair
   status: reviewed
-  title: "Một người khác"
+  title: "Bóng hình thứ ba"
   text: "Một người khác bắt đầu quanh quẩn trong đầu bạn, không hẳn vì hơn người cũ, chỉ vì mới mẻ. Bạn hiểu đây là ngã rẽ nhỏ nhưng khó quay lại."
   when: "alive.spouse > 0 && bond < 55 && age >= 22 && age <= 55"
   scene: [hearth]
@@ -1759,7 +1759,7 @@
 
 - id: love_spouse_leaves
   status: reviewed
-  title: "Người ấy muốn đường ai nấy đi"
+  title: "Đường ai nấy đi"
   text: "Người bạn đời ngồi đối diện bạn và nói thật bình thản rằng mình muốn ly hôn. Hình như người ấy đã nghĩ chuyện này từ rất lâu."
   when: "alive.spouse > 0 && bond < 25 && age >= 20 && age <= 70 && ((territory == \"uk\" && year >= 1858) || territory == \"usa\" || (territory == \"russia\" && year >= 1918) || (territory == \"china\" && year >= 1931) || (territory == \"india\" && year >= 1955) || (territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year >= 1950))"
   scene: [hearth]

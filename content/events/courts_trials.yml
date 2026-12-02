@@ -30,7 +30,7 @@
 
 - id: trial_charge_fraud
   status: reviewed
-  title: "Đơn kiện tội lừa đảo"
+  title: "Lá đơn tố cáo"
   text: "Có người đứng đơn tố bạn lừa gạt. Sổ sách bị lật ra đối chiếu từng trang, rồi giấy gọi đưa thẳng về tận nhà."
   when: '!in_prison && !in_service && facts.case == "" && age >= 20 && heat >= 30 && skills.deception >= 10'
   scene: [desk]
@@ -39,7 +39,7 @@
   outcomes:
     - weight: 6
       bad: true
-      text: "Bạn cầm tờ giấy gọi trên tay, biết mình sắp phải hầu tòa. Mấy đêm liền, bạn trằn trọc không chợp mắt nổi."
+      text: "Bạn cầm tờ giấy gọi trên tay, biết mình sắp phải hầu tòa. Mấy đêm liền, bạn trằn trọc không sao chợp mắt nổi."
       effects: { heat: 8, happiness: -4, relations: -1, money: -0.05 }
       facts: { set_values: { case: charged } }
       plan: { event: trial_defence, in_years: 1 }
@@ -74,7 +74,7 @@
 
 - id: trial_charge_corruption
   status: reviewed
-  title: "Cuộc kiểm tra bất ngờ"
+  title: "Sổ sách mập mờ"
   text: "Đoàn kiểm tra bất ngờ lật lại sổ sách trong sở. Những khoản chi mập mờ dẫn thẳng tới chữ ký của bạn."
   when: '!in_prison && !in_service && facts.case == "" && age >= 25 && office.rank >= 2 && heat >= 15'
   scene: [desk, ledger]
@@ -130,7 +130,7 @@
       facts: { set_values: { case: charged } }
       plan: { event: trial_defence, in_years: 1 }
     - weight: 2
-      text: "Bạn nộp đủ khoản thiếu và tiền phạt, hồ sơ được đóng lại. Món tiền đau thật, nhưng tên bạn không phải ra trước tòa."
+      text: "Bạn nộp đủ khoản thiếu lẫn tiền phạt, hồ sơ được đóng lại. Món tiền xót thật, nhưng tên bạn không phải ra trước tòa."
       effects: { heat: -3, happiness: 1, money: -0.3 }
       odds:
         - { when: "knowledge >= 55", mult: 1.4, why: "bạn hiểu luật thuế đủ để thương lượng" }
@@ -185,7 +185,7 @@
 
 - id: trial_charge_campaign
   status: reviewed
-  title: "Cuộc phê bình hóa bản buộc tội"
+  title: "Án từ lời phê bình"
   text: "Giữa đợt vận động chính trị, đơn vị lôi xuất thân và mấy lời nói cũ của bạn ra phê bình. Chẳng mấy chốc, chuyện phê bình biến thành bản buộc tội."
   when: '!in_prison && !in_service && facts.case == "" && age >= 16 && year >= 1950 && year <= 1976 && polity == "prc" && (knowledge >= 45 || wealth >= 55)'
   scene: [day]
@@ -229,7 +229,7 @@
 
 - id: trial_charge_colonial
   status: reviewed
-  title: "Vụ biến loạn không liên can"
+  title: "Nỗi oan biến loạn"
   text: "Nhà chức trách nghi bạn dính líu tới một vụ gây rối trong vùng. Giấy đòi ra tòa gửi thẳng tới nhà, dù bạn chẳng hề dự phần."
   when: '!in_prison && !in_service && facts.case == "" && age >= 18 && polity in ["french_tonkin", "french_annam", "french_cochinchina", "british_raj", "japanese_korea"]'
   scene: [day]
@@ -254,7 +254,7 @@
 
 - id: trial_defence
   status: reviewed
-  title: "Chuẩn bị ra tòa"
+  title: "Trước giờ ra tòa"
   text: "Ngày xử đã ấn định. Bạn chỉ còn ít thời gian để tính đường đối mặt với phiên tòa."
   when: '!in_prison && facts.case == "charged" && !facts.falsely_accused'
   still: 'facts.case == "charged"'
@@ -293,7 +293,7 @@
             - { when: "knowledge >= 50", mult: 1.5, why: "bạn rành rẽ chữ nghĩa, luật lệ" }
         - weight: 2
           bad: true
-          text: "Bạn chẳng biết gỡ từ đâu, tới ngày ra tòa vẫn chưa sắp xếp nổi đầu đuôi. Lời khai cứ rối tung vào nhau."
+          text: "Bạn chẳng biết gỡ từ đâu, tới ngày ra tòa vẫn chưa sắp xếp nổi đầu đuôi. Lời khai của bạn cứ rối tung vào nhau."
           effects: { happiness: -3 }
           facts: { set_values: { case: on_trial } }
           plan: { event: trial_verdict, in_years: 1 }

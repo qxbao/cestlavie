@@ -12,8 +12,8 @@
 - id: fp2_class_label_school_form
   status: reviewed
   sensitive: true
-  title: "Mục thành phần gia đình"
-  text: "Mùa nhập học, trường phát tờ khai cho con bạn. Ô ghi thành phần gia đình vẫn còn đó, dấu tích từ những năm cải cách."
+  title: "Ô thành phần gia đình"
+  text: "Mùa nhập học, trường phát tờ khai cho con bạn. Ô ghi thành phần gia đình vẫn nằm đó, dấu tích còn sót lại từ những năm cải cách."
   when: 'territory startsWith "vietnam" && facts.class_label && year >= 1957 && year <= 1990 && age >= 24 && age <= 55 && alive.child > 0 && home.children_here > 0'
   scene: [desk, day]
   weight: 6
@@ -27,7 +27,7 @@
           effects: { happiness: 1 }
         - weight: 1
           bad: true
-          text: "Người thu hồ sơ ngừng bút lâu hơn bình thường rồi mới nhận. Con bạn về nhà hỏi vì sao hôm ấy bạn im lặng suốt đường."
+          text: "Người thu hồ sơ ngừng bút lâu hơn bình thường rồi mới nhận. Trên đường về, con bạn cứ hỏi mãi vì sao hôm ấy bạn im lặng suốt."
           effects: { happiness: -2, relations: -1 }
     - id: ask_clerk
       label: "Hỏi cán bộ cách ghi cho đúng"
@@ -49,8 +49,8 @@
 - id: fp2_class_label_job_form
   status: reviewed
   sensitive: true
-  title: "Bản lý lịch xin việc"
-  text: "Có chỗ đang tuyển người vừa sức bạn. Nhưng bản lý lịch đòi khai rõ thành phần gia đình, cái nhãn nhà bạn mang từ thời cải cách."
+  title: "Tờ lý lịch xin việc"
+  text: "Có chỗ đang tuyển người vừa sức bạn. Nhưng bản lý lịch lại đòi khai rõ thành phần gia đình, cái nhãn nhà bạn vẫn mang từ thời cải cách."
   when: 'territory startsWith "vietnam" && facts.class_label && year >= 1980 && year <= 1989 && age >= 18 && age <= 50'
   scene: [desk]
   weight: 6
@@ -82,8 +82,8 @@
 - id: fp2_class_label_reconcile
   status: reviewed
   sensitive: true
-  title: "Chuyện cũ được nhắc lại"
-  text: "Một người cùng làng từng ở trong đội cải cách năm nào nhắn xin ghé thăm bạn. Họ đã già, muốn nói điều bao năm nay chẳng ai dám nhắc."
+  title: "Dư âm năm cũ"
+  text: "Một người cùng làng từng ở trong đội cải cách năm nào nhắn xin ghé thăm bạn. Họ đã già, muốn nói điều bao năm nay chẳng ai dám nhắc tới."
   when: 'territory startsWith "vietnam" && facts.class_label && year >= 1990 && age >= 60'
   scene: [hearth]
   weight: 6
@@ -93,7 +93,7 @@
       label: "Mời vào nhà, ngồi nghe hết"
       outcomes:
         - weight: 3
-          text: "Họ buông lời xin lỗi vụng về, tay run run bên tách trà. Bạn chưa thể bỏ qua ngay, nhưng tảng đá đeo đẳng bao năm trong lòng cũng nhẹ bớt."
+          text: "Họ buông lời xin lỗi vụng về, đôi tay run run bên tách trà. Bạn chưa thể bỏ qua ngay, nhưng tảng đá đè nặng bao năm trong lòng cũng nhẹ bớt phần nào."
           effects: { happiness: 2, relations: 2 }
         - weight: 1
           bad: true
@@ -115,8 +115,8 @@
 # best_friend: set by the engine (kin.best_friend), read here ----------------------------------------------------------
 - id: fp2_best_friend_letter
   status: reviewed
-  title: "Tin từ người bạn thân"
-  text: "Người bạn thân thuở trẻ báo tin nhà sắp có việc trọng đại, mong bạn thu xếp về chung vui. Đường đời đã rẽ hai ngả, hai người vẫn là chỗ dựa của nhau."
+  title: "Bức thư bạn thân"
+  text: "Người bạn thân thuở trẻ báo tin nhà sắp có việc trọng đại, mong bạn thu xếp về chung vui. Đường đời đã rẽ hai ngả, nhưng hai người vẫn là chỗ dựa của nhau."
   when: 'age >= 22 && age <= 70 && facts.best_friend && alive.friend > 0 && kin.estranged.friend == 0'
   scene: [hearth]
   weight: 4
@@ -142,7 +142,7 @@
 # in_care: a Life in a care home ---------------------------------------------------------------------------------------
 - id: fp2_care_new_neighbour
   status: reviewed
-  title: "Người ở phòng bên"
+  title: "Người hàng xóm mới"
   text: "Một người mới dọn vào phòng bên, ít nói và hay ngồi một mình ngoài hành lang. Nhìn dáng ngồi ấy, bạn nhớ lại những ngày mình mới đến viện."
   when: 'age >= 65 && facts.in_care'
   scene: [hearth]
@@ -168,7 +168,7 @@
 
 - id: fp2_care_family_visit_day
   status: reviewed
-  title: "Ngày thăm ở viện"
+  title: "Ngày mở cửa thăm nom"
   text: "Hôm nay viện mở cửa cho người nhà vào thăm cả buổi. Hành lang rộn rịp hơn mọi ngày, bạn ngồi ở góc quen ngóng xem có ai tìm tới."
   when: 'age >= 65 && facts.in_care && (alive.child > 0 || alive.sibling > 0 || alive.friend > 0)'
   scene: [hearth]
@@ -195,7 +195,7 @@
 # asked_children: a recent request for help ----------------------------------------------------------------------------
 - id: fp2_asked_children_visit
   status: reviewed
-  title: "Các con ghé thăm"
+  title: "Bữa cơm sum họp"
   text: "Từ hôm bạn ngỏ lời nhờ các con, nhà ai cũng ghé qua nhiều hơn. Bữa cơm hôm nay có đủ mặt, nhưng chuyện tiền bạc vẫn nằm đâu đó giữa bàn."
   when: 'age >= 55 && facts.asked_children && grown_children > 0 && kin.estranged.child == 0'
   scene: [hearth]
@@ -221,7 +221,7 @@
 
 - id: fp2_asked_children_return
   status: reviewed
-  title: "Lời hứa của con"
+  title: "Tấm lòng của con"
   text: "Một đứa con tìm gặp riêng bạn, đặt lên bàn chiếc phong bì bảo là phần góp lo cho những năm tới, chẳng để bạn kịp từ chối."
   when: 'age >= 55 && facts.asked_children && grown_children > 0 && kin.estranged.child == 0 && child_bond >= 40'
   scene: [hearth, envelope]

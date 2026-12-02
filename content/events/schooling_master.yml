@@ -3,7 +3,7 @@
 
 - id: school_master_vn_colonial
   status: reviewed
-  title: "Học lên cao ở Pháp"
+  title: "Ngưỡng cửa cao học"
   text: "Muốn có học vị cao hơn tấm bằng đại học, người trong xứ thường phải xin sang Pháp, hoặc xin vào chương trình chuyên sâu ở trường lớn."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory startsWith \"vietnam\" && year < 1946"
   scene: [desk]
@@ -18,17 +18,17 @@
           effects: { knowledge: 2, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
         - weight: 1
           bad: true
-          text: "Hồ sơ của bạn không được nhận, bạn đành quay về làm việc."
+          text: "Hồ sơ của bạn không được nhận, đành ngậm ngùi quay về với công việc thường ngày."
           effects: { happiness: -3, money: -0.02 }
     - id: abroad
       label: "Xin sang Pháp học bậc cao"
@@ -38,32 +38,32 @@
           effects: { knowledge: 3, money: -0.9 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Hồ sơ du học của bạn bị từ chối, bạn đành quay về làm việc."
+          text: "Hồ sơ du học của bạn bị từ chối, đành gác lại giấc mơ xa mà quay về làm việc."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_vn_north
   status: reviewed
   sensitive: true
-  title: "Cử đi học bậc cao"
+  title: "Suất cử đi học"
   text: "Nhà nước đang cần người có trình độ cao để xây dựng đất nước. Cơ quan ngỏ ý giới thiệu bạn đi học tiếp ở trường trong nước hoặc nước ngoài."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && (territory == \"vietnam_north\" || territory == \"vietnam_north_central\") && year >= 1946 && year < 1976"
   scene: [desk]
@@ -74,20 +74,20 @@
       label: "Học sau đại học trong nước"
       outcomes:
         - weight: 0.7
-          text: "Bạn được nhận vào lớp sau đại học, ban ngày làm ban đêm học."
+          text: "Bạn được nhận vào lớp sau đại học, lại ngày ngày cắp sách lên giảng đường."
           effects: { knowledge: 2, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
         - weight: 1
           bad: true
-          text: "Bạn không qua vòng tuyển chọn sau đại học, đành quay lại công việc cũ."
+          text: "Bạn không qua nổi vòng tuyển chọn sau đại học, đành quay lại với công việc cũ."
           effects: { happiness: -3, money: -0.02 }
     - id: abroad
       label: "Xin đi học ở Liên Xô hoặc Đông Âu"
@@ -97,13 +97,13 @@
           effects: { knowledge: 3, money: -0.0 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -120,7 +120,7 @@
 
 - id: school_master_vn_south
   status: reviewed
-  title: "Học tiếp sau đại học"
+  title: "Cánh cửa sau đại học"
   text: "Thành phố có vài chương trình học bậc cao dành cho người đã có bằng đại học, và một số học bổng đi nước ngoài."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && (territory == \"vietnam_south\" || territory == \"vietnam_south_central\") && year >= 1946 && year < 1976"
   scene: [desk]
@@ -135,10 +135,10 @@
           effects: { knowledge: 2, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -154,13 +154,13 @@
           effects: { knowledge: 3, money: -0.9 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -168,16 +168,16 @@
           text: "Hồ sơ học bổng của bạn không được chọn."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_vn_1976
   status: reviewed
-  title: "Thi cao học"
+  title: "Cửa ải cao học"
   text: "Các trường đại học mở lại lớp sau đại học, nhưng chỉ nhận số ít. Cơ quan có thể cử đi học ở nước bạn nếu bạn được đánh giá tốt."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory startsWith \"vietnam\" && year >= 1976 && year < 1991"
   scene: [desk]
@@ -188,14 +188,14 @@
       label: "Thi vào lớp cao học trong nước"
       outcomes:
         - weight: 0.7
-          text: "Bạn đỗ kỳ thi cao học, ban ngày làm ban đêm học."
+          text: "Bạn đỗ kỳ thi cao học, lại được ngồi trên giảng đường như thuở còn sinh viên."
           effects: { knowledge: 2, money: -0.05 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -211,13 +211,13 @@
           effects: { knowledge: 3, money: -0.0 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -225,16 +225,16 @@
           text: "Bạn không được chọn trong đợt cử đi học."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_vn_doimoi
   status: reviewed
-  title: "Thạc sĩ trong nước hay ngoài nước"
+  title: "Trong nước hay trời Tây"
   text: "Nền kinh tế mở cửa, cần người có bằng thạc sĩ. Trong nước đã mở nhiều lớp cao học, bên ngoài thì có học bổng của các chính phủ và quỹ."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory startsWith \"vietnam\" && year >= 1991 && year < 2010"
   scene: [desk]
@@ -245,14 +245,14 @@
       label: "Thi cao học trong nước"
       outcomes:
         - weight: 0.9
-          text: "Bạn đỗ kỳ thi cao học, vừa làm vừa học vào buổi tối."
+          text: "Bạn đỗ kỳ thi cao học và dồn hết sức cho hai năm đèn sách."
           effects: { knowledge: 2, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -268,13 +268,13 @@
           effects: { knowledge: 3, money: -0.4 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -282,10 +282,10 @@
           text: "Hồ sơ học bổng của bạn không vào được vòng cuối."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
@@ -302,14 +302,14 @@
       label: "Học thạc sĩ trong nước"
       outcomes:
         - weight: 1.0
-          text: "Bạn được nhận vào chương trình thạc sĩ, vừa làm vừa học vào buổi tối."
+          text: "Bạn được nhận vào chương trình thạc sĩ và dành trọn hai năm cho việc học."
           effects: { knowledge: 2, money: -0.4 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -325,13 +325,13 @@
           effects: { knowledge: 3, money: -1.0 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -339,16 +339,16 @@
           text: "Hồ sơ du học của bạn bị từ chối."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_cn_republic
   status: reviewed
-  title: "Học bậc cao"
+  title: "Đường lên cao học"
   text: "Trình độ cao hơn đại học vẫn còn hiếm ở trong nước, nhiều người phải xin ra nước ngoài mới có bằng bậc cao."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory == \"china\" && year >= 1906 && year < 1949"
   scene: [desk]
@@ -363,10 +363,10 @@
           effects: { knowledge: 2, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           plan: { event: school_master_graduation, in_years: 2 }
@@ -383,13 +383,13 @@
           effects: { knowledge: 3, money: -0.9 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
@@ -398,10 +398,10 @@
           text: "Hồ sơ du học của bạn bị từ chối."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
@@ -423,10 +423,10 @@
           effects: { knowledge: 2, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "year >= 1966 && year <= 1976", mult: 0.3, why: "việc tuyển nghiên cứu sinh bị đình chỉ trong nhiều năm" }
           plan: { event: school_master_graduation, in_years: 2 }
@@ -443,13 +443,13 @@
           effects: { knowledge: 3, money: -0.0 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -457,10 +457,10 @@
           text: "Bạn không được chọn đi học ở nước bạn."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
@@ -481,10 +481,10 @@
           effects: { knowledge: 2, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -500,13 +500,13 @@
           effects: { knowledge: 3, money: -1.5 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -514,16 +514,16 @@
           text: "Hồ sơ du học của bạn bị từ chối."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_cn_modern
   status: reviewed
-  title: "Kỳ thi nghiên cứu sinh"
+  title: "Vào bậc nghiên cứu"
   text: "Số người có bằng đại học tăng nhanh nên bằng thạc sĩ trở thành lợi thế khi xin việc. Mỗi năm hàng triệu người dự thi nghiên cứu sinh."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory == \"china\" && year >= 2000"
   scene: [desk]
@@ -538,10 +538,10 @@
           effects: { knowledge: 2, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -557,13 +557,13 @@
           effects: { knowledge: 3, money: -1.2 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -571,16 +571,16 @@
           text: "Hồ sơ du học của bạn bị từ chối."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_in_early
   status: reviewed
-  title: "Học bậc cao"
+  title: "Đường lên cao học"
   text: "Các trường lớn mở chương trình sau đại học, nhưng người có điều kiện thường xin sang Anh học thẳng."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory == \"india\" && year < 1947"
   scene: [desk]
@@ -595,10 +595,10 @@
           effects: { knowledge: 2, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           plan: { event: school_master_graduation, in_years: 2 }
@@ -615,13 +615,13 @@
           effects: { knowledge: 3, money: -0.9 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
@@ -630,16 +630,16 @@
           text: "Hồ sơ du học của bạn bị từ chối."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_in_post
   status: reviewed
-  title: "Học chương trình sau đại học"
+  title: "Chương trình sau đại học"
   text: "Các viện kỹ thuật và đại học mở chương trình sau đại học, và nhiều người trẻ nuôi mộng sang Mỹ học thạc sĩ."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory == \"india\" && year >= 1947 && year < 1991"
   scene: [desk]
@@ -654,10 +654,10 @@
           effects: { knowledge: 2, money: -0.1 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -673,13 +673,13 @@
           effects: { knowledge: 3, money: -1.0 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -687,16 +687,16 @@
           text: "Hồ sơ du học của bạn bị từ chối."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_in_modern
   status: reviewed
-  title: "Thạc sĩ kỹ thuật hay quản trị"
+  title: "Kỹ thuật hay quản trị"
   text: "Các viện danh tiếng nhận học viên sau đại học qua kỳ thi toàn quốc, còn nước ngoài thì mở cửa cho người có học bổng hoặc có tiền."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory == \"india\" && year >= 1991"
   scene: [desk]
@@ -711,10 +711,10 @@
           effects: { knowledge: 2, money: -0.2 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -730,13 +730,13 @@
           effects: { knowledge: 3, money: -1.2 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -744,16 +744,16 @@
           text: "Hồ sơ du học của bạn bị từ chối."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_ru_empire
   status: reviewed
-  title: "Thi lấy học vị bậc cao"
+  title: "Học vị bậc cao"
   text: "Học vị bậc cao đòi hỏi nhiều năm đèn sách và một luận văn. Nhiều người trẻ trong nước xin sang Đức theo học."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory == \"russia\" && year < 1918"
   scene: [desk]
@@ -768,10 +768,10 @@
           effects: { knowledge: 2, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           plan: { event: school_master_graduation, in_years: 2 }
@@ -788,13 +788,13 @@
           effects: { knowledge: 3, money: -0.9 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
@@ -803,16 +803,16 @@
           text: "Hồ sơ du học của bạn bị từ chối."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_ru_ussr
   status: reviewed
-  title: "Thi vào bậc sau đại học"
+  title: "Bậc sau đại học"
   text: "Bậc sau đại học nhận người theo chỉ tiêu, và người được nhận hưởng học bổng. Kỳ thi gồm chuyên ngành, triết học và ngoại ngữ."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory == \"russia\" && year >= 1918 && year < 1992"
   scene: [desk]
@@ -827,10 +827,10 @@
           effects: { knowledge: 2, money: -0.0 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -839,10 +839,10 @@
           text: "Bạn không đỗ kỳ thi vào bậc sau đại học."
           effects: { happiness: -3, money: -0.02 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
@@ -863,10 +863,10 @@
           effects: { knowledge: 2, money: -0.2 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -882,13 +882,13 @@
           effects: { knowledge: 3, money: -0.8 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -896,16 +896,16 @@
           text: "Hồ sơ học bổng của bạn không được chọn."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
 - id: school_master_uk_early
   status: reviewed
-  title: "Học tiếp bậc cao"
+  title: "Bước tiếp đường học"
   text: "Học vị cao hơn bậc đại học vẫn còn hiếm, thường dành cho người có học bổng hoặc người thầy bảo trợ."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory == \"uk\" && year < 1945"
   scene: [desk]
@@ -920,10 +920,10 @@
           effects: { knowledge: 2, money: -0.4 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           plan: { event: school_master_graduation, in_years: 2 }
@@ -933,10 +933,10 @@
           text: "Hồ sơ của bạn không được nhận."
           effects: { happiness: -3, money: -0.02 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
@@ -957,10 +957,10 @@
           effects: { knowledge: 2, money: -0.5 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -976,13 +976,13 @@
           effects: { knowledge: 3, money: -1.0 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -990,10 +990,10 @@
           text: "Hồ sơ học bổng của bạn không được chọn."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
@@ -1014,10 +1014,10 @@
           effects: { knowledge: 2, money: -0.4 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
           plan: { event: school_master_graduation, in_years: 2 }
@@ -1027,10 +1027,10 @@
           text: "Hồ sơ của bạn không được nhận."
           effects: { happiness: -3, money: -0.02 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
@@ -1051,10 +1051,10 @@
           effects: { knowledge: 2, money: -0.6 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -1070,13 +1070,13 @@
           effects: { knowledge: 3, money: -1.0 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -1084,10 +1084,10 @@
           text: "Hồ sơ học bổng của bạn không được chọn."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
@@ -1108,13 +1108,13 @@
           effects: { knowledge: 3, money: -0.0 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -1131,7 +1131,7 @@
 
 - id: school_master_parttime
   status: reviewed
-  title: "Vừa làm vừa học thạc sĩ"
+  title: "Vừa làm vừa học"
   text: "Bạn đã có việc ổn định, mà nơi bạn làm có chương trình thạc sĩ buổi tối dành cho nhân viên. Học thêm có thể mở cửa lên chức."
   when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && year >= 1980 && occupation != \"\""
   scene: [desk]
@@ -1146,10 +1146,10 @@
           effects: { knowledge: 2, money: -0.2 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
           plan: { event: school_master_graduation, in_years: 2 }
           facts: { set: [enrolled] }
@@ -1158,10 +1158,10 @@
           text: "Hồ sơ của bạn không được nhận vì lịch làm việc dày đặc."
           effects: { happiness: -3, money: -0.02 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }
 
@@ -1182,10 +1182,10 @@
           effects: { knowledge: 2, money: -0.3 }
           skills: { scholarship: 2 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "year < 1950", mult: 0.5, why: "thời ấy bậc cao học còn hiếm, chỉ dành cho số ít" }
           facts: { set: [enrolled] }
@@ -1202,13 +1202,13 @@
           effects: { knowledge: 3, money: -1.0 }
           skills: { scholarship: 3 }
           odds:
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
-            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
-            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền tảng kiến thức vững vàng" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn giữ được nếp học hành chăm chỉ" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn đã dày công đèn sách từ nhỏ" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà túng thiếu, bạn không đủ tiền mua sách vở và luyện thi" }
           facts: { set: [enrolled, studied_abroad] }
           plan: { event: school_master_graduation, in_years: 2 }
         - weight: 1
@@ -1216,9 +1216,9 @@
           text: "Hồ sơ học bổng của bạn không được chọn."
           effects: { happiness: -3 }
     - id: work
-      label: "Không học tiếp, đi làm"
+      label: "Thôi học, đi làm"
       outcomes:
         - weight: 1
-          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          text: "Bạn quyết định khép lại chuyện đèn sách, tìm một công việc ổn định cho yên thân."
           effects: { happiness: 1 }
           skills: { craft: 1 }

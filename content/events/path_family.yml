@@ -2,8 +2,8 @@
 # Everyday decisions for the Lo toan gia đình Pursuit: meals, elders, siblings, the house. No love or marriage arcs.
 - id: path_family_short_meal
   status: reviewed
-  title: "Bữa cơm thiếu"
-  text: "Cuối tháng nhà hết gạo, nồi cơm trên bếp chỉ còn đủ chia mỏng cho mọi người."
+  title: "Nồi cơm cuối tháng"
+  text: "Cuối tháng nhà đã hết gạo, nồi cơm trên bếp chỉ còn đủ chia mỏng cho từng người."
   pursuits: [family]
   when: "age >= 16 && skills.craft < 29"
   scene: [hearth, night]
@@ -15,14 +15,14 @@
       label: "Nấu thêm khoai để độn"
       outcomes:
         - weight: 4
-          text: "Bạn tính khéo, bữa ấy ai cũng được ăn no và còn cười nói với nhau."
+          text: "Bạn khéo tính, bữa ấy ai cũng được ăn no và còn rôm rả cười nói với nhau."
           effects: { relations: 2, happiness: 2 }
           skills: { craft: 1 }
           odds:
             - { when: "skills.craft >= 16", mult: 1.4, why: "bạn quen lo bếp núc cho cả nhà" }
         - weight: 2
           bad: true
-          text: "Bạn tính thiếu, đến cuối bữa vẫn có người chưa đủ no."
+          text: "Bạn tính thiếu một chút, nên đến cuối bữa vẫn có người chưa đủ no."
           effects: { happiness: -3, health: -1 }
     - id: step_back
       label: "Sang nhà bên hỏi mượn"
@@ -33,8 +33,8 @@
 
 - id: path_family_elder_ill
   status: reviewed
-  title: "Người lớn trong nhà yếu đi"
-  text: "Một người lớn trong nhà dạo này ăn uống kém hẳn, đi lại chậm chạp, cứ nằm suốt ngày."
+  title: "Bóng người trên giường"
+  text: "Một người lớn trong nhà dạo này ăn uống kém hẳn, đi lại chậm chạp, cứ nằm liệt suốt ngày."
   pursuits: [family]
   when: "age >= 18 && skills.craft < 29"
   scene: [hearth, day]
@@ -52,7 +52,7 @@
             - { when: "skills.craft >= 16", mult: 1.4, why: "bạn đã quen tay chăm người trong nhà" }
         - weight: 2
           bad: true
-          text: "Bạn xoay không xuể, thân rã rời mà người bệnh vẫn chưa thuyên giảm."
+          text: "Bạn xoay không xuể, thân thể mệt mỏi rã rời mà người bệnh vẫn chưa thuyên giảm."
           effects: { health: -3, happiness: -2 }
           odds:
             - { when: 'temperament == "steadfast"', mult: 0.75, why: "bạn vốn kiên định, chăm sóc đến nơi đến chốn" }
@@ -65,8 +65,8 @@
 
 - id: path_family_sibling_loan
   status: reviewed
-  title: "Em xin vay tiền"
-  text: "Một người em trong nhà ngỏ lời vay một khoản vì việc làm ăn dở dang, hứa sẽ trả sớm."
+  title: "Chuyện vay mượn"
+  text: "Một người em trong nhà ngỏ lời hỏi vay một khoản vì việc làm ăn dở dang, hứa sẽ trả sớm."
   pursuits: [family]
   when: "age >= 20"
   scene: [hearth, day]
@@ -77,7 +77,7 @@
       label: "Cho vay phần mình có thể"
       outcomes:
         - weight: 4
-          text: "Người em nhận tiền cảm kích, mấy tháng sau trả đủ không thiếu đồng nào."
+          text: "Người em nhận tiền cảm kích lắm, mấy tháng sau liền trả đủ không thiếu đồng nào."
           effects: { relations: 3, money: -0.1 }
           skills: { commerce: 1 }
           odds:
@@ -95,8 +95,8 @@
 
 - id: path_family_reunion_meal
   status: reviewed
-  title: "Bữa cơm đoàn tụ"
-  text: "Dịp cuối năm, họ hàng hẹn tụ họp ăn chung một bữa. Ai cũng chờ bạn góp phần."
+  title: "Mâm cơm cuối năm"
+  text: "Dịp cuối năm, họ hàng hẹn tụ họp ăn chung một bữa. Ai cũng trông chờ bạn đứng ra góp phần."
   pursuits: [family]
   when: "age >= 16"
   scene: [hearth, night]
@@ -108,7 +108,7 @@
       label: "Đứng ra lo bữa cơm"
       outcomes:
         - weight: 4
-          text: "Mâm cơm đủ đầy, người lớn ngồi trên, trẻ con chạy quanh, ai về cũng khen bạn."
+          text: "Mâm cơm đủ đầy, người lớn ngồi trên, trẻ con chạy quanh, ai ra về cũng tấm tắc khen bạn."
           effects: { relations: 3, happiness: 3, money: -0.1 }
           skills: { craft: 1 }
           odds:
@@ -126,7 +126,7 @@
 
 - id: path_family_home_quarrel
   status: reviewed
-  title: "Trong nhà lục đục"
+  title: "Cơn sóng ngầm"
   text: "Hai người trong nhà cãi nhau chuyện tiền nong rồi mặt nặng mày nhẹ, khiến cả nhà ngột ngạt."
   pursuits: [family]
   when: "age >= 18 && skills.persuasion < 29"
@@ -153,13 +153,13 @@
       label: "Để họ tự nguôi"
       outcomes:
         - weight: 1
-          text: "Vài hôm sau họ cũng nguôi, nhưng không khí trong nhà vẫn nặng nề suốt một dạo."
+          text: "Vài hôm sau họ cũng nguôi, nhưng không khí trong nhà vẫn nặng nề suốt một dạo dài."
           effects: { happiness: -1 }
 
 - id: path_family_child_gift
   status: reviewed
-  title: "Món quà nhỏ cho đứa nhỏ"
-  text: "Đứa nhỏ trong nhà đứng ngắm mãi một món đồ chơi ngoài phố, nhưng không dám đòi."
+  title: "Ánh mắt trước quầy hàng"
+  text: "Đứa nhỏ trong nhà đứng ngắm mãi một món đồ chơi ngoài phố, nhưng lại không dám đòi."
   pursuits: [family]
   when: "age >= 20"
   scene: [market_stall, day]
@@ -171,7 +171,7 @@
       label: "Mua tặng đứa nhỏ"
       outcomes:
         - weight: 4
-          text: "Đứa nhỏ ôm chặt món đồ không rời, cả nhà cười suốt cả buổi tối."
+          text: "Đứa nhỏ ôm chặt món đồ không rời, cả nhà rộn ràng tiếng cười suốt cả buổi tối."
           effects: { happiness: 3, relations: 2, money: -0.1 }
           skills: { commerce: 1 }
           odds:
@@ -189,8 +189,8 @@
 
 - id: path_family_house_repair
   status: reviewed
-  title: "Sửa lại căn nhà"
-  text: "Gió mưa làm căn nhà xuống cấp, cửa lung lay và vách nứt, phải sửa trước khi mùa lạnh tới."
+  title: "Mái nhà trước mùa lạnh"
+  text: "Gió mưa làm căn nhà xuống cấp, cửa lung lay và vách nứt, phải sửa gấp trước khi mùa lạnh tới."
   pursuits: [family]
   when: "age >= 18 && skills.craft < 29"
   scene: [hearth, rain]
@@ -201,7 +201,7 @@
       label: "Tự tay sửa sang"
       outcomes:
         - weight: 4
-          text: "Bạn chịu khó làm cả mấy cuối tuần, căn nhà lại vững chãi và ấm cúng."
+          text: "Bạn chịu khó làm cả mấy cuối tuần, căn nhà lại trở nên vững chãi và ấm cúng."
           effects: { happiness: 2, relations: 1 }
           skills: { craft: 1 }
           odds:
@@ -219,8 +219,8 @@
 
 - id: path_family_far_kin
   status: reviewed
-  title: "Người thân ở xa"
-  text: "Một người thân ở xa gửi tin nhờ bạn cho tá túc ít lâu vì đang gặp khó khăn."
+  title: "Khách phương xa"
+  text: "Một người thân ở xa gửi tin nhờ bạn cho tá túc ít lâu vì đang gặp cơn khó khăn."
   pursuits: [family]
   when: "age >= 20"
   scene: [hearth, day]
@@ -239,7 +239,7 @@
             - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết cách thu xếp cho nhà ở chung vui vẻ" }
         - weight: 2
           bad: true
-          text: "Chỗ ở chật chội sinh ra bất hòa, không ai thoải mái nữa."
+          text: "Chỗ ở chật chội sinh ra bất hòa, thành ra chẳng ai còn thấy thoải mái nữa."
           effects: { happiness: -3, relations: -2 }
     - id: step_back
       label: "Gửi ít tiền giúp đỡ"

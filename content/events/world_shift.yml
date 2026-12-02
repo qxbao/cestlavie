@@ -127,7 +127,7 @@
 
 - id: ws_pandemic_prepare
   status: reviewed
-  title: "Kho dự phòng"
+  title: "Canh bạc phòng dịch"
   text: "Giới dịch tễ cảnh báo một chủng vi-rút lạ đang nhảy từ thú hoang sang người ở đâu đó. Họ xin một khoản ngân sách lớn để phòng bị, khi chẳng ai thấy bóng dáng hiểm họa."
   when: 'office.top && office.track == "politics" && world_ahead.new_pandemic && !world_now.new_pandemic && !in_prison && year >= 2026'
   scene: [city, modern, desk]
@@ -156,7 +156,7 @@
 
 - id: ws_pandemic_seal
   status: reviewed
-  title: "Đóng cửa hay không"
+  title: "Giữa dịch và miếng ăn"
   text: "Dịch đã vào trong nước. Các bộ trưởng chia làm hai phe: đóng cửa tất cả để dập dịch, hay giữ chợ búa mở để dân còn miếng ăn."
   when: 'office.top && office.track == "politics" && world_now.new_pandemic && !in_prison && year >= 2026'
   scene: [city, modern, desk]
@@ -214,7 +214,7 @@
 
 - id: ws_drought_reserves
   status: reviewed
-  title: "Kho lương"
+  title: "Đào kênh đắp hồ"
   text: "Giới khí tượng cảnh báo mùa mưa thất thường rồi sẽ còn khốc liệt hơn. Họ đề nghị đào kênh, đắp hồ, tích trữ lương thực cho mười năm hạn hán."
   when: 'office.top && office.track == "politics" && world_ahead.great_drought && !world_now.great_drought && !in_prison && year >= 2026'
   scene: [village, modern, famine]
@@ -242,7 +242,7 @@
 
 - id: ws_seas_dikes
   status: reviewed
-  title: "Đê biển"
+  title: "Con đê giữ đất"
   text: "Nước mặn mỗi năm một lấn sâu vào đồng bằng. Các kỹ sư mang tới bản vẽ một hệ thống đê biển và cống ngăn mặn, tốn kém chưa từng có."
   when: 'office.top && office.track == "politics" && (world_now.rising_seas || world_ahead.rising_seas) && !in_prison && year >= 2026'
   scene: [village, modern, flood]
@@ -298,7 +298,7 @@
 
 - id: ws_green_bet
   status: reviewed
-  title: "Điện mặt trời và điện gió"
+  title: "Canh bạc năng lượng sạch"
   text: "Một nhóm kỹ sư trẻ thuyết phục bạn: nếu nhà nước đặt cược thật lớn vào điện mặt trời và điện gió, đất nước có thể đi trước cả thế giới."
   when: 'office.top && office.track == "politics" && !world_now.clean_energy_boom && !world_ahead.clean_energy_boom && !in_prison && year >= 2026 && year <= 2058'
   scene: [city, modern, desk]
@@ -327,7 +327,7 @@
 
 - id: ws_lab_cure
   status: reviewed
-  title: "Một hướng điều trị mới"
+  title: "Mũi nhọn nghiên cứu"
   text: "Sau nhiều năm trong phòng thí nghiệm, nhóm của bạn tìm ra cách sửa những gen lỗi, và các thử nghiệm đầu tiên đều thành công. Muốn đi tiếp, bạn phải dồn cả sự nghiệp vào nó."
   when: 'occupation == "researcher" && occupation_years >= 5 && skills.scholarship >= 30 && !world_now.medical_breakthrough && !world_ahead.medical_breakthrough && !in_prison && year >= 2030 && year <= 2063'
   scene: [city, modern, desk]
@@ -356,7 +356,7 @@
 
 - id: ws_lab_antibiotic
   status: reviewed
-  title: "Loài nấm lạ"
+  title: "Hoạt chất từ hang đá"
   text: "Mẫu đất lấy từ hang đá cho ra một hoạt chất diệt sạch cả những vi khuẩn đã kháng mọi loại thuốc. Bào chế thành thuốc sẽ ngốn nhiều năm và núi tiền."
   when: 'occupation in ["researcher", "physician"] && occupation_years >= 5 && skills.scholarship >= 30 && (world_now.antibiotic_crisis || world_ahead.antibiotic_crisis) && !in_prison && year >= 2030'
   scene: [city, modern, desk]
@@ -418,7 +418,7 @@
 
 - id: ws_tycoon_green
   status: reviewed
-  title: "Cược vào nắng và gió"
+  title: "Cánh đồng nắng gió"
   text: "Tập đoàn của bạn đủ lớn để kéo cả một ngành đi theo. Đổ vốn vào điện sạch lúc này là canh bạc lớn nhất đời bạn."
   when: 'biz_scale >= 12 && wealth >= 80 && age >= 30 && !state_jobs && !world_now.clean_energy_boom && !world_ahead.clean_energy_boom && !in_prison && year >= 2026 && year <= 2058'
   scene: [city, modern, ledger]
@@ -447,7 +447,7 @@
 
 - id: ws_tycoon_share
   status: reviewed
-  title: "Chia phần cho mọi người"
+  title: "Quỹ từ máy móc"
   text: "Dàn máy móc của tập đoàn làm thay việc cho cả trăm nghìn người. Một nhóm cổ đông đề nghị trích phần lợi nhuận ấy lập quỹ thu nhập cho toàn dân."
   when: 'biz_scale >= 12 && wealth >= 80 && age >= 30 && !state_jobs && !world_now.machine_abundance && !world_ahead.machine_abundance && !in_prison && year >= 2040 && year <= 2068'
   scene: [city, modern, ledger]
@@ -500,13 +500,14 @@
           text: "Nhân viên của bạn giữ được việc. Lợi nhuận tăng chậm hơn đối thủ."
           effects: { money: 1, relations: 1 }
 
-# --- Heads of the army (top of the army track) -------------------------------------------------------------------------
+# --- Heads of the army (army rung 3 and up (1-based): a regional commander can stage or stop a border clash; the top alone was
+# out of reach of most Lives inside the scenario's years, 2026-12-02 playtest) ---
 
 - id: ws_general_call
   status: reviewed
   title: "Cuộc gọi bên kia chiến tuyến"
   text: "Vị tướng chỉ huy phía bên kia gọi riêng cho bạn. Cả hai đều biết cuộc chiến này không ai thắng nổi."
-  when: 'office.top && office.track == "army" && world_now.regional_war && !in_prison && year >= 2026'
+  when: 'office.track == "army" && office.rank >= 3 && world_now.regional_war && !in_prison && year >= 2026'
   scene: [modern, rifle, night]
   weight: 30
   once: true
@@ -535,7 +536,7 @@
   status: reviewed
   title: "Một tiếng súng ở biên giới"
   text: "Ngân sách quân đội bị cắt năm này qua năm khác. Một sĩ quan thân tín đề nghị gây ra một vụ đụng độ nhỏ ở biên giới, đủ để cả nước nhớ ra họ cần quân đội."
-  when: 'office.top && office.track == "army" && territory in ["china", "india", "russia", "japan"] && !world_now.regional_war && !world_ahead.regional_war && !in_prison && year >= 2027 && year <= 2036'
+  when: 'office.track == "army" && office.rank >= 3 && territory in ["china", "india", "russia", "japan"] && !world_now.regional_war && !world_ahead.regional_war && !in_prison && year >= 2027 && year <= 2036'
   scene: [modern, rifle, night]
   weight: 30
   once: true
@@ -563,9 +564,9 @@
 
 - id: ws_general_deter
   status: reviewed
-  title: "Tập trận ở vùng biên"
+  title: "Cuộc tập trận răn đe"
   text: "Tình báo quân đội báo rằng nước láng giềng đang chuẩn bị gây hấn. Một cuộc phô trương lực lượng thật lớn có thể khiến họ chùn tay, nhưng cũng có thể chính nó châm ngòi."
-  when: 'office.top && office.track == "army" && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
+  when: 'office.track == "army" && office.rank >= 3 && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
   scene: [modern, rifle]
   weight: 30
   once: true
@@ -640,7 +641,7 @@
 
 - id: ws_after_prepare
   status: reviewed
-  title: "Chẳng có gì xảy ra"
+  title: "Khoản chi không thấy dịch"
   text: "Đại dịch càn quét các nước láng giềng mà không bén mảng tới đây. Giờ phe đối lập chất vấn: khoản chi khổng lồ cho một cơn dịch chưa từng xảy ra, ai đứng ra chịu trách nhiệm?"
   when: '!in_prison'
   planned: true

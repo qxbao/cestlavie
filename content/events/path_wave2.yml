@@ -6,8 +6,8 @@
 
 - id: path_daily_w2_boundary_dispute
   status: reviewed
-  title: "Ranh đất hai nhà"
-  text: "Hai nhà láng giềng cãi nhau vì một hàng rào nhích sang quá vài gang tay. Cả hai cùng đến nhờ bạn đứng ra nói giúp."
+  title: "Hàng rào nhích sang"
+  text: "Hai nhà láng giềng cãi nhau vì một hàng rào nhích sang quá vài gang tay. Cả hai cùng đến nhờ bạn đứng ra nói giúp một tiếng."
   pursuits: [daily]
   when: "age >= 25 && skills.persuasion >= 29"
   scene: [hearth, day]
@@ -37,8 +37,8 @@
 
 - id: path_daily_w2_broken_cart
   status: reviewed
-  title: "Chiếc xe hỏng giữa đường"
-  text: "Người hàng xóm chở hàng ra chợ thì chiếc xe gãy trục ngay đầu ngõ. Họ đứng nhìn bạn, biết bạn khéo tay."
+  title: "Trục xe đầu ngõ"
+  text: "Người hàng xóm chở hàng ra chợ thì chiếc xe gãy trục ngay đầu ngõ. Họ đứng nhìn bạn, biết tiếng bạn khéo tay."
   pursuits: [daily]
   when: "age >= 20 && skills.craft >= 29"
   scene: [rain, day]
@@ -69,10 +69,10 @@
 
 - id: path_daily_w2_hamlet_collection
   status: reviewed
-  title: "Khoản đóng góp của xóm"
-  text: "Con đường vào xóm lún sâu sau mùa mưa. Cả xóm muốn góp tiền tu sửa và đang tìm người đứng ra thu."
+  title: "Tiền sửa đường xóm"
+  text: "Con đường vào xóm lún sâu sau mùa mưa. Cả xóm muốn góp tiền tu sửa và đang tìm một người đứng ra thu."
   pursuits: [daily]
-  when: "age >= 30 && age <= 70"
+  when: "age >= 30 && age <= 70 && !abroad"
   scene: [ledger, rain]
   weight: 10
   once: true
@@ -89,7 +89,7 @@
             - { when: "skills.persuasion >= 25", mult: 1.4, why: "bạn biết cách nói để người ta chịu đóng góp" }
         - weight: 2
           bad: true
-          text: "Có hộ cho rằng bạn thu không công bằng, tiếng xì xào kéo dài suốt mấy tháng."
+          text: "Có hộ cho rằng bạn thu không công bằng, tiếng xì xào, bàn tán kéo dài suốt mấy tháng."
           effects: { relations: -4, happiness: -4 }
     - id: step_back
       label: "Góp phần mình rồi để người khác lo"
@@ -101,8 +101,8 @@
 
 - id: path_daily_w2_young_advice
   status: reviewed
-  title: "Lời khuyên cho người trẻ"
-  text: "Một người trẻ trong xóm đang phân vân giữa ở lại quê và đi làm xa. Họ tìm đến bạn xin một lời khuyên thật lòng."
+  title: "Ngã rẽ của người trẻ"
+  text: "Một người trẻ trong xóm đang phân vân giữa chuyện ở lại quê và đi làm xa. Họ tìm đến bạn xin một lời khuyên thật lòng."
   pursuits: [daily]
   when: "age >= 40 && age <= 80"
   scene: [hearth, day]
@@ -132,7 +132,7 @@
 
 - id: path_daily_w2_old_age_savings
   status: reviewed
-  title: "Dành cho tuổi già"
+  title: "Của để dành"
   text: "Bạn nhẩm tính lại số tiền dành dụm và thấy chưa chắc đủ cho những năm sức khỏe yếu. Có người rủ bạn gửi hết vào một mối làm ăn."
   pursuits: [daily]
   when: "age >= 45 && age <= 85"
@@ -161,8 +161,8 @@
 
 - id: path_daily_w2_teach_child_craft
   status: reviewed
-  title: "Dạy nghề cho đứa trẻ"
-  text: "Đứa trẻ trong xóm cứ lẽo đẽo theo bạn mỗi lần bạn làm việc, rồi hỏi bạn có chịu chỉ cho nó không."
+  title: "Đứa trẻ học nghề"
+  text: "Đứa trẻ trong xóm cứ lẽo đẽo theo sau mỗi lần bạn làm việc, rồi hỏi bạn có chịu chỉ cho nó không."
   pursuits: [daily]
   when: "age >= 45 && skills.craft >= 29"
   scene: [hearth, day]
@@ -194,8 +194,8 @@
 
 - id: path_study_w2_own_question
   status: reviewed
-  title: "Câu hỏi riêng"
-  text: "Học đến chỗ này, bạn nảy ra một câu hỏi mà bài giảng chưa đụng tới. Theo nó thì mất công, bỏ qua thì tiếc."
+  title: "Câu hỏi ngoài bài"
+  text: "Học đến chỗ này, bạn bỗng nảy ra một câu hỏi mà bài giảng chưa đụng tới. Theo nó thì mất công, mà bỏ qua thì tiếc."
   pursuits: [study]
   when: "age >= 14 && age <= 60 && skills.scholarship >= 30 && skills.scholarship < 75"
   scene: [desk, night]
@@ -226,7 +226,7 @@
 
 - id: path_study_w2_idea_taken
   status: reviewed
-  title: "Ý của bạn mang tên người khác"
+  title: "Ý mình, tên người"
   text: "Một người cùng học trình bày trước lớp đúng ý tưởng bạn từng nói riêng, và được cả phòng khen ngợi."
   pursuits: [study]
   when: "age >= 14 && age <= 60 && skills.scholarship >= 30 && skills.scholarship < 75"
@@ -257,7 +257,7 @@
 
 - id: path_study_w2_public_debate
   status: reviewed
-  title: "Cuộc tranh luận"
+  title: "Lời phản biện"
   text: "Một người học rộng có tiếng nói chuyện ở vùng bạn và để ngỏ chỗ cho người trẻ nêu ý kiến trái chiều."
   pursuits: [study]
   when: "age >= 16 && age <= 60 && skills.scholarship >= 32 && skills.scholarship < 75"
@@ -289,8 +289,8 @@
 
 - id: path_study_w2_far_scholarship
   status: reviewed
-  title: "Suất học xa nhà"
-  text: "Một nơi học danh tiếng ở xa nhận bạn vào với một suất hỗ trợ, nhưng gia đình mong bạn ở lại gần."
+  title: "Chuyến học xa"
+  text: "Một nơi học danh tiếng ở xa nhận bạn vào với một suất hỗ trợ, nhưng gia đình vẫn mong bạn ở lại gần."
   pursuits: [study]
   when: "age >= 14 && age <= 45 && skills.scholarship >= 35 && skills.scholarship < 75"
   scene: [desk, clear]
@@ -321,8 +321,8 @@
 
 - id: path_study_w2_unfinished_book
   status: reviewed
-  title: "Bản thảo dang dở"
-  text: "Nhiều năm ghi chép đã đủ thành một cuốn sách, nhưng sửa mãi vẫn chưa thấy ưng ý."
+  title: "Trang cuối chưa khép"
+  text: "Nhiều năm ghi chép đã đủ thành một cuốn sách, nhưng sửa đi sửa lại mãi vẫn chưa thấy ưng ý."
   pursuits: [study]
   when: "age >= 25 && age <= 80 && skills.scholarship >= 50"
   scene: [desk, night]
@@ -352,7 +352,7 @@
 
 - id: path_study_w2_first_pupil
   status: reviewed
-  title: "Học trò đầu tiên"
+  title: "Người học trò đầu"
   text: "Có người trẻ tìm đến xin theo học bạn. Họ chưa giỏi nhưng ánh mắt rất chăm chú."
   pursuits: [study]
   when: "age >= 28 && age <= 80 && skills.scholarship >= 50"
@@ -385,7 +385,7 @@
 
 - id: path_family_w2_child_other_path
   status: reviewed
-  title: "Đứa nhỏ muốn đi lối khác"
+  title: "Lối rẽ của con"
   text: "Đứa lớn trong nhà không muốn nối nghề của gia đình mà đòi theo một việc hoàn toàn khác."
   pursuits: [family]
   when: "age >= 30 && age <= 65"
@@ -415,7 +415,7 @@
 
 - id: path_family_w2_crowded_house
   status: reviewed
-  title: "Nhà chật người"
+  title: "Mái nhà chật"
   text: "Mấy người thân từ xa về ở nhờ cùng một lúc, căn nhà đang chật lại càng thêm chen chúc."
   pursuits: [family]
   when: "age >= 25 && age <= 70"
@@ -446,7 +446,7 @@
 
 - id: path_family_w2_child_fever
   status: reviewed
-  title: "Đêm đứa nhỏ sốt cao"
+  title: "Cơn sốt giữa đêm"
   text: "Giữa đêm, đứa nhỏ trong nhà nóng ran người, thở khó nhọc, còn nơi chữa bệnh gần nhất cách cả buổi đường."
   pursuits: [family]
   when: "age >= 25 && age <= 70"
@@ -476,7 +476,7 @@
 
 - id: path_family_w2_inheritance_split
   status: reviewed
-  title: "Chia phần của người đã khuất"
+  title: "Bàn chuyện chia phần"
   text: "Người lớn tuổi trong nhà vừa mất, các anh chị em tụ lại bàn chuyện chia phần ruộng đất và đồ đạc để lại."
   pursuits: [family]
   when: "age >= 35 && age <= 75"
@@ -505,8 +505,8 @@
 
 - id: path_family_w2_child_leaves
   status: reviewed
-  title: "Đứa lớn ra ở riêng"
-  text: "Đứa lớn trong nhà đủ lớn để dựng cuộc sống riêng, và nó ngập ngừng báo bạn sẽ dọn ra ở."
+  title: "Ngày ra ở riêng"
+  text: "Đứa lớn trong nhà đã đủ lớn để dựng cuộc sống riêng, và nó ngập ngừng báo bạn sẽ dọn ra ở."
   pursuits: [family]
   when: "age >= 45 && age <= 80"
   scene: [hearth, clear]
@@ -534,7 +534,7 @@
 
 - id: path_family_w2_empty_chair
   status: reviewed
-  title: "Chiếc ghế bỏ trống"
+  title: "Chiếc ghế trống"
   text: "Trong bữa cơm ngày giỗ, một người họ hàng đã mấy năm không về vì giận nhau chuyện cũ. Cả nhà đều nhớ nhưng chẳng ai nhắc."
   pursuits: [family]
   when: "age >= 50 && age <= 90"
@@ -565,8 +565,8 @@
 
 - id: path_faith_w2_hard_question
   status: reviewed
-  title: "Câu hỏi về nỗi khổ"
-  text: "Một người trẻ trong cộng đồng hỏi bạn vì sao người tốt vẫn chịu khổ. Câu hỏi ấy từng làm bạn mất ngủ."
+  title: "Nỗi khổ của người lành"
+  text: "Một người trẻ trong cộng đồng hỏi bạn vì sao người tốt vẫn phải chịu khổ. Câu hỏi ấy từng làm bạn mất ngủ."
   pursuits: [faith]
   when: "age >= 20 && skills.spirituality >= 30 && skills.spirituality < 75"
   scene: [altar, night]
@@ -597,7 +597,7 @@
 
 - id: path_faith_w2_community_fund
   status: reviewed
-  title: "Quỹ của cộng đồng"
+  title: "Quỹ chung, việc nhà"
   text: "Cộng đồng giao cho bạn giữ quỹ góp để lo việc chung. Đúng hôm ấy, nhà bạn cũng đang cần gấp một khoản."
   pursuits: [faith]
   when: "age >= 25 && skills.spirituality >= 32 && skills.spirituality < 75"
@@ -629,7 +629,7 @@
 
 - id: path_faith_w2_great_festival
   status: reviewed
-  title: "Ngày lễ lớn của cả vùng"
+  title: "Đại lễ cả vùng"
   text: "Ngày lễ lớn sắp đến, người ta cần một người điều phối việc bày biện, tiếp khách và giữ trật tự cho cả vùng."
   pursuits: [faith]
   when: "age >= 22 && skills.spirituality >= 30 && skills.spirituality < 75"
@@ -661,8 +661,8 @@
 
 - id: path_faith_w2_split_in_community
   status: reviewed
-  title: "Bất đồng giữa người cùng đạo"
-  text: "Trong cộng đồng có hai nhóm bất đồng về cách thực hành một nghi thức. Cả hai nhóm mong bạn đứng về phía mình."
+  title: "Hai phía bàn thờ"
+  text: "Trong cộng đồng có hai nhóm bất đồng về cách thực hành một nghi thức. Cả hai nhóm đều mong bạn đứng về phía mình."
   pursuits: [faith]
   when: "age >= 28 && skills.spirituality >= 38 && skills.spirituality < 75"
   scene: [altar, rain]
@@ -691,7 +691,7 @@
 
 - id: path_faith_w2_guiding_role
   status: reviewed
-  title: "Lời mời dẫn dắt"
+  title: "Người dẫn đường"
   text: "Các bậc cao niên trong cộng đồng đề nghị bạn nhận vai trò dẫn dắt việc lễ và giảng dạy cho người mới."
   pursuits: [faith]
   when: "age >= 35 && skills.spirituality >= 52"
@@ -723,8 +723,8 @@
 
 - id: path_faith_w2_bedside_vigil
   status: reviewed
-  title: "Ở bên người sắp mất"
-  text: "Một người cùng đạo sắp lìa đời và xin bạn ngồi bên cạnh đêm cuối, vì họ không còn ai thân."
+  title: "Đêm cuối bên giường"
+  text: "Một người cùng đạo sắp lìa đời và xin bạn ngồi bên cạnh đêm cuối, vì họ chẳng còn ai thân thích."
   pursuits: [faith]
   when: "age >= 30 && skills.spirituality >= 52"
   scene: [altar, night]
@@ -757,7 +757,7 @@
 
 - id: path_civil_w2_flattering_report
   status: reviewed
-  title: "Bản báo cáo đẹp quá"
+  title: "Những con số đẹp"
   text: "Cấp trên chờ bản báo cáo cuối năm. Số liệu thật chưa đẹp, trong khi một đồng liêu đã làm đẹp bản của mình."
   pursuits: [civil]
   when: "age >= 22 && age <= 62 && power >= 10 && power < 40"
@@ -789,7 +789,7 @@
 
 - id: path_civil_w2_merit_review
   status: reviewed
-  title: "Kỳ xét thành tích"
+  title: "Một ghế, hai người"
   text: "Đợt xét thành tích tới, chỉ còn một chỗ thăng chức mà bạn và một đồng liêu cùng đủ điều kiện."
   pursuits: [civil]
   when: "age >= 25 && age <= 60 && power >= 10 && power < 45"
@@ -819,8 +819,8 @@
 
 - id: path_civil_w2_unpopular_rule
   status: reviewed
-  title: "Quy định ai cũng ngại"
-  text: "Cấp trên ban xuống một quy định mới mà dân chúng ngại và nhiều đồng liêu bảo chỉ nên làm lấy lệ. Việc thi hành giao cho bạn."
+  title: "Lệ trên ban xuống"
+  text: "Cấp trên ban xuống một quy định mới mà dân chúng ngại và nhiều đồng liêu bảo chỉ nên làm lấy lệ. Việc thi hành lại giao cho bạn."
   pursuits: [civil]
   when: "age >= 28 && power >= 20 && power < 60"
   scene: [desk, rain]
@@ -850,7 +850,7 @@
 
 - id: path_civil_w2_patron_leaves
   status: reviewed
-  title: "Người đỡ đầu đổi chỗ"
+  title: "Ghế trên đổi chủ"
   text: "Cấp trên từng nâng đỡ bạn được điều đi nơi khác, chỗ của họ thuộc về một người chưa biết bạn là ai."
   pursuits: [civil]
   when: "age >= 30 && power >= 25 && power < 70"
@@ -880,7 +880,7 @@
 
 - id: path_civil_w2_backlog_door
   status: reviewed
-  title: "Đơn từ chất cao"
+  title: "Chồng đơn cuối ngày"
   text: "Đơn từ dân gửi lên chồng cao đến mức không thể xem hết trong tuần, nhiều người đã chờ nhiều tháng."
   pursuits: [civil]
   when: "age >= 22 && power >= 8 && power < 35"
@@ -911,7 +911,7 @@
 
 - id: path_civil_w2_pick_successor
   status: reviewed
-  title: "Chọn người kế cận"
+  title: "Người kế cận"
   text: "Đến lúc bạn phải đề cử người thay thế. Một người thân quen đang xin xỏ, còn một người khác giỏi hơn mà ít gần gũi bạn."
   pursuits: [civil]
   when: "age >= 40 && age <= 70 && power >= 35"
@@ -944,7 +944,7 @@
 
 - id: path_military_w2_new_recruits
   status: reviewed
-  title: "Lính mới về đơn vị"
+  title: "Lính mới nhập ngũ"
   text: "Một nhóm lính mới về đơn vị, nhiều người còn chưa biết cầm vũ khí cho đúng cách. Cấp trên giao bạn kèm cặp họ."
   pursuits: [military]
   when: "age >= 20 && age <= 55 && skills.combat >= 25 && skills.combat < 70"
@@ -976,8 +976,8 @@
 
 - id: path_military_w2_long_march
   status: reviewed
-  title: "Cuộc hành quân dài"
-  text: "Đơn vị đi bộ nhiều ngày dưới trời nóng. Một đồng đội kiệt sức, bước chậm dần và tụt lại cuối hàng."
+  title: "Đường hành quân"
+  text: "Đơn vị đi bộ nhiều ngày dưới trời nắng gắt. Một đồng đội kiệt sức, bước chậm dần rồi tụt lại cuối hàng."
   pursuits: [military]
   when: "age >= 18 && age <= 50 && skills.combat >= 25 && skills.combat < 70"
   scene: [rifle, clear]
@@ -1008,7 +1008,7 @@
 
 - id: path_military_w2_short_rations
   status: reviewed
-  title: "Phần lương thực thiếu"
+  title: "Kho lương cạn dần"
   text: "Đường tiếp tế bị chậm, kho chỉ còn đủ cho nửa số người. Người giữ kho âm thầm hỏi bạn có muốn lấy phần trước không."
   pursuits: [military]
   when: "age >= 20 && age <= 55 && power >= 5"
@@ -1039,8 +1039,8 @@
 
 - id: path_military_w2_retreat_order
   status: reviewed
-  title: "Lệnh rút lui"
-  text: "Đơn vị nhận lệnh bỏ trận địa. Phía sau còn mấy người bị thương chưa kịp khiêng đi, và thời gian không còn nhiều."
+  title: "Giữa làn rút lui"
+  text: "Đơn vị nhận lệnh bỏ trận địa. Phía sau còn mấy người bị thương chưa kịp khiêng đi, và thời gian chẳng còn nhiều."
   pursuits: [military]
   when: "age >= 20 && age <= 55 && power >= 12 && skills.combat >= 30"
   scene: [rifle, fog]
@@ -1070,7 +1070,7 @@
 
 - id: path_military_w2_promotion_list
   status: reviewed
-  title: "Danh sách thăng cấp"
+  title: "Cuối danh sách"
   text: "Có đợt xét thăng cấp, tên bạn nằm gần cuối danh sách. Một người đồng cấp đang vận động để lên trước."
   pursuits: [military]
   when: "age >= 25 && age <= 55 && power >= 20"
@@ -1100,7 +1100,7 @@
 
 - id: path_military_w2_stay_instructor
   status: reviewed
-  title: "Ở lại làm huấn luyện"
+  title: "Vết thương cũ"
   text: "Vết thương cũ nhức mỗi khi trời trở, cấp trên đề nghị bạn ở lại làm người huấn luyện thay vì ra trận lần nữa."
   pursuits: [military]
   when: "age >= 35 && age <= 60 && power >= 15 && skills.combat >= 50 && facts.war_veteran"
@@ -1134,7 +1134,7 @@
 
 - id: path_corrupt_w2_favor_for_friend
   status: reviewed
-  title: "Nhờ vả của người quen"
+  title: "Phong bì trên bàn"
   text: "Một người quen cũ tìm đến, nhờ bạn thêm tên họ vào danh sách được duyệt vì họ chậm hạn hồ sơ. Họ để lại một phong bì ngay trên bàn."
   pursuits: [corrupt]
   when: "age >= 22 && power >= 10 && power < 50"
@@ -1165,7 +1165,7 @@
 
 - id: path_corrupt_w2_cut_to_subordinates
   status: reviewed
-  title: "Phần chia cho cấp dưới"
+  title: "Miếng bánh dưới trướng"
   text: "Khoản tiền lót tay tháng này lớn hơn thường lệ. Cấp dưới của bạn nhìn nhau, ai cũng chờ bạn nói chia thế nào."
   pursuits: [corrupt]
   when: "age >= 25 && power >= 15 && power < 55"
@@ -1198,7 +1198,7 @@
 
 - id: path_corrupt_w2_clerk_whistle
   status: reviewed
-  title: "Viên thư ký hay thắc mắc"
+  title: "Ánh mắt nơi bàn giấy"
   text: "Một viên thư ký trong cơ quan bắt đầu hỏi về những khoản chi không rõ nguồn. Cậu ta còn trẻ và chưa biết đứng phe nào."
   pursuits: [corrupt]
   when: "age >= 28 && power >= 20 && heat >= 8"
@@ -1230,7 +1230,7 @@
 
 - id: path_corrupt_w2_broker_deal
   status: reviewed
-  title: "Người môi giới"
+  title: "Chữ ký qua tay"
   text: "Một người đứng giữa mang đến đề nghị: chuyển giúp một khoản từ cấp trên xuống nhà thầu, bạn chỉ ký cho qua và nhận phần trăm."
   pursuits: [corrupt]
   when: "age >= 30 && power >= 25 && power < 70"
@@ -1262,7 +1262,7 @@
 
 - id: path_corrupt_w2_burn_ledgers
   status: reviewed
-  title: "Chồng sổ cũ"
+  title: "Những dòng khó giải thích"
   text: "Có tin sắp có đợt kiểm tra. Sổ sách mấy năm trước có những dòng ghi chẳng giải thích nổi."
   pursuits: [corrupt]
   when: "age >= 30 && power >= 30 && heat >= 10"
@@ -1295,7 +1295,7 @@
 
 - id: path_corrupt_w2_patron_return_favor
   status: reviewed
-  title: "Nhà bảo trợ đòi đáp lễ"
+  title: "Món nợ ân tình"
   text: "Người từng đỡ đầu bạn lâu nay gửi lời: đã đến lúc bạn trả ơn bằng một việc không nằm trong chức trách."
   pursuits: [corrupt]
   when: "age >= 35 && power >= 40"
@@ -1329,7 +1329,7 @@
 
 - id: path_trade_w2_buyer_squeeze
   status: reviewed
-  title: "Khách mua lớn ép giá"
+  title: "Thế ép giá"
   text: "Người mua nhiều hàng nhất của bạn bảo giá phải giảm một phần ba, nếu không họ sẽ sang chỗ khác."
   pursuits: [trade]
   when: "age >= 22 && skills.commerce >= 30 && skills.commerce < 75"
@@ -1361,7 +1361,7 @@
 
 - id: path_trade_w2_hire_helper
   status: reviewed
-  title: "Thuê người trông quầy"
+  title: "Thêm một đôi tay"
   text: "Hàng nhiều đến mức bạn không thể xoay xở một mình. Một người trẻ xin vào làm, chưa quen việc nhưng chăm chỉ."
   pursuits: [trade]
   when: "age >= 22 && skills.commerce >= 30 && skills.commerce < 75"
@@ -1393,7 +1393,7 @@
 
 - id: path_trade_w2_dead_stock
   status: reviewed
-  title: "Hàng tồn quá mùa"
+  title: "Hàng ế cuối mùa"
   text: "Mẻ hàng nhập từ mùa trước bán không hết, mùa mới sắp tới và người ta đã chuộng thứ khác."
   pursuits: [trade]
   when: "age >= 22 && skills.commerce >= 30 && skills.commerce < 75"
@@ -1424,7 +1424,7 @@
 
 - id: path_trade_w2_price_war
   status: reviewed
-  title: "Cuộc chạy đua hạ giá"
+  title: "Sạp bên hạ giá"
   text: "Một người mới mở quầy ngay cạnh, hạ giá thấp hơn bạn để kéo khách. Mỗi tuần khách vãng đi một chút."
   pursuits: [trade]
   when: "age >= 25 && skills.commerce >= 38 && skills.commerce < 75"
@@ -1456,7 +1456,7 @@
 
 - id: path_trade_w2_long_contract
   status: reviewed
-  title: "Hợp đồng bao tiêu dài hạn"
+  title: "Chuyến hàng ba năm"
   text: "Một chủ lớn đề nghị mua toàn bộ hàng của bạn trong ba năm với giá cố định. Giá hấp dẫn nhưng bạn sẽ phụ thuộc vào họ."
   pursuits: [trade]
   when: "age >= 30 && skills.commerce >= 50"
@@ -1488,7 +1488,7 @@
 
 - id: path_trade_w2_partner_in_trouble
   status: reviewed
-  title: "Bạn buôn gặp nạn"
+  title: "Bạn buôn sa cơ"
   text: "Một người bạn buôn lâu năm của bạn làm ăn thất bại, nợ nhiều nơi, và đến xin bạn cho vay để khỏi bị siết đồ."
   pursuits: [trade]
   when: "age >= 30 && skills.commerce >= 50"
@@ -1522,7 +1522,7 @@
 
 - id: path_con_w2_partner_cut
   status: reviewed
-  title: "Kẻ cùng làm đòi chia đôi"
+  title: "Phần chia của kẻ gác cửa"
   text: "Người cùng bạn dàn dựng vụ làm ăn gần đây đòi chia đôi, dù phần việc của họ chỉ là đứng ngoài canh chừng."
   pursuits: [con]
   when: "age >= 22 && skills.deception >= 30 && skills.deception < 75"
@@ -1555,7 +1555,7 @@
 
 - id: path_con_w2_victim_returns
   status: reviewed
-  title: "Nạn nhân quay lại"
+  title: "Người cũ tìm đến"
   text: "Một người từng bị bạn lừa trở lại, không giận dữ mà chỉ muốn hỏi: có phải bạn đã nhận tiền của họ không."
   pursuits: [con]
   when: "age >= 22 && skills.deception >= 30 && skills.deception < 75 && heat >= 5"
@@ -1587,7 +1587,7 @@
 
 - id: path_con_w2_learn_the_part
   status: reviewed
-  title: "Học thuộc vai"
+  title: "Vào vai thượng lưu"
   text: "Một con mồi giàu có chỉ tin người cùng giới thượng lưu. Để bước vào cửa nhà họ, bạn phải học cách nói, cách ăn mặc và những chuyện họ vẫn bàn."
   pursuits: [con]
   when: "age >= 22 && skills.deception >= 35 && skills.deception < 75"
@@ -1620,7 +1620,7 @@
 
 - id: path_con_w2_recognized
   status: reviewed
-  title: "Người lạ nhận ra bạn"
+  title: "Ánh mắt nhận ra"
   text: "Giữa một buổi họp mặt, có người nhìn bạn lâu rồi hỏi nhỏ: hồi trước bạn có sống ở một nơi khác dưới tên khác không."
   pursuits: [con]
   when: "age >= 25 && skills.deception >= 35 && heat >= 12"
@@ -1650,7 +1650,7 @@
 
 - id: path_con_w2_copycat
   status: reviewed
-  title: "Kẻ bắt chước"
+  title: "Chiêu cũ, tay mới"
   text: "Có người đang dùng đúng chiêu bạn hay dùng, vụng về hơn nhưng liều hơn, và nạn nhân bắt đầu đồn nhau cảnh giác."
   pursuits: [con]
   when: "age >= 30 && skills.deception >= 50"
@@ -1682,7 +1682,7 @@
 
 - id: path_con_w2_honest_offer
   status: reviewed
-  title: "Một lời mời làm ăn thật"
+  title: "Đường làm ăn thật"
   text: "Một người không biết gì về quá khứ của bạn muốn góp vốn làm một nghề đàng hoàng, vì tin bạn có tài ăn nói."
   pursuits: [con]
   when: "age >= 30 && skills.deception >= 50"
@@ -1718,7 +1718,7 @@
 - id: path_gang_w2_smashed_shop
   status: reviewed
   heavy: [violence]
-  title: "Quán quen bị đập phá"
+  title: "Quán quen tan hoang"
   text: "Một quán nằm trong địa bàn của băng bị nhóm lạ kéo đến đập phá giữa đêm. Chủ quán nhìn bạn, chờ một lời đáp."
   pursuits: [gang]
   when: "age >= 20 && underworld >= 20 && underworld < 55"
@@ -1750,7 +1750,7 @@
 
 - id: path_gang_w2_debtor_neighbor
   status: reviewed
-  title: "Món nợ của người cùng khu"
+  title: "Nợ giang hồ"
   text: "Một người cùng khu vay của đàn anh trong băng và trả không nổi. Người ấy khóc xin bạn nói giúp, kẻo bị siết nhà."
   pursuits: [gang]
   when: "age >= 22 && underworld >= 30 && underworld < 65"
@@ -1781,7 +1781,7 @@
 
 - id: path_gang_w2_turf_meeting
   status: reviewed
-  title: "Cuộc họp chia địa bàn"
+  title: "Bàn chia địa bàn"
   text: "Hai băng hẹn gặp ở một nơi kín để chia lại địa bàn. Cả hai bên đều mang theo người, và bạn đứng sau đàn anh."
   pursuits: [gang]
   when: "age >= 22 && underworld >= 40 && underworld < 80"
@@ -1812,7 +1812,7 @@
 
 - id: path_gang_w2_underling_caught
   status: reviewed
-  title: "Đàn em bị bắt"
+  title: "Đàn em sa lưới"
   text: "Một đàn em của bạn bị bắt giữ sau vụ giao hàng. Trong băng, ai cũng chờ xem bạn sẽ làm gì."
   pursuits: [gang]
   when: "age >= 22 && underworld >= 35 && heat >= 15"
@@ -1844,7 +1844,7 @@
 
 - id: path_gang_w2_outside_patron
   status: reviewed
-  title: "Người ngoài vòng giang hồ"
+  title: "Lời mời ngoài vòng"
   text: "Một chủ làm ăn có tiếng, chẳng ai thấy trong giới, kín đáo hỏi bạn có muốn làm việc riêng cho ông ta không."
   pursuits: [gang]
   when: "age >= 25 && underworld >= 50 && underworld < 85"
@@ -1874,7 +1874,7 @@
 
 - id: path_gang_w2_young_challenger
   status: reviewed
-  title: "Kẻ trẻ đòi chỗ"
+  title: "Sóng sau đè sóng trước"
   text: "Một người trẻ trong băng đang lên nhanh, không giấu ý định vượt mặt bạn. Cả băng chờ xem bạn xử trí thế nào."
   pursuits: [gang]
   when: "age >= 30 && underworld >= 60 && skills.combat >= 35"

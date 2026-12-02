@@ -50,7 +50,7 @@ export const strings = {
     lifespan: "Tuổi thọ",
     lifespanValue: (age: number, expected: number) => `${age} tuổi (kỳ vọng lúc sinh: ${expected})`,
     family: "Gia đình",
-    familyValue: (children: number, living: number) => `${children} con · ${living} người thân, bạn bè còn sống`,
+    familyValue: (children: number, living: number) => `${children} con, ${living} người thân và bạn bè còn sống`,
     wealthLeft: "Tài sản để lại",
     noWealth: "Không để lại gì",
     deeds: "Hành vi đã ghi",

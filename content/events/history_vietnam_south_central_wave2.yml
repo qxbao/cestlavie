@@ -10,8 +10,8 @@
   brief: vietnam_south_central/1975-2000
   salience: major
   scene: [village, day]
-  title: "Tháng Ba trên quốc lộ"
-  text: "Tháng Ba, dòng người từ cao nguyên đổ xuống đường ven biển, cõng theo con nhỏ và bao gạo. Họ dừng trước nhà bạn xin nước."
+  title: "Dòng người tháng Ba"
+  text: "Tháng Ba, dòng người từ cao nguyên đổ xuống đường ven biển, tay bế con nhỏ, lưng cõng bao gạo. Họ dừng trước cổng nhà bạn xin ngụm nước."
   when: 'year == 1975 && age >= 14 && !in_service && !in_prison'
   weight: 20
   once: true
@@ -27,17 +27,17 @@
       label: "Cùng cả nhà nhập vào dòng người đi về phía nam"
       outcomes:
         - weight: 5
-          text: "Bạn đi theo đoàn người trên đường dài, đói và mệt. Nhiều ngày sau, bạn tới nơi và không biết nhà cũ còn hay mất."
+          text: "Bạn nhập vào đoàn người trên con đường dài, bụng đói, chân rã rời. Nhiều ngày sau mới tới nơi, bạn cũng chẳng biết nhà cũ giờ còn hay mất."
           effects: { health: -3, happiness: -3, money: -0.2 }
         - weight: 5
           bad: true
           text: "Đường tắc vì xe cộ và bạn lạc người đi cùng nhiều ngày."
           effects: { relations: -3, happiness: -4, health: -2 }
     - id: stay
-      label: "Đóng cửa ở nhà chờ mọi chuyện"
+      label: "Đóng cổng ở nhà chờ tin"
       outcomes:
         - weight: 1
-          text: "Tiếng người qua đường ngoài cổng kéo dài suốt hai ngày. Bạn ngồi trong nhà nghe tin từ chiếc đài nhỏ."
+          text: "Tiếng bước chân ngoài cổng kéo dài suốt hai ngày đêm. Bạn ngồi trong nhà, dỏng tai nghe tin từ chiếc đài nhỏ."
           effects: { happiness: -3 }
 
 - id: hist_w2_sc_hamlet_summons
@@ -46,8 +46,8 @@
   brief: vietnam_south_central/1975-2000
   salience: major
   scene: [village, desk]
-  title: "Giấy gọi người từng làm ở xã ấp"
-  text: "Ủy ban mới gọi những người từng làm việc ở xã, ấp dưới chính quyền cũ lên khai báo. Nhiều người đi rồi không về sau vài ngày như đã báo."
+  title: "Giấy gọi lên xã"
+  text: "Ủy ban mới gọi những người từng làm ở xã, ấp dưới chính quyền cũ lên khai báo. Nhiều người đi rồi, quá mấy ngày hẹn vẫn chẳng thấy về."
   when: 'year >= 1975 && year <= 1976 && age >= 20 && age <= 60 && (power >= 10 || pursuit == "civil" || secondary == "civil")'
   weight: 12
   once: true
@@ -56,12 +56,12 @@
       label: "Lên khai báo đúng hẹn"
       outcomes:
         - weight: 5
-          text: "Bạn khai rõ việc đã làm và bị đưa đi học tập. Ngày về lùi dần từng tháng."
+          text: "Bạn khai rõ mọi việc đã làm rồi bị đưa đi học tập. Ngày về cứ lùi dần theo từng tháng."
           effects: { health: -3, happiness: -4 }
           facts: { set: [reeducation] }
           plan: { event: hist_w2_sc_release, in_years: 2 }
         - weight: 5
-          text: "Sau mấy tuần, bạn được về với tờ giấy xác nhận và lời dặn không được đi xa."
+          text: "Sau mấy tuần, bạn được về với tờ giấy xác nhận cùng lời dặn không được đi đâu xa."
           effects: { happiness: -2, heat: 2 }
           facts: { set: [reeducation] }
           plan: { event: hist_w2_sc_release, in_years: 1 }
@@ -91,8 +91,8 @@
   sensitive: true
   brief: vietnam_south_central/1975-2000
   scene: [village, day]
-  title: "Giấy tha về"
-  text: "Giấy tha về đến sau những tháng năm dài. Về làng, bạn phải ghi tên vào sổ quản chế, còn ruộng cũ đã thuộc về người khác."
+  title: "Ngày trở về"
+  text: "Giấy tha về đến tay sau những tháng năm dài. Về lại làng, bạn phải ghi tên vào sổ quản chế, còn ruộng cũ thì đã thuộc về người khác."
   when: 'facts.reeducation && year >= 1976 && year <= 1992'
   planned: true
   weight: 1
@@ -355,7 +355,7 @@
       label: "Gói gạo, quần áo tiễn người thân"
       outcomes:
         - weight: 1
-          text: "Bạn gói gạo, muối rang và vài bộ quần áo vào túi vải. Người ấy đi từ sáng sớm, chỉ ngoái lại một lần ở đầu ngõ."
+          text: "Bạn gói gạo, muối rang cùng vài bộ quần áo vào chiếc túi vải. Người ấy đi từ sáng sớm, chỉ ngoái lại nhìn một lần ở đầu ngõ."
           effects: { money: -0.1, relations: 2, happiness: -3 }
     - id: ask
       label: "Lên ủy ban hỏi hạn ngày về"
@@ -407,7 +407,7 @@
       label: "Bỏ nghề cũ, xin việc tay chân"
       outcomes:
         - weight: 1
-          text: "Bạn cất bút, giáo án hay áo lễ xuống đáy hòm, xin làm việc tay chân. Tiền công bèo bọt, bù lại ít ai để ý."
+          text: "Bạn cất bút, giáo án hay áo lễ xuống đáy hòm, xin đi làm việc tay chân. Tiền công bèo bọt, nhưng bù lại ít ai để ý tới."
           effects: { money: -0.1, knowledge: -1, happiness: -2, heat: -1 }
 
 - id: hist_w2_sc_camp_parcel
@@ -415,8 +415,8 @@
   sensitive: true
   brief: vietnam_south_central/1975-2000
   scene: [village, envelope]
-  title: "Gói đồ thăm nuôi"
-  text: "Người thân của bạn đang ở trại cải tạo. Cứ vài tháng mới được gửi một gói thăm nuôi, trong khi gạo trong nhà cũng đang cạn."
+  title: "Chuyến thăm nuôi"
+  text: "Người thân của bạn đang ở trại cải tạo. Cứ vài tháng mới được gửi một gói thăm nuôi, trong khi gạo trong nhà cũng đã cạn dần."
   when: 'year >= 1976 && year <= 1982 && age >= 18 && age <= 70 && alive.father + alive.sibling + alive.spouse + alive.child >= 1'
   weight: 8
   once: true
@@ -434,8 +434,8 @@
           text: "Hai tháng sau gói đồ mới tới nơi, vơi mất vài món."
           effects: { money: -0.1, relations: 1, happiness: -1 }
     - id: keep
-      label: "Giữ lại gạo tiền lo cho người nhà"
+      label: "Ở nhà, giữ lại gạo tiền"
       outcomes:
         - weight: 1
-          text: "Bạn ở nhà. Bữa cơm của cả nhà đỡ thiếu hụt, nhưng người trong trại chẳng nhận được gì."
+          text: "Bạn đành ở nhà. Bữa cơm của cả nhà đỡ thiếu hụt, nhưng người trong trại chẳng nhận được gì."
           effects: { happiness: -3, relations: -3 }

@@ -5,8 +5,8 @@
 
 - id: adult_evening_class
   status: reviewed
-  title: "Lớp học buổi tối"
-  text: "Lớp học dành cho người đi làm đã khai giảng. Chiều tối, bạn ôm cặp sách tới lớp, ngồi cạnh những người cũng lỡ dở chuyện học như mình."
+  title: "Đèn sách buổi tối"
+  text: "Lớp học dành cho người đi làm đã khai giảng. Chiều tối nào bạn cũng ôm cặp sách tới lớp, ngồi cạnh những người cũng lỡ dở chuyện học hành như mình."
   when: '(facts.edu == "" || facts.edu == "primary" || facts.edu == "lower") && !in_school && !in_prison'
   planned: true
   scene: [desk]
@@ -16,7 +16,7 @@
       label: "Theo học đến cùng"
       outcomes:
         - weight: 3
-          text: "Hai năm đèn sách buổi tối, bạn cầm trên tay tấm bằng tốt nghiệp trung học. Cánh cửa từng khép giờ đã mở lại."
+          text: "Sau hai năm đèn sách buổi tối, cuối cùng bạn cũng cầm trên tay tấm bằng tốt nghiệp trung học. Cánh cửa từng khép lại giờ đã mở ra."
           effects: { knowledge: 3, happiness: 2 }
           skills: { scholarship: 2 }
           facts: { set_values: { edu: upper }, clear: [dropped_out] }
@@ -26,13 +26,13 @@
             - { when: "occupation != \"\"", mult: 1.2, why: "bạn có việc làm ổn định để theo học" }
         - weight: 2
           bad: true
-          text: "Cơm áo và việc nhà dồn dập, bạn nghỉ thưa dần rồi bỏ lớp giữa chừng."
+          text: "Cơm áo gạo tiền và việc nhà dồn dập, bạn nghỉ thưa dần rồi đành bỏ lớp giữa chừng."
           effects: { happiness: -1, knowledge: 1 }
     - id: quit
       label: "Thôi, để dịp khác"
       outcomes:
         - weight: 1
-          text: "Bạn xin rút tên khỏi lớp. Cơm áo trước mắt vẫn nặng hơn một tấm bằng."
+          text: "Bạn xin rút tên khỏi lớp. Gánh nặng cơm áo trước mắt vẫn nặng hơn một tấm bằng."
           effects: { happiness: -1 }
 
 # The end of a language course taken from Spend & invest (course_language): it raises Học vấn, which the exit permit
@@ -40,17 +40,17 @@
 - id: course_language_done
   status: reviewed
   title: "Hết khóa ngoại ngữ"
-  text: "Khóa ngoại ngữ đã đến buổi cuối. Bạn đọc được một trang báo nước ngoài, dù tay vẫn kè kè cuốn từ điển."
+  text: "Khóa ngoại ngữ đã đến buổi cuối. Bạn đã đọc được một trang báo nước ngoài, dù tay vẫn kè kè cuốn từ điển."
   when: "false"
   still: '!in_prison'
   scene: [desk]
   weight: 1
   outcomes:
     - weight: 3
-      text: "Bạn bắt đầu nói được vài câu giao tiếp, nghe kịp người bản xứ khi họ nói chậm."
+      text: "Bạn bắt đầu nói được vài câu giao tiếp, cũng nghe kịp người bản xứ khi họ nói chậm."
       effects: { happiness: 1 }
       skills: { scholarship: 3 }
     - weight: 1
       bad: true
-      text: "Bạn theo không kịp lớp, mấy chữ học được cứ rơi rụng dần."
+      text: "Bạn theo không kịp cả lớp, mấy chữ mới học được cứ thế rơi rụng dần."
       skills: { scholarship: 1 }

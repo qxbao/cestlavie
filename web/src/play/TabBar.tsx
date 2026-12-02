@@ -12,8 +12,8 @@ export function TabBar({ tabs, active, onSelect }: { tabs: Tab[]; active: string
         {tabs.map((tab) => (
           <button key={tab.id} type="button" role="tab" className="tab-btn w-full px-1" aria-selected={tab.id === active}
             onClick={() => onSelect(tab.id)}>
-            {tab.icon && <Icon name={tab.icon} className="tab-icon" />}
-            <span className="block">{tab.label}</span>
+            {tab.icon && <span className="tab-mark" aria-hidden="true"><Icon name={tab.icon} className="tab-icon" /></span>}
+            <span className="tab-label">{tab.label}</span>
           </button>
         ))}
       </div>

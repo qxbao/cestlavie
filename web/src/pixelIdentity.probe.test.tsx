@@ -97,7 +97,7 @@ test("Chân dung trong Kiếp theo tuổi và giới tính, lúc qua đời và 
   deathView.unmount();
 
   const rankedAlt = "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Câu hồn sứ";
-  const wandererAlt = "Chân dung Linh hồn của bạn: hồn lang thang";
+  const wandererAlt = "Chân dung Linh hồn lang thang của bạn";
   const subtitle = /Âm phủ(?:\s+[–-]\s+Lục Đạo)?\s+·\s+Thập Điện Diêm Vương/i;
   for (const variant of [
     { label: "ranked Soul in the Afterlife", stage: "afterlife", role, alt: rankedAlt, picture: soulPicture },

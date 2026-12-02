@@ -169,11 +169,15 @@ func (l *Life) officeOdds(env content.Env, t officeTarget) float64 {
 	return min(r.Max, max(r.Min, p))
 }
 
-func (l *Life) officeVerb(row *content.OfficeRow, dark bool) content.OfficeWay {
-	if dark {
-		return content.OfficeWay{Title: l.c.Offices.Rules.Dark.Title, Text: l.c.Offices.Ways[row.Way].Text}
+func (l *Life) officeVerb(row *content.OfficeRow, track string, dark bool) content.OfficeWay {
+	way := row.Way
+	if track == content.TrackArmy {
+		way = content.WayCommand // a rank is sought from superiors, whatever way the row's politics take
 	}
-	return l.c.Offices.Ways[row.Way]
+	if dark {
+		return content.OfficeWay{Title: l.c.Offices.Rules.Dark.Title, Text: l.c.Offices.Ways[way].Text}
+	}
+	return l.c.Offices.Ways[way]
 }
 
 // officeOptions are the bid rows of the Spend & invest panel.
@@ -196,7 +200,7 @@ func (l *Life) officeOptions(env content.Env) []SpendOption {
 		ladder := row.Track(t.track)
 		off := ladder[t.rank]
 		price := book.PriceOf(ladder, t.rank) * l.market.medianIncome
-		verb := l.officeVerb(row, t.dark)
+		verb := l.officeVerb(row, t.track, t.dark)
 		risk := RiskMedium
 		if t.dark {
 			risk = RiskHigh
@@ -375,7 +379,7 @@ func (l *Life) bidOffice(action, id string) ([]Entry, error) {
 	env := l.envAt(year)
 	odds := l.officeOdds(env, *target)
 	l.office.bidYear = year
-	verb := l.officeVerb(row, target.dark)
+	verb := l.officeVerb(row, track, target.dark)
 	entry := Entry{EventID: action, Title: verb.Title + ": " + ladder[target.rank].Title, MoneyChange: -price}
 	l.changeMoney(-price)
 	if target.dark {
@@ -385,6 +389,12 @@ func (l *Life) bidOffice(action, id string) ([]Entry, error) {
 		l.deeds = append(l.deeds, Deed{Year: year, Age: year - l.birthYear, Kind: dark.Deed, EventID: action})
 	}
 	if l.workRand(year, officeBidStream).Float64() >= odds {
+		// Part of a failed bid comes back: with the whole price lost, a district chief needed years of savings for
+		// each try and never climbed a second rung (2026-12-01 and 2026-12-02 playtests).
+		if back := price * book.Rules.FailedRefund; back > 0 {
+			l.changeMoney(back)
+			entry.MoneyChange += back
+		}
 		entry.Text = joinLines(verb.Text, book.Rules.Lines.Failed)
 		entry.Explanation = book.Rules.Lines.FailedWhy
 	} else {
@@ -461,9 +471,9 @@ func (l *Life) advanceOffice() []Entry {
 		l.leaveOffice(lines.Retired, &e)
 		// The line says the holder retires: the trade under the Office ends too (2026-12-01 playtest: a Politburo
 		// member sent home at 75 worked on to 95, past every retirement card's window).
-		if l.work.job != nil {
-			l.hookRetire(content.RetireFull, &e)
-		}
+		// A holder with no trade under the Office retires too, so the retirement card and pension follow
+		// (2026-12-02 playtest: the retirement card of a General Secretary came two years after the line).
+		l.hookRetire(content.RetireFull, &e)
 	}
 	if !o.held() {
 		return []Entry{e}

@@ -169,7 +169,8 @@ func (l *Life) chooseDebt(id string) (Entry, error) {
 	event := l.pendingDebt
 	if event == content.DebtOfferID {
 		if id == declineLoan {
-			return Entry{EventID: event, Text: d.Decline.Text, Explanation: d.Why}, nil
+			// No "why": the agreed terms explain a loan taken, not one turned down (2026-12-02 playtest).
+			return Entry{EventID: event, Text: d.Decline.Text}, nil
 		}
 		lenderID, ok := strings.CutPrefix(id, borrowPrefix)
 		if ok {
@@ -246,6 +247,7 @@ func (l *Life) chooseDebt(id string) (Entry, error) {
 			l.changeEmployment(option.Employment, &e)
 			l.setFacts(option.Facts)
 			l.schedule(option.Plan, l.year, "")
+			l.hookKarma(option.Karma)
 			return e, nil
 		}
 	}

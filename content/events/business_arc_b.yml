@@ -8,7 +8,7 @@
 # --- A hard year with a named cause ----------------------------------------------------------------------------------
 - id: biz_hard_big_store
   status: reviewed
-  title: "Cửa hàng lớn mở đầu phố"
+  title: "Đối thủ đầu phố"
   text: "Cửa hàng lớn vừa khai trương đầu phố, bày đủ thứ giống hệt hàng nhà bạn mà giá rẻ hơn thấy rõ. Khách quen vẫn ghé, nhưng khách vãng lai thưa hẳn."
   when: 'age >= 18 && (businesses["vegetable_stall"] || businesses["grocery"] || businesses["bakery"] || businesses["pharmacy"] || businesses["tailor_shop"] || businesses["farm_supply"])' # a shop selling goods, never a workshop or a dark business
   scene: [market, market_stall]
@@ -43,7 +43,7 @@
 
 - id: biz_hard_lost_client
   status: reviewed
-  title: "Mất mối hàng lớn"
+  title: "Mối quen rời đi"
   text: "Mối khách lấy hàng đều mấy năm nay báo tin sẽ chuyển sang chỗ khác. Họ chẳng chê trách câu nào, chỉ bảo bên kia bỏ giá mềm hơn."
   when: 'len(businesses) > 0 && age >= 18'
   scene: [ledger, desk]
@@ -86,7 +86,7 @@
 
 - id: biz_hard_rent_rise
   status: reviewed
-  title: "Chủ nhà đòi tăng tiền thuê"
+  title: "Tiền thuê tăng vọt"
   text: "Chủ nhà báo từ đầu năm tiền thuê mặt bằng tăng gần gấp rưỡi. Họ bảo đã có người khác sẵn sàng trả giá ấy, không ưng thì cứ dọn đi."
   when: 'len(businesses) > 0 && age >= 20'
   scene: [market, desk]
@@ -172,18 +172,18 @@
 # --- Taking over a parent's business ---------------------------------------------------------------------------------
 - id: biz_parent_ages
   status: reviewed
-  title: "Cha mẹ yếu, cửa hàng cần người"
-  text: "Cha mẹ bạn đã cao tuổi, không còn đứng quầy nổi suốt ngày. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
+  title: "Nghề nhà cần người nối"
+  text: "{Parents} bạn đã cao tuổi, không còn đứng quầy nổi suốt ngày. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
   when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986) && facts.family_trade == "grocery"'
   scene: [market, market_stall]
   weight: 2
   once: true
   choices:
     - id: take_over
-      label: "Đứng ra nhận cửa hàng của cha mẹ"
+      label: "Đứng ra nhận cửa hàng của {parents}"
       outcomes:
         - weight: 1
-          text: "Bạn cầm lấy chùm chìa khóa và cuốn sổ nợ khách quen. Sáng mai bạn sẽ đứng vào chỗ cha mẹ đã đứng bao năm, còn hai người vẫn ngồi cạnh dặn dò, chưa chịu nghỉ hẳn."
+          text: "Bạn cầm lấy chùm chìa khóa và cuốn sổ nợ khách quen. Sáng mai bạn sẽ đứng vào chỗ {parents} đã đứng bao năm, nhưng {parents} vẫn ngồi cạnh dặn dò, chưa chịu nghỉ hẳn."
           effects: { relations: 2, happiness: 1 }
           business: { open: grocery }
           kin: [{ role: parent, bond: 5 }]
@@ -203,24 +203,24 @@
       label: "Nói thật mình không theo nghề nhà"
       outcomes:
         - weight: 1
-          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của cha mẹ. Cửa hàng sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
+          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của {parents}. Cửa hàng sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
           effects: { relations: -1, happiness: 1 }
           kin: [{ role: parent, bond: -4 }]
 
 - id: biz_parent_ages_tailor
   status: reviewed
-  title: "Cha mẹ yếu, tiệm may cần người"
-  text: "Cha mẹ bạn đã cao tuổi, mắt kém tay run, không còn ngồi máy may suốt ngày được nữa. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
+  title: "Tiệm may cần người nối"
+  text: "{Parents} bạn đã cao tuổi, mắt kém tay run, không còn ngồi máy may suốt ngày được nữa. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
   when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986) && facts.family_trade == "tailor_shop"'
   scene: [market, market_stall]
   weight: 2
   once: true
   choices:
     - id: take_over
-      label: "Đứng ra nhận tiệm may của cha mẹ"
+      label: "Đứng ra nhận tiệm may của {parents}"
       outcomes:
         - weight: 1
-          text: "Bạn nhận lại tiệm may nhỏ của nhà. Khách quen mang vải tới, nhắc lại mấy kiểu áo cha mẹ bạn từng cắt, còn bạn học nghề từ chính đôi tay cha mẹ."
+          text: "Bạn nhận lại tiệm may nhỏ của nhà. Khách quen mang vải tới, nhắc lại mấy kiểu áo {parents} bạn từng cắt, còn bạn học nghề từ chính đôi tay {parents}."
           effects: { relations: 2, happiness: 1 }
           business: { open: tailor_shop }
           kin: [{ role: parent, bond: 5 }]
@@ -240,24 +240,24 @@
       label: "Nói thật mình không theo nghề nhà"
       outcomes:
         - weight: 1
-          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của cha mẹ. Tiệm may sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
+          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của {parents}. Tiệm may sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
           effects: { relations: -1, happiness: 1 }
           kin: [{ role: parent, bond: -4 }]
 
 - id: biz_parent_ages_stall
   status: reviewed
-  title: "Cha mẹ yếu, sạp rau cần người"
-  text: "Cha mẹ bạn đã cao tuổi, không còn dậy từ tinh mơ ra chợ dọn sạp nổi nữa. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
+  title: "Sạp rau cần người nối"
+  text: "{Parents} bạn đã cao tuổi, không còn dậy từ tinh mơ ra chợ dọn sạp nổi nữa. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
   when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986) && facts.family_trade == "vegetable_stall"'
   scene: [market, market_stall]
   weight: 2
   once: true
   choices:
     - id: take_over
-      label: "Đứng ra nhận sạp rau của cha mẹ"
+      label: "Đứng ra nhận sạp rau của {parents}"
       outcomes:
         - weight: 1
-          text: "Bạn nhận lại sạp rau ngoài chợ. Cha mẹ dặn kỹ từng góc bày hàng, từng mối mua chịu, cả những buổi phải dậy từ tinh mơ."
+          text: "Bạn nhận lại sạp rau ngoài chợ. {Parents} dặn kỹ từng góc bày hàng, từng mối mua chịu, cả những buổi phải dậy từ tinh mơ."
           effects: { relations: 2, happiness: 1 }
           business: { open: vegetable_stall }
           kin: [{ role: parent, bond: 5 }]
@@ -277,21 +277,21 @@
       label: "Nói thật mình không theo nghề nhà"
       outcomes:
         - weight: 1
-          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của cha mẹ. Sạp rau sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
+          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của {parents}. Sạp rau sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
           effects: { relations: -1, happiness: 1 }
           kin: [{ role: parent, bond: -4 }]
 
 - id: biz_parent_ages_mill
   status: reviewed
-  title: "Cha mẹ yếu, xưởng xay cần người"
-  text: "Cha mẹ bạn đã cao tuổi, không còn vác nổi bao thóc hay trông máy suốt ngày. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
+  title: "Xưởng xay cần người nối"
+  text: "{Parents} bạn đã cao tuổi, không còn vác nổi bao thóc hay trông máy suốt ngày. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
   when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986) && facts.family_trade == "rice_mill"'
   scene: [village, ledger]
   weight: 2
   once: true
   choices:
     - id: take_over
-      label: "Đứng ra nhận xưởng xay của cha mẹ"
+      label: "Đứng ra nhận xưởng xay của {parents}"
       outcomes:
         - weight: 1
           text: "Bạn nhận lại xưởng xay xát của gia đình. Tiếng máy nổ rì rầm gợi nhớ những buổi chiều thuở nhỏ ngồi vọc thóc bên bao tải."
@@ -314,13 +314,13 @@
       label: "Nói thật mình không theo nghề nhà"
       outcomes:
         - weight: 1
-          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của cha mẹ. Xưởng xay sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
+          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của {parents}. Xưởng xay sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
           effects: { relations: -1, happiness: 1 }
           kin: [{ role: parent, bond: -4 }]
 
 - id: biz_small_shop_buyer
   status: reviewed
-  title: "Có người hỏi mua lại tiệm"
+  title: "Người hỏi mua tiệm"
   text: "Một người khách ghé vào hỏi bạn có sang lại tiệm không. Họ ngó qua quầy kệ rồi hỏi giá thuê, xem chừng chỉ nhắm tới đống đồ đạc với hàng tồn trong kho."
   when: 'len(businesses) > 0 && age >= 25'
   scene: [market, market_stall]
@@ -344,7 +344,7 @@
 # --- Employer-tied visa ----------------------------------------------------------------------------------------------
 - id: biz_visa_tied
   status: reviewed
-  title: "Muốn mở quán nhưng giấy phép theo chủ"
+  title: "Giấy phép ràng buộc"
   text: "Bạn đã gom được chút vốn, lại nhắm sẵn một mặt bằng nhỏ để mở quán. Nhưng người lo giấy tờ bảo giấy phép lao động của bạn đang ràng buộc với chủ cũ, chưa thể tự đứng tên mở cơ nghiệp."
   when: 'abroad && facts.status_abroad == "worker" && age >= 22 && age <= 55 && years_here >= 2 && savings >= 0.5'
   scene: [market, desk]

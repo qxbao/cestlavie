@@ -324,6 +324,7 @@ type BusinessLocks struct {
 	Smallest       string `yaml:"smallest"`
 	Pledged        string `yaml:"pledged"`
 	NoLender       string `yaml:"no_lender"`
+	InDebt         string `yaml:"in_debt"` // another loan is still owed: one pledge at a time
 	StakesFull     string `yaml:"stakes_full"`
 	FarAway        string `yaml:"far_away"` // a managed business in a Territory the owner has left
 }
@@ -753,6 +754,9 @@ func (b *Bundle) checkDebtHooks(add func(file string, err error)) {
 		errs := append(b.checkFactHook(at, o.Facts), b.checkPlanHook(at, o.Plan)...)
 		if o.Employment != "" && o.Employment != "dismiss" {
 			errs = append(errs, fmt.Errorf("%s: employment must be dismiss or empty", at))
+		}
+		if err := b.checkKarmaHook(o.Karma, false); err != nil {
+			errs = append(errs, fmt.Errorf("%s: %w", at, err))
 		}
 		for _, err := range errs {
 			add("life.yml", err)

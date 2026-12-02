@@ -18,9 +18,35 @@
         - weight: 1
           text: Bạn gác lại chuyện làm ăn, chờ một dịp khác chắc chắn hơn.
 
+# An owner who still holds a wage job runs its business part time, for half the owner's share (investment.yml
+# part_time): once the business is worth a few years of income the Life is asked whether to leave the job
+# (2026-12-01 playtest: a market leader's owner stayed a foreman to the pension age, with no way to quit).
+- id: business_owner_quit_job
+  status: reviewed
+  title: "Cơ nghiệp hay việc làm thuê?"
+  text: "Cơ nghiệp của bạn đã đủ lớn để đòi trọn thời gian của chủ, mà còn đi làm thuê thì mỗi ngày bạn chỉ dành được cho nó nửa buổi."
+  when: 'len(businesses) > 0 && biz_value >= 3 && occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && !in_prison && !in_service'
+  scene: [ledger, desk]
+  salience: passage
+  weight: 1
+  once: true
+  choices:
+    - id: quit
+      label: "Nghỉ việc, dồn sức cho cơ nghiệp"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp đơn nghỉ việc. Từ nay ngày nào bạn cũng có mặt ở cơ sở từ sáng sớm."
+          employment: quit
+    - id: keep
+      label: "Giữ việc cho chắc ăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn vẫn đi làm, tối mới ghé qua sổ sách. Đồng lương đều đặn khiến bạn yên tâm hơn."
+          plan: { event: business_owner_quit_job, in_years: 4 }
+
 - id: business_inspection
   status: reviewed
-  title: Đoàn kiểm tra ghé tiệm
+  title: Đoàn kiểm tra
   text: Một người mặc đồng phục bước vào, hỏi xem giấy phép và sổ sách làm ăn.
   when: 'len(businesses) > 0 && age >= 18'
   scene: [ledger, desk]
@@ -42,6 +68,7 @@
             - { when: 'state_jobs', mult: 1.4, why: "nhà nước quản chặt chuyện buôn bán riêng, giấy tờ bị soát rất kỹ" }
     - id: grease
       label: Đưa phong bì cho yên chuyện
+      when: 'gdp < 20 || gini >= 0.45'
       outcomes:
         - weight: 2
           text: Người kiểm tra cất phong bì rồi ký "đạt". Mọi chuyện trôi êm, chỉ hơi tốn kém.
@@ -59,9 +86,9 @@
 
 - id: business_regular_customer
   status: reviewed
-  title: Khách quen giới thiệu thêm khách
-  text: Một người khách lâu năm kể với cả xóm rằng nhà bạn bán đồ tốt giá phải chăng.
-  when: 'len(businesses) > 0 && age >= 18 && relations >= 20'
+  title: Tiếng lành đồn xa
+  text: Một người khách lâu năm kể với cả xóm rằng nhà bạn bán đồ tốt mà giá lại phải chăng.
+  when: 'len(businesses) > 0 && age >= 18 && relations >= 20 && bright_businesses > 0'
   scene: [market, market_stall]
   weight: 5
   choices:
@@ -82,7 +109,7 @@
   status: reviewed
   title: Người làm xin nghỉ
   text: Người thợ lâu năm nhất xin nghỉ, bảo hoặc về quê hoặc sang chỗ trả công cao hơn.
-  when: 'len(businesses) > 0 && age >= 20'
+  when: 'len(businesses) > 0 && age >= 20 && bright_businesses > 0'
   scene: [ledger]
   weight: 4
   choices:
@@ -107,7 +134,7 @@
 
 - id: business_supplier_credit
   status: reviewed
-  title: Chủ kho cho chịu hàng
+  title: Mối hàng gối đầu
   text: Chủ kho quen mặt đề nghị bạn lấy hàng trước, cuối vụ trả sau.
   when: 'len(businesses) > 0 && age >= 18'
   scene: [ledger]
@@ -139,7 +166,7 @@
 
 - id: business_competitor
   status: reviewed
-  title: Tiệm mới mở sát vách
+  title: Đối thủ sát vách
   text: Ngay sát bên vừa có người mở tiệm cùng nghề, giá lại rẻ hơn hẳn.
   when: 'age >= 18 && (businesses["vegetable_stall"] || businesses["grocery"] || businesses["bakery"] || businesses["pharmacy"] || businesses["tailor_shop"] || businesses["farm_supply"] || businesses["cafe"] || businesses["bicycle_repair"] || businesses["carpentry_shop"] || businesses["print_shop"] || businesses["auto_repair"])' # a street-front trade; a company or a dark business has no shop next door
   scene: [market, market_stall]
@@ -172,7 +199,7 @@
 
 - id: business_big_order
   status: reviewed
-  title: Một đơn hàng lớn
+  title: Đơn hàng lớn
   text: Một mối buôn lớn hỏi bạn có dám ôm trọn đơn hàng giao trong ba tháng không.
   when: 'len(businesses) > 0 && age >= 18 && skills.commerce >= 8'
   scene: [ledger, desk]
@@ -199,7 +226,7 @@
 
 - id: business_flood_loss
   status: reviewed
-  title: Nước vào kho hàng
+  title: Kho hàng ngập nước
   text: Mưa lớn kéo dài, nước tràn vào kho làm ướt sũng cả một lô hàng.
   when: 'age >= 18 && (businesses["rice_mill"] || businesses["textile_mill"] || businesses["brick_kiln"] || businesses["vegetable_stall"] || businesses["tailor_shop"] || businesses["carpentry_shop"] || businesses["bakery"] || businesses["print_shop"] || businesses["pharmacy"] || businesses["grocery"] || businesses["farm_supply"] || businesses["cafe"])'
   scene: [village]
@@ -212,8 +239,8 @@
 
 - id: business_family_worry
   status: reviewed
-  title: Người nhà lo cho cơ nghiệp
-  text: Người nhà nói bạn thức khuya dậy sớm vì cơ nghiệp, đến bữa cơm cũng ít khi đủ mặt.
+  title: Bữa cơm vắng mặt
+  text: Người nhà nói bạn thức khuya dậy sớm vì cơ nghiệp, đến bữa cơm cũng ít khi thấy đủ mặt.
   when: 'len(businesses) > 0 && age >= 20 && (alive.spouse + alive.child + alive.mother + alive.father) > 0'
   scene: [hearth]
   weight: 4
@@ -235,7 +262,7 @@
 # where a capital market exists, and puts the terms in its figures. Accepting is `business_round_accept`.
 - id: business_round
   status: reviewed
-  title: Nhà đầu tư tìm đến
+  title: Lời mời gọi vốn
   text: Thấy cơ nghiệp của bạn đang lên, một nhóm nhà đầu tư ngỏ ý rót vốn để đổi lấy một phần sở hữu.
   when: 'false' # The engine offers it and fills the terms.
   scene: [ledger, desk]

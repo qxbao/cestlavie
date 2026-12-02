@@ -1,0 +1,157 @@
+/* Imprint marks (ImprintMarks.tsx): a lacquer seal and a line of words, on paper and on lacquer alike. The kind is the
+   ink, the rarity is the rim; nothing is a filled chip. Colours read on both skins through light-dark(). */
+.im-seal, .im-tags, .im-detail {
+  --im-good: light-dark(#3f6b2f, #8cc084);
+  --im-bad: light-dark(#a42c22, #ec8a76);
+  --im-mixed: light-dark(#8a6410, #e2b55a);
+  --im-rare: light-dark(#2c5687, #a9c9ec);
+  --im-gold-hi: light-dark(#b88a2c, #f8eed2);
+  --im-gold: light-dark(#8f6824, #c9a24c);
+  --im-gold-lo: light-dark(#6b4c16, #8f6824);
+}
+
+/* ---------- The seal: a lozenge of lacquer with the feather inlaid ---------- */
+.im-seal {
+  --s: 2.35rem;
+  --ink: var(--im-mixed);
+  --rim: color-mix(in srgb, var(--ink) 70%, transparent);
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  color: var(--ink);
+  isolation: isolate;
+}
+.im-seal[data-size="sm"] { --s: 1.6rem; }
+.im-seal[data-size="lg"] { --s: 3.75rem; }
+.im-seal::before {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  z-index: -1;
+  transform: rotate(45deg);
+  border-radius: 18%;
+  border: 1.5px solid var(--rim);
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--ink) 26%, transparent), transparent 70%),
+    light-dark(color-mix(in srgb, var(--color-paper-sheen) 80%, transparent), color-mix(in srgb, var(--color-lacquer) 85%, transparent));
+}
+.im-seal-glyph { width: 36%; height: 36%; stroke-width: 2.2; }
+.im-seal[data-kind="positive"] { --ink: var(--im-good); }
+.im-seal[data-kind="negative"] { --ink: var(--im-bad); }
+.im-seal[data-kind="mixed"] { --ink: var(--im-mixed); }
+
+/* Rare: a second, silver ring outside the first. Every layer stays inside the seal's box (a square turned 45° fits it
+   at an inset of 14.6%), so a scrolling parent never clips the ring. */
+.im-seal[data-rarity="rare"]::after {
+  content: "";
+  position: absolute;
+  inset: 14.6%;
+  z-index: -2;
+  transform: rotate(45deg);
+  border-radius: 14%;
+  border: 1px solid color-mix(in srgb, var(--im-rare) 85%, transparent);
+}
+/* Legendary: the rim is gold leaf and the seal gives off a little light. */
+.im-seal[data-rarity="legendary"]::before {
+  border: 0;
+  padding: 1.5px;
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--ink) 26%, transparent), transparent 70%) content-box,
+    light-dark(var(--color-paper-sheen), var(--color-lacquer)) content-box,
+    linear-gradient(135deg, var(--im-gold-hi), var(--im-gold) 45%, var(--im-gold-lo)) border-box;
+  box-shadow: 0 0 calc(var(--s) * 0.12) light-dark(rgb(201 162 76 / 0.25), rgb(201 162 76 / 0.45));
+}
+.im-seal[data-rarity="legendary"]::after {
+  content: "";
+  position: absolute;
+  inset: 14.6%;
+  z-index: -2;
+  transform: rotate(45deg);
+  border-radius: 14%;
+  border: 1px solid color-mix(in srgb, var(--im-gold) 70%, transparent);
+}
+
+/* Not met yet: an empty outline, the feather faint inside it. */
+.im-seal:not([data-met])::before {
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.im-seal:not([data-met]) { color: color-mix(in srgb, var(--ink) 55%, light-dark(var(--color-ink-2), var(--color-eggshell-2))); }
+.im-seal:not([data-met]) .im-seal-glyph { opacity: 0.55; }
+/* No Imprint: an empty seal. */
+.im-seal[data-kind="none"] { color: light-dark(var(--color-ink-2), var(--color-eggshell-2)); }
+.im-seal[data-kind="none"]::before { border: 1.5px dashed currentColor; background: transparent; }
+
+/* ---------- The words: kind · rarity · length ---------- */
+.im-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.im-tags > * { white-space: nowrap; }
+/* The kind is its colour alone: no marker before it, so every line of an entry starts on the same edge. */
+.im-kind { color: var(--im-mixed); }
+.im-kind[data-kind="positive"] { color: var(--im-good); }
+.im-kind[data-kind="negative"] { color: var(--im-bad); }
+.im-rarity { color: light-dark(var(--color-ink-2), var(--color-eggshell-2)); }
+.im-rarity[data-rarity="rare"] { color: var(--im-rare); }
+.im-rarity[data-rarity="legendary"] {
+  font-weight: 700;
+  background: linear-gradient(180deg, var(--im-gold-hi), var(--im-gold) 55%, var(--im-gold-lo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.im-lives { color: light-dark(var(--color-ink-2), var(--color-eggshell-2)); }
+
+/* ---------- What it does ---------- */
+.im-detail { display: grid; gap: 0.45rem; font-size: 0.875rem; line-height: 1.5; }
+.im-detail-text { text-wrap: pretty; }
+.im-detail-quiet { color: light-dark(var(--color-ink-2), var(--color-eggshell-2)); }
+.im-effects { display: grid; gap: 0.2rem; }
+.im-effects li { position: relative; padding-left: 1.1rem; }
+.im-effects li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.6em;
+  width: 0.36rem;
+  height: 0.36rem;
+  transform: rotate(45deg);
+  background: var(--im-gold);
+}
+
+/* The Dấu ấn panel of the play screen: one folding row per Imprint, the seal at its head. */
+.im-fold > summary { justify-content: flex-start; align-items: flex-start; }
+.im-fold > summary::after { margin-left: auto; margin-top: 0.4rem; }
+.im-fold > summary > .im-seal { margin-top: 0.05rem; }
+.im-fold-head { display: grid; gap: 0.1rem; min-width: 0; }
+.im-fold-name { font-weight: 600; }
+.im-fold-sub { font-size: 0.75rem; color: light-dark(var(--color-ink-2), var(--color-eggshell-2)); }
+.im-fold > .im-detail { margin: 0.5rem 0 0.25rem 2.35rem; font-size: 0.8125rem; }
+
+/* The Dấu ấn panel, second pass (user, 2026-12-02: "díu dít"): ruled rows with room, the seal level with the name,
+   the length at the name's end, the detail indented to the words and set off on a faint ground. */
+.im-list > li + li { border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+.im-fold > summary { gap: 0.75rem; padding: 0.65rem 0; }
+.im-fold > summary > .im-seal { margin-top: -0.2rem; }
+.im-fold > summary::after { margin-top: 0.45rem; }
+.im-fold-head { flex: 1 1 auto; gap: 0.2rem; }
+.im-fold-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.im-fold-name { min-width: 0; line-height: 1.3; }
+.im-fold-sub { flex: none; white-space: nowrap; }
+.im-fold > .im-detail {
+  margin: 0 0 0.75rem 3.1rem; padding: 0.7rem 0.8rem; border-radius: 10px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}

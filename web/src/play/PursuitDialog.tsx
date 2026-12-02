@@ -57,6 +57,8 @@ export function PursuitDialog({ life, open, age, withSecondary, busy, onConfirm,
       return;
     }
     dialog.showModal();
+    // The sheet takes the focus itself: no ring lights up on its close button when it opens by pointer.
+    dialog.focus();
     return () => dialog.close();
   }, []);
 
@@ -88,6 +90,7 @@ export function PursuitDialog({ life, open, age, withSecondary, busy, onConfirm,
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-label={s.dialogTitle}
       aria-modal="true"
       className="spend-dialog modal-card panel m-auto wrap-anywhere"
@@ -98,7 +101,7 @@ export function PursuitDialog({ life, open, age, withSecondary, busy, onConfirm,
     >
       <header className="spend-header">
         <p className="decision-kicker font-semibold text-accent">{s.dialogTitle}</p>
-        <button type="button" onClick={onClose} className="spend-close">{s.close}</button>
+        <button type="button" onClick={onClose} className="btn btn-ghost dialog-close" aria-label={s.close} title={s.close}><Icon name="close" /></button>
       </header>
       <div className="spend-body">
         <h2 className="decision-title spend-title">{step === "main" ? s.mainStep : s.secondStep}</h2>

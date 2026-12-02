@@ -39,8 +39,8 @@
 
 - id: abroad_exit_check
   status: reviewed
-  title: "Giấy tờ xuất cảnh"
-  text: "Muốn rời nơi mình sống, bạn cần hộ chiếu và, ở nhiều nơi, một giấy phép của nhà nước cho phép ra đi. Hồ sơ đã nộp, giờ là lúc chờ câu trả lời."
+  title: "Giấy thông hành"
+  text: "Muốn rời khỏi nơi mình đang sống, bạn cần có hộ chiếu và, ở nhiều xứ, cả giấy phép xuất cảnh của nhà nước. Hồ sơ đã nộp xong, giờ chỉ còn ngồi chờ câu trả lời."
   when: "false"
   still: 'facts.abroad_route != ""'
   scene: [desk, envelope]
@@ -50,7 +50,7 @@
       label: "Nộp hồ sơ xin giấy tờ xuất cảnh"
       outcomes:
         - weight: 8
-          text: "Giấy tờ xuất cảnh được cấp. Bạn cầm hộ chiếu trong tay mà chưa dám tin."
+          text: "Giấy tờ xuất cảnh đã được cấp. Cầm cuốn hộ chiếu trong tay mà bạn vẫn chưa dám tin."
           effects: { money: -0.01 }
           then: abroad_visa
           odds:
@@ -106,8 +106,8 @@
 
 - id: abroad_visa
   status: reviewed
-  title: "Thị thực"
-  text: "Hồ sơ đã sang đến cơ quan nhập cư nước đích. Họ xét xem bạn là ai, có gì trong tay, lúc này nước họ đang cần hay ngại người như bạn."
+  title: "Cửa thị thực"
+  text: "Hồ sơ đã chuyển sang cơ quan nhập cư nước đích. Họ sẽ xét xem bạn là ai, có gì trong tay, và lúc này xứ người đang cần hay ngại những người như bạn."
   when: "false"
   still: 'facts.abroad_route != ""'
   scene: [desk, envelope]
@@ -117,7 +117,7 @@
       label: "Nộp hồ sơ xin thị thực"
       outcomes: &visa_apply_outcomes
         - weight: 6
-          text: "Thị thực được cấp. Tờ giấy nhỏ ấy đổi cả hướng đi của đời bạn."
+          text: "Thị thực đã được cấp. Tờ giấy nhỏ ấy làm đổi hẳn hướng đi của đời bạn."
           effects: { money: -0.02 }
           then: abroad_arrive
           odds:
@@ -223,7 +223,7 @@
     # Leave a manager in charge of the businesses the Life runs itself, so they stay behind instead of being sold on
     # the way out (playtest 2026-12-01: an emigrant's print shop was sold with no say).
     - id: apply_manage
-      label: "Nộp hồ sơ, và thuê người trông coi cơ nghiệp ở lại"
+      label: "Nộp hồ sơ, thuê người trông cơ nghiệp"
       when: 'len(businesses) > 0'
       business: { manage: true }
       outcomes: *visa_apply_outcomes
@@ -237,8 +237,8 @@
 
 - id: abroad_visa_appeal
   status: reviewed
-  title: "Khiếu nại kết quả thị thực"
-  text: "Lá thư từ chối ghi rõ lý do và cho phép bạn khiếu nại một lần, kèm giấy tờ bổ sung."
+  title: "Đơn khiếu nại"
+  text: "Lá thư từ chối ghi rõ từng lý do, nhưng vẫn để lại cho bạn một lần khiếu nại kèm giấy tờ bổ sung."
   when: "false"
   still: 'facts.abroad_route != ""'
   scene: [desk]
@@ -273,8 +273,8 @@
 - id: abroad_arrive
   status: reviewed
   sensitive: true
-  title: "Lên đường"
-  text: "Giấy tờ đủ cả, tấm vé cầm chắc trên tay. Ngày lên đường đã đến, sau lưng bạn là mảnh đất mình lớn lên."
+  title: "Ngày lên đường"
+  text: "Giấy tờ đã đủ, tấm vé cũng cầm chắc trong tay. Ngày lên đường đã tới, sau lưng bạn là mảnh đất mình lớn lên."
   when: "false"
   still: 'facts.abroad_route != ""'
   scene: [city, night]

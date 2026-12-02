@@ -70,12 +70,6 @@
   animation: decision-countdown 2s linear both;
 }
 
-.risk-chip { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-medium; flex: none; align-self: center; }
-.risk-chip[data-risk="low"] { @apply bg-la text-white; }
-.risk-chip[data-risk="medium"] { @apply bg-hoe text-ink; }
-.risk-chip[data-risk="high"] { @apply bg-son text-white; }
-.risk-chip[data-risk="reckless"] { @apply bg-ink text-eggshell border border-son; }
-
 /* The exit clone: a faded copy of the backdrop that shrinks away while the next state is already live. */
 .modal-leaving { pointer-events: none; animation: modal-fade-out 200ms ease-in both; background: transparent; backdrop-filter: none; }
 .modal-leaving .modal-card { animation: modal-drop 200ms cubic-bezier(0.4, 0, 1, 1) both; }
@@ -96,7 +90,7 @@
   border-bottom: 1px solid color-mix(in srgb, var(--skin-fg) 10%, transparent);
 }
 /* The last row clears the footer with room to spare, even when the whole dialog scrolls. */
-.spend-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0.5rem 1.25rem 2.5rem; scroll-padding-bottom: 2.5rem; }
+.spend-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 1rem 1.25rem 1.25rem; scroll-padding-bottom: 1.25rem; }
 .spend-title { font-size: 1.5rem; }
 .dialog-footer {
   position: sticky; bottom: 0; z-index: 1;
@@ -164,3 +158,36 @@ button.spend-option:enabled:hover { filter: brightness(1.12); }
 .decision-card { position: relative; }
 .decision-card .decision-kicker { padding-right: 5rem; }
 .decision-scene > .decision-title { padding-right: 5rem; }
+
+/* The close of a sheet: a round × at the header's end (its name "Đóng" for screen readers); the sheet itself takes
+   the focus when it opens. */
+.btn.dialog-close { flex: none; width: 2.25rem; min-height: 2.25rem; padding: 0; }
+.game-shell .play-root dialog:focus-visible, .spend-dialog:focus { outline: none; }
+
+/* A spend row's price: the amount stays on one line, its value in today's dollars wraps under it, and the column
+   never takes more than a third of the row (on a phone it squeezed the title into a narrow strip). */
+.spend-price { flex: 0 1 auto; max-width: min(9.5rem, 34%); text-align: right; }
+.spend-price > :first-child { white-space: nowrap; }
+.spend-price > .text-xs { text-wrap: balance; }
+
+/* Lối sống in the Spend dialog: a heading with "Điều chỉnh", then the current settings as a two-column ledger. */
+.spend-lifestyle { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--skin-fg) 10%, transparent); }
+.spend-lifestyle-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.spend-section-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.btn.spend-lifestyle-edit { min-height: 2rem; padding: 0.25rem 0.85rem; font-size: 0.8125rem; }
+.spend-settings { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.35rem 1rem; margin-top: 0.6rem; font-size: 0.8125rem; }
+.spend-settings > div { display: contents; }
+.spend-settings dt { color: var(--skin-fg-2); white-space: nowrap; }
+.spend-settings dd { font-weight: 600; text-align: right; }
+
+/* Options are rounded panels, not pills (.btn's 999px radius won over the card's own); the words take the full width
+   and breathe; the risk mark sits under them. */
+.btn.decision-option { border-radius: 14px; align-items: flex-start; padding: 0.8rem 1rem; line-height: 1.35; }
+.decision-option .decision-badge { margin-top: 0.05rem; }
+.decision-option-body { gap: 0.3rem; }
+.decision-effects { line-height: 1.45; }
+.decision-option .decision-risk { align-self: flex-start; margin-top: 0.15rem; }
+/* The first line of an option's label is as tall as its number badge and centred on it, so a one-line option reads
+   level with its number and a longer one runs on below. */
+.btn.decision-option { min-height: 0; }
+.decision-option-label { min-height: 1.9rem; display: flex; align-items: center; }

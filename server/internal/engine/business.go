@@ -465,6 +465,17 @@ func (l *Life) askBizStaff(def *content.Business) {
 	alone := bizProfit(def, q) * own
 	withStaff := bizProfit(def, q)*(own+r.StaffCapacity) - r.StaffWage
 	text := "Bạn tự làm một mình thì vừa sức, nhưng có người phụ thì bán được nhiều hơn. Người làm phải trả lương mỗi năm, dù năm ấy ế hay đắt hàng."
+	if def.Dark { // a racket has hands to pay, not shop help (2026-12-02 playtest)
+		text = "Bạn tự lo một mình thì vừa sức, nhưng có thêm tay chân thì kiếm được nhiều hơn. Người theo bạn phải được trả công mỗi năm, dù năm ấy êm hay động."
+	}
+	// The line follows the figures below it: when the wage eats more than the extra hands bring in, it says so
+	// (2026-12-02 playtest: "kiếm được nhiều hơn" above 322 alone against 204 with staff).
+	if withStaff <= alone {
+		text = "Có người phụ thì làm được nhiều việc hơn, nhưng với sức bán hiện giờ, tiền lương trả cho người làm còn nhiều hơn phần lãi họ mang lại."
+		if def.Dark {
+			text = "Có thêm tay chân thì lo được nhiều việc hơn, nhưng với mối làm ăn hiện giờ, tiền công trả cho người theo bạn còn nhiều hơn phần họ kiếm thêm được."
+		}
+	}
 	if len(l.investment.businesses) > 0 {
 		text = "Bạn còn phải chia thời gian cho những cơ nghiệp đang có. " + text
 	}
@@ -575,7 +586,8 @@ func (l *Life) businessActions(b ownedBusiness) []BusinessAction {
 	lender := l.businessLender()
 	apart := l.apartRoles()
 	loanable := b.Value * r.BorrowRatio
-	out = append(out, locked(act("borrow", "Vay thế chấp", loanable, true, true), when(l.pledged(&b), r.Locked.Pledged), when(lender == nil, r.Locked.NoLender)))
+	out = append(out, locked(act("borrow", "Vay thế chấp", loanable, true, true), when(l.pledged(&b), r.Locked.Pledged),
+		when(l.money.Debt != 0 || l.pendingDebt != "", r.Locked.InDebt), when(lender == nil, r.Locked.NoLender)))
 	if b.Managed && l.farAway(&b) {
 		out = append(out, locked(act("manage", "Tự trông coi lại", 0, false, true), r.Locked.FarAway))
 	} else if b.Managed {
@@ -751,6 +763,29 @@ func (l *Life) bizScale() float64 {
 	return top
 }
 
+// bizValue is the value of the most valuable business the Life holds, in years of its market's median income.
+func (l *Life) bizValue() float64 {
+	top := 0.0
+	for i := range l.investment.businesses {
+		b := &l.investment.businesses[i]
+		if m := l.bizMedian(b); m > 0 {
+			top = max(top, b.Value/m)
+		}
+	}
+	return top
+}
+
+// brightBusinesses counts the businesses the Life holds that are not dark.
+func (l *Life) brightBusinesses() int {
+	n := 0
+	for i := range l.investment.businesses {
+		if def := l.businessDef(l.investment.businesses[i].ID); def != nil && !def.Dark {
+			n++
+		}
+	}
+	return n
+}
+
 // bizMedian is the median income of the market a business works in this year.
 func (l *Life) bizMedian(b *ownedBusiness) float64 {
 	if b.terr == nil || b.terr == l.terr {
@@ -830,6 +865,9 @@ func (l *Life) advanceBusinesses() []Entry {
 			continue
 		}
 		shrunk := failed && b.Scale >= r.ShrinkFrom || laidOff
+		// struck: the year already brought the business a hard line (shrunk, in trouble); it is not also a good year
+		// (2026-12-01 playtest: "hụt hơi, phải cho bớt người nghỉ" and "đắt hàng" in the same year).
+		struck := shrunk
 		if failed && b.Scale >= r.ShrinkFrom {
 			// A large business does not close on one bad roll: it shrinks to fit the custom it still has, and is in
 			// trouble: a second failed roll in a row is a bankruptcy.
@@ -840,7 +878,7 @@ func (l *Life) advanceBusinesses() []Entry {
 				MoneyChange: back - lost, Kind: KindSystem, Tone: content.ToneHard})
 		} else if failed && b.Years > 1 && !b.Trouble && len(r.Trouble) > 0 {
 			// A first failed roll is a warning: one more year to turn things round or to sell.
-			b.Trouble, failed = true, false
+			b.Trouble, failed, struck = true, false, true
 			entries = append(entries, Entry{EventID: "business_trouble", Title: b.Title, Text: l.bizLine(r.Trouble, b.Title, 4),
 				Kind: KindSystem, Tone: content.ToneHard})
 		} else if !failed && b.Trouble {
@@ -914,7 +952,7 @@ func (l *Life) advanceBusinesses() []Entry {
 			hard = b.def.HardYear
 		}
 		switch {
-		case net > 0 && q >= 0.62:
+		case net > 0 && q >= 0.62 && !struck:
 			b.Tone = content.ToneGood
 			entries = append(entries, Entry{EventID: "business_year", Title: b.Title, Text: l.bizLine(good, b.Title, 1),
 				Kind: KindSystem, Tone: content.ToneGood})
@@ -943,7 +981,15 @@ func (l *Life) advanceBusinesses() []Entry {
 		if b.Venture {
 			entries = append(entries, l.advanceVenture(i, shrunk)...)
 		}
+		before := b.Value
 		l.revalue(b)
+		// A valuation that leaps (a firm first valued at its profit times its multiple) says so: net worth twelve times
+		// higher with no line was read as a bug (2026-12-02 playtest; the user chose to keep ADR 0021's valuation).
+		if before > 0 && b.Value >= 3*before {
+			entries = append(entries, Entry{EventID: "business_valued", Title: b.Title, MoneyChange: b.Value - before,
+				Text: b.Title + " làm ăn có lãi nên được định giá theo số lời nó làm ra mỗi năm. Phần của bạn trong cơ nghiệp giờ đã đáng giá gấp mấy lần năm trước.",
+				Kind: KindSystem, Tone: content.ToneGood})
+		}
 		entries = append(entries, l.founderFame(b)...)
 		i++
 	}

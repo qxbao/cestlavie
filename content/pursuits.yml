@@ -53,7 +53,7 @@
   summary: Theo băng nhóm, có thế lực ngầm nhưng dễ vướng pháp luật.
   matters: Võ lực, Ẩn mình, Mạng lưới ngầm, Hiềm nghi
   min_age: 14
-  max_age: 75 # a boss still runs the gang in old age (2026-11-30 playtest: the Pursuit closed at 61 under a gang head)
+  max_age: 95 # a boss still runs the gang in old age (2026-11-30 playtest: the Pursuit closed at 61 under a gang head; 2026-12-01: at 75 under a kingpin)
   growth:
     stats: { underworld: 2, heat: 4, power: 1 } # no yearly infamy: it counts in the Historical mark like fame and outgrew the military (balance 2026-11-30)
     skills: { combat: 2, stealth: 2, deception: 1 }
@@ -109,7 +109,7 @@
   group: Quan trường
   summary: Vào quân ngũ, lên cấp bậc bằng chiến công và kỷ luật.
   matters: Võ lực, Quyền lực, Thanh danh
-  min_age: 16
+  min_age: 14 # chosen at the coming-of-age crossroads (milestone_15, at 14) like the other paths (2026-12-02 playtest)
   max_age: 55
   growth:
     stats: { power: 1, renown: 1 }
@@ -156,7 +156,7 @@
   cloistered: true
   min_age: 16
   max_age: 120
-  when: year < 2025 && (territory startsWith "vietnam" || territory in ["china", "japan", "korea_south"] || (territory == "korea_north" && year < 1948) || (territory == "usa" && year >= 1950))
+  when: (territory startsWith "vietnam" || territory in ["china", "japan", "korea_south"] || (territory == "korea_north" && year < 1948) || (territory == "usa" && year >= 1950))
   growth:
     stats: { devotion: 2 }
     skills: { spirituality: 2, persuasion: 1 }
@@ -220,7 +220,7 @@
   locked: Chưa có phong trào này ở nơi và thời của bạn
   min_age: 17
   max_age: 75
-  when: year >= 1880 && year < 2025 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["china", "russia", "india", "usa", "france", "japan", "indonesia"]) || (year >= 1940 && year <= 1945 && territory == "norway") || (territory startsWith "germany_" && year >= 1880 && year < 1945) || (territory == "germany_east" && year >= 1949 && year < 1990)
+  when: year >= 1880 && (territory startsWith "vietnam" || territory startsWith "korea" || territory in ["china", "russia", "india", "usa", "france", "japan", "indonesia"]) || (year >= 1940 && year <= 1945 && territory == "norway") || (territory startsWith "germany_" && year >= 1880 && year < 1945) || (territory == "germany_east" && year >= 1949 && year < 1990)
   growth:
     stats: { heat: 2 }
     skills: { persuasion: 2, scholarship: 1 }

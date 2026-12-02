@@ -1,7 +1,7 @@
 # Entry
 - id: path_artist_1_first_wall
   status: reviewed
-  title: "Chỗ treo tranh đầu"
+  title: "Bức tường đầu tiên"
   text: "Một người quen cho bạn mượn bức tường trống, miễn sao khách vẫn còn chỗ ngồi."
   pursuits: [artist]
   when: "skills.craft < 29"
@@ -13,7 +13,7 @@
       label: "Treo bức mình thích nhất"
       outcomes:
         - weight: 4
-          text: "Có người dừng lại hỏi giá, còn dặn bạn mang thêm tranh tới."
+          text: "Có người dừng lại hỏi giá, rồi dặn bạn lần sau mang thêm tranh tới."
           effects: { money: 0.3, renown: 2, happiness: 2 }
           skills: { craft: 2 }
           odds:
@@ -44,7 +44,7 @@
       label: "Thử hát bài mới"
       outcomes:
         - weight: 5
-          text: "Mấy người bán hàng thuộc lòng điệp khúc, lúc dọn chợ vẫn ngân nga hát lại."
+          text: "Mấy người bán hàng thuộc lòng điệp khúc, tới lúc dọn chợ vẫn còn ngân nga hát lại."
           effects: { money: 0.3, renown: 3, happiness: 2 }
           skills: { craft: 3 }
           odds:
@@ -65,7 +65,7 @@
 
 - id: path_artist_1_a_patron
   status: reviewed
-  title: "Bức chân dung đầu"
+  title: "Một buổi ngồi mẫu"
   text: "Có người đặt vẽ chân dung, nhưng chỉ chịu ngồi mẫu đúng một buổi."
   pursuits: [artist]
   when: "skills.craft < 29"
@@ -111,7 +111,7 @@
       label: "Vẽ thử bằng màu thừa"
       outcomes:
         - weight: 5
-          text: "Những mảng màu cũ lên giấy theo cách bạn chưa từng thấy."
+          text: "Những mảng màu cũ lên giấy theo một cách mà bạn chưa từng thấy."
           effects: { money: 0.3, renown: 3, happiness: 2 }
           skills: { craft: 3 }
           odds:
@@ -131,7 +131,7 @@
 - id: path_artist_1_weekly_print
   status: reviewed
   brief: vietnam_north/1900-1945
-  title: "Một góc trang báo"
+  title: "Nửa cột báo"
   text: "Tòa soạn một tờ báo chữ quốc ngữ đang tìm tranh cho số mới. Họ dành đúng nửa cột cho bạn."
   pursuits: [artist]
   when: "skills.craft < 29 && (year >= 1932 && year < 1945)"
@@ -164,7 +164,7 @@
 - id: path_artist_2_brush
   status: reviewed
   title: "Chồng bản vẽ cũ"
-  text: "Người chỉ nghề giở chồng bản vẽ cũ, hỏi bạn muốn sửa lại từ bức nào."
+  text: "Người chỉ nghề giở chồng bản vẽ cũ ra, hỏi bạn muốn sửa lại từ bức nào."
   pursuits: [artist]
   when: "skills.craft >= 14 && skills.craft < 49"
   scene: [desk, clear]
@@ -182,7 +182,7 @@
             - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã quen việc với khách và bạn nghề" }
         - weight: 2
           bad: true
-          text: "Càng sửa càng rối, bức vẽ mất hẳn nét phóng khoáng ban đầu."
+          text: "Càng sửa càng rối, bức vẽ mất hẳn đi nét phóng khoáng ban đầu."
           effects: { money: -0.4, happiness: -4 }
     - id: step_back
       label: "Nghe người ấy chọn"
@@ -206,7 +206,7 @@
       label: "Nhận để tên mình"
       outcomes:
         - weight: 5
-          text: "Khách giao thêm đơn mới, nhưng người làm cùng mặt lạnh suốt mấy ngày."
+          text: "Khách giao thêm đơn mới, nhưng người làm cùng thì mặt lạnh suốt mấy ngày."
           effects: { money: 0.5, renown: 4, relations: -3 }
           skills: { craft: 3 }
           odds:
@@ -256,7 +256,7 @@
 
 - id: path_artist_2_cut_scene
   status: reviewed
-  title: "Cảnh bị đòi bỏ"
+  title: "Lằn ranh của cảnh diễn"
   text: "Người bỏ tiền dựng buổi diễn đòi cắt một cảnh vì thấy chướng mắt."
   pursuits: [artist]
   when: "skills.craft >= 14 && skills.craft < 49"
@@ -331,7 +331,7 @@
       label: "Nhận dạy và giao việc thật"
       outcomes:
         - weight: 4
-          text: "Người học làm trót lọt phần việc đầu tiên, cầm tiền công mà mắt sáng rỡ."
+          text: "Người học làm trót lọt phần việc đầu tiên, cầm tiền công trên tay mà mắt sáng rỡ."
           effects: { money: 0.7, renown: 4, power: 2, happiness: 2 }
           skills: { craft: 2 }
           odds:
@@ -350,8 +350,8 @@
 
 - id: path_artist_3_patronage
   status: reviewed
-  title: "Khách đòi sửa nhân vật"
-  text: "Một nhà giàu hứa mua trọn bộ tác phẩm, miễn bạn sửa nhân vật chính cho giống họ."
+  title: "Giá của một nét vẽ"
+  text: "Một nhà giàu hứa mua trọn bộ tác phẩm, miễn là bạn sửa nhân vật chính cho giống họ."
   pursuits: [artist]
   when: "skills.craft >= 30 && skills.craft < 75"
   scene: [desk, clear]
@@ -447,7 +447,7 @@
 
 - id: path_artist_3_pay_split
   status: reviewed
-  title: "Chia tiền sau đêm diễn"
+  title: "Phần công sau cánh gà"
   text: "Đêm diễn bán vé khá, nhưng người quản lý muốn giữ phần công của người kéo màn để bù tiền thuê chỗ."
   pursuits: [artist]
   when: "skills.craft >= 30 && skills.craft < 75"
@@ -481,7 +481,7 @@
 - id: path_artist_4_closed_room
   status: reviewed
   title: "Phòng tranh đóng cửa"
-  text: "Tác phẩm đã sẵn sàng, bỗng bên cho thuê báo đóng cửa đúng tuần khai mạc."
+  text: "Tác phẩm đã sẵn sàng, bỗng dưng bên cho thuê báo đóng cửa đúng tuần khai mạc."
   pursuits: [artist]
   when: "age >= 27 && skills.craft >= 41"
   scene: [desk, day]
@@ -542,7 +542,7 @@
 
 - id: path_artist_4_apprentice_dispute
   status: reviewed
-  title: "Tranh nhau vai chính"
+  title: "Hai người một vai"
   text: "Hai diễn viên cùng đòi đóng vai chính, một người lại là chỗ quen của nhà tài trợ."
   pursuits: [artist]
   when: "age >= 27 && skills.craft >= 41"
@@ -648,7 +648,7 @@
       label: "Đứng ra chọn và mở cửa"
       outcomes:
         - weight: 4
-          text: "Khách đến xem đông nghịt tới tối, chủ phòng giao luôn bạn lo cả mùa triển lãm sau."
+          text: "Khách đến xem đông nghịt tới tận tối, chủ phòng giao luôn cho bạn lo cả mùa triển lãm sau."
           effects: { money: 1.1, renown: 6, power: 4, happiness: 2 }
           skills: { craft: 2 }
           odds:
@@ -729,7 +729,7 @@
 
 - id: path_artist_5_retrospective
   status: reviewed
-  title: "Nhìn lại một đời nghề"
+  title: "Một đời nét vẽ"
   text: "Nhà trưng bày muốn gom trọn tác phẩm cả đời bạn, kể cả những món bạn từng giấu kỹ không muốn ai xem."
   pursuits: [artist]
   when: "age >= 35 && skills.craft >= 58"
@@ -754,7 +754,7 @@
       label: "Chọn vài tác phẩm chưa từng treo"
       outcomes:
         - weight: 1
-          text: "Khách xem thấy được một góc khuất ít ai biết trong quãng đời làm nghề của bạn."
+          text: "Khách xem thấy được một góc khuất ít ai biết trong suốt quãng đời làm nghề của bạn."
           effects: { renown: 1, happiness: 2 }
           skills: { persuasion: 2 }
 

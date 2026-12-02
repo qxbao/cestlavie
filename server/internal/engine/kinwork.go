@@ -68,7 +68,7 @@ func (l *Life) updateWork(f *Figure, r *rand.Rand) string {
 	f.workYear = l.year
 	roll := [3]float64{r.Float64(), r.Float64(), r.Float64()} // a fixed number of draws a year
 	retireAt, _ := l.figureRetireAge(f)
-	was := f.Work
+	was, wasLabel := f.Work, l.workLabel(*f)
 	switch {
 	case f.Age < w.SchoolAge:
 		f.Work = ""
@@ -121,6 +121,9 @@ func (l *Life) updateWork(f *Figure, r *rand.Rand) string {
 	case content.WorkRetired:
 		return name(w.Texts.SpouseRetired)
 	case content.WorkHomemaker, content.WorkStudent:
+		return ""
+	}
+	if l.workLabel(*f) == wasLabel { // a change to a post of the same name is no news (2026-12-02 playtest)
 		return ""
 	}
 	return name(w.Texts.SpouseNewJob)
@@ -183,6 +186,12 @@ func (l *Life) drawJob(f *Figure, r *rand.Rand) {
 	}
 	f.Work = pool[sector][o].ID
 	f.PayMult = 1 + (2*r.Float64()-1)*w.PaySpread
+	if f.Role == content.RoleFather && l.parentWork != "" { // after the draws, so the stream stays the same
+		if job := l.c.Occupation(l.parentWork); job != nil && job.OpenTo(env) {
+			f.Work = job.ID
+		}
+		l.parentWork = ""
+	}
 	l.setRank(f)
 }
 

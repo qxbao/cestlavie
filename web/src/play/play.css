@@ -83,12 +83,22 @@
 @keyframes caption-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* Tab bar */
-.tab-bar { padding-bottom: env(safe-area-inset-bottom); background: var(--skin-surface); border-top: 1px solid var(--skin-line); }
-.tab-btn { position: relative; min-height: 3rem; font-size: 0.8125rem; font-weight: 500; color: var(--skin-fg-2); transition: color 160ms ease; }
-.tab-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; }
-.tab-btn > .tab-icon { width: 1.25rem; height: 1.25rem; }
-.tab-btn[aria-selected="true"] { color: var(--skin-accent); font-weight: 600; }
-.tab-btn[aria-selected="true"]::before { content: ""; position: absolute; left: 30%; right: 30%; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--skin-accent); }
+/* The phone's tab bar: a frosted strip; each tab an icon over a short label; the chosen one sits in a soft capsule of
+   the accent with its label in full ink (no bar on top, no coloured words). */
+.tab-bar {
+  padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--skin-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid color-mix(in srgb, var(--skin-fg) 10%, transparent);
+  box-shadow: 0 -10px 30px -18px rgb(0 0 0 / 0.5);
+}
+.tab-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; min-height: 3.25rem;
+  font-size: 0.6875rem; font-weight: 500; color: var(--skin-fg-2); transition: color 160ms ease; }
+.tab-mark { display: grid; place-items: center; width: 3.25rem; height: 1.85rem; border-radius: 999px; transition: background-color 200ms ease; }
+.tab-mark > .tab-icon { width: 1.2rem; height: 1.2rem; }
+.tab-label { white-space: nowrap; line-height: 1.1; }
+.tab-btn[aria-selected="true"] { color: var(--skin-fg); font-weight: 600; }
+.tab-btn[aria-selected="true"] .tab-mark { background: color-mix(in srgb, var(--skin-accent) 18%, transparent); color: var(--skin-accent); }
 
 /* Identity seal: a round son-red seal printed with the Can Chi birth year. */
 .id-seal {
@@ -168,13 +178,13 @@
 }
 .ledger-age { padding-top: 0.05rem; font-size: 0.75rem; color: var(--skin-fg-2); font-variant-numeric: tabular-nums; }
 
-/* The life record has a maximum height and scrolls inside, like 1in8b's; newest lines stay at the top. */
-.ledger-scroll {
-  max-height: min(36rem, 70vh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--skin-fg) 25%, transparent) transparent;
+/* On a desktop the life record has a maximum height and scrolls inside, like 1in8b's; newest lines stay at the top.
+   On a phone the page itself scrolls: a scroll box inside a scrolling page traps the thumb. */
+@media (min-width: 1024px) {
+  .ledger-scroll { max-height: min(36rem, 70vh); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 1023px) {
+  .ledger-row { grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.6rem; padding-inline: 0.85rem; }
 }
 
 /* SpeedSwitch: one track as tall as the buttons beside it (.btn, 2.5rem), one accent thumb that slides to the choice. */
@@ -194,3 +204,190 @@
 .money-line { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 0.375rem 0; }
 .money-line dd { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .money-action > * { flex: 1 1 auto; justify-content: center; }
+
+/* "Định hướng": the Pursuit's name as a small heading in the accent ink. */
+.path-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; color: var(--skin-accent); }
+
+/* A modal card is opaque: the page behind it never shows through its words (the blur only dims the page). */
+.modal-card.panel { background: var(--skin-surface-2); }
+
+/* "Định hướng": the Pursuit's name as a small heading in the accent ink. */
+.path-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; color: var(--skin-accent); }
+
+/* A modal card is opaque: the page behind it never shows through its words (the blur only dims the page). */
+.modal-card.panel { background: var(--skin-surface-2); }
+
+/* The HUD on a phone: the four controls stay on one row under the age and name (play, speed, next, auto); auto
+   keeps only its icon there and its name for screen readers, and the speed steps tighten. */
+@media (max-width: 1023px) {
+  .hud-controls { flex-wrap: nowrap; justify-content: space-between; }
+  .hud-controls .switch-track { flex: 1 1 auto; justify-content: space-between; }
+  .hud-controls .switch-option { flex: 1 1 0; justify-content: center; padding: 0 0.4rem; }
+  .hud-controls .hud-btn { min-width: 2.5rem; padding: 0.375rem 0.6rem; }
+  .hud-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.path-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.btn.path-change { flex: none; min-height: 2.25rem; padding: 0.375rem 0.9rem; font-size: 0.875rem; white-space: nowrap; }
+
+/* The household under the scene: "Name age" stays whole, the gaps between members wrap. */
+.stage-household { display: flex; flex-wrap: wrap; gap: 0 0.9rem; font-size: 0.75rem; line-height: 1.5; color: var(--skin-fg-2); }
+.stage-household > span:not(.sr-only) { white-space: nowrap; }
+
+/* Focus chips: the effects as whole words that wrap only between them; a note wraps as balanced text. */
+.focus-chip { justify-content: flex-start; }
+.focus-effects { display: flex; flex-wrap: wrap; gap: 0 0.6rem; }
+.focus-effects > span { white-space: nowrap; }
+.focus-note { text-wrap: balance; }
+.ledger-mark { display: block; margin-top: 0.1rem; font-weight: 700; font-size: 0.875rem; line-height: 1; }
+.money-name { font-size: 0.8125rem; color: var(--skin-fg-2); text-wrap: balance; }
+.money-note { display: block; font-size: 0.75rem; line-height: 1.4; color: var(--skin-fg-2); text-wrap: balance; }
+
+/* The money figures: one under another, each with its notes on their own short lines (two columns of a 340 px
+   panel broke every note in half). */
+.money-figures { display: grid; gap: 0.9rem; }
+
+/* A card's heading takes the focus when it opens (for screen readers); it never draws a ring for that. */
+.game-shell .decision-card h2:focus-visible, .game-shell .decision-card h2:focus { outline: none; box-shadow: none; }
+
+/* "Năm nay dồn sức cho": a head row (title and status, the Spend button at its end), short Focus buttons that wrap
+   as whole names, and one line for what the chosen Focus does. Compact on a phone. */
+.focus-block { display: grid; gap: 0.7rem; }
+.focus-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.focus-status { font-size: 0.8125rem; color: var(--skin-fg-2); }
+.btn.focus-spend { flex: none; min-height: 2.25rem; padding: 0.375rem 0.85rem; font-size: 0.875rem; }
+.focus-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.focus-pill {
+  min-height: 2.25rem; padding: 0.3rem 0.85rem; border-radius: 999px; white-space: nowrap;
+  font-size: 0.875rem; font-weight: 500; color: var(--skin-fg);
+  background: color-mix(in srgb, var(--skin-fg) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--skin-fg) 12%, transparent);
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.focus-pill:hover:not(:disabled) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--skin-accent) 70%, transparent); }
+.focus-pill[aria-pressed="true"] { background: var(--skin-accent); color: var(--skin-accent-fg); box-shadow: none; font-weight: 600; }
+.focus-pill:disabled { opacity: 0.5; cursor: not-allowed; }
+.focus-current { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem; font-size: 0.8125rem; }
+.focus-current > b { font-weight: 600; }
+.focus-hint { display: inline-flex; flex-wrap: wrap; gap: 0 0.6rem; color: var(--skin-fg-2); }
+.focus-hint > span { white-space: nowrap; }
+
+/* ---- Sổ Nam Tào as a hanging scroll (Identity.tsx BookPage) ----
+   Two wooden rods like the birth page; between them Nam Tào's paper for a Life (paper in either theme), lacquer with
+   gold for a Soul. The head is a band on the paper that rolls the page up to one line and down again. */
+.id-scroll { position: relative; padding: 0 0.35rem; }
+.id-rod {
+  position: relative; z-index: 1;
+  height: 0.85rem; margin: 0 -0.35rem;
+  border-radius: 999px;
+  background: linear-gradient(#7a4a24 0 30%, #4b2c14 30% 70%, #2f1b0d 70%);
+  box-shadow: 0 5px 12px -4px rgb(0 0 0 / 0.6);
+}
+.id-rod::before, .id-rod::after {
+  content: ""; position: absolute; top: 50%; width: 0.6rem; height: 1.15rem; transform: translateY(-50%);
+  border-radius: 4px; background: linear-gradient(90deg, #c9a24c, #8f6824);
+}
+.id-rod::before { left: -0.15rem; }
+.id-rod::after { right: -0.15rem; }
+.id-scroll-head, .id-paper {
+  --skin-surface: var(--color-paper);
+  --skin-surface-2: var(--color-paper-2);
+  --skin-line: var(--color-rule);
+  --skin-fg: var(--color-ink);
+  --skin-fg-2: var(--color-ink-2);
+  --skin-accent: var(--color-son);
+  --skin-accent-fg: #fff6ec;
+  color-scheme: light;
+  color: var(--color-ink);
+}
+.id-scroll-head {
+  display: flex; align-items: baseline; gap: 0.75rem; width: 100%;
+  padding: 0.55rem 1rem 0.5rem;
+  background: var(--color-paper-sheen);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-son) 35%, transparent);
+  text-align: left;
+}
+.id-scroll-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--color-son); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.id-scroll-strip { margin-left: auto; font-size: 0.8125rem; font-weight: 600; color: var(--color-ink-2); white-space: nowrap; }
+.id-scroll-chevron {
+  flex: none; align-self: center; width: 0.5rem; height: 0.5rem; margin-left: 0.25rem;
+  border-right: 2px solid var(--color-ink-2); border-bottom: 2px solid var(--color-ink-2);
+  transform: rotate(-135deg) translate(-1px, -1px); transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.id-scroll[data-rolled] .id-scroll-chevron { transform: rotate(45deg); }
+.id-scroll[data-rolled] .id-scroll-head { border-bottom: 0; }
+.id-unroll { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 420ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+.id-scroll[data-rolled] .id-unroll { grid-template-rows: 0fr; }
+.id-paper {
+  min-height: 0; overflow: hidden;
+  display: grid; gap: 0.75rem;
+  padding: 0.9rem 1rem 1rem;
+  background:
+    radial-gradient(ellipse at 20% 0%, var(--color-paper-sheen), var(--color-paper) 75%);
+  box-shadow: inset 0 0 30px rgb(120 90 50 / 0.16);
+}
+.id-scroll[data-rolled] .id-paper { padding-block: 0; }
+.id-paper .id-seal { margin-top: 0.15rem; }
+/* A Soul's page: lacquer with gold, the same scroll. */
+.id-scroll[data-kind="soul"] .id-scroll-head, .id-scroll[data-kind="soul"] .id-paper {
+  --skin-surface: var(--color-lacquer);
+  --skin-surface-2: var(--color-lacquer-2);
+  --skin-line: var(--color-lacquer-rule);
+  --skin-fg: var(--color-eggshell);
+  --skin-fg-2: var(--color-eggshell-2);
+  --skin-accent: var(--color-gold);
+  --skin-accent-fg: var(--color-lacquer);
+  color-scheme: dark;
+  color: var(--color-eggshell);
+}
+.id-scroll[data-kind="soul"] .id-scroll-head { background: var(--color-lacquer-2); border-bottom-color: rgb(201 162 76 / 0.35); }
+.id-scroll[data-kind="soul"] .id-scroll-title { color: var(--color-gold); }
+.id-scroll[data-kind="soul"] .id-scroll-strip { color: var(--color-eggshell-2); }
+.id-scroll[data-kind="soul"] .id-scroll-chevron { border-color: var(--color-eggshell-2); }
+.id-scroll[data-kind="soul"] .id-paper { background: radial-gradient(ellipse at 20% 0%, #2a1d12, var(--color-lacquer-2) 75%); box-shadow: inset 0 0 0 1px rgb(201 162 76 / 0.18); }
+.id-facts { display: grid; gap: 0.1rem; }
+@media (prefers-reduced-motion: reduce) { .id-unroll, .id-scroll-chevron { transition: none; } }
+.id-scroll-title { flex: 1 1 auto; }
+.id-scroll-strip { margin-left: 0; }
+/* On a phone the Focus buttons run on one line that scrolls sideways (its right edge fades to show there is more),
+   so the block stays three short rows high. */
+@media (max-width: 1023px) {
+  .focus-pills {
+    flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding: 0.1rem 1rem;
+    scrollbar-width: none; scroll-padding-inline: 1rem;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  }
+  .focus-pills::-webkit-scrollbar { display: none; }
+  .focus-pill { flex: none; }
+}
+
+/* "Mới nhất": a bubble that brings the record back to its newest line once that line has scrolled away above. On a
+   desktop it floats at the top of the record's box; on a phone (the page scrolls) just above the tab bar. */
+.ledger-box { position: relative; }
+.ledger-top { height: 0; padding: 0; border: 0; list-style: none; }
+.ledger-newest {
+  position: absolute; z-index: 5; top: 0.6rem; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+  min-height: 2.25rem; padding: 0.35rem 0.95rem 0.35rem 0.75rem; border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 600;
+  background: var(--skin-accent); color: var(--skin-accent-fg);
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.55);
+  animation: ledger-newest-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ledger-newest-icon { transform: rotate(90deg); }
+.ledger-newest-count { font-weight: 500; opacity: 0.85; }
+.ledger-newest-count::before { content: "·"; margin-right: 0.4rem; }
+@keyframes ledger-newest-in { from { opacity: 0; transform: translate(-50%, -6px); } }
+@media (max-width: 1023px) {
+  .ledger-newest { position: fixed; top: auto; bottom: calc(5.25rem + env(safe-area-inset-bottom)); z-index: 29; }
+}
+@media (prefers-reduced-motion: reduce) { .ledger-newest { animation: none; } }
+
+/* The Can Chi seal on the Sổ Nam Tào page: stamped large in the lower right corner like a real seal, under the words
+   (they sit above it), faded and multiplied into the paper so it never hides them. */
+.id-paper { position: relative; isolation: isolate; }
+.id-stamp {
+  position: absolute; right: 0.2rem; bottom: 0.2rem; z-index: -1;
+  width: 7.5rem; height: 7.5rem; pointer-events: none;
+  opacity: 0.25; transform: rotate(-12deg); mix-blend-mode: multiply;
+}
+.id-stamp > svg { width: 100%; height: 100%; }

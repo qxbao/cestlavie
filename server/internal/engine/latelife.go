@@ -20,6 +20,9 @@ func (l *Life) setLateEnv(env *content.Env) {
 	env.Retired = l.work.retired
 	rule := l.retirement(env.Year)
 	env.RetireAge, env.Pension = rule.Age, rule.Polity != ""
+	if _, least := rule.Years(); env.Pension && l.insuredYears >= least {
+		env.PensionDue = true
+	}
 	env.EarlyAge = env.RetireAge - l.c.Life.LateLife.Retirement.EarlyYears
 	env.InCare = l.facts[content.FactInCare] != ""
 	if median := l.market.medianIncome; median > 0 {
@@ -86,6 +89,9 @@ func (l *Life) applyFactUpkeep() {
 		}
 		if alive {
 			l.money.YearlyIncome -= cost * l.market.medianIncome
+		} else if len(while) > 0 { // the care ends with the last of those it was for (2026-12-02 playtest: "Cha mẹ
+			// sống cùng bạn" stayed on the record years after the mother died)
+			l.setFacts(&content.FactHook{Clear: []string{def.ID}})
 		}
 	}
 }

@@ -12,21 +12,23 @@ import { TurningPoints } from "./TurningPoints";
 import { LegacyRadar } from "./LegacyRadar";
 import type { Moment } from "./highlights";
 import { strings } from "./strings";
+import { Icon } from "../ui/icons";
 
 
+/** One ruled line of the record: the name on the left, the fact on the right (a ledger, not a grid of boxes). */
 function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <div className="rounded-xl bg-surface-2/60 p-3">
-      <dt className="font-pixel text-lg leading-none text-fg-2">{name}</dt>
-      <dd className="mt-1 font-display text-lg leading-snug">{children}</dd>
+    <div className="record-fact">
+      <dt>{name}</dt>
+      <dd>{children}</dd>
     </div>
   );
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section aria-label={title} className="space-y-3">
-      <h2 className="border-b border-line pb-1 font-display text-2xl text-son">{title}</h2>
+    <section aria-label={title} className="record-section">
+      <h2 className="record-title">{title}</h2>
       {children}
     </section>
   );
@@ -36,8 +38,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function ChildLines({ kids }: { kids: Figure[] }) {
   if (kids.length === 0) return <p className="text-fg-2">{strings.record.noChildren}</p>;
   return (
-    <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
-      {kids.map((c) => <li key={c.id} className="border-b border-line/60 py-1">{strings.record.childLine(c.name, c.age, c.alive)}</li>)}
+    <ul className="record-list">
+      {kids.map((c) => <li key={c.id}>{strings.record.childLine(c.name, c.age, c.alive)}</li>)}
     </ul>
   );
 }
@@ -69,17 +71,21 @@ export function LifeRecord({ life, moments, features, portrait, onBranch }: {
   const people = life.figures.filter((f) => f.role !== "enemy" || !f.alive).slice(0, 10);
   const worth = money?.netWorth;
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-8 p-5 md:p-8">
+    <article className="record">
+      <header className="record-head">
+        <p className="record-name">{life.identity?.name}</p>
+        <p className="record-years">{life.birthYear}–{life.year}</p>
+      </header>
       <Section title={strings.record.facts}>
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="record-facts">
           <Fact name={strings.record.occupation}>
             {work?.occupationName
-              ? `${work.occupationName}${work.rankName ? ` · ${work.rankName}` : ""}${work.retired ? ` (${strings.record.retired})` : ""}`
+              ? `${work.occupationName}${work.rankName ? `, ${work.rankName}` : ""}${work.retired ? ` (${strings.record.retired})` : ""}`
               : strings.record.noOccupation}
           </Fact>
           <Fact name={strings.record.residence}>
             {residence?.territoryName ?? life.territoryName}
-            {residence?.kind && ` · ${residence.kind === "urban" ? vi.residence.urban : vi.residence.rural}`}
+            {residence?.kind && `, ${(residence.kind === "urban" ? vi.residence.urban : vi.residence.rural).toLocaleLowerCase("vi")}`}
           </Fact>
           <Fact name={vi.chronicle.faith}>{label(vi.faiths, life.faith)}</Fact>
           <Fact name={strings.record.lifespan}>
@@ -90,7 +96,7 @@ export function LifeRecord({ life, moments, features, portrait, onBranch }: {
           <Fact name={strings.record.family}>{strings.record.familyValue(children, living)}</Fact>
           <Fact name={strings.record.wealthLeft}>
             {worth && worth.nominal > 0
-              ? <><span title={nominalMoney(worth.nominal, unit)}>{compactMoney(worth.nominal, unit)}</span><small className="block font-sans text-xs text-fg-2">{vi.money.realDollars(compactNumber(worth.real))}</small></>
+              ? <><span title={nominalMoney(worth.nominal, unit)}>{compactMoney(worth.nominal, unit)}</span><small className="record-note">{vi.money.realDollars(compactNumber(worth.real))}</small></>
               : strings.record.noWealth}
           </Fact>
           {money && money.incomeRank > 0 && (
@@ -117,11 +123,15 @@ export function LifeRecord({ life, moments, features, portrait, onBranch }: {
 
       {moments.length > 1 && (
         <Section title={strings.record.memories}>
-          <ol className="space-y-3">
+          <ol className="record-moments">
             {moments.map((m) => (
-              <li key={m.id} className="grid grid-cols-[5.5rem_1fr] gap-3">
-                <span className="font-pixel text-xl leading-tight text-son">{m.kind === "kept" && <span aria-label={strings.kinds.kept}>★ </span>}{m.year}<br /><span className="text-fg-2">{vi.sidePanels.age(m.age)}</span></span>
-                <p className="font-display text-lg leading-snug">{m.line}</p>
+              <li key={m.id}>
+                <span className="record-when">
+                  <span className="record-year">{m.year}</span>
+                  <span className="record-age">{vi.sidePanels.age(m.age)}</span>
+                  {m.kind === "kept" && <span className="record-kept"><Icon name="star" filled /><span className="sr-only">{strings.kinds.kept}</span></span>}
+                </span>
+                <p className="record-line">{m.line}</p>
               </li>
             ))}
           </ol>
@@ -131,18 +141,18 @@ export function LifeRecord({ life, moments, features, portrait, onBranch }: {
       {(kids.length > 0 || life.focusYears.length > 0 || life.age >= 18) && (
         <Section title={strings.record.lookBack}>
           <ChildLines kids={kids} />
-          {life.focusYears.length > 0 && <p className="font-display text-lg leading-snug">{adultYearsLine(life.focusYears)}</p>}
+          {life.focusYears.length > 0 && <p className="record-line">{adultYearsLine(life.focusYears)}</p>}
         </Section>
       )}
 
       {people.length > 0 && (
         <Section title={strings.record.people}>
-          <ul className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+          <ul className="record-list record-people">
             {people.map((f) => (
-              <li key={f.id} className="flex justify-between gap-2 border-b border-line/60 py-1">
-                <span>{f.name}</span>
+              <li key={f.id}>
+                <span className="font-semibold">{f.name}</span>
                 <span className="text-fg-2">
-                  {label(vi.roles, f.role)} · {f.age} {vi.figures.age}{f.alive ? "" : ` · ${vi.figures.dead}`}
+                  {label(vi.roles, f.role)}, {f.age} {vi.figures.age}{f.alive ? "" : `, ${vi.figures.dead}`}
                 </span>
               </li>
             ))}
@@ -166,6 +176,6 @@ export function LifeRecord({ life, moments, features, portrait, onBranch }: {
         age: life.age, place: life.territoryName, legacy: life.legacy, lotDay: life.lotDay || undefined, url: shareUrl,
         moment: kept && { year: kept.year, line: kept.line }, portrait,
       }} />
-    </div>
+    </article>
   );
 }

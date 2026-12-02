@@ -8,9 +8,11 @@
 
 - id: prison_trial
   status: reviewed
-  title: "Ra trước người xét xử"
+  title: "Trước vành móng ngựa"
   text: "Vụ việc của bạn đã đưa ra xét xử. Giữa phòng xử chật kín người, bản cáo trạng vừa đọc dứt, đến lượt bạn lên tiếng."
-  when: "!in_prison && age >= 16"
+  # A Life that has left the country escapes the court it was summoned to (2026-12-01 playtest: a draft dodger was
+  # tried years later, by then settled in the United States).
+  when: "!in_prison && !abroad && age >= 16"
   scene: [day]
   weight: 1
   planned: true
@@ -84,7 +86,7 @@
 
 - id: prison_release
   status: reviewed
-  title: "Ngày ra khỏi cổng"
+  title: "Ngày mãn hạn"
   text: "Đúng ngày mãn hạn, cánh cổng nặng nề mở ra. Bạn ôm bọc đồ nhỏ bước ra ngoài, nắng gắt chói đến cay mắt."
   when: "in_prison"
   scene: [day]
@@ -131,7 +133,7 @@
 
 - id: prison_yard
   status: reviewed
-  title: "Giờ ra sân"
+  title: "Khoảng sân hẹp"
   text: "Mỗi ngày có một lúc được ra khoảng sân hẹp. Người ta chia nhau từng góc, người ngồi, người đi vòng, người đứng nhìn bầu trời."
   when: "in_prison"
   scene: [day]
@@ -219,7 +221,7 @@
 
 - id: prison_family_news
   status: reviewed
-  title: "Thư và người thăm"
+  title: "Cánh thư từ nhà"
   text: "Có người nhắn tới thăm hoặc gửi cho bạn một bức thư. Chữ trong thư ngắn, nhưng bạn đọc đi đọc lại đến thuộc lòng."
   when: "in_prison && relations >= 15"
   scene: [hearth]
@@ -244,7 +246,7 @@
 
 - id: prison_learn
   status: reviewed
-  title: "Học lấy một điều"
+  title: "Góc sách cũ"
   text: "Trong trại có góc sách cũ và vài người chịu truyền nghề. Thời gian ở đây thừa mứa, chẳng thiếu lúc để học."
   when: "in_prison"
   scene: [day]
@@ -283,7 +285,7 @@
 
 - id: prison_recruit
   status: reviewed
-  title: "Lời rủ rê trong trại"
+  title: "Chốn dựa lưng"
   text: "Một nhóm có máu mặt trong trại để mắt tới bạn. Họ không ép, chỉ bảo ở chốn này có người chống lưng vẫn dễ thở hơn."
   when: "in_prison && underworld >= 10"
   scene: [night]
@@ -315,7 +317,7 @@
 
 - id: prison_fight
   status: reviewed
-  title: "Cuộc ẩu đả trong buồng"
+  title: "Sóng gió trong buồng"
   text: "Một câu cãi vặt về chỗ nằm và phần ăn trong buồng bỗng biến thành xô đẩy. Người ta dạt ra thành vòng quanh bạn."
   when: "in_prison"
   scene: [night]
@@ -436,7 +438,7 @@
 
 - id: prison_news_outside
   status: reviewed
-  title: "Tin từ bên ngoài"
+  title: "Mẩu tin ngoài kia"
   text: "Một mẩu tin từ bên ngoài lọt vào trại, qua người đến thăm, tờ giấy cũ hay lời kể của người mới vào. Cả buồng bu lại nghe."
   when: "in_prison"
   scene: [day]
@@ -484,9 +486,9 @@
 
 - id: prison_after_job
   status: reviewed
-  title: "Câu hỏi về quá khứ"
+  title: "Khoảng trống"
   text: "Chủ chỗ làm hỏi bạn đã làm gì suốt mấy năm qua. Khoảng trống trong lời kể rõ mồn một giữa hai người."
-  when: "facts.served_time && !in_prison && age >= 18"
+  when: "facts.served_time && !in_prison && age >= 18 && fact_age.served_time <= 3"
   scene: [day]
   weight: 3
   once: true
@@ -521,9 +523,9 @@
 
 - id: prison_after_family
   status: reviewed
-  title: "Người nhà đón về"
+  title: "Trước ngưỡng cửa"
   text: "Bạn đứng trước cửa nhà mình, không biết có nên gõ không. Những năm xa cách đã để lại ở cả hai phía nhiều điều chưa nói."
-  when: "facts.served_time && !in_prison && age >= 18"
+  when: "facts.served_time && !in_prison && age >= 18 && fact_age.served_time <= 3"
   scene: [hearth]
   weight: 3
   once: true
@@ -549,9 +551,9 @@
 
 - id: prison_after_old_ties
   status: reviewed
-  title: "Người cũ tìm đến"
+  title: "Lối cũ gọi tên"
   text: "Người trong nhóm cũ đánh tiếng, bảo bạn vừa ra trại là họ hay ngay. Họ hẹn gặp, nói vẫn chừa sẵn một chỗ cho bạn."
-  when: "facts.served_time && !in_prison && age >= 18 && underworld >= 10"
+  when: "facts.served_time && !in_prison && age >= 18 && underworld >= 10 && fact_age.served_time <= 2"
   scene: [night]
   weight: 3
   once: true
@@ -565,7 +567,7 @@
           deeds: [theft]
         - weight: 1
           bad: true
-          text: "Lần này họ giao cho bạn phần việc nguy hiểm nhất, vì ai cũng biết bạn đã chịu án mà không khai ai ra."
+          text: "Lần này họ giao cho bạn phần việc nguy hiểm nhất, vì họ cho rằng người từng ngồi tù như bạn chẳng còn gì để mất."
           effects: { money: 0.08, underworld: 4, heat: 14, happiness: -3 }
           deeds: [theft]
     - id: decline
@@ -581,9 +583,9 @@
 
 - id: prison_after_fresh_start
   status: reviewed
-  title: "Bắt đầu lại"
+  title: "Trang mới"
   text: "Bạn ngồi nghĩ về những ngày sắp tới. Quá khứ không xóa được, nhưng phần còn lại của đời mình thì vẫn chưa viết xong."
-  when: "facts.served_time && !in_prison && age >= 18"
+  when: "facts.served_time && !in_prison && age >= 18 && fact_age.served_time <= 3"
   scene: [day]
   weight: 3
   once: true

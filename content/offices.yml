@@ -9,7 +9,9 @@ rules:
     id: quan_lo
     title: Quan lộ
     text: Bỏ tiền và công sức để leo lên một chức vụ cao hơn. Mỗi năm chỉ thử được một lần, và có thể mất tiền mà không được gì.
-  odds: { base: 0.32, power: 0.001, renown: 0.001, relations: 0.0005, patron: 0.03, years: 0.015, heat: -0.004, rank: -0.01, army: -0.35, min: 0.003, max: 0.6 }
+  # A patron weighs more than a few points of Power (2026-12-01 playtest: +0.03 left a member on the planning list no
+  # better placed than one without, and the cadre spent 13 years and four lost bids on one rung).
+  odds: { base: 0.32, power: 0.001, renown: 0.001, relations: 0.0005, patron: 0.08, years: 0.015, heat: -0.004, rank: -0.01, army: -0.35, min: 0.003, max: 0.6 }
   reelect: { base: 0.45, power: 0.002, renown: 0.004, relations: 0.001, heat: -0.004, min: 0.1, max: 0.85 }
   labels:
     - { below: 0.12, text: rất khó }
@@ -38,13 +40,16 @@ rules:
     value: citizen
     text: "Ở xứ người, phải nhập quốc tịch rồi mới ra tranh cử hay nhận chức được."
   price_step: 0.3
+  # The share of a failed bid's price that comes back (2026-12-02 playtest: seven failed bids of a year's pay each
+  # kept a county head from ever reaching the province).
+  failed_refund: 0.5
   # Who may attempt a Coup where a row sets coup: true (content/events/office_coup.yml): a general (army rung 2 or
   # above) or a holder of politics rung 4 or above with Power 50 or more.
   coup: { army_rank: 2, politics_rank: 4, power: 50 }
   locked: Thời này chưa có chỗ cho phụ nữ ở chốn quan trường.
   lines:
     won: "Bạn nhận chức %s."
-    failed: Lần này không thành, tiền đã bỏ ra thì không lấy lại được.
+    failed: Lần này không thành. Bạn chỉ đòi lại được một nửa số tiền đã bỏ ra.
     failed_why: Quyền lực, Thanh danh, các mối quan hệ và người đỡ đầu làm tăng cơ hội; Hiềm nghi làm giảm.
     reelected: "Bạn được bầu lại vào chức %s."
     voted_out: "Bạn thua cuộc bầu cử và rời chức %s."
@@ -61,6 +66,8 @@ ways:
   election: { title: Vận động tranh cử, text: "Bạn bỏ tiền in truyền đơn, đi gặp cử tri và lo bộ máy vận động." }
   appointment: { title: Vận động hành lang, text: "Bạn đi lại với cấp trên, lo quà cáp và tìm người nói giúp một lời." }
   court: { title: Xin tiến cử, text: Bạn lo lễ vật và nhờ người có thế đứng ra tiến cử. }
+  # the army track's verb in every row, whatever way its politics take
+  command: { title: Chạy cấp, text: "Bạn đi lại với cấp trên, lo quà cáp và nhờ người trong quân nói giúp một lời." }
 
 gates:
   - { track: politics, occupations: [civil_office] }
@@ -222,11 +229,14 @@ polities:
       - { from: politburo, to: party_head }
 
   # People's Republic of China. The party head was Chairman until 1982, General Secretary after. The PLA had no
-  # personal ranks from 1965 to 1988, so the army track is by command post.
+  # personal ranks from 1965 to 1988, so the army track is by command post. A seizure of power is possible in both
+  # eras as in the Soviet rows (the Lin Biao affair of 1971, the arrest of the Gang of Four in 1976; 2026-12-02
+  # playtest: a Chief of Staff with Power 100 never heard a whisper of one).
   - polity: prc
     to: 1981
     way: appointment
     retire: 70
+    coup: true
     politics:
       - { id: county_head, title: Huyện trưởng, pay: 1.4, min_years: 0, price: 0.8 }
       - { id: province_governor, title: Tỉnh trưởng, pay: 1.8, min_years: 3 }
@@ -250,6 +260,7 @@ polities:
     from: 1982
     way: appointment
     retire: 68
+    coup: true
     politics:
       - { id: county_head, title: Huyện trưởng, pay: 1.4, min_years: 0, price: 0.8 }
       - { id: province_governor, title: Tỉnh trưởng, pay: 1.8, min_years: 3 }

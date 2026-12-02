@@ -6,9 +6,9 @@
 # where the monk Pursuit is open. Every card is a draft until a human reviews it.
 
 - id: path_monk_late_disciple
-  status: draft
+  status: reviewed
   sensitive: true
-  title: "Người đệ tử đầu tiên"
+  title: "Đệ tử đầu tiên"
   text: "Một thiếu niên mồ côi được gửi lên chùa, cứ lẽo đẽo theo bạn từ sáng tới tối. Mọi người bảo đứa trẻ này hợp với bạn."
   pursuits: [monk]
   when: "age >= 30 && age <= 70 && territory != \"usa\""
@@ -20,7 +20,7 @@
       label: "Nhận làm đệ tử, dạy chữ dạy kinh"
       outcomes:
         - weight: 3
-          text: "Bạn dạy đứa trẻ từng con chữ, từng câu kinh. Mấy năm sau, nó tụng thuộc làu, đọc cả những trang bạn còn ngập ngừng."
+          text: "Bạn dạy đứa trẻ từng con chữ, từng câu kinh. Mấy năm sau, nó đã tụng thuộc làu, đọc thông cả những trang bạn còn ngập ngừng."
           effects: { devotion: 3, happiness: 3, relations: 3 }
           skills: { persuasion: 1, spirituality: 1 }
         - weight: 1
@@ -35,9 +35,9 @@
           effects: { devotion: 1, relations: 1 }
 
 - id: path_monk_late_funeral
-  status: draft
+  status: reviewed
   sensitive: true
-  title: "Tang lễ trong xóm"
+  title: "Đám tang nhà nghèo"
   text: "Một cụ già trong xóm qua đời giữa mùa giáp hạt. Con cháu nghèo quá, lên chùa xin bạn xuống tụng kinh mà chẳng có gì để cúng dường."
   pursuits: [monk]
   when: "age >= 25 && territory != \"usa\""
@@ -56,14 +56,14 @@
       label: "Cử một chú tiểu xuống thay"
       outcomes:
         - weight: 1
-          text: "Chú tiểu tụng còn vấp, nhưng nhà ấy vẫn cảm ơn rối rít. Đêm đó bạn tụng thêm một thời kinh cho người đã khuất."
+          text: "Chú tiểu tụng còn vấp, nhưng nhà ấy vẫn cảm ơn rối rít. Đêm đó bạn tự tụng thêm một thời kinh cho người đã khuất."
           effects: { devotion: 1 }
 
 - id: path_monk_late_pilgrimage
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Chuyến hành hương"
-  text: "Mấy vị sư ở chùa bên rủ bạn đi hành hương, đi bộ qua nhiều tỉnh, xin ăn dọc đường, viếng những ngôi chùa cổ mà bạn chỉ từng nghe tên."
+  text: "Mấy vị sư chùa bên rủ bạn đi hành hương: cuốc bộ qua nhiều tỉnh, xin ăn dọc đường, viếng những ngôi chùa cổ bạn mới chỉ nghe tên."
   pursuits: [monk]
   when: "age >= 30 && age <= 65 && health >= 45 && territory != \"usa\""
   scene: [day, clear]
@@ -74,7 +74,7 @@
       label: "Lên đường"
       outcomes:
         - weight: 3
-          text: "Bàn chân phồng rộp rồi chai lại. Bạn về chùa sau nửa năm, gầy đi, mà lòng thì rộng ra như con đường vừa qua."
+          text: "Đôi bàn chân phồng rộp rồi chai lại. Sau nửa năm bạn mới về tới chùa, người gầy đi, nhưng lòng thì rộng mở ra như con đường vừa qua."
           effects: { devotion: 5, happiness: 4, health: -2, knowledge: 2 }
           skills: { spirituality: 2 }
         - weight: 1
@@ -85,11 +85,11 @@
       label: "Ở lại trông chùa"
       outcomes:
         - weight: 1
-          text: "Bạn tiễn họ ra đầu làng. Chùa vắng, bạn quét sân một mình, nghe tiếng chuông của chính mình vang xa hơn mọi ngày."
+          text: "Bạn tiễn họ ra đầu làng. Chùa vắng lặng, bạn quét sân một mình, nghe tiếng chuông chiều vang xa hơn mọi ngày."
           effects: { devotion: 1 }
 
 - id: path_monk_late_roof
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Mái chùa dột"
   text: "Mùa mưa năm nay, nước dột xuống ngay trên bàn thờ chính. Sửa lại mái phải tốn một khoản lớn, mà chùa chỉ trông vào lòng hảo tâm của bá tánh."
@@ -103,7 +103,7 @@
       label: "Đi quyên góp từng nhà"
       outcomes:
         - weight: 2
-          text: "Nhà góp vài đồng, nhà góp công, nhà góp mấy tấm ngói cũ. Đến mùa khô, mái chùa đã lợp lại xong."
+          text: "Nhà góp vài đồng, nhà góp công, nhà lại góp mấy tấm ngói cũ. Đến mùa khô, mái chùa đã được lợp lại xong xuôi."
           effects: { relations: 4, devotion: 2, renown: 1 }
           skills: { persuasion: 1 }
         - weight: 1
@@ -118,9 +118,9 @@
           effects: { relations: -1, devotion: -1, renown: 1 }
 
 - id: path_monk_late_doubt
-  status: draft
+  status: reviewed
   sensitive: true
-  title: "Một đêm hoài nghi"
+  title: "Đêm hoài nghi"
   text: "Đã bao năm tu hành, có đêm bạn tự hỏi mình đi tới đâu. Ngoài kia người ta lập gia đình, có con có cháu, còn bạn chỉ có ngọn đèn và cuốn kinh."
   pursuits: [monk]
   when: "age >= 35 && age <= 60"
@@ -132,12 +132,12 @@
       label: "Ngồi thiền cho tới sáng"
       outcomes:
         - weight: 2
-          text: "Câu hỏi không biến mất, nhưng đến khi trời hửng sáng, bạn đã thôi sợ nó. Bạn bước ra sân, thấy lòng vững hơn."
+          text: "Câu hỏi không hề biến mất, nhưng đến khi trời hửng sáng, bạn đã thôi không còn sợ nó nữa. Bạn bước ra sân, thấy lòng vững vàng hơn."
           effects: { devotion: 3, happiness: 2 }
           skills: { spirituality: 2 }
         - weight: 1
           bad: true
-          text: "Bạn ngồi tới sáng mà lòng vẫn rối. Mấy tháng sau, bạn tụng kinh như người đi ngủ gật."
+          text: "Bạn ngồi tới sáng mà lòng vẫn rối. Mấy tháng sau, bạn tụng kinh như người ngái ngủ."
           effects: { devotion: -3, happiness: -3 }
     - id: talk
       label: "Tìm vị thầy cũ để hỏi"
@@ -147,9 +147,9 @@
           effects: { devotion: 2, happiness: 3, relations: 1 }
 
 - id: path_monk_late_sick_child
-  status: draft
+  status: reviewed
   sensitive: true
-  title: "Đứa trẻ sốt cao"
+  title: "Nửa đêm gõ cửa"
   text: "Nửa đêm có người bế một đứa trẻ sốt cao gõ cửa chùa. Trạm xá ở xa, đường thì tối, họ chẳng biết trông vào ai."
   pursuits: [monk]
   when: "age >= 25 && territory != \"usa\""
@@ -166,7 +166,7 @@
           karma: { add: saved_a_life }
         - weight: 1
           bad: true
-          text: "Đi được nửa đường thì đứa trẻ lịm dần. Bạn tụng kinh cho nó suốt quãng đường còn lại, giọng run run."
+          text: "Đi được nửa đường thì đứa trẻ lịm dần. Bạn tụng kinh cho nó suốt quãng đường còn lại, giọng run run không thành tiếng."
           effects: { happiness: -6, devotion: 1 }
     - id: herbs
       label: "Sắc thuốc nam cho uống, ngồi canh tới sáng"
@@ -180,7 +180,7 @@
           effects: { happiness: -2 }
 
 - id: path_monk_late_elder
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Tuổi già nơi cửa chùa"
   text: "Tóc bạn đã bạc trắng, chân đi chậm hẳn. Mọi người muốn bạn nghỉ ngơi, giao hết việc chùa cho lớp sau."
@@ -200,13 +200,13 @@
       label: "Vẫn lo việc chùa tới khi còn sức"
       outcomes:
         - weight: 1
-          text: "Bạn vẫn đứng ra lo việc lớn việc nhỏ. Người trong chùa vừa nể vừa lo, đêm đêm nghe tiếng bạn ho khan."
+          text: "Bạn vẫn đứng ra lo toan việc lớn việc nhỏ. Người trong chùa vừa nể vừa lo, đêm đêm lại nghe tiếng bạn ho khan."
           effects: { devotion: 2, health: -2, relations: 1 }
 
 - id: path_monk_late_old_visitor
-  status: draft
+  status: reviewed
   sensitive: true
-  title: "Người cũ tìm lên chùa"
+  title: "Cố nhân thăm chùa"
   text: "Một người bạn thời thơ ấu tìm lên chùa, giờ đã có con cháu đề huề. Họ ngồi nhìn bạn hồi lâu rồi hỏi bạn có bao giờ tiếc không."
   pursuits: [monk]
   when: "age >= 40"
@@ -218,7 +218,7 @@
       label: "Mỉm cười, rót chén trà"
       outcomes:
         - weight: 1
-          text: "Bạn không trả lời, chỉ rót trà. Hai người ngồi tới chiều, nói chuyện ngày xưa, lúc về họ bảo lâu lắm rồi mới thấy lòng yên như thế."
+          text: "Bạn không trả lời, chỉ lặng lẽ rót trà. Hai người ngồi tới chiều, ôn lại chuyện ngày xưa, lúc ra về họ bảo lâu lắm rồi mới thấy lòng yên đến thế."
           effects: { happiness: 3, relations: 2 }
     - id: honest
       label: "Nói thật những lúc mình từng chùn lòng"

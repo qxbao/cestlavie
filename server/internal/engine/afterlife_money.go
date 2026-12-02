@@ -186,6 +186,13 @@ func (a *Afterlife) canSpend(o content.AfterlifeSpend, stage Stage, gate *Gate) 
 			})
 	case content.SpendRank:
 		return stage == StageAfterlife && a.status == Running && a.role != nil && !a.role.Top(a.rank)
+	case content.SpendBribe, content.SpendRite:
+		// Not offered when its stat is already at the end it would push towards (2026-12-01 playtest: five billion
+		// paid at the lotus pond for merit +0, merit having stood at 100 for years).
+		if v, ok := a.stats[o.Stat]; ok && (o.Delta > 0 && v >= 100 || o.Delta < 0 && v <= 0) {
+			return false
+		}
+		return stage == StageAfterlife && (a.status == Running || a.status == Deciding)
 	default:
 		return stage == StageAfterlife && (a.status == Running || a.status == Deciding)
 	}

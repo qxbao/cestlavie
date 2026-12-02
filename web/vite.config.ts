@@ -39,7 +39,12 @@ export default defineConfig({
       workbox: {
         // Shell only: the game is online-only, so RPC, auth and dev routes always go to the network.
         // The plugin precaches manifest.webmanifest itself.
-        globPatterns: ["**/*.{html,js,css,svg,png}"],
+        // HTML is left out: a precached index.html kept pointing at the previous build's hashed CSS and JS until
+        // a hard reload. Pages now always come from the server (served no-cache), and the hashed assets they name
+        // are precached or fetched.
+        globPatterns: ["**/*.{js,css,svg,png}"],
+        navigateFallback: null,
+        cleanupOutdatedCaches: true,
         // A new deploy must take over at the next load; a waiting worker would keep serving the old
         // shell against a newer server. (The plugin only sets these itself with injectRegister "auto".)
         skipWaiting: true,

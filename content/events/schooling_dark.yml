@@ -6,8 +6,8 @@
 
 - id: dark_chem_lab
   status: reviewed
-  title: "Phòng pha chế sau nhà kho"
-  text: "Một người quen tìm đến, ra giá cao cho người rành hóa chất: dựng một phòng pha chế kín đáo trong nhà kho cũ."
+  title: "Bếp thuốc sau nhà kho"
+  text: "Một người quen tìm đến, trả giá hậu hĩnh cho ai rành hóa chất: dựng một phòng pha chế kín đáo ngay sau nhà kho cũ."
   when: "facts.field == \"chemistry\" && (age >= 22 && year >= 1900)"
   pursuits: [gang]
   scene: [night]
@@ -15,10 +15,10 @@
   once: true
   choices:
     - id: big
-      label: "Dựng phòng pha chế và nhận mẻ lớn"
+      label: "Dựng phòng và nhận mẻ lớn"
       outcomes:
         - weight: 1.5
-          text: "Mẻ đầu tiên đạt chất, tiền chảy về đều đặn và đàn anh trọng bạn hơn."
+          text: "Mẻ đầu tiên đạt chất, tiền chảy về đều đặn và đàn anh cũng trọng bạn hơn."
           effects: { money: 5.5, power: 4, heat: 24, underworld: 8 }
           skills: { deception: 1, craft: 1 }
           deeds: [trade]
@@ -27,34 +27,34 @@
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn nắm chắc công thức" }
         - weight: 1.4
           bad: true
-          text: "Mẻ pha chế bị cháy, cả đường dây tố nhau và công an ập đến."
+          text: "Mẻ pha chế bốc cháy, cả đường dây khai tuốt ra và công an ập đến tận cửa."
           effects: { money: -3.0, renown: -8, heat: 30, happiness: -16, health: -12 }
           deeds: [trade]
           then: arrest
     - id: small
-      label: "Chỉ bán hóa chất, không đụng tới pha chế"
+      label: "Chỉ bán hóa chất, không pha chế"
       outcomes:
         - weight: 3
-          text: "Bạn chỉ cung cấp hóa chất và công thức, lãi nhỏ mà đủ yên tâm."
+          text: "Bạn chỉ cung cấp hóa chất cùng công thức, lãi mỏng nhưng được cái yên thân."
           effects: { money: 1.0, heat: 6 }
           skills: { deception: 1, craft: 1 }
           deeds: [trade]
         - weight: 1.2
           bad: true
-          text: "Một mối mua khai bạn ra, bạn bị gọi lên hỏi chuyện."
+          text: "Một mối mua khai bạn ra, và bạn bị gọi lên hỏi chuyện."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [trade]
     - id: refuse
       label: "Từ chối"
       outcomes:
         - weight: 1
-          text: "Bạn lắc đầu, và người quen không nhắc lại nữa."
+          text: "Bạn lắc đầu từ chối, người quen cũng không nhắc lại nữa."
           effects: { happiness: 1, renown: 1 }
 
 - id: dark_it_scam
   status: reviewed
-  title: "Trang đăng nhập giả"
-  text: "Bạn thừa sức dựng một trang đăng nhập giống hệt trang thật, và trên mạng không thiếu người tin vào nó."
+  title: "Cái bẫy trên mạng"
+  text: "Bạn thừa sức dựng một trang đăng nhập giống hệt trang thật, và trên mạng chẳng thiếu người nhẹ dạ tin vào nó."
   when: "facts.field == \"it\" && (age >= 18 && year >= 1995) && home_has.internet"
   pursuits: [con]
   scene: [night]
@@ -62,10 +62,10 @@
   once: true
   choices:
     - id: big
-      label: "Dựng chiến dịch lừa đảo quy mô lớn"
+      label: "Dựng chiến dịch lừa đảo lớn"
       outcomes:
         - weight: 1.5
-          text: "Hàng loạt tài khoản rơi vào tay bạn trước khi ai kịp phát hiện."
+          text: "Hàng loạt tài khoản rơi gọn vào tay bạn trước khi có ai kịp phát hiện."
           effects: { money: 5.0, power: 3, heat: 20 }
           skills: { deception: 2, stealth: 1 }
           deeds: [fraud]
@@ -74,34 +74,34 @@
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn viết mã gọn và khó dò" }
         - weight: 1.4
           bad: true
-          text: "Nhà chức trách lần theo địa chỉ máy, bạn bị truy tìm và ập vào nhà."
+          text: "Nhà chức trách lần theo địa chỉ máy, truy tìm rồi ập thẳng vào nhà bạn."
           effects: { money: -3.0, renown: -8, heat: 30, happiness: -16, health: -12 }
           deeds: [fraud]
           then: arrest
     - id: small
-      label: "Chỉ làm vài vụ nhỏ, lẻ tẻ"
+      label: "Chỉ làm vài vụ nhỏ lẻ"
       outcomes:
         - weight: 3
-          text: "Mấy vụ nhỏ trót lọt, tiền không nhiều nhưng không ai buồn truy."
+          text: "Mấy vụ nhỏ trót lọt êm thấm, tiền không nhiều nhưng chẳng ai buồn truy."
           effects: { money: 1.0, heat: 6 }
           skills: { deception: 1, stealth: 1 }
           deeds: [fraud]
         - weight: 1.2
           bad: true
-          text: "Một nạn nhân kiên trì truy ngược dấu vết và tìm đến cửa nhà bạn."
+          text: "Một nạn nhân kiên trì lần ngược dấu vết và tìm đến tận cửa nhà bạn."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [fraud]
     - id: refuse
-      label: "Dùng tay nghề làm việc đàng hoàng"
+      label: "Làm việc đàng hoàng"
       outcomes:
         - weight: 1
-          text: "Bạn để lại trang giả dang dở và quay về với việc đàng hoàng."
+          text: "Bạn bỏ dở trang giả, quay về với công việc đàng hoàng."
           effects: { happiness: 1, renown: 1 }
 
 - id: dark_law_fix
   status: reviewed
-  title: "Hồ sơ vụ án bị rút"
-  text: "Một bên có thế lực nhờ bạn xoay chuyển một hồ sơ: rút ra vài trang, sửa mấy dòng, để vụ án rẽ sang hướng khác."
+  title: "Hồ sơ đổi hướng"
+  text: "Một bên có thế lực tìm đến nhờ bạn xoay chuyển hồ sơ: rút bớt vài trang, sửa mấy dòng, để vụ án rẽ sang hướng khác."
   when: "facts.field == \"law\" && (age >= 24)"
   pursuits: [corrupt]
   scene: [desk, night]
@@ -109,10 +109,10 @@
   once: true
   choices:
     - id: big
-      label: "Nhận lời, sửa hồ sơ"
+      label: "Nhận lời sửa hồ sơ"
       outcomes:
         - weight: 1.5
-          text: "Hồ sơ đổi hướng như đã định, bên nhờ cậy trả công hậu hĩnh."
+          text: "Hồ sơ đổi hướng đúng như đã định, bên nhờ cậy trả công hậu hĩnh."
           effects: { money: 4.5, power: 6, heat: 18 }
           skills: { persuasion: 2, deception: 1 }
           deeds: [bribery]
@@ -121,34 +121,34 @@
             - { when: "skills.persuasion >= 35", mult: 1.3, why: "bạn nói đâu chắc đấy, người nghe đều tin" }
         - weight: 1.4
           bad: true
-          text: "Có người phát hiện hồ sơ bị chỉnh sửa, bạn bị gọi lên giải trình."
+          text: "Có người phát hiện hồ sơ bị chỉnh sửa, bạn bị gọi lên giải trình ngay lập tức."
           effects: { money: -3.0, renown: -8, heat: 30, happiness: -16, health: -12 }
           deeds: [bribery]
           then: arrest
     - id: small
-      label: "Chỉ góp ý cách lách quy định"
+      label: "Chỉ chỉ cách lách luật"
       outcomes:
         - weight: 3
-          text: "Bạn chỉ vạch cho họ kẽ hở, nhận khoản phí nhỏ và không dính vào hồ sơ."
+          text: "Bạn chỉ vạch cho họ vài kẽ hở, nhận khoản phí nhỏ và không nhúng tay vào hồ sơ."
           effects: { money: 1.0, heat: 6 }
           skills: { persuasion: 1, deception: 1 }
           deeds: [bribery]
         - weight: 1.2
           bad: true
-          text: "Lời khuyên của bạn lọt vào tai người khác, bạn bị hỏi han ráo riết."
+          text: "Lời khuyên của bạn lọt vào tai người khác, khiến bạn bị hỏi han ráo riết."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [bribery]
     - id: refuse
-      label: "Từ chối và báo lại cấp trên"
+      label: "Từ chối và báo cấp trên"
       outcomes:
         - weight: 1
-          text: "Bạn từ chối và báo lại, người nhờ cậy ghi hận nhưng không dám làm gì."
+          text: "Bạn thẳng thừng từ chối rồi báo lại cấp trên; người nhờ cậy ghi hận nhưng chẳng dám làm gì."
           effects: { happiness: 1, renown: 1 }
 
 - id: dark_fin_launder
   status: reviewed
-  title: "Dòng tiền qua nhiều tài khoản"
-  text: "Một đàn anh cần người rành sổ sách chia nhỏ khoản tiền bẩn qua nhiều tài khoản để nó trông như thu nhập sạch."
+  title: "Dòng tiền sạch"
+  text: "Một đàn anh đang cần người rành sổ sách chia nhỏ khoản tiền bẩn qua nhiều tài khoản để nó trông như thu nhập hợp pháp."
   when: "facts.field == \"economics\" && (age >= 22 && year >= 1900)"
   pursuits: [gang]
   scene: [night]
@@ -156,10 +156,10 @@
   once: true
   choices:
     - id: big
-      label: "Nhận rửa tiền với khối lượng lớn"
+      label: "Nhận rửa tiền số lượng lớn"
       outcomes:
         - weight: 1.5
-          text: "Tiền qua tay bạn biến thành dòng thu hợp pháp, phần trăm công của bạn chảy vào két."
+          text: "Tiền qua tay bạn biến thành dòng thu hợp pháp, phần trăm hoa hồng chảy đều vào két."
           effects: { money: 5.5, power: 4, heat: 20, underworld: 6 }
           skills: { commerce: 2, deception: 1 }
           deeds: [fraud]
@@ -168,7 +168,7 @@
             - { when: "skills.commerce >= 30", mult: 1.3, why: "bạn nắm vững cách luân chuyển tiền" }
         - weight: 1.4
           bad: true
-          text: "Một khoản chuyển bị ngân hàng chặn lại, thanh tra xin gặp bạn."
+          text: "Một khoản chuyển bị ngân hàng chặn lại, thanh tra lập tức xin gặp bạn."
           effects: { money: -3.0, renown: -8, heat: 30, happiness: -16, health: -12 }
           deeds: [fraud]
           then: arrest
@@ -176,26 +176,26 @@
       label: "Chỉ rửa các khoản lẻ"
       outcomes:
         - weight: 3
-          text: "Bạn chia nhỏ từng khoản, chẳng ai để ý, tiền công đủ sống thoải mái."
+          text: "Bạn chia nhỏ từng khoản, chẳng ai để ý, tiền công đủ cho bạn sống thoải mái."
           effects: { money: 1.0, heat: 6 }
           skills: { commerce: 1, deception: 1 }
           deeds: [fraud]
         - weight: 1.2
           bad: true
-          text: "Một khoản lẻ bị đánh dấu, bạn phải ngồi giải trình với thanh tra."
+          text: "Một khoản lẻ bị đánh dấu, bạn phải ngồi giải trình trước thanh tra."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [fraud]
     - id: refuse
       label: "Từ chối"
       outcomes:
         - weight: 1
-          text: "Bạn từ chối và dặn dò mình không dính vào chuyện đó."
+          text: "Bạn từ chối thẳng và tự nhủ không dính vào chuyện đó."
           effects: { happiness: 1, renown: 1 }
 
 - id: dark_fin_embezzle
   status: reviewed
-  title: "Quỹ tín dụng hai sổ"
-  text: "Bạn quản lý một quỹ tín dụng, và dễ dàng giữ hai cuốn sổ: một cuốn thật, một cuốn để trình ra khi có đoàn kiểm tra."
+  title: "Hai cuốn sổ"
+  text: "Bạn quản lý một quỹ tín dụng, và thừa sức giữ hai cuốn sổ: một cuốn thật, một cuốn để trình ra mỗi khi có đoàn kiểm tra."
   when: "facts.field == \"economics\" && (age >= 24)"
   pursuits: [corrupt, con]
   scene: [night]
@@ -203,10 +203,10 @@
   once: true
   choices:
     - id: big
-      label: "Rút ruột quỹ trong một lần"
+      label: "Rút ruột quỹ một lần"
       outcomes:
         - weight: 1.5
-          text: "Bạn rút trọn một khoản lớn rồi sắp xếp lại sổ sách cho khớp."
+          text: "Bạn rút trọn một khoản lớn rồi sắp xếp lại sổ sách cho khớp từng con số."
           effects: { money: 5.0, power: 4, heat: 22 }
           skills: { commerce: 2, deception: 1 }
           deeds: [fraud]
@@ -215,7 +215,7 @@
             - { when: "skills.commerce >= 30", mult: 1.3, why: "bạn nắm sổ sách như lòng bàn tay" }
         - weight: 1.4
           bad: true
-          text: "Đoàn kiểm tra đối chiếu hai cuốn sổ, và con số của bạn không khớp."
+          text: "Đoàn kiểm tra đối chiếu hai cuốn sổ, và những con số của bạn không khớp."
           effects: { money: -3.0, renown: -8, heat: 30, happiness: -16, health: -12 }
           deeds: [fraud]
           then: arrest
@@ -229,20 +229,20 @@
           deeds: [fraud]
         - weight: 1.2
           bad: true
-          text: "Một kế toán cũ nhận ra khoản chênh và nhắc khéo bạn."
+          text: "Một kế toán cũ nhận ra khoản chênh lệch và nhắc khéo bạn."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [fraud]
     - id: refuse
       label: "Giữ đúng sổ sách"
       outcomes:
         - weight: 1
-          text: "Bạn giữ sổ sách đúng từng đồng, được cấp trên khen là người đáng tin."
+          text: "Bạn giữ sổ sách chuẩn xác từng đồng, được cấp trên khen là người đáng tin."
           effects: { happiness: 1, renown: 1 }
 
 - id: dark_med_rx
   status: reviewed
-  title: "Đơn thuốc ký sẵn"
-  text: "Một đường dây cần người có chuyên môn ký sẵn những tờ đơn thuốc, để mua thuốc khó kiếm đem bán lại."
+  title: "Chữ ký trên đơn thuốc"
+  text: "Một đường dây đang cần người có chuyên môn ký sẵn những tờ đơn thuốc, để mua loại thuốc khó kiếm đem bán lại."
   when: "facts.field == \"medicine\" && (age >= 22 && year >= 1900)"
   pursuits: [gang, con]
   scene: [night]
@@ -250,7 +250,7 @@
   once: true
   choices:
     - id: big
-      label: "Ký hàng loạt đơn thuốc cho đường dây"
+      label: "Ký hàng loạt đơn thuốc"
       outcomes:
         - weight: 1.5
           text: "Đường dây trả công hậu hĩnh, những tờ đơn của bạn đổi thành tiền mặt từng lô."
@@ -262,7 +262,7 @@
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "chữ ký và lời lẽ của bạn khó ai nghi ngờ" }
         - weight: 1.4
           bad: true
-          text: "Một hiệu thuốc nhận ra các tờ đơn bất thường và báo lên cấp trên."
+          text: "Một hiệu thuốc nhận ra các tờ đơn bất thường và báo thẳng lên cấp trên."
           effects: { money: -3.0, renown: -8, heat: 30, happiness: -16, health: -12 }
           deeds: [fraud]
           then: arrest
@@ -270,25 +270,25 @@
       label: "Chỉ ký thêm vài đơn"
       outcomes:
         - weight: 3
-          text: "Bạn ký thêm vài tờ cho người quen thân, nhận khoản tiền nhỏ."
+          text: "Bạn ký thêm vài tờ cho người quen thân, nhận một khoản tiền nhỏ."
           effects: { money: 1.0, heat: 6 }
           skills: { deception: 1, scholarship: 1 }
           deeds: [fraud]
         - weight: 1.2
           bad: true
-          text: "Một dược sĩ cẩn thận hỏi lại về những tờ đơn của bạn."
+          text: "Một dược sĩ cẩn thận hỏi lại về những tờ đơn do bạn ký."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [fraud]
     - id: refuse
       label: "Từ chối"
       outcomes:
         - weight: 1
-          text: "Bạn từ chối, và người của đường dây biến mất khỏi phòng khám."
+          text: "Bạn từ chối, và người của đường dây lặng lẽ biến mất khỏi phòng khám."
           effects: { happiness: 1, renown: 1 }
 
 - id: dark_med_pharma
   status: reviewed
-  title: "Lô thuốc không nhãn"
+  title: "Thuốc không nhãn"
   text: "Một người trung gian chào bán lô thuốc không nhãn, rẻ bằng nửa giá thị trường, mà bạn đủ chuyên môn để biết nó pha tạp thế nào."
   when: "facts.field == \"medicine\" && (age >= 24 && year >= 1900)"
   pursuits: [gang, trade]
@@ -297,10 +297,10 @@
   once: true
   choices:
     - id: big
-      label: "Nhập cả lô và bán đi"
+      label: "Nhập cả lô đem bán"
       outcomes:
         - weight: 1.5
-          text: "Lô thuốc ra thị trường nhanh gọn, lãi lớn trước khi ai kịp thắc mắc."
+          text: "Lô thuốc tuồn ra thị trường nhanh gọn, mang về lãi lớn trước khi có ai kịp thắc mắc."
           effects: { money: 5.0, power: 3, heat: 22 }
           skills: { commerce: 2, deception: 1 }
           deeds: [trade]
@@ -309,21 +309,21 @@
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn biết cách pha chế để thuốc khó bị nhận ra" }
         - weight: 1.4
           bad: true
-          text: "Một bệnh nhân ngộ độc, nhà chức trách lần theo nguồn thuốc về phía bạn."
+          text: "Một bệnh nhân ngộ độc nặng, nhà chức trách lần theo nguồn thuốc về phía bạn."
           effects: { money: -3.0, renown: -8, heat: 30, happiness: -16, health: -12 }
           deeds: [trade]
           then: arrest
     - id: small
-      label: "Nhập một ít, bán cho người quen"
+      label: "Nhập ít bán cho người quen"
       outcomes:
         - weight: 3
-          text: "Số thuốc nhỏ bán hết nhanh và lãi đủ dùng."
+          text: "Số thuốc nhỏ bán hết nhanh và lãi cũng đủ dùng."
           effects: { money: 1.0, heat: 6 }
           skills: { commerce: 1, deception: 1 }
           deeds: [trade]
         - weight: 1.2
           bad: true
-          text: "Một người mua phàn nàn về thuốc kém, bạn phải hoàn tiền và nhận lời trách."
+          text: "Một người mua phàn nàn về thuốc kém, bạn phải hoàn tiền và chịu lời trách móc."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [trade]
     - id: refuse
@@ -335,8 +335,8 @@
 
 - id: dark_mil_mercenary
   status: reviewed
-  title: "Hợp đồng không quân hiệu"
-  text: "Một người môi giới mời bạn dẫn một toán lính theo hợp đồng riêng, trả công cao, không quân hiệu và không ai nhận trách nhiệm."
+  title: "Lính không quân hiệu"
+  text: "Một người môi giới mời bạn dẫn một toán lính theo hợp đồng riêng, trả công rất cao, không quân hiệu và cũng chẳng ai nhận trách nhiệm."
   when: "facts.field == \"military\" && (age >= 24)"
   pursuits: [military, gang]
   scene: [night, rifle]
@@ -344,10 +344,10 @@
   once: true
   choices:
     - id: big
-      label: "Nhận dẫn toán lính ra nước ngoài"
+      label: "Dẫn toán lính ra nước ngoài"
       outcomes:
         - weight: 1.5
-          text: "Chuyến đi thành công, bạn mang về khoản tiền lớn cùng những vết sẹo mới."
+          text: "Chuyến đi thành công, bạn mang về khoản tiền lớn cùng những vết sẹo mới trên người."
           effects: { money: 5.0, power: 6, heat: 22, underworld: 4 }
           skills: { combat: 2, stealth: 1 }
           deeds: [violence]
@@ -361,28 +361,28 @@
           deeds: [violence]
           then: arrest
     - id: small
-      label: "Chỉ nhận huấn luyện cho người khác"
+      label: "Chỉ nhận huấn luyện thuê"
       outcomes:
         - weight: 3
-          text: "Bạn chỉ huấn luyện toán lính ở một khu rừng xa, công vừa phải mà yên ổn."
+          text: "Bạn chỉ huấn luyện toán lính ở một khu rừng xa, tiền công vừa phải mà yên ổn."
           effects: { money: 1.0, heat: 6 }
           skills: { combat: 1, stealth: 1 }
           deeds: [violence]
         - weight: 1.2
           bad: true
-          text: "Một học viên bị bắt khai ra tên bạn."
+          text: "Một học viên bị bắt đã khai ra tên bạn."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [violence]
     - id: refuse
-      label: "Từ chối, giữ nguyên quân hàm"
+      label: "Từ chối, giữ quân hàm"
       outcomes:
         - weight: 1
-          text: "Bạn từ chối và giữ nguyên danh dự của người từng mặc quân phục."
+          text: "Bạn từ chối và giữ trọn danh dự của người từng mặc quân phục."
           effects: { happiness: 1, renown: 1 }
 
 - id: dark_mil_arms
   status: reviewed
-  title: "Kho súng cũ"
+  title: "Kho súng thanh lý"
   text: "Một kho súng cũ của đơn vị bạn từng phục vụ sắp bị thanh lý, và có kẻ sẵn sàng trả giá cao để nhận nó trước."
   when: "facts.field == \"military\" && (age >= 24)"
   pursuits: [gang, military]
@@ -394,7 +394,7 @@
       label: "Bán trọn kho cho kẻ trả giá cao"
       outcomes:
         - weight: 1.5
-          text: "Kho súng biến mất trong một đêm, bạn nhận một khoản tiền lớn."
+          text: "Kho súng biến mất gọn gàng trong một đêm, đổi lại bạn nhận một khoản tiền lớn."
           effects: { money: 5.5, power: 4, heat: 26, underworld: 6 }
           skills: { stealth: 1, deception: 1 }
           deeds: [violence]
@@ -403,7 +403,7 @@
             - { when: "skills.stealth >= 30", mult: 1.3, why: "bạn biết cách đưa hàng ra khỏi doanh trại mà không ai hay" }
         - weight: 1.4
           bad: true
-          text: "Cuộc kiểm kê phát hiện số súng bị thiếu, mọi ngón tay chỉ về phía bạn."
+          text: "Cuộc kiểm kê phát hiện số súng bị thiếu, mọi ngón tay đều chỉ về phía bạn."
           effects: { money: -3.0, renown: -8, heat: 30, happiness: -16, health: -12 }
           deeds: [violence]
           then: arrest
@@ -411,13 +411,13 @@
       label: "Chỉ bán vài khẩu"
       outcomes:
         - weight: 3
-          text: "Bạn chỉ bán vài khẩu, số thiếu không đủ gây chú ý."
+          text: "Bạn chỉ bán vài khẩu lẻ, số thiếu không đủ gây chú ý."
           effects: { money: 1.0, heat: 6 }
           skills: { stealth: 1, deception: 1 }
           deeds: [violence]
         - weight: 1.2
           bad: true
-          text: "Một khẩu súng bán ra bị thu giữ, bạn bị hỏi chuyện."
+          text: "Một khẩu súng bán ra bị thu giữ, và bạn bị gọi lên hỏi chuyện."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [violence]
     - id: refuse
@@ -429,8 +429,8 @@
 
 - id: dark_eng_smuggle
   status: reviewed
-  title: "Tuyến hàng không giấy phép"
-  text: "Một nhóm buôn lậu cần người tính tuyến vận chuyển, chỗ giấu hàng và thời gian qua trạm, và bạn thạo tính toán loại việc này."
+  title: "Đường dây không giấy phép"
+  text: "Một nhóm buôn lậu đang cần người tính tuyến vận chuyển, chỗ giấu hàng và thời gian qua trạm, mà bạn lại rất thạo loại việc này."
   when: "facts.field == \"engineering\" && (age >= 22 && year >= 1880)"
   pursuits: [gang, trade]
   scene: [night]
@@ -438,10 +438,10 @@
   once: true
   choices:
     - id: big
-      label: "Nhận thiết kế toàn bộ tuyến hàng lậu"
+      label: "Thiết kế toàn bộ tuyến hàng lậu"
       outcomes:
         - weight: 1.5
-          text: "Tuyến hàng chạy trơn tru qua nhiều trạm, tiền công của bạn tăng theo từng chuyến."
+          text: "Tuyến hàng chạy trơn tru qua nhiều trạm, tiền công của bạn tăng lên theo từng chuyến."
           effects: { money: 5.0, power: 3, heat: 20, underworld: 5 }
           skills: { craft: 2, deception: 1 }
           deeds: [trade]
@@ -450,12 +450,12 @@
             - { when: "skills.craft >= 35", mult: 1.3, why: "bạn dựng được chỗ giấu hàng mà ít ai nhận ra" }
         - weight: 1.4
           bad: true
-          text: "Một trạm kiểm tra bất ngờ tìm ra chỗ giấu hàng, và bạn bị lần ra từ bản vẽ."
+          text: "Một trạm kiểm tra bất ngờ tìm ra chỗ giấu hàng, và bạn bị lần ra từ chính bản vẽ."
           effects: { money: -3.0, renown: -8, heat: 30, happiness: -16, health: -12 }
           deeds: [trade]
           then: arrest
     - id: small
-      label: "Chỉ tính tuyến cho vài chuyến nhỏ"
+      label: "Chỉ tính vài chuyến nhỏ"
       outcomes:
         - weight: 3
           text: "Bạn chỉ tính cho vài chuyến nhỏ, đủ lấy tiền công và không để lộ tay."
@@ -464,12 +464,12 @@
           deeds: [trade]
         - weight: 1.2
           bad: true
-          text: "Một chuyến hàng nhỏ bị tạm giữ, bạn phải giải trình."
+          text: "Một chuyến hàng nhỏ bị tạm giữ, khiến bạn phải ra giải trình."
           effects: { money: -0.8, renown: -4, heat: 14 }
           deeds: [trade]
     - id: refuse
       label: "Từ chối"
       outcomes:
         - weight: 1
-          text: "Bạn lắc đầu và quay về với bản vẽ của mình."
+          text: "Bạn lắc đầu từ chối và quay về với bản vẽ của mình."
           effects: { happiness: 1, renown: 1 }

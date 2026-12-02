@@ -7,7 +7,7 @@
 
 - id: trade_venture_early
   status: reviewed
-  title: Chuyến hàng đường xa
+  title: Vượt dặm làm ăn
   text: Có người rủ bạn hùn vốn đánh một chuyến hàng xa bằng thuyền hoặc xe thồ.
   when: year < 1920 && age >= 16 && age <= 70
   pursuits: [trade]
@@ -18,7 +18,7 @@
       label: Góp vốn lớn
       outcomes:
         - weight: 2
-          text: Thương vụ trôi chảy, tiền lãi thu về dày tay.
+          text: Thương vụ trôi chảy, tiền lãi thu về đầy tay.
           effects: { money: 1.4, relations: 1, renown: 6 }
           skills: { commerce: 2 }
           deeds: [trade]
@@ -30,7 +30,7 @@
             - { when: 'temperament == "cautious"', mult: 0.85, why: "bạn vốn thận trọng, ngại góp hết sức nên lãi mỏng hơn" }
         - weight: 2
           bad: true
-          text: Hàng hóa trục trặc, vốn liếng bỏ ra mất trắng.
+          text: Hàng hóa gặp trục trặc giữa đường, vốn liếng bỏ ra mất trắng.
           effects: { money: -0.3, happiness: -2 }
           deeds: [trade]
           odds:
@@ -48,19 +48,19 @@
           deeds: [trade]
         - weight: 1
           bad: true
-          text: Chỉ vừa hòa vốn.
+          text: Chuyến này chỉ vừa đủ hòa vốn.
           effects: { money: -0.1 }
     - id: pass
       label: Chờ dịp khác
       outcomes:
         - weight: 1
-          text: Bạn giữ tiền trong túi cho yên.
+          text: Bạn giữ chặt tiền trong túi cho yên.
           effects: { happiness: 1 }
 
 - id: trade_venture_mid
   status: reviewed
-  title: Mở thêm cửa hàng
-  text: Một chỗ đẹp vừa trống, bạn tính chuyện mở thêm cửa hàng.
+  title: Mặt bằng mới
+  text: Một chỗ đẹp vừa trống, bạn tính chuyện mở thêm cửa hàng nữa.
   when: year >= 1920 && year < 1980 && age >= 16 && age <= 70
   pursuits: [trade]
   weight: 6
@@ -68,8 +68,8 @@
 
 - id: trade_venture_modern
   status: reviewed
-  title: Mở rộng sang thị trường mới
-  text: Thị trường mới mở ra với những mối nhập hàng và kênh bán trước đây chưa từng có.
+  title: Miền đất mới
+  text: Thị trường mới mở ra với những mối nhập hàng và kênh bán mà trước đây chưa từng có.
   when: year >= 1980 && age >= 16 && age <= 70
   pursuits: [trade]
   weight: 6
@@ -77,8 +77,8 @@
 
 - id: trade_state_economy
   status: reviewed
-  title: Chợ và chỉ tiêu
-  text: Nhà nước quản chặt việc mua bán, buôn tự do chẳng khác nào đi trên dây.
+  title: Đi trên dây
+  text: Nhà nước quản chặt việc mua bán, buôn tự do lúc này chẳng khác nào đi trên dây.
   when: age >= 18 && age <= 65 && ((territory == "russia" && year >= 1930 && year < 1990) || (territory == "china" && year >= 1955 && year < 1985) || (territory startsWith "vietnam" && year >= 1955 && year < 1990))
   pursuits: [trade]
   weight: 6
@@ -87,18 +87,18 @@
       label: Làm đúng chỉ tiêu nhà nước
       outcomes:
         - weight: 3
-          text: Bạn nộp đủ định mức, trên dưới đều yên.
+          text: Bạn nộp đủ định mức, trên dưới đều yên ổn.
           effects: { money: 0.2, power: 1 }
           deeds: [trade]
         - weight: 1
           bad: true
-          text: Chỉ tiêu quá nặng, bạn làm kiệt sức vẫn không dư đồng nào.
+          text: Chỉ tiêu quá nặng, bạn làm kiệt sức mà vẫn chẳng dư đồng nào.
           effects: { health: -2, money: -0.1 }
     - id: side
       label: Buôn thêm ngoài sổ sách
       outcomes:
         - weight: 2
-          text: Hàng chợ đen quay vòng, lãi gấp mấy lần lương.
+          text: Hàng chợ đen quay vòng nhanh, lãi gấp mấy lần lương.
           effects: { money: 0.6, heat: 6 }
           skills: { commerce: 2 }
           deeds: [trade]
@@ -108,14 +108,14 @@
             - { when: "relations >= 55", mult: 1.4, why: nhiều người quen che mắt giúp }
         - weight: 2
           bad: true
-          text: Lô hàng bị tịch thu, bạn nhận án cảnh cáo.
+          text: Lô hàng bị tịch thu sạch, bạn nhận án cảnh cáo.
           effects: { money: -0.5, heat: 12, renown: -3 }
           deeds: [trade]
 
 - id: trade_slump
   status: reviewed
-  title: Cơn suy thoái
-  text: Giá cả lao dốc, sức mua đóng băng, cửa hàng vắng tanh.
+  title: Chợ đóng băng
+  text: Giá cả lao dốc, sức mua đóng băng, cửa hàng cả ngày vắng tanh.
   when: age >= 20 && age <= 70 && ((year >= 1929 && year <= 1935) || (year >= 2008 && year <= 2010) || (year >= 2020 && year <= 2021))
   pursuits: [trade]
   weight: 10
@@ -124,7 +124,7 @@
       label: Thắt lưng buộc bụng, chờ qua cơn bão
       outcomes:
         - weight: 2
-          text: Bạn trụ qua được, vẫn giữ chân khách quen.
+          text: Bạn trụ qua được cơn bĩ cực, vẫn giữ chân được khách quen.
           effects: { money: -0.2, relations: 2 }
         - weight: 1
           bad: true
@@ -143,13 +143,13 @@
             - { when: "wealth >= 25", mult: 1.8, why: còn đủ vốn ra tay đúng lúc }
         - weight: 2
           bad: true
-          text: Cơn suy thoái kéo dài quá dự tính, tiền kẹt cứng.
+          text: Cơn suy thoái kéo dài quá dự tính, đồng tiền kẹt cứng không xoay nổi.
           effects: { money: -0.4, happiness: -2 }
 
 - id: trade_guild
   status: reviewed
-  title: Hội buôn và thuế má
-  text: Hội buôn mời bạn đứng tên, cùng lúc người thu thuế cũng tìm tới cửa.
+  title: Hội buôn
+  text: Hội buôn mời bạn đứng tên, cùng lúc đó người thu thuế cũng tìm tới tận cửa.
   when: age >= 28 && wealth >= 20
   pursuits: [trade]
   weight: 4
@@ -176,7 +176,7 @@
           deeds: [fraud]
         - weight: 2
           bad: true
-          text: Bên thuế phát hiện sổ sách khuất tất, phạt rất nặng.
+          text: Bên thuế phát hiện sổ sách khuất tất, phạt rất nặng tay.
           effects: { money: -0.5, renown: -3, heat: 10 }
           deeds: [fraud]
           odds:
@@ -184,8 +184,8 @@
 
 - id: trade_heir
   status: reviewed
-  title: Truyền nghiệp
-  text: Bạn tính chuyện giao lại cơ nghiệp cho người kế cận.
+  title: Cơ nghiệp trao tay
+  text: Bạn tính chuyện giao lại cơ nghiệp gây dựng bấy lâu cho người kế cận.
   when: age >= 50
   pursuits: [trade]
   weight: 6
@@ -201,7 +201,7 @@
           odds:
             - { when: "alive.child >= 1", mult: 2.0, why: bạn có con cháu nối nghiệp }
         - weight: 1
-          text: Chẳng ai nối nghiệp, bạn đành bán lại cơ ngơi.
+          text: Chẳng ai chịu nối nghiệp, bạn đành bán lại cơ ngơi.
           effects: { money: -0.2, happiness: -2 }
     - id: sell
       label: Bán đi rồi nghỉ ngơi

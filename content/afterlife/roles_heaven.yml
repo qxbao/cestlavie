@@ -47,23 +47,23 @@ roles:
             sensitive: true
             scene: [day]
             title: Gác Nam Thiên Môn
-            text: Ngày đầu đứng gác, viên đội trưởng bảo cổng này không chỉ để chặn kẻ gian. Nó còn nhắc người bước qua rằng trước mặt là chốn thiêng.
+            text: Ngày đầu đứng gác, viên đội trưởng dặn cổng này không chỉ để chặn kẻ gian. Nó còn nhắc người bước qua rằng trước mặt là chốn linh thiêng.
             choices:
               - { id: "stern", label: "Đứng nghiêm, mặt không đổi sắc", text: "Vị thần nào đi qua cũng gật đầu chào bạn.", effects: { merit: 1 }, next: "intruder" }
-              - { id: "warm", label: "Chào hỏi từng người qua cổng", text: "Người ngạc nhiên, kẻ mỉm cười. Đội trưởng chỉ nhìn bạn, không nói một lời.", effects: { essence: 1 }, next: "intruder" }
+              - { id: "warm", label: "Chào hỏi từng người qua cổng", text: "Người ngạc nhiên, kẻ mỉm cười. Đội trưởng chỉ lặng lẽ nhìn bạn, không nói một lời.", effects: { essence: 1 }, next: "intruder" }
           - id: intruder
             status: reviewed
             scene: [night, fog]
-            title: Kẻ lạ trong mây
+            title: Bóng đen trong mây
             text: Giữa đêm, một bóng đen lẻn qua màn mây, toan vượt cổng không thẻ bài. Nhìn kỹ mới biết đó là một linh hồn non trẻ đi lạc, đang run rẩy vì sợ.
             choices:
               - { id: "guide", label: "Dẫn cậu bé về cõi âm", text: "Bạn dắt cậu bé theo lối xuống cõi âm, vừa đi vừa gợi chuyện cho đỡ sợ.", effects: { merit: 2, essence: -1 }, next: "report" }
-              - { id: "arrest", label: "Bắt giữ rồi giao cho đội trưởng", text: "Bạn giao cậu bé cho đội trưởng. Cậu cúi gằm mặt, không nói một lời.", effects: { essence: 1 }, next: "report" }
+              - { id: "arrest", label: "Bắt giữ rồi giao cho đội trưởng", text: "Bạn giao cậu bé cho đội trưởng. Cậu cúi gằm mặt, không thốt một lời.", effects: { essence: 1 }, next: "report" }
           - id: report
             status: reviewed
             sensitive: true
             scene: [day]
-            title: Lời trình của lính gác
+            title: Lời trình trước điện
             text: Sáng ra, đội trưởng gọi bạn lên điện trình lại chuyện đêm qua trước hàng tướng lĩnh.
             choices:
               - { id: "plain", label: "Trình bày ngắn gọn, đúng sự thật", text: "Các tướng gật đầu, khen bạn làm việc ngay thẳng.", effects: { merit: 2 } }
@@ -77,7 +77,7 @@ roles:
             sensitive: true
             scene: [day, altar]
             title: Lệnh dẹp yêu
-            text: Ngọc Hoàng trao lệnh kỳ, sai bạn xuống dẹp đám yêu ma đang quấy phá làng mạc dưới trần. Ngài căn dặn chớ làm hại dân lành.
+            text: Ngọc Hoàng trao lệnh kỳ, sai bạn xuống dẹp đám yêu ma đang quấy phá làng mạc dưới trần. Ngài căn dặn chớ làm hại đến dân lành.
             choices:
               - { id: "scout", label: "Cho trinh sát đi trước", text: "Bạn sai vài thiên binh xuống dò đường, chờ tin báo về rồi mới xuất quân.", effects: { essence: 1 }, next: "village" }
               - { id: "march", label: "Xuất quân ngay", text: "Bạn dẫn thiên binh hạ giới giữa tiếng trống thúc quân rền vang.", effects: { essence: -1 }, next: "village" }
@@ -114,7 +114,7 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day, altar]
-            title: Thiệp mời yến Bàn Đào
+            title: Yến Bàn Đào
             text: Bạn nhận thiệp mời dự yến Bàn Đào, bữa tiệc ba nghìn năm mới mở một lần. Chư tiên ngồi quây quần, ánh mắt trao nhau đầy ẩn ý.
             choices:
               - { id: "attend", label: "Khoác áo thụng đẹp nhất đến dự", text: "Bạn bước vào vườn đào giữa tiếng sáo trúc, cánh hoa lặng lẽ rơi xuống chén rượu.", next: "rivalry" }
@@ -123,7 +123,7 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day]
-            title: Hiềm khích giữa chư tiên
+            title: Hiềm khích chư tiên
             text: Giữa tiệc, hai vị tiên quan đối thơ lắt léo, nửa mừng nửa xỏ xiên. Cả hai chợt quay sang hỏi ý bạn.
             choices:
               - { id: "peace", label: "Pha trò làm dịu không khí", text: "Cả hai cười gượng, nâng chén mời nhau. Bạn thở phào, nhưng biết mối hiềm khích vẫn còn đó.", effects: { merit: 1, essence: 1 }, next: "ripe_peach" }
@@ -148,17 +148,17 @@ roles:
             title: Buổi tập trên mây
             text: "Sáng sớm, đội trưởng dẫn thiên binh ra bãi mây tập múa giáo. Bạn đứng hàng cuối, cây giáo nặng hơn mình tưởng, đồng đội bên cạnh lại lệch nhịp từ nãy."
             choices:
-              - { id: "fix_step", label: "Khẽ nhắc đồng đội chỉnh lại bước", text: "Người ấy gật đầu cảm kích rồi bước theo nhịp. Cả hàng giáo bỗng đều tăm tắp.", effects: { merit: 1 }, next: "sleepy_sentry" }
-              - { id: "own_form", label: "Lo luyện cho thật chuẩn thế giáo của mình", text: "Bạn tập đi tập lại cho tới khi mũi giáo đứng yên như đóng đinh giữa không trung.", effects: { essence: 1 }, next: "sleepy_sentry" }
+              - { id: "fix_step", label: "Khẽ nhắc đồng đội chỉnh bước", text: "Người ấy gật đầu cảm kích rồi bước theo nhịp. Cả hàng giáo bỗng đều tăm tắp.", effects: { merit: 1 }, next: "sleepy_sentry" }
+              - { id: "own_form", label: "Tập cho thật chuẩn thế giáo của mình", text: "Bạn tập đi tập lại cho tới khi mũi giáo đứng yên như đóng đinh giữa không trung.", effects: { essence: 1 }, next: "sleepy_sentry" }
           - id: sleepy_sentry
             status: reviewed
             sensitive: true
             scene: [night, fog]
-            title: Người lính ngủ gật
+            title: Canh ba ngủ gật
             text: "Đêm canh thứ ba, bạn thấy một thiên binh trẻ tựa giáo ngủ gục bên chòi gác. Nếu đội trưởng đi tuần tới, người ấy sẽ bị phạt nặng."
             choices:
               - { id: "cover", label: "Đứng thế chỗ cho đến khi người ấy tỉnh", text: "Bạn gác thêm một canh. Sáng ra người ấy đỏ mặt cảm ơn, hứa lần sau sẽ trả ơn.", effects: { merit: 1, essence: -1 }, next: "falling_star" }
-              - { id: "wake", label: "Lay người ấy dậy rồi cùng đứng gác", text: "Người ấy giật mình tỉnh, hai bên đứng cạnh nhau chờ trời sáng, chẳng ai nói một lời.", effects: { essence: 1 }, next: "falling_star" }
+              - { id: "wake", label: "Lay người ấy dậy rồi cùng gác", text: "Người ấy giật mình tỉnh, hai bên đứng cạnh nhau chờ trời sáng, chẳng ai nói một lời.", effects: { essence: 1 }, next: "falling_star" }
           - id: falling_star
             status: reviewed
             sensitive: true
@@ -183,11 +183,11 @@ roles:
             status: reviewed
             sensitive: true
             scene: [night, fire]
-            title: Thiên binh bị thương
-            text: "Sau trận đánh, một thiên binh nằm bên đống lửa, vết thương rỉ ánh sáng bạc. Người ấy hỏi nhỏ liệu mình còn đủ sức quay về đứng gác không."
+            title: Vết thương ánh bạc
+            text: "Sau trận đánh, một thiên binh nằm bên đống lửa, vết thương rỉ ra thứ ánh sáng bạc. Người ấy hỏi nhỏ liệu mình còn đủ sức quay về đứng gác không."
             choices:
-              - { id: "send_rest", label: "Cho về nghỉ dưỡng, bạn lo thay chỗ", text: "Người ấy rưng rưng nhận lệnh. Bạn gác hộ nửa tháng, mệt nhưng lòng nhẹ.", effects: { merit: 2, essence: -1 }, next: "drought_edict" }
-              - { id: "stay_close", label: "Ngồi lại bên đống lửa tới sáng", text: "Bạn kể chuyện cũ cho người ấy nghe. Vết thương thôi rỉ sáng khi trời hửng.", effects: { essence: 1, merit: 1 }, next: "drought_edict" }
+              - { id: "send_rest", label: "Cho về nghỉ dưỡng, bạn lo thay chỗ", text: "Người ấy rưng rưng nhận lệnh. Bạn gác hộ nửa tháng, người mệt nhưng lòng nhẹ bẫng.", effects: { merit: 2, essence: -1 }, next: "drought_edict" }
+              - { id: "stay_close", label: "Ngồi lại bên đống lửa tới sáng", text: "Bạn kể chuyện cũ cho người ấy nghe. Vết thương thôi rỉ sáng khi trời vừa hửng.", effects: { essence: 1, merit: 1 }, next: "drought_edict" }
           - id: drought_edict
             status: reviewed
             sensitive: true
@@ -204,9 +204,9 @@ roles:
             sensitive: true
             scene: [day, desk]
             title: Chồng tấu trên án
-            text: "Tấu chương từ khắp ba cõi chất cao trên án thư của bạn. Có lá xin việc lớn, có lá chỉ xin một mái nhà cho người nghèo."
+            text: "Tấu chương từ khắp ba cõi chất cao như núi trên án thư của bạn. Có lá xin việc lớn, có lá chỉ xin một mái nhà cho người nghèo."
             choices:
-              - { id: "small_first", label: "Đọc những lá tấu nhỏ trước", text: "Nhiều việc nhỏ được giải quyết ngay trong ngày. Chư tiên bàn tán nhưng chẳng ai chê.", effects: { merit: 2 }, next: "dragon_dispute" }
+              - { id: "small_first", label: "Đọc những lá tấu nhỏ trước", text: "Nhiều việc nhỏ được giải quyết ngay trong ngày. Chư tiên bàn tán nhưng chẳng ai chê trách.", effects: { merit: 2 }, next: "dragon_dispute" }
               - { id: "big_first", label: "Lo những việc lớn trước", text: "Bạn thức thâu đêm soạn phê bản. Sáng ra, mắt cay xè nhưng việc lớn đã có hướng giải quyết.", effects: { merit: 1, essence: 1 }, next: "dragon_dispute" }
           - id: dragon_dispute
             status: reviewed
@@ -235,18 +235,18 @@ roles:
             sensitive: true
             scene: [night, hearth]
             title: Tiếng khấn nghẹn ngào
-            text: "Trong lúc nghỉ giữa hai trận, bạn nghe tiếng khấn nghẹn ngào vọng lên từ một căn nhà nhỏ, nơi có đứa trẻ đang sốt cao suốt mấy đêm."
+            text: "Trong lúc nghỉ giữa hai trận, bạn nghe tiếng khấn nghẹn ngào vọng lên từ một căn nhà nhỏ, nơi có đứa trẻ đang sốt cao suốt mấy đêm liền."
             crossing: heavenly_court_fever_child
             next: heavenly_court_fever_after
           - id: heavenly_court_fever_after
             status: reviewed
             sensitive: true
             scene: [day]
-            title: Báo lại với tướng quân
+            title: Trước hàng thiên binh
             text: "Quay về doanh trại mây, bạn bị tướng quân hỏi vì sao tự ý rời vị trí. Bạn phải trình rõ lý do trước hàng thiên binh."
             choices:
-              - { id: "honest", label: "Trình thật chuyện nghe tiếng khấn", text: "Tướng quân im lặng một lúc rồi bảo lần sau cứ báo trước. Từ hôm ấy, thiên binh dưới trướng bạn cũng dám xin phép nhiều hơn.", effects: { merit: 2 } }
-              - { id: "duty", label: "Nhận lỗi bỏ vị trí, xin chịu phạt nhẹ", text: "Bạn chịu phạt vài ngày canh gác thêm, không một lời than. Đồng đội nhìn bạn bằng ánh mắt kính nể hơn.", effects: { essence: 1, merit: 1 } }
+              - { id: "honest", label: "Trình thật chuyện nghe tiếng khấn", text: "Tướng quân im lặng một lúc rồi dặn lần sau cứ báo trước. Từ hôm ấy, thiên binh dưới trướng bạn cũng dám xin phép nhiều hơn.", effects: { merit: 2 } }
+              - { id: "duty", label: "Nhận lỗi bỏ vị trí, xin chịu phạt nhẹ", text: "Bạn chịu phạt vài ngày canh gác thêm, không một lời than thở. Đồng đội nhìn bạn bằng ánh mắt kính nể hơn.", effects: { essence: 1, merit: 1 } }
       - id: heavenly_court_mountain_traveler
         name: Lữ khách lạc đường
         ranks: [general]
@@ -276,8 +276,8 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day, altar]
-            title: Lời thỉnh cầu từ một ngôi miếu cũ
-            text: "Trên tầng mây yên tĩnh, bạn nghe tiếng búa gõ đều đều từ dương gian. Ở nơi ấy, một ngôi miếu bỏ hoang đã lâu đang được dân làng dựng lại."
+            title: Lời thỉnh cầu từ miếu cũ
+            text: "Trên tầng mây yên tĩnh, bạn nghe tiếng búa gõ đều đều vọng lên từ dương gian. Ở nơi ấy, một ngôi miếu bỏ hoang đã lâu đang được dân làng dựng lại."
             crossing: heavenly_court_temple_repair
             next: heavenly_court_shrine_after
           - id: heavenly_court_shrine_after
@@ -285,7 +285,7 @@ roles:
             sensitive: true
             scene: [night, altar]
             title: Phận của ngôi miếu
-            text: "Đêm ấy, vị thần chủ ngôi miếu cũ tìm tới gặp bạn. Ông đã nhiều năm không ai thờ, nay ngỡ ngàng khi thấy khói hương trở lại."
+            text: "Đêm ấy, vị thần chủ ngôi miếu cũ tìm tới gặp bạn. Ông đã nhiều năm không ai thờ cúng, nay ngỡ ngàng khi thấy khói hương trở lại."
             choices:
               - { id: "recommend", label: "Tâu xin triều đình công nhận lại vị thần ấy", text: "Tấu chương của bạn được duyệt sau ít ngày. Vị thần cúi đầu cảm tạ, mắt đỏ hoe.", effects: { merit: 2, essence: -1 } }
               - { id: "companion", label: "Ngồi nghe ông kể chuyện cũ", text: "Ông kể về những lễ hội xưa, những người đã mất từ lâu. Bạn nghe tới sáng, thấy mình hiểu hơn về chữ nhớ.", effects: { essence: 2 } }
@@ -297,7 +297,7 @@ roles:
             status: reviewed
             sensitive: true
             scene: [night, rain]
-            title: Tấu chương xin giúp thuyền chài
+            title: Tấu khẩn ngoài khơi
             text: "Một tấu chương khẩn từ Hà Bá đưa lên điện: bão lớn ngoài khơi, vài chiếc thuyền chài chưa kịp vào bờ. Bạn nhận lệnh xuống xem."
             crossing: heavenly_court_boatman_storm
             next: heavenly_court_storm_after
@@ -306,7 +306,7 @@ roles:
             sensitive: true
             scene: [day, rain]
             title: Sau cơn bão
-            text: "Bão tan khi trời sáng. Dọc bờ biển, dân chài tụ lại, đếm từng chiếc thuyền và từng gương mặt thân quen đã về bến."
+            text: "Bão tan khi trời hửng sáng. Dọc bờ biển, dân chài tụ lại, đếm từng chiếc thuyền và từng gương mặt thân quen đã về bến."
             choices:
               - { id: "quiet", label: "Lặng lẽ rời đi, không để ai biết", text: "Dân chài cho rằng may mắn nhờ trời. Bạn nghe tiếng cười của họ vọng theo gió, thấy mình đã làm tròn việc.", effects: { merit: 3 } }
               - { id: "receive", label: "Nhận lễ tạ ơn của dân chài", text: "Dân chài đặt mâm lễ trên bãi cát. Bạn nhận từng nén hương, thấy thần lực trong người đầy lên.", effects: { essence: 2, merit: 1 } }

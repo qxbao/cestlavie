@@ -6,6 +6,7 @@
 //	cd tools && go run ./polishcheck                    # guardrail: compare the working tree with HEAD
 //	cd tools && go run ./polishcheck -base main         # or with another revision
 //	cd tools && go run ./polishcheck -record files...   # mark the polished files' units as done (ledger.go)
+//	cd tools && go run ./polishcheck -pass refine -todo|-record [-only card,card] files...   # the refine pass's own ledger
 //
 // Errors (exit 1): a change outside the text fields (ids, conditions, effects, weights, status, scene
 // tags, anchors, layout of the YAML), a file outside the polishable set, a {placeholder} added or lost,
@@ -34,18 +35,28 @@ func main() {
 	base := flag.String("base", "HEAD", "git revision to compare with")
 	root := flag.String("root", "..", "repository root")
 	todoMode := flag.Bool("todo", false, "list the text units not yet polished (or changed since), in the given files or all")
-	recordMode := flag.Bool("record", false, "record every text unit of the given files as polished at its current wording")
+	recordMode := flag.Bool("record", false, "record every text unit of the given files as done at its current wording")
+	pass := flag.String("pass", "polish", "which pass's ledger -todo and -record use: polish or refine")
+	onlyFlag := flag.String("only", "", "with -record: comma-separated unit keys (card id paths) to record, not the whole file")
 	flag.Parse()
 	files := flag.Args()
+	if _, ok := ledgers[*pass]; !ok {
+		fmt.Fprintln(os.Stderr, "polishcheck: -pass must be polish or refine")
+		os.Exit(2)
+	}
+	var only []string
+	if *onlyFlag != "" {
+		only = strings.Split(*onlyFlag, ",")
+	}
 	switch {
 	case *todoMode:
-		if err := todo(*root, files, os.Stdout); err != nil {
+		if err := todo(*root, *pass, files, os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "polishcheck:", err)
 			os.Exit(2)
 		}
 		return
 	case *recordMode:
-		if err := record(*root, files, os.Stdout); err != nil {
+		if err := record(*root, *pass, files, only, os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "polishcheck:", err)
 			os.Exit(2)
 		}
@@ -74,7 +85,7 @@ func isPolishable(p string) bool {
 // textKey reports whether a mapping key holds player-facing wording.
 func textKey(k string) bool {
 	switch k {
-	case "title", "name", "text", "label", "why", "prefix", "luck", "death", "betrayal", "child", "meet", "dissolution", "names":
+	case "title", "name", "text", "label", "why", "hint", "prefix", "luck", "death", "betrayal", "child", "meet", "dissolution", "names":
 		return true
 	}
 	for _, suf := range []string{"_text", "_title", "_continue", "_stay", "_label"} {
@@ -149,13 +160,13 @@ func run(root, base string) (*report, error) {
 		return nil, err
 	}
 	for _, p := range strings.Fields(string(untracked)) {
-		if p == ledgerFile || isVerdictFile(p) {
+		if isLedgerFile(p) || isVerdictFile(p) {
 			continue
 		}
 		r.errf("%s: new file; the voice pass only edits existing text", p)
 	}
 	for _, p := range strings.Fields(string(out)) {
-		if p == ledgerFile || isVerdictFile(p) {
+		if isLedgerFile(p) || isVerdictFile(p) {
 			continue // the polish ledger (-record) and the review verdicts (review page, contentreview)
 		}
 		if !isPolishable(p) {
@@ -340,7 +351,8 @@ var (
 		"Na Uy", "Thụy Điển", "Bergen", "Eidsvoll", "Ekofisk", "Finnmark", "Finse", "Fosen", "Hovedbanen",
 		"Lågheller", "Oslo", "Sámi", "Troms", "Utøya", "Biển Bắc", "Biển Barents", "Đại Tây Dương",
 		"Alexander L. Kielland", "Kven", "Lillehammer", "Thế vận hội",
-		"Bifrost", "Biển Trắng", "Christiania", "Hardanger", "Kola", "Lofoten", "Tromsø", "Trondheim", "Vesleofsen", "Voss"}
+		"Bifrost", "Biển Trắng", "Christiania", "Hardanger", "Kola", "Lofoten", "Tromsø", "Trondheim", "Vesleofsen", "Voss",
+		"Amundsen", "Nam Cực", "Vestfold"}
 	lowerOK = map[string]bool{"Sơn Thần": true, "Hà Bá": true, "Thổ Địa": true}
 	nameRe  = func() map[string]*regexp.Regexp {
 		m := map[string]*regexp.Regexp{}
@@ -435,7 +447,7 @@ func compareI18n(r *report, file, old, cur string) {
 
 // isVerdictFile reports whether p is a review verdict file (written by the review page and contentreview).
 func isVerdictFile(p string) bool {
-	return strings.HasPrefix(p, "content/reviews/") && strings.HasSuffix(p, ".yml") && p != ledgerFile
+	return strings.HasPrefix(p, "content/reviews/") && strings.HasSuffix(p, ".yml") && !isLedgerFile(p)
 }
 
 // loadVerdicts reads every review verdict file of the working tree.

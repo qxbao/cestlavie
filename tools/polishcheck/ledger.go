@@ -1,7 +1,8 @@
 package main
 
-// The polish ledger (content/reviews/polish.yml) remembers which text units the voice pass has already
-// handled, with a hash of their wording at that time, so a later run skips them. A unit is a card or history note (a
+// A ledger remembers which text units a voice pass has already handled. Each pass keeps its own:
+// content/reviews/polish.yml for vi-voice-polish, content/reviews/refine.yml for the literary second pass
+// (vi-voice-refine). It records, with a hash of their wording at that time, so a later run skips them. A unit is a card or history note (a
 // mapping with a `status`, keyed by its id path as on the review page), the texts of a file that sit
 // outside any card ("<file>#rest"), or web/src/i18n.ts as a whole. A unit is due again when it is new
 // or its wording changed since it was recorded (a new draft, a human edit).
@@ -22,7 +23,20 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const ledgerFile = "content/reviews/polish.yml"
+// ledgers maps a pass (-pass) to its ledger file and the header written above it.
+var ledgers = map[string]struct{ file, head string }{
+	"polish": {"content/reviews/polish.yml", "# Voice-polish ledger (tools/polishcheck -record): text units already polished, with the hash of their\n# wording then. A unit whose wording changes later is due again. Do not edit by hand.\n"},
+	"refine": {"content/reviews/refine.yml", "# Voice-refine ledger (tools/polishcheck -pass refine -record): text units the literary pass already\n# refined, with the hash of their wording then. A unit whose wording changes later is due again. Do not edit by hand.\n"},
+}
+
+func isLedgerFile(p string) bool {
+	for _, l := range ledgers {
+		if p == l.file {
+			return true
+		}
+	}
+	return false
+}
 
 type entry struct {
 	Unit string `yaml:"unit"`
@@ -148,7 +162,7 @@ func fileUnits(path, rel string) ([]unit, error) {
 	return out, nil
 }
 
-func readLedger(root string) (map[string]entry, error) {
+func readLedger(root, ledgerFile string) (map[string]entry, error) {
 	raw, err := os.ReadFile(filepath.Join(root, ledgerFile))
 	if errors.Is(err, fs.ErrNotExist) {
 		return map[string]entry{}, nil
@@ -177,12 +191,12 @@ func inScope(u unit, files []string) bool {
 }
 
 // todo prints the units still due in the given files, grouped by file.
-func todo(root string, files []string, w io.Writer) error {
+func todo(root, pass string, files []string, w io.Writer) error {
 	us, err := units(root)
 	if err != nil {
 		return err
 	}
-	led, err := readLedger(root)
+	led, err := readLedger(root, ledgers[pass].file)
 	if err != nil {
 		return err
 	}
@@ -209,28 +223,36 @@ func todo(root string, files []string, w io.Writer) error {
 			fmt.Fprintf(w, "  %s\n", k)
 		}
 	}
-	fmt.Fprintf(w, "polish todo: %d units due, %d already polished and unchanged\n", due, done)
+	fmt.Fprintf(w, "%s todo: %d units due, %d already done and unchanged\n", pass, due, done)
 	return nil
 }
 
-// record marks every unit of the given files as polished at its current wording.
-func record(root string, files []string, w io.Writer) error {
+// record marks every unit of the given files as done at its current wording; with only, just the units
+// whose keys it lists (a file finished halfway).
+func record(root, pass string, files, only []string, w io.Writer) error {
 	if len(files) == 0 {
-		return errors.New("record needs the files you polished (e.g. content/events/path_civil.yml)")
+		return errors.New("record needs the files you finished (e.g. content/events/path_civil.yml)")
 	}
 	us, err := units(root)
 	if err != nil {
 		return err
 	}
-	led, err := readLedger(root)
+	ledgerFile := ledgers[pass].file
+	led, err := readLedger(root, ledgerFile)
 	if err != nil {
 		return err
 	}
-	n := 0
+	n, seen := 0, map[string]bool{}
 	for _, u := range us {
-		if inScope(u, files) {
+		if inScope(u, files) && (len(only) == 0 || slices.Contains(only, u.key)) {
 			led[u.key] = entry{Unit: u.key, File: u.file, Hash: u.hash()}
+			seen[u.key] = true
 			n++
+		}
+	}
+	for _, k := range only {
+		if !seen[k] {
+			return fmt.Errorf("no text unit %q in %v", k, files)
 		}
 	}
 	if n == 0 {
@@ -254,8 +276,7 @@ func record(root string, files []string, w io.Writer) error {
 	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
 		return err
 	}
-	head := "# Voice-polish ledger (tools/polishcheck -record): text units already polished, with the hash of their\n# wording then. A unit whose wording changes later is due again. Do not edit by hand.\n"
-	if err := os.WriteFile(p, append([]byte(head), raw...), 0o644); err != nil {
+	if err := os.WriteFile(p, append([]byte(ledgers[pass].head), raw...), 0o644); err != nil {
 		return err
 	}
 	fmt.Fprintf(w, "recorded %d units of %v in %s\n", n, files, ledgerFile)

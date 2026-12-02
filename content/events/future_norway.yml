@@ -1,26 +1,26 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 
 - id: future_norway_standoff_ports
-  status: checked
+  status: reviewed
   brief: norway/2025-2075
   once: true
   salience: major
   scenario: great_power_standoff
   scene: [nordic_harbor]
-  title: "Chuyến tàu đổi lịch"
-  text: "Sau đợt tăng thuế nhập khẩu, mấy hãng vận tải bỏ bớt chuyến qua cảng. Trên bảng thông báo, ngày tàu đến cứ bị gạch đi rồi viết lại. Ngoài chợ, có món người bán bảo phải đợi chuyến sau mới có."
+  title: "Bến vắng tàu"
+  text: "Sau đợt tăng thuế nhập khẩu, mấy hãng tàu cắt bớt chuyến ghé cảng. Trên bảng thông báo, ngày tàu cập bến cứ bị gạch đi viết lại mãi. Ngoài chợ, nhiều món hàng phải hẹn đến chuyến sau mới về."
   when: "year >= 2030 && year <= 2050 && age >= 16"
   weight: 1
   choices:
     - id: buy_local
-      label: "Đổi sang mua hàng trong vùng"
+      label: "Mua hàng trong vùng"
       outcomes:
         - weight: 1
-          text: "Bạn tìm được một quầy bán hàng của các xưởng trong vùng. Quầy ít món hơn trước, nhưng chủ quầy biết tuần sau sẽ có hàng gì."
+          text: "Bạn tìm được một sạp bán đồ của các xưởng quanh vùng. Mặt hàng ít hơn trước, nhưng ít ra chủ sạp cũng biết chắc tuần sau có gì."
           effects: { relations: 1 }
     - id: share_orders
       label: "Rủ hàng xóm đặt chung"
       outcomes:
         - weight: 1
-          text: "Cả xóm gom được một đơn đủ lớn để chia tiền giao hàng. Bạn giữ danh sách rồi báo từng nhà khi hàng tới."
+          text: "Cả xóm gom chung một đơn lớn để chia tiền giao hàng. Bạn cầm danh sách, hễ hàng về là báo ngay cho từng nhà."
           effects: { relations: 1, happiness: 1 }

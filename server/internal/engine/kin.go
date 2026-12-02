@@ -387,6 +387,19 @@ func (l *Life) fillKinNames(text string) string {
 			text = strings.ReplaceAll(text, tag, name)
 		}
 	}
+	// {parents} names the parents still alive, "cha mẹ" or the one left: a card for either parent no longer says
+	// "cha mẹ" to a Life whose mother has died (2026-12-02 playtest).
+	if strings.Contains(text, "{parents}") || strings.Contains(text, "{Parents}") {
+		words := "cha mẹ"
+		switch mother, father := l.firstAlive(content.RoleMother) >= 0, l.firstAlive(content.RoleFather) >= 0; {
+		case mother && !father:
+			words = "mẹ"
+		case father && !mother:
+			words = "cha"
+		}
+		text = strings.ReplaceAll(text, "{parents}", words)
+		text = strings.ReplaceAll(text, "{Parents}", strings.ToUpper(words[:1])+words[1:])
+	}
 	if strings.Contains(text, "{estranged}") {
 		name := ""
 		for _, f := range l.figures {

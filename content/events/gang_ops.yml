@@ -5,7 +5,7 @@
 - id: gang_recruit_card
   status: reviewed
   title: "Người xin theo"
-  text: "Tin bạn đang cần người lan khắp mấy quán nước đầu bến. Hai kẻ tìm đến, mỗi người một kiểu."
+  text: "Tin bạn đang cần người lan khắp mấy quán nước đầu bến. Hai kẻ tìm đến xin theo, mỗi người một vẻ."
   when: "false"
   still: '!in_prison && !in_service'
   scene: [night]
@@ -15,7 +15,7 @@
       label: "Nhận đứa trẻ lanh lợi, miệng kín"
       outcomes:
         - weight: 1
-          text: "Thằng nhỏ chạy việc nhanh như sóc, chưa bao giờ hỏi tiền đi đâu về đâu."
+          text: "Thằng nhỏ chạy việc nhanh như cắt, chưa từng mở miệng hỏi tiền đi đâu về đâu."
           effects: { underworld: 2 }
           figures: [{ role: accomplice, attachment: 45, loyalty: 65 }]
     - id: muscle
@@ -34,14 +34,14 @@
       label: "Không nhận ai, giữ băng gọn nhẹ"
       outcomes:
         - weight: 1
-          text: "Bạn trả họ về. Ít người thì ít miệng, ít miệng thì ít chuyện."
+          text: "Bạn phẩy tay trả họ về. Ít người thì ít miệng, mà ít miệng thì ít chuyện."
           effects: { heat: -1 }
 
 - id: gang_turf_war
   status: reviewed
   heavy: [violence]
   title: "Giành địa bàn"
-  text: "Mọi thứ đã sẵn sàng. Băng bên kia vẫn nắm mấy mối hàng béo bở nhất vùng; anh em đang chờ bạn lên tiếng."
+  text: "Mọi thứ đều đã sẵn sàng. Băng bên kia vẫn đang nắm mấy mối hàng béo bở nhất vùng, còn anh em thì đang chờ bạn lên tiếng."
   when: "false"
   still: '!in_prison && !in_service'
   scene: [night, fire]
@@ -68,14 +68,14 @@
       label: "Mời đầu sỏ bên kia ngồi lại chia phần"
       outcomes:
         - weight: 2
-          text: "Hai bên uống chén rượu, vạch lại ranh giới. Phần bạn được chia nhỏ hơn mong muốn, nhưng không ai phải đổ máu."
+          text: "Hai bên nâng chén rượu, vạch lại ranh giới. Phần bạn được chia tuy nhỏ hơn mong muốn, nhưng chẳng ai phải đổ máu."
           effects: { power: 3, underworld: 3, money: 0.2 }
           odds:
             - { when: "skills.persuasion >= 35", mult: 1.5, why: "bạn biết nói sao cho người ta nghe" }
             - { when: "underworld >= 50", mult: 1.4, why: "tiếng của bạn trong giới đã đủ nặng" }
         - weight: 1
           bad: true
-          text: "Họ nhận lời đến rồi coi thường bạn ra mặt. Trong giới bắt đầu xì xào rằng bạn đã yếu thế."
+          text: "Họ nhận lời đến dự rồi coi thường bạn ra mặt. Trong giới bắt đầu xì xào, bàn tán rằng bạn đã yếu thế."
           effects: { power: -3, underworld: -2, happiness: -2 }
     - id: back_off
       label: "Rút lại kế hoạch"

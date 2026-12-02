@@ -10,10 +10,10 @@
 # pays one (same polities and years): without a pension regime a Life works on, as it did before old-age pensions.
 - id: retire_legal
   status: reviewed
-  title: "Đến tuổi nghỉ hưu"
+  title: "Ngưỡng cửa nghỉ hưu"
   text: "Bạn đã đến tuổi được nghỉ theo quy định. Lương hưu đủ để sống, nhưng ngày nào cũng ở nhà thì bạn chưa biết mình có quen không."
   # Not for a dark trade or an Office holder (2026-11-30 playtest: a gang head and a General Secretary were asked).
-  when: 'occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && age >= retire_age && age < retire_age + 15 && pension'
+  when: 'occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && age >= retire_age && age < retire_age + 15 && pension_due'
   scene: [desk, day]
   weight: 10000
   once: true
@@ -38,14 +38,39 @@
       label: "Làm thêm vài năm"
       outcomes:
         - weight: 1
-          text: "Bạn nói mình còn khỏe và muốn làm thêm. Nơi làm việc không phản đối."
+          text: "Bạn nói mình vẫn còn khỏe và muốn gắn bó thêm. Nơi làm việc cũng không phản đối."
+          plan: { event: retire_again, in_years: 3 }
+
+# The same age without enough insured years (ADR 0034): no pension is promised; the Life may stop on its savings.
+- id: retire_legal_unpaid
+  status: reviewed
+  title: "Sổ hưu chưa đủ năm"
+  text: "Bạn đã đến tuổi nghỉ theo quy định, nhưng số năm đóng bảo hiểm chưa đủ để lĩnh lương hưu. Nghỉ thì từ nay chỉ còn trông vào tiền dành dụm và con cháu."
+  when: 'occupation != "" && occupation_kind != "dark" && office.rank == 0 && !retired && age >= retire_age && age < retire_age + 15 && pension && !pension_due'
+  scene: [desk, day]
+  weight: 10000
+  once: true
+  choices:
+    - id: retire
+      label: "Vẫn nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả lại bàn làm việc rồi về nhà. Không có sổ hưu, mỗi khoản chi từ nay đều phải tính trước."
+          effects: { happiness: -1 }
+          retire: retire
+          facts: { set_values: { retired_because: legal }, clear: [part_time] }
+    - id: keep
+      label: "Làm tiếp cho đủ năm"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin làm thêm để đóng cho đủ số năm. Nơi làm việc vẫn giữ chỗ cho bạn."
           plan: { event: retire_again, in_years: 3 }
 
 - id: retire_early
   status: reviewed
   title: "Nghỉ hưu sớm"
   text: "Bạn có đủ tiền dành dụm để nghỉ sớm vài năm trước tuổi quy định. Lương hưu sẽ thấp hơn, nhưng thời gian là thứ không mua lại được."
-  when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 1 && pension'
+  when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 1 && pension_due'
   scene: [desk, day]
   weight: 30
   once: true
@@ -74,7 +99,7 @@
 
 - id: retire_again
   status: reviewed
-  title: "Làm thêm nữa hay nghỉ?"
+  title: "Đi tiếp hay dừng lại?"
   text: "Mấy năm nữa đã trôi qua. Bạn tự hỏi đã đến lúc nghỉ chưa, hay nên làm thêm một thời gian."
   when: 'occupation != "" && !retired'
   planned: true
@@ -106,7 +131,7 @@
 
 - id: retire_part_time_end
   status: reviewed
-  title: "Nghỉ hẳn chưa?"
+  title: "Nghỉ hẳn hay chưa?"
   text: "Làm nửa ngày đã thành nếp. Hôm nay nơi làm việc hỏi bạn có muốn nghỉ hẳn không."
   when: 'facts.part_time && occupation != "" && office.rank == 0 && !retired'
   planned: true
@@ -129,7 +154,7 @@
 
 - id: retire_forced_health
   status: reviewed
-  title: "Không còn làm nổi việc cũ"
+  title: "Sức lực cạn dần"
   text: "Sức khỏe sa sút đến mức bạn không còn làm nổi việc cũ."
   # An Office holder leaves by its ladder's age (office.go), unless too ill to sit at all (2026-12-01 playtest: a
   # colonel wounded at the front was sent home at 40 while the ladder keeps generals to 68-75).
@@ -146,7 +171,7 @@
 
 - id: retire_forced_contract
   status: reviewed
-  title: "Hợp đồng không được gia hạn"
+  title: "Hết hạn hợp đồng"
   text: "Nơi bạn làm việc báo sẽ không gia hạn hợp đồng nữa. Họ nói lời cảm ơn, nhưng chỗ của bạn đã có người khác."
   when: 'occupation != "" && occupation != "army_service" && occupation != "military_officer" && occupation_kind != "dark" && office.rank == 0 && !retired && age >= 50 && age < retire_age + 5 && pension'
   scene: [desk, day]
@@ -154,7 +179,7 @@
   once: true
   choices:
     - id: accept
-      label: "Nghỉ hẳn và nhận lương hưu"
+      label: "Nghỉ hẳn"
       outcomes:
         - weight: 1
           text: "Bạn nhận quyết định nghỉ việc, ghi rõ lý do là hết hợp đồng."
@@ -172,15 +197,18 @@
 # Care of aged parents and of the player ---------------------------------------------------------------------------
 - id: care_parents
   status: reviewed
-  title: "Cha mẹ đã yếu"
+  title: "Tuổi già của cha mẹ"
   text: "Cha mẹ bạn đã già yếu, bước chậm và hay quên. Những việc hằng ngày giờ cần có người trông nom, và người ấy phải là một ai đó trong nhà."
   when: '(alive.mother + alive.father) > 0 && oldest_parent >= 75 && age >= 35 && facts.parent_care == ""'
   scene: [hearth]
   weight: 8
   once: true
   choices:
+    # A Life abroad whose parents stayed at home cannot take them in or drop by on weekends (2026-12-01 playtest): it
+    # sends money home or leaves the care to siblings.
     - id: together
       label: "Đón cha mẹ về sống cùng"
+      when: '(!abroad || home.parents > 0)'
       outcomes:
         - weight: 3
           text: "Cha mẹ dọn về ở cùng. Nhà chật hơn, nhưng bữa cơm đông vui và bạn yên tâm khi cha mẹ ở ngay bên cạnh."
@@ -193,6 +221,7 @@
           facts: { set_values: { parent_care: together } }
     - id: visits
       label: "Về thăm thường xuyên và gửi tiền chăm sóc"
+      when: '(!abroad || home.parents > 0)'
       outcomes:
         - weight: 1
           text: "Bạn sắp xếp cuối tuần nào cũng về thăm, gửi tiền cho người trông nom cha mẹ mỗi ngày."
@@ -200,7 +229,7 @@
           facts: { set_values: { parent_care: visits } }
     - id: care_home
       label: "Gửi cha mẹ vào viện dưỡng lão"
-      when: '(territory in ["uk", "usa"] && year >= 1930) || (territory == "russia" && year >= 1960) || (territory == "china" && year >= 1990) || (territory == "india" && year >= 2000) || (territory startsWith "vietnam" && year >= 1995)'
+      when: '(!abroad || home.parents > 0) && ((territory in ["uk", "usa"] && year >= 1930) || (territory == "russia" && year >= 1960) || (territory == "china" && year >= 1990) || (territory == "india" && year >= 2000) || (territory startsWith "vietnam" && year >= 1995))'
       outcomes:
         - weight: 2
           text: "Viện sạch sẽ, có người chăm sóc suốt ngày. Lúc đầu cha mẹ bạn lặng đi, rồi dần quen."
@@ -223,9 +252,17 @@
           text: "Anh chị em cãi nhau chuyện ai làm nhiều hơn ai. Việc trông nom vẫn có người lo, chỉ là bữa cơm chung nặng nề hẳn."
           effects: { relations: -3 }
           facts: { set_values: { parent_care: siblings } }
+    - id: remit
+      label: "Gửi tiền về nhờ người ở quê trông nom"
+      when: 'abroad && home.parents == 0'
+      outcomes:
+        - weight: 1
+          text: "Tháng nào bạn cũng gửi tiền về, nhờ người ở quê sáng tối ghé qua. Lá thư nào từ quê gửi sang cũng hỏi bao giờ bạn về."
+          effects: { happiness: -1 }
+          facts: { set_values: { parent_care: visits } }
     - id: quit_work
       label: "Nghỉ việc để chăm cha mẹ"
-      when: 'occupation != "" && !retired'
+      when: 'occupation != "" && !retired && (!abroad || home.parents > 0)'
       outcomes:
         - weight: 1
           text: "Bạn xin nghỉ việc để ở bên cha mẹ. Hồ sơ ghi lý do nghỉ là chăm sóc người thân."
@@ -242,7 +279,7 @@
 
 - id: care_self
   status: reviewed
-  title: "Những năm cuối ở đâu, với ai?"
+  title: "Chốn nương thân cuối đời"
   text: "Sức khỏe không còn như trước, những việc nhỏ trong nhà cũng làm bạn mệt. Đã đến lúc nghĩ xem những năm sau sống ở đâu và ai ở bên cạnh."
   when: 'age >= 75 && !facts.in_care && facts.old_age_living == "" && health < 55'
   scene: [hearth]
@@ -380,7 +417,7 @@
 
 - id: help_cooldown_end
   status: reviewed
-  title: "Chuyện nhờ vả đã qua"
+  title: "Nỗi ngại năm nào"
   text: "Chuyện nhờ vả các con đã qua lâu."
   planned: true
   weight: 1
@@ -395,7 +432,7 @@
 
 - id: late_wide_work_share_task
   status: reviewed
-  title: "Đến lúc chia bớt việc"
+  title: "Truyền lại tay nghề"
   text: "Bạn đã làm quen tay phần việc này suốt bao năm. Dạo gần đây có người xin học lại để đỡ đần những hôm bạn cần nghỉ."
   when: "age >= early_age && occupation != \"\" && occupation_years >= 6 && !retired"
   scene: [day]
@@ -439,7 +476,7 @@
 
 - id: late_wide_retire_tool_lend
   status: reviewed
-  title: "Món đồ từ chỗ làm cũ"
+  title: "Món đồ nghề xưa"
   text: "Nghỉ làm đã lâu, bạn vẫn giữ khư khư món đồ nghề năm xưa. Một đồng nghiệp cũ ghé hỏi mượn, khen đồ qua tay bạn giữ gìn nên giờ vẫn chạy tốt."
   when: "age >= 55 && retired"
   scene: [hearth]
@@ -615,7 +652,7 @@
 
 - id: late_wide_debt_open_budget
   status: reviewed
-  title: "Nhờ người tính hộ chi tiêu"
+  title: "Sổ sách nợ nần"
   text: "Một người quen thạo việc tính toán ngỏ ý ngồi cùng bạn rà lại các khoản nợ nần. Bạn muốn nghe lời khuyên, nhưng có mấy khoản riêng tư chưa tiện nói ra."
   when: "age >= 24 && debt > 0.5"
   scene: [ledger]
@@ -637,7 +674,7 @@
 
 - id: late_wide_will_choose_again
   status: reviewed
-  title: "Xem lại tờ di chúc"
+  title: "Tờ di chúc cũ"
   text: "Người làm chứng đọc lại tờ di chúc cho bạn nghe. Bạn vẫn còn lấn cấn một phần tài sản đã định chia, muốn cân nhắc lại lần nữa."
   when: "age >= 55 && facts.will != \"\" && facts.will != \"equal\" && alive.child >= 2"
   scene: [desk]
@@ -665,7 +702,7 @@
 # Earlier ages (50/55, and in pension regimes too) narrowed the military proof path's spread out of its balance gate.
 - id: retire_army_age
   status: reviewed
-  title: "Ra quân theo tuổi"
+  title: "Ngày rời quân ngũ"
   text: "Đến tuổi ra quân theo quy định, bạn nhận quyết định nghỉ, bàn giao đơn vị cho lớp sau rồi xếp quân phục vào đáy tủ."
   # An Office holder (a colonel, a general) serves to its ladder's age instead and retires with it (office.go).
   when: '!retired && office.rank == 0 && ((occupation == "army_service" && age >= 55) || (occupation == "military_officer" && age >= 60)) && !pension'

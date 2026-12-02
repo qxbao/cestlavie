@@ -7,7 +7,7 @@
 - id: kin_childhood_friend
   status: reviewed
   title: "Người bạn đầu tiên"
-  text: "Có một đứa trẻ cùng tuổi hay đứng nhìn bạn chơi từ đầu ngõ. Hôm nay, đứa trẻ ấy chìa ra một món đồ chơi tự làm."
+  text: "Có một đứa trẻ trong xóm hay đứng nhìn bạn chơi từ đầu ngõ. Hôm nay, đứa trẻ ấy chìa ra một món đồ chơi tự làm."
   when: "age >= 7 && age <= 11 && alive.friend == 0"
   scene: [hearth]
   weight: 14
@@ -56,11 +56,11 @@
       label: "Chỉ làm bạn xã giao"
       outcomes:
         - weight: 1
-          text: "Bạn giữ chuyện nhẹ nhàng, không kể gì sâu xa. Hai người vẫn chào nhau mỗi ngày, chỉ vậy thôi."
+          text: "Bạn giữ câu chuyện ở mức nhẹ nhàng, không kể điều gì sâu xa. Hai người vẫn chào nhau mỗi ngày, chỉ dừng lại ở đó thôi."
 
 - id: kin_friend_trip
   status: reviewed
-  title: "Chuyến đi cùng bạn"
+  title: "Đường xa cùng bạn"
   text: "Một người bạn lâu năm rủ bạn đi xa vài ngày. Chuyến đi tốn kém và phải xoay xở công việc, nhưng đã lâu hai người chưa có dịp như thế."
   when: "age >= 14 && kin.close.friend > 0 && kin.estranged.friend == 0"
   scene: [hearth]
@@ -83,7 +83,7 @@
 
 - id: kin_friend_in_need
   status: reviewed
-  title: "Bạn cần giúp"
+  title: "Lời nhờ vả khó nói"
   text: "Một người bạn đến tìm bạn, nói ấp úng mãi mới ngỏ lời nhờ giúp một việc khó. Rõ ràng người ấy đã nghĩ rất lâu trước khi mở lời."
   when: "age >= 16 && alive.friend > 0 && kin.estranged.friend == 0"
   scene: [hearth]
@@ -115,7 +115,7 @@
 
 - id: kin_reconcile_friend
   status: reviewed
-  title: "Chuyện cũ với người bạn"
+  title: "Một cái tên xưa"
   text: "Nhiều năm rồi bạn và người bạn cũ không nói chuyện. Hôm nay, tình cờ có người nhắc đến tên, bao chuyện cũ bỗng ùa về."
   when: "kin.estranged.friend > 0"
   scene: [hearth]
@@ -170,13 +170,13 @@
       label: "Để dịp khác"
       outcomes:
         - weight: 1
-          text: "Bạn lại để việc làm lấn át. Khi nhớ ra thì đã qua mất mấy tháng."
+          text: "Bạn lại để công việc lấn át hết thời gian. Khi sực nhớ ra thì đã trôi qua mất mấy tháng."
           effects: { happiness: -1 }
           kin: [{ role: parent, bond: -3 }]
 
 - id: kin_parent_quarrel
   status: reviewed
-  title: "Cha mẹ không đồng ý"
+  title: "Ngã rẽ bất đồng"
   text: "Cha hoặc mẹ không đồng tình với con đường bạn đang đi và nói thẳng điều đó. Cuộc trò chuyện nhanh chóng thành một cuộc cãi vã."
   when: "age >= 18 && age <= 55 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0"
   scene: [hearth]
@@ -208,8 +208,8 @@
 
 - id: kin_reconcile_parent
   status: reviewed
-  title: "Nối lại với cha mẹ"
-  text: "Đã mấy năm bạn và cha mẹ không nói chuyện. Hôm nay, một người họ hàng nhắn người trong nhà vẫn hay nhắc đến bạn."
+  title: "Cánh cửa cũ"
+  text: "Đã mấy năm bạn và {parents} không nói chuyện. Hôm nay, một người họ hàng nhắn người trong nhà vẫn hay nhắc đến bạn."
   when: "(alive.mother > 0 || alive.father > 0) && kin.estranged.parent > 0"
   scene: [hearth]
   weight: 1
@@ -240,7 +240,7 @@
 
 - id: kin_sibling_quarrel
   status: reviewed
-  title: "Mâu thuẫn anh chị em"
+  title: "Chuyện nhà bất đồng"
   text: "Anh chị em của bạn và bạn bất đồng chuyện chia phần việc chăm sóc gia đình. Cuộc nói chuyện trở nên căng thẳng."
   when: "age >= 20 && alive.sibling > 0 && kin.estranged.sibling == 0"
   scene: [hearth]
@@ -271,7 +271,7 @@
 
 - id: kin_reconcile_sibling
   status: reviewed
-  title: "Nối lại với anh chị em"
+  title: "Một câu hỏi thăm"
   text: "Sau nhiều năm bặt tin, anh chị em gửi sang đúng một câu hỏi thăm ngắn. Bạn đọc đi đọc lại, chưa biết đáp thế nào."
   when: "kin.estranged.sibling > 0"
   scene: [hearth]
@@ -298,7 +298,7 @@
 
 - id: kin_old_friend_returns
   status: reviewed
-  title: "Người bạn cũ tìm đến"
+  title: "Chén trà bên ngưỡng cửa"
   text: "Một người bạn từng rất thân với bạn bỗng ghé thăm sau nhiều năm bặt tin. Hai người đứng nhìn nhau ngượng ngùng ở ngưỡng cửa."
   when: "age >= 20 && alive.friend > 0 && kin.close.friend == 0 && kin.estranged.friend == 0"
   scene: [hearth]
@@ -373,7 +373,7 @@
 
 - id: kin_wide_friend_cancel
   status: reviewed
-  title: "Buổi hẹn phải dời"
+  title: "Lời hẹn lỡ nhịp"
   text: "Bạn đã hẹn gặp {friend}, đúng lúc việc đột xuất lại chen ngang. Nếu vẫn đi, phần việc kia đành gác sang hôm sau."
   when: "age >= 20 && age <= 64 && alive.friend > 0 && kin.estranged.friend == 0"
   scene: [day]
@@ -396,7 +396,7 @@
 
 - id: kin_wide_friend_split_cost
   status: reviewed
-  title: "Chia phần tiền lẻ"
+  title: "Món tiền lẻ"
   text: "Bạn và {friend} góp tiền mua chung một món đồ. Lúc tính sổ chia đôi, còn dôi ra một khoản lẻ chưa biết ai bù."
   when: "age >= 19 && age <= 78 && alive.friend > 0 && kin.estranged.friend == 0"
   scene: [market]
@@ -420,7 +420,7 @@
 
 - id: kin_wide_friend_accept_boundary
   status: reviewed
-  title: "Lời chào ngắn của bạn cũ"
+  title: "Tiếng chào từ xa"
   text: "Người quen chuyển lời rằng {friend} gửi tiếng chào bạn. Chỉ vỏn vẹn thế thôi, không hẹn hò, cũng chẳng đòi hỏi gì."
   when: "age >= 24 && age <= 104 && alive.friend == 1 && kin.estranged.friend == 1"
   scene: [envelope]
@@ -445,7 +445,7 @@
 - id: kin_wide_sibling_light
   status: reviewed
   sensitive: true
-  title: "Chỗ gần ngọn đèn"
+  title: "Khoảng sáng ngọn đèn"
   text: "Cả bạn lẫn {sibling} đều cần ngồi chỗ sáng nhất trong nhà để làm nốt việc. Khổ nỗi khoảng sáng ấy chỉ vừa một chỗ ngồi."
   when: "age >= 7 && age <= 17 && alive.sibling > 0 && kin.estranged.sibling == 0 && \"sibling\" in home.with"
   scene: [night, hearth]
@@ -469,7 +469,7 @@
 
 - id: kin_wide_sibling_saved_item
   status: reviewed
-  title: "Món đồ kỷ niệm chung"
+  title: "Vết sờn năm cũ"
   text: "{sibling} lục thấy một món đồ hai người từng dùng chung thuở trước, hỏi giờ ai giữ. Món đồ đã sờn cũ, nhưng bạn vẫn nhớ như in từng lần dùng nó."
   when: "age >= 19 && age <= 75 && alive.sibling > 0 && kin.estranged.sibling == 0"
   scene: [hearth]
@@ -541,7 +541,7 @@
 - id: kin_wide_parent_make_space
   status: reviewed
   title: "Chỗ để đồ trong nhà"
-  text: "Cha mẹ muốn dời một món đồ hay dùng sang chỗ dễ với tay hơn. Chỗ mới ấy lại trùng ngay góc bạn vẫn quen để đồ của mình."
+  text: "{Parents} muốn dời một món đồ hay dùng sang chỗ dễ với tay hơn. Chỗ mới ấy lại trùng ngay góc bạn vẫn quen để đồ của mình."
   when: "age >= 24 && age <= 80 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents > 0"
   scene: [hearth]
   weight: 3
@@ -551,7 +551,7 @@
       label: "Dọn đồ mình sang một bên"
       outcomes:
         - weight: 1
-          text: "Chỉ loáng một cái đã dọn xong. Từ nay cần dùng món ấy, cha mẹ tự với tay lấy được ngay."
+          text: "Chỉ loáng một cái đã dọn xong. Từ nay cần dùng món ấy, {parents} tự với tay lấy được ngay."
           effects: { relations: 1 }
           kin: [{ role: parent, bond: 3 }]
     - id: try_both
@@ -564,8 +564,8 @@
 
 - id: kin_wide_parent_short_stop
   status: reviewed
-  title: "Ghé thăm chốc lát"
-  text: "Hôm nay bạn chỉ rảnh được một quãng ngắn để ghé thăm cha mẹ. Nếu cứ đợi tới ngày thong thả hẳn, chẳng biết bao giờ mới sắp xếp nổi."
+  title: "Chén nước vội"
+  text: "Hôm nay bạn chỉ rảnh được một quãng ngắn để ghé thăm {parents}. Nếu cứ đợi tới ngày thong thả hẳn, chẳng biết bao giờ mới sắp xếp nổi."
   when: "age >= 25 && age <= 82 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0 && !abroad"
   scene: [hearth]
   weight: 4
@@ -575,7 +575,7 @@
       label: "Ghé qua thăm một lát"
       outcomes:
         - weight: 1
-          text: "Bạn tạt qua vừa kịp uống chén nước hỏi thăm sức khỏe. Lúc tiễn ra cửa, cha mẹ dặn lần sau bận mấy cũng cứ ghé, dẫu chỉ vài phút."
+          text: "Bạn tạt qua vừa kịp uống chén nước hỏi thăm sức khỏe. Lúc tiễn ra cửa, {parents} dặn lần sau bận mấy cũng cứ ghé, dẫu chỉ vài phút."
           effects: { happiness: 1 }
           kin: [{ role: parent, bond: 4 }]
     - id: book
@@ -587,8 +587,8 @@
 
 - id: kin_wide_parent_keys
   status: reviewed
-  title: "Việc cha mẹ vẫn muốn tự làm"
-  text: "Cha mẹ kể dạo này có một việc lặt vặt làm hơi chật vật, nhưng chỉ muốn bạn đỡ hộ một khâu để phần còn lại vẫn tự tay xoay xở."
+  title: "Việc {parents} vẫn muốn tự làm"
+  text: "{Parents} kể dạo này có một việc lặt vặt làm hơi chật vật, nhưng chỉ muốn bạn đỡ hộ một khâu để phần còn lại vẫn tự tay xoay xở."
   when: "age >= 32 && age <= 86 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0 && oldest_parent >= 65"
   scene: [hearth]
   weight: 5
@@ -598,14 +598,14 @@
       label: "Hỏi rõ nên đỡ đúng khâu nào"
       outcomes:
         - weight: 1
-          text: "Bạn làm đúng phần được nhờ rồi đứng chờ. Xong xuôi, cha mẹ hào hứng kể lại cách mình tự xoay xở phần còn lại."
+          text: "Bạn làm đúng phần được nhờ rồi đứng chờ. Xong xuôi, {parents} hào hứng kể lại cách mình tự xoay xở phần còn lại."
           effects: { relations: 1 }
           kin: [{ role: parent, bond: 4 }]
     - id: offer
       label: "Đề nghị làm chung từ đầu"
       outcomes:
         - weight: 1
-          text: "Hai người xúm vào làm loáng cái đã xong. Sau đó, cha mẹ dặn kỹ lần tới vẫn muốn tự tay giữ phần việc của mình."
+          text: "Hai người xúm vào làm loáng cái đã xong. Sau đó, {parents} dặn kỹ lần tới vẫn muốn tự tay giữ phần việc của mình."
           effects: { happiness: 1 }
           kin: [{ role: parent, bond: 2 }]
 
@@ -683,7 +683,7 @@
 
 - id: kin_wide_child_change_tradition
   status: reviewed
-  title: "Chọn một nếp mới"
+  title: "Nếp nhà đổi khác"
   text: "Con đã lớn, muốn đổi lại cách cả nhà vẫn tụ họp xưa nay. Mấy lần trước, hai bên đã to tiếng chỉ vì ai cũng giữ khư khư nếp quen của mình."
   when: "age >= 45 && age <= 110 && grown_children > 0 && grown_children == alive.child && kin.estranged.child == 0"
   scene: [hearth]

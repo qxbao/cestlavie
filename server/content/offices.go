@@ -20,6 +20,9 @@ const (
 	WayAppointment = "appointment"
 	WayCourt       = "court"
 	WayCoup        = "coup"
+	// WayCommand is the bid verb of the army track in every row: a rank is sought from superiors, never from voters
+	// (2026-12-02 playtest: a ROK officer's bids read "Vận động tranh cử").
+	WayCommand = "command"
 )
 
 // The office hook actions of an outcome.
@@ -59,7 +62,9 @@ type OfficeRules struct {
 	Locked    string      `yaml:"locked"`     // the line shown when a row closes Offices to the Life's sex
 	Lines     OfficeLines `yaml:"lines"`      // the ledger lines of the system
 	PriceStep float64     `yaml:"price_step"` // added to the price for each rank above the first, in median-income years
-	Coup      OfficeCoup  `yaml:"coup"`
+	// FailedRefund is the share of a failed bid's price the Life gets back (the gifts that were not yet handed over).
+	FailedRefund float64    `yaml:"failed_refund"`
+	Coup         OfficeCoup `yaml:"coup"`
 	// Party is the ruling party of one-party Polities: there, a bid needs the Life to hold Fact (membership).
 	Party OfficeParty `yaml:"party"`
 	// Citizen: a Life living outside its Territory of birth bids for no Office until its Fact holds Value
@@ -296,7 +301,7 @@ func (b *Bundle) loadOffices(raw []byte, bad func(error)) {
 	}
 	b.Offices = &book
 	r := book.Rules
-	if r.Group.ID == "" || r.Group.Title == "" || r.Retire <= 0 || r.Locked == "" || len(r.Labels) == 0 || r.Odds.Max <= r.Odds.Min {
+	if r.Group.ID == "" || r.Group.Title == "" || r.Retire <= 0 || !(0 <= r.FailedRefund && r.FailedRefund < 1) || r.Locked == "" || len(r.Labels) == 0 || r.Odds.Max <= r.Odds.Min {
 		bad(fmt.Errorf("rules need a group id and title, a retirement age, a locked line, odds labels and odds min < max"))
 	}
 	l := r.Lines
@@ -306,7 +311,7 @@ func (b *Bundle) loadOffices(raw []byte, bad func(error)) {
 			bad(fmt.Errorf("rules.lines.%s is missing", name))
 		}
 	}
-	for _, way := range []string{WayElection, WayAppointment, WayCourt} {
+	for _, way := range []string{WayElection, WayAppointment, WayCourt, WayCommand} {
 		if w := book.Ways[way]; w.Title == "" {
 			bad(fmt.Errorf("ways.%s needs a title", way))
 		}

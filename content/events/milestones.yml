@@ -14,7 +14,7 @@
 - id: milestone_15
   status: reviewed
   title: "Ngã rẽ tuổi mới lớn"
-  text: "Bạn đã lớn đến mức người nhà thôi hỏi bạn thích gì, mà bắt đầu hỏi bạn định làm gì. Con đường sắp tới còn rộng, nhưng bạn nên chọn một hướng để dồn sức."
+  text: "Bạn đã lớn đến mức người nhà thôi hỏi bạn thích gì, mà bắt đầu hỏi bạn định làm gì. Con đường phía trước còn rộng, nhưng đã đến lúc bạn phải chọn lấy một hướng để dồn sức."
   when: 'age >= 14 && age <= 17 && standing != "slave" && standing != "serf"'
   scene: [day, hearth]
   weight: 10000
@@ -24,7 +24,7 @@
       label: "Theo đường học hành"
       outcomes:
         - weight: 1
-          text: "Bạn quyết ngồi lại với sách vở. Những buổi tối dài bên ngọn đèn bắt đầu."
+          text: "Bạn quyết định ngồi lại với sách vở. Những buổi tối dài bên ngọn đèn bắt đầu từ đây."
           pursuit: { main: study }
     - id: trade
       label: "Ra chợ học buôn bán"
@@ -36,7 +36,7 @@
       label: "Tìm đến nơi tu hành"
       outcomes:
         - weight: 1
-          text: "Bạn lui tới nơi thờ tự ngày càng nhiều, lòng nhẹ bẫng lạ thường."
+          text: "Bạn lui tới nơi thờ tự ngày càng nhiều, lòng nhẹ bẫng đến lạ thường."
           pursuit: { main: faith }
     - id: gang
       label: "Theo đám anh chị ngoài phố"
@@ -45,11 +45,19 @@
           text: "Bạn bắt đầu đi theo mấy đàn anh có tiếng ngoài phố, chạy việc vặt và học luật ngầm của họ."
           effects: { underworld: 3, heat: 1 }
           pursuit: { main: gang }
+    - id: military
+      label: "Theo nghiệp nhà binh"
+      when: 'sex == "male" || year >= 1940'
+      outcomes:
+        - weight: 1
+          text: "Bạn dậy sớm chạy bộ mỗi sáng, ngóng ngày đủ tuổi để xin vào quân ngũ."
+          effects: { health: 1 }
+          pursuit: { main: military }
     - id: daily
       label: "Cứ sống bình thường đã"
       outcomes:
         - weight: 1
-          text: "Bạn chưa vội chọn. Ngày tháng cứ thế trôi, mọi lối rẽ vẫn còn nguyên đó."
+          text: "Bạn chưa vội chọn. Ngày tháng cứ thế trôi, mọi lối rẽ vẫn còn nguyên ở phía trước."
           effects: { happiness: 1 }
           pursuit: { main: daily }
 
@@ -85,13 +93,13 @@
       label: "Cúi đầu làm lụng như mọi ngày"
       outcomes:
         - weight: 1
-          text: "Bạn giữ nếp sống cũ, chờ một cơ hội tốt hơn."
+          text: "Bạn giữ nếp sống cũ, lặng lẽ chờ một cơ hội tốt hơn."
           pursuit: { main: daily }
 
 - id: milestone_18
   status: reviewed
-  title: "Tuổi trưởng thành"
-  text: "Bạn bước vào tuổi trưởng thành. Cả nhà, hàng xóm và chính bạn đều đang đợi xem bạn sẽ chọn đời mình ra sao."
+  title: "Ngưỡng cửa trưởng thành"
+  text: "Bạn bước vào tuổi trưởng thành. Cả nhà, hàng xóm và chính bạn đều đang dõi theo xem bạn sẽ chọn đời mình ra sao."
   when: "age >= 18 && age <= 21"
   scene: [day]
   weight: 10000
@@ -106,7 +114,7 @@
       label: "Thi cử, tìm đường công danh"
       outcomes:
         - weight: 1
-          text: "Bạn dốc sức ôn luyện, nhắm tới con đường công danh dài và hẹp."
+          text: "Bạn dốc sức ôn luyện, nhắm tới con đường công danh dài và đầy thử thách."
           pursuit: { main: civil }
     - id: military
       label: "Nhập ngũ"
@@ -137,8 +145,8 @@
 
 - id: milestone_job_lost
   status: reviewed
-  title: "Hết việc"
-  text: "Công việc không còn là của bạn nữa. Căn nhà bỗng yên ắng lạ, và bạn có thời gian để hỏi mình muốn làm gì tiếp theo."
+  title: "Cánh cửa khép lại"
+  text: "Công việc không còn là của bạn nữa. Căn nhà bỗng yên ắng lạ thường, và bạn có thời gian để tự hỏi mình muốn làm gì tiếp theo."
   when: "false"
   still: 'occupation == "" && !retired' # a plan held over a stretch of service or prison comes only if it still fits
   scene: [day]
@@ -171,8 +179,8 @@
 
 - id: milestone_retired
   status: reviewed
-  title: "Nghỉ hưu"
-  text: "Bạn đã nghỉ làm. Buổi sáng đầu tiên không có việc để đi, bạn tự hỏi những năm tháng còn lại sẽ dành cho điều gì."
+  title: "Quãng đời còn lại"
+  text: "Bạn đã chính thức nghỉ làm. Buổi sáng đầu tiên không có việc để đi, bạn tự hỏi những năm tháng còn lại sẽ dành cho điều gì."
   when: "false"
   still: 'retired' # a plan held over a stretch of service or prison comes only if it still fits
   scene: [day, hearth]

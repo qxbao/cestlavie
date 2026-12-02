@@ -8,7 +8,7 @@
 - id: illness_dx_lung_cancer
   status: reviewed
   sensitive: true
-  title: "Kết quả khám phổi"
+  title: "Lá phổi mang bệnh"
   text: "Thầy thuốc xem kết quả rồi chậm rãi báo tin bạn mắc ung thư phổi. Căn phòng lặng phắc. Người nhà ngồi cạnh nắm chặt tay bạn, chờ xem bạn tính chữa trị thế nào."
   when: 'facts.illness == "lung_cancer" && facts.illness_care == ""'
   scene: [hearth]
@@ -34,7 +34,7 @@
       when: "year >= 1960"
       outcomes:
         - weight: 1
-          text: "Bạn bắt đầu theo phác đồ ở bệnh viện. Mỗi đợt vào thuốc người rũ ra, nhưng lúc nào cũng có người nhà kề bên."
+          text: "Bạn bắt đầu theo phác đồ ở bệnh viện. Mỗi đợt vào thuốc người mệt mỏi rã rượi, nhưng lúc nào cũng có người nhà kề bên."
           effects: { happiness: -2 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: standard } }
     - id: intensive
@@ -42,7 +42,7 @@
       when: "year >= 1960 && savings >= 2 * care_cost.intensive"
       outcomes:
         - weight: 1
-          text: "Bạn nhờ người giới thiệu lên tuyến chuyên khoa đầu ngành. Khoản chi nặng nề, cả nhà phải dốc hết tiền dành dụm."
+          text: "Bạn nhờ người giới thiệu lên tuyến chuyên khoa đầu ngành. Khoản chi nặng nề, cả nhà phải dốc hết số tiền dành dụm."
           effects: { happiness: -2 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
     - id: intensive_loan
@@ -58,7 +58,7 @@
   status: reviewed
   sensitive: true
   title: "Một cái tên khó nói"
-  text: "Kết quả xét nghiệm đã về. Thầy thuốc nói đó là ung thư, rồi dặn vẫn còn nhiều hướng chạy chữa. Bạn chỉ nghe lọt nửa câu đầu, nửa câu sau phải nhờ người nhà nhắc lại."
+  text: "Kết quả xét nghiệm đã về. Thầy thuốc nói đó là ung thư, rồi dặn vẫn còn nhiều hướng chạy chữa. Bạn chỉ nghe lọt được nửa câu đầu, nửa câu sau đành phải nhờ người nhà nhắc lại."
   when: 'facts.illness == "cancer" && facts.illness_care == ""'
   scene: [hearth]
   weight: 1
@@ -68,7 +68,7 @@
       label: "Chưa muốn chữa"
       outcomes:
         - weight: 1
-          text: "Bạn xin khất chưa quyết gì vội. Mấy hôm sau bạn vẫn dậy sớm, làm việc lặt vặt quanh nhà như chẳng có chuyện gì."
+          text: "Bạn xin khất, chưa quyết định gì vội. Mấy hôm sau bạn vẫn dậy sớm, làm việc lặt vặt quanh nhà như chẳng có chuyện gì."
           effects: { happiness: -2 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
     - id: traditional
@@ -91,7 +91,7 @@
       when: "year >= 1950 && savings >= 2 * care_cost.intensive"
       outcomes:
         - weight: 1
-          text: "Bạn quyết định đi xa hơn, tìm đến những bác sĩ giỏi nhất. Đường sá tốn kém, nhưng bạn muốn thử cho bằng hết."
+          text: "Bạn quyết định đi xa hơn, tìm đến những bác sĩ giỏi nhất. Đường sá xa xôi tốn kém, nhưng bạn vẫn muốn thử cho bằng hết."
           effects: { happiness: -2 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
     - id: intensive_loan
@@ -106,7 +106,7 @@
 - id: illness_dx_heart
   status: reviewed
   sensitive: true
-  title: "Tim bạn đang mệt"
+  title: "Nhịp tim mỏi mệt"
   text: "Thầy thuốc bắt mạch, nghe tim rất lâu rồi bảo bạn mắc bệnh tim, cần nghỉ ngơi và giữ gìn dài ngày. Thầy dặn bớt gắng sức, hỏi bạn định chạy chữa thế nào."
   when: 'facts.illness == "heart" && facts.illness_care == ""'
   scene: [hearth]
@@ -117,7 +117,7 @@
       label: "Cứ sống như trước"
       outcomes:
         - weight: 1
-          text: "Bạn ậm ừ cho qua rồi vẫn cáng đáng mọi việc như cũ, không muốn thành người bệnh trong mắt người nhà."
+          text: "Bạn ậm ừ cho qua rồi vẫn cáng đáng mọi việc như cũ, chẳng muốn trở thành người bệnh trong mắt người nhà."
           effects: { happiness: -1 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
     - id: traditional
@@ -148,7 +148,7 @@
       when: "year >= 1960 && savings < 2 * care_cost.intensive && wealth >= 40"
       outcomes:
         - weight: 1
-          text: "Không đủ tiền, bạn vay mượn họ hàng, cầm cố đồ đạc để vào trung tâm tim mạch lớn. Món nợ còn đeo đẳng lâu dài, nhưng cả nhà muốn giữ nhịp tim bạn ổn định."
+          text: "Không đủ tiền, bạn vay mượn họ hàng, cầm cố đồ đạc để vào trung tâm tim mạch lớn. Món nợ còn bám theo lâu dài, nhưng cả nhà vẫn muốn giữ cho nhịp tim bạn ổn định."
           effects: { happiness: -2 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
 
@@ -189,7 +189,7 @@
       when: "year >= 1960 && savings >= 2 * care_cost.intensive"
       outcomes:
         - weight: 1
-          text: "Gia đình chuyển bạn đến trung tâm phục hồi chuyên sâu. Tiền bạc đội lên từng ngày, có người trong nhà đã xin nghỉ làm để túc trực bên bạn."
+          text: "Gia đình chuyển bạn đến trung tâm phục hồi chuyên sâu. Tiền bạc đội lên từng ngày, thậm chí có người trong nhà đã xin nghỉ làm để túc trực bên bạn."
           effects: { happiness: -1 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
     - id: intensive_loan
@@ -204,7 +204,7 @@
 - id: illness_dx_liver
   status: reviewed
   sensitive: true
-  title: "Bệnh ở gan"
+  title: "Khi lá gan mỏi"
   text: "Thầy thuốc bảo gan bạn đã tổn thương nặng, hỏi bạn có bỏ được thói quen ăn uống cũ không. Nghe xong, bạn hiểu từng ngày sắp tới đều quý giá."
   when: 'facts.illness == "liver" && facts.illness_care == ""'
   scene: [hearth]
@@ -246,7 +246,7 @@
       when: "year >= 1970 && savings < 2 * care_cost.intensive && wealth >= 40"
       outcomes:
         - weight: 1
-          text: "Thiếu trước hụt sau, bạn vay họ hàng và cầm cố đồ đạc để theo chữa ở chuyên khoa lớn. Món nợ sẽ theo bạn nhiều năm, nhưng cả nhà muốn thử mọi cách."
+          text: "Thiếu trước hụt sau, bạn vay họ hàng và cầm cố đồ đạc để theo chữa ở chuyên khoa lớn. Món nợ sẽ bám theo bạn nhiều năm, nhưng cả nhà vẫn muốn thử mọi cách."
           effects: { happiness: -2 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
 
@@ -287,7 +287,7 @@
       when: "year >= 1965 && savings >= 2 * care_cost.intensive"
       outcomes:
         - weight: 1
-          text: "Bạn chọn cơ sở chuyên khoa có đủ máy móc theo dõi. Khoản chi hằng năm rất nặng, cả nhà phải ngồi lại tính toán từng đồng."
+          text: "Bạn chọn cơ sở chuyên khoa có đủ máy móc theo dõi. Khoản chi hằng năm rất nặng nề, cả nhà phải ngồi lại tính toán từng đồng."
           effects: { happiness: -1 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
     - id: intensive_loan
@@ -302,7 +302,7 @@
 - id: illness_dx_dementia
   status: reviewed
   sensitive: true
-  title: "Trí nhớ không còn như xưa"
+  title: "Ký ức phai dần"
   text: "Thầy thuốc hỏi bạn vài câu đơn giản rồi bảo trí nhớ của bạn đang sa sút dần. Nhìn sang người nhà, bạn nhận ra họ đã âm thầm lo chuyện này từ lâu."
   when: 'facts.illness == "dementia" && facts.illness_care == ""'
   scene: [hearth]
@@ -313,14 +313,14 @@
       label: "Cứ ở nhà như thường"
       outcomes:
         - weight: 1
-          text: "Bạn muốn ở lại căn nhà quen thuộc, giữa những đồ vật mình còn nhớ mặt. Người nhà dán giấy ghi tên lên từng món đồ, để ngọn đèn hành lang sáng suốt đêm."
+          text: "Bạn muốn ở lại căn nhà quen thuộc, giữa những đồ vật mà mình còn nhớ mặt. Người nhà dán giấy ghi tên lên từng món đồ, để ngọn đèn hành lang sáng suốt đêm."
           effects: { happiness: -1 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
     - id: traditional
       label: "Chữa theo cách cổ truyền"
       outcomes:
         - weight: 1
-          text: "Người nhà tìm đủ bài thuốc bổ, rủ bạn ngồi tĩnh tâm mỗi sáng. Chẳng rõ có giữ được trí nhớ không, nhưng bạn thấy mình được nâng niu."
+          text: "Người nhà tìm đủ bài thuốc bổ, rủ bạn ngồi tĩnh tâm mỗi sáng. Chẳng rõ có giữ lại được trí nhớ không, nhưng bạn thấy mình được nâng niu."
           effects: { happiness: -1 }
           facts: { set_values: { illness_stage: diagnosed, illness_care: traditional } }
     - id: standard

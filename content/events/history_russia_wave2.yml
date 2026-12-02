@@ -7,38 +7,38 @@
   sensitive: true
   brief: russia/1975-2000
   scene: [city, envelope]
-  title: "Kiện hàng gửi về nước"
-  text: "Hết ca, bạn đi dọc dãy cửa hàng của khu công nhân. Bạn muốn gửi về quê một kiện hàng, mà ai cũng nói phải chọn thứ bán được giá ở nhà."
+  title: "Chuyến hàng gửi quê"
+  text: "Tan ca, bạn đi dọc dãy cửa hàng khu công nhân. Bạn muốn gửi về quê một kiện hàng, nhưng ai cũng bảo phải chọn thứ bán được giá ở nhà."
   when: 'year >= 1982 && year <= 1991 && age >= 18 && age <= 45 && facts.migrated == "russia" && facts.status_abroad == "worker"'
   weight: 8
   once: true
   choices:
     - id: resell
-      label: "Mua máy khâu và vải để người nhà bán lại"
+      label: "Mua máy khâu, vải vóc gửi về bán"
       outcomes:
         - weight: 5
-          text: "Kiện hàng về đến nơi và người nhà bán được giá cao."
+          text: "Kiện hàng về đến nơi, người nhà bán được giá cao."
           effects: { money: 0.3, relations: 2 }
           skills: { commerce: 1 }
         - weight: 5
           bad: true
-          text: "Hải quan chặn kiện hàng vì vượt hạn mức; bạn mất cả tiền cước."
+          text: "Hải quan giữ lại kiện hàng vì vượt hạn mức, bạn mất trắng cả tiền cước."
           effects: { money: -0.3 }
     - id: gifts
-      label: "Mua xe đạp và đồ dùng cho gia đình"
+      label: "Mua xe đạp, đồ dùng cho nhà"
       outcomes:
         - weight: 1
-          text: "Cả nhà nhận được quà. Chiếc xe đạp thành niềm tự hào của cả xóm."
+          text: "Cả nhà nhận được quà, chiếc xe đạp mới thành niềm tự hào của cả xóm."
           effects: { money: -0.2, relations: 3, happiness: 2 }
     - id: cash
-      label: "Gửi tiền mặt về qua người quen"
+      label: "Nhờ người quen cầm tiền mặt về"
       outcomes:
         - weight: 5
-          text: "Người quen mang tiền về đến tay người nhà."
+          text: "Người quen mang tiền về trao tận tay người nhà."
           effects: { money: -0.05, relations: 2 }
         - weight: 5
           bad: true
-          text: "Người quen giữ lại một phần lớn và nói là đã mất."
+          text: "Người quen giữ lại phần lớn số tiền, rồi báo với bạn là đã đánh mất."
           effects: { money: -0.3, relations: -3 }
 
 - id: hist_w2_ru_factory_slows
@@ -46,33 +46,33 @@
   sensitive: true
   brief: russia/1975-2000
   scene: [city, day]
-  title: "Nhà máy giảm ca"
-  text: "Nguyên liệu về thưa, ca làm cắt dần và tiền lương trả muộn. Người trong ký túc xá bàn nhau chuyện ra chợ ngoài buôn bán."
+  title: "Khi nhà máy thưa ca"
+  text: "Nguyên liệu về thưa thớt, ca làm cắt dần, tiền lương cũng trả chậm. Người trong ký túc xá bắt đầu bàn nhau chuyện ra chợ ngoài buôn bán."
   when: 'year >= 1990 && year <= 1991 && age >= 18 && age <= 50 && facts.migrated == "russia" && facts.status_abroad == "worker"'
   weight: 8
   once: true
   choices:
     - id: stay
-      label: "Ở lại làm đến hết hợp đồng"
+      label: "Ở lại làm hết hợp đồng"
       outcomes:
         - weight: 1
-          text: "Bạn làm nốt những ca còn lại với tiền lương ít hơn dự tính. Hết hợp đồng, bạn lên tàu về nước."
+          text: "Bạn làm nốt những ca cuối với đồng lương ít ỏi, rồi hết hợp đồng thì lên tàu về nước."
           effects: { money: -0.1, happiness: -1 }
     - id: trade
-      label: "Ra chợ ngoài buôn cùng người cùng phòng"
+      label: "Theo bạn cùng phòng ra chợ buôn"
       outcomes:
         - weight: 5
-          text: "Bạn bán hàng may sẵn ngoài chợ. Tiền vào nhanh hơn lương nhà máy."
+          text: "Bạn bày hàng may sẵn ngoài chợ, tiền vào nhanh hơn hẳn lương nhà máy."
           effects: { money: 0.3, heat: 2 }
           skills: { commerce: 2 }
           deeds: [trade]
         - weight: 5
           bad: true
-          text: "Cảnh sát chợ kiểm giấy tờ và giữ hàng của cả nhóm."
+          text: "Cảnh sát chợ ập vào kiểm tra giấy tờ rồi giữ sạch hàng của cả nhóm."
           effects: { money: -0.3, heat: 4 }
     - id: home
-      label: "Về nước sớm khi còn vé"
+      label: "Mua vé về nước sớm"
       outcomes:
         - weight: 1
-          text: "Bạn xếp hàng đổi vé ở ga suốt mấy ngày. Chuyến tàu về chật người và hàng."
+          text: "Bạn xếp hàng đổi vé ở ga suốt mấy ngày liền, để rồi chen chúc trên chuyến tàu chật cứng người và hàng về nước."
           effects: { money: -0.1, happiness: 1 }

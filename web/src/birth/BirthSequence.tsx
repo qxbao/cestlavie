@@ -1,3 +1,4 @@
+import { CanChiSeal } from "../ui/CanChiSeal";
 import { BirthMap } from "./BirthMap";
 import { useMemo, useState, type CSSProperties } from "react";
 import type { LifeView } from "../gen/cestlavie/v1/life_pb";
@@ -34,20 +35,7 @@ function Seal({ year }: { year: number }) {
   return (
     <div className="birth-seal" role="img" aria-label={birthText.sealLabel(stem, branch)}>
       <span className="birth-ink" aria-hidden="true" />
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <filter id="birth-rough" x="-10%" y="-10%" width="120%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" />
-          </filter>
-        </defs>
-        <g filter="url(#birth-rough)">
-          <circle cx="50" cy="50" r="46" fill="#ae2b1f" />
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#f4f0e8" strokeWidth="2.5" />
-          <text x="50" y="47" textAnchor="middle" fontFamily="Alegreya, Georgia, serif" fontWeight="700" fontSize="25" fill="#f4f0e8">{stem}</text>
-          <text x="50" y="73" textAnchor="middle" fontFamily="Alegreya, Georgia, serif" fontWeight="700" fontSize="25" fill="#f4f0e8">{branch}</text>
-        </g>
-      </svg>
+      <CanChiSeal stem={stem} branch={branch} />
     </div>
   );
 }

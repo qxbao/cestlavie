@@ -8,8 +8,8 @@
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, night]
-  title: "Danh sách nhà nghèo nhất"
-  text: "Đội cải cách về ở trọ trong làng và hỏi bạn: nhà nào trong xóm khổ nhất, nhà nào còn ruộng cho thuê. Câu trả lời của bạn sẽ được ghi vào sổ phân loại."
+  title: "Sổ phân loại"
+  text: "Đội cải cách về ở trọ trong làng rồi hỏi bạn: nhà nào trong xóm khổ nhất, nhà nào còn ruộng cho thuê. Từng lời bạn nói ra đều sẽ được ghi thẳng vào sổ phân loại."
   when: 'year >= 1953 && year <= 1956 && age >= 18 && polity == "drv"'
   weight: 8
   once: true
@@ -18,7 +18,7 @@
       label: "Kể đúng từng nhà theo những gì bạn biết"
       outcomes:
         - weight: 6
-          text: "Sổ ghi theo lời bạn. Có nhà được xếp nhẹ, có nhà bị xếp nặng hơn họ mong; cả xóm nhớ người đã kể."
+          text: "Sổ ghi theo đúng lời bạn. Có nhà được xếp nhẹ, có nhà bị xếp nặng hơn họ mong; cả xóm đều nhớ người đã kể."
           effects: { relations: -1, renown: 1, happiness: -1 }
         - weight: 4
           bad: true
@@ -28,7 +28,7 @@
       label: "Chỉ tên một nhà mà bạn vốn có mâu thuẫn"
       outcomes:
         - weight: 5
-          text: "Đội ghi tên nhà ấy. Chuyện cũ khép lại theo cách bạn muốn, nhưng cả xóm hiểu vì sao."
+          text: "Đội ghi tên nhà ấy vào sổ. Chuyện cũ khép lại theo đúng ý bạn, nhưng cả xóm đều hiểu vì sao."
           effects: { relations: -4, power: 2, happiness: -2 }
         - weight: 5
           bad: true
@@ -46,8 +46,8 @@
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, ledger]
-  title: "Mảnh ruộng ít người biết"
-  text: "Nhà bạn có thêm một mảnh ruộng ở xã bên, ít người trong làng hay. Đội cải cách yêu cầu kê khai hết ruộng đất, vì khai thiếu sẽ bị xếp thành phần cao hơn."
+  title: "Mảnh ruộng giấu tên"
+  text: "Nhà bạn có thêm một mảnh ruộng ở xã bên, ít người trong làng hay biết. Đội cải cách yêu cầu kê khai hết ruộng đất, vì khai thiếu sẽ bị xếp thành phần cao hơn."
   when: 'year >= 1953 && year <= 1956 && age >= 20 && polity == "drv" && wealth >= 40'
   weight: 8
   once: true
@@ -62,13 +62,13 @@
           odds:
             - { when: 'wealth >= 60', mult: 3, why: "nhà bạn có nhiều ruộng hơn hầu hết trong làng" }
         - weight: 5
-          text: "Đội xếp nhà bạn vào hàng trung nông. Bạn giữ được phần lớn ruộng và thấy lòng nhẹ đi."
+          text: "Đội xếp nhà bạn vào hàng trung nông. Bạn giữ được phần lớn ruộng, lòng cũng nhẹ đi phần nào."
           effects: { money: -0.1, happiness: 1 }
     - id: hide
       label: "Khai thiếu, giấu mảnh ruộng ở xã bên"
       outcomes:
         - weight: 6
-          text: "Không ai hỏi thêm và nhà bạn giữ nguyên mảnh ruộng. Bạn sống với nỗi sợ người xã bên nhắc đến tên mình."
+          text: "Không ai hỏi thêm và nhà bạn giữ nguyên được mảnh ruộng. Nhưng ngày nào bạn cũng sống trong nỗi sợ người xã bên nhắc đến tên mình."
           effects: { money: 0.1, heat: 2, happiness: -2 }
           deeds: [fraud]
         - weight: 4
@@ -85,8 +85,8 @@
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, night]
-  title: "Người nhà bị gọi tên"
-  text: "Trong buổi họp, một người thân của bạn bị gọi là địa chủ. Cả làng nhìn về phía bạn, chờ xem bạn sẽ nói gì."
+  title: "Tiếng gọi giữa đình"
+  text: "Trong buổi họp, một người thân của bạn bị gọi là địa chủ. Cả làng đều quay lại nhìn về phía bạn, chờ xem bạn sẽ nói gì."
   when: 'year >= 1953 && year <= 1956 && age >= 18 && polity == "drv" && (alive.sibling >= 1 || alive.father >= 1 || alive.mother >= 1)'
   weight: 8
   once: true
@@ -106,7 +106,7 @@
       label: "Ngồi im, không nói gì"
       outcomes:
         - weight: 1
-          text: "Buổi họp trôi đi. Người thân nhìn bạn một lần rồi không nhìn nữa."
+          text: "Buổi họp lặng lẽ trôi đi. Người thân nhìn bạn một lần rồi thôi không nhìn nữa."
           effects: { relations: -4, happiness: -4 }
     - id: distance
       label: "Nói thêm vài điều để tách mình ra"
@@ -124,8 +124,8 @@
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, day]
-  title: "Thửa ruộng được chia"
-  text: "Bạn được chia một thửa ruộng vốn thuộc về một nhà bị quy là địa chủ. Chủ cũ vẫn ở trong xóm và đi qua thửa ruộng ấy mỗi sáng."
+  title: "Thửa ruộng chia lại"
+  text: "Bạn được chia một thửa ruộng vốn thuộc về nhà bị quy là địa chủ. Người chủ cũ vẫn ở trong xóm, sáng nào cũng đi qua bờ ruộng ấy."
   when: 'year >= 1954 && year <= 1956 && age >= 20 && polity == "drv"'
   weight: 8
   once: true
@@ -144,7 +144,7 @@
       label: "Nhận nhưng lặng lẽ chia lại một phần hoa lợi cho chủ cũ"
       outcomes:
         - weight: 6
-          text: "Hai nhà cùng giữ im lặng về việc này. Bữa cơm của bạn bớt đi một chút và đêm ngủ ngon hơn."
+          text: "Hai nhà cùng giữ im lặng về chuyện này. Bữa cơm nhà bạn vơi đi một chút, nhưng đêm nằm ngủ ngon hơn."
           effects: { money: 0.1, relations: 3, happiness: 2 }
           deeds: [charity]
         - weight: 4
@@ -163,8 +163,8 @@
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, night]
-  title: "Phiên họp trên sân đình"
-  text: "Làng họp ở sân đình để đấu tố một người bị quy là địa chủ. Người ta gõ mõ gọi từng nhà ra dự, nhà nào vắng mặt đều bị ghi tên."
+  title: "Đêm sân đình"
+  text: "Làng họp ở sân đình để đấu tố một người bị quy là địa chủ. Người ta gõ mõ gọi từng nhà ra dự, nhà nào vắng mặt đều bị ghi tên vào sổ."
   when: 'year >= 1953 && year <= 1956 && age >= 16 && polity == "drv"'
   weight: 8
   once: true
@@ -179,7 +179,7 @@
       label: "Đến dự và hô theo mọi người"
       outcomes:
         - weight: 1
-          text: "Tiếng hô của bạn lẫn vào tiếng cả làng. Bạn được ghi là tích cực, còn trong lòng thì nặng."
+          text: "Tiếng hô của bạn lẫn vào tiếng cả làng. Bạn được ghi là tích cực, nhưng trong lòng lại thấy nặng thêm."
           effects: { power: 1, renown: 1, happiness: -4, relations: -1 }
     - id: absent
       label: "Ở nhà, báo ốm"
@@ -196,8 +196,8 @@
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [village, day]
-  title: "Phần thóc vượt khoán"
-  text: "Sau khi nhà bạn nhận khoán sản phẩm trên đất hợp tác xã, vụ này thu vượt mức đã giao. Phần thóc dôi ra nằm trong bồ, còn người thu mua của nhà nước sắp đến."
+  title: "Thóc ngoài bồ"
+  text: "Sau khi nhà bạn nhận khoán sản phẩm trên đất hợp tác xã, vụ này thu vượt mức đã giao. Phần thóc dôi ra vẫn nằm trong bồ, còn người thu mua của nhà nước sắp đến."
   when: 'year >= 1981 && year <= 1988 && age >= 20 && age <= 65 && polity == "srv"'
   weight: 8
   once: true
@@ -238,8 +238,8 @@
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, ledger]
-  title: "Tiêu chuẩn mua xe đạp"
-  text: "Cơ quan phân cho bạn một tiêu chuẩn mua xe đạp, thứ cả xóm mơ ước. Có người trả giá cao để mua lại tờ phiếu, còn nhà bạn cũng đang cần chiếc xe."
+  title: "Phiếu xe đạp"
+  text: "Cơ quan phân cho bạn một tiêu chuẩn mua xe đạp, thứ mà cả xóm đều mơ ước. Có người trả giá cao để mua lại tờ phiếu, nhưng nhà bạn cũng đang cần chiếc xe."
   when: 'year >= 1977 && year <= 1988 && age >= 20 && age <= 60 && polity == "srv"'
   weight: 8
   once: true
@@ -274,7 +274,7 @@
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, envelope]
-  title: "Kiện hàng từ Đông Âu"
+  title: "Kiện hàng phương xa"
   text: "Người thân đi lao động ở nước ngoài gửi về một kiện hàng: xe đạp tháo rời, vải, vài hộp thuốc. Bưu điện báo bạn phải nộp thuế nhập thì mới được nhận."
   when: 'year >= 1982 && year <= 1991 && age >= 18 && polity == "srv" && (alive.sibling >= 1 || alive.child >= 1)'
   weight: 8
@@ -314,7 +314,7 @@
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, ledger]
-  title: "Khoản đặt cọc cho suất đi lao động"
+  title: "Suất đi xa"
   text: "Một người nhà bạn trúng suất đi lao động ở Đông Âu, nhưng phải nộp khoản đặt cọc và mua đồ mang theo. Nhà bạn chỉ gom được một nửa. Người quen khuyên bạn vay thêm để không lỡ suất."
   when: 'year >= 1981 && year <= 1991 && age >= 20 && age <= 60 && polity == "srv" && alive.sibling + alive.child >= 1'
   weight: 8
@@ -352,8 +352,8 @@
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, desk]
-  title: "Giấy phép bày hàng"
-  text: "Bạn muốn mở một quán nhỏ trước nhà, nhưng giấy phép kinh doanh phải đi qua nhiều bàn. Một người trong phòng gợi ý bạn bỏ thêm khoản lo thủ tục thì hồ sơ sẽ đi nhanh."
+  title: "Cửa mở quán"
+  text: "Bạn muốn mở một quán nhỏ trước nhà, nhưng giấy phép kinh doanh phải đi qua nhiều bàn. Một người trong phòng gợi ý bạn bỏ thêm khoản lo thủ tục thì hồ sơ sẽ đi nhanh hơn."
   when: 'year >= 1987 && year <= 1995 && age >= 20 && age <= 60 && polity == "srv"'
   weight: 8
   once: true
@@ -401,7 +401,7 @@
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, desk]
-  title: "Thông báo tinh giản biên chế"
+  title: "Giảm biên chế"
   text: "Cơ quan thông báo giảm biên chế. Ai tự nguyện nghỉ sẽ nhận một khoản trợ cấp, ai ở lại thì chịu lương thấp và việc nặng hơn."
   when: 'year >= 1989 && year <= 1993 && age >= 25 && age <= 55 && polity == "srv"'
   weight: 8
@@ -442,7 +442,7 @@
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, market_stall]
-  title: "Hàng trong bao tải trên tàu"
+  title: "Chuyến tàu buôn"
   text: "Bạn có thể đi tàu vào Nam, mua hàng nơi hàng sẵn rồi mang ra bán ở chợ. Dọc đường, đội kiểm tra có thể giữ hàng của người đi buôn nhỏ."
   when: 'year >= 1976 && year <= 1988 && age >= 20 && age <= 55 && polity == "srv"'
   weight: 8
@@ -486,8 +486,8 @@
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, envelope]
-  title: "Thư tìm người sau năm 1975"
-  text: "Sau ngày đất nước thống nhất, một lá thư tìm họ hàng từ trong Nam gửi đến nhà bạn. Người thân đã mất liên lạc gần hai mươi năm hỏi liệu có thể gặp lại. Đi lại giữa hai miền còn cần giấy tờ."
+  title: "Lá thư hai miền"
+  text: "Sau ngày đất nước thống nhất, một lá thư tìm họ hàng từ trong Nam gửi đến nhà bạn. Người thân đã mất liên lạc gần hai mươi năm hỏi liệu có thể gặp lại nhau, nhưng đi lại giữa hai miền vẫn còn cần giấy tờ."
   when: 'year >= 1975 && year <= 1980 && age >= 20 && age <= 65'
   weight: 8
   once: true

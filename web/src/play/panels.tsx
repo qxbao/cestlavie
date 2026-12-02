@@ -1,19 +1,18 @@
-import type { Figure, ImprintEffect, ImprintView, LifeView, WorkView, KarmaLine } from "../gen/cestlavie/v1/life_pb";
-import { imprintEffectLines } from "./imprintEffects";
+import type { Figure, ImprintView, LifeView, WorkView, KarmaLine } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
 import type { Roster } from "../useLifeRun";
 import { play } from "./strings";
 import { Notice } from "../ui/Notice";
 import { Icon } from "../ui/icons";
+import { ImprintDetail, ImprintSeal, ImprintTags } from "../ui/ImprintMarks";
 
-export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, owns = [] }: {
+export function WorkPanel({ work, age, busy, error, onSearch, owns = [] }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
-  hasOfferCard: boolean; onAccept: (id: string) => void; onSearch: () => void;
+  onSearch: () => void;
   /** The businesses the Life owns: an owner without a job is not "without work" (2026-11-30 playtest). */
   owns?: readonly string[];
 }) {
   const v = vi.work;
-  const offers = work.offers ?? [];
   return (
     <section aria-label={v.occupation} className="sub-block text-sm">
       <h3 className="mb-1 font-semibold">{v.occupation}</h3>
@@ -43,21 +42,9 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
           </dd>
         </dl>
       )}
-      {!hasOfferCard && offers.length > 0 && (
-        <div className="mt-3">
-          <h4 className="font-medium">{v.offers}</h4>
-          <ul className="mt-1 space-y-1">
-            {offers.map((offer) => (
-              <li key={offer.id}>
-                <button type="button" className="btn btn-ghost w-full justify-start" disabled={busy} onClick={() => onAccept(offer.id)}>
-                  {offer.name}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {age >= 18 && !work.retired && offers.length === 0 && (
+      {/* A job is taken only on the offer card (the modal), never from this panel: one place to answer an offer
+          (settled with the user 2026-12-02). The search button stays. */}
+      {age >= 18 && !work.retired && (
         <div className="mt-2 flex flex-wrap items-center gap-x-2">
           <button type="button" className="btn btn-ghost" disabled={busy || work.searched} onClick={onSearch}>
             <Icon name="search" />{v.search}
@@ -70,67 +57,33 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
   );
 }
 
-export const KIND_STYLE: Record<string, string> = {
-  positive: "bg-emerald-900 text-emerald-200",
-  negative: "bg-red-900 text-red-200",
-  mixed: "bg-yellow-900 text-yellow-200",
-};
-
-/** The rarity of an Imprint (ADR 0033): how hard it is to get, and so how strong it may be. */
-export const RARITY_STYLE: Record<string, string> = {
-  common: "border border-line text-fg-2",
-  rare: "bg-sky-900 text-sky-200",
-  legendary: "bg-amber-700 text-amber-100",
-};
-
-export function RarityBadge({ rarity, className = "" }: { rarity?: string; className?: string }) {
-  if (!rarity) return null;
-  return (
-    <span className={`rounded px-1.5 py-0.5 text-xs ${RARITY_STYLE[rarity] ?? ""} ${className}`} data-rarity={rarity}>
-      {label(vi.afterlife.rarities, rarity)}
-    </span>
-  );
-}
-
 export function ImprintList({ imprints, pending = [] }: { imprints: ImprintView[]; pending?: ImprintView[] }) {
   if (imprints.length === 0 && pending.length === 0) return null;
+  const row = (im: ImprintView, sub: string, origin: string, key: string) => (
+    <li key={key}>
+      <details className="fold im-fold">
+        <summary>
+          <ImprintSeal kind={im.kind} rarity={im.rarity} />
+          {/* Two lines: the name with how long it lasts at its end, then its kind and rarity. */}
+          <span className="im-fold-head">
+            <span className="im-fold-top">
+              <span className="im-fold-name">{im.name}</span>
+              <span className="im-fold-sub">{sub}</span>
+            </span>
+            <ImprintTags kind={im.kind} rarity={im.rarity} />
+          </span>
+        </summary>
+        <ImprintDetail text={im.text} effects={im.effects} origin={origin} />
+      </details>
+    </li>
+  );
   return (
     <section aria-label={vi.afterlife.imprintsTitle} className="panel space-y-3 p-4">
       <h2 className="panel-title"><Icon name="imprints" className="panel-icon" />{vi.afterlife.imprintsTitle}</h2>
-      <ul className="space-y-1 text-sm">
-        {imprints.map((im) => (
-          <li key={im.id}>
-            <details className="fold">
-              <summary>
-                <span className="font-medium">{im.name}</span>{" "}
-                <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
-                  {label(vi.afterlife.kinds, im.kind)}
-                </span>{" "}
-                <RarityBadge rarity={im.rarity} />
-                <span className="block text-xs text-fg-2">
-                  {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
-                </span>
-              </summary>
-              <ImprintDetail text={im.text} effects={im.effects}
-                origin={im.earned ? vi.afterlife.imprintEarned(im.lifeNo) : im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart} />
-            </details>
-          </li>
-        ))}
-        {pending.map((im) => (
-          <li key={`pending/${im.id}`}>
-            <details className="fold">
-              <summary>
-                <span className="font-medium">{im.name}</span>{" "}
-                <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
-                  {label(vi.afterlife.kinds, im.kind)}
-                </span>{" "}
-                <RarityBadge rarity={im.rarity} />
-                <span className="block text-xs text-fg-2">{vi.afterlife.imprintPending}</span>
-              </summary>
-              <ImprintDetail text={im.text} effects={im.effects} origin={vi.afterlife.imprintEarned(im.lifeNo)} />
-            </details>
-          </li>
-        ))}
+      <ul className="im-list text-sm">
+        {imprints.map((im) => row(im, `${vi.afterlife.imprintLeft} ${im.left} ${vi.afterlife.imprintLives}`,
+          im.earned ? vi.afterlife.imprintEarned(im.lifeNo) : im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart, im.id))}
+        {pending.map((im) => row(im, vi.afterlife.imprintPending, vi.afterlife.imprintEarned(im.lifeNo), `pending/${im.id}`))}
       </ul>
     </section>
   );
@@ -153,20 +106,6 @@ export function KarmaList({ lines, forgotten }: { lines: readonly KarmaLine[]; f
       </ul>
       {forgotten > 0 && <p className="text-sm italic text-fg-2">{labels.forgotten(forgotten)}</p>}
     </section>
-  );
-}
-
-/** What an Imprint is and does: its text, one line per effect, and where it came from (ADR 0022). */
-export function ImprintDetail({ text, effects, origin }: { text: string; effects?: readonly ImprintEffect[]; origin?: string }) {
-  const lines = imprintEffectLines(effects ?? []);
-  return (
-    <div className="mt-1 space-y-1 text-xs">
-      <p>{text}</p>
-      {lines.length > 0 ? (
-        <ul className="list-disc pl-4">{lines.map((line) => <li key={line}>{line}</li>)}</ul>
-      ) : <p className="text-fg-2">{vi.afterlife.book.noEffects}</p>}
-      {origin && <p className="text-fg-2">{origin}</p>}
-    </div>
   );
 }
 
@@ -225,11 +164,11 @@ export function LivingList({ living, starving, text }: { living: Figure[]; starv
           <li key={f.id} className={f.alive ? "" : "text-fg-2 line-through"}>
             <span className="font-medium">{f.name}</span>{" "}
             <span className="text-fg-2">
-              {f.generation > 0 ? (vi.living.generations[f.generation] || ` `) : label(vi.roles, f.role)}, {f.age} {vi.figures.age}
-              {f.alive ? "" : ` ()`}
+              {f.generation > 0 ? (vi.living.generations[f.generation] || `${vi.living.generation} ${f.generation}`) : label(vi.roles, f.role)}, {f.age} {vi.figures.age}
+              {f.alive ? "" : ` (${vi.figures.dead})`}
             </span>
             {f.alive && f.blessing !== 0 && (
-              <span className={`ml-2 rounded px-1.5 py-0.5 text-xs `}>
+              <span className={`ml-2 text-xs font-semibold ${f.blessing > 0 ? "tone-fortune" : "tone-hardship"}`}>
                 {f.blessing > 0 ? vi.living.blessed : vi.living.haunted}
               </span>
             )}

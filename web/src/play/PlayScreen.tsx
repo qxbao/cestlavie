@@ -126,8 +126,7 @@ export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRu
   const pane = (id: string) => (active === id ? "space-y-3" : "hidden space-y-3 lg:block");
   const lifeExpectancy = inLife ? life.birthLifeExpectancy : 0;
   const place = residence ? `${residence.territoryName} · ${residence.kind === "urban" ? vi.residence.urban : vi.residence.rural}` : undefined;
-  // The household: the living family Figures, aged to the shown year.
-  const passed = Math.max(0, year - (run.roster?.year ?? year));
+  // The household under the same roof: named in the caption line by role ("sống cùng cha mẹ và 3 anh chị em"), never listed by name.
   const household = inLife ? (run.roster?.figures ?? []).filter((f) => f.alive && !f.apart && HOUSEHOLD.has(f.role)) : [];
   const where = residence ? `${residence.kind === "urban" ? vi.residence.urban : vi.residence.rural} ${residence.territoryName}` : "";
   const caption = inLife ? play.caption.line(where, household.map((f) => f.role)) : undefined;
@@ -150,16 +149,16 @@ export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRu
       {!inAfterlife && age >= 6 && <ContextHint topic="pursuit" />}
       {work && (
         <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
-          hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork}
+          onSearch={run.searchForWork}
           owns={(investments?.businesses ?? []).map((business) => business.title)} />
       )}
       {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
     </PathCard>
   );
-  // "Định hướng" matters every year, so on a phone it sits on the Sổ đời tab, between the scene and the Focus chips
+  // "Định hướng" matters every year, so on a phone it sits on the Sổ đời tab under the Focus chips, before the record
   // (the columns are `display: contents` there, so `order` moves it); on a desktop it leads the right column.
   const pathPane = (
-    <div className={`max-lg:order-1 lg:col-span-2 xl:col-span-1 ${active === "feed" ? "" : "hidden lg:block"}`}>{pathCard}</div>
+    <div className={`max-lg:order-2 lg:col-span-2 xl:col-span-1 ${active === "feed" ? "" : "hidden lg:block"}`}>{pathCard}</div>
   );
   const menu = (
     <>
@@ -188,7 +187,7 @@ export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRu
         <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           <RunNotice notice={run.notice} onDismiss={run.dismissNotice} />
           <ImprintToasts notices={life.notices} />
-          <Stage picture={scenePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
+          <Stage className={active === "feed" ? "" : "max-lg:hidden"} picture={scenePicture} place={caption} line={stageLine} turn={now?.year} realmName={stageRealm}
             worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
           {inAfterlife && <ContextHint topic="afterlife" />}
           {!inAfterlife && life.livesLived === 1 && <ContextHint topic="firstLife" />}
@@ -203,18 +202,19 @@ export function PlayScreen({ run, features, online, onChronicle }: { run: LifeRu
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
           {run.scene && run.stage === "judgment" && <DeedsPanel deeds={life.deeds ?? []} />}
           {work && (
-            <div className={`panel px-4 py-3 max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
+            <div className={`panel px-4 py-3 max-lg:order-1 ${active === "feed" ? "" : "hidden lg:block"}`}>
               {!inAfterlife && age >= 6 && <ContextHint topic="focus" />}
-              <FocusChips work={work} age={age} place={place} auto={run.auto} locked={!!investmentCard} pending={run.pendingFocus} onFocus={run.setFocus} />
-              {/* 1in8b keeps "Spend & invest" under the Focus pills: the year's two choices sit together. */}
-              {canSpend && (
-                <button type="button" className="btn btn-outline mt-3" disabled={run.skipping} onClick={run.openSpending}>
-                  <Icon name="spend" />{vi.money.spend}
-                </button>
-              )}
+              {/* 1in8b keeps "Spend & invest" with the Focus pills: the year's two choices sit together (here at the head). */}
+              <FocusChips work={work} age={age} auto={run.auto} locked={!!investmentCard} pending={run.pendingFocus} onFocus={run.setFocus}
+                action={canSpend ? (
+                  <button type="button" className="btn btn-outline focus-spend" disabled={run.skipping} aria-label={vi.money.spend}
+                    title={vi.money.spend} onClick={run.openSpending}>
+                    <Icon name="spend" />{vi.money.spendShort}
+                  </button>
+                ) : undefined} />
             </div>
           )}
-          <div className={`max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
+          <div className={`max-lg:order-3 ${active === "feed" ? "" : "hidden lg:block"}`}>
             <Feed feed={currentFeed} showNotes={showHistoryNotes} revealed={run.revealed} kept={run.kept} onStar={online ? run.toggleMoment : undefined} />
           </div>
         </div>

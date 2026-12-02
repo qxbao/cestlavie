@@ -16,7 +16,7 @@
       label: "Xin ở lại học việc"
       outcomes:
         - weight: 4
-          text: "Bạn được chia một góc ngủ, sáng nào cũng cầm chổi quét lá đầy sân."
+          text: "Bạn được chia cho một góc ngủ, sáng nào cũng cầm chổi quét lá rụng đầy sân."
           then: path_monk_2_worn_book
           faith: buddhist
           facts: { set: [temple_novice] }
@@ -28,8 +28,8 @@
             - { when: "skills.spirituality >= 16", mult: 1.45, why: "bạn đã quen nếp sinh hoạt trong chùa" }
         - weight: 2
           bad: true
-          text: "Bạn ngủ quên lỡ buổi công phu đầu tiên, người giữ chùa đành hẹn khi khác."
-          effects: { money: -0.3, happiness: -3 }
+          text: "Bạn ngủ quên lỡ mất buổi công phu đầu tiên, người giữ chùa đành hẹn khi khác."
+          effects: { money: -0.02, happiness: -3 }
     - id: step_back
       label: "Chỉ xin qua đêm"
       outcomes:
@@ -44,6 +44,7 @@
   title: "Nồi cháo đầu ngày"
   text: "Người coi bếp đổ một đấu gạo vào nồi, bảo bạn chia sao cho đủ phần cả khách lỡ đường."
   pursuits: [monk]
+  when: "age <= 40" # a first-years card: a senior monk does not start the ladder again (2026-12-02 playtest)
   scene: [altar, rain]
   weight: 11
   small: true
@@ -53,7 +54,7 @@
       label: "Đứng ra chia cháo"
       outcomes:
         - weight: 5
-          text: "Đến chén cuối cùng vẫn vừa đủ phần cho người tới muộn."
+          text: "Đến chén cuối cùng, nồi cháo vẫn vừa đủ phần cho người tới muộn."
           then: path_monk_2_storeroom
           effects: { devotion: 3, happiness: 2 }
           skills: { spirituality: 3 }
@@ -75,9 +76,10 @@
 - id: path_monk_1_bell
   status: reviewed
   sensitive: true
-  title: "Tiếng chuông lạc nhịp"
+  title: "Tiếng chuông sớm"
   text: "Người trông chuông bị đau tay. Bạn nghe tiếng chuông sớm hàng trăm lần rồi mà chưa từng tự đánh."
   pursuits: [monk]
+  when: "age <= 40" # a first-years card: a senior monk does not start the ladder again (2026-12-02 playtest)
   scene: [altar, clear]
   weight: 10
   once: true
@@ -86,7 +88,7 @@
       label: "Nhận đánh chuông sáng"
       outcomes:
         - weight: 4
-          text: "Tiếng chuông vừa ngân dứt, dưới bếp cũng vừa mở cửa nhóm lửa."
+          text: "Tiếng chuông vừa ngân dứt, dưới bếp cũng vừa mở cửa nhóm lửa hồng."
           then: path_monk_2_guest_seat
           effects: { devotion: 2, happiness: 2 }
           skills: { spirituality: 2 }
@@ -110,6 +112,7 @@
   title: "Chiếc chiếu bên hiên"
   text: "Một người khách ngồi lặng ngoài hiên suốt buổi, bát nước trước mặt vẫn còn nguyên."
   pursuits: [monk]
+  when: "age <= 40" # a first-years card: a senior monk does not start the ladder again (2026-12-02 playtest)
   scene: [altar, day]
   weight: 11
   small: true
@@ -119,7 +122,7 @@
       label: "Ngồi cùng người khách"
       outcomes:
         - weight: 5
-          text: "Ngồi lặng bên nhau mãi tới chiều, người ấy mới mở lòng kể chuyện nhà."
+          text: "Ngồi lặng bên nhau mãi tới chiều, người ấy mới chịu mở lòng kể chuyện nhà."
           then: path_monk_2_letter
           effects: { devotion: 3, happiness: 2 }
           skills: { spirituality: 3 }
@@ -168,7 +171,7 @@
       label: "Chia chỗ nghỉ với hàng xóm"
       outcomes:
         - weight: 1
-          text: "Bạn dẫn từng nhà đến nơi còn chỗ trống."
+          text: "Bạn dẫn từng nhà đến những nơi còn chỗ trống."
           effects: { devotion: 2, happiness: 1 }
           skills: { persuasion: 1 }
 
@@ -189,7 +192,7 @@
       label: "Chép một bản mới"
       outcomes:
         - weight: 4
-          text: "Bạn tìm được một bản khác để đối chiếu và chép lại."
+          text: "Bạn tìm được một bản khác để đối chiếu rồi cẩn thận chép lại."
           then: path_monk_3_apprentices
           effects: { devotion: 3, happiness: 2 }
           skills: { spirituality: 2 }
@@ -222,7 +225,7 @@
       label: "Cùng kiểm lại kho"
       outcomes:
         - weight: 5
-          text: "Hai bên thống nhất được phần có thể trả."
+          text: "Hai bên cùng ngồi lại, thống nhất được phần gạo có thể trả."
           then: path_monk_3_opposing_views
           effects: { devotion: 4, happiness: 2 }
           skills: { spirituality: 3 }
@@ -255,7 +258,7 @@
       label: "Nghe người ấy kể"
       outcomes:
         - weight: 4
-          text: "Người ấy tự viết được điều mình muốn nói."
+          text: "Nghe xong, người ấy tự viết được những điều mình muốn nói."
           then: path_monk_3_house_of_refuge
           effects: { devotion: 3, happiness: 2 }
           skills: { spirituality: 2 }
@@ -269,14 +272,14 @@
       label: "Cho mượn giấy bút"
       outcomes:
         - weight: 1
-          text: "Sáng hôm sau lá thư nằm sẵn cạnh cửa."
+          text: "Sáng hôm sau, lá thư đã nằm sẵn bên cạnh cửa."
           effects: { devotion: 3, happiness: 1 }
           skills: { persuasion: 1 }
 
 - id: path_monk_2_mourning
   status: reviewed
   sensitive: true
-  title: "Việc sau đám tang"
+  title: "Sau ngày đưa tang"
   text: "Một gia đình nhờ bạn ở lại sau lễ tang. Trong nhà chưa ai dám dọn chỗ ngồi của người đã khuất."
   pursuits: [monk]
   when: "false"
@@ -288,7 +291,7 @@
       label: "Ở lại đến tối"
       outcomes:
         - weight: 5
-          text: "Mọi người lần lượt kể lại được những kỷ niệm còn nhớ về người đã mất."
+          text: "Mọi người lần lượt kể lại những kỷ niệm còn nhớ về người đã khuất."
           effects: { devotion: 4, happiness: 2 }
           skills: { spirituality: 3 }
           odds:
@@ -308,7 +311,7 @@
 - id: path_monk_2_guest_seat
   status: reviewed
   sensitive: true
-  title: "Chỗ ngồi của khách"
+  title: "Hàng ghế đầu"
   text: "Một người dâng lễ lớn muốn được ngồi hàng trên, trước cả những người đến sớm."
   pursuits: [monk]
   when: "false"
@@ -328,7 +331,7 @@
             - { when: "skills.spirituality >= 24", mult: 1.45, why: "bạn đã quen nếp sinh hoạt trong chùa" }
         - weight: 2
           bad: true
-          text: "Cả người dâng lễ lẫn khách cũ đều phật ý."
+          text: "Cuối cùng, cả người dâng lễ lẫn khách cũ đều phật ý."
           effects: { money: -0.4, happiness: -4 }
     - id: step_back
       label: "Giữ thứ tự như mọi ngày"
@@ -342,7 +345,7 @@
 - id: path_monk_3_apprentices
   status: reviewed
   sensitive: true
-  title: "Người đến học"
+  title: "Ba người xin học"
   text: "Ba người cùng xin vào học: người có tiền đến sớm, người mang bệnh phải chờ người nhà dìu tới."
   pursuits: [monk]
   when: "false"
@@ -354,7 +357,7 @@
       label: "Tự nhận dạy cả ba"
       outcomes:
         - weight: 4
-          text: "Bạn chia được giờ học để cả ba đều theo kịp."
+          text: "Bạn khéo léo chia giờ học để cả ba người đều theo kịp."
           then: path_monk_4_sick_teacher
           effects: { devotion: 4, power: 2, happiness: 2 }
           skills: { spirituality: 2 }
@@ -375,7 +378,7 @@
 - id: path_monk_3_opposing_views
   status: reviewed
   sensitive: true
-  title: "Chỗ bất đồng"
+  title: "Hai lối tiếp khách"
   text: "Hai người dạy trong chùa bất đồng về cách tiếp khách, nhờ bạn ngồi nghe phân xử."
   pursuits: [monk]
   when: "false"
@@ -387,7 +390,7 @@
       label: "Đứng ra phân giải"
       outcomes:
         - weight: 5
-          text: "Hai người chịu thử một cách mới trong một tháng."
+          text: "Hai người cuối cùng cũng chịu thử một cách mới trong một tháng."
           then: path_monk_4_ledger
           effects: { devotion: 5, power: 3, happiness: 2 }
           skills: { spirituality: 3 }
@@ -408,7 +411,7 @@
 - id: path_monk_3_donor
   status: reviewed
   sensitive: true
-  title: "Tên trên tấm bảng"
+  title: "Tấm bảng công đức"
   text: "Người bảo trợ hứa lợp lại mái ngói, miễn tên họ được khắc ngay trên cửa chính."
   pursuits: [monk]
   when: "false"
@@ -420,7 +423,7 @@
       label: "Chấp nhận điều kiện"
       outcomes:
         - weight: 4
-          text: "Mái ngói sửa xong trước mùa mưa, người trong chùa đành tập quen với tấm bảng mới."
+          text: "Mái ngói sửa xong trước mùa mưa, người trong chùa đành tập quen mắt với tấm bảng mới."
           then: path_monk_4_unfair_favor
           effects: { money: 0.7, devotion: 4, power: 4, relations: -3 }
           skills: { spirituality: 2 }
@@ -444,7 +447,7 @@
 - id: path_monk_3_house_of_refuge
   status: reviewed
   sensitive: true
-  title: "Sân chùa chật người"
+  title: "Mái chùa chật hẹp"
   text: "Nhiều nhà mất chỗ ở cùng lúc. Người coi chùa muốn giữ lại một gian cho người bệnh."
   pursuits: [monk]
   when: "false"
@@ -456,7 +459,7 @@
       label: "Mở thêm gian nhà sau"
       outcomes:
         - weight: 5
-          text: "Những người tới muộn cũng có tấm chiếu trải lưng."
+          text: "Những người tới muộn cũng có được tấm chiếu trải lưng."
           then: path_monk_4_closed_gate
           effects: { devotion: 5, power: 2, happiness: 2 }
           skills: { spirituality: 3 }
@@ -480,7 +483,7 @@
   status: reviewed
   sensitive: true
   brief: vietnam_north/1850-1900
-  title: "Một đêm tránh nạn"
+  title: "Đêm tránh nạn"
   text: "Giữa lúc vùng đồng bằng rối ren, một gia đình theo đạo Công giáo xin vào ngủ nhờ. Người gác cổng ngại hàng xóm dị nghị."
   pursuits: [monk]
   when: "skills.spirituality >= 30 && skills.spirituality < 75 && (year >= 1860 && year < 1883)"
@@ -492,7 +495,7 @@
       label: "Mời gia đình vào nghỉ"
       outcomes:
         - weight: 4
-          text: "Sáng ra người gác cổng giúp họ gói cơm mang theo."
+          text: "Sáng ra, người gác cổng còn giúp họ gói thêm cơm mang theo."
           effects: { devotion: 4, power: 3, happiness: 2 }
           skills: { spirituality: 2 }
           deeds: [charity]
@@ -514,7 +517,7 @@
 - id: path_monk_4_ledger
   status: reviewed
   sensitive: true
-  title: "Sổ gạo mở trước sân"
+  title: "Cuốn sổ kho"
   text: "Có người thấy số gạo trong kho không khớp với sổ, nhờ bạn đứng ra xét lại."
   pursuits: [monk]
   when: "false"
@@ -526,7 +529,7 @@
       label: "Đọc sổ trước mọi người"
       outcomes:
         - weight: 4
-          text: "Người giữ kho chỉ ra một chuyến gạo đã ghi hai lần."
+          text: "Người giữ kho chỉ ra một chuyến gạo đã bị ghi nhầm hai lần."
           then: path_monk_5_circle
           effects: { devotion: 5, power: 3, happiness: 2 }
           skills: { spirituality: 2 }
@@ -559,7 +562,7 @@
       label: "Thay người ấy buổi giảng"
       outcomes:
         - weight: 5
-          text: "Những người đến học chấp nhận để bạn đứng lớp."
+          text: "Những người đến học đều chấp nhận để bạn đứng lớp."
           then: path_monk_5_school
           effects: { devotion: 6, power: 4, happiness: 2 }
           skills: { spirituality: 3 }
@@ -580,7 +583,7 @@
 - id: path_monk_4_empty_site
   status: reviewed
   sensitive: true
-  title: "Nền nhà sau cơn mưa"
+  title: "Nền nhà cũ"
   text: "Gian nhà trú mưa sập mất một góc. Người góp tiền muốn dựng chỗ thờ riêng trên nền cũ."
   pursuits: [monk]
   when: "false"
@@ -592,7 +595,7 @@
       label: "Đổi lại điều kiện giúp đỡ"
       outcomes:
         - weight: 4
-          text: "Người ấy đồng ý dành phần lớn gian nhà cho khách."
+          text: "Người ấy cuối cùng cũng đồng ý dành phần lớn gian nhà cho khách."
           then: path_monk_5_quiet_room
           effects: { devotion: 5, power: 5, happiness: 2 }
           skills: { spirituality: 2 }
@@ -613,7 +616,7 @@
 - id: path_monk_4_closed_gate
   status: reviewed
   sensitive: true
-  title: "Khóa cổng sớm"
+  title: "Cổng chùa về đêm"
   text: "Trong chùa có người muốn đóng cổng sớm cho yên tĩnh, nhưng người đi làm về muộn chỉ rảnh vào giờ ấy."
   pursuits: [monk]
   when: "false"
@@ -625,7 +628,7 @@
       label: "Thử giữ cổng mở thêm"
       outcomes:
         - weight: 5
-          text: "Người đi làm thay nhau giúp dọn sân trước khi về."
+          text: "Những người đi làm về muộn thay nhau giúp dọn sân trước khi ra về."
           then: path_monk_5_keeper
           effects: { devotion: 6, power: 3, happiness: 2 }
           skills: { spirituality: 3 }
@@ -658,7 +661,7 @@
       label: "Đứng về phía người bảo trợ"
       outcomes:
         - weight: 4
-          text: "Bạn giữ được khoản trợ giúp, nhưng chùa bên cắt đứt mọi lời qua lại."
+          text: "Bạn giữ được khoản trợ giúp, nhưng chùa bên từ đó cắt đứt mọi lời qua lại."
           then: path_monk_5_succession
           effects: { money: 0.9, devotion: 5, power: 4, relations: -3 }
           skills: { spirituality: 2 }
@@ -694,7 +697,7 @@
       label: "Nhận trách nhiệm trông chùa"
       outcomes:
         - weight: 4
-          text: "Bạn nhận chùm chìa khóa, được cả chùa tin cậy giao quyền lo liệu."
+          text: "Bạn nhận lấy chùm chìa khóa, được cả chùa tin cậy giao quyền lo liệu."
           effects: { devotion: 6, power: 4, happiness: 2 }
           skills: { spirituality: 2 }
           odds:
@@ -726,7 +729,7 @@
       label: "Đứng tên mở lớp"
       outcomes:
         - weight: 5
-          text: "Lớp có lịch cố định và các làng cử người đến học."
+          text: "Lớp học có lịch cố định, các làng quanh vùng đều cử người đến học."
           effects: { devotion: 7, power: 5, happiness: 2 }
           skills: { spirituality: 3 }
           odds:
@@ -746,7 +749,7 @@
 - id: path_monk_5_circle
   status: reviewed
   sensitive: true
-  title: "Cuộc bàn việc quanh vùng"
+  title: "Hội nghị quanh vùng"
   text: "Mấy chùa quanh vùng muốn cử một người lo việc cứu trợ chung, nhưng mỗi nơi lại quen một cách chia phần."
   pursuits: [monk]
   when: "false"
@@ -758,7 +761,7 @@
       label: "Nhận việc điều phối"
       outcomes:
         - weight: 4
-          text: "Những nơi từng tranh cãi nay chịu dùng chung một cuốn sổ phân phát."
+          text: "Những nơi từng tranh cãi nay đều chịu dùng chung một cuốn sổ phân phát."
           effects: { devotion: 6, power: 6, happiness: 2 }
           skills: { spirituality: 2 }
           odds:
@@ -778,7 +781,7 @@
 - id: path_monk_5_quiet_room
   status: reviewed
   sensitive: true
-  title: "Gian nhà nhiều người nhớ"
+  title: "Gian đọc sách"
   text: "Người trong làng đề nghị mở gian đọc sách mang tên bạn."
   pursuits: [monk]
   when: "false"
@@ -790,7 +793,7 @@
       label: "Nhận trông nom gian đọc"
       outcomes:
         - weight: 5
-          text: "Người góp sách tin bạn giữ lời. Gian đọc mở cửa quanh năm."
+          text: "Người góp sách tin bạn giữ lời, gian đọc từ đó mở cửa quanh năm."
           effects: { devotion: 7, power: 4, happiness: 2 }
           skills: { spirituality: 3 }
           odds:
@@ -810,7 +813,7 @@
 - id: path_monk_5_succession
   status: reviewed
   sensitive: true
-  title: "Buổi giao việc"
+  title: "Lễ bàn giao"
   text: "Người học lâu năm đã đủ sức nhận việc sau khi bạn lui về, nhưng một người bảo trợ muốn bạn giữ quyền phủ quyết."
   pursuits: [monk]
   when: "false"
@@ -822,7 +825,7 @@
       label: "Giao việc trước cả chùa"
       outcomes:
         - weight: 4
-          text: "Mọi người chứng kiến buổi bàn giao êm thấm, người kế nhiệm vẫn xin bạn ở lại cố vấn."
+          text: "Mọi người chứng kiến buổi bàn giao êm thấm, người kế nhiệm vẫn kính cẩn xin bạn ở lại cố vấn."
           effects: { devotion: 6, power: 5, happiness: 2 }
           skills: { spirituality: 2 }
           odds:

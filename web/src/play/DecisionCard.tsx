@@ -1,3 +1,4 @@
+import { RiskMark } from "../ui/RiskMark";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { ChoiceOption, Decision, JobOffer, LifeView, MortalView } from "../gen/cestlavie/v1/life_pb";
@@ -78,10 +79,11 @@ function Option({ choice, index, busy, auto, picked, previous, extra, prefix, un
           </span>
         )}
         {note && <span className="decision-effects">{note}</span>}
+        {/* The risk sits under the words, so they keep the card's full width; a low risk is the norm and goes unsaid. */}
+        {choice.risk && choice.risk !== "low" && (
+          <RiskMark level={choice.risk} className="decision-risk">{label(vi.risk, choice.risk)}</RiskMark>
+        )}
       </span>
-      {choice.risk && (
-        <span className="risk-chip" data-risk={choice.risk}>{label(vi.risk, choice.risk)}</span>
-      )}
     </button>
   );
 }

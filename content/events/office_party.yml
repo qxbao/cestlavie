@@ -11,9 +11,9 @@
 - id: party_admission
   status: reviewed
   sensitive: true
-  title: "Lá đơn vào Đảng"
-  text: "Bí thư chi bộ gọi bạn lên, bảo đã theo dõi bạn một thời gian. Muốn vào Đảng, bạn cần hai đảng viên giới thiệu và qua một năm dự bị."
-  when: 'polity in ["drv", "srv", "prc", "ussr"] && age >= 18 && age <= 51 && !facts.party_member && !in_prison && (occupation != "" || in_service || pursuit in ["civil", "military", "revolutionary", "corrupt"])'
+  title: "Lời thề trước cờ"
+  text: "Bí thư chi bộ gọi bạn lên, bảo rằng đã theo dõi bạn suốt một thời gian dài. Muốn đứng vào hàng ngũ, bạn cần hai đảng viên giới thiệu và trải qua một năm dự bị."
+  when: 'polity in ["drv", "srv", "prc", "ussr"] && age >= 18 && age <= 51 && !facts.party_member && !in_prison && pursuit != "monk" && !facts.temple_novice && (occupation != "" || in_service || pursuit in ["civil", "military", "revolutionary", "corrupt"])'
   still: '!facts.party_member && !in_prison' # planned by the spend row "Viết đơn xin vào Đảng"
   scene: [desk, day]
   weight: 8
@@ -22,7 +22,7 @@
       label: "Viết đơn và phấn đấu"
       outcomes:
         - weight: 3
-          text: "Một năm dự bị trôi qua trong những buổi sinh hoạt chi bộ. Ngày kết nạp, bạn đứng trước lá cờ đọc lời tuyên thệ."
+          text: "Một năm dự bị trôi qua trong những buổi sinh hoạt chi bộ. Đến ngày kết nạp, bạn đứng nghiêm trước lá cờ đỏ, cất giọng đọc lời tuyên thệ."
           effects: { power: 2, renown: 1 }
           facts: { set: [party_member] }
           odds:
@@ -30,7 +30,7 @@
             - { when: "heat >= 30", mult: 0.5, why: "có người nói ra nói vào về những việc bạn từng làm" }
         - weight: 1
           bad: true
-          text: "Hồ sơ của bạn bị treo vì lý lịch gia đình phải xác minh thêm. Năm này qua năm khác, không ai nhắc lại."
+          text: "Hồ sơ của bạn bị treo lại vì lý lịch gia đình còn phải xác minh thêm. Năm này qua năm khác trôi đi, chẳng còn ai nhắc tới nữa."
           effects: { happiness: -2 }
           odds:
             - { when: "wealth >= 80", mult: 1.8, why: "thành phần gia đình bạn bị xét kỹ hơn" }
@@ -38,15 +38,18 @@
       label: "Chưa muốn ràng buộc"
       outcomes:
         - weight: 1
-          text: "Bạn xin để thêm thời gian. Bí thư gật đầu, nhưng từ đó ít gọi bạn vào những việc quan trọng."
+          text: "Bạn xin cho mình thêm thời gian. Bí thư gật đầu, nhưng từ hôm đó cũng ít gọi bạn vào những việc quan trọng."
           effects: { power: -1 }
 
 - id: party_cadre_course
   status: reviewed
-  title: "Lớp lý luận chính trị"
-  text: "Cơ quan cử bạn đi học lớp lý luận chính trị tập trung. Tấm bằng này sẽ nằm trong hồ sơ mỗi lần người ta xét đề bạt bạn."
-  when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && age >= 25 && age <= 55 && !in_prison && office.rank <= 1'
+  title: "Trường lớp chính trị"
+  text: "Cơ quan cử bạn đi học lớp lý luận chính trị tập trung. Tấm bằng này sẽ nằm trong hồ sơ, theo bạn qua mỗi lần người ta xét đề bạt."
+  when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && age >= 25 && age <= 55 && !in_prison && office.rank <= 1 && occupation != ""'
   scene: [desk]
+  # Passages (ADR 0020), like the planning list below: at weight 20 in the open draw a member waited thirty years for
+  # either (2026-12-01 playtest), and the list is the only way to a patron, the strongest lever of a bid.
+  salience: passage
   weight: 20
   once: true
   choices:
@@ -54,12 +57,12 @@
       label: "Học nghiêm túc, viết tiểu luận cẩn thận"
       outcomes:
         - weight: 3
-          text: "Bạn thức khuya ôn bài, tiểu luận được giảng viên khen trước lớp. Tên bạn được ghi vào danh sách học viên xuất sắc."
+          text: "Bạn thức khuya ôn bài, bài tiểu luận được giảng viên khen ngợi trước cả lớp. Tên bạn được ghi ngay vào danh sách học viên xuất sắc."
           effects: { knowledge: 2, power: 2, renown: 1 }
           skills: { persuasion: 1 }
         - weight: 1
           bad: true
-          text: "Bạn học chăm mà vẫn bị chê lập trường chưa vững. Tấm bằng vẫn có, nhưng lời nhận xét theo bạn vào hồ sơ."
+          text: "Bạn học hành chăm chỉ mà vẫn bị chê là lập trường chưa vững. Tấm bằng thì vẫn có, nhưng lời nhận xét ấy cứ theo bạn vào hồ sơ."
           effects: { knowledge: 1, happiness: -1 }
     - id: network
       label: "Học cho xong, dồn sức làm quen người cùng lớp"
@@ -70,10 +73,11 @@
 
 - id: party_planning_list
   status: reviewed
-  title: "Diện quy hoạch"
-  text: "Ban tổ chức đang lập danh sách cán bộ quy hoạch cho nhiệm kỳ tới. Ai có tên thì có đường lên; ai không thì đợi thêm năm năm."
+  title: "Cửa lên"
+  text: "Ban tổ chức đang lập danh sách cán bộ quy hoạch cho nhiệm kỳ tới. Ai có tên thì rộng đường tiến thân; ai không thì đành đợi thêm năm năm nữa."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && !facts.party_planned && age >= 28 && age <= 55 && (office.rank >= 1 || occupation != "") && !in_prison'
   scene: [desk, ledger]
+  salience: passage
   weight: 20
   once: true
   choices:
@@ -81,19 +85,20 @@
       label: "Nương nhờ một người có thế ở cấp trên"
       outcomes:
         - weight: 3
-          text: "Một vị lãnh đạo nhận lời nói giúp. Tên bạn lọt vào danh sách; từ đó ai cũng xem bạn là người của ông."
+          text: "Một vị lãnh đạo nhận lời nói giúp. Tên bạn lọt vào danh sách; từ hôm đó, ai cũng ngầm hiểu bạn là người của ông."
           effects: { power: 3 }
           facts: { set: [party_planned] }
           figures: [{ role: patron, attachment: 45, loyalty: 60 }]
         - weight: 1
           bad: true
-          text: "Người bạn nương nhờ bị phe khác gạt ra. Tên bạn bị gạch khỏi danh sách cùng ông ấy."
+          text: "Người bạn nương nhờ bị phe khác gạt ra ngoài. Tên bạn cũng bị gạch khỏi danh sách ngay cùng với ông ấy."
           effects: { power: -2, happiness: -2 }
+          plan: { event: party_planning_list, in_years: 5 }
     - id: merit
       label: "Giữ mình ngoài phe cánh, trông vào thành tích"
       outcomes:
         - weight: 2
-          text: "Bạn không chạy chọt gì. Tên bạn vẫn có trong danh sách, xếp gần cuối, nhưng không ai nợ ai."
+          text: "Bạn chẳng chạy chọt gì. Tên bạn vẫn có trong danh sách, xếp gần cuối bảng, nhưng nhẹ nhõm vì không ai nợ ai."
           effects: { renown: 2 }
           facts: { set: [party_planned] }
           deeds: [honest_service]
@@ -101,13 +106,14 @@
             - { when: "renown >= 30", mult: 1.5, why: "thành tích của bạn ai cũng thấy" }
         - weight: 2
           bad: true
-          text: "Danh sách chốt lại mà không có tên bạn. Người ta bảo bạn còn trẻ, chờ khóa sau."
+          text: "Danh sách chốt lại mà vẫn không có tên bạn. Người ta bảo bạn hãy còn trẻ, cứ chờ khóa sau."
           effects: { happiness: -2 }
+          plan: { event: party_planning_list, in_years: 5 }
     - id: gift
       label: "Lo một phong bì cho người lập danh sách"
       outcomes:
         - weight: 1
-          text: "Phong bì được nhận không một lời. Tên bạn nằm ngay ngắn ở giữa danh sách."
+          text: "Phong bì được nhận vào không một lời. Tên bạn nằm ngay ngắn ở khoảng giữa danh sách."
           effects: { power: 2, heat: 4, money: -0.3 }
           facts: { set: [party_planned] }
           deeds: [bribery]
@@ -115,8 +121,8 @@
 - id: party_rectification
   status: reviewed
   sensitive: true
-  title: "Đợt chỉnh đốn"
-  text: "Trên phát động một đợt chỉnh đốn. Ai nấy đều phải viết bản tự phê bình; cuộc họp nào cũng có người bị điểm tên."
+  title: "Cơn gió chỉnh đốn"
+  text: "Trên phát động một đợt chỉnh đốn. Ai nấy đều phải viết bản tự phê bình; cuộc họp nào cũng có người bị gọi thẳng tên."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.rank >= 1 && !in_prison'
   scene: [desk, night]
   weight: 8
@@ -137,7 +143,7 @@
       label: "Đổ khuyết điểm cho cấp dưới"
       outcomes:
         - weight: 2
-          text: "Một cán bộ dưới quyền nhận thay phần lỗi. Bạn qua đợt này an toàn, nhưng trong cơ quan có người nhìn bạn khác đi."
+          text: "Một cán bộ dưới quyền đứng ra nhận thay phần lỗi. Bạn qua đợt này an toàn, nhưng trong cơ quan đã có người nhìn bạn bằng ánh mắt khác."
           effects: { power: 1, relations: -3 }
         - weight: 1
           bad: true
@@ -147,12 +153,12 @@
       label: "Tố cáo người của phe đối lập"
       outcomes:
         - weight: 2
-          text: "Người bạn tố cáo bị cách chức. Ghế trống ra, cả cơ quan đều hiểu ai đã ra tay."
+          text: "Người bạn tố cáo bị cách chức ngay sau đó. Chiếc ghế trống ra, cả cơ quan đều ngầm hiểu ai là người đã ra tay."
           effects: { power: 4, renown: -2, relations: -2, heat: 3 }
           deeds: [purge_rival]
         - weight: 1
           bad: true
-          text: "Phe kia phản đòn. Hồ sơ cũ của bạn bị lôi ra, bạn mất chức."
+          text: "Phe kia ra tay phản đòn. Hồ sơ cũ của bạn bị lôi hết ra, và bạn mất chức."
           effects: { power: -5, heat: 8, happiness: -4 }
           deeds: [purge_rival]
           office: { do: lose }
@@ -160,8 +166,8 @@
 - id: party_inspection
   status: reviewed
   sensitive: true
-  title: "Đoàn kiểm tra"
-  text: "Ủy ban kiểm tra cử đoàn về làm việc với đơn vị bạn. Họ yêu cầu xem sổ sách mấy năm gần đây, rồi gọi hỏi riêng từng người."
+  title: "Sổ sách trước mặt"
+  text: "Ủy ban kiểm tra cử đoàn về làm việc với đơn vị bạn. Họ yêu cầu xem lại sổ sách mấy năm gần đây, rồi gọi hỏi riêng từng người một."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.rank >= 2 && heat >= 15 && !in_prison'
   scene: [desk, ledger]
   weight: 4
@@ -170,7 +176,7 @@
       label: "Thành khẩn khai báo, nộp lại phần sai"
       outcomes:
         - weight: 2
-          text: "Bạn nộp lại khoản đã nhận và bị khiển trách. Mất chút uy tín, nhưng hồ sơ được khép lại."
+          text: "Bạn nộp lại khoản đã nhận và chịu án khiển trách. Mất đi chút uy tín, nhưng hồ sơ cuối cùng cũng được khép lại."
           effects: { heat: -10, power: -3, money: -0.5 }
         - weight: 1
           bad: true
@@ -182,7 +188,7 @@
       when: 'alive["patron"] > 0'
       outcomes:
         - weight: 2
-          text: "Một lời dặn từ trên xuống, đoàn kiểm tra kết luận đơn vị chỉ có thiếu sót nhỏ."
+          text: "Một lời dặn từ trên đưa xuống, đoàn kiểm tra kết luận đơn vị chỉ có vài thiếu sót nhỏ."
           effects: { heat: -6, power: 1 }
           odds:
             - { when: "office.rank >= 4", mult: 1.3, why: "người đỡ đầu của bạn còn ngồi cao" }
@@ -195,7 +201,7 @@
       label: "Làm lại sổ sách cho khớp"
       outcomes:
         - weight: 1
-          text: "Sổ sách khớp từng con số. Đoàn kiểm tra ra về, nhưng một bản sao sổ cũ vẫn nằm đâu đó."
+          text: "Sổ sách khớp nhau từng con số. Đoàn kiểm tra ra về, nhưng một bản sao sổ cũ vẫn còn nằm đâu đó."
           effects: { heat: 5 }
           deeds: [fraud]
         - weight: 1
@@ -207,8 +213,8 @@
 
 - id: party_congress
   status: reviewed
-  title: "Đại hội"
-  text: "Đại hội nhiệm kỳ sắp họp. Danh sách đề cử vào ban chấp hành đã có tên bạn, nhưng phiếu bầu thì không ai hứa trước được."
+  title: "Ngày bỏ phiếu"
+  text: "Đại hội nhiệm kỳ sắp khai mạc. Danh sách đề cử vào ban chấp hành đã có tên bạn, nhưng từng lá phiếu thì không ai dám hứa trước."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.rank >= 3 && !in_prison'
   scene: [city, day]
   weight: 8
@@ -231,5 +237,5 @@
       label: "Xin rút khỏi danh sách, nhường người khác"
       outcomes:
         - weight: 1
-          text: "Bạn rút tên. Người được nhường suất nợ bạn một ân tình, còn bạn có thêm thời gian lo việc ở đơn vị."
+          text: "Bạn rút tên khỏi danh sách. Người được nhường suất nợ bạn một ân tình, còn bạn có thêm thời gian lo liệu việc ở đơn vị."
           effects: { relations: 3, renown: 1 }

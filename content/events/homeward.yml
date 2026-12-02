@@ -8,8 +8,8 @@
 
 - id: homeward_after_visit
   status: reviewed
-  title: "Sau chuyến về quê"
-  text: "Chuyến về quê năm trước vẫn còn đọng lại: căn nhà cũ, mấy gương mặt đã già đi, những câu chuyện kể mãi không hết."
+  title: "Dư âm chuyến về quê"
+  text: "Dư âm chuyến về quê năm trước vẫn còn đọng lại mãi: căn nhà cũ, mấy gương mặt đã già đi, và những câu chuyện kể mãi chẳng hết."
   when: "false"
   still: 'abroad'
   scene: [village, day]
@@ -33,13 +33,13 @@
       label: "Quay lại nhịp sống nơi đây"
       outcomes:
         - weight: 1
-          text: "Bạn xếp mấy món quà quê lên kệ rồi lại tất bật với công việc. Nỗi nhớ lắng xuống, lòng cũng nhẹ đi."
+          text: "Bạn xếp mấy món quà quê lên kệ rồi lại tất bật với công việc. Nỗi nhớ lắng xuống, lòng cũng nhẹ nhõm hẳn."
           effects: { happiness: 1 }
 
 - id: homeward_festival
   status: reviewed
-  title: "Ngày lễ ở quê"
-  text: "Ở quê đang vào dịp lễ lớn nhất năm, nhà nào cũng sum họp. Nơi đất khách, ngày ấy trôi qua lặng lẽ chẳng khác gì ngày thường."
+  title: "Mùa lễ xa quê"
+  text: "Ở quê đang vào dịp lễ lớn nhất năm, nhà nào cũng quây quần sum họp. Nơi đất khách, ngày ấy lại trôi qua lặng lẽ chẳng khác gì ngày thường."
   when: 'abroad && !home_near && homesick >= 35 && age >= 16 && !in_prison && !in_service'
   scene: [night, hearth]
   weight: 3
@@ -69,13 +69,13 @@
       when: 'occupation != ""'
       outcomes:
         - weight: 1
-          text: "Bạn nhận thêm ca làm cho khỏi nghĩ. Đến tối về phòng, nỗi nhớ vẫn nằm chờ ở đó."
+          text: "Bạn nhận thêm ca làm cho khuây khỏa. Đến tối về phòng, nỗi nhớ vẫn nằm chờ sẵn ở đó."
           effects: { money: 0.02, happiness: -1 }
 
 - id: homeward_mother_ill
   status: reviewed
-  title: "Tin mẹ ốm nặng"
-  text: "Thư nhà báo tin mẹ bệnh nặng, thầy thuốc đã dặn cả nhà chuẩn bị tinh thần. Đường về xa ngái."
+  title: "Tin mẹ trở nặng"
+  text: "Thư nhà báo tin mẹ bệnh nặng, thầy thuốc đã dặn cả nhà chuẩn bị tinh thần. Đường về quê vẫn còn xa ngái."
   when: 'abroad && !home_near && age >= 18 && kin.ill.mother > 0 && kin.estranged.mother == 0 && !in_prison && !in_service'
   scene: [envelope, night]
   weight: 40
@@ -108,7 +108,7 @@
 
 - id: homeward_father_ill
   status: reviewed
-  title: "Tin cha ốm nặng"
+  title: "Tin cha trở nặng"
   text: "Thư nhà báo tin cha bệnh nặng, đi lại đã khó nhọc. Đường về vẫn còn xa ngái."
   when: 'abroad && !home_near && age >= 18 && kin.ill.father > 0 && kin.estranged.father == 0 && !in_prison && !in_service'
   scene: [envelope, night]
@@ -142,7 +142,7 @@
 
 - id: homeward_door_opens
   status: reviewed
-  title: "Đường về đã mở"
+  title: "Đường về rộng mở"
   text: "Đằng đẵng bao năm chẳng thể hồi hương, nay nghe tin đường về đã mở. Mấy người đi trước vừa về thăm quê quay lại, kể chuyện rôm rả."
   when: 'abroad && home_closed == "" && home_visit >= 12 && age >= 25 && !in_prison && !in_service && (facts.exile || home_near && origin startsWith "vietnam" && year >= 1976 && year <= 1985 && year - years_here <= 1955)'
   scene: [envelope, day]
@@ -158,7 +158,7 @@
           effects: { money: -0.15, happiness: 6, relations: 3 }
           visit_home: true
         - weight: 2
-          text: "Căn nhà cũ đã có người khác ở, mấy người quen đã khuất. Bạn ra nghĩa trang thăm mộ người thân rồi lặng lẽ quay về."
+          text: "Căn nhà cũ nay đã có người khác ở, mấy người quen cũ cũng đã khuất. Bạn ra nghĩa trang thắp hương cho người thân rồi lặng lẽ quay về."
           effects: { money: -0.15, happiness: 2, relations: 1 }
           visit_home: true
     - id: not_yet
@@ -192,7 +192,7 @@
       when: 'home_closed == ""'
       outcomes:
         - weight: 1
-          text: "Bạn gửi lại những gì không mang theo được rồi lên đường về quê. Họ hàng còn lại ra đón, có người phải hỏi tên mới nhận ra nhau."
+          text: "Bạn gửi lại những gì không mang theo được rồi lên đường hồi hương. Họ hàng còn lại ra đón, có người phải hỏi tên mới nhận ra nhau."
           effects: { money: -0.2, happiness: 4, relations: 2 }
           move_to: origin
           facts: { set: [returned], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents, exile] }
@@ -214,7 +214,7 @@
 
 - id: homeward_return_first_year
   status: reviewed
-  title: "Năm đầu trở về"
+  title: "Năm đầu hồi hương"
   text: "Về lại quê sau bao năm, bạn thấy mình vừa là người nhà vừa là khách: đường sá đổi khác, người quen thưa dần, còn bà con nhìn bạn như người từ nơi xa về."
   when: "false"
   still: '!abroad && facts.returned'
@@ -226,7 +226,7 @@
       when: 'age < 60 && !retired'
       outcomes:
         - weight: 1
-          text: "Bạn đi hỏi việc khắp nơi. Kinh nghiệm ở nơi xa có người quý, có người chẳng tin."
+          text: "Bạn đi hỏi việc khắp nơi. Kinh nghiệm tích cóp ở nơi xa có người quý, nhưng cũng có người chẳng tin."
           effects: { happiness: 1 }
           employment: search
     - id: slow_down
@@ -245,8 +245,8 @@
 
 - id: homeward_closed_longing
   status: reviewed
-  title: "Đường về đã khép"
-  text: "Bạn biết rõ quê nhà ở đâu, chỉ là không thể về. Thỉnh thoảng có tin qua người quen, lúc vui lúc buồn, lúc nào cũng đến chậm."
+  title: "Nẻo về khép kín"
+  text: "Bạn biết rõ quê nhà ở đâu, chỉ là chẳng thể nào về được. Thỉnh thoảng có tin tức qua người quen, lúc vui lúc buồn, lúc nào cũng đến chậm."
   when: 'abroad && home_closed != "" && homesick >= 50 && age >= 16 && !in_prison && !in_service'
   scene: [night, envelope]
   weight: 4
@@ -279,7 +279,7 @@
 # parents come (parent_care: together, so they share the roof), the file is refused, or they choose to stay home.
 - id: homeward_sponsor_wait
   status: reviewed
-  title: "Hồ sơ bảo lãnh"
+  title: "Chờ ngày đoàn tụ"
   text: "Hồ sơ bảo lãnh cha mẹ nộp đã lâu. Thư hồi âm từ sở di trú lần nào cũng chỉ một câu quen thuộc: hồ sơ đang được xem xét."
   when: "false"
   still: 'abroad && alive.mother + alive.father > 0 && facts.parent_care != "together"'
@@ -317,7 +317,7 @@
 
 - id: homeward_parents_here
   status: reviewed
-  title: "Người già nơi đất khách"
+  title: "Bóng già nơi đất khách"
   text: "Từ ngày sang ở cùng bạn, người già trong nhà buồn hẳn đi. Ban ngày mọi người đi làm đi học hết, căn nhà chỉ còn bóng dáng lặng lẽ ngồi nhìn ra con phố lạ."
   when: 'abroad && !home_near && facts.parent_care == "together" && home.parents > 0 && alive.mother + alive.father > 0 && !in_prison && !in_service'
   scene: [hearth, day]

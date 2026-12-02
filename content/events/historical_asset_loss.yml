@@ -5,7 +5,7 @@
   brief: vietnam_north/1945-1975
   scene: [village, ledger]
   title: "Mảnh ruộng đổi chủ"
-  text: "Đội cải cách mang sổ ra đình. Mảnh ruộng đứng tên bạn nằm trong diện chia lại."
+  text: "Đội cải cách mang sổ ra đình làng. Mảnh ruộng đứng tên bạn nằm trong diện chia lại."
   when: 'year == 1955 && polity == "drv" && assets["rice_field"]'
   weight: 22
   once: true
@@ -14,14 +14,14 @@
       label: "Giao ruộng theo biên bản"
       outcomes:
         - weight: 1
-          text: "Biên bản đóng dấu đỏ. Vụ tới, nhà khác xuống cấy trên mảnh ruộng ấy."
+          text: "Biên bản đóng dấu đỏ chót. Vụ tới, nhà khác đã xuống cấy trên mảnh ruộng ấy."
           asset_loss: [rice_field]
     - id: petition
-      label: "Nộp đơn xin xem lại sổ ruộng"
+      label: "Nộp đơn xin xét lại sổ ruộng"
       outcomes:
         - weight: 2
           bad: true
-          text: "Đơn đã nộp, nhưng tên người nhận ruộng vẫn giữ nguyên."
+          text: "Đơn đã nộp lên, nhưng tên người nhận ruộng vẫn giữ nguyên."
           asset_loss: [rice_field]
         - weight: 1
           text: "Người ghi sổ tìm được văn tự ruộng cũ. Tên bạn vẫn còn trên sổ."
@@ -30,40 +30,40 @@
   status: reviewed
   brief: vietnam_north/1945-1975
   scene: [village, ledger]
-  title: "Nhập ruộng vào hợp tác xã"
-  text: "Đợt tập thể hóa về đến làng. Người ghi sổ đi dọc bờ ruộng, đánh dấu những thửa sẽ đưa vào hợp tác xã."
+  title: "Vào hợp tác xã"
+  text: "Đợt tập thể hóa về đến làng. Người ghi sổ đi dọc bờ ruộng, đánh dấu từng thửa đưa vào hợp tác xã."
   when: 'year >= 1958 && year <= 1960 && polity == "drv" && assets["rice_field"]'
   weight: 12
   once: true
   outcomes:
     - weight: 1
-      text: "Mảnh ruộng nhập vào đồng chung. Từ vụ tới, hợp tác xã phân công người cấy và ghi công theo buổi."
+      text: "Mảnh ruộng nhập vào đồng chung. Từ vụ tới, hợp tác xã chia người xuống cấy và chấm công theo buổi."
       asset_loss: [rice_field]
 
 - id: soviet_nationalisation_business_loss
   status: reviewed
   brief: russia/1900-1945
   scene: [ledger]
-  title: "Nhà nước tiếp quản xưởng"
+  title: "Xưởng về tay nhà nước"
   when: 'year >= 1918 && year <= 1920 && (businesses["textile_mill"] || businesses["brick_kiln"])'
   weight: 12
   once: true
   outcomes:
     - weight: 1
-      text: "Đoàn tiếp quản niêm phong sổ sách. Từ mai, xưởng chạy theo lệnh ban quản lý mới."
+      text: "Đoàn tiếp quản niêm phong toàn bộ sổ sách. Từ mai, xưởng chạy theo lệnh của ban quản lý mới."
       business_loss: [textile_mill, brick_kiln]
 
 - id: southern_socialist_transformation_loss
   status: reviewed
   brief: vietnam_south/1975-2000
   scene: [ledger]
-  title: "Kiểm kê hàng trong kho"
+  title: "Kiểm kê kho hàng"
   when: 'year >= 1975 && year <= 1978 && (assets["shop"] || businesses["rice_mill"] || businesses["textile_mill"])'
   weight: 12
   once: true
   outcomes:
     - weight: 1
-      text: "Đoàn kiểm kê ghi từng cỗ máy, kiện hàng, rồi giao cơ sở cho đơn vị quốc doanh quản lý."
+      text: "Đoàn kiểm kê ghi sổ từng cỗ máy, từng kiện hàng, rồi giao cả cơ sở cho đơn vị quốc doanh."
       asset_loss: [shop]
       business_loss: [rice_mill, textile_mill]
 
@@ -77,20 +77,20 @@
   once: true
   outcomes:
     - weight: 1
-      text: "Giá rớt qua từng phiên. Công ty phát hành phá sản, xấp cổ phiếu trong tay bạn hóa giấy lộn."
+      text: "Giá rớt thảm qua từng phiên. Công ty phát hành phá sản, xấp cổ phiếu trong tay bạn hóa thành giấy lộn."
       asset_loss: [shares]
 
 - id: asian_crisis_1997_business_loss
   status: reviewed
   brief: vietnam_south/1975-2000
   scene: [ledger]
-  title: "Đơn hàng cuối bị hủy"
+  title: "Đơn hàng cuối"
   when: 'year >= 1997 && year <= 1999 && (businesses["textile_mill"] || businesses["trucking"])'
   weight: 12
   once: true
   outcomes:
     - weight: 1
-      text: "Khách báo ngừng đặt hàng. Bạn bán nốt máy móc trả nợ đến hạn rồi đóng cửa."
+      text: "Khách báo ngừng đặt hàng. Bạn đành bán nốt máy móc trả nợ đến hạn rồi đóng cửa xưởng."
       business_loss: [textile_mill, trucking]
 
 - id: financial_crisis_2008_asset_loss
@@ -103,5 +103,5 @@
   once: true
   outcomes:
     - weight: 1
-      text: "Lúc túng thiếu, bạn đem nhà đi thế chấp. Khủng hoảng ập đến, nợ không trả nổi, ngân hàng đến thu nhà."
+      text: "Lúc túng thiếu, bạn đem căn nhà đi thế chấp. Khủng hoảng ập đến, nợ chẳng trả nổi, ngân hàng đến thu nhà."
       asset_loss: [house]

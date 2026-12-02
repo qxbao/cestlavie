@@ -2,11 +2,11 @@
 # Fictional lives around changes documented in the Norway period brief.
 
 - id: hist_norway_1850_school_walk
-  status: checked
+  status: reviewed
   brief: norway/1850-1900
   scene: [village, winter]
-  title: "Con dốc tới trường"
-  text: "Nhà trường báo sẽ có lớp cho trẻ đến năm mười bốn tuổi. Hôm tuyết phủ kín con dốc, bạn đi tới lớp lâu gấp đôi hôm đường khô."
+  title: "Đường tuyết tới lớp"
+  text: "Nhà trường báo từ nay mở lớp cho trẻ đến tận năm mười bốn tuổi. Hôm tuyết phủ trắng con dốc, bạn cuốc bộ tới lớp mất gấp đôi ngày thường."
   when: "year >= 1889 && year <= 1900 && age >= 8 && age <= 13 && in_school && residence == \"rural\""
   weight: 4
   once: true
@@ -15,21 +15,21 @@
       label: "Hẹn bạn cùng đi"
       outcomes:
         - weight: 1
-          text: "Hai đứa đợi nhau ở chỗ rẽ. Hôm có gió mạnh, người đi trước quay lại dắt người đi sau."
+          text: "Hai đứa hẹn nhau ở ngã rẽ. Gặp hôm gió buốt, đứa đi trước quay lại dắt đứa đi sau."
           effects: { relations: 2 }
     - id: boots
-      label: "Hỏi người nhà mượn ủng"
+      label: "Mượn ủng của người nhà"
       outcomes:
         - weight: 1
           text: "Bạn tìm được đôi ủng hơi rộng, nhét thêm giẻ vào mũi rồi đi thử một vòng sân."
           effects: { health: 1 }
 
 - id: hist_norway_1850_archived_book
-  status: checked
+  status: reviewed
   brief: norway/1850-1900
   scene: [desk, day]
-  title: "Một cuốn sách dùng chung"
-  text: "Trường mới nhận một ít sách. Cuốn bạn cầm có cả bài đọc về địa lý, bên lề vẫn còn vài chữ bút chì của người học trước."
+  title: "Cuốn sách chuyền tay"
+  text: "Trường mới nhận về một ít sách. Cuốn bạn cầm trên tay có cả bài đọc về địa lý, bên lề vẫn còn hằn vài dòng bút chì của người học trước."
   when: "year >= 1889 && year <= 1900 && age >= 8 && age <= 13 && in_school"
   weight: 3
   once: true
@@ -39,11 +39,11 @@
       effects: { knowledge: 2 }
 
 - id: hist_norway_1850_daughter_exam
-  status: checked
+  status: reviewed
   brief: norway/1850-1900
   scene: [desk, day]
-  title: "Giấy ghi danh dự thi"
-  text: "Ở Na Uy, phụ nữ đã được dự kỳ thi để vào đại học. Bạn xin tờ ghi danh, nhìn xuống cuối trang mới thấy phải tự tìm nơi học những môn trường cũ chưa dạy."
+  title: "Cánh cửa đại học"
+  text: "Ở Na Uy, phụ nữ đã được dự kỳ thi vào đại học. Bạn xin tờ đơn ghi danh, đọc tới cuối trang mới hay mình phải tự xoay xở học thêm mấy môn trường cũ chưa từng dạy."
   when: "year >= 1882 && year <= 1900 && age >= 17 && age <= 24 && sex == \"female\" && knowledge >= 35"
   weight: 4
   once: true
@@ -55,18 +55,18 @@
           text: "Một người quen mang cho bạn sách cũ. Hai người chia nhau học rồi giảng lại phần vừa đọc."
           effects: { knowledge: 2, relations: 1 }
     - id: delay
-      label: "Để dành một năm chuẩn bị"
+      label: "Lùi lại một năm ôn thi"
       outcomes:
         - weight: 1
           text: "Bạn gấp tờ ghi danh lại. Lần tới, ít nhất bạn đã biết mình còn thiếu môn nào."
           effects: { happiness: -1, knowledge: 1 }
 
 - id: hist_norway_1850_coin_shop_board
-  status: checked
+  status: reviewed
   brief: norway/1850-1900
   scene: [market, day]
-  title: "Giá viết bằng krone"
-  text: "Ở cửa hiệu, giá cũ tính bằng đồng speciedaler còn in trên tờ giấy. Chủ hiệu viết giá bằng krone ngay bên dưới để khách quen khỏi nhầm."
+  title: "Bảng giá hai thời"
+  text: "Trong tiệm, bảng giá cũ tính bằng đồng speciedaler vẫn còn treo nguyên đó. Chủ tiệm viết thêm giá bằng krone ngay bên dưới để khách quen khỏi nhầm lẫn."
   when: "year >= 1875 && year <= 1878 && age >= 9 && age <= 16"
   weight: 3
   once: true
@@ -76,11 +76,11 @@
       effects: { knowledge: 2 }
 
 - id: hist_norway_1850_coin_house_book
-  status: checked
+  status: reviewed
   brief: norway/1850-1900
   scene: [desk, day]
-  title: "Hai cột trong sổ nhà"
-  text: "Trong cuốn sổ của nhà, các khoản từ năm trước vẫn viết bằng đồng speciedaler. Bìa sau ghi vội rằng một đồng cũ đổi được bốn krone."
+  title: "Hai cột sổ nhà"
+  text: "Trong cuốn sổ nhà, các khoản từ năm trước vẫn ghi bằng đồng speciedaler. Bìa sau chỉ chú thích vội một dòng: một đồng cũ đổi bốn krone."
   when: "year >= 1875 && year <= 1879 && age >= 22"
   weight: 4
   once: true
@@ -99,11 +99,11 @@
           effects: { relations: 1 }
 
 - id: hist_norway_1850_currency_border
-  status: checked
+  status: reviewed
   brief: norway/1850-1900
   scene: [market, day]
-  title: "Đồng tiền bên kia biên giới"
-  text: "Một người đi buôn đặt lên quầy đồng krona Thụy Điển. Người bán nhận ra ngay mệnh giá, dù dòng chữ quanh hình nhà vua khác dòng chữ trên đồng tiền Na Uy."
+  title: "Đồng bạc láng giềng"
+  text: "Một người đi buôn đặt lên quầy đồng krona Thụy Điển. Người bán nhận ra ngay mệnh giá, dù dòng chữ quanh hình nhà vua khác hẳn đồng tiền Na Uy."
   when: "year >= 1876 && year <= 1900 && age >= 18 && residence == \"urban\""
   weight: 3
   once: true
@@ -113,11 +113,11 @@
       effects: { knowledge: 1 }
 
 - id: hist_norway_1850_read_both
-  status: checked
+  status: reviewed
   brief: norway/1850-1900
   scene: [desk, day]
-  title: "Hai cách viết một câu"
-  text: "Trường cho học sinh đọc cả hai lối viết tiếng Na Uy. Đến đoạn đối thoại, bạn thấy vài từ trong sách nghe giống hệt giọng các cụ trong làng."
+  title: "Hai giọng một trang"
+  text: "Trường cho học sinh đọc cả hai lối viết tiếng Na Uy. Đến đoạn đối thoại, bạn chợt thấy vài từ trong sách nghe giống hệt giọng các cụ trong làng."
   when: "year >= 1892 && year <= 1900 && age >= 9 && age <= 13 && in_school"
   weight: 3
   once: true
@@ -127,11 +127,11 @@
       effects: { knowledge: 1, relations: 1 }
 
 - id: hist_norway_1850_compare_school
-  status: checked
+  status: reviewed
   brief: norway/1850-1900
   scene: [desk, day]
-  title: "Họp chọn sách cho trường"
-  text: "Hội đồng trường có quyền chọn lối viết dùng trong giờ học. Đến buổi họp, hai cuốn sách mẫu được chuyền quanh để người lớn đọc thử."
+  title: "Buổi họp chọn chữ"
+  text: "Hội đồng trường có quyền chọn lối viết dùng trong giờ học. Đến buổi họp, hai cuốn sách mẫu được chuyền quanh cho người lớn đọc thử."
   when: "year >= 1892 && year <= 1900 && age >= 25 && home.children_here > 0 && kin.eldest >= 7 && kin.eldest <= 14"
   weight: 4
   once: true
@@ -146,5 +146,5 @@
       label: "Hỏi trẻ sẽ học lối viết còn lại ra sao"
       outcomes:
         - weight: 1
-          text: "Hội đồng giải thích rằng học sinh vẫn sẽ tập đọc cả hai. Bạn ghi lại tên sách để tìm mượn."
+          text: "Hội đồng giải thích học sinh vẫn sẽ tập đọc cả hai. Bạn ghi lại tên sách để tìm mượn."
           effects: { knowledge: 2 }

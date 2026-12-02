@@ -99,27 +99,39 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
           <h1 tabIndex={-1} aria-label={landingText.title} className="hero-title">{heroTitle}</h1>
           <p className="hero-premise">{landingText.premise}</p>
           <div className="hero-actions">
-            <button type="submit" className="btn btn-primary hero-start" disabled={busy || full}
-              aria-describedby={full ? "landing-full" : undefined}>
-              <span className="hero-start-label">{busy ? landingText.starting : landingText.start}</span>
-            </button>
-            <div className="hero-secondary">
-              {latest && (
-                <button type="button" className="btn btn-outline hero-more" disabled={busy} onClick={() => onResume(latest.lifeId)}>
-                  <Icon name="resume" /><span className="hero-more-label">{landingText.continueLatest(latestName!)}</span>
-                </button>
-              )}
-              {lot.data && (
-                <button type="button" className="btn btn-outline hero-more" disabled={busy || full}
-                  title={landingText.lot.hint} onClick={() => onStart(name.trim(), { dailyLot: true })}>
-                  <Icon name="lot" /><span className="hero-more-label">{landingText.lot.button(lot.data.birthYear, lot.data.territoryName)}</span>
-                </button>
-              )}
-              <button type="button" className="btn btn-outline hero-more" aria-haspopup="dialog" aria-expanded={optionsOpen}
-                aria-controls="landing-options" onClick={() => setOptionsOpen(true)}>
-                <Icon name="options" />{landingText.options.title}
+            <div className="hero-main">
+              <button type="submit" className="btn btn-primary hero-start" disabled={busy || full}
+                aria-describedby={full ? "landing-full" : undefined}>
+                <span className="hero-start-label">{busy ? landingText.starting : landingText.start}</span>
+              </button>
+              <button type="button" className="hero-options" aria-haspopup="dialog" aria-expanded={optionsOpen}
+                aria-controls="landing-options" title={landingText.options.title} onClick={() => setOptionsOpen(true)}>
+                <Icon name="options" /><span className="hero-options-label">{landingText.options.title}</span>
               </button>
             </div>
+            {(latest || lot.data) && (
+              <div className="hero-cards">
+                {latest && (
+                  <button type="button" className="hero-card" disabled={busy} onClick={() => onResume(latest.lifeId)}>
+                    <Icon name="resume" className="hero-card-icon" />
+                    <span className="hero-card-text">
+                      <span className="hero-card-kicker">{landingText.continueLatest}</span>
+                      <span className="hero-card-detail">{latestName}</span>
+                    </span>
+                  </button>
+                )}
+                {lot.data && (
+                  <button type="button" className="hero-card" disabled={busy || full}
+                    title={landingText.lot.hint} onClick={() => onStart(name.trim(), { dailyLot: true })}>
+                    <Icon name="lot" className="hero-card-icon" />
+                    <span className="hero-card-text">
+                      <span className="hero-card-kicker">{landingText.lot.button}</span>
+                      <span className="hero-card-detail">{landingText.lot.birth(lot.data.birthYear, lot.data.territoryName)}</span>
+                    </span>
+                  </button>
+                )}
+              </div>
+            )}
             <WelcomeNote />
             {full && (
               <p id="landing-full" className="hero-full">

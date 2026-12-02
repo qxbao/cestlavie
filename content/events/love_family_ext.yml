@@ -8,7 +8,7 @@
 
 - id: love_try_year2
   status: reviewed
-  title: "Năm thứ hai chờ tin"
+  title: "Tháng ngày ngóng đợi"
   text: "Gần hai năm hai người mong con. Hết mỗi tháng, cả hai lại lặng lẽ nhìn nhau một thoáng rồi vội nói sang chuyện khác."
   when: "alive.spouse > 0 && alive.child == 0 && !facts.childfree && age <= 46"
   scene: [hearth]
@@ -51,7 +51,7 @@
 
 - id: love_fertility_options
   status: reviewed
-  title: "Con đường khác"
+  title: "Ngã rẽ khác"
   text: "Hơn hai năm trôi qua mà nhà vẫn vắng tiếng trẻ thơ. Hai người ngồi lại tính xem còn cách nào khác, dù cách nào cũng có cái giá riêng."
   when: "alive.spouse > 0 && alive.child == 0 && !facts.childfree && age <= 48"
   scene: [hearth]
@@ -136,7 +136,7 @@
           facts: { set_values: { childcare: part_time } }
     - id: grandparents
       label: "Nhờ ông bà trông giúp"
-      when: "home.parents > 0 || kin.close.parent > 0"
+      when: "home.parents > 0 || (kin.close.parent > 0 && !abroad)"
       outcomes:
         - weight: 3
           text: "Ông bà nhận trông cháu, sáng nào cũng đứng tựa cửa ngóng sẵn. Đỡ được khối tiền nong, chỉ có chuyện chăm cháu là mỗi thế hệ một ý."
@@ -175,7 +175,7 @@
 
 - id: love_trouble_money
   status: reviewed
-  title: "Cãi vã vì chuyện tiền nong"
+  title: "Chuyện tiền nong"
   text: "Sổ chi tiêu lệch nhau từng khoản, mỗi người nhớ một phách. Câu chuyện không còn là vài đồng bạc lẻ nữa, mà thành chuyện ai tin ai."
   when: "alive.spouse > 0 && bond < 55 && age >= 20 && age <= 65 && facts.marriage_trouble == \"\" && !facts.affair"
   scene: [hearth]
@@ -213,7 +213,7 @@
 
 - id: love_trouble_in_laws
   status: reviewed
-  title: "Giữa hai bên gia đình"
+  title: "Hai bên gia đình"
   text: "Hễ tới lễ tết, hai bên nội ngoại lại mỗi nhà một ý chuyện đi đâu, ăn ở đâu, biếu xén thế nào. Người bạn đời bắt đầu lầm lì mỗi lần đụng tới chuyện ấy."
   when: "alive.spouse > 0 && bond < 55 && age >= 20 && age <= 60 && facts.marriage_trouble == \"\" && !facts.affair"
   scene: [hearth]
@@ -322,7 +322,7 @@
 
 - id: love_trouble_work
   status: reviewed
-  title: "Việc làm chiếm hết thời gian"
+  title: "Bữa cơm vắng mặt"
   text: "Một người về nhà ngày càng trễ, công việc vẫn réo cả vào giờ cơm tối. Người kia bắt đầu chạnh lòng tự hỏi mình đứng ở đâu trong cuộc sống ấy."
   when: "alive.spouse > 0 && bond < 55 && age >= 22 && age <= 60 && occupation != \"\" && facts.marriage_trouble == \"\" && !facts.affair"
   scene: [hearth]
@@ -503,7 +503,7 @@
 
 - id: love_affair_cost
   status: reviewed
-  title: "Cái giá của sự giấu giếm"
+  title: "Nửa lời nói dối"
   text: "Những lời nói dối nhỏ bắt đầu dồn lại: một cuộc hẹn nói thành tăng ca, một khoản chi giấu đi, một cái tên phải đổi cho khỏi lộ. Giấu giếm một chuyện còn tốn sức hơn bạn nghĩ."
   when: "alive.spouse > 0 && facts.affair"
   scene: [hearth]
@@ -639,7 +639,7 @@
 
 - id: love_children_return
   status: reviewed
-  title: "Con muốn về ở cùng bạn"
+  title: "Tiếng gọi của con"
   text: "Một lần các con sang thăm, đứa lớn nói nhỏ rằng muốn ở với bạn nhiều hơn. Không phải chuyện giận ai, chỉ là các con đã đủ lớn để nghĩ về nơi mình thuộc về."
   when: "alive.child > 0 && facts.children_live_with == \"ex\" && age >= 30 && age <= 70"
   scene: [hearth]
@@ -677,7 +677,7 @@
 
 - id: love_child_support
   status: reviewed
-  title: "Tiền nuôi con"
+  title: "Khoản tiền nuôi con"
   text: "Sau ly hôn, việc nuôi con vẫn còn đó. Người cũ nhắc đến khoản cấp dưỡng cho các con, mỗi đứa một phần, và bạn phải nói mình sẽ lo thế nào."
   when: "alive.child > 0 && facts.divorced && (facts.children_live_with == \"ex\" || facts.children_live_with == \"shared\")"
   scene: [desk]
@@ -739,7 +739,7 @@
 
 - id: love_child_support_asks
   status: reviewed
-  title: "Người cũ có lo cho con không?"
+  title: "Phần của người cũ?"
   text: "Các con ở với bạn, nhưng chi phí ăn học là của chung. Đã đến lúc bạn nghĩ xem có nên nói chuyện tiền nuôi con với người cũ."
   when: "alive.child > 0 && facts.divorced && facts.children_live_with == \"me\""
   scene: [desk]

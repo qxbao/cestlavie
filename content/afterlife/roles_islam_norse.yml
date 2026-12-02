@@ -49,19 +49,19 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day]
-            title: Người lạ trước cổng
-            text: Một người xa lạ đứng trước cổng khu vườn, ngập ngừng, tay vẫn còn nắm chặt một chiếc khăn cũ. Người ấy hỏi bạn liệu mình có được vào không.
+            title: Khách lạ trước cổng
+            text: Một người xa lạ đứng trước cổng khu vườn, ngập ngừng, tay vẫn còn nắm chặt một chiếc khăn cũ. Người ấy hỏi bạn liệu mình có được phép bước vào không.
             choices:
-              - { id: "welcome", label: "Mời người ấy vào và chỉ chỗ nghỉ", text: "Người ấy bước vào, nhìn quanh như không tin vào mắt mình, rồi cúi đầu tạ ơn.", effects: { iman: 1 }, next: "tale" }
-              - { id: "ask", label: "Hỏi tên và quê của người ấy", text: "Người ấy nói tên mình rất khẽ, như thể đã lâu không ai hỏi. Bạn ghi nhớ cái tên ấy.", effects: { iman: 1, spirit: 1 }, next: "tale" }
+              - { id: "welcome", label: "Mời vào và chỉ chỗ nghỉ", text: "Người ấy bước vào, nhìn quanh như không tin vào mắt mình, rồi cúi đầu tạ ơn.", effects: { iman: 1 }, next: "tale" }
+              - { id: "ask", label: "Hỏi tên và quê của người ấy", text: "Người ấy nói tên mình rất khẽ, như thể đã lâu chẳng có ai hỏi tới. Bạn ghi nhớ cái tên ấy.", effects: { iman: 1, spirit: 1 }, next: "tale" }
           - id: tale
             status: reviewed
             scene: [day]
-            title: Câu chuyện bên suối
-            text: Người khách ngồi bên suối và kể cho bạn nghe về cuộc đời họ, những điều nhỏ nhặt và những điều không dễ nói. Dòng nước chảy bên cạnh, nghe mà không phán xét.
+            title: Chuyện bên dòng suối
+            text: Người khách ngồi bên suối và kể cho bạn nghe về cuộc đời họ, những điều nhỏ nhặt lẫn những điều không dễ nói ra. Dòng nước chảy bên cạnh, lặng lẽ nghe mà không phán xét.
             choices:
-              - { id: "listen", label: "Lắng nghe tới hết", text: "Khi người ấy nói xong, cả hai ngồi im một lúc lâu. Điều đó cũng là một cách trả lời.", effects: { iman: 2 } }
-              - { id: "share", label: "Kể lại chuyện của chính mình", text: "Người ấy mỉm cười nghe bạn kể. Hai người cười vì những điều chẳng còn quan trọng nữa.", effects: { iman: 1, spirit: 1 } }
+              - { id: "listen", label: "Lắng nghe tới hết", text: "Khi người ấy nói xong, cả hai ngồi im một lúc lâu. Sự im lặng ấy cũng là một cách trả lời.", effects: { iman: 2 } }
+              - { id: "share", label: "Kể lại chuyện của chính mình", text: "Người ấy mỉm cười nghe bạn kể. Hai người cười vì những chuyện chẳng còn quan trọng nữa.", effects: { iman: 1, spirit: 1 } }
       - id: gate_keeping
         name: Người đứng bên cổng
         ranks: [host]
@@ -70,11 +70,11 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day, fog]
-            title: Đám đông mới đến
-            text: Hôm nay rất đông linh hồn kéo tới cùng lúc, chẳng ai biết mình sẽ về đâu. Bạn đứng giữa cổng, cố nói đủ rõ để ai cũng nghe.
+            title: Đám đông trước cổng
+            text: Hôm nay rất đông linh hồn kéo tới cùng lúc, chẳng ai biết mình sẽ về đâu. Bạn đứng giữa cổng, cố nói đủ rõ để ai cũng nghe thấy.
             choices:
-              - { id: "gather", label: "Mời mọi người ngồi xuống và nói từ tốn", text: "Đám đông dần yên. Bạn nói từng câu một, và những người đứng sau cũng nghe được.", effects: { iman: 1, spirit: -1 }, next: "prayer" }
-              - { id: "single", label: "Đón từng người một, không vội", text: "Đám đông sốt ruột, nhưng bạn không đổi cách làm. Đến cuối ngày, ai cũng được đón.", effects: { iman: 2 }, next: "prayer" }
+              - { id: "gather", label: "Mời mọi người ngồi xuống, nói từ tốn", text: "Đám đông dần yên ắng lại. Bạn nói từng câu một, và những người đứng tận phía sau cũng nghe được.", effects: { iman: 1, spirit: -1 }, next: "prayer" }
+              - { id: "single", label: "Đón từng người một, không vội", text: "Đám đông có phần sốt ruột, nhưng bạn không đổi cách làm. Đến cuối ngày, ai cũng được đón.", effects: { iman: 2 }, next: "prayer" }
           - id: prayer
             status: reviewed
             sensitive: true
@@ -182,11 +182,11 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day, fog]
-            title: Người nhớ dương gian
+            title: Nỗi nhớ dương gian
             text: "Một linh hồn mới ngồi bên suối, mắt dõi về phía xa, bảo mình nhớ căn nhà cũ tới mức chẳng thiết ăn quả vườn. Người ấy hỏi bạn có từng như vậy không."
             choices:
-              - { id: "admit_homesick", label: "Thú nhận bạn cũng từng nhớ như thế", text: "Người ấy ngạc nhiên rồi gật đầu. Hai bên ngồi im, và nỗi nhớ bớt nặng.", effects: { iman: 1, spirit: 1 }, next: "teach_recitation" }
-              - { id: "walk_with", label: "Rủ người ấy đi dạo một vòng quanh vườn", text: "Người ấy bước chậm, chốc chốc lại quay nhìn. Đến cuối lối, người ấy đã hái một quả.", effects: { iman: 1 }, next: "teach_recitation" }
+              - { id: "admit_homesick", label: "Thú nhận bạn cũng từng nhớ như thế", text: "Người ấy ngạc nhiên rồi gật đầu. Hai bên ngồi im bên nhau, và nỗi nhớ cũng bớt nặng.", effects: { iman: 1, spirit: 1 }, next: "teach_recitation" }
+              - { id: "walk_with", label: "Rủ người ấy đi dạo quanh vườn", text: "Người ấy bước chậm, chốc chốc lại quay nhìn. Đến cuối lối, người ấy đã hái một quả chín.", effects: { iman: 1 }, next: "teach_recitation" }
           - id: teach_recitation
             status: reviewed
             sensitive: true

@@ -11,8 +11,8 @@
   salience: major
   once: true
   scene: [night, fire]
-  title: "Tiếng súng ở vùng biên"
-  text: "Đài báo tin giao tranh nổ ra dọc biên giới. Xe chở lính nối đuôi chạy qua thị trấn, giá gạo tăng gấp đôi chỉ sau một tuần, nhà nào cũng thấp thỏm bàn chuyện ở lại hay đi."
+  title: "Khói lửa lan về"
+  text: "Đài báo tin giao tranh đã nổ ra, chiến sự ngày một lan rộng. Xe chở lính nối đuôi nhau chạy qua thị trấn, giá gạo tăng gấp đôi chỉ sau một tuần, nhà nào cũng thấp thỏm bàn chuyện ở lại hay đi."
   when: "year >= 2025 && age >= 10"
   weight: 1
   choices:
@@ -29,7 +29,7 @@
           odds:
             - { when: "unrest >= 0.4", mult: 2, why: "vùng này đang rối ren, chiến sự dễ lan tới" }
     - id: leave
-      label: "Đưa cả nhà lánh xa biên giới"
+      label: "Đưa cả nhà lánh xa vùng chiến sự"
       outcomes:
         - weight: 2
           text: "Bạn thuê căn trọ ở một thành phố xa, gây dựng lại từ đầu. Thiếu thốn trăm bề, nhưng cả nhà còn nguyên vẹn."
@@ -50,7 +50,7 @@
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Pháo rơi sát trạm đón. Bạn chạy thoát được, nhưng nhiều đêm sau vẫn giật mình tỉnh giấc."
+          text: "Bom đạn rơi sát trạm đón. Bạn chạy thoát được, nhưng nhiều đêm sau vẫn giật mình tỉnh giấc."
           effects: { health: -3, happiness: -4 }
           deeds: [service]
 
@@ -161,7 +161,7 @@
       label: "Bỏ quê lên thành phố"
       outcomes:
         - weight: 1
-          text: "Bạn lên phố thuê căn trọ nhỏ. Mỗi lần ngoái nhớ quê, chỉ thấy cánh đồng xưa giờ đã ngập trắng nước."
+          text: "Bạn bỏ quê dọn lên phố. Mỗi lần ngoái nhớ quê, chỉ thấy cánh đồng xưa giờ đã ngập trắng nước."
           effects: { happiness: -3, money: -0.2 }
           residence: urban
 
@@ -178,10 +178,10 @@
   weight: 1
   choices:
     - id: raise
-      label: "Bỏ tiền nâng nền nhà"
+      label: "Nâng nền nhà"
       outcomes:
         - weight: 2
-          text: "Nhà bạn nâng cao thêm gần một mét. Mùa triều sau, nước chỉ liếm tới bậc cửa."
+          text: "Nhà bạn được nâng cao thêm gần một mét. Mùa triều sau, nước chỉ liếm tới bậc cửa."
           effects: { money: -0.4, happiness: 1 }
         - weight: 1
           bad: true
@@ -329,12 +329,12 @@
           effects: { happiness: -3 }
 
 - id: future_major_new_pandemic
-  status: draft
+  status: reviewed
   scenario: new_pandemic
   salience: major
   once: true
   scene: [city, night]
-  title: "Đại dịch tới"
+  title: "Phố vắng người"
   text: "Trường học đóng cửa, chuyến bay hủy sạch, loa phát thanh ngoài phố ra rả nhắc người dân ở yên trong nhà. Một chủng vi-rút mới đang lan nhanh khắp nơi."
   when: "year >= 2025 && age >= 6"
   weight: 1
@@ -367,11 +367,11 @@
       when: "age >= 16 && !retired"
       outcomes:
         - weight: 1
-          text: "Bạn kiếm được tiền lúc thiên hạ đóng cửa, lại may mắn không lây bệnh."
+          text: "Thiên hạ đóng cửa, bạn vẫn kiếm ra tiền, lại may mắn không dính bệnh."
           effects: { money: 0.2, relations: -2 }
         - weight: 2
           bad: true
-          text: "Bạn nhiễm bệnh và lây cho cả nhà. Ai cũng qua khỏi, nhưng không ai quên chuyện đó."
+          text: "Bạn nhiễm bệnh rồi lây cho cả nhà. Ai cũng qua khỏi, nhưng chẳng ai quên nổi trận ấy."
           effects: { health: -5, relations: -4, money: -0.1 }
           odds:
             - { when: "unrest >= 0.3", mult: 1.3, why: "bệnh viện quá tải, người bệnh khó được chữa kịp" }
@@ -382,7 +382,7 @@
   salience: major
   once: true
   scene: [day]
-  title: "Khi thuốc không còn công hiệu"
+  title: "Khi thuốc hết linh"
   text: "Bác sĩ lên truyền hình nói thẳng: nhiều loại kháng sinh đã nhờn hẳn. Một vết xước nhiễm trùng hay ca mổ ruột thừa bỗng hóa thành chuyện sinh tử."
   when: "year >= 2025 && age >= 10"
   weight: 1
@@ -414,7 +414,7 @@
   salience: major
   once: true
   scene: [city, ledger]
-  title: "Ngày ngân hàng đóng cửa"
+  title: "Cửa ngân hàng khóa kín"
   text: "Sáng thứ Hai, dòng người xếp hàng dài dằng dặc trước cửa ngân hàng vẫn đóng im ỉm. Giá nhà, cổ phiếu lao dốc không phanh, công ty nối nhau phá sản."
   when: "year >= 2025 && age >= 16"
   weight: 1
@@ -464,7 +464,7 @@
   weight: 1
   choices:
     - id: install
-      label: "Lắp pin cho nhà mình"
+      label: "Lắp pin mặt trời"
       outcomes:
         - weight: 2
           text: "Tiền điện nhà bạn gần như bằng không. Điện dư còn bán ngược lên lưới."
@@ -497,7 +497,7 @@
   salience: major
   once: true
   scene: [day]
-  title: "Phương thuốc mới"
+  title: "Tia hy vọng mới"
   text: "Báo đài đưa tin nhiều phép chữa mới trị được cả ung thư lẫn suy tim. Bệnh viện tỉnh cũng bắt đầu nhận ca."
   when: "year >= 2025 && age >= 10"
   weight: 1

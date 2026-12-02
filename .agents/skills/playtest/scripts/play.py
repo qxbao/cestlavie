@@ -121,7 +121,8 @@ def print_decision(d, header=">>> DECISION"):
 
 def print_year(y):
     stats = y.get("stats") or y.get("realmStats") or {}
-    s = " ".join(f"{k[:5]}={v}" for k, v in stats.items())
+    # the hell depth is 0 outside the Hell and the web hides it then (bars.tsx): so does the CLI
+    s = " ".join(f"{k[:5]}={v}" for k, v in stats.items() if not (k == "depth" and not v))
     extra = ""
     if y.get("realmId"):
         extra += f" realm={y['realmId']}"
@@ -141,7 +142,7 @@ def print_year(y):
     print(f"== {y.get('year')} age {y.get('age', 0)} | {s}{extra}{died}")
     for e in y.get("entries") or []:
         why = f" ({e['explanation']})" if e.get("explanation") else ""
-        money = f" [money {e['moneyChange']:+.0f}]" if e.get("moneyChange") else ""
+        money = f" [money {e['moneyChange']:+.0f} real]" if e.get("moneyChange") else ""
         print(f"   - [{e.get('kind', '')}/{e.get('eventId', '')}] {e.get('title', '')}: "
               f"{(e.get('text') or '').replace(chr(10), ' ')}{why}{money} {effects_line(e.get('effects'))}")
     if y.get("facts"):
@@ -184,18 +185,21 @@ def cmd_status(st):
             "pursuitSecondary", "facts", "residence", "kalpa", "livesLived", "realm", "role", "judgment", "gate",
             "imprints", "starving", "heirs", "afterlifeMoney")
     out = {k: life.get(k) for k in keys if life.get(k) not in (None, [], {})}
+    if isinstance(out.get("stats"), dict) and not out["stats"].get("depth"):
+        out["stats"] = {k: v for k, v in out["stats"].items() if k != "depth"}  # hidden at 0, as in the web
     m = life.get("money") or {}
     out["money"] = {k: m.get(k) for k in ("currencyUnit", "netWorth", "savings", "yearlyIncome", "debt", "incomeRank") if m.get(k)}
     w = dict(life.get("work") or {})
     w.pop("focusOptions", None)
-    out["work"] = w
+    if life.get("stage") != "afterlife":  # the work view of the Life just ended means nothing in the Afterlife
+        out["work"] = w
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("pursuits open:", [p["id"] for p in life.get("pursuits", []) if p.get("available")])
     locked = [f"{p['id']} ({p.get('lockedReason', '')})" for p in life.get("pursuits", []) if not p.get("available")]
     if locked:
         print("pursuits locked:", ", ".join(locked))
     focus = (life.get("work") or {}).get("focusOptions") or []
-    if focus:
+    if focus and life.get("stage") != "afterlife":  # the focus of the Life just ended, as with the work view
         print("focus options:", ", ".join(f"{f.get('id')} ({f.get('name')})" for f in focus))
     print("figures:", [(f.get("name"), f.get("role"), f.get("age"), "alive" if f.get("alive") else "dead")
                        for f in life.get("figures", [])])
@@ -230,7 +234,7 @@ def cmd_choose(st, choice):
     r = call("Choose", {"lifeId": st["lifeId"], "decisionNo": decision_no(life), "choiceId": choice}, st["token"])
     for e in r.get("outcome") or []:
         why = f" ({e['explanation']})" if e.get("explanation") else ""
-        money = f" money{e['moneyChange']:+.1f}" if e.get("moneyChange") else ""
+        money = f" money{e['moneyChange']:+.1f} (real)" if e.get("moneyChange") else ""
         print(f" -> [{e.get('kind', '')}] {e.get('title', '')}: {e.get('text', '')}{why}{money} {effects_line(e.get('effects'))}")
     print("stage:", r["life"].get("stage"))
 
@@ -275,20 +279,23 @@ def cmd_spend(st):
         r = call("Advance", {"lifeId": st["lifeId"], "decisionNo": decision_no(life)}, st["token"])
         opts = ((r.get("years") or [{}])[-1].get("afterlifeSpending")) or life.get("afterlifeSpending") or []
         for o in opts:
-            print(f"- {o.get('choiceId')} | {o.get('title')} afford={o.get('affordable')} price={o.get('price')}")
+            print(f"- {o.get('choiceId')} | {o.get('title')} afford={o.get('affordable', False)} price={o.get('price')}")
         return
     inv = life.get("investments") or {}
     if st.get("shownInvest") and (st.get("shownYear") or 0) >= (life.get("year") or 0):
         inv = st["shownInvest"]
         print(f"(Spend & invest of {st.get('shownYear')}, the last year shown)")
     for o in inv.get("options") or []:
+        # The ledger's money+/- is in real units; print both so a row's price can be checked against what it took
+        # (2026-12-02: four agents reported "price 0.5, charged 8.3", the nominal price beside the real change).
         price = (o.get("price") or {}).get("nominal", 0)
+        real = (o.get("price") or {}).get("real", 0)
         group = f"{o.get('groupTitle')} / " if o.get("groupTitle") else ""
         variant = o.get("variant") or ""
         if variant and variant.lower() in (o.get("title") or "").lower():
             variant = ""  # the title already names it ("lớp buổi tối lớp buổi tối")
         print(f"- {o.get('choiceId')} | {group}{o.get('title')} {variant} kind={o.get('kind')} "
-              f"afford={o.get('affordable', False)} price={price:.1f} dark={o.get('dark', False)} {o.get('hint') or ''}")
+              f"afford={o.get('affordable', False)} price={price:.1f} (real {real:.1f}) dark={o.get('dark', False)} {o.get('hint') or ''}")
     for g in inv.get("lifestyle") or []:  # "Lối sống": one setting per group, chosen like a spend row
         print(f"Lối sống / {g.get('title')}:")
         for o in g.get("options") or []:

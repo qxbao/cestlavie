@@ -256,7 +256,8 @@ func TestDeathCauseJudgment(t *testing.T) {
 		realm   string
 	}{
 		{"battle", content.Outcome{Weight: 1, Faith: "other", Branch: "asatru"}, "valhalla"},
-		{"tuberculosis", content.Outcome{Weight: 1, Faith: "other", Branch: "asatru"}, "hel"},
+		// A Life that kept the old gods with some Devotion is chosen too; one that let them fade goes to Hel.
+		{"tuberculosis", content.Outcome{Weight: 1, Faith: "other", Branch: "asatru", Effects: content.Effects{Stats: map[string]int{"devotion": -15}}}, "hel"},
 		{"homicide", content.Outcome{Weight: 1, Faith: "folk", Deeds: []string{"theft"}}, "wrongly_dead"},
 		{"tuberculosis", content.Outcome{Weight: 1, Faith: "folk", Deeds: []string{"theft"}}, "ten_courts"},
 	} {

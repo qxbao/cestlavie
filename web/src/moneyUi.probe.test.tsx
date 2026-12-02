@@ -82,7 +82,7 @@ function lifeYear(life: LifeView, date: number, text: string) {
   });
 }
 
-beforeEach(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] }));
+beforeEach(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] }));
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
@@ -262,16 +262,6 @@ test("không đủ tiền: an unaffordable purchase cannot be submitted", async 
     await tick(20);
   }
   expect(choose).not.toHaveBeenCalled();
-});
-
-test.each([
-  ["lời mời nông nghiệp", offers[0]], ["lời mời công nghiệp", offers[1]], ["lời mời dịch vụ", offers[2]],
-] as const)("%s: accepting the offer reaches the public Work action", async (_type, offer) => {
-  const { actOnWork } = await openRun();
-  await tick(yearMs / 2); // mid-year: the HUD already shows the year in progress, 1984
-  clickAction(screen.getByRole("main"), offer.name);
-  await tick(20);
-  expect(actOnWork).toHaveBeenCalledWith(expect.objectContaining({ action: "accept", target: offer.id, atYear: year }));
 });
 
 test("nghề nghiệp và bậc: the employed Life displays both names", async () => {

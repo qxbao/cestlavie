@@ -305,14 +305,16 @@ business_rules:
     smallest: "Cơ sở đã nhỏ nhất rồi."
     pledged: "Cơ sở đang thế chấp để vay tiền."
     no_lender: "Lúc này không có nơi nào cho vay."
+    in_debt: "Bạn còn một khoản nợ chưa trả xong, chưa vay thêm được."
     stakes_full: "Bạn đang lo đủ số cơ nghiệp mình gánh nổi, không mở thêm được."
     far_away: "Bạn đang ở xa, chỉ trông coi được qua người quản lý."
   # A Venture (growth: venture) can leap in Scale and take Funding rounds; see capital_markets.
   venture:
     leaps:
       # 2026-11-30: a billion-dollar Venture came to 1 founder in 36 (gate: 1 in 100-400); the leaps were cut. After the
-      # business nerf (ADR 0021 amendment) it came to 1 in 442, so the rarest leap went back up a little.
-      - {odds: 0.0035, factor: 20}
+      # business nerf (ADR 0021 amendment) it came to 1 in 442, so the rarest leap went back up a little; 2026-12-02,
+      # after the eighth playtest's fixes (event_chance 0.44): 1 in 409, so it went up again, to the middle of the band.
+      - {odds: 0.0042, factor: 20}
       - {odds: 0.012, factor: 5}
       - {odds: 0.06, factor: 2}
     no_market_depth: 0.2
@@ -358,7 +360,8 @@ businesses:
     profit: [-0.1, 0.9]
     closure: 0.08
     trades: [brickmaker, mason]
-    when: 'age >= 18'
+    # A village kiln fired by hand belongs to poorer economies (2026-12-01 playtest: offered in the United States in 1986).
+    when: 'age >= 18 && gdp < 12'
   - id: rice_mill
     title: "Xưởng xay xát"
     text: "Mấy nhà quanh vùng muốn mang thóc đến xay. Bạn tính tiền máy và tiền thuê người."
@@ -571,6 +574,17 @@ businesses:
     raid: 0.05
     trades: [illicit_gambler, underground_bookmaker]
     dark: true
+    # A dark trade has no customers to come back or goods that sell slowly (2026-12-02 playtest: a protection racket
+    # "sold well" and "had a regular customer"); every dark business shares these yearly lines.
+    # A racket cannot be sold on the open market: it is valued at about a year of its takings, not the 2.5 of a
+    # shop (2026-12-02 playtest: a protection racket bought for 1,300 was worth 17,700 a year later).
+    multiple: 1
+    good_year: &dark_good_year
+      - "Năm nay {title} trót lọt, tiền vào đều mà không ai hỏi han."
+      - "Một năm êm ả: {title} làm ăn suôn sẻ, các mối đều giữ kín miệng."
+    hard_year: &dark_hard_year
+      - "Năm nay {title} phải nằm im mấy tháng vì bị để ý, tiền vào chẳng bõ tiền lo lót."
+      - "Một năm chật vật: mối quen bỏ đi, {title} phải chia thêm phần cho kẻ khác."
     risk: high
     when: 'age >= 18'
   - id: smuggling_ring
@@ -584,6 +598,9 @@ businesses:
     raid: 0.06
     trades: [smuggling_broker, black_market_dealer]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: loan_sharking
@@ -597,6 +614,9 @@ businesses:
     raid: 0.04
     trades: [unlicensed_lender, pawn_agent]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: bootleg_distillery
@@ -610,6 +630,9 @@ businesses:
     raid: 0.06
     trades: [bootleg_distiller]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: illicit_pawnshop
@@ -623,6 +646,9 @@ businesses:
     raid: 0.05
     trades: [pawn_agent]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: forgery_shop
@@ -636,6 +662,9 @@ businesses:
     raid: 0.06
     trades: [document_fraud]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: stolen_goods
@@ -649,6 +678,9 @@ businesses:
     raid: 0.05
     trades: [scrap_fence]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: counterfeit_goods
@@ -662,6 +694,9 @@ businesses:
     raid: 0.06
     trades: [counterfeit_workshop]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: illegal_logging
@@ -675,6 +710,9 @@ businesses:
     raid: 0.07
     trades: [illegal_logger, forestry_worker]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: protection_racket
@@ -688,6 +726,9 @@ businesses:
     raid: 0.05
     trades: [gang_network]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
   - id: false_investment
@@ -701,6 +742,9 @@ businesses:
     raid: 0.06
     trades: [confidence_trickster, bookkeeper]
     dark: true
+    multiple: 1
+    good_year: *dark_good_year
+    hard_year: *dark_hard_year
     risk: high
     when: 'age >= 18'
 
@@ -824,7 +868,7 @@ spends:
   - id: cool_heat_police
     title: "Lót tay người có chức trách trong vùng"
     text: "Một phong bì dày đến tay đúng người. Mấy tháng sau đó, các cuộc kiểm tra cứ đi lướt qua cửa nhà bạn."
-    hint: "Hiềm nghi giảm mạnh, nhưng đây cũng là một lần đưa hối lộ."
+    hint: "Hiềm nghi giảm bớt một phần, nhưng đây cũng là một lần đưa hối lộ."
     status: reviewed
     scene: [night, envelope]
     when: 'heat >= 10 && age >= 18 && !in_prison && !facts.in_service'
@@ -860,7 +904,7 @@ spends:
     title: "Nhận phong bì"
     text: "Người đến xin chữ ký, xin giấy phép đều biết đường để lại một phong bì. Bạn không từ chối nữa."
     hint: "Có thêm tiền mỗi năm, Hiềm nghi tăng dần. Đây là một việc gian dối."
-    status: draft
+    status: reviewed
     scene: [envelope, desk]
     when: '(office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"]) && age >= 20 && !retired && !in_prison && !in_service'
     price: 0
@@ -875,7 +919,7 @@ spends:
     title: "Rút ruột ngân sách"
     text: "Bạn kê khống vài khoản chi, nâng giá vài món mua sắm. Phần chênh lệch chảy vào túi riêng."
     hint: "Một khoản lớn ngay năm nay. Năm sau sẽ có đoàn kiểm toán xem lại sổ sách."
-    status: draft
+    status: reviewed
     scene: [ledger, desk]
     when: '(office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "estate_overseer"]) && age >= 22 && !retired && !in_prison && !in_service'
     price: 0
@@ -891,7 +935,7 @@ spends:
     title: "Ăn chia trên các dự án lớn"
     text: "Mỗi gói thầu qua tay bạn đều có phần trăm của bạn. Nhà thầu nào cũng hiểu luật ngầm ấy."
     hint: "Khoản tiền rất lớn và Hiềm nghi tăng mạnh. Năm sau sẽ có đoàn kiểm toán."
-    status: draft
+    status: reviewed
     scene: [ledger, envelope]
     when: 'office.rank >= 2 && age >= 25 && !retired && !in_prison && !in_service'
     price: 0
@@ -931,6 +975,12 @@ spends:
     locked:
       - when: 'abroad && facts.status_abroad == "worker"'
         why: "Thị thực lao động của bạn gắn với chủ thuê, nên chưa được tự mở cơ sở. Khi có quyền cư trú lâu dài thì mới làm được."
+      # an undocumented Life cannot register a business either (2026-12-02 playtest: the worker was barred, the
+      # irregular migrant was not)
+      - when: 'abroad && facts.status_abroad == "irregular"'
+        why: "Không có giấy tờ hợp lệ thì bạn không thể đứng tên mở cơ sở nào. Phải hợp thức hóa được việc cư trú đã."
+      - when: 'abroad && facts.status_abroad == "student"'
+        why: "Thị thực du học không cho bạn tự mở cơ sở. Khi có giấy phép cư trú khác thì mới làm được."
     price: 0
     max_per_year: 1
     plan: {event: business_offer, in_years: 1}
@@ -1347,7 +1397,7 @@ spends:
   # home is shut (a closure of homesick.yml), with the closure's reason.
   - id: visit_home_ship
     title: "Về thăm quê"
-    text: "Bạn xin nghỉ dài ngày, đi mấy tuần đường xa về quê, ở lại ít lâu rồi lại lên đường quay về."
+    text: "Bạn thu xếp một chuyến đi dài, mất mấy tuần đường xa mới về tới quê, ở lại ít lâu rồi lại lên đường quay về."
     hint: "Nỗi nhớ quê lắng xuống được vài năm."
     status: reviewed
     scene: [village]
@@ -1395,7 +1445,7 @@ spends:
     variant: "về thăm"
   - id: visit_home_flight_cheap
     title: "Về thăm quê"
-    text: "Bạn đặt vé từ sớm cho rẻ, về quê vài tuần rồi quay lại với công việc."
+    text: "Bạn đặt vé từ sớm cho rẻ, về quê vài tuần rồi quay lại nơi mình đang sống."
     hint: "Nỗi nhớ quê lắng xuống được vài năm."
     status: reviewed
     scene: [village]
@@ -1554,7 +1604,7 @@ spends:
     auto_every: 2
   - id: bribe
     title: "Lót tay cho xong giấy tờ"
-    hint: "Giấy tờ của bạn nằm chờ mãi chưa ai ký. Một phong bì sẽ khiến nó được xét sớm."
+    hint: "Khi cần xin một chữ ký hay một con dấu, một phong bì có thể khiến hồ sơ được xét sớm hơn."
     text: "Bạn kẹp tiền vào tập giấy tờ. Ít hôm sau đã có chữ ký, nhưng chuyện này đến tai một người khác."
     status: reviewed
     scene: [desk, envelope]
@@ -1693,7 +1743,7 @@ spends:
     text: "Bạn nộp đơn và đóng lệ phí. Tòa sẽ hẹn ngày xét vào năm sau."
     status: reviewed
     scene: [desk]
-    when: 'age >= 18 && alive.spouse > 0 && facts.married && ((territory == "uk" && year >= 1858) || territory == "usa" || territory == "japan" || (territory == "france" && year >= 1884) || (territory == "norway" && year >= 1909) || (territory == "russia" && year >= 1918) || (territory == "china" && year >= 1931) || (territory == "india" && year >= 1955) || (territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && year >= 1950))'
+    when: 'age >= 18 && alive.spouse > 0 && facts.married && fact_age.married >= 1 && ((territory == "uk" && year >= 1858) || territory == "usa" || territory == "japan" || (territory == "france" && year >= 1884) || (territory == "norway" && year >= 1909) || (territory == "russia" && year >= 1918) || (territory == "china" && year >= 1931) || (territory == "india" && year >= 1955) || (territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && year >= 1950))'
     price: 0.03
     max_per_year: 1
     plan: { event: love_divorce_hearing, in_years: 1 }
@@ -1703,7 +1753,7 @@ spends:
     title: "Gọi lại những người cũ tin phục"
     text: "Bạn nhắn một lời tới mấy người chưa từng gặp, vậy mà họ tới đủ, cúi đầu như đã quen việc nghe lệnh bạn từ lâu."
     hint: "Tốn một khoản tiền chiêu đãi; Quyền lực và Quan hệ tăng."
-    status: draft
+    status: reviewed
     scene: [desk, hearth]
     when: 'imprint.quan_khi && age >= 18 && !in_prison && !in_service && (office.rank >= 1 || pursuit in ["civil", "corrupt"])'
     price: 0.15
@@ -1715,7 +1765,7 @@ spends:
     title: "Luyện binh và đọc lại binh pháp"
     text: "Bạn dựng sa bàn bằng đất và đá, xếp trận như đã xếp cả ngàn lần. Người xem đứng nghiêm lúc nào không hay."
     hint: "Quyền lực và Thanh danh tăng."
-    status: draft
+    status: reviewed
     scene: [rifle, day]
     when: 'imprint.tuong_hon && age >= 18 && !in_prison && !in_service && (pursuit == "military" || office.track == "army")'
     price: 0.06
@@ -1727,7 +1777,7 @@ spends:
     title: "Đánh hơi một món hời"
     text: "Bạn đi một vòng chợ búa, nghe vài câu chuyện phiếm, rồi chọn đúng một mối để xuống tiền, như thể đã biết trước kết cục."
     hint: "Bỏ ra một khoản vốn nhỏ, thu về nhiều hơn một chút."
-    status: draft
+    status: reviewed
     scene: [market, ledger]
     when: 'imprint.cu_phu && age >= 18 && !in_prison && !in_service && wealth >= 20'
     price: 0.1
@@ -1739,7 +1789,7 @@ spends:
     title: "Gọi lại anh em giang hồ cũ"
     text: "Bạn ghé một quán quen, gọi đúng tên mấy người. Họ nhìn bạn rất lâu rồi rót rượu, không ai hỏi vì sao bạn biết."
     hint: "Mạng lưới ngầm và Hiềm nghi cùng tăng."
-    status: draft
+    status: reviewed
     scene: [night, gambling_table]
     when: 'imprint.kieu_hung && age >= 18 && !in_prison && !in_service && underworld < 70'
     price: 0.05
@@ -1753,7 +1803,7 @@ spends:
     title: "Chép lại bản thảo từ giấc mơ"
     text: "Đêm nào bạn cũng mơ thấy những trang chữ dài. Sáng ra bạn ngồi chép lại, và chữ cứ tuôn như đã nằm sẵn trong đầu."
     hint: "Tri thức và Thanh danh tăng."
-    status: draft
+    status: reviewed
     scene: [desk, night]
     when: 'imprint.van_tinh && age >= 18 && !in_prison && !in_service'
     price: 0.03
@@ -1765,7 +1815,7 @@ spends:
     title: "Chữa bệnh cho người nghèo bằng bài thuốc cũ"
     text: "Bạn bốc một thang thuốc mà chưa ai dạy, rồi mang tới tận nhà người ốm không có tiền mua. Họ khỏi bệnh và nhớ ơn bạn lâu."
     hint: "Tốn một ít tiền thuốc; Quan hệ và Thanh danh tăng."
-    status: draft
+    status: reviewed
     scene: [village, hearth]
     when: 'imprint.y_thanh && age >= 18 && !in_prison && !in_service'
     price: 0.03

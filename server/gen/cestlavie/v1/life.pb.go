@@ -8288,7 +8288,7 @@ type ActOnWorkRequest struct {
 	LifeId     string                 `protobuf:"bytes,1,opt,name=life_id,json=lifeId,proto3" json:"life_id,omitempty"`
 	DecisionNo int32                  `protobuf:"varint,2,opt,name=decision_no,json=decisionNo,proto3" json:"decision_no,omitempty"`
 	AtYear     int32                  `protobuf:"varint,3,opt,name=at_year,json=atYear,proto3" json:"at_year,omitempty"`
-	// focus, search, accept, apply, retire, study_credential, night_school, buy, or forge.
+	// focus, search, accept, apply, quit, retire, study_credential, night_school, buy, or forge.
 	Action        string `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
 	Target        string `protobuf:"bytes,5,opt,name=target,proto3" json:"target,omitempty"` // Focus, Occupation or Credential id when needed.
 	unknownFields protoimpl.UnknownFields

@@ -624,6 +624,9 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 		Rules: []content.JudgmentRule{{Realm: "ten_courts", Text: "Phiên xử đã xong."}},
 	}}
 	b.Afterlife.Roles = nil
+	for _, im := range b.Afterlife.Imprints { // an Imprint's quest step would break the capped batch too
+		im.Quests = nil
+	}
 	b.Events = slices.DeleteFunc(b.Events, func(e *content.Event) bool { return len(e.Realms) > 0 })
 	underworld := b.Afterlife.Cosmology("underworld").Money
 	underworld.FuneralEndowment, underworld.OfferingPerWealth, underworld.PursuitPay = 1, 1, 100_000_000
@@ -694,9 +697,12 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 					t.Fatal(err)
 				}
 				// The first response could be lost after the batch was committed. The same
-				// request must return those years without appending a second action.
+				// request must return those years without appending a second action. Imprint Book
+				// notices are told once (the first answer recorded them), so the retry carries none.
 				resend, err := client.Advance(ctx, connect.NewRequest(request))
-				if err != nil || !proto.Equal(batch.Msg, resend.Msg) {
+				first := proto.Clone(batch.Msg).(*pb.AdvanceResponse)
+				first.Life.Notices = nil
+				if err != nil || len(resend.Msg.GetLife().GetNotices()) > 0 || !proto.Equal(first, resend.Msg) {
 					t.Fatalf("retry changed or skipped the capped batch: %v", err)
 				}
 				v = batch.Msg.Life

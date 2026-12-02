@@ -183,6 +183,7 @@ type Life struct {
 	earned          []string        // Imprints the Life earned by its cards, for the next Life (ADR 0030)
 	summits         map[string]bool // the heights reached at least once (summit.go, ADR 0033)
 	insuredYears    int             // years of social insurance paid in (pension.go, ADR 0034)
+	peakWealth      int             // the highest Wealth since the age of 18 (`peak_wealth`)
 	insuredPay      float64         // the sum of those years' pay, in median incomes
 	insuredYear     int             // the last year that paid in
 	rec             *[]Year         // the Soul's trace of played years, when it keeps one
@@ -196,6 +197,7 @@ type Life struct {
 	identity        Identity
 	terr            *content.Territory
 	residenceKind   string
+	parentWork      string            // the Occupation a Rebirth Gate option gives the father (Mods.ParentWork), until his first job
 	disaster        *content.Disaster // the hard year where the Life lives (disaster.go), nil in a normal year
 	disasterYear    int               // the year disaster was found for
 	disasterHit     bool              // the hard year cut this Life's income
@@ -249,6 +251,7 @@ type Life struct {
 	drawTerr        string            // the Territory drawEvents was built for
 	drawEvents      []*content.Event  // the Life cards the random draw may take in drawTerr (see drawPool)
 	drawPassages    []*content.Event  // the passage cards among drawEvents, in content order
+	drawPressing    []*content.Event  // the pressing cards among drawEvents, in content order
 	momentLast      map[string]int    // the Life year each Moment was last drawn (see moments.go)
 	momentSig       map[string]string // the state signature when each Moment was last drawn (repetition control)
 	seenBefore      map[string]bool   // card ids the Soul met in earlier Lives (drawn less often, see repetition.go)
@@ -321,6 +324,9 @@ type Mods struct {
 	// Residence ("rural" or "urban", "" to draw it) is the home a Rebirth Gate option names: "a village with an old
 	// temple" is not born in a city (playtest 2026-12-01).
 	Residence string
+	// ParentWork is the Occupation a Rebirth Gate option names for the father ("a military family"), taken as his
+	// first job when it is open to him; "" leaves it to the draw (2026-12-02 playtest).
+	ParentWork string
 	// Imprints are the ids of the Imprints the Soul carries into the Life: their lasting effects act through it
 	// (ADR 0022) and cards read them as `imprint.<id>`.
 	Imprints []string
@@ -369,6 +375,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		origin:        o,
 		terr:          t,
 		residenceKind: kind,
+		parentWork:    m.ParentWork,
 		faith:         o.Faith,
 		branch:        o.Branch,
 		hazard:        hazard,
@@ -679,6 +686,9 @@ func (l *Life) stepYearRaw() Year {
 		y.Entries = append(y.Entries, e)
 	}
 	l.adaptStats()
+	if age >= adultAge {
+		l.peakWealth = max(l.peakWealth, l.stats.Wealth)
+	}
 	l.imprintYear()
 	l.accrueInterest()
 	y.Entries = append(y.Entries, l.advanceInvestments()...)
@@ -712,9 +722,11 @@ func (l *Life) stepYearRaw() Year {
 	var ev *content.Event
 	if majorDue {
 		ev = l.pickEvent()
-	} else if debtStop == nil && l.passageDue() {
+	} else if debtStop == nil && (l.passageDue() || !l.work.searching && l.planDue()) {
 		// A rite of passage takes its year before a job offer too (2026-12-01 playtest: a job offer, a typhoon and a
-		// planned card pushed a university entrance exam from 18 to 24).
+		// planned card pushed a university entrance exam from 18 to 24), and so does a card the Life planned, unless
+		// the Life went looking for work itself (2026-12-01 playtest: "next year" business offers came two and three
+		// years late behind unsolicited job offers).
 		ev = l.pickEvent()
 	} else if debtStop == nil {
 		var missed []Entry
@@ -825,7 +837,7 @@ func (l *Life) envAt(year int) content.Env {
 	}
 	env := content.Env{
 		Imprint: l.imprintFx.held,
-		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses, BizScale: l.bizScale(),
+		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses, BizScale: l.bizScale(), BrightBusinesses: l.brightBusinesses(), BizValue: l.bizValue(),
 		Age: year - l.birthYear, Year: year,
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
@@ -867,10 +879,16 @@ func (l *Life) pickEvent() *content.Event {
 	}
 	var env any = l.env() // boxed once for the whole scan
 	place := l.confinement()
+	// A plan that a defining event or a passage already pushed back a year comes first now: its card says "next year",
+	// and in decades thick with major cards it waited three to five (2026-12-02 playtest: a party application, a
+	// visit home, a language course).
+	if e := l.duePlan(jobID, true); e != nil {
+		return e
+	}
 	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll. It
-	// reaches a confined Life too (ADR 0013 decision 12 over ADR 0015): a war or a lockdown touches the cell and the
-	// barracks as well; a major card that cannot happen there guards itself with !in_prison or !in_service.
-	if e := l.pickMajor(env, jobID, ""); e != nil {
+	// reaches a confined Life only when its `when` names the confinement, as every card does (ADR 0015, amended
+	// 2026-12-02: most major cards did not guard themselves and offered civilian choices in a cell).
+	if e := l.pickMajor(env, jobID, place); e != nil {
 		return e
 	}
 	// A rite of passage (a school entrance, an exam) comes in the first year its window opens, without the roll either.
@@ -879,15 +897,21 @@ func (l *Life) pickEvent() *content.Event {
 	if e := l.pickPassage(env, jobID, place); e != nil {
 		return e
 	}
-	if e := l.duePlan(jobID); e != nil {
+	if e := l.duePlan(jobID, false); e != nil {
 		return e
 	}
 	if l.rng.Float64() >= l.c.Life.EventChance {
 		return nil
 	}
+	// A pressing card whose `when` holds takes the year's card before the ordinary ones (the law at the door of a Life
+	// whose Hiềm nghi stays high); several share the year by weight.
+	pool := l.drawPool()
+	if e := l.pickWeighted(l.drawPressing, env, jobID, place); e != nil {
+		return e
+	}
 	var cands []*content.Event
 	var total float64
-	for _, e := range l.drawPool() {
+	for _, e := range pool {
 		if !l.drawable(e, env, jobID, place) {
 			continue
 		}
@@ -921,17 +945,44 @@ func (l *Life) pickEvent() *content.Event {
 // them all; the pool only spares each year a scan over thousands of cards that can never qualify.
 func (l *Life) drawPool() []*content.Event {
 	if l.drawEvents == nil || l.drawTerr != l.terr.ID {
-		l.drawTerr, l.drawEvents, l.drawPassages = l.terr.ID, make([]*content.Event, 0, len(l.c.Events)), nil
+		l.drawTerr, l.drawEvents, l.drawPassages, l.drawPressing = l.terr.ID, make([]*content.Event, 0, len(l.c.Events)), nil, nil
 		for _, e := range l.c.Events {
 			if !e.DebtDecision && !e.Planned && len(e.Realms) == 0 && e.ID != content.JobOfferID && e.InTerritory(l.terr.ID) {
 				l.drawEvents = append(l.drawEvents, e)
-				if e.Salience == content.SaliencePassage {
+				switch e.Salience {
+				case content.SaliencePassage:
 					l.drawPassages = append(l.drawPassages, e)
+				case content.SaliencePressing:
+					l.drawPressing = append(l.drawPressing, e)
 				}
 			}
 		}
 	}
 	return l.drawEvents
+}
+
+// pickWeighted draws by weight among the cards of list the random draw may take now (nil when none may).
+func (l *Life) pickWeighted(list []*content.Event, env any, jobID, place string) *content.Event {
+	var cands []*content.Event
+	var total float64
+	for _, e := range list {
+		if l.drawable(e, env, jobID, place) {
+			cands = append(cands, e)
+			total += l.drawWeight(e)
+		}
+	}
+	if len(cands) == 0 {
+		return nil
+	}
+	r := l.rng.Float64() * total
+	for _, e := range cands {
+		if w := l.drawWeight(e); r < w {
+			return e
+		} else {
+			r -= w
+		}
+	}
+	return cands[len(cands)-1]
 }
 
 // drawable reports whether the random draw may take e now: a Life card of this bucket, occupation, scenario and
@@ -959,7 +1010,7 @@ func (l *Life) majorDue() bool {
 	}
 	var env any = l.env()
 	for _, e := range l.c.Majors() {
-		if l.drawable(e, env, jobID, "") {
+		if l.drawable(e, env, jobID, l.confinement()) {
 			return true
 		}
 	}
@@ -1096,7 +1147,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.hookRetire(pick.Retire, &e)
 	l.hookOffice(pick.Office, &e)
 	l.hookBusiness(pick.Business, &e)
-	e.Text = l.fillFamilyNames(e.Text)
+	e.Title, e.Text = l.fillFamilyNames(e.Title), l.fillFamilyNames(e.Text) // titles too: "{Parents} không đồng ý" (2026-12-02 replay)
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
 	l.moveWithin(pick.Residence, &e)
@@ -1125,6 +1176,9 @@ func (l *Life) explain(hits []*content.Odds) string { return explainHits(l.c, hi
 
 func explainHits(c *content.Bundle, hits []*content.Odds) string {
 	ex := c.Life.Explain
+	// Only what made the outcome likelier explains it: a factor that cut its chance is no cause of it (2026-12-01
+	// playtest: a drop-out read "Vì nhà đủ ăn, không cần bạn bỏ học đỡ đần").
+	hits = slices.DeleteFunc(slices.Clone(hits), func(h *content.Odds) bool { return h.Mult < 1 })
 	if len(hits) == 0 {
 		return ex.Luck
 	}
@@ -1178,7 +1232,7 @@ func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 	for i := range e.Choices {
 		c := &e.Choices[i]
 		if c.Available(env) && l.offered(e, c, offers) {
-			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes),
+			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: l.fillFamilyNames(c.Label), Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes),
 				Detail: c.Detail, Prospect: l.prospectOf(e.ID, c)})
 			if e.Remember && l.answers[e.ID] == c.ID {
 				d.Previous = c.ID

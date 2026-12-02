@@ -42,6 +42,11 @@ func factViews(c *content.Bundle, state map[string]string) []FactView {
 		if !set {
 			continue
 		}
+		// An illness not yet diagnosed is not named beside "Đã có triệu chứng, chưa rõ bệnh" (2026-12-02 playtest:
+		// "Mắc bệnh tim" showed with it).
+		if def.ID == content.FactIllness && state[content.FactIllnessStage] == "symptoms" {
+			continue
+		}
 		view := FactView{ID: def.ID, Label: def.Label}
 		if len(def.Values) > 0 {
 			fv := def.Value(v)
@@ -143,12 +148,13 @@ func (l *Life) schedule(h *content.PlanHook, from int, by string) {
 	}
 }
 
-// duePlan takes the first scheduled card that is due; one that can no longer be drawn here is dropped.
-func (l *Life) duePlan(jobID string) *content.Event {
+// duePlan takes the first scheduled card that is due (only one already a year late when overdue is set); one that
+// can no longer be drawn here is dropped.
+func (l *Life) duePlan(jobID string, overdue bool) *content.Event {
 	place := l.confinement()
 	for i := 0; i < len(l.plans); {
 		p := l.plans[i]
-		if p.year > l.year {
+		if p.year > l.year || overdue && p.year >= l.year {
 			i++
 			continue
 		}
@@ -173,6 +179,16 @@ func (l *Life) duePlan(jobID string) *content.Event {
 		}
 	}
 	return nil
+}
+
+// planDue reports, without drawing from the RNG or touching the plans, whether a plan has come due this year.
+func (l *Life) planDue() bool {
+	for _, p := range l.plans {
+		if p.year <= l.year && (p.until == 0 || l.year <= p.until) {
+			return true
+		}
+	}
+	return false
 }
 
 // plannedHolds reports whether a follow-up or planned card may still be drawn: a `planned` card needs its `when`

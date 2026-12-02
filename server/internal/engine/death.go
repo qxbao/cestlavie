@@ -85,11 +85,18 @@ func (l *Life) drawDeathCause(mix []float64, scenarios []*content.Scenario) stri
 		}
 	}
 	if age < adultAge {
+		// The illnesses of a long adult life do not name a child's death. A child's heart disease and cancer stay:
+		// they are real (congenital and rheumatic heart disease) and the cause tables count them (2026-12-02: mapping
+		// them away broke the calibrated cause mix of India 1850 and the UK 1900).
 		switch cause {
 		case "battle":
 			return "war"
-		case "lung_cancer":
+		case "lung_cancer", "liver_disease":
 			return "other"
+		case "overdose":
+			if age < 14 {
+				return "other"
+			}
 		}
 	}
 	return cause

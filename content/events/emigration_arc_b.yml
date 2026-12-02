@@ -8,8 +8,8 @@
 # --- Licences re-earned abroad ---------------------------------------------------------------------------------------
 - id: abroad_licence_medicine
   status: reviewed
-  title: "Bằng y chưa được công nhận"
-  text: "Tấm bằng y mang từ quê sang vẫn nằm yên trong cặp, nhưng ở đây người ta không cho bạn đụng vào giường bệnh. Muốn hành nghề, bạn phải thi lại giấy phép của nước sở tại."
+  title: "Tấm bằng chưa được công nhận"
+  text: "Tấm bằng y mang từ quê sang vẫn nằm yên trong cặp, nhưng ở đây người ta không cho bạn đụng tới giường bệnh. Muốn hành nghề, bạn phải thi lại giấy phép của nước sở tại."
   when: 'abroad && !facts.licence_abroad && facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 62 && !(year >= 1990 && origin startsWith "germany_" && territory startsWith "germany_")'
   scene: [desk, night]
   weight: 6
@@ -18,7 +18,7 @@
       label: "Dành một năm ôn thi giấy phép"
       outcomes:
         - weight: 3
-          text: "Bạn tranh thủ học sau mỗi ca làm thêm, cuối cùng tên cũng có trong danh sách đỗ. Từ nay bạn được khoác lại chiếc áo blouse, giữa một bệnh viện mà tiếng nói xung quanh vẫn còn lạ tai."
+          text: "Bạn tranh thủ ôn luyện sau mỗi ca làm thêm, cuối cùng tên cũng có trong danh sách đỗ. Từ nay bạn được khoác lại chiếc áo blouse, giữa một bệnh viện mà tiếng nói xung quanh vẫn còn lạ tai."
           effects: { happiness: 4, knowledge: 2, money: -0.03 }
           skills: { scholarship: 2 }
           facts: { set: [licence_abroad] }
@@ -44,7 +44,7 @@
 
 - id: abroad_licence_care
   status: reviewed
-  title: "Hồ sơ hành nghề phải làm lại"
+  title: "Làm lại từ đầu"
   text: "Ở quê bạn từng lo thuốc men, chăm sóc người bệnh. Sang đây, muốn đứng quầy thuốc hay vào phòng bệnh đều phải nộp hồ sơ, thi cử và thực tập lại từ đầu."
   when: 'abroad && !facts.licence_abroad && (facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] || held.nursing_certificate) && facts.status_abroad != "student" && age <= 58 && !(year >= 1990 && origin startsWith "germany_" && territory startsWith "germany_")'
   scene: [desk]
@@ -54,7 +54,7 @@
       label: "Nộp hồ sơ, thi và thực tập lại"
       outcomes:
         - weight: 3
-          text: "Sau tròn một năm thi cử và thực tập có người kèm, bạn cầm được tờ giấy phép. Việc đầu tiên là chụp ngay tấm ảnh gửi về khoe với người nhà."
+          text: "Sau tròn một năm thi cử và thực tập có người kèm, bạn cầm được tờ giấy phép trên tay. Việc đầu tiên bạn làm là chụp ngay tấm ảnh gửi về khoe với người nhà."
           effects: { happiness: 4, money: -0.02 }
           skills: { scholarship: 1 }
           facts: { set: [licence_abroad] }
@@ -75,7 +75,7 @@
 
 - id: abroad_licence_law
   status: reviewed
-  title: "Bằng luật ở đây không có giá trị"
+  title: "Tấm bằng vô hiệu"
   text: "Mớ kiến thức luật học ở quê giờ chỉ còn để tham khảo. Ở đây, muốn đứng ra bào chữa hay ký tên vào hồ sơ, bạn phải thi lại bằng luật của nước sở tại."
   when: 'abroad && !facts.licence_abroad && facts.field == "law" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 60 && !(year >= 1990 && origin startsWith "germany_" && territory startsWith "germany_")'
   scene: [desk, ledger]
@@ -111,7 +111,7 @@
 # --- Family: wait at home or come along ------------------------------------------------------------------------------
 - id: abroad_family_decision
   status: reviewed
-  title: "Người nhà đi cùng hay ở lại?"
+  title: "Đi hay ở?"
   text: "Chỗ ăn chốn ở và việc làm đã tạm có, dù còn bấp bênh. Giờ bạn phải quyết xem đưa cả nhà sang cùng, hay để người thân ở quê chờ tới khi mình vững chân."
   when: 'abroad && years_here <= 2 && (alive.spouse > 0 || alive.child > 0) && !facts.family_left && !facts.child_with_grandparents'
   scene: [hearth, night]
@@ -122,7 +122,7 @@
       label: "Đưa cả nhà sang cùng"
       outcomes:
         - weight: 3
-          text: "Cả nhà kéo sang, chen chúc trong căn phòng thuê chật hẹp. Thiếu thốn đủ bề, nhưng tối nào mâm cơm cũng đủ mặt."
+          text: "Cả nhà kéo sang, chen chúc trong căn phòng thuê chật hẹp. Thiếu thốn đủ bề, nhưng tối nào mâm cơm cũng đủ mặt người thân."
           effects: { money: -0.12, relations: 3, happiness: 2 }
         - weight: 1
           bad: true
@@ -214,7 +214,7 @@
 
 - id: abroad_family_join
   status: reviewed
-  title: "Ngày đoàn tụ"
+  title: "Đoàn tụ"
   text: "Bao tháng ngày chờ đợi mòn mỏi, giấy tờ nay cũng đủ. Người nhà được cấp phép sang, bạn đứng thấp thỏm ở cửa đón, ngóng từng bóng người bước ra."
   when: "false"
   still: 'abroad && (facts.family_left || facts.child_with_grandparents)'
@@ -244,7 +244,7 @@
   status: reviewed
   sensitive: true
   heavy: [abuse]
-  title: "Món nợ phí môi giới"
+  title: "Nợ phí môi giới"
   text: "Công ty môi giới thu một khoản phí cắt cổ để đưa bạn sang đây. Giờ bạn mới ngã ngửa ra phần lớn tiền lương mấy tháng đầu đều phải đổ vào trả món nợ ấy."
   when: 'abroad && facts.status_abroad == "worker" && years_here <= 3 && !facts.recruitment_debt && age <= 50'
   scene: [ledger, night]
@@ -359,7 +359,7 @@
   status: reviewed
   sensitive: true
   heavy: [abuse]
-  title: "Lời mời việc nhẹ lương cao"
+  title: "Việc nhẹ lương cao"
   text: "Người quen trên mạng nhắn rủ đi làm văn phòng ở thành phố gần biên giới, lương cao ngất ngưởng, vé máy bay họ bao trọn. Càng đọc, bạn càng thấy có mùi bất thường."
   when: 'year >= 2015 && age >= 18 && age <= 45 && (abroad || territory startsWith "vietnam") && home_has.internet'
   scene: [desk, night]
@@ -398,7 +398,7 @@
 - id: abroad_entry_bar
   status: reviewed
   sensitive: true
-  title: "Lệnh cấm nhập cảnh"
+  title: "Cánh cửa khép lại"
   text: "Giấy trục xuất kèm một dòng chữ nhỏ: bạn không được xin nhập cảnh lại trong nhiều năm. Bạn đọc đi đọc lại câu đó, như thể đọc nhiều lần thì nó sẽ đổi."
   when: '!abroad && facts.deported && !facts.entry_bar'
   scene: [desk, night]
@@ -413,7 +413,7 @@
 
 - id: abroad_entry_bar_end
   status: reviewed
-  title: "Hết hạn cấm"
+  title: "Hết hạn cấm nhập cảnh"
   text: "Sang năm nay, lệnh cấm nhập cảnh trong hồ sơ của bạn đã mãn hạn."
   when: "false"
   still: 'facts.entry_bar'
@@ -427,7 +427,7 @@
 
 - id: abroad_wedding_far
   status: reviewed
-  title: "Đám cưới xem từ xa"
+  title: "Đám cưới qua màn hình"
   text: "Nhà có đám hỷ mà bạn kẹt không về được. Họ hàng mở điện thoại quay cho bạn xem ké, lẫn trong tiếng nhạc xập xình và tiếng cụng ly."
   when: '!abroad && facts.entry_bar && (alive.sibling > 0 || alive.child > 0) && age >= 25 && home_has.video_call'
   scene: [night, hearth]
@@ -449,7 +449,7 @@
 
 - id: abroad_bar_birth_far
   status: reviewed
-  title: "Cháu chào đời ở bên kia"
+  title: "Tiếng khóc bên kia"
   text: "Cuộc gọi nửa đêm báo tin vui: nhà vừa đón thêm một đứa nhỏ. Bạn nghe tiếng khóc chào đời của nó qua loa điện thoại, từ một nơi bạn chưa được phép quay lại."
   when: '!abroad && facts.entry_bar && (alive.sibling > 0 || alive.child > 0) && home_has.phone'
   scene: [night, hearth]
@@ -463,7 +463,7 @@
 # --- Moving on, and coming back --------------------------------------------------------------------------------------
 - id: abroad_third_country
   status: reviewed
-  title: "Đi tiếp sang một nước khác"
+  title: "Máu xê dịch"
   text: "Bao năm trôi qua, cơ hội ở đây chẳng còn như thuở ban đầu. Người đồng hương bảo nước khác lương khá hơn, giấy tờ lại dễ thở hơn; máu xê dịch trong bạn lại nổi lên."
   when: 'abroad && facts.migrated != "" && years_here >= 6 && age >= 25 && age <= 55 && !facts.third_move && facts.status_abroad != "irregular" && !facts.passport_held'
   scene: [city, night]
@@ -576,7 +576,7 @@
 # Routines and obligations after arrival or return. These cards do not change legal status.
 - id: abroad_new_room_tradeoff
   status: reviewed
-  title: "Hai chỗ ở vừa tầm tiền"
+  title: "Hai chỗ ở"
   text: "Một căn phòng gần những nơi bạn hay đến nhưng tối nào cũng nghe tiếng người lên xuống. Chỗ còn lại yên hơn, đổi lại bạn phải đi xa mới mua được thứ cần."
   when: 'abroad && age >= 18 && years_here <= 3 && len(home.with) == 0 && savings >= 0.025 && !assets.house && !state_housing && facts.status_abroad in ["worker", "resident", "citizen"]'
   scene: [hearth, desk]
@@ -598,7 +598,7 @@
 
 - id: abroad_work_count_hours
   status: reviewed
-  title: "Buổi làm còn thiếu trong sổ"
+  title: "Buổi làm thiếu trong sổ"
   text: "Khi tính lại tiền công, bạn thấy thiếu một buổi mình nhớ đã làm. Người giữ sổ vẫn còn ở đó, còn đồng nghiệp từng làm cùng buổi ấy đang chuẩn bị về."
   when: 'abroad && facts.status_abroad == "worker" && occupation in ["carpenter", "loom_worker", "brickmaker", "mill_worker", "line_worker", "shop_assistant", "tailor"] && occupation_years >= 1 && age >= 18 && !retired'
   scene: [desk, ledger]
@@ -624,7 +624,7 @@
 
 - id: abroad_portfolio_first_show
   status: reviewed
-  title: "Một việc từng làm ở quê"
+  title: "Bản mẫu từ quê"
   text: "Ở buổi gặp người cùng nghề, có người hỏi bạn từng làm được việc gì trước khi sang đây. Bạn có thể cho họ xem một bản mẫu, hoặc xin họ góp ý về cách người ở đây làm việc ấy."
   when: 'abroad && age >= 23 && years_here <= 8 && facts.status_abroad in ["worker", "resident", "citizen"] && facts.edu in ["bachelor", "master", "doctorate"] && facts.field in ["engineering", "it", "arts"] && !retired'
   scene: [desk, day]
@@ -648,7 +648,7 @@
 
 - id: abroad_student_two_study_groups
   status: reviewed
-  title: "Buổi học thêm sau giờ"
+  title: "Nhóm học sau giờ"
   text: "Hai nhóm rủ bạn cùng chuẩn bị bài. Một nhóm có người có thể giải thích bằng tiếng bạn quen, nhóm kia muốn đổi cho nhau phần mình làm khó nhất."
   when: 'abroad && age >= 16 && age <= 45 && facts.status_abroad == "student" && facts.studied_abroad && years_here <= 2'
   scene: [desk, day]
@@ -672,7 +672,7 @@
 - id: abroad_child_keepsake_choice
   status: reviewed
   sensitive: true
-  title: "Gửi gì cho con ở quê"
+  title: "Tấm ảnh gửi về"
   text: "Con gửi lời hỏi nơi bạn sống trông ra sao. Bạn tìm được một tấm ảnh để gửi, nhưng còn muốn kể điều gì đó chỉ hai người mới hiểu."
   when: 'abroad && age >= 20 && facts.family_left && grown_children > 0 && home.children_here == 0 && kin.estranged.child == 0'
   scene: [desk, envelope]
@@ -696,7 +696,7 @@
 
 - id: abroad_resident_street_book
   status: reviewed
-  title: "Cuốn sách nhỏ về khu phố"
+  title: "Cuốn sách của khu phố"
   text: "Một nhóm hàng xóm đang gom chuyện về những người từng đến sống ở đây. Họ mời bạn kể chuyện mình, hoặc giúp họ hỏi chuyện một người mới dọn tới."
   when: 'abroad && age >= 20 && years_here >= 7 && facts.status_abroad in ["resident", "citizen"]'
   scene: [city, desk]
@@ -719,7 +719,7 @@
 
 - id: abroad_old_room_return_plan
   status: reviewed
-  title: "Một lời rủ về quê làm ăn"
+  title: "Lời rủ về quê"
   text: "Có người ở quê ngỏ ý muốn làm chung nếu bạn về. Họ mới nói được việc gì sẽ chia cho ai, còn bạn vẫn đang sắp xếp cuộc sống ở đây."
   when: 'abroad && age >= 23 && age <= 65 && years_here >= 5 && facts.status_abroad in ["resident", "citizen"] && facts.migrated == territory && !facts.passport_held'
   scene: [ledger, envelope]
@@ -742,7 +742,7 @@
 
 - id: abroad_return_skill_exchange
   status: reviewed
-  title: "Truyền lại một tay nghề"
+  title: "Truyền nghề"
   text: "Sau khi về quê, có người thấy cách bạn làm việc hơi khác trước và ngỏ ý muốn học. Họ hẹn một buổi bạn vẫn dành để làm nốt việc của mình."
   when: '!abroad && facts.returned && years_here <= 7 && age >= 23 && occupation in ["carpenter", "tailor", "brickmaker", "mechanic", "smith", "welder"] && skills.craft >= 20 && !retired'
   scene: [desk, day]
@@ -765,7 +765,7 @@
 - id: abroad_bar_send_words
   status: reviewed
   sensitive: true
-  title: "Lời nhắn cho buổi gặp ở bên kia"
+  title: "Lời nhắn gửi từ xa"
   text: "Một người từng quen bạn lúc ở nước ngoài báo sắp có buổi gặp lại. Trong thời gian bị cấm nhập cảnh, bạn chỉ có thể góp mặt qua lời nhắn họ đem tới."
   when: '!abroad && age >= 18 && facts.deported && facts.entry_bar'
   scene: [desk, envelope]
@@ -788,7 +788,7 @@
 - id: abroad_irregular_food_for_two
   status: reviewed
   sensitive: true
-  title: "Ngồi lại ăn một bữa"
+  title: "Bữa cơm chung"
   text: "Một người gặp bạn vài lần đặt thêm một phần ăn rồi mời bạn ngồi chung. Những chuyện về giấy tờ còn làm bạn mệt, còn họ chỉ hỏi có muốn ăn cùng không."
   when: 'abroad && facts.status_abroad == "irregular" && age >= 18 && years_here >= 1'
   scene: [hearth, day]
