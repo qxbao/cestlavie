@@ -981,7 +981,15 @@ func (l *Life) advanceBusinesses() []Entry {
 		if b.Venture {
 			entries = append(entries, l.advanceVenture(i, shrunk)...)
 		}
+		before := b.Value
 		l.revalue(b)
+		// A valuation that leaps (a firm first valued at its profit times its multiple) says so: net worth twelve times
+		// higher with no line was read as a bug (2026-12-02 playtest; the user chose to keep ADR 0021's valuation).
+		if before > 0 && b.Value >= 3*before {
+			entries = append(entries, Entry{EventID: "business_valued", Title: b.Title, MoneyChange: b.Value - before,
+				Text: b.Title + " làm ăn có lãi nên được định giá theo số lời nó làm ra mỗi năm. Phần của bạn trong cơ nghiệp giờ đáng giá gấp mấy lần năm trước.",
+				Kind: KindSystem, Tone: content.ToneGood})
+		}
 		entries = append(entries, l.founderFame(b)...)
 		i++
 	}
