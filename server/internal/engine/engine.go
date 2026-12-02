@@ -1147,7 +1147,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.hookRetire(pick.Retire, &e)
 	l.hookOffice(pick.Office, &e)
 	l.hookBusiness(pick.Business, &e)
-	e.Text = l.fillFamilyNames(e.Text)
+	e.Title, e.Text = l.fillFamilyNames(e.Title), l.fillFamilyNames(e.Text) // titles too: "{Parents} không đồng ý" (2026-12-02 replay)
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
 	l.moveWithin(pick.Residence, &e)
@@ -1232,7 +1232,7 @@ func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 	for i := range e.Choices {
 		c := &e.Choices[i]
 		if c.Available(env) && l.offered(e, c, offers) {
-			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes),
+			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: l.fillFamilyNames(c.Label), Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes),
 				Detail: c.Detail, Prospect: l.prospectOf(e.ID, c)})
 			if e.Remember && l.answers[e.ID] == c.ID {
 				d.Previous = c.ID
