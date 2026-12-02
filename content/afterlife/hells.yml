@@ -19,6 +19,22 @@ realms:
       - { to: ten_courts, kind: sentence, when: "soul.karma <= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
       - { to: hell_2, kind: sentence, when: "soul.karma >= 62", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 2 – Bạt Thiệt." }
     gate_options: &hell_gate
+      - &germany_east_home
+        id: germany_east_home
+        label: Một gia đình gần ga Leipzig
+        cost_text: Quanh nhà lúc nào cũng nghe tiếng tàu qua.
+        when: origin == "germany_east"
+        years: [1850, 2026]
+        territories: [germany_east]
+        start: { happiness: -2 }
+      - &germany_west_home
+        id: germany_west_home
+        label: Một gia đình sống bên sông Rhein
+        cost_text: Những năm nước dâng, cả nhà phải dọn đồ lên cao.
+        when: origin == "germany_west"
+        years: [1850, 2026]
+        territories: [germany_west]
+        start: { money: -0.15 }
       - &indonesia_underworld_restraint
         id: indonesia_underworld_restraint
         label: Một nhà đi làm thuê ở Indonesia

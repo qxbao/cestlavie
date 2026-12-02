@@ -45,6 +45,22 @@ realms:
       - { to: pitrloka, kind: offer, when: "soul.punya >= 40", label: "Về Pitrloka", text: "Khói lễ shraddha của con cháu bay tới, mở lối cho bạn về Pitrloka cùng các bậc tổ tiên." }
       - { to: naraka, kind: sentence, when: "soul.papa >= 50", text: "Bản án đã định: bạn bị giải xuống Naraka – Cõi trả nghiệp." }
     gate_options:
+      - &germany_east_home
+        id: germany_east_home
+        label: Một gia đình gần ga Leipzig
+        cost_text: Quanh nhà lúc nào cũng nghe tiếng tàu qua.
+        when: origin == "germany_east"
+        years: [1850, 2026]
+        territories: [germany_east]
+        start: { happiness: -2 }
+      - &germany_west_home
+        id: germany_west_home
+        label: Một gia đình sống bên sông Rhein
+        cost_text: Những năm nước dâng, cả nhà phải dọn đồ lên cao.
+        when: origin == "germany_west"
+        years: [1850, 2026]
+        territories: [germany_west]
+        start: { money: -0.15 }
       - &indonesia_hindu_home
         id: indonesia_hindu_home
         label: Một nhà thợ thủ công ở Indonesia
@@ -125,6 +141,8 @@ realms:
       - { to: yamapuri, kind: sentence, when: "soul.prana >= 60", text: "Sứ giả của Yama tìm đến, đưa bạn qua sông về Yamapuri – Kinh thành của Yama." }
       - { to: pitrloka, kind: offer, when: "soul.punya >= 45 && soul.papa <= 35", label: "Về với tổ tiên", text: "Lễ cúng của người nhà đã đủ, các bậc tổ tiên ở Pitrloka gọi bạn về đoàn tụ." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_hindu_home
       - *h_norway
       - &h_assam_tea
@@ -159,6 +177,8 @@ realms:
     moves:
       - { to: yamapuri, kind: sentence, when: "soul.papa <= 15", text: "Hạn phạt đã mãn, bạn được đưa về Yamapuri – Kinh thành của Yama." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_hindu_home
       - *h_norway
       - *h_calcutta_lane
@@ -179,6 +199,8 @@ realms:
     moves:
       - { to: yamapuri, kind: offer, after: 3, label: "Lên Yamapuri xin xét lại", text: "Một sứ giả của Yama đi ngang các sảnh ngọc, hỏi bạn có muốn lên Yamapuri để được xét lại không." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_hindu_home
       - *h_norway
       - &h_punjab_soldiers
@@ -203,6 +225,8 @@ realms:
     moves:
       - { to: svarga, kind: offer, when: "soul.punya >= 65 && soul.papa <= 20", label: "Lên Svarga", text: "Một vệt sáng từ Svarga rọi xuống Pitrloka, gọi những linh hồn đủ phước báu đi lên." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_hindu_home
       - *h_norway
       - *h_ganga_village
@@ -231,6 +255,8 @@ realms:
       - { to: brahmaloka, kind: offer, when: "soul.punya >= 85 && soul.papa <= 15", label: "Đi tiếp lên Brahmaloka", text: "Phía trên cả cõi trời của Indra, Brahmaloka mở ra cho những linh hồn đã gần buông bỏ hết." }
       - { to: yamapuri, kind: sentence, when: "soul.punya <= 20", text: "Phước báu đã cạn, bạn rơi khỏi Svarga, xuống Yamapuri – Kinh thành của Yama." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_hindu_home
       - *h_norway
       - *h_ganga_village
@@ -264,6 +290,8 @@ realms:
       - { id: "bra_teach", name: "Dẫn dắt những linh hồn mới tới", growth: { punya: 1, papa: -1 }, meets: [{ role: friend, chance: 0.12 }] }
     abide: { when: "soul.punya >= 90 && soul.papa <= 10", label: "Đạt moksha, thoát vòng luân hồi" }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_hindu_home
       - *h_norway
       - *h_varanasi

@@ -1137,6 +1137,12 @@ func TestChristianJudgmentDiffersByDenomination(t *testing.T) {
 		}
 	}
 
+	for territory, want := range map[string]string{"germany_east": "christian:protestant", "germany_west": "christian:catholic"} {
+		if v := engine.Judge(c, territory, "none", false, 55, 50, nil); v.Faith != want || v.Dissolution {
+			t.Errorf("no religion in %s: got %+v, want judgment as %s", territory, v, want)
+		}
+	}
+
 	// Purgatory is for Catholics only, the toll-houses for the Orthodox only, over a grid of Lives.
 	for terr, forbidden := range map[string][]string{catholic: {"toll_houses"}, orthodox: {"purgatory"}, protestant: {"purgatory", "toll_houses"}} {
 		for _, devotion := range []int{0, 20, 40, 60, 80, 100} {

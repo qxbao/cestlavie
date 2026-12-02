@@ -36,6 +36,22 @@ realms:
     moves:
       - { to: gan_eden, kind: sentence, when: "soul.stain <= 12", text: "Hạn phạt đã mãn, bạn được đưa về Gan Eden – Vườn Địa Đàng." }
     gate_options:
+      - &germany_east_home
+        id: germany_east_home
+        label: Một gia đình gần ga Leipzig
+        cost_text: Quanh nhà lúc nào cũng nghe tiếng tàu qua.
+        when: origin == "germany_east"
+        years: [1850, 2026]
+        territories: [germany_east]
+        start: { happiness: -2 }
+      - &germany_west_home
+        id: germany_west_home
+        label: Một gia đình sống bên sông Rhein
+        cost_text: Những năm nước dâng, cả nhà phải dọn đồ lên cao.
+        when: origin == "germany_west"
+        years: [1850, 2026]
+        territories: [germany_west]
+        start: { money: -0.15 }
       - id: no_trondheim_coat
         label: Một gia đình thợ may ở Trondheim
         cost_text: Bạn phải dùng lại cả những mảnh vải nhỏ nhất.
@@ -81,6 +97,8 @@ realms:
       - { id: "ged_gather", name: "Quây quần bên người thân đã khuất", growth: { spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "ged_rest", name: "Nghỉ ngơi trong ngày Sabbath không dứt", growth: { spirit: 2, mitzvah: -1 } }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - id: no_oslo_bookshop
         label: Một gia đình trông hiệu sách ở Oslo
         cost_text: Có những tối bạn phải ở lại kiểm sổ đến khi phố tắt đèn.
@@ -121,6 +139,8 @@ realms:
       - { to: gan_eden, kind: offer, when: "soul.mitzvah >= 55 && soul.stain <= 25", label: "Lên Vườn Địa Đàng", text: "Giữa chốn lặng im có tiếng gọi tên bạn: những việc thiện bạn từng làm đã mở lối lên Vườn Địa Đàng." }
       - { to: gehinnom, kind: sentence, when: "soul.stain >= 30", text: "Bản án đã định: bạn bị giải xuống Gehinnom – Nơi thanh tẩy." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - id: no_old_photographs
         label: Một gia đình giữ lại ảnh của những người đi xa
         cost_text: Mỗi lần giở tập ảnh, bạn lại nghe thêm một tên người cần nhớ.
