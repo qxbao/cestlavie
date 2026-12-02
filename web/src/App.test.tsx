@@ -619,7 +619,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     expect(screen.getAllByText("Tay nghề").length).toBeGreaterThan(0);
     expect(screen.getByRole("region", { name: "Di sản" })).toBeTruthy();
     expect(screen.getByText("Dấu ấn lịch sử")).toBeTruthy();
-    expect(within(judgment).getByText(/^Tôn giáo khi qua đời/)).toBeTruthy();
+    expect(within(judgment).getByText(/^Tôn giáo bạn theo khi qua đời/)).toBeTruthy();
     expect(judgment.textContent).toContain("Cõi giới: Cõi Âm");
     await act(() => clock.advanceTimersByTimeAsync(1_999));
     expect(fake.chosen).toEqual([...beforeAuto, "job:potter"]);
@@ -640,7 +640,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   // The Afterlife runs on the same clock with the Realm's stats and Realm Pursuits; the Pursuit that
   // opens the Rebirth Gate can be picked while the clock runs.
-  expect(screen.getByText(/^Ở Hậu kiếp, thời gian/)).toBeTruthy();
+  expect(screen.getByText(/^Hậu kiếp tính từ năm bạn đặt chân/)).toBeTruthy();
   expect(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" }).textContent).toContain("12 Tiền âm phủ");
   let loseBatchResponse: () => void = () => {};
   fake.cappedBatchResponse = new Promise<void>((resolve) => { loseBatchResponse = resolve; });
@@ -727,5 +727,5 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
       <App api={kalpaApi} initialLifeId="kalpa-life" />
     </QueryClientProvider>,
   );
-  expect(await screen.findByRole("img", { name: "Đại kiếp", description: /ba cõi vừa tàn.*thế giới mới/i })).toBeTruthy();
+  expect(await screen.findByRole("img", { name: "Đại kiếp", description: /ba cõi vừa lụi tàn.*thế giới mới/i })).toBeTruthy();
 }, 60_000 * Number(import.meta.env.CLV_TIMEOUT_SCALE ?? 1)); // two real-clock waits for a year to pass on a slow CI runner
