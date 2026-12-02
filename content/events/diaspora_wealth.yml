@@ -104,7 +104,8 @@
   status: reviewed
   title: "Căn nhà ở làng"
   text: "Những lần về quê, bạn nhận ra đời mình giờ có hai chỗ: nơi đang sống và nơi mình lớn lên. Ngôi nhà cũ ở quê đã xuống cấp, và cả xóm hay hỏi khi nào bạn xây lại."
-  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1990 && age >= 35 && wealth >= 75'
+  # "Những lần về quê": only a Life that has gone home since it left (home_visit counts from arrival until a visit)
+  when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1990 && age >= 35 && wealth >= 75 && home_visit < years_here'
   scene: [village, day]
   weight: 10
   once: true
@@ -178,6 +179,7 @@
   choices:
     - id: factory
       label: "Về mở xưởng cùng một đối tác trong nước"
+      when: 'home_closed == "" && facts.status_abroad != "irregular"' # a trip home (2026-12-02 playtest)
       outcomes:
         - weight: 2
           text: "Xưởng chạy sau một năm lo giấy tờ. Hàng xuất đi đều, công nhân đông dần; mỗi dịp về nước, bạn được đón như người mang việc làm về quê."
@@ -357,6 +359,7 @@
           effects: { money: -0.6, relations: -5, happiness: -3 }
     - id: mediate
       label: "Về quê dàn xếp trước bàn thờ họ"
+      when: 'home_closed == "" && facts.status_abroad != "irregular"' # a trip home (2026-12-02 playtest)
       outcomes:
         - weight: 2.5
           text: "Bạn về, ngồi trước bàn thờ tổ tiên cùng các cụ trong họ, và cả nhà thống nhất cách chia. Không ai thật sự hài lòng, nhưng ai cũng giữ được mặt."
@@ -451,6 +454,7 @@
           effects: { money: -0.05, relations: 1 }
     - id: summer
       label: "Đưa các con về quê ở một mùa hè"
+      when: 'home_closed == "" && facts.status_abroad != "irregular"' # a trip home (2026-12-02 playtest)
       outcomes:
         - weight: 2
           text: "Các con tắm sông, ăn cơm với ông bà, bị muỗi đốt và chê nóng. Trên máy bay về, chúng hỏi bao giờ lại được về, bằng thứ tiếng Việt vụng về của mình."
@@ -506,6 +510,7 @@
   choices:
     - id: factory
       label: "Về mở xưởng ở khu kinh tế gần quê"
+      when: 'home_closed == "" && facts.status_abroad != "irregular"' # a trip home (2026-12-02 playtest)
       outcomes:
         - weight: 2.5
           text: "Xưởng đi vào sản xuất khi khu công nghiệp còn nhiều bãi đất trống. Hàng của bạn xuất đi đều, và người trong huyện coi bạn là người đã mang việc làm về quê."
@@ -605,7 +610,7 @@
 
 - id: dw_in_parents_care
   status: reviewed
-  title: "Chăm sóc cha mẹ từ xa"
+  title: "Chăm sóc {parents} từ xa"
   text: "Ở quê, người lớn tuổi trong nhà ngày càng yếu và nhắn rằng không muốn làm phiền bạn. Trong khi đó, giữa hai nơi, bạn tự hỏi liệu chuyện thuê người chăm sóc có thay được bàn tay con cái hay không."
   when: 'abroad && origin == "india" && !in_prison && year >= 1975 && age >= 35 && wealth >= 65 && (alive.mother > 0 || alive.father > 0)'
   scene: [hearth, night]
@@ -635,6 +640,7 @@
           effects: { money: -0.2, happiness: -4, relations: -1 }
     - id: visit
       label: "Về ở cạnh một thời gian"
+      when: 'home_closed == "" && facts.status_abroad != "irregular"' # a trip home (2026-12-02 playtest)
       outcomes:
         - weight: 1
           text: "Bạn xin nghỉ mấy tháng, về ngủ lại giường cũ trong căn phòng quen thuộc. Thời gian ấy ngắn, và có lẽ vì ngắn nên bạn nhớ rõ từng buổi sáng."

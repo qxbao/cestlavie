@@ -7,7 +7,7 @@
 - id: kin_childhood_friend
   status: reviewed
   title: "Người bạn đầu tiên"
-  text: "Có một đứa trẻ cùng tuổi hay đứng nhìn bạn chơi từ đầu ngõ. Hôm nay, đứa trẻ ấy chìa ra một món đồ chơi tự làm."
+  text: "Có một đứa trẻ trong xóm hay đứng nhìn bạn chơi từ đầu ngõ. Hôm nay, đứa trẻ ấy chìa ra một món đồ chơi tự làm."
   when: "age >= 7 && age <= 11 && alive.friend == 0"
   scene: [hearth]
   weight: 14
@@ -176,7 +176,7 @@
 
 - id: kin_parent_quarrel
   status: reviewed
-  title: "Cha mẹ không đồng ý"
+  title: "{Parents} không đồng ý"
   text: "Cha hoặc mẹ không đồng tình với con đường bạn đang đi và nói thẳng điều đó. Cuộc trò chuyện nhanh chóng thành một cuộc cãi vã."
   when: "age >= 18 && age <= 55 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0"
   scene: [hearth]
@@ -208,8 +208,8 @@
 
 - id: kin_reconcile_parent
   status: reviewed
-  title: "Nối lại với cha mẹ"
-  text: "Đã mấy năm bạn và cha mẹ không nói chuyện. Hôm nay, một người họ hàng nhắn người trong nhà vẫn hay nhắc đến bạn."
+  title: "Nối lại với {parents}"
+  text: "Đã mấy năm bạn và {parents} không nói chuyện. Hôm nay, một người họ hàng nhắn người trong nhà vẫn hay nhắc đến bạn."
   when: "(alive.mother > 0 || alive.father > 0) && kin.estranged.parent > 0"
   scene: [hearth]
   weight: 1
@@ -541,7 +541,7 @@
 - id: kin_wide_parent_make_space
   status: reviewed
   title: "Chỗ để đồ trong nhà"
-  text: "Cha mẹ muốn dời một món đồ hay dùng sang chỗ dễ với tay hơn. Chỗ mới ấy lại trùng ngay góc bạn vẫn quen để đồ của mình."
+  text: "{Parents} muốn dời một món đồ hay dùng sang chỗ dễ với tay hơn. Chỗ mới ấy lại trùng ngay góc bạn vẫn quen để đồ của mình."
   when: "age >= 24 && age <= 80 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents > 0"
   scene: [hearth]
   weight: 3
@@ -551,7 +551,7 @@
       label: "Dọn đồ mình sang một bên"
       outcomes:
         - weight: 1
-          text: "Chỉ loáng một cái đã dọn xong. Từ nay cần dùng món ấy, cha mẹ tự với tay lấy được ngay."
+          text: "Chỉ loáng một cái đã dọn xong. Từ nay cần dùng món ấy, {parents} tự với tay lấy được ngay."
           effects: { relations: 1 }
           kin: [{ role: parent, bond: 3 }]
     - id: try_both
@@ -565,7 +565,7 @@
 - id: kin_wide_parent_short_stop
   status: reviewed
   title: "Ghé thăm chốc lát"
-  text: "Hôm nay bạn chỉ rảnh được một quãng ngắn để ghé thăm cha mẹ. Nếu cứ đợi tới ngày thong thả hẳn, chẳng biết bao giờ mới sắp xếp nổi."
+  text: "Hôm nay bạn chỉ rảnh được một quãng ngắn để ghé thăm {parents}. Nếu cứ đợi tới ngày thong thả hẳn, chẳng biết bao giờ mới sắp xếp nổi."
   when: "age >= 25 && age <= 82 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0 && !abroad"
   scene: [hearth]
   weight: 4
@@ -575,7 +575,7 @@
       label: "Ghé qua thăm một lát"
       outcomes:
         - weight: 1
-          text: "Bạn tạt qua vừa kịp uống chén nước hỏi thăm sức khỏe. Lúc tiễn ra cửa, cha mẹ dặn lần sau bận mấy cũng cứ ghé, dẫu chỉ vài phút."
+          text: "Bạn tạt qua vừa kịp uống chén nước hỏi thăm sức khỏe. Lúc tiễn ra cửa, {parents} dặn lần sau bận mấy cũng cứ ghé, dẫu chỉ vài phút."
           effects: { happiness: 1 }
           kin: [{ role: parent, bond: 4 }]
     - id: book
@@ -587,8 +587,8 @@
 
 - id: kin_wide_parent_keys
   status: reviewed
-  title: "Việc cha mẹ vẫn muốn tự làm"
-  text: "Cha mẹ kể dạo này có một việc lặt vặt làm hơi chật vật, nhưng chỉ muốn bạn đỡ hộ một khâu để phần còn lại vẫn tự tay xoay xở."
+  title: "Việc {parents} vẫn muốn tự làm"
+  text: "{Parents} kể dạo này có một việc lặt vặt làm hơi chật vật, nhưng chỉ muốn bạn đỡ hộ một khâu để phần còn lại vẫn tự tay xoay xở."
   when: "age >= 32 && age <= 86 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0 && oldest_parent >= 65"
   scene: [hearth]
   weight: 5
@@ -598,14 +598,14 @@
       label: "Hỏi rõ nên đỡ đúng khâu nào"
       outcomes:
         - weight: 1
-          text: "Bạn làm đúng phần được nhờ rồi đứng chờ. Xong xuôi, cha mẹ hào hứng kể lại cách mình tự xoay xở phần còn lại."
+          text: "Bạn làm đúng phần được nhờ rồi đứng chờ. Xong xuôi, {parents} hào hứng kể lại cách mình tự xoay xở phần còn lại."
           effects: { relations: 1 }
           kin: [{ role: parent, bond: 4 }]
     - id: offer
       label: "Đề nghị làm chung từ đầu"
       outcomes:
         - weight: 1
-          text: "Hai người xúm vào làm loáng cái đã xong. Sau đó, cha mẹ dặn kỹ lần tới vẫn muốn tự tay giữ phần việc của mình."
+          text: "Hai người xúm vào làm loáng cái đã xong. Sau đó, {parents} dặn kỹ lần tới vẫn muốn tự tay giữ phần việc của mình."
           effects: { happiness: 1 }
           kin: [{ role: parent, bond: 2 }]
 

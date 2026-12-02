@@ -24,7 +24,9 @@ titles, pay multiplier, minimum years, retirement age, term (for elected Offices
 Offices such as the minister of defence (from the army track in Vietnam, China and the USSR; from the politics track
 in the USA and Britain, where a general resigns first). A row also declares its **way up**: `election` (USA, Britain,
 India, the Republic of Vietnam), `appointment` (party states: the DRV and SRV, the PRC, the USSR) or `court` (Đại Nam,
-Qing, the Russian Empire: exam degrees and recommendation). Colonial Polities set a lower ceiling for native Lives
+Qing, the Russian Empire: exam degrees and recommendation). The row's way words the bids of the politics track; a bid
+on the army track always reads as the way `command` (a rank is sought from superiors, never from voters; 2026-12-02
+playtest). Colonial Polities set a lower ceiling for native Lives
 (a Tổng đốc, a Thượng thư of the protectorate court). A row may close Offices to women where history did (the Nguyễn
 and Qing courts; American elections before 1920), with a plain Vietnamese `locked` line. No row offers a throne or
 any hereditary rank. contentlint refuses a Polity without a row.

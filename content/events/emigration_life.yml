@@ -648,11 +648,14 @@
             - { when: 'heat >= 35', mult: 0.4, why: "hồ sơ của bạn có dấu vết bị chú ý" }
         - weight: 1
           bad: true
-          text: "Đơn bị từ chối vì thu nhập của bạn chưa đủ để bảo đảm không cần trợ cấp."
+          text: "Đơn bị từ chối: hồ sơ của bạn chưa chứng minh được bạn tự lo liệu được mà không cần trợ cấp."
           effects: { happiness: -4 }
           then: abroad_residence_appeal
+          # wealth is a percentile of net worth, not pay: a worker earning well with little saved was told their income
+          # fell short (2026-12-02 playtest); a job counts for more than savings
           odds:
-            - { when: 'wealth < 30', mult: 4, why: "thu nhập của bạn chưa đủ để bảo đảm tự lo liệu" }
+            - { when: 'wealth < 30 && occupation == ""', mult: 4, why: "bạn không có việc làm, cũng chẳng có bao nhiêu của để dành" }
+            - { when: 'wealth < 30 && occupation != ""', mult: 1.5, why: "bạn có việc làm nhưng chưa dành dụm được bao nhiêu" }
         - weight: 0.5
           bad: true
           text: "Đơn bị từ chối: người xét hồ sơ nêu rõ những lần vi phạm trong quá khứ của bạn."
@@ -867,6 +870,9 @@
   title: "Sống không giấy tờ"
   text: "Nhiều năm rồi bạn sống ở đây mà không có giấy tờ hợp lệ. Mỗi lần có tiếng gõ cửa, bạn lại giật mình."
   when: 'facts.status_abroad == "irregular" && years_here >= 2'
+  # Planned by stay_anyway and again by hide: weight 25 among a modern host's thousands of cards still left an
+  # undocumented Life of 58 years abroad without it (2026-12-02 playtest).
+  still: 'abroad && facts.status_abroad == "irregular"'
   scene: [night, hearth]
   # 3 left an undocumented Life of 28 years abroad without meeting it once (playtest 2026-12-01).
   weight: 25
@@ -890,12 +896,21 @@
           effects: { happiness: -6, money: -0.05 }
           move_to: origin
           facts: { set: [deported], clear: [migrated, status_abroad] }
+    - id: spouse
+      label: "Bàn với bạn đời chuyện làm giấy tờ theo diện vợ chồng"
+      when: 'home.partner == "spouse"'
+      outcomes:
+        - weight: 1
+          text: "Tối đó hai người ngồi bàn đến khuya. Bạn đời hứa sẽ cùng bạn đi hỏi thủ tục ngay trong năm tới."
+          effects: { relations: 1 }
+          plan: { event: abroad_irregular_spouse_petition, in_years: 1 }
     - id: hide
       label: "Tiếp tục sống ẩn mình"
       outcomes:
         - weight: 3
           text: "Bạn lại thêm một năm làm chui lủi. Không ai hỏi giấy tờ, bạn cũng chẳng dám nghỉ ngày nào."
           effects: { happiness: -2, health: -1 }
+          plan: { event: abroad_status_irregular, in_years: 5 } # the question comes back while the Life stays hidden
         - weight: 1
           bad: true
           text: "Một đợt kiểm tra bất ngờ ập đến chỗ làm. Bạn bị giữ lại, rồi bị đưa về nước."
@@ -913,6 +928,7 @@
   title: "Đơn bảo lãnh vợ chồng"
   text: "Bạn đời giục bạn làm giấy tờ theo diện vợ chồng. Muốn vậy phải ra trình diện, khai hết những năm sống chui, rồi chờ họ xét."
   when: 'abroad && facts.status_abroad == "irregular" && home.partner == "spouse" && age >= 18'
+  still: 'abroad && facts.status_abroad == "irregular" && home.partner == "spouse"' # also planned by abroad_status_irregular
   scene: [desk, day]
   weight: 20
   once: true
@@ -967,6 +983,7 @@
           text: "Bạn quyết định ở lại. Từ hôm đó, tên bạn không còn nằm trên giấy tờ nào ở đây."
           effects: { happiness: -2, heat: 4 }
           facts: { set_values: { status_abroad: irregular }, set: [overstayed] }
+          plan: { event: abroad_status_irregular, in_years: 3 }
 
 # --- A migrant's life --------------------------------------------------------------------------------------------
 - id: abroad_homesick

@@ -67,35 +67,35 @@
 - id: love_intro_park_market
   status: reviewed
   title: "Chợ mai mối trong công viên"
-  text: "Cha mẹ ghi tuổi tác, chiều cao, học vấn, nghề nghiệp của bạn lên tờ giấy, mang ra công viên kẹp dây cùng hàng trăm tờ khác. Mấy hôm sau, cha mẹ về khoe đã tìm được nhà có con hợp tuổi."
+  text: "{Parents} ghi tuổi tác, chiều cao, học vấn, nghề nghiệp của bạn lên tờ giấy, mang ra công viên kẹp dây cùng hàng trăm tờ khác. Mấy hôm sau, {parents} về khoe đã tìm được nhà có con hợp tuổi."
   when: 'age >= 25 && age <= 38 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && territory == "china" && year >= 2005 && residence == "urban" && (alive.mother > 0 || alive.father > 0)'
   scene: [city, day]
   weight: 16
   choices:
     - id: meet
-      label: "Nể cha mẹ, đi gặp một lần"
+      label: "Nể {parents}, đi gặp một lần"
       outcomes:
         - weight: 2
-          text: "Bữa cơm đầu tiên có cả hai bên cha mẹ, ai cũng hỏi han như phỏng vấn. Khi người lớn vừa về, {partner} khẽ thở phào, cả hai cùng bật cười."
+          text: "Bữa cơm đầu tiên có cả hai bên gia đình, ai cũng hỏi han như phỏng vấn. Khi người lớn vừa về, {partner} khẽ thở phào, cả hai cùng bật cười."
           effects: { happiness: 2 }
           facts: { set: [dating, introduced_match] }
           partner: { add: partner }
           plan: { event: love_propose, in_years: 2 }
         - weight: 3
           bad: true
-          text: "Hai người lịch sự với nhau suốt bữa ăn, rồi lặng lẽ không liên lạc lại. Cuối tuần sau, cha mẹ bạn lại mang tờ giấy ra công viên."
+          text: "Hai người lịch sự với nhau suốt bữa ăn, rồi lặng lẽ không liên lạc lại. Cuối tuần sau, {parents} bạn lại mang tờ giấy ra công viên."
           effects: { happiness: -1 }
     - id: stop
-      label: "Xin cha mẹ đừng mang tờ giấy ra nữa"
+      label: "Xin {parents} đừng mang tờ giấy ra nữa"
       outcomes:
         - weight: 1
-          text: "Cha mẹ im lặng một lúc rồi gấp tờ giấy lại. Bữa cơm hôm ấy cả nhà ăn mà không ai nói câu nào."
+          text: "{Parents} im lặng một lúc rồi gấp tờ giấy lại. Bữa cơm hôm ấy cả nhà ăn mà không ai nói câu nào."
           effects: { relations: -2, happiness: 1 }
 
 - id: love_intro_matrimonial
   status: reviewed
   title: "Mục tìm hôn phối"
-  text: "Cha mẹ bạn đăng mấy dòng về bạn trong mục tìm hôn phối của tờ báo, ghi rõ quê quán, học vấn và cộng đồng. Vài tuần sau, có thư trả lời từ một gia đình cùng cộng đồng."
+  text: "{Parents} bạn đăng mấy dòng về bạn trong mục tìm hôn phối của tờ báo, ghi rõ quê quán, học vấn và cộng đồng. Vài tuần sau, có thư trả lời từ một gia đình cùng cộng đồng."
   when: 'age >= 20 && age <= 35 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && territory == "india" && year >= 1975 && (alive.mother > 0 || alive.father > 0)'
   scene: [hearth, envelope]
   weight: 14
@@ -111,14 +111,14 @@
           plan: { event: love_propose, in_years: 1 }
         - weight: 2
           bad: true
-          text: "Đến buổi gặp thứ hai thì nhà kia xin thôi, viện cớ lá số không hợp. Cha mẹ bạn lại ngồi đọc mục báo ấy mỗi sáng chủ nhật."
+          text: "Đến buổi gặp thứ hai thì nhà kia xin thôi, viện cớ lá số không hợp. {Parents} bạn lại ngồi đọc mục báo ấy mỗi sáng chủ nhật."
           effects: { happiness: -1 }
     - id: site
       label: "Tự lập hồ sơ trên trang mai mối"
       when: 'year >= 2000 && home_has.internet'
       outcomes:
         - weight: 3
-          text: "Bạn tự viết vài dòng về mình và chọn kỹ từng tấm ảnh. Sau nhiều lần trò chuyện, bạn hẹn gặp {partner} ở một quán cà phê, rồi mới kể với cha mẹ."
+          text: "Bạn tự viết vài dòng về mình và chọn kỹ từng tấm ảnh. Sau nhiều lần trò chuyện, bạn hẹn gặp {partner} ở một quán cà phê, rồi mới kể với {parents}."
           effects: { happiness: 2 }
           facts: { set: [dating, introduced_match] }
           partner: { add: partner }
@@ -128,33 +128,33 @@
           text: "Hồ sơ có nhiều người xem nhưng chẳng ai hợp. Mấy tháng sau bạn ẩn nó đi cho đỡ mệt."
           effects: { happiness: -1 }
     - id: decline
-      label: "Xin cha mẹ cho tự lo chuyện này"
+      label: "Xin {parents} cho tự lo chuyện này"
       outcomes:
         - weight: 1
-          text: "Cha mẹ không vui, nhưng cất lá thư đi. Họ dặn bạn đừng để lỡ tuổi."
+          text: "{Parents} không vui, nhưng cất lá thư đi, chỉ dặn bạn đừng để lỡ tuổi."
           effects: { relations: -2 }
 
 - id: love_match_family_objects
   status: reviewed
   title: "Gia đình không thuận"
-  text: "Cha mẹ hay tin bạn qua lại với người khác cộng đồng. Cả nhà phản đối, họ hàng xì xào bàn tán, có người còn đánh tiếng mai mối chỗ khác."
+  text: "{Parents} hay tin bạn qua lại với người khác cộng đồng. Cả nhà phản đối, họ hàng xì xào bàn tán, có người còn đánh tiếng mai mối chỗ khác."
   when: 'facts.dating && alive.partner > 0 && !facts.introduced_match && territory == "india" && year >= 1975 && (alive.mother > 0 || alive.father > 0)'
   scene: [hearth]
   weight: 6
   once: true
   choices:
     - id: persuade
-      label: "Kiên nhẫn thuyết phục cha mẹ"
+      label: "Kiên nhẫn thuyết phục {parents}"
       outcomes:
         - weight: 2
-          text: "Sau nhiều tháng, cha mẹ đồng ý gặp {partner}. Buổi uống trà ấy còn gượng gạo, nhưng không ai đứng dậy bỏ về."
+          text: "Sau nhiều tháng, {parents} đồng ý gặp {partner}. Buổi uống trà ấy còn gượng gạo, nhưng không ai đứng dậy bỏ về."
           effects: { relations: -1 }
           partner: { bond: 5 }
           odds:
             - { when: "relations >= 50", mult: 1.5, why: "lời bạn nói có trọng lượng trong nhà" }
         - weight: 2
           bad: true
-          text: "Cha mẹ vẫn một mực không nghe. Chuyện giữa bạn và {partner} kéo dài trong im lặng và mệt mỏi."
+          text: "{Parents} vẫn một mực không nghe. Chuyện giữa bạn và {partner} kéo dài trong im lặng và mệt mỏi."
           effects: { relations: -3, happiness: -2 }
           partner: { bond: -3 }
     - id: marry_anyway

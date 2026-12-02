@@ -233,7 +233,7 @@
 - id: tycoon_press_expose
   status: reviewed
   title: "Báo chí đăng loạt bài về hãng"
-  text: "Một tờ báo điều tra đăng loạt bài về chuyện hãng ép giá nhà cung cấp và chậm trả lương công nhân ở các xưởng vệ tinh. Tên bạn nằm ngay dòng đầu."
+  text: "Một tờ báo điều tra đăng loạt bài về chuyện hãng ép giá nhà cung cấp và chậm trả lương người làm ở các đơn vị vệ tinh. Tên bạn nằm ngay dòng đầu."
   when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
   scene: [desk, day]
   weight: 7
@@ -267,7 +267,8 @@
   status: reviewed
   title: "Tai nạn ở xưởng lớn"
   text: "Một vụ tai nạn xảy ra ở xưởng lớn nhất của hãng, có người làm bị thương nặng. Cơ quan chức năng hỏi ai chịu trách nhiệm, và ban điều hành nhìn về phía bạn."
-  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1900 && !in_prison && !state_jobs'
+  # a firm with workshops: a software or online firm has no "xưởng lớn nhất" (2026-12-02 playtest)
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1900 && !in_prison && !state_jobs && (businesses["brick_kiln"] || businesses["rice_mill"] || businesses["textile_mill"] || businesses["carpentry_shop"] || businesses["print_shop"] || businesses["bakery"] || businesses["auto_repair"] || businesses["trucking"])'
   scene: [night, fire]
   heavy: [violence]
   weight: 6
@@ -301,7 +302,7 @@
   status: reviewed
   title: "Công nhân đình công"
   text: "Mấy nghìn công nhân của hãng ngừng việc, đứng trước cổng nhà máy đòi tăng lương và giảm giờ làm. Mỗi ngày dây chuyền đứng là một ngày hãng thua lỗ."
-  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1880 && !in_prison && !state_jobs'
+  when: 'biz_scale >= 12 && biz_value >= 20 && age >= 30 && year >= 1880 && !in_prison && !state_jobs && (businesses["brick_kiln"] || businesses["rice_mill"] || businesses["textile_mill"] || businesses["carpentry_shop"] || businesses["print_shop"] || businesses["bakery"] || businesses["auto_repair"] || businesses["trucking"])' # factory gates: not a software firm
   scene: [day, market]
   weight: 7
   once: true

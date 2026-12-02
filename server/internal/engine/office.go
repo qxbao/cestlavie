@@ -169,11 +169,15 @@ func (l *Life) officeOdds(env content.Env, t officeTarget) float64 {
 	return min(r.Max, max(r.Min, p))
 }
 
-func (l *Life) officeVerb(row *content.OfficeRow, dark bool) content.OfficeWay {
-	if dark {
-		return content.OfficeWay{Title: l.c.Offices.Rules.Dark.Title, Text: l.c.Offices.Ways[row.Way].Text}
+func (l *Life) officeVerb(row *content.OfficeRow, track string, dark bool) content.OfficeWay {
+	way := row.Way
+	if track == content.TrackArmy {
+		way = content.WayCommand // a rank is sought from superiors, whatever way the row's politics take
 	}
-	return l.c.Offices.Ways[row.Way]
+	if dark {
+		return content.OfficeWay{Title: l.c.Offices.Rules.Dark.Title, Text: l.c.Offices.Ways[way].Text}
+	}
+	return l.c.Offices.Ways[way]
 }
 
 // officeOptions are the bid rows of the Spend & invest panel.
@@ -196,7 +200,7 @@ func (l *Life) officeOptions(env content.Env) []SpendOption {
 		ladder := row.Track(t.track)
 		off := ladder[t.rank]
 		price := book.PriceOf(ladder, t.rank) * l.market.medianIncome
-		verb := l.officeVerb(row, t.dark)
+		verb := l.officeVerb(row, t.track, t.dark)
 		risk := RiskMedium
 		if t.dark {
 			risk = RiskHigh
@@ -375,7 +379,7 @@ func (l *Life) bidOffice(action, id string) ([]Entry, error) {
 	env := l.envAt(year)
 	odds := l.officeOdds(env, *target)
 	l.office.bidYear = year
-	verb := l.officeVerb(row, target.dark)
+	verb := l.officeVerb(row, track, target.dark)
 	entry := Entry{EventID: action, Title: verb.Title + ": " + ladder[target.rank].Title, MoneyChange: -price}
 	l.changeMoney(-price)
 	if target.dark {

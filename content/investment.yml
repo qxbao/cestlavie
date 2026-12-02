@@ -973,6 +973,12 @@ spends:
     locked:
       - when: 'abroad && facts.status_abroad == "worker"'
         why: "Thị thực lao động của bạn gắn với chủ thuê, nên chưa được tự mở cơ sở. Khi có quyền cư trú lâu dài thì mới làm được."
+      # an undocumented Life cannot register a business either (2026-12-02 playtest: the worker was barred, the
+      # irregular migrant was not)
+      - when: 'abroad && facts.status_abroad == "irregular"'
+        why: "Không có giấy tờ hợp lệ thì bạn không thể đứng tên mở cơ sở nào. Phải hợp thức hóa được việc cư trú đã."
+      - when: 'abroad && facts.status_abroad == "student"'
+        why: "Thị thực du học không cho bạn tự mở cơ sở. Khi có giấy phép cư trú khác thì mới làm được."
     price: 0
     max_per_year: 1
     plan: {event: business_offer, in_years: 1}

@@ -144,6 +144,11 @@ func (l *Life) drawOffers(year int) []JobOffer {
 		if cloistered && o.Kind == "dark" && o != l.work.job {
 			continue
 		}
+		// Town has no land to work (moveWithin drops a farm job on the move): a Life living there is not offered one,
+		// born there or not (2026-12-02 playtest: a Saigon boarding-house child was offered hired field work).
+		if l.residenceKind == "urban" && o.Sector == "agriculture" && o != l.work.job {
+			continue
+		}
 		rank := 0
 		if o == l.work.job { // a post one step up in the same trade, elsewhere
 			rank = l.work.rank + 1

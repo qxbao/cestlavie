@@ -468,6 +468,14 @@ func (l *Life) askBizStaff(def *content.Business) {
 	if def.Dark { // a racket has hands to pay, not shop help (2026-12-02 playtest)
 		text = "Bạn tự lo một mình thì vừa sức, nhưng có thêm tay chân thì kiếm được nhiều hơn. Người theo bạn phải được trả công mỗi năm, dù năm ấy êm hay động."
 	}
+	// The line follows the figures below it: when the wage eats more than the extra hands bring in, it says so
+	// (2026-12-02 playtest: "kiếm được nhiều hơn" above 322 alone against 204 with staff).
+	if withStaff <= alone {
+		text = "Có người phụ thì làm được nhiều việc hơn, nhưng với sức bán hiện giờ, tiền lương trả cho người làm còn nhiều hơn phần lãi họ mang lại."
+		if def.Dark {
+			text = "Có thêm tay chân thì lo được nhiều việc hơn, nhưng với mối làm ăn hiện giờ, tiền công trả cho người theo bạn còn nhiều hơn phần họ kiếm thêm được."
+		}
+	}
 	if len(l.investment.businesses) > 0 {
 		text = "Bạn còn phải chia thời gian cho những cơ nghiệp đang có. " + text
 	}

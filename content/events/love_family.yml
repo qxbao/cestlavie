@@ -280,7 +280,7 @@
   status: reviewed
   title: "Khách quen ở quầy"
   text: "Một người ghé quầy bạn đều đặn mỗi tuần, lúc nào cũng mua ít mà nán lại lâu. Hôm nay người ấy hỏi thẳng bạn có rảnh buổi chiều không."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && !(businesses[\"software\"] || businesses[\"online_marketplace\"])" # a counter to stand at: not a software or online firm's owner (2026-12-02 playtest)
   pursuits: [trade]
   scene: [market]
   weight: 39.6
@@ -887,7 +887,7 @@
 - id: love_arranged_family
   status: reviewed
   title: "Gia đình đã chọn"
-  text: "Cha mẹ gọi bạn ngồi xuống và nói rằng họ đã tìm được người phù hợp, nhà tử tế, chuyện hai bên đã bàn gần xong. Họ chỉ còn chờ bạn gật đầu."
+  text: "{Parents} gọi bạn ngồi xuống và nói đã tìm được người phù hợp, nhà tử tế, chuyện hai bên đã bàn gần xong. Giờ chỉ còn chờ bạn gật đầu."
   when: "age >= 16 && age <= 32 && (alive.mother > 0 || alive.father > 0) && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && (((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || territory == \"india\") "
   scene: [hearth]
   weight: 12

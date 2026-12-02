@@ -20,6 +20,9 @@ const (
 	WayAppointment = "appointment"
 	WayCourt       = "court"
 	WayCoup        = "coup"
+	// WayCommand is the bid verb of the army track in every row: a rank is sought from superiors, never from voters
+	// (2026-12-02 playtest: a ROK officer's bids read "Vận động tranh cử").
+	WayCommand = "command"
 )
 
 // The office hook actions of an outcome.
@@ -308,7 +311,7 @@ func (b *Bundle) loadOffices(raw []byte, bad func(error)) {
 			bad(fmt.Errorf("rules.lines.%s is missing", name))
 		}
 	}
-	for _, way := range []string{WayElection, WayAppointment, WayCourt} {
+	for _, way := range []string{WayElection, WayAppointment, WayCourt, WayCommand} {
 		if w := book.Ways[way]; w.Title == "" {
 			bad(fmt.Errorf("ways.%s needs a title", way))
 		}
