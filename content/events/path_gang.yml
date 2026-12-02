@@ -135,7 +135,10 @@
   status: draft
   title: Phần chia cuối tháng
   text: Các toán dưới quyền mang phần tiền thu được đến nộp. Ai cũng đứng chờ xem năm nay bạn chia thế nào.
-  when: age >= 25 && underworld >= 55 && !in_prison
+  # Pressing: in a year whose draw comes up, a boss takes this share-out before an ordinary card, every third year at
+  # most, so a boss's middle years always hold gang business without adding cards to the year (the pacing gates).
+  when: age >= 25 && underworld >= 55 && !in_prison && year % 3 == 0
+  salience: pressing
   scene: [night, ledger]
   pursuits: [gang]
   weight: 20

@@ -139,8 +139,9 @@ func TestPursuitCardsWeighMore(t *testing.T) {
 			p.live(t, l, 45)
 			for _, id := range eventIDs(p)[before:] {
 				all++
-				// The gang Pursuit's own cards: the boss and kingpin cards of the gang Occupation are not boosted.
-				if e := c.Event(id); e != nil && slices.Contains(e.Pursuits, "gang") {
+				// The gang Pursuit's own cards: the boss and kingpin cards of the gang Occupation are not boosted, nor a
+				// passage (the boss share-out, which comes without the draw).
+				if e := c.Event(id); e != nil && slices.Contains(e.Pursuits, "gang") && e.Salience != content.SaliencePassage {
 					gang++
 				}
 			}
