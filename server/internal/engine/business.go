@@ -987,7 +987,7 @@ func (l *Life) advanceBusinesses() []Entry {
 		// higher with no line was read as a bug (2026-12-02 playtest; the user chose to keep ADR 0021's valuation).
 		if before > 0 && b.Value >= 3*before {
 			entries = append(entries, Entry{EventID: "business_valued", Title: b.Title, MoneyChange: b.Value - before,
-				Text: b.Title + " làm ăn có lãi nên được định giá theo số lời nó làm ra mỗi năm. Phần của bạn trong cơ nghiệp giờ đáng giá gấp mấy lần năm trước.",
+				Text: b.Title + " làm ăn có lãi nên được định giá theo số lời nó làm ra mỗi năm. Phần của bạn trong cơ nghiệp giờ đã đáng giá gấp mấy lần năm trước.",
 				Kind: KindSystem, Tone: content.ToneGood})
 		}
 		entries = append(entries, l.founderFame(b)...)
