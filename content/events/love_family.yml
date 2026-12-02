@@ -810,7 +810,7 @@
   status: reviewed
   title: "Chỗ trống"
   text: "Người từng hẹn hò với bạn không còn nữa. Bạn vẫn quen tay soạn thêm một phần ăn, rồi nhìn nó mà không biết làm gì."
-  when: "facts.dating && alive.partner == 0"
+  when: "(facts.dating || facts.engaged) && alive.partner == 0"
   scene: [hearth]
   weight: 200
   choices:
@@ -820,14 +820,14 @@
         - weight: 1
           text: "Bạn cất phần ăn đi, và lặng lẽ khép lại một đoạn đời ngắn mà đẹp."
           effects: { happiness: -2 }
-          facts: { clear: [dating] }
+          facts: { clear: [dating, engaged] }
     - id: keep
       label: "Giữ lại kỷ vật"
       outcomes:
         - weight: 1
           text: "Bạn cất những món nhỏ người ấy để lại vào một chiếc hộp. Có lúc mở ra xem, có lúc cả năm không đụng tới."
           effects: { happiness: -1, devotion: 1 }
-          facts: { clear: [dating] }
+          facts: { clear: [dating, engaged] }
 
 - id: love_arranged_matchmaker
   status: reviewed
@@ -1000,8 +1000,7 @@
         - weight: 14
           text: "Bạn nói điều đã nghĩ từ lâu. {partner} im lặng một chút rồi gật đầu, mắt đỏ hoe. Hai người báo tin cho gia đình ngay trong tối đó."
           effects: { happiness: 4 }
-          facts: { set: [married], clear: [dating] }
-          partner: { promote: true }
+          facts: { set: [engaged], clear: [dating] }
           then: love_wedding
           odds:
             - { when: "bond >= 70", mult: 3, why: "tình cảm hai người đang rất đằm thắm" }
@@ -1033,7 +1032,7 @@
   status: reviewed
   title: "Đám cưới"
   text: "Đến lúc lo ngày cưới. Họ hàng hai bên đã nhắc từ lâu, ai cũng có ý kiến về việc nên làm lớn hay nhỏ."
-  when: "alive.spouse > 0 && facts.married"
+  when: "alive.partner > 0 && facts.engaged"
   scene: [hearth]
   weight: 1
   planned: true
@@ -1044,48 +1043,64 @@
         - weight: 1
           text: "Hai nhà dựng rạp, mời cả làng, mâm cỗ bày từ sáng đến tối. Bạn tốn kém nhiều, nhưng ai cũng khen một đám cưới đàng hoàng."
           effects: { money: -0.45, relations: 3, happiness: 3 }
+          facts: { set: [married], clear: [engaged] }
+          partner: { promote: true }
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\", \"china\"] && year < 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Hai nhà thuê nhà hàng, đặt hàng chục mâm, mời cả họ hàng lẫn đồng nghiệp. Tiệc rộn ràng và phong bì dày, nhưng khoản chi cũng không nhỏ."
           effects: { money: -0.9, relations: 3, happiness: 3 }
+          facts: { set: [married], clear: [engaged] }
+          partner: { promote: true }
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\", \"china\"] && year >= 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Lễ cưới kéo dài nhiều ngày với hoa, nhạc và cả họ hàng từ xa kéo về. Khoản chi cho sính lễ và tiệc cưới khiến cả nhà phải dè xẻn hồi lâu."
           effects: { money: -1.1, relations: 3, happiness: 3 }
+          facts: { set: [married], clear: [engaged] }
+          partner: { promote: true }
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory == \"india\"", mult: 1000000, why: "theo tục cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Lễ cưới ở nhà thờ, tiệc chiêu đãi ở sảnh làng. Bạn lo trọn vẹn cho bữa tiệc và ai cũng vui vẻ ra về."
           effects: { money: -0.35, relations: 2, happiness: 3 }
+          facts: { set: [married], clear: [engaged] }
+          partner: { promote: true }
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory in [\"uk\", \"usa\"] && year < 1960", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Hai người tổ chức một lễ cưới lớn, có váy cưới, ban nhạc và khách mời đông đủ. Khi tính lại, hóa đơn lớn hơn bạn nghĩ."
           effects: { money: -0.7, relations: 2, happiness: 3 }
+          facts: { set: [married], clear: [engaged] }
+          partner: { promote: true }
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory in [\"uk\", \"usa\", \"japan\"] && year >= 1960", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Đám cưới theo nếp thời ấy: ký sổ ở nơi đăng ký, rồi cả hai nhà dồn về một bữa tiệc dài, rượu và bài hát nối nhau đến khuya."
           effects: { money: -0.3, relations: 2, happiness: 3 }
+          facts: { set: [married], clear: [engaged] }
+          partner: { promote: true }
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory == \"russia\" && year < 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Hai người thuê một sảnh tiệc, có người dẫn chương trình và đủ thứ nghi thức. Bàn tiệc đẹp và tiền ra đi cũng nhanh."
           effects: { money: -0.6, relations: 2, happiness: 3 }
+          facts: { set: [married], clear: [engaged] }
+          partner: { promote: true }
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory == \"russia\" && year >= 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Lễ cưới theo nghi thức Thần đạo, ngay trong đền hoặc gian nhà lớn. Áo cưới trắng, ba chén rượu trao tay ba lần theo phép san-san-kudo, người mai mối đứng ra thay hai họ. Tiệc mời họ hàng tốn kém, nhưng đúng nếp."
           effects: { money: -0.4, relations: 2, happiness: 3 }
+          facts: { set: [married], clear: [engaged] }
+          partner: { promote: true }
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory == \"japan\" && year < 1960", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
@@ -1095,6 +1110,8 @@
         - weight: 1
           text: "Hai người chỉ mời người thân và vài người bạn gần gũi, ăn một bữa cơm ấm cúng. Khoản chi nhẹ nhàng, lòng cũng nhẹ."
           effects: { money: -0.12, happiness: 2, relations: 1 }
+          facts: { set: [married], clear: [engaged] }
+          partner: { promote: true }
           plan: { event: love_child_ask, in_years: 2 }
 
 - id: love_dating_drift
