@@ -82,7 +82,7 @@ function lifeYear(life: LifeView, date: number, text: string) {
   });
 }
 
-beforeEach(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] }));
+beforeEach(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] }));
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
