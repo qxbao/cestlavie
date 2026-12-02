@@ -13,7 +13,6 @@ read them all before refining. A line marked ⚠ is a slip in the author's edit;
   → Lời thề xưa
 - Ký ức không nguôi
   → Ký ức
-  ⚠ tên cụt, dễ trùng; cần một tên riêng
 - Người xưa
   → Cố nhân
 - Cơn đói cũ
@@ -40,7 +39,6 @@ read them all before refining. A line marked ⚠ is a slip in the author's edit;
   → Thần y
 - Ký ức chưa trôi
   → Ký ức 2
-  ⚠ tên giữ chỗ, chưa xong; trùng tên *Ký ức*
 - Dấu sám hối
   → Sám hối
 - Kiêu hãnh nơi ngục sâu
@@ -58,7 +56,6 @@ read them all before refining. A line marked ⚠ is a slip in the author's edit;
   → Dư vị bữa cơm
 - Hàng người chờ yết kiến
   → Kim Loan điện
-  ⚠ tên riêng: *Điện Kim Loan*
 - Lời cần nói ra
   → Lời ấm ức
 - Khi sảnh vắng người
@@ -90,7 +87,6 @@ read them all before refining. A line marked ⚠ is a slip in the author's edit;
 
 - Hồn bạn từng vỡ một lần. Ký ức tiền kiếp tan sạch, thân thể sinh ra cũng yếu ớt.
   → Linh hồn bạn đã từng trải qua một lần vụn vỡ. Theo ký ức tiền kiếp tan biến, thân thể bạn sinh ra vô cùng yếu ớt.
-  ⚠ câu thiếu chủ ngữ; viết: *Ký ức tiền kiếp tan biến theo, thân thể bạn sinh ra vô cùng yếu ớt.*
 - Những tháng ngày chịu khổ vẫn hằn trong lòng bạn, kiếp nào cũng vậy.
   → Những tháng ngày chịu khổ vẫn hằn sâu trong lòng bạn tới vạn kiếp.
 - Lời thề từ kiếp trước thúc bạn dốc sức học hành, nhưng cũng đè nặng trong lòng.
@@ -326,3 +322,49 @@ read them all before refining. A line marked ⚠ is a slip in the author's edit;
   → Mang Sám hối vào chốn thanh luyện, rồi gặp một linh hồn không còn lê nổi bước chân mình.
 - Bị lật đổ khỏi ngai nơi đáy địa ngục.
   → Bị lật đổ nơi đáy địa ngục.
+
+
+## Round 2: the author corrects an agent refine
+
+The agent refined the second half of `imprint_lines_summits.yml` with this skill; the author then
+re-edited it (2026-12-03). `agent → author`, with what the correction teaches. These show where an
+agent overshoots: study them as closely as the pairs above.
+
+- title: Mạch đập quen tay
+  → Nhịp đập cũ
+  (a title that explains the skill is a summary; short and quiet, the past life in one word)
+- title: Giang hồ nhận mặt
+  → Giang hồ tái ngộ
+  (name the theme, a reunion across lives, with one Hán-Việt word)
+- Tỉnh dậy bạn vẫn nhớ gần trọn, lòng ấm áp như vừa được nghe lời người thầy năm xưa.
+  → Tỉnh dậy bạn vẫn nhớ gần hết, lòng ấm áp như vừa được lại nghe thấy lời người thầy năm xưa.
+  (*trọn* is bookish where *hết* is spoken; rhythm words *lại*, *thấy*)
+- Người nhà tìm sang bạn, mắt rưng rưng…
+  → Người nhà tìm đén bạn, mắt rưng rưng…
+  ⚠ typo: *đến*
+- Họ biết ơn bạn, nhưng những gì bạn biết cứ thế mai một dần theo năm tháng.
+  → Họ biết ơn bạn, nhưng những tri thức của bạn cứ thế mai một dần theo năm tháng.
+  (a noun with weight in place of a vague *những gì… biết*)
+- Người ấy tin bạn chỉ là một người tốt bụng, còn bạn nhận ra một món nợ ân nghĩa vẫn chưa trả xong.
+  → …, còn bạn nhận ra mình còn một món nợ ân nghĩa vẫn chưa trả xong.
+  (the subject *mình* of the inner clause) ⚠ *còn… còn* twice in one clause: *…nhận ra mình vẫn mang một món nợ ân nghĩa chưa trả*
+- Bạn rút lui kịp lúc, nhưng nỗi bất an vẫn còn đeo đẳng.
+  → Bạn rút lui kịp lúc, nhưng nỗi bất an vẫn còn bám theo mãi.
+  (a plain verb with a tail of duration beats a literary one)
+- label: Trả nợ bằng tiền của, nhận lỗi, xin khép lại
+  → Trả nợ bằng tiền, nhận lỗi, xin khép lại
+- label: Từ chối ghế đầu bàn, chọn đường lương thiện
+  → Từ chối, chọn đường lương thiện
+  (labels stay lean: the scene already names the object; never pad a label)
+- Cuộc sống yên ổn trở lại, nhưng bạn cứ phải ngoái nhìn sau lưng.
+  → Cuộc sống yên ổn trở lại, nhưng lâu lâu bạn cứ phải ngoái nhìn lại sau lưng.
+- Cảm giác ấy bạn quá quen, và biết rõ nó sẽ dẫn mình về đâu.
+  → Cảm giác ấy bạn đã quá quen, và cũng biết rõ nó sẽ dẫn mình về đâu.
+  (rhythm words: *đã, cũng, lâu lâu, lại*)
+- …có tiếng cười khẽ: chẳng ai ép nổi một con hổ đã tự tháo xích.
+  → …có tiếng cười khẽ: ai sẽ ép nổi một con hổ đã tự tháo răng nanh.
+  (the image must mean the act: a tiger off its chain is set loose, the opposite of leaving the
+  underworld; one that pulled its own fangs has given up the violence)
+- Quyền lực trở về như thể bạn chưa từng đánh mất, kéo theo…
+  → Quyền lực trở về như thể bạn chưa từng đánh mất nó, kéo theo…
+  (a transitive verb keeps its object)

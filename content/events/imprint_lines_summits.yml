@@ -226,7 +226,7 @@
           effects: { renown: -1, heat: 4, happiness: -2 }
           plan: { event: line_banner_4, in_years: 3 }
     - id: urge_war
-      label: "Hứa dẫn họ cách đánh trận"
+      label: "Hướng dẫn họ cách đánh trận"
       outcomes:
         - weight: 1
           text: "Máu nóng của họ bốc lên, của bạn cũng vậy. Quyền thế đến theo tiếng hô hào, kéo theo những ánh mắt dè chừng."
@@ -666,7 +666,7 @@
 - id: line_remedy_1
   status: reviewed
   scene: [day, village, hearth]
-  title: "Mạch đập quen tay"
+  title: "Nhịp đập cũ"
   text: "Người hàng xóm vừa kêu mệt, tay bạn đã tự đặt lên cổ tay họ, ngón tay bấm đúng huyệt như đã làm cả vạn lần. Chẳng ai dạy mà bạn vẫn đọc ra nhịp mạch, biết người ấy chỉ cần nghỉ ngơi và ăn uống cho đủ bữa."
   when: "imprint.y_thanh && age >= 18 && age <= 65 && !in_prison && !in_service"
   weight: 1.1
@@ -691,7 +691,7 @@
   status: reviewed
   scene: [night, old, hearth]
   title: "Phương thuốc trong mộng"
-  text: "Một đêm, bạn mơ thấy một bài thuốc chép trên giấy vàng, từng vị xếp ngay hàng thẳng lối, kèm cách sắc và lời dặn dò. Tỉnh dậy bạn vẫn nhớ gần trọn, lòng ấm áp như vừa được nghe lời người thầy năm xưa."
+  text: "Một đêm, bạn mơ thấy một bài thuốc chép trên giấy vàng, từng vị xếp ngay hàng thẳng lối, kèm cách sắc và lời dặn dò. Tỉnh dậy bạn vẫn nhớ gần hết, lòng ấm áp như vừa được lại nghe thấy lời người thầy năm xưa."
   when: "imprint.y_thanh && !in_prison && !in_service"
   planned: true
   once: true
@@ -721,7 +721,7 @@
   status: reviewed
   scene: [night, village, hearth]
   title: "Người bệnh bị bỏ rơi"
-  text: "Trong làng có người ốm nặng đã lâu, ai nấy đều ngại đến gần. Người nhà tìm sang bạn, mắt rưng rưng vì đã gõ cửa khắp nơi mà chẳng ai nhận. Bạn không có bằng cấp thầy thuốc, nhưng đôi tay lại tự biết việc gì phải làm trước."
+  text: "Trong làng có người ốm nặng đã lâu, ai nấy đều ngại đến gần. Người nhà tìm đến bạn, mắt rưng rưng vì đã gõ cửa khắp nơi mà chẳng ai nhận. Bạn không có bằng cấp thầy thuốc, nhưng đôi tay lại tự biết việc gì phải làm trước."
   when: "imprint.y_thanh && !in_prison && !in_service"
   planned: true
   once: true
@@ -782,7 +782,7 @@
       label: "Giữ kín bí quyết, chỉ giúp người quen"
       outcomes:
         - weight: 1
-          text: "Bạn chỉ chăm cho những ai thân thiết. Họ biết ơn bạn, nhưng những gì bạn biết cứ thế mai một dần theo năm tháng."
+          text: "Bạn chỉ chăm cho những ai thân thiết. Họ biết ơn bạn, nhưng những tri thức của bạn cứ thế mai một dần theo năm tháng."
           effects: { relations: 3, happiness: 2 }
           skills: { persuasion: 1 }
 
@@ -794,7 +794,7 @@
   status: reviewed
   sensitive: true
   scene: [night, city, gambling_table]
-  title: "Giang hồ nhận mặt"
+  title: "Giang hồ tái ngộ"
   text: "Vừa bước vào một quán rượu lạ, bạn thấy mấy người ngồi trong góc khuất liếc nhìn rồi gật đầu rất khẽ. Bạn chưa từng gặp họ bao giờ, vậy mà tay bạn đã tự đưa lên đáp lễ theo một lề luật chẳng ai dạy."
   when: "imprint.kieu_hung && age >= 20 && age <= 55 && !in_prison && !in_service"
   weight: 1.1
@@ -830,12 +830,12 @@
       label: "Nghe cho hết, không nói mình là ai"
       outcomes:
         - weight: 3
-          text: "Bạn nghe tới cùng rồi lặng lẽ dúi cho họ ít tiền. Người ấy tin bạn chỉ là một người tốt bụng, còn bạn nhận ra một món nợ ân nghĩa vẫn chưa trả xong."
+          text: "Bạn nghe tới cùng rồi lặng lẽ dúi cho họ ít tiền. Người ấy tin bạn chỉ là một người tốt bụng, còn bạn nhận ra mình còn một món nợ ân nghĩa vẫn chưa trả xong."
           effects: { relations: 2, underworld: 2, money: -0.05 }
           plan: { event: line_brothers_3, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Người trẻ cứ nhìn bạn chằm chằm, ánh mắt đầy nghi ngờ. Bạn rút lui kịp lúc, nhưng nỗi bất an vẫn còn đeo đẳng."
+          text: "Người trẻ cứ nhìn bạn chằm chằm, ánh mắt đầy nghi ngờ. Bạn rút lui kịp lúc, nhưng nỗi bất an vẫn còn bám theo mãi."
           effects: { heat: 5, happiness: -2 }
           plan: { event: line_brothers_3, in_years: 3 }
     - id: send_away
@@ -857,7 +857,7 @@
   weight: 1
   choices:
     - id: settle
-      label: "Trả nợ bằng tiền của, nhận lỗi, xin khép lại"
+      label: "Trả nợ bằng tiền, nhận lỗi, xin khép lại"
       outcomes:
         - weight: 3
           text: "Bạn đặt phong bì lên bàn và nói một lời xin lỗi thật lòng. Ông ngồi im hồi lâu rồi gật đầu. Món nợ lặng lẽ khép lại, không đổ thêm một giọt máu nào."
@@ -879,7 +879,7 @@
       label: "Rời đi, không để ai tìm ra"
       outcomes:
         - weight: 1
-          text: "Chỉ trong một đêm, bạn đã đổi chỗ ở. Cuộc sống yên ổn trở lại, nhưng bạn cứ phải ngoái nhìn sau lưng."
+          text: "Chỉ trong một đêm, bạn đã đổi chỗ ở. Cuộc sống yên ổn trở lại, nhưng lâu lâu bạn cứ phải ngoái nhìn lại sau lưng."
           effects: { heat: -3, happiness: -2, relations: -2 }
 
 - id: line_brothers_4
@@ -887,17 +887,17 @@
   sensitive: true
   scene: [night, city, gambling_table]
   title: "Ngôi vị bỏ ngỏ"
-  text: "Anh em trong giới đã đợi sẵn quanh chiếc bàn lớn. Ghế đầu bàn được lau sạch bóng, mọi ánh mắt đều mời bạn ngồi vào. Cảm giác ấy bạn quá quen, và biết rõ nó sẽ dẫn mình về đâu."
+  text: "Anh em trong giới đã đợi sẵn quanh chiếc bàn lớn. Ghế đầu bàn được lau sạch bóng, mọi ánh mắt đều mời bạn ngồi vào. Cảm giác ấy bạn đã quá quen, và cũng biết rõ nó sẽ dẫn mình về đâu."
   when: "imprint.kieu_hung && !in_prison && !in_service"
   planned: true
   once: true
   weight: 1
   choices:
     - id: straight
-      label: "Từ chối ghế đầu bàn, chọn đường lương thiện"
+      label: "Từ chối, chọn đường lương thiện"
       outcomes:
         - weight: 3
-          text: "Bạn cảm ơn rồi đứng dậy. Cả bàn im phăng phắc, rồi có tiếng cười khẽ: chẳng ai ép nổi một con hổ đã tự tháo xích. Bạn bước ra ngoài, làm lại từ những việc nhỏ nhất, lòng nhẹ bẫng."
+          text: "Bạn cảm ơn rồi đứng dậy. Cả bàn im phăng phắc, rồi có tiếng cười khẽ: ai sẽ ép nổi một con hổ đã tự tháo răng nanh. Bạn bước ra ngoài, làm lại từ những việc nhỏ nhất, lòng nhẹ bẫng."
           effects: { underworld: -8, heat: -8, happiness: 9, relations: 3, renown: 2 }
           skills: { persuasion: 2 }
           deeds: [honest_service]
@@ -910,6 +910,6 @@
       label: "Ngồi vào ghế, giành lại ngôi cũ"
       outcomes:
         - weight: 1
-          text: "Bạn ngồi xuống, và cả bàn đồng loạt đứng dậy. Quyền lực trở về như thể bạn chưa từng đánh mất, kéo theo cả hơi tanh của những món nợ cũ."
+          text: "Bạn ngồi xuống, và cả bàn đồng loạt đứng dậy. Quyền lực trở về như thể bạn chưa từng đánh mất nó, kéo theo cả hơi tanh của những món nợ cũ."
           effects: { underworld: 14, power: 6, heat: 14, money: 0.8, relations: -6, happiness: -4 }
           skills: { deception: 2, stealth: 2 }
