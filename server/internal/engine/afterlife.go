@@ -267,7 +267,23 @@ func (a *Afterlife) GateOptions(grade string) []content.GateOption {
 	slices.SortStableFunc(out, func(x, y content.GateOption) int {
 		return content.GradeRank(y.Grade) - content.GradeRank(x.Grade)
 	})
-	return out[:min(len(out), content.GradeOptions[grade])]
+	n := min(len(out), content.GradeOptions[grade])
+	kept := out[:n:n]
+	// A Soul always keeps one way home: if the cut dropped every option born in its origin Territory while one is
+	// eligible, the best such option (highest grade, content order) takes the last slot. Deterministic: the order
+	// is the sorted list's, so the same Soul always sees the same options.
+	if n > 0 && !slices.ContainsFunc(kept, a.fromOrigin) {
+		if i := slices.IndexFunc(out[n:], a.fromOrigin); i >= 0 {
+			kept = slices.Clone(kept)
+			kept[n-1] = out[n+i]
+		}
+	}
+	return kept
+}
+
+// fromOrigin reports whether the option's Territories include the Soul's origin Territory.
+func (a *Afterlife) fromOrigin(o content.GateOption) bool {
+	return a.death.origin != "" && slices.Contains(o.Territories, a.death.origin)
 }
 
 // gateEligible lists, in content order, every option the Soul qualifies for at that grade.

@@ -179,14 +179,15 @@ type Year struct {
 
 // Life is a running Life.
 type Life struct {
-	imprintFx       imprintFx       // what the Imprints the Soul carries do through the Life (imprints.go)
-	earned          []string        // Imprints the Life earned by its cards, for the next Life (ADR 0030)
-	summits         map[string]bool // the heights reached at least once (summit.go, ADR 0033)
-	insuredYears    int             // years of social insurance paid in (pension.go, ADR 0034)
-	peakWealth      int             // the highest Wealth since the age of 18 (`peak_wealth`)
-	insuredPay      float64         // the sum of those years' pay, in median incomes
-	insuredYear     int             // the last year that paid in
-	rec             *[]Year         // the Soul's trace of played years, when it keeps one
+	imprintFx       imprintFx          // what the Imprints the Soul carries do through the Life (imprints.go)
+	earned          []string           // Imprints the Life earned by its cards, for the next Life (ADR 0030)
+	summits         map[string]bool    // the heights reached at least once (summit.go, ADR 0033)
+	insuredYears    int                // years of social insurance paid in (pension.go, ADR 0034)
+	peakWealth      int                // the highest Wealth since the age of 18 (`peak_wealth`)
+	pensionTerr     *content.Territory // the Territory the Life retired in: its system pays the contributory pension
+	insuredPay      float64            // the sum of those years' pay, in median incomes
+	insuredYear     int                // the last year that paid in
+	rec             *[]Year            // the Soul's trace of played years, when it keeps one
 	c               *content.Bundle
 	deathCause      string
 	deathLine       string
@@ -716,13 +717,15 @@ func (l *Life) stepYearRaw() Year {
 	// A defining event of the year takes it before a debt or a job offer, which come back the year after: a major
 	// card often holds for one year only (the June 1987 marches), and a debt card would lose it for good.
 	majorDue := l.majorDue()
-	if l.money.Debt > 0 && !majorDue {
+	// A queued follow-up and a plan already a year late come before the debt card too: it returns every year while the
+	// debt lasts, and behind it a "next year" card waited years (2026-12-03 playtest).
+	if l.money.Debt > 0 && !majorDue && len(l.queue) == 0 && !l.planOverdue() {
 		debtStop = l.debtCard()
 	}
 	var ev *content.Event
 	if majorDue {
 		ev = l.pickEvent()
-	} else if debtStop == nil && (l.passageDue() || !l.work.searching && l.planDue()) {
+	} else if debtStop == nil && (l.passageDue() || len(l.queue) > 0 || l.planOverdue() || !l.work.searching && l.planDue()) {
 		// A rite of passage takes its year before a job offer too (2026-12-01 playtest: a job offer, a typhoon and a
 		// planned card pushed a university entrance exam from 18 to 24), and so does a card the Life planned, unless
 		// the Life went looking for work itself (2026-12-01 playtest: "next year" business offers came two and three
@@ -867,6 +870,12 @@ func (l *Life) pickEvent() *content.Event {
 	if l.work.job != nil {
 		jobID = l.work.job.ID
 	}
+	// A plan that a defining event, a passage or a debt already pushed back a year comes first, even before a queued
+	// follow-up: its card says "next year", and it waited three to five (2026-12-02 and 12-03 playtests: a party
+	// application, a visit home, a language course).
+	if e := l.duePlan(jobID, true); e != nil {
+		return e
+	}
 	if len(l.queue) > 0 {
 		id := l.queue[0]
 		l.queue = l.queue[1:]
@@ -879,12 +888,6 @@ func (l *Life) pickEvent() *content.Event {
 	}
 	var env any = l.env() // boxed once for the whole scan
 	place := l.confinement()
-	// A plan that a defining event or a passage already pushed back a year comes first now: its card says "next year",
-	// and in decades thick with major cards it waited three to five (2026-12-02 playtest: a party application, a
-	// visit home, a language course).
-	if e := l.duePlan(jobID, true); e != nil {
-		return e
-	}
 	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll. It
 	// reaches a confined Life only when its `when` names the confinement, as every card does (ADR 0015, amended
 	// 2026-12-02: most major cards did not guard themselves and offered civilian choices in a cell).

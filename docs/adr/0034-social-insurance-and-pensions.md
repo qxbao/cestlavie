@@ -54,3 +54,7 @@ which work paid social insurance, and whole periods had no pension at all (Vietn
   workers: declined by the user; only the social pension.
 - Per-Territory informal shares instead of a per-Occupation flag: the cards already know the Occupation, and the
   coverage rule per Polity carries the differences between countries.
+
+## Addendum (2026-12-03): a pension follows the system that earned it
+
+The contributory pension is paid by the Polity of the Territory the Life retired in (`Life.pensionTerr`, set at retirement; the state still derives from replay). When the Life later lives in another Territory, the pension is computed with the retirement Territory's rule and converted by the ratio of the two Territory-years' median incomes, so a Norwegian pension stays a Norwegian pension in Vietnam (playtest 2026-12-03: 41 insured years lost about 79% on the move). The social pension is always the current Territory's.

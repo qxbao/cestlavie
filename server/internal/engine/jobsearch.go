@@ -141,7 +141,9 @@ func (l *Life) drawOffers(year int) []JobOffer {
 		cloistered = p.Cloistered
 	}
 	for _, o := range l.c.Occupations {
-		if cloistered && o.Kind == "dark" && o != l.work.job {
+		// A cloistered Life is offered no hired work, legal or not: no Occupation is a temple post, so only a step up in
+		// the job it already holds comes (playtest 2026-12-03: a monk was offered poaching).
+		if cloistered && o != l.work.job {
 			continue
 		}
 		// Town has no land to work (moveWithin drops a farm job on the move): a Life living there is not offered one,

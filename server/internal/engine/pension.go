@@ -23,20 +23,29 @@ func (l *Life) payIn(pay float64, insured bool) {
 }
 
 // pensionShare is the retired Life's yearly pension in medians of the Territory-year: the contributory pension when
-// it paid in long enough, else the social pension once of age, whichever is larger.
+// it paid in long enough, else the social pension once of age, whichever is larger. The contributory pension is paid
+// by the system it was earned in: its rule and median are those of the Territory the Life retired in (pensionTerr),
+// converted into the current Territory's medians when the Life has moved since; the social pension is the current
+// Territory's own (ADR 0034).
 func (l *Life) pensionShare(year int) float64 {
 	rule := l.retirement(year)
-	if rule.Polity == "" {
-		return 0
+	earned := rule
+	scale := 1.0
+	if t := l.pensionTerr; t != nil && t != l.terr {
+		earned = l.retirementIn(t, year)
+		scale = economyAt(t, year, l.worldLine).market().medianIncome /
+			economyAt(l.terr, year, l.worldLine).market().medianIncome
 	}
-	full, least := rule.Years()
 	out := 0.0
-	if l.insuredYears >= least {
-		avg := 1.0
-		if !rule.Flat {
-			avg = l.insuredPay / float64(l.insuredYears)
+	if earned.Polity != "" {
+		full, least := earned.Years()
+		if l.insuredYears >= least {
+			avg := 1.0
+			if !earned.Flat {
+				avg = l.insuredPay / float64(l.insuredYears)
+			}
+			out = earned.Pension * avg * min(1, float64(l.insuredYears)/float64(full)) * (1 - l.work.pensionCut) * scale
 		}
-		out = rule.Pension * avg * min(1, float64(l.insuredYears)/float64(full)) * (1 - l.work.pensionCut)
 	}
 	if rule.Social > 0 && year-l.birthYear >= rule.SocialAge {
 		out = max(out, rule.Social)

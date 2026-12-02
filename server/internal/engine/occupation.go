@@ -230,6 +230,7 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 			l.finishChoice()
 		}
 		l.work = employment{retired: true, lastJob: l.work.job, lastRank: l.work.rank}
+		l.pensionTerr = l.terr
 		l.plans = append(l.plans, plan{event: content.MilestoneRetired, year: at + 1})
 		text := "Bạn nghỉ hưu."
 		if line := l.noPensionLine(); line != "" {
@@ -370,8 +371,11 @@ func (l *Life) workRand(year int, stream uint64) *rand.Rand {
 	return rand.New(rand.NewPCG(l.seed^stream, uint64(year)+stream))
 }
 
-func (l *Life) retirement(year int) content.RetirementRule {
-	polity := l.terr.PolityAt(year).ID
+func (l *Life) retirement(year int) content.RetirementRule { return l.retirementIn(l.terr, year) }
+
+// retirementIn is the retirement rule of a Territory's Polity in the year.
+func (l *Life) retirementIn(terr *content.Territory, year int) content.RetirementRule {
+	polity := terr.PolityAt(year).ID
 	for _, r := range l.c.Retirement {
 		if r.Polity == polity && year >= r.From && year <= r.To {
 			if r.FemaleAge > 0 && l.origin.Sex == "female" {

@@ -181,6 +181,16 @@ func (l *Life) duePlan(jobID string, overdue bool) *content.Event {
 	return nil
 }
 
+// planOverdue reports whether a plan is already a year late and not expired.
+func (l *Life) planOverdue() bool {
+	for _, p := range l.plans {
+		if p.year < l.year && (p.until == 0 || l.year <= p.until) {
+			return true
+		}
+	}
+	return false
+}
+
 // planDue reports, without drawing from the RNG or touching the plans, whether a plan has come due this year.
 func (l *Life) planDue() bool {
 	for _, p := range l.plans {

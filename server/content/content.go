@@ -153,6 +153,9 @@ type Env struct {
 	// InsuredYears counts the years the Life has paid social insurance (ADR 0034); a retirement card that promises a
 	// pension reads it.
 	InsuredYears int `expr:"insured_years"`
+	// IncomeFifth is the income fifth the household was born in (1 = poorest … 5 = richest): the family business drawn
+	// at birth reads it (2026-12-03 playtest: the poorest fifth was born into a rice mill).
+	IncomeFifth int `expr:"income_fifth"`
 	// PeakWealth is the highest Wealth the Life has had since the age of 18: "poor all life" reads it, not the
 	// Wealth of the last years (2026-12-01 playtest: a monk well paid at fifty was told it had lived poor).
 	PeakWealth int `expr:"peak_wealth"`

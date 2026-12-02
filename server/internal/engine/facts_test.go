@@ -289,8 +289,12 @@ func TestFactsDrawnAtBirthFollowTheirConditions(t *testing.T) {
 				got = f.Value
 			}
 		}
-		if got != want[kind] {
-			t.Fatalf("seed %d: a %s Life was born with family_trade %q, want %q", seed, kind, got, want[kind])
+		wantTrade := want[kind]
+		if l.Origin().IncomeFifth == 1 { // the poorest fifth draws no family business (2026-12-03 playtest)
+			wantTrade = ""
+		}
+		if got != wantTrade {
+			t.Fatalf("seed %d: a %s Life was born with family_trade %q, want %q", seed, kind, got, wantTrade)
 		}
 		seen[kind]++
 	}

@@ -8,7 +8,7 @@
 rites:
   - id: gio_parents
     territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south, china, korea_north, korea_south, japan]
-    when: 'age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !in_service'
+    when: 'age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !facts.in_service'
     cost: 0.02
     every: 10
     text: "Đến ngày giỗ, bạn sửa soạn mâm cúng, thắp nén hương mời người đã khuất về với con cháu." # one parent may still live (2026-12-01 playtest)
@@ -17,7 +17,7 @@ rites:
     neglect_effects: { relations: -2 }
   - id: gio_spouse
     territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south, china, korea_north, korea_south, japan]
-    when: 'facts.widowed && !in_prison && !in_service'
+    when: 'facts.widowed && !in_prison && !facts.in_service'
     cost: 0.01
     every: 10
     text: "Ngày giỗ người bạn đời, bạn bày mâm cơm và ngồi lặng hồi lâu trước di ảnh."
@@ -26,7 +26,7 @@ rites:
     neglect_effects: { relations: -1 }
   - id: clan_fund
     territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south, china, korea_north, korea_south]
-    when: 'age >= 25 && residence == "rural" && !abroad && !in_prison && !in_service && !(territory == "china" && year >= 1966 && year <= 1976) && !(territory == "korea_north" && year >= 1958)'
+    when: 'age >= 25 && residence == "rural" && !abroad && !in_prison && !facts.in_service && !(territory == "china" && year >= 1966 && year <= 1976) && !(territory == "korea_north" && year >= 1958)'
     cost: 0.01
     every: 10
     text: "Bạn góp phần tiền vào quỹ họ để sửa sang nhà thờ họ và lo việc tế tự đầu năm."
@@ -35,7 +35,7 @@ rites:
     neglect_effects: { relations: -1 }
   - id: indonesia_memorial_prayer
     territories: [indonesia]
-    when: 'faith == "muslim" && age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !in_service'
+    when: 'faith == "muslim" && age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !facts.in_service'
     cost: 0.01
     every: 10
     text: "Bạn góp tiền mời họ hàng đến cầu nguyện và dùng chung một bữa cơm để tưởng nhớ cha mẹ."

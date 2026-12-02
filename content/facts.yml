@@ -42,11 +42,11 @@ facts:
       - { id: vegetable_stall, label: "Nhà có sạp rau ngoài chợ" }
       - { id: rice_mill, label: "Nhà có xưởng xay xát" }
     at_birth:
-      - { value: grocery, share: 0.1, when: 'residence == "urban"' }
-      - { value: tailor_shop, share: 0.04, when: 'residence == "urban"' }
-      - { value: vegetable_stall, share: 0.05, when: 'residence == "urban"' }
-      - { value: rice_mill, share: 0.03, when: 'residence == "rural"' }
-      - { value: vegetable_stall, share: 0.04, when: 'residence == "rural"' }
+      - { value: grocery, share: 0.1, when: 'residence == "urban" && income_fifth >= 2' }
+      - { value: tailor_shop, share: 0.04, when: 'residence == "urban" && income_fifth >= 2' }
+      - { value: vegetable_stall, share: 0.05, when: 'residence == "urban" && income_fifth >= 2' }
+      - { value: rice_mill, share: 0.03, when: 'residence == "rural" && income_fifth >= 2' }
+      - { value: vegetable_stall, share: 0.04, when: 'residence == "rural" && income_fifth >= 2' }
 
   # Japan's peoples outside the Yamato majority, drawn at birth for a Life born in Japan (rough shares of births):
   # Okinawans from the 1879 annexation of the Ryukyu Kingdom (about 1.1-1.2% of Japan's population; Okinawa was

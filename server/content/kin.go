@@ -162,6 +162,9 @@ type KinEnv struct {
 	// Eldest is the age of the eldest living child (-1 without one): a first school day, a child moving out or
 	// grandchildren read it rather than the parent's age (2026-11-30 playtest: a child of one went to school).
 	Eldest int `expr:"eldest"`
+	// Youngest is the age of the youngest living child (-1 without one): a first word, a first step or a child's
+	// sickness need a small child, not any child (2026-12-03 playtest: a first word at six).
+	Youngest int `expr:"youngest"`
 }
 
 // KinHook is the `kin` hook of an outcome or a Moment: it changes the attachment of the closest living Figure of a role.
