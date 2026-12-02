@@ -135,13 +135,27 @@ func TestPursuitCardsWeighMore(t *testing.T) {
 			if l.Status() == engine.Dead || p.pursue(t, l, "gang") != nil {
 				continue
 			}
-			before := len(p.cards)
-			p.live(t, l, 45)
-			for _, id := range eventIDs(p)[before:] {
-				all++
-				// The gang Pursuit's own cards: the boss and kingpin cards of the gang Occupation are not boosted.
-				if e := c.Event(id); e != nil && slices.Contains(e.Pursuits, "gang") {
-					gang++
+			// A confined Life (prison, service) draws only its own cards, which no weight touches: count the years
+			// it lives free, one card at a time.
+			for l.Status() != engine.Dead && l.Age() < 45 {
+				confined := slices.ContainsFunc(l.Facts(), func(f engine.FactView) bool {
+					return f.ID == "in_prison" || f.ID == "in_service"
+				})
+				before := len(p.cards)
+				p.live(t, l, l.Age()+1)
+				for _, id := range eventIDs(p)[before:] {
+					e := c.Event(id)
+					// Only the ordinary weighted draw is boosted: a confined year, a defining or passage card, a planned
+					// follow-up, the debt card and the job offer take the year without it (they now come first).
+					if confined || e == nil || e.Salience != "" || e.Planned || e.Weight >= 1000 ||
+						id == "job_offer" || strings.HasPrefix(id, "loan_") {
+						continue
+					}
+					all++
+					// The gang Pursuit's own cards: the boss and kingpin cards of the gang Occupation are not boosted.
+					if slices.Contains(e.Pursuits, "gang") {
+						gang++
+					}
 				}
 			}
 		}
