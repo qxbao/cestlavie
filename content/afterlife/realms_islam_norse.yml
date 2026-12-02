@@ -19,6 +19,22 @@ realms:
       - { to: jannah, kind: offer, when: "soul.iman >= 60 && soul.burden <= 35", label: "Vào khu vườn", text: "Cổng khu vườn hé mở; đức tin của bạn đủ để bước vào Jannah." }
       - { to: jahannam, kind: sentence, when: "soul.burden >= 60 && soul.iman < 45", text: "Bản án đã định: bạn bị giải xuống Jahannam – Ngọn lửa." }
     gate_options:
+      - &germany_east_home
+        id: germany_east_home
+        label: Một gia đình gần ga Leipzig
+        cost_text: Quanh nhà lúc nào cũng nghe tiếng tàu qua.
+        when: origin == "germany_east"
+        years: [1850, 2026]
+        territories: [germany_east]
+        start: { happiness: -2 }
+      - &germany_west_home
+        id: germany_west_home
+        label: Một gia đình sống bên sông Rhein
+        cost_text: Những năm nước dâng, cả nhà phải dọn đồ lên cao.
+        when: origin == "germany_west"
+        years: [1850, 2026]
+        territories: [germany_west]
+        start: { money: -0.15 }
       - &indonesia_islam_home
         id: indonesia_islam_home
         label: Một nhà sống gần bến chợ ở Indonesia
@@ -83,6 +99,8 @@ realms:
       - { id: "jan_gather", name: "Quây quần bên người thân", growth: { iman: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "jan_praise", name: "Tụng niệm và ngợi ca", growth: { iman: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_islam_home
       - id: no_shared_table
         label: Một gia đình thường dọn thêm chỗ bên bàn ăn
@@ -114,6 +132,8 @@ realms:
     moves:
       - { to: barzakh, kind: sentence, when: "soul.burden <= 12", text: "Hạn phạt đã mãn, bạn được đưa về Barzakh." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_islam_home
       - id: no_night_shift
         label: Một gia đình sống bằng những ca đêm ở Na Uy
@@ -150,6 +170,8 @@ realms:
     moves:
       - { to: hel, kind: sentence, when: "soul.rancor >= 70", text: "Oán hận đè nặng hơn mọi chiến công, bạn bị đuổi khỏi đại sảnh, xuống Hel." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - id: no_lofoten_boat
         label: Một gia đình đi biển ở quần đảo Lofoten
         cost_text: Vào mùa cá, những người lớn trong nhà đi từ khi trời còn tối.
@@ -202,6 +224,8 @@ realms:
     moves:
       - { to: valhalla, kind: offer, when: "soul.glory >= 60", label: "Lên đại sảnh", text: "Một Valkyrie cưỡi ngựa xuyên qua màn sương của Hel, gọi tên bạn lên Valhalla." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - id: no_hearth_fjord
         label: Một mái nhà bên vịnh ở Na Uy
         cost_text: Mùa đông đến sớm, bạn phải quen với những buổi chiều dài trong nhà.

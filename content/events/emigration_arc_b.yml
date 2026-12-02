@@ -10,7 +10,7 @@
   status: reviewed
   title: "Tấm bằng chưa được công nhận"
   text: "Tấm bằng y mang từ quê sang vẫn nằm yên trong cặp, nhưng ở đây người ta không cho bạn đụng tới giường bệnh. Muốn hành nghề, bạn phải thi lại giấy phép của nước sở tại."
-  when: 'abroad && !facts.licence_abroad && facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 62'
+  when: 'abroad && !facts.licence_abroad && facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 62 && !(year >= 1990 && origin startsWith "germany_" && territory startsWith "germany_")'
   scene: [desk, night]
   weight: 6
   choices:
@@ -46,7 +46,7 @@
   status: reviewed
   title: "Làm lại từ đầu"
   text: "Ở quê bạn từng lo thuốc men, chăm sóc người bệnh. Sang đây, muốn đứng quầy thuốc hay vào phòng bệnh đều phải nộp hồ sơ, thi cử và thực tập lại từ đầu."
-  when: 'abroad && !facts.licence_abroad && (facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] || held.nursing_certificate) && facts.status_abroad != "student" && age <= 58'
+  when: 'abroad && !facts.licence_abroad && (facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] || held.nursing_certificate) && facts.status_abroad != "student" && age <= 58 && !(year >= 1990 && origin startsWith "germany_" && territory startsWith "germany_")'
   scene: [desk]
   weight: 3
   choices:
@@ -77,7 +77,7 @@
   status: reviewed
   title: "Tấm bằng vô hiệu"
   text: "Mớ kiến thức luật học ở quê giờ chỉ còn để tham khảo. Ở đây, muốn đứng ra bào chữa hay ký tên vào hồ sơ, bạn phải thi lại bằng luật của nước sở tại."
-  when: 'abroad && !facts.licence_abroad && facts.field == "law" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 60'
+  when: 'abroad && !facts.licence_abroad && facts.field == "law" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 60 && !(year >= 1990 && origin startsWith "germany_" && territory startsWith "germany_")'
   scene: [desk, ledger]
   weight: 6
   choices:

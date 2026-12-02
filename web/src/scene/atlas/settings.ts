@@ -727,12 +727,65 @@ function indonesianTown(p: Paint, s: Place) {
   if (s.modern) streetLamp(p, 174, s.night, false);
 }
 
+function germanTown(p: Paint, s: Place) {
+  p.layer = Layer.far;
+  rolling(p, 91, 7, "far");
+  // The church stands above a row of narrow gabled houses.
+  p.rect(149, 60, 19, 49, "stone", "cyl");
+  p.poly([[145, 63], [158, 34], [172, 63]], "roof", "cyl");
+  p.rect(155, 66, 7, 8, "wood", 2);
+  p.layer = Layer.mid;
+  for (const [x, y, w] of [[-9, 78, 54], [44, 88, 45], [92, 77, 47], [181, 84, 44], [226, 73, 49], [276, 85, 54]] as const) {
+    const center = x + w / 2;
+    const beam = s.modern && x > 179 ? "stone" : "wood";
+    p.rect(x, y, w, 135 - y, "wall", "box");
+    p.poly([[x - 3, y + 1], [center, y - 28], [x + w + 3, y + 1]], "roof", "cyl");
+    p.poly([[x + 2, y], [center, y - 22], [x + w - 2, y]], "wall", "cyl");
+    p.line(center, y - 22, center, 135, beam, 2);
+    p.line(x, y, x + w, y, beam, 2);
+    p.line(x, y + 22, x + w, y + 22, beam, 2);
+    p.line(x, y + 22, center, y + 40, beam, 3);
+    p.line(center, y + 40, x + w, y + 22, beam, 3);
+    windowGlass(p, s.night, x + 7, y + 6, 9, 12, x);
+    windowGlass(p, s.night, x + w - 16, y + 6, 9, 12, x + 22);
+    p.rect(center - 8, 113, 15, 22, "wood", "box");
+  }
+  p.layer = Layer.back;
+  brickYard(p, 0, 320, 135);
+  if (s.modern) streetLamp(p, 174, s.night, false);
+}
+
+function germanBlocks(p: Paint, s: Place) {
+  p.layer = Layer.far;
+  rolling(p, 93, 5, "far");
+  p.layer = Layer.mid;
+  // Repeated concrete panels and stairwell windows define the postwar housing estate.
+  for (const [x, y, w] of [[-9, 69, 102], [101, 49, 92], [207, 66, 125]] as const) {
+    p.rect(x, y, w, 130 - y, "stone", "box");
+    p.rect(x - 2, y, w + 4, 4, "silver", 2);
+    p.rect(x + w / 2 - 6, y + 5, 12, 125 - y, "wall", 2);
+    for (let row = y + 10; row < 117; row += 12) {
+      p.line(x, row + 7, x + w, row + 7, "stone", 3);
+      for (let col = x + 9; col < x + w - 10; col += 14) {
+        windowGlass(p, s.night, col, row, 7, 5, col + row);
+      }
+    }
+    p.rect(x + w / 2 - 6, 113, 12, 17, "wood", "box");
+  }
+  p.layer = Layer.back;
+  groundPlane(p, "path", s.season, 130);
+  p.rect(0, 147, 320, 2, "stone", 2);
+  if (s.modern) streetLamp(p, 191, s.night, false);
+}
+
 export function drawSetting(p: Paint, s: Place) {
   switch (s.setting) {
     case "city": return city(p, s);
     case "korean_town": return koreanTown(p, s);
     case "indonesian_town": return indonesianTown(p, s);
     case "nordic_harbor": return nordicHarbor(p, s);
+    case "german_town": return germanTown(p, s);
+    case "german_blocks": return germanBlocks(p, s);
     case "stilt_house": return riverland(p, s);
     case "western_street": return westernStreet(p, s);
     case "market": return market(p, s);
@@ -742,7 +795,8 @@ export function drawSetting(p: Paint, s: Place) {
 
 /** The ground line where the household stands, per setting. */
 export function frontLine(setting?: string): number {
-  return setting === "city" || setting === "western_street" || setting === "indonesian_town" ? 167 : 166;
+  return setting === "city" || setting === "western_street" || setting === "indonesian_town" ||
+    setting === "german_town" || setting === "german_blocks" ? 167 : 166;
 }
 
 export { motorbike };

@@ -1,0 +1,678 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_germany_west_euro_cash
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  salience: major
+  scene: [market, ledger]
+  title: "Tiền trả lại bằng euro"
+  text: "Đầu năm, quầy hàng bắt đầu trả lại tiền bằng euro. Một người chìa tờ tiền mark ra, hỏi sao con số trên bảng giá chỉ còn chừng một nửa."
+  when: "year == 2002 && age >= 8"
+  weight: 1
+  choices:
+    - id: compare
+      label: "Tính thử cho người ấy xem"
+      outcomes:
+        - weight: 1
+          text: "Hai người lấy giá một ổ bánh làm ví dụ. Người ấy gật đầu rồi đếm lại tiền thừa."
+          effects: { knowledge: 2 }
+    - id: look_at_coins
+      label: "Xem kỹ mấy đồng xu mới"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ra ai mua hàng cũng phải nhìn đồng xu lâu hơn thường lệ."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_west_price_conversion
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [market]
+  title: "Hai giá trên một tấm bìa"
+  text: "Một hàng bán rau vẫn để số mark nhỏ bên cạnh giá euro."
+  when: "year == 2002 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người mua chỉ lên tấm bìa, hỏi số nào sẽ hiện ra ở quầy tính tiền."
+
+- id: hist_germany_west_welfare_desk
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Xấp mẫu xin trợ cấp"
+  text: "Bàn hướng dẫn để sẵn các mẫu đơn theo đợt cải cách trợ cấp."
+  when: "year >= 2004 && year <= 2006 && age >= 18"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người khoanh mục thu nhập rồi quay lại cuối hàng để chờ hỏi thêm."
+
+- id: hist_germany_west_public_match
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street, summer]
+  title: "Màn hình ở quảng trường"
+  text: "Người xem kéo đến quảng trường trước giờ bóng lăn."
+  when: "year == 2006 && age >= 8"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người dịch ghế sang bên để phía sau cũng nhìn thấy góc màn hình."
+
+- id: hist_germany_west_shift_board
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Tấm lịch ca ngắn lại"
+  text: "Ở bảng tin gần xưởng, người ta dán lời giải thích về chế độ làm việc rút giờ."
+  when: "year >= 2008 && year <= 2010 && age >= 17"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người cầm bút đánh dấu từng ngày mất ca."
+
+- id: hist_germany_west_energy_vote
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Hai nét bút trên sơ đồ điện"
+  text: "Ở buổi nói chuyện về việc bỏ điện hạt nhân, người phụ trách dùng hai màu đánh dấu những nguồn điện đang thay đổi."
+  when: "year >= 2011 && year <= 2023 && age >= 15"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người hỏi mùa đông lấy điện ở đâu."
+
+- id: hist_germany_west_airport_walkout
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street]
+  title: "Hàng người nhìn bảng giờ mới"
+  text: "Bảng giờ ở ga đổi sang một loạt dòng báo hủy vì đình công."
+  when: "year >= 2000 && year <= 2025 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đứng trước bạn gạch bỏ chuyến trung chuyển rồi tìm một đường về khác."
+
+- id: hist_germany_west_rhine_shallow
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [summer]
+  title: "Sà lan đi nhẹ hàng"
+  text: "Nước sông Rhine xuống thấp."
+  when: "year >= 2018 && year <= 2022 && age >= 15"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người dưới bến chỉ vạch ở mạn sà lan để bạn thấy chuyến này chở ít hơn thường ngày."
+
+- id: hist_germany_west_refugee_station
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  sensitive: true
+  scene: [western_street, envelope]
+  title: "Tờ chỉ đường ở ga"
+  text: "Nhóm trực nhà ga vẽ lối tới chỗ tiếp đón người xin tị nạn."
+  when: "year >= 2015 && year <= 2016 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ thêm hình vòi nước cạnh một dấu chỉ đường để ai cũng đọc được."
+
+- id: hist_germany_west_bike_boxes
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street]
+  title: "Vạch sơn cho xe đạp"
+  text: "Sáng nay, đầu phố có ô chờ xe đạp mới kẻ trước đèn đỏ."
+  when: "year >= 2016 && year <= 2025 && age >= 11"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đi xe đạp chỉ xuống mặt đường, nhắc nhau chừa lối qua cho người đi bộ."
+
+- id: hist_germany_west_river_clearup
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  sensitive: true
+  scene: [rain, flood]
+  title: "Kệ đồ để ngoài cửa"
+  text: "Điểm cứu trợ sau đợt lũ ở miền tây treo danh sách đồ cần nhận."
+  when: "year >= 2021 && year <= 2022 && age >= 15"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đến sau được nhờ mang găng tay sang bàn phân loại bên kia."
+
+- id: hist_germany_west_food_rescue
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [market]
+  title: "Hộp rau lúc gần đóng cửa"
+  text: "Quầy thực phẩm góp một thùng rau còn tốt cho nơi chia đồ ăn."
+  when: "year >= 2000 && year <= 2025 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người nhặt rau dập ra để cả thùng khỏi ướt."
+
+- id: hist_germany_west_computer_lesson
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Một buổi học qua màn hình"
+  text: "Cả lớp chờ khi đường truyền của một bạn bị ngắt."
+  when: "year >= 2020 && year <= 2021 && age >= 8 && age <= 17 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Cô giáo viết lại câu hỏi để người vào sau có thể bắt kịp."
+
+- id: hist_germany_west_heat_barn
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [village, summer]
+  title: "Bể nước cạnh hàng cây"
+  text: "Nắng kéo dài, người giữ vườn kê lại máng để hứng nước từ mái kho."
+  when: "year >= 2018 && year <= 2025 && age >= 15 && residence == \"rural\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ đặt một phiến đá lên nắp bể để gió khỏi lật."
+
+- id: hist_germany_west_regional_rail
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street]
+  title: "Hai loại tàu trên cùng sân ga"
+  text: "Người trực chỉ cho khách thấy ký hiệu tàu địa phương trên bảng giờ."
+  when: "year >= 2023 && year <= 2025 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Vé tháng mới dùng được ở chuyến ấy, còn chuyến nhanh kế bên phải mua vé riêng."
+
+- id: hist_germany_west_refund_bottle
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [market]
+  title: "Phiếu trả vỏ chai"
+  text: "Máy nhận vỏ nhả một tờ giấy nhỏ có số tiền hoàn lại."
+  when: "year >= 2003 && year <= 2025 && age >= 8"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đi trước gập tờ giấy quanh tay cầm giỏ để khỏi quên nộp ở quầy."
+
+- id: hist_germany_west_bank_guarantee
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street, ledger]
+  title: "Quầy ngân hàng mở cửa sớm"
+  text: "Tấm bảng giải thích tiền gửi được bảo đảm ra sao giữa lúc khủng hoảng."
+  when: "year >= 2008 && year <= 2009 && age >= 17"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người xếp hàng mượn kính của bạn đọc dòng in nhỏ ở cuối bảng."
+
+- id: hist_germany_west_rhine_gauge
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [rain]
+  title: "Cột đo ở mép kè"
+  text: "Người hướng dẫn chỉ vạch nước trước khi mọi người qua cầu."
+  when: "year >= 2003 && year <= 2025 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Khi nhìn từ phía dưới, bạn nhận ra bên vạch còn ghi cả tháng."
+
+- id: hist_germany_west_low_emission_sticker
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [german_town]
+  title: "Miếng dán sau kính xe"
+  text: "Trên đường vào trung tâm, bạn thấy tấm biển báo chỉ xe đạt chuẩn khí thải mới được đi tiếp. Người đi cùng rướn lên xem miếng dán ở góc kính xe phía trước."
+  when: 'year >= 2008 && year <= 2015 && age >= 13 && residence == "urban"'
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Chiếc xe cũ trước mặt đánh lái sang phố bên. Sau nó, một chiếc nữa cũng rẽ theo."
+
+- id: hist_germany_west_church_closed_door
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street]
+  title: "Giờ lễ ghi trên tờ giấy ở cửa"
+  text: "Cửa bên không mở như mọi khi."
+  when: "year >= 2020 && year <= 2021 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một mẩu giấy ghi giờ phát buổi lễ được dán sát tay nắm để ai đi ngang cũng thấy."
+
+- id: hist_germany_west_late_school
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Phòng ở lại sau buổi học"
+  text: "Trường xếp thêm ghế ở phòng sinh hoạt buổi chiều."
+  when: "year >= 2000 && year <= 2025 && age >= 8 && age <= 16 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn giúp một người xoay bàn lại cho ánh sáng từ cửa sổ chiếu đúng mặt bàn."
+
+- id: hist_germany_west_mixed_train
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street]
+  title: "Cuốn lịch hai nước"
+  text: "Trên sân ga gần biên giới có tờ lịch dùng cả hai thứ tiếng."
+  when: "year >= 2000 && year <= 2025 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người nhờ bạn tìm ký hiệu cho chuyến có chỗ để xe đạp."
+
+- id: hist_germany_west_migrant_school
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Hai cột từ trên bảng"
+  text: "Trong giờ học, một bạn mới viết tên đồ vật bằng tiếng mình biết."
+  when: "year >= 2015 && year <= 2025 && age >= 8 && age <= 17 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Cả lớp để trống cột bên cạnh cho đến khi tìm được từ tiếng Đức."
+
+- id: hist_germany_west_coal_last_mine
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street]
+  title: "Chiếc đèn ở buổi chia tay"
+  text: "Nhân dịp mỏ than đá cuối cùng của Đức đóng cửa, một hội thợ mỏ đem đèn lò ra trưng bày."
+  when: "year == 2018 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Trên quai có một dấu mòn bằng đúng ngón tay cái."
+
+- id: hist_germany_west_rail_transfer_clock
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street]
+  title: "Chuyến cuối giữa hai huyện"
+  text: "Bảng tuyến ghi cả điểm đổi xe để sang huyện bên."
+  when: "year >= 2023 && year <= 2025 && age >= 11"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đứng cạnh nhắc bạn nhìn kỹ giờ chuyến cuối. Hai dòng chỉ chênh nhau một phút."
+
+- id: hist_germany_west_food_local_school
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [hearth]
+  title: "Khay ăn theo lịch của trường"
+  text: "Bảng ghi món ở phòng ăn có thêm hình dành cho người không đọc được tên món."
+  when: "year >= 2005 && year <= 2025 && age >= 8 && age <= 16 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn tìm hình của món hôm nay ở sát mép cửa."
+
+- id: hist_germany_west_industrial_parts_eu
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Kiện hàng đến từ bên kia biên giới"
+  text: "Xưởng nhận một lô linh kiện ghi cỡ bằng ký hiệu khác."
+  when: "year >= 2000 && year <= 2025 && age >= 18 && occupation == \"line_worker\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn lấy bảng đối chiếu ra để khỏi xếp nhầm hàng đã kiểm vào góc chờ."
+
+- id: hist_germany_west_short_work_paycheck
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Cột giờ giảm trên bảng lương"
+  text: "Một người ở quầy tư vấn chỉ cách tách tiền lương tháng này khỏi khoản bù giờ giảm."
+  when: "year >= 2008 && year <= 2010 && age >= 19"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người bên cạnh bạn đánh dấu cột để so vào lần tới."
+
+- id: hist_germany_west_deep_mine_archive
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Bản vẽ đường lò dưới mặt kính"
+  text: "Người coi phòng trưng bày dựng lại sơ đồ tầng mỏ từ bản giấy cũ."
+  when: "year >= 2018 && year <= 2025 && age >= 52"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ dùng đầu bút chỉ chỗ ngày thường phải xuống bằng thang nâng."
+
+- id: hist_germany_west_flood_bridge_lost
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  sensitive: true
+  scene: [rain]
+  title: "Chuyến vòng qua thung lũng"
+  text: "Sau đợt lũ ở thung lũng Ahr, tuyến đường sắt mở lại từng đoạn."
+  when: "year >= 2021 && year <= 2023 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người trực đứng cạnh bảng vẽ thêm mũi tên chỉ chỗ khách vẫn phải đổi sang xe buýt."
+
+- id: hist_germany_west_hill_vine_lanes
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [village, summer]
+  title: "Khúc dốc có nho chín trước"
+  text: "Người chăm vườn hái mẫu từ hai hàng để đo độ chín."
+  when: "year >= 2018 && year <= 2025 && age >= 18 && occupation == \"orchard_worker\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn ghi hàng nào đón nắng sớm trước khi mang rổ xuống dốc."
+
+- id: hist_germany_west_ticket_flood_school
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  sensitive: true
+  scene: [desk]
+  title: "Ba trường trên một tờ lịch"
+  text: "Sau đợt lũ, trường mượn phòng học ở vài nơi."
+  when: "year >= 2021 && year <= 2022 && age >= 8 && age <= 17 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn gấp tờ lịch lại để phần ghi nơi học ngày mai nằm ngoài."
+
+- id: hist_germany_west_office_new_hybrid
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Cuộc họp qua màn hình"
+  text: "Phòng họp kê thêm một ghế sát thiết bị thu tiếng."
+  when: "year >= 2020 && year <= 2025 && age >= 19 && occupation == \"administrator\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi đó để nhắc lại câu hỏi khi có người tham dự từ xa không nghe rõ."
+
+- id: hist_germany_west_bike_route_border
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [village, spring]
+  title: "Biển chỉ đường ở bên kia dốc"
+  text: "Trên tuyến xe đạp dọc biên giới, người sửa biển giữ lại tên làng bằng hai thứ tiếng."
+  when: "year >= 2000 && year <= 2025 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ hạ biển thấp xuống để người chạy qua đọc kịp."
+
+- id: hist_germany_west_care_route_older
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Đổi thứ tự các nhà cần ghé"
+  text: "Có đoạn đường đang sửa, bạn phải đảo lịch ghé thăm trong buổi sáng."
+  when: "year >= 2000 && year <= 2025 && age >= 20 && occupation == \"care_worker\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đầu tiên nhắc nhà phía dưới vẫn thường ăn trưa sớm."
+
+- id: hist_germany_west_bank_branch_closing
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street]
+  title: "Tấm biển hẹn ngày quầy lưu động tới"
+  text: "Chi nhánh ở phố nhỏ sắp đóng cửa."
+  when: "year >= 2010 && year <= 2025 && age >= 57 && residence == \"rural\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người coi nhà văn hóa đặt lịch quầy lưu động ở nơi mọi người vẫn đến xem giờ xe."
+
+- id: hist_germany_west_thrift_coat_rack
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [market]
+  title: "Giá treo áo để đổi"
+  text: "Buổi đổi đồ cũ nhờ khách treo áo theo cỡ."
+  when: "year >= 2000 && year <= 2025 && age >= 11"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người lấy sợi chỉ khâu lại chiếc khuy đang long rồi mới đặt lên giá."
+
+- id: hist_germany_west_regional_gas_costs
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Sổ ghi tiền sưởi của khu nhà"
+  text: "Trên tờ giải thích về tiền sưởi, nhóm cư dân viết thêm một ví dụ cho căn hộ nhỏ nhất."
+  when: "year >= 2022 && year <= 2023 && age >= 18"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người xem so nó với hóa đơn mình mang theo."
+
+- id: hist_germany_west_integration_interpreter
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Phòng hướng dẫn có hai hàng ghế"
+  text: "Ở nơi tư vấn cho người xin tị nạn, người phiên dịch cầm tờ lịch chỉ rõ việc nào phải có mặt trực tiếp."
+  when: "year >= 2015 && year <= 2025 && age >= 17"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ nhắc lại ngày để khách tự ghi."
+
+- id: hist_germany_west_scholar_cross_lab
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Tập hồ sơ mang qua biên giới"
+  text: "Một nhóm nghiên cứu chung với trường bên kia biên giới gửi lại bảng số liệu có một dòng để trống."
+  when: "year >= 2000 && year <= 2025 && age >= 20 && occupation == \"researcher\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn phải mở sổ gốc tìm đơn vị của phép đo."
+
+- id: hist_germany_west_sunday_sign_forest
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [village, spring]
+  title: "Biển rẽ khỏi đoạn rừng khô"
+  text: "Người chăm rừng chặn lối dưới các cây đã khô ngọn."
+  when: "year >= 2018 && year <= 2025 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người tìm đường vòng trên bản đồ rồi báo lại vì đoạn được chỉ hóa ra không có cầu."
+
+- id: hist_germany_west_exhibition_federal
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Một trang luật dưới kính"
+  text: "Bảo tàng trưng bày trang chép Luật Cơ bản cạnh những bản sửa về sau."
+  when: "year >= 2000 && year <= 2025 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người hướng dẫn hỏi khách muốn xem phần nào được viết bằng kiểu chữ khác."
+
+- id: hist_germany_west_energy_bill_meter
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [hearth, ledger]
+  title: "Chỉ số sưởi giữa tháng"
+  text: "Nhóm cư dân rủ nhau ghi lại mức dùng để so hóa đơn mùa đông. Một người đề nghị chuyển buổi họp sang ngày bạn có việc khác."
+  when: "year >= 2022 && year <= 2023 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Đổi lịch để cùng xem cách đo"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm ra một cột đã được tính hai lần, nhưng bỏ lỡ việc hẹn trước."
+          effects: { knowledge: 3, happiness: -1 }
+    - id: second
+      label: "Xin một tờ chỉ dẫn để tự đọc"
+      outcomes:
+        - weight: 1
+          text: "Bạn khoanh chỗ cần ghi chỉ số vào lần sau."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_west_ahr_bridge_vote
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  sensitive: true
+  scene: [rain, desk]
+  title: "Cầu cũ hay lối mới"
+  text: "Ở buổi bàn việc dựng lại cầu sau lũ, nhóm đi bộ muốn giữ lối sát ga. Nhóm cứu hộ đang hỏi về lối đủ rộng cho xe qua."
+  when: "year >= 2021 && year <= 2024 && age >= 16"
+  weight: 2
+  choices:
+    - id: first
+      label: "Đánh dấu cả những điểm khó đi bộ"
+      outcomes:
+        - weight: 1
+          text: "Ban tổ chức đưa bản đánh dấu của bạn vào sơ đồ để xem cùng các phương án."
+          effects: { knowledge: 2, relations: 1 }
+    - id: second
+      label: "Góp ý về chỗ hai lối gặp nhau"
+      outcomes:
+        - weight: 1
+          text: "Người tô sơ đồ bổ sung lối nối để lần sau dân trong vùng xem thử."
+          effects: { relations: 2 }
+
+- id: hist_germany_west_new_month_seat
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [western_street]
+  title: "Một tháng đi tàu vùng"
+  text: "Có vé tháng mới dùng được qua nhiều vùng. Ở bàn hướng dẫn, người trực đề nghị giúp bạn tính chi phí nếu phải đổi phương tiện ở ga."
+  when: "year >= 2023 && year <= 2025 && age >= 15"
+  weight: 2
+  choices:
+    - id: first
+      label: "Tính thử bằng số chuyến mình thường đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn phát hiện mua riêng vé lẻ có thể hợp hơn trong tháng ít đi lại."
+          effects: { knowledge: 2 }
+    - id: second
+      label: "Nhờ chỉ những tuyến dùng cùng vé"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi tên một tuyến trước giờ vẫn ngại phải mua thêm vé."
+          effects: { knowledge: 1, happiness: 1 }
+
+- id: hist_germany_west_late_factory_hours
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [ledger]
+  title: "Những giờ trống sau khi xưởng giảm ca"
+  text: "Tổ thợ vừa nhận lịch rút giờ. Trung tâm dạy nghề có một buổi làm quen đúng vào chiều được nghỉ."
+  when: "year >= 2008 && year <= 2010 && age >= 18 && occupation == \"line_worker\""
+  weight: 2
+  choices:
+    - id: first
+      label: "Đi nghe giới thiệu lớp nghề"
+      outcomes:
+        - weight: 1
+          text: "Bạn xem được một bộ dụng cụ mới và hỏi trước về thời hạn đăng ký."
+          effects: { knowledge: 2 }
+    - id: second
+      label: "Ghé phòng tư vấn xem bảng lương"
+      outcomes:
+        - weight: 1
+          text: "Người trực chỉ được dòng dùng để tính khoản bù giờ làm giảm."
+          effects: { money: 0.01, knowledge: 1 }
+
+- id: hist_germany_west_refugee_books
+  status: reviewed
+  brief: germany_west/2000-2025
+  once: true
+  scene: [desk]
+  title: "Xấp truyện dễ đọc ở lớp tiếng"
+  text: "Thư viện gom truyện ngắn cho buổi học tiếng Đức. Người tổ chức hỏi ai có thể đi thêm một vòng thu sách quyên góp."
+  when: "year >= 2015 && year <= 2019 && age >= 16"
+  weight: 2
+  choices:
+    - id: first
+      label: "Đi thu sách ở các điểm đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Bạn về muộn nhưng đem được cả những cuốn in khổ lớn cho người mắt kém."
+          effects: { relations: 3, happiness: -1 }
+    - id: second
+      label: "Ở lại chia sách theo mức đọc"
+      outcomes:
+        - weight: 1
+          text: "Người dạy dùng ngay tập sách bạn xếp cho nhóm bắt đầu."
+          effects: { relations: 2 }

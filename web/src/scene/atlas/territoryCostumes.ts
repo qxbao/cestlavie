@@ -20,6 +20,8 @@ const territoryCostumes: Readonly<Record<string, CostumeEras>> = {
   korea_south: [[1850, "hanbok", "old"], [1970, "korean_modern", "modern"]],
   indonesia: [[1850, "indonesian_batik", "old"], [1970, "indonesian_batik", "modern"]],
   norway: western,
+  germany_east: [[1850, "western_old", "old"], [1910, "western_modern", "old"], [1960, "western_modern", "modern"]],
+  germany_west: [[1850, "western_old", "old"], [1910, "western_modern", "old"], [1949, "western_modern", "modern"]],
 };
 
 export function costumeAt(territory: string, year: number): { costume?: string; era?: string } {

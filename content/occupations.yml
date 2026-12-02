@@ -996,6 +996,20 @@ occupations:
       - {id: established, name: Đại úy, income: 1.3, min_years: 2, growth: {skills: {combat: 1}}, cards: [work_service_taking_over, work_military_officer_inspection, work_military_officer_w4_order_dilemma]}
       - {id: lead, name: Thiếu tá, income: 1.55, min_years: 4, growth: {skills: {persuasion: 1}}, cards: [work_service_handover, work_military_officer_w4_soldier_discipline, work_military_officer_w4_promotion_board]}
 retirement:
+  # German pension insurance: the 1889 law went into effect in 1891. The game rounds the modern age transition.
+  - {polity: german_empire, from: 1891, to: 1915, age: 70, pension: 0.20, full_years: 30, min_years: 10}
+  - {polity: german_empire, from: 1916, to: 1918, age: 65, pension: 0.20, full_years: 30, min_years: 10}
+  - {polity: weimar_republic, from: 1919, to: 1932, age: 65, pension: 0.24, full_years: 35, min_years: 10}
+  - {polity: nazi_germany, from: 1933, to: 1944, age: 65, pension: 0.24, full_years: 35, min_years: 10}
+  - {polity: soviet_occupied_germany, from: 1945, to: 1948, age: 65, pension: 0.22, full_years: 35, min_years: 10}
+  - {polity: western_occupied_germany, from: 1945, to: 1948, age: 65, pension: 0.22, full_years: 35, min_years: 10}
+  - {polity: german_democratic_republic, from: 1949, to: 1989, age: 65, female_age: 60, pension: 0.40, full_years: 40, min_years: 15, social: 0.17, social_age: 65}
+  - {polity: federal_republic_of_germany, from: 1949, to: 1956, age: 65, pension: 0.25, full_years: 40, min_years: 15}
+  - {polity: federal_republic_of_germany, from: 1957, to: 1991, age: 65, pension: 0.52, full_years: 40, min_years: 15}
+  - {polity: federal_republic_of_germany, from: 1992, to: 2002, age: 65, pension: 0.50, full_years: 45, min_years: 5}
+  - {polity: federal_republic_of_germany, from: 2003, to: 2017, age: 65, pension: 0.48, full_years: 45, min_years: 5, social: 0.23, social_age: 65}
+  - {polity: federal_republic_of_germany, from: 2018, to: 2030, age: 66, pension: 0.48, full_years: 45, min_years: 5, social: 0.23, social_age: 66}
+  - {polity: federal_republic_of_germany, from: 2031, to: 2150, age: 67, pension: 0.48, full_years: 45, min_years: 5, social: 0.23, social_age: 67}
   # Social insurance (ADR 0034, settled with the user 2026-12-01). `pension` is the share of the Life's average insured
   # pay (in Territory–year median incomes) that a full career of `full_years` (35 when absent) earns; fewer years earn
   # their share of it, and below `min_years` (10 when absent) there is no pension. `flat: true` pays `pension` of the

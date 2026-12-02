@@ -21,6 +21,22 @@ realms:
       - { to: purgatory, kind: sentence, when: "soul.sin <= 35 && soul.grace >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Luyện Ngục." }
       - { to: circle_2, kind: sentence, when: "soul.sin >= 64", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ hai – Cơn lốc." }
     gate_options: &hell_gate
+      - &germany_east_home
+        id: germany_east_home
+        label: Một gia đình gần ga Leipzig
+        cost_text: Quanh nhà lúc nào cũng nghe tiếng tàu qua.
+        when: origin == "germany_east"
+        years: [1850, 2026]
+        territories: [germany_east]
+        start: { happiness: -2 }
+      - &germany_west_home
+        id: germany_west_home
+        label: Một gia đình sống bên sông Rhein
+        cost_text: Những năm nước dâng, cả nhà phải dọn đồ lên cao.
+        when: origin == "germany_west"
+        years: [1850, 2026]
+        territories: [germany_west]
+        start: { money: -0.15 }
       - &indonesia_christian_restraint
         id: indonesia_christian_restraint
         label: Một nhà ít vốn ở Indonesia

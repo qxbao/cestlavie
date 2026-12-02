@@ -61,11 +61,11 @@ export const landingText = {
   options: {
     startWith: "Bắt đầu với các tùy chọn này",
     title: "Tùy chọn",
-    hint: "Bạn có thể đặt tên và chọn thời đại trước khi bắt đầu.",
+    hint: "Bạn có thể đặt tên, chọn thời đại và chọn quốc gia trước khi bắt đầu.",
     close: "Đóng",
     era: "Thời đại",
     eras: { random: "Ngẫu nhiên", past: "Xưa (1850–1949)", present: "Hiện đại (1950–2026)" },
-    territory: "Nơi sinh",
+    country: "Quốc gia",
     territoryDrawn: "Ngẫu nhiên (theo số ca sinh)",
     countries: {
       vietnam: "Việt Nam",
@@ -79,6 +79,7 @@ export const landingText = {
       korea: "Bán đảo Triều Tiên",
       indonesia: "Indonesia",
       norway: "Na Uy",
+      germany: "Đức",
     } as Record<string, string>,
     territories: {
       vietnam_north: "Bắc Bộ (Việt Nam)",
@@ -96,6 +97,8 @@ export const landingText = {
       korea_south: "Hàn Quốc",
       indonesia: "Indonesia",
       norway: "Na Uy",
+      germany_east: "Miền đông nước Đức",
+      germany_west: "Miền tây nước Đức",
     } as Record<string, string>,
     length: "Thời gian chơi một Kiếp",
     lengths: { 15: "Khoảng 15 phút", 25: "Khoảng 25 phút", 40: "Khoảng 40 phút" } as Record<number, string>,

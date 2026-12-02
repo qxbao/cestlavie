@@ -26,6 +26,22 @@ realms:
       - { to: asura, kind: sentence, when: "soul.karma >= 50 && soul.essence >= 50", text: "Bản án đã định: bạn bị giải xuống Cõi A-tu-la." }
       - { to: animal, kind: sentence, when: "soul.karma >= 55 && soul.merit < 40", text: "Bản án đã định: bạn bị giải xuống Cõi súc sinh." }
     gate_options:
+      - &germany_east_home
+        id: germany_east_home
+        label: Một gia đình gần ga Leipzig
+        cost_text: Quanh nhà lúc nào cũng nghe tiếng tàu qua.
+        when: origin == "germany_east"
+        years: [1850, 2026]
+        territories: [germany_east]
+        start: { happiness: -2 }
+      - &germany_west_home
+        id: germany_west_home
+        label: Một gia đình sống bên sông Rhein
+        cost_text: Những năm nước dâng, cả nhà phải dọn đồ lên cao.
+        when: origin == "germany_west"
+        years: [1850, 2026]
+        territories: [germany_west]
+        start: { money: -0.15 }
       - &indonesia_underworld_home
         id: indonesia_underworld_home
         label: Một nhà gần chợ ở Indonesia
@@ -217,6 +233,8 @@ realms:
       # Every homeland the Ten Courts know comes back here too: the Terrace of the homesick must not send a Soul of
       # China or India to a Vietnamese village because those come first among the low-grade options (2026-12-02
       # playtest: a cadre born in China saw only Bắc Kỳ and Nam Kỳ).
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
@@ -269,6 +287,8 @@ realms:
     # A Soul from outside Vietnam is first offered a home like the one it lost (`origin`: the Territory its last
     # Life was born in), so the Gate never shows it only Vietnamese villages.
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_underworld_home
       - id: jp_wrongly_dead_war
         label: Một gia đình ở một thành phố công nghiệp của Nhật Bản
@@ -333,6 +353,8 @@ realms:
       - { to: ten_courts, kind: sentence, when: "soul.merit >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
       - { to: hell_1, kind: sentence, when: "soul.karma >= 70", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_underworld_home
       - id: jp_ghosts_tenant
         label: Một gia đình tá điền nghèo ở vùng Tohoku
@@ -390,6 +412,8 @@ realms:
       - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường về Thập Điện", text: "Tiếng trống tạm lắng xuống. Một sứ giả Thập Điện đứng bên rìa chiến trường, chờ ai muốn buông giáo theo về." }
       - { to: heaven, kind: offer, when: "soul.merit >= 65", label: "Nhận lời chiêu hàng", text: "Thiên Đình gửi lời chiêu hàng tới các chiến binh A-tu-la, hứa cho một chỗ đứng nơi điện ngọc." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_underworld_home
       - id: jp_asura_garrison
         label: Một gia đình nhà binh ở thành phố có đồn lính của Nhật Bản
@@ -447,6 +471,8 @@ realms:
     moves:
       - { to: ten_courts, kind: sentence, when: "soul.karma <= 20", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
@@ -475,6 +501,8 @@ realms:
     moves:
       - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Tiếng chuông từ phương Tây vọng đến: Tịnh Độ mở cửa đón những linh hồn đã sạch nghiệp." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_underworld_home
       - id: jp_heaven_kyoto
         label: Một gia đình buôn bán khấm khá ở Kyoto
@@ -528,6 +556,8 @@ realms:
     moves:
       - { to: heaven, kind: offer, when: "soul.merit >= 60 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Ngọc Hoàng ban chiếu mời những linh hồn nhiều công đức ở cõi tổ tiên lên Thiên Đình." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home
@@ -583,6 +613,8 @@ realms:
     moves:
       - { to: ten_courts, kind: offer, after: 3, every: 10, label: "Phát nguyện xuống Thập Điện cứu độ", text: "Từ hồ sen, bạn nghe vọng lên tiếng than khóc của những linh hồn đang chờ xét xử. Bạn có thể phát nguyện xuống Thập Điện, giúp họ qua cơn khổ. Đã rời hồ sen thì không quay lại được, và cửa Niết bàn cũng khép lại sau lưng bạn." }
     gate_options:
+      - *germany_east_home
+      - *germany_west_home
       - *indonesia_underworld_home
       - *g_korean_north_home
       - *g_korean_south_home

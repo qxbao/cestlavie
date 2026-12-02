@@ -1,0 +1,693 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_germany_west_unity_day
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  salience: major
+  scene: [western_street, market_stall]
+  title: "Ngày ba tháng Mười"
+  text: "Đài đọc tên năm bang vừa được tái lập ở miền đông. Trên tường hội trường, có người đang ghim một tấm bản đồ để tối nay ai đi qua cũng xem được."
+  when: "year == 1990 && age >= 8"
+  weight: 1
+  choices:
+    - id: find_places
+      label: "Giúp đánh dấu các bang trên bản đồ"
+      outcomes:
+        - weight: 1
+          text: "Bạn phải chuyển hai chiếc ghim sang đúng chỗ. Đến tối, người ghé qua đã có thể tự lần theo tên từng bang."
+          effects: { knowledge: 2 }
+    - id: set_chairs
+      label: "Kê thêm ghế cho buổi gặp mặt"
+      outcomes:
+        - weight: 1
+          text: "Một người mới chuyển đến ngồi xuống, kể rằng họ vẫn còn gia đình ở miền đông."
+          effects: { relations: 2 }
+
+- id: hist_germany_west_peace_badge
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street]
+  title: "Huy hiệu trên áo khoác"
+  text: "Trước buổi tuần hành phản đối tên lửa hạt nhân, một người lấy ghim cài huy hiệu lên áo."
+  when: "year >= 1980 && year <= 1984 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ thử cài ở chỗ khuất mưa để giấy khỏi nhũn."
+
+- id: hist_germany_west_green_lists
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Một tên mới trong nghị viện"
+  text: "Bản tin bầu cử đưa tin đảng Xanh lần đầu giành ghế trong Quốc hội Liên bang."
+  when: "year == 1983 && age >= 18"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Tờ báo cạnh máy thu thanh vẫn còn nguyên phần giới thiệu các đảng nhỏ."
+
+- id: hist_germany_west_station_parcels
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [envelope, desk]
+  title: "Gói hàng gửi sang Đông Đức"
+  text: "Người gửi bưu kiện nhờ nhân viên nhắc món nào nên ghi ra ngoài."
+  when: "year >= 1975 && year <= 1989 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Trên mặt quầy sẵn một sợi dây để thay cho sợi vừa đứt."
+
+- id: hist_germany_west_coal_early_retire
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street]
+  title: "Chiếc mũ trong tủ kính"
+  text: "Ở trụ sở hội thợ mỏ, mũ làm việc của một người đã về hưu được đặt trong tủ kính."
+  when: "year >= 1975 && year <= 1989 && age >= 18"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người ghé qua nhận ra vết lõm ở vành mũ."
+
+- id: hist_germany_west_two_languages
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Hai cách đọc một cái tên"
+  text: "Trong lớp, một người học thử đánh vần tên ghi trên hai tờ giấy."
+  when: "year >= 1975 && year <= 1990 && age >= 9 && age <= 16 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ ra chỗ phải đặt dấu để người nghe không đọc nhầm."
+
+- id: hist_germany_west_family_law
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tờ hướng dẫn về luật gia đình"
+  text: "Phòng tư vấn thay quyển hướng dẫn cũ bằng cuốn in sau cải cách luật hôn nhân."
+  when: "year >= 1977 && year <= 1980 && age >= 18"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người mở ngay phần nói về việc đi làm của người đã kết hôn."
+
+- id: hist_germany_west_new_channel
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street, night]
+  title: "Một kênh mới tìm được"
+  text: "Ở cửa tiệm đồ điện, người thợ xoay núm dò thêm một kênh tư nhân."
+  when: "year >= 1984 && year <= 1992 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đứng xem nhận ra chương trình vừa chuyển sang quảng cáo."
+
+- id: hist_germany_west_forest_damage
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [village, autumn]
+  title: "Lá kim dưới gốc"
+  text: "Người hướng dẫn đi rừng đưa ra hai nhánh thông để khách xem nhánh nào đã thưa lá."
+  when: "year >= 1980 && year <= 1989 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Khi đặt cạnh nhau, một nhánh nhẹ hẳn."
+
+- id: hist_germany_west_fallout_advice
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tờ giấy về rau ngoài vườn"
+  text: "Sau tin tai nạn ở Chernobyl, bảng tin dán khuyến cáo theo từng vùng."
+  when: "year == 1986 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người hỏi lại rau vừa cắt sáng nay thuộc mục nào."
+
+- id: hist_germany_west_new_east_guests
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street]
+  title: "Chỉ đường từ sân ga"
+  text: "Ngoài ga có một bàn chỉ đường cho khách từ phía đông."
+  when: "year >= 1989 && year <= 1990 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người trực chỉ lên bản đồ, đọc tên các bến theo thứ tự để khách dễ nhớ."
+
+- id: hist_germany_west_solidarity_pay
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [ledger]
+  title: "Thêm một dòng trên bảng tính"
+  text: "Trên tờ hướng dẫn tính thuế có thêm dòng phụ thu đoàn kết."
+  when: "year >= 1991 && year <= 1992 && age >= 19"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người ngồi cạnh bạn lần theo mũi tên để biết mục mới nằm ở đâu."
+
+- id: hist_germany_west_frankfurt_exchange
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Hai cột tiền trên bảng"
+  text: "Có nơi đã ghi thêm giá bằng euro dù khách vẫn trả tiền mặt bằng mark."
+  when: "year >= 1999 && year <= 2000 && age >= 15"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người mua nhìn qua cả hai cột rồi mới lấy ví."
+
+- id: hist_germany_west_capital_move
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street, envelope]
+  title: "Địa chỉ mới của cơ quan liên bang"
+  text: "Một thông báo cho biết cơ quan liên bang chuyển địa chỉ nhận thư từ Bonn sang Berlin."
+  when: "year >= 1999 && year <= 2000 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người ở quầy nhắc khách giữ cả địa chỉ cũ trong thời gian chuyển tiếp."
+
+- id: hist_germany_west_sport_screen_1990
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street, night]
+  title: "Cửa sổ còn sáng sau trận chung kết"
+  text: "Khi đài phát tiếng còi cuối trận, ngoài phố có người vỗ tay trước cả khi cửa sổ mở."
+  when: "year == 1990 && age >= 9"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Quán bên đường tiếp tục cho chạy hình ảnh trên màn hình."
+
+- id: hist_germany_west_moving_west
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street, desk]
+  title: "Tờ rao phòng viết lại"
+  text: "Chủ nhà thay mấy dòng chỉ đường trong tờ rao phòng bằng tên trạm xe buýt."
+  when: "year >= 1991 && year <= 1999 && age >= 18"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người mới đến từ miền đông đọc xong hỏi có thể đi bộ từ ga không."
+
+- id: hist_germany_west_euro_debate
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tờ sơ đồ tiền chung"
+  text: "Một buổi nói chuyện ở thư viện có tấm sơ đồ giải thích các nước sẽ dùng tiền chung ra sao."
+  when: "year >= 1992 && year <= 1999 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Trên hàng ghế đầu, có người lấy bút gạch riêng phần nói về đồng mark."
+
+- id: hist_germany_west_telephone_wire
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street]
+  title: "Tiếng chuông trong buồng điện thoại"
+  text: "Trong buồng gọi công cộng, một người đặt sẵn hai đồng xu cạnh máy."
+  when: "year >= 1975 && year <= 1989 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ chờ tổng đài nối được cuộc gọi đường dài mới đẩy cửa vào hết."
+
+- id: hist_germany_west_farm_milk_notice
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [village, ledger]
+  title: "Mức sữa giao trong tháng"
+  text: "Người dán thông báo cho hợp tác xã chỉ vào cách tính hạn ngạch sữa."
+  when: "year >= 1984 && year <= 1990 && age >= 16 && residence == \"rural\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người lấy bút khoanh mục phải báo khi giao vượt mức."
+
+- id: hist_germany_west_rural_solar_bench
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [village, summer]
+  title: "Tấm thu điện trên mái đầu tiên"
+  text: "Tiệm điện mở cửa cho mọi người xem đồng hồ đo."
+  when: "year >= 1991 && year <= 2000 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người chỉ lên mái, chờ mây vừa trôi qua để cả nhóm nhìn số thay đổi."
+
+- id: hist_germany_west_airport_farewell
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street, envelope]
+  title: "Vé về thăm nhà"
+  text: "Một người xếp lại giấy tờ trước giờ ra sân bay."
+  when: "year >= 1975 && year <= 1989 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ nhờ bạn đọc tên thành phố ở dòng cuối vì vé viết qua nhiều lớp giấy than."
+
+- id: hist_germany_west_paper_boycott
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tờ hỏi về cuộc điều tra dân số"
+  text: "Buổi trao đổi ở hội trường bàn về những thông tin nhà nước được phép thu thập."
+  when: "year >= 1983 && year <= 1987 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người ngồi cuối giơ tay hỏi ai sẽ xem được bản khai."
+
+- id: hist_germany_west_computer_showcase
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Bàn phím ở sau tấm kính"
+  text: "Cửa hàng cho chạy thử một máy tính gia đình."
+  when: "year >= 1984 && year <= 1995 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn thấy trên màn hình một hàng chữ đang nháy, chờ người bán gõ tiếp."
+
+- id: hist_germany_west_asylum_letters
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [envelope]
+  title: "Tờ in về quyền xin tị nạn"
+  text: "Một phòng tư vấn đem ra hai bản hướng dẫn vì điều luật vừa đổi."
+  when: "year == 1993 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người trực chỉ rõ bản nào còn dùng được."
+
+- id: hist_germany_west_border_day
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street]
+  title: "Mái che ở trạm biên giới cũ"
+  text: "Xe đi qua biên giới mà không dừng ở trạm cũ."
+  when: "year >= 1995 && year <= 2000 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người chỉ ra chỗ mái che vẫn còn vệt sơn đánh dấu các làn xe."
+
+- id: hist_germany_west_youth_football
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street, spring]
+  title: "Lưới gôn mới vá"
+  text: "Một người mang dây ra vá lại lưới gôn của câu lạc bộ khu phố."
+  when: "year >= 1980 && year <= 2000 && age >= 8 && age <= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Quả bóng đầu tiên chạm đúng chỗ vừa nối."
+
+- id: hist_germany_west_mobile_amount
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [market, ledger]
+  title: "Bảng cước theo phút"
+  text: "Quầy bán máy cầm tay treo bảng cước tính theo phút."
+  when: "year >= 1995 && year <= 2000 && age >= 15"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người ngồi cạnh bạn phải đọc tới dòng cuối mới biết gọi lúc nào rẻ nhất."
+
+- id: hist_germany_west_survey_form
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Mẫu khai đặt giữa bàn"
+  text: "Cuộc họp khu phố bàn về quyền riêng tư khi điều tra dân số. Có người muốn biết câu trả lời của họ sẽ được lưu ở đâu."
+  when: "year >= 1983 && year <= 1987 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Đọc tiếp mục nói về dữ liệu cá nhân"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm ra chỗ ghi cơ quan chịu trách nhiệm rồi đọc cho cả bàn."
+          effects: { knowledge: 2, relations: 1 }
+    - id: second
+      label: "Ghi lại câu hỏi để gửi sau buổi họp"
+      outcomes:
+        - weight: 1
+          text: "Người chủ trì cho bạn địa chỉ nhận thư."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_west_family_advice_room
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street, desk]
+  title: "Phòng tư vấn đông người"
+  text: "Sau khi luật hôn nhân đổi, phòng tư vấn phát một tờ giải thích về các quyền của người đã kết hôn. Chỗ ngồi sắp hết."
+  when: "year >= 1977 && year <= 1982 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Giúp người trực tìm thêm ghế"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe được phần giải đáp cuối buổi và đưa cho người đến muộn một tờ còn thừa."
+          effects: { relations: 2 }
+    - id: second
+      label: "Xin tờ hướng dẫn rồi đọc ở ngoài"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm đoạn liên quan đến thu nhập của hai người."
+          effects: { knowledge: 2 }
+
+- id: hist_germany_west_wind_tree_samples
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [village, autumn]
+  title: "Đếm cây bị rụng lá"
+  text: "Người hướng dẫn đi rừng cho xem hai cành thông, một cành rụng nhiều lá hơn. Họ muốn ghi nhận tình trạng ở đoạn đường vừa đi qua."
+  when: "year >= 1980 && year <= 1989 && age >= 12"
+  weight: 2
+  choices:
+    - id: first
+      label: "Quay lại đếm những cây đã đánh dấu"
+      outcomes:
+        - weight: 1
+          text: "Bạn phải đi thêm một vòng nhưng giúp người hướng dẫn sửa được số liệu."
+          effects: { knowledge: 2, health: 1 }
+    - id: second
+      label: "Vẽ lại vị trí những cây nhớ được"
+      outcomes:
+        - weight: 1
+          text: "Người dẫn đường dùng que chỉ lại một cây bạn vẽ nhầm phía."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_west_civic_hall_peace
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street]
+  title: "Hội trường trước buổi tranh luận"
+  text: "Trước buổi bàn về vũ khí hạt nhân, hai nhóm đứng ngoài cửa, mỗi bên có một xấp giấy."
+  when: "year >= 1981 && year <= 1984 && age >= 16"
+  weight: 2
+  choices:
+    - id: first
+      label: "Đọc giấy của cả hai bên"
+      outcomes:
+        - weight: 1
+          text: "Cuối buổi, bạn nhận ra họ đang dùng cùng một từ để nói về hai việc khác nhau."
+          effects: { knowledge: 2 }
+    - id: second
+      label: "Giúp xếp bàn để ai cũng có chỗ nói"
+      outcomes:
+        - weight: 1
+          text: "Bạn dời bàn sang bên, còn một lối cho người đến muộn đi qua."
+          effects: { relations: 2 }
+
+- id: hist_germany_west_east_room
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [envelope]
+  title: "Chỗ ở tạm mới tìm được"
+  text: "Điểm giúp người mới sang miền tây đang ghép danh sách phòng trống với những người cần chỗ ngủ."
+  when: "year >= 1989 && year <= 1992 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Trực một buổi ở bàn thông tin"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi được hai địa chỉ ngay sát tuyến xe đến chỗ làm của người cần tìm."
+          effects: { relations: 3, happiness: -1 }
+    - id: second
+      label: "Mang lịch xe tới bàn chờ"
+      outcomes:
+        - weight: 1
+          text: "Có người mượn bút của bạn đánh dấu chỗ đổi tuyến."
+          effects: { relations: 1 }
+
+- id: hist_germany_west_joining_market
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [market, ledger]
+  title: "Bảng đăng ký chợ hai miền"
+  text: "Một hội chợ dành chỗ cho những quầy từ miền đông. Ban tổ chức chưa tìm được ai giải thích nơi gửi xe chở hàng."
+  when: "year >= 1990 && year <= 1996 && age >= 17"
+  weight: 2
+  choices:
+    - id: first
+      label: "Vẽ sơ đồ tới cổng sau"
+      outcomes:
+        - weight: 1
+          text: "Mấy chiếc xe tới được trước khi khách bắt đầu vào."
+          effects: { knowledge: 1, relations: 2 }
+    - id: second
+      label: "Xin treo bản chỉ đường ở đầu phố"
+      outcomes:
+        - weight: 1
+          text: "Có người đưa bạn băng dính để dán sát mép bảng."
+          effects: { relations: 1 }
+
+- id: hist_germany_west_currency_account
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [ledger]
+  title: "Sổ ngân hàng có hai cột"
+  text: "Ngân hàng đã in một cột euro bên cạnh số tiền bằng đồng mark. Người đứng cùng quầy nghĩ mình vừa bị trừ mất một nửa."
+  when: "year >= 1999 && year <= 2000 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Giải thích cách đọc hai cột"
+      outcomes:
+        - weight: 1
+          text: "Họ lấy bút khoanh chỗ vẫn đọc nhầm."
+          effects: { relations: 2 }
+    - id: second
+      label: "Nhờ nhân viên mang tờ tỷ giá ra"
+      outcomes:
+        - weight: 1
+          text: "Bạn lấy thêm một bản phòng lúc cần tra nhanh."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_west_story_clock
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Cuốn truyện mượn đến tuần sau"
+  text: "Xe thư viện dừng trước sân khu phố."
+  when: "year >= 1975 && year <= 2000 && age >= 7 && age <= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Trước khi nhận lại cuốn sách, người phụ trách chờ bạn ghi số trang đang đọc dở."
+
+- id: hist_germany_west_line_vcr
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street, night]
+  title: "Quầy thuê băng cuối tuần"
+  text: "Chỗ thuê băng đặt một hộp trống để khách biết cuốn nào đã có người mượn."
+  when: "year >= 1984 && year <= 1997 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn cầm nhầm chiếc hộp rỗng rồi quay lại đổi."
+
+- id: hist_germany_west_coal_memorial_stone
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street]
+  title: "Viên đá ghi tên hầm"
+  text: "Hội thợ mỏ đặt một viên đá ngay lối vào nhà sinh hoạt."
+  when: "year >= 1975 && year <= 1999 && age >= 58"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người lấy tay quệt bụi, đọc tên hầm cũ cho người chưa từng xuống mỏ."
+
+- id: hist_germany_west_industrial_union_poster
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Phiên họp chọn người đại diện"
+  text: "Tổ thợ treo lịch bầu đại diện lao động ngay cạnh lịch ca."
+  when: "year >= 1975 && year <= 1995 && age >= 18 && occupation == \"line_worker\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn chuyển tờ hướng dẫn bỏ phiếu xuống thấp để người đi sau cũng đọc được."
+
+- id: hist_germany_west_letter_pension_federal
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [envelope, ledger]
+  title: "Phong bì về thời gian đóng bảo hiểm"
+  text: "Một phòng tư vấn mở thêm buổi giải thích cách đọc hồ sơ bảo hiểm sau thống nhất."
+  when: "year >= 1991 && year <= 1999 && age >= 59"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người hỏi lại làm sao chứng minh giai đoạn làm việc ở miền đông."
+
+- id: hist_germany_west_paper_factory_route
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street]
+  title: "Mùi từ nhà máy cuối phố"
+  text: "Nhóm đi lấy ý kiến về không khí đứng ở chỗ gió đổi chiều."
+  when: "year >= 1975 && year <= 1989 && age >= 17"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn thấy họ đánh dấu trên tờ giấy giờ xe chở nguyên liệu đi qua."
+
+- id: hist_germany_west_tram_map_children
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [western_street]
+  title: "Tự tìm đường qua hai tuyến"
+  text: "Ở điểm đổi tàu điện, một người chỉ đúng màu cần theo trên bản đồ."
+  when: "year >= 1980 && year <= 2000 && age >= 9 && age <= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận ra hai tuyến giống màu nhưng khác kiểu nét."
+
+- id: hist_germany_west_university_exchange_eu
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Học kỳ ở trường bên kia biên giới"
+  text: "Buổi tư vấn trao đổi sinh viên để sẵn danh sách những môn có thể được công nhận."
+  when: "year >= 1987 && year <= 2000 && age >= 18 && age <= 28"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người chép tên trường ra giấy để viết thư hỏi trước."
+
+- id: hist_germany_west_new_drug_leaflet
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Tờ chỉ dẫn chữ to hơn"
+  text: "Ở chỗ dạy đọc hướng dẫn dùng thuốc, người trực đưa cho bạn bản in khác cỡ chữ."
+  when: "year >= 1978 && year <= 1999 && age >= 18"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người ngồi gần cửa sổ đổi sang đặt giấy sát ánh sáng."
+
+- id: hist_germany_west_old_border_trail
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [village, spring]
+  title: "Lối mòn nối lại hai làng"
+  text: "Một đường đi bộ băng qua ranh giới cũ được phát cỏ."
+  when: "year >= 1990 && year <= 2000 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người giữ bản đồ dừng ngay chỗ hai làng đặt chung một mốc cây."
+
+- id: hist_germany_west_computer_post_room
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Bản in của lá thư mới"
+  text: "Thư viện mở bàn để thử gửi thư bằng máy tính."
+  when: "year >= 1995 && year <= 2000 && age >= 17"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người hướng dẫn in một bản trước, để ai lần đầu dùng cũng có thể so lại địa chỉ."
+
+- id: hist_germany_west_milk_labels
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [village, ledger]
+  title: "Nhãn can sữa mới"
+  text: "Điểm thu mua sữa phát nhãn riêng cho từng hộ."
+  when: "year >= 1984 && year <= 1999 && age >= 18 && occupation == \"dairy_worker\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn dán nhãn lên chiếc can vừa thay quai để lần sau người giao khỏi cầm nhầm."
+
+- id: hist_germany_west_worker_rent_trial
+  status: reviewed
+  brief: germany_west/1975-2000
+  once: true
+  scene: [desk]
+  title: "Muốn đổi cửa phải viết cho ai"
+  text: "Hội người thuê nhà đặt một mẫu đơn xin sửa cửa cạnh thông tin về tiền đặt cọc."
+  when: "year >= 1975 && year <= 2000 && age >= 19"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đọc nhật ký sửa chữa tìm ra ngày họ báo dột lần đầu."

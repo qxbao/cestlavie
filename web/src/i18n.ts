@@ -36,6 +36,7 @@ export const vi = {
     settings: {
       village: "làng quê", city: "thành phố", stilt_house: "nhà sàn",
       western_street: "phố phương Tây", korean_town: "phố trên bán đảo Triều Tiên", indonesian_town: "phố Indonesia", market: "chợ", nordic_harbor: "bến cảng Bắc Âu",
+      german_town: "phố ở Đức", german_blocks: "khu chung cư ở miền đông nước Đức",
     },
     eras: { old: "thời xưa", modern: "thời hiện đại" },
     times: { day: "ban ngày", night: "ban đêm" },

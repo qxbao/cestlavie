@@ -61,7 +61,7 @@ const PLACES: Record<string, readonly [number, number]> = {
   vietnam_north: [21, 105.8], vietnam_north_central: [18.5, 105.7], vietnam_south_central: [13.5, 108.5],
   vietnam_south: [10.5, 106], china: [33, 112], india: [22, 79], russia: [56, 45], uk: [52.5, -1.5], usa: [39, -92],
   france: [46.5, 2.5], japan: [36, 138], korea_north: [39.5, 126.5], korea_south: [36.3, 127.8],
-  indonesia: [-6.2, 106.8], norway: [60, 10.7],
+  indonesia: [-6.2, 106.8], norway: [60, 10.7], germany_east: [51.34, 12.37], germany_west: [50.74, 7.10],
 };
 
 const SCALE = 2; // canvas pixels per map cell (192×88, shown at its own size so it stays crisp)

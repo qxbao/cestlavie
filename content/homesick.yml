@@ -69,6 +69,9 @@ closures:
   - id: korea_partition
     when: 'year >= 1950 && (origin == "korea_north" && territory == "korea_south" || origin == "korea_south" && territory == "korea_north")'
     why: "Đường giới tuyến chia cắt hai miền bán đảo, không ai được qua lại."
+  - id: germany_partition
+    when: 'year >= 1962 && year <= 1988 && ((origin == "germany_east" && territory == "germany_west") || (origin == "germany_west" && territory == "germany_east"))'
+    why: "Biên giới giữa hai miền bị kiểm soát. Bạn chưa được phép qua."
   - id: dprk_fled
     when: 'facts.exile && origin == "korea_north" && territory != "korea_north" && year >= 1953'
     why: "Người đã trốn khỏi phía bắc không thể quay về."
@@ -88,7 +91,7 @@ closures:
     when: 'facts.exile && origin startsWith "vietnam" && !(territory startsWith "vietnam") && year >= 1975 && year < 1988'
     why: "Người đã ra đi sau năm 1975 chưa được cho về thăm quê."
   - id: world_war_one
-    when: 'year >= 1914 && year <= 1918 && !home_near && (origin in ["france", "uk", "russia"] || territory in ["france", "uk", "russia"])'
+    when: 'year >= 1914 && year <= 1918 && !home_near && (origin in ["france", "uk", "russia", "germany_east", "germany_west"] || territory in ["france", "uk", "russia", "germany_east", "germany_west"])'
     why: "Chiến tranh thế giới, tàu bè bị chặn hoặc bị trưng dụng, không có chuyến nào về."
   - id: world_war_two
     when: 'year >= 1940 && year <= 1945 && !home_near'
