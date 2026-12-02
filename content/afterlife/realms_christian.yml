@@ -9,7 +9,7 @@ realms:
   - id: paradise
     cosmology: christianity
     name: Thiên Đàng
-    text: Ánh sáng nơi đây không có nguồn, chẳng ai cần nheo mắt. Tiếng hát nhẹ như gió vọng từ những cánh đồng mây; bao gương mặt thân quen đang chờ đón bạn.
+    text: Ánh sáng nơi đây không có nguồn, chẳng ai cần nheo mắt. Tiếng hát nhẹ tựa gió vọng về từ những cánh đồng mây; bao gương mặt thân quen đang chờ đón bạn.
     imprint: blessing
     pursuits:
       - { id: "par_contemplate", name: "Chiêm ngưỡng ánh sáng", default: true, growth: { grace: 1 }, meets: [{ role: friend, chance: 0.1 }] }
@@ -27,7 +27,7 @@ realms:
         start: { knowledge: 1 }
       - id: jp_paradise_nagasaki
         label: Một gia đình Công giáo ở Nagasaki
-        cost_text: Cái giá là giữ đạo giữa xóm giềng phần đông không cùng niềm tin.
+        cost_text: Cái giá là phải giữ đạo giữa xóm giềng phần đông không cùng niềm tin.
         when: origin == "japan"
         years: [1873, 2026]
         territories: [japan]
@@ -58,7 +58,7 @@ realms:
         start: { happiness: 3 }
       - id: fr_paradise_vineyard
         label: Một gia đình trồng nho êm ấm ở xứ Bourgogne
-        cost_text: Cái giá là cả nhà trông vào mưa nắng của từng mùa nho.
+        cost_text: Cái giá là cả nhà phải trông vào mưa nắng của từng mùa nho.
         when: origin == "france"
         years: [1950, 2026]
         territories: [france]
@@ -130,7 +130,7 @@ realms:
         start: { money: -0.2, relations: 1 }
       - id: fr_purgatory_parish
         label: Một gia đình ngoan đạo ở một làng nhỏ xứ Bretagne
-        cost_text: Cái giá là những lời răn dạy và giờ lễ không được vắng mặt.
+        cost_text: Cái giá là những lời răn dạy và những giờ lễ không được phép vắng mặt.
         when: origin == "france"
         years: [1850, 1960]
         territories: [france]
@@ -145,7 +145,7 @@ realms:
       - &g_welsh_mine
         id: welsh_mine
         label: Một gia đình thợ mỏ sùng đạo ở xứ Wales
-        cost_text: Cái giá là thân thể sớm hao mòn và lương tâm nhạy cảm.
+        cost_text: Cái giá là thân thể sớm hao mòn cùng một lương tâm nhạy cảm.
         years: [1860, 1930]
         territories: [uk]
         start: { health: -5 }
@@ -168,7 +168,7 @@ realms:
       - { id: "limbo_listen", name: "Nghe người lớn tuổi kể chuyện", growth: { grace: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "limbo_wander", name: "Đi tìm lối ra khỏi đồng cỏ", growth: { spirit: -1 }, meets: [{ role: friend, chance: 0.1 }] }
     moves:
-      - { to: paradise, kind: offer, when: "soul.grace >= 40", label: "Bước vào ánh sáng", text: "Một luồng sáng ấm áp rọi tới Limbo, gọi tên bạn như gọi một đứa trẻ về nhà." }
+      - { to: paradise, kind: offer, when: "soul.grace >= 40", label: "Bước vào ánh sáng", text: "Một luồng sáng ấm áp rọi tới Lâm Bô, gọi tên bạn như gọi một đứa trẻ trở về nhà." }
     gate_options:
       - *indonesia_christian_home
       - id: jp_limbo_village
@@ -209,7 +209,7 @@ realms:
       - { id: "toll_plead", name: "Biện bạch và cãi lại", growth: { sin: 2, spirit: 1 }, meets: [{ role: enemy, chance: 0.1 }] }
       - { id: "toll_prayers", name: "Nhờ lời cầu của người còn sống", growth: { grace: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
     moves:
-      - { to: paradise, kind: offer, when: "soul.sin <= 25", label: "Vào Thiên Đàng", text: "Trạm thu cuối cùng đã qua, thiên thần hộ thủ dẫn đường cho bạn về phía Thiên Đàng." }
+      - { to: paradise, kind: offer, when: "soul.sin <= 25", label: "Vào Thiên Đàng", text: "Trạm thu cuối cùng đã qua, thiên thần hộ thủ dẫn đường đưa bạn về phía Thiên Đàng." }
       - { to: circle_3, kind: sentence, when: "soul.sin >= 62 && soul.sin < 75", text: "Bản án đã định: bạn bị giải xuống Vòng thứ ba – Mưa lạnh." }
       - { to: circle_7, kind: sentence, when: "soul.sin >= 75", text: "Bản án đã định: bạn bị giải xuống Vòng thứ bảy – Sông đỏ." }
     gate_options:

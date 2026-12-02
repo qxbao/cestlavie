@@ -14,7 +14,7 @@
       label: "Đến nghe và nhận phần việc"
       outcomes:
         - weight: 4
-          text: "Mọi người nhờ bạn kể lại kết quả cuộc họp lần sau."
+          text: "Mọi người tin tưởng nhờ bạn kể lại kết quả trong cuộc họp lần sau."
           effects: { relations: 2, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:
@@ -34,7 +34,7 @@
 - id: path_revolutionary_1_petition
   status: reviewed
   sensitive: true
-  title: "Tờ kiến nghị có chỗ trống"
+  title: "Tờ kiến nghị"
   text: "Người dẫn nhóm đưa tờ giấy mới có vài cái tên, hỏi bạn có dám đứng tên cùng không."
   pursuits: [revolutionary]
   when: "skills.persuasion < 29"
@@ -46,7 +46,7 @@
       label: "Ký tên mình"
       outcomes:
         - weight: 5
-          text: "Vài người còn do dự cũng điền tên và tham gia buổi gặp."
+          text: "Thấy bạn ký, vài người còn do dự cũng điền tên vào và tham gia buổi gặp."
           effects: { relations: 3, heat: 3, happiness: 2, renown: 2 }
           skills: { persuasion: 3 }
           odds:
@@ -66,7 +66,7 @@
 - id: path_revolutionary_1_lost_meeting
   status: reviewed
   sensitive: true
-  title: "Nhà chung không mở cửa"
+  title: "Cửa đóng then cài"
   text: "Người từng cho nhóm mượn chỗ bỗng khóa cửa khi khách đã bắt đầu tới."
   pursuits: [revolutionary]
   when: "skills.persuasion < 29"
@@ -85,7 +85,7 @@
             - { when: "skills.persuasion >= 16", mult: 1.45, why: "mọi người đã quen nghe bạn trình bày việc chung" }
         - weight: 2
           bad: true
-          text: "Tin dời buổi không đến được với vài người ở xa."
+          text: "Tin dời buổi không kịp đến tai vài người ở xa."
           effects: { money: -0.3, happiness: -3, heat: 5 }
     - id: step_back
       label: "Để từng người kể lại điều cần nói"
@@ -98,7 +98,7 @@
 - id: path_revolutionary_1_empty_shelf
   status: reviewed
   sensitive: true
-  title: "Kệ cứu trợ trống dần"
+  title: "Kệ hàng cạn dần"
   text: "Đồ cứu trợ đã cạn mà người chờ vẫn đông. Có người bàn chỉ nên chia cho ai góp sức với nhóm."
   pursuits: [revolutionary]
   when: "skills.persuasion < 29"
@@ -110,7 +110,7 @@
       label: "Chia theo thứ tự đã hẹn"
       outcomes:
         - weight: 5
-          text: "Những người được nhận hẹn nhau góp bù lại khi có dịp."
+          text: "Những người được nhận đều hẹn nhau sẽ góp bù lại khi có dịp."
           effects: { relations: 3, heat: 3, happiness: 2 }
           skills: { persuasion: 3 }
           deeds: [charity]
@@ -144,7 +144,7 @@
       label: "Nhận trông phần sách còn lại"
       outcomes:
         - weight: 4
-          text: "Vài người từng học biết vẫn có thể đến đọc sách."
+          text: "Vài người từng theo học biết tin vẫn tìm đến đọc sách."
           effects: { relations: 2, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:
@@ -165,7 +165,7 @@
 - id: path_revolutionary_2_speaker
   status: reviewed
   sensitive: true
-  title: "Người chưa từng đứng nói"
+  title: "Lần đầu đứng nói"
   text: "Người nhận lời phát biểu vắng mặt đúng lúc khai mạc, mọi người quay sang cử bạn đứng lên."
   pursuits: [revolutionary]
   when: "skills.persuasion >= 14 && skills.persuasion < 49"
@@ -177,7 +177,7 @@
       label: "Đứng lên trình bày"
       outcomes:
         - weight: 4
-          text: "Cuộc họp có người ghi lại đầy đủ điều nhóm muốn nói."
+          text: "Cuộc họp hôm ấy có người ghi chép lại đầy đủ những điều nhóm muốn nói."
           effects: { relations: 3, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:
@@ -197,7 +197,7 @@
 - id: path_revolutionary_2_rival
   status: reviewed
   sensitive: true
-  title: "Một nhóm khác đến"
+  title: "Nhóm người mới tới"
   text: "Một nhóm khác cũng muốn lên tiếng với nhà chức trách, e ngại bạn sẽ giành hết phần công."
   pursuits: [revolutionary]
   when: "skills.persuasion >= 14 && skills.persuasion < 49"
@@ -209,7 +209,7 @@
       label: "Cùng đứng tên vào đề nghị"
       outcomes:
         - weight: 5
-          text: "Hai nhóm thống nhất được một việc chung."
+          text: "Hai nhóm cuối cùng cũng thống nhất được một việc chung."
           effects: { relations: 4, heat: 3, happiness: 2 }
           skills: { persuasion: 3 }
           odds:
@@ -231,7 +231,7 @@
 - id: path_revolutionary_2_patron
   status: reviewed
   sensitive: true
-  title: "Lời hứa đổi lấy tên"
+  title: "Cái giá của chỗ họp"
   text: "Người có tiền hứa lo chỗ họp cho cả nhóm, miễn là được lên tiếng thay mọi người."
   pursuits: [revolutionary]
   when: "skills.persuasion >= 14 && skills.persuasion < 49"
@@ -258,14 +258,14 @@
       label: "Góp từng ít từ người dự họp"
       outcomes:
         - weight: 1
-          text: "Nhóm thuê được căn phòng nhỏ hơn, nhưng ai cũng biết đồng tiền đi đâu."
+          text: "Nhóm thuê được một căn phòng nhỏ hơn, nhưng ai nấy đều biết rõ đồng tiền đi đâu."
           effects: { relations: 3, heat: -2 }
           skills: { scholarship: 1 }
 
 - id: path_revolutionary_2_shared_meal
   status: reviewed
   sensitive: true
-  title: "Bữa cơm trước cuộc bàn"
+  title: "Bữa cơm hòa giải"
   text: "Hai người từng cãi vã nay phải ngồi lại bàn cách chia phần cứu trợ."
   pursuits: [revolutionary]
   when: "skills.persuasion >= 14 && skills.persuasion < 49"
@@ -277,7 +277,7 @@
       label: "Mời cả hai cùng ở lại"
       outcomes:
         - weight: 5
-          text: "Họ tìm được điều có thể làm chung trước khi đụng đến chuyện cũ."
+          text: "Họ tìm được vài điều có thể làm chung trước khi đụng đến chuyện cũ."
           effects: { relations: 4, heat: 3, happiness: 2 }
           skills: { persuasion: 3 }
           odds:
@@ -298,7 +298,7 @@
   status: reviewed
   sensitive: true
   brief: vietnam_north/1900-1945
-  title: "Một bài được phép in"
+  title: "Trang báo mở cửa"
   text: "Kiểm duyệt báo chí vừa nới lỏng. Người giữ mục bạn đọc hỏi bạn có muốn gửi chuyện của xóm lên mặt báo không."
   pursuits: [revolutionary]
   when: "skills.persuasion >= 14 && skills.persuasion < 49 && (year >= 1936 && year <= 1937)"
@@ -310,7 +310,7 @@
       label: "Gửi bài đứng tên mình"
       outcomes:
         - weight: 4
-          text: "Bài vừa đăng, nhiều người từng gặp cảnh tương tự gửi thêm lời kể."
+          text: "Bài vừa lên khuôn, nhiều người từng gặp cảnh tương tự đã gửi thêm lời kể."
           effects: { relations: 3, heat: 3, happiness: 2, renown: 4 }
           skills: { persuasion: 2 }
           odds:
@@ -343,7 +343,7 @@
       label: "Đứng ra tổ chức bỏ phiếu"
       outcomes:
         - weight: 4
-          text: "Cuộc họp chốt được thời điểm và có người nhận đi cùng."
+          text: "Cuộc họp chốt được thời điểm rõ ràng và có người nhận lời đi cùng."
           effects: { relations: 4, power: 2, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:
@@ -363,7 +363,7 @@
 - id: path_revolutionary_3_false_blame
   status: reviewed
   sensitive: true
-  title: "Một người bị đem ra trách"
+  title: "Vật tế thần"
   text: "Cuộc gặp thất bại, có người muốn đổ hết lỗi lên một người vừa rời nhóm."
   pursuits: [revolutionary]
   when: "skills.persuasion >= 30 && skills.persuasion < 75"
@@ -388,14 +388,14 @@
       label: "Để người bị trách được nói"
       outcomes:
         - weight: 1
-          text: "Có người thừa nhận họ đã nghe câu chuyện thiếu một nửa."
+          text: "Có người chịu thừa nhận họ đã nghe câu chuyện thiếu mất một nửa."
           effects: { relations: 3, heat: -2 }
           skills: { scholarship: 2 }
 
 - id: path_revolutionary_3_promise
   status: reviewed
   sensitive: true
-  title: "Một lời hứa chờ hết tháng"
+  title: "Lời hứa hẹn tháng"
   text: "Người đối thoại hứa sửa một việc nhỏ nếu nhóm chịu chờ phần còn lại."
   pursuits: [revolutionary]
   when: "skills.persuasion >= 30 && skills.persuasion < 75"
@@ -407,7 +407,7 @@
       label: "Đòi chốt việc nhỏ trước"
       outcomes:
         - weight: 4
-          text: "Việc nhỏ được giải quyết, trong nhóm thêm người nghe theo bạn."
+          text: "Việc nhỏ được giải quyết êm thấm, trong nhóm lại thêm người nghe theo bạn."
           effects: { relations: 4, power: 4, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:
@@ -446,7 +446,7 @@
             - { when: "skills.persuasion >= 38", mult: 1.45, why: "mọi người đã quen nghe bạn trình bày việc chung" }
         - weight: 2
           bad: true
-          text: "Người bị gạt ra mở một cuộc gặp riêng đông hơn."
+          text: "Những người bị gạt ra tự mở một cuộc gặp riêng còn đông hơn."
           effects: { money: -0.5, power: -2, relations: -5, heat: 7 }
     - id: step_back
       label: "Mời cả người bất đồng"
@@ -459,7 +459,7 @@
 - id: path_revolutionary_3_missing_union
   status: reviewed
   sensitive: true
-  title: "Bàn ăn của người nghỉ việc"
+  title: "Bữa cơm người thợ"
   text: "Một nhóm thợ đang ngưng việc tìm người lên tiếng giúp về khoản lương bị giữ."
   pursuits: [revolutionary]
   when: "skills.persuasion >= 30 && skills.persuasion < 75"
@@ -471,7 +471,7 @@
       label: "Nhận đứng tên cùng họ"
       outcomes:
         - weight: 4
-          text: "Những người phải trả lương chịu ngồi xuống nghe."
+          text: "Những người nắm tiền lương cuối cùng cũng chịu ngồi xuống nghe."
           effects: { relations: 4, power: 3, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:
@@ -492,7 +492,7 @@
 - id: path_revolutionary_4_letter_of_support
   status: reviewed
   sensitive: true
-  title: "Lời ủng hộ phải trả giá"
+  title: "Cái giá của sự ủng hộ"
   text: "Một người có thế lực hứa đứng về phía nhóm, miễn bạn giúp họ gạt một đối thủ ra ngoài."
   pursuits: [revolutionary]
   when: "age >= 27 && skills.persuasion >= 41"
@@ -504,7 +504,7 @@
       label: "Nhận lời đổi chác"
       outcomes:
         - weight: 4
-          text: "Việc của nhóm trôi chảy, còn người bị gạt mất hẳn chỗ lên tiếng."
+          text: "Việc của nhóm chạy trôi chảy, còn người bị gạt thì mất hẳn chỗ lên tiếng."
           effects: { money: 0.9, relations: -3, power: 3, heat: 8 }
           skills: { persuasion: 2 }
           figures:
@@ -526,7 +526,7 @@
 - id: path_revolutionary_4_after_setback
   status: reviewed
   sensitive: true
-  title: "Cuộc họp sau lần thua"
+  title: "Sau lần vấp ngã"
   text: "Một lời hứa với nhóm đổ bể. Những người từng xông xáo nhất bắt đầu xin rút."
   pursuits: [revolutionary]
   when: "age >= 27 && skills.persuasion >= 41"
@@ -538,7 +538,7 @@
       label: "Nói công khai phần việc mình làm sai"
       outcomes:
         - weight: 5
-          text: "Nhóm để bạn tiếp tục và sửa cách nhận việc."
+          text: "Cả nhóm vẫn để bạn tiếp tục và cùng nhau sửa lại cách nhận việc."
           effects: { relations: 6, power: 4, heat: 3, happiness: 2 }
           skills: { persuasion: 3 }
           odds:
@@ -558,7 +558,7 @@
 - id: path_revolutionary_4_relief
   status: reviewed
   sensitive: true
-  title: "Chìa khóa gian hàng chung"
+  title: "Cuốn sổ quỹ chung"
   text: "Gian hàng góp quỹ được giao cho bạn giữa lúc mọi người cãi nhau xem ai bỏ công nhiều hơn."
   pursuits: [revolutionary]
   when: "age >= 27 && skills.persuasion >= 41"
@@ -570,7 +570,7 @@
       label: "Mở sổ công khai và nhận trách nhiệm"
       outcomes:
         - weight: 4
-          text: "Những người góp nhiều và ít đều chấp nhận sổ mới."
+          text: "Cả những người góp nhiều lẫn góp ít đều chấp nhận cuốn sổ mới."
           effects: { relations: 5, power: 5, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           deeds: [charity]
@@ -591,7 +591,7 @@
 - id: path_revolutionary_4_names
   status: reviewed
   sensitive: true
-  title: "Người đứng ngoài danh sách"
+  title: "Cái tên ngoài danh sách"
   text: "Một người từng phản đối bạn nay xin dự đợt gặp mới, nhưng người thân cận không muốn thấy tên họ."
   pursuits: [revolutionary]
   when: "age >= 27 && skills.persuasion >= 41"
@@ -610,7 +610,7 @@
             - { when: "skills.persuasion >= 52", mult: 1.45, why: "mọi người đã quen nghe bạn trình bày việc chung" }
         - weight: 2
           bad: true
-          text: "Một người thân cận bỏ họp vì nghĩ bạn đã quên chuyện cũ."
+          text: "Một người thân cận bỏ họp giữa chừng vì nghĩ bạn đã quên chuyện cũ."
           effects: { power: -3, relations: -6, heat: 8 }
     - id: step_back
       label: "Hỏi người ấy muốn nói điều gì trước"
@@ -623,7 +623,7 @@
 - id: path_revolutionary_4_truce
   status: reviewed
   sensitive: true
-  title: "Chỗ ngồi để tránh cãi"
+  title: "Bản cam kết chung"
   text: "Hai nhóm đều khăng khăng giữ tuyên bố riêng. Người cho mượn chỗ sợ họ lại bỏ về như lần trước."
   pursuits: [revolutionary]
   when: "age >= 27 && skills.persuasion >= 41"
@@ -635,7 +635,7 @@
       label: "Đứng ra chốt điều có thể làm chung"
       outcomes:
         - weight: 4
-          text: "Hai bên ký vào một việc vừa sức và để bạn theo dõi."
+          text: "Hai bên chịu ký vào một việc vừa sức rồi giao cho bạn theo dõi."
           effects: { relations: 5, power: 4, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:
@@ -656,7 +656,7 @@
 - id: path_revolutionary_5_assembly
   status: reviewed
   sensitive: true
-  title: "Cuộc họp của nhiều nơi"
+  title: "Giấy ủy quyền"
   text: "Người nhiều xóm muốn cử một người đứng ra nói việc chung, đặt giấy ủy quyền trước mặt bạn."
   pursuits: [revolutionary]
   when: "age >= 35 && skills.persuasion >= 58"
@@ -668,7 +668,7 @@
       label: "Nhận quyền đại diện"
       outcomes:
         - weight: 4
-          text: "Các nơi đều công nhận chữ ký của bạn, giao bạn đứng ra điều phối các cuộc gặp."
+          text: "Các nơi đều công nhận chữ ký của bạn, giao cho bạn đứng ra điều phối mọi cuộc gặp."
           effects: { relations: 6, power: 4, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:
@@ -688,7 +688,7 @@
 - id: path_revolutionary_5_settlement
   status: reviewed
   sensitive: true
-  title: "Cuộc thương lượng sau cùng"
+  title: "Thỏa thuận sau cùng"
   text: "Bên đối thoại chịu sửa việc tồn đọng nhiều năm, miễn có người đứng tên bảo đảm thực hiện."
   pursuits: [revolutionary]
   when: "age >= 35 && skills.persuasion >= 58"
@@ -700,7 +700,7 @@
       label: "Ký và giám sát việc thực hiện"
       outcomes:
         - weight: 5
-          text: "Những người từng không chịu gặp nhau giao bạn quyền theo dõi thỏa thuận."
+          text: "Những người từng không thèm nhìn mặt nhau nay giao bạn quyền theo dõi thỏa thuận."
           effects: { relations: 7, power: 5, heat: 3, happiness: 2 }
           skills: { persuasion: 3 }
           odds:
@@ -720,7 +720,7 @@
 - id: path_revolutionary_5_council
   status: reviewed
   sensitive: true
-  title: "Ghế chủ tọa đầu tiên"
+  title: "Chiếc ghế chủ tọa"
   text: "Hội đồng mới lập ra. Có người muốn giữ chiếc ghế tượng trưng, còn việc khó thì đẩy sang bạn."
   pursuits: [revolutionary]
   when: "age >= 35 && skills.persuasion >= 58"
@@ -732,7 +732,7 @@
       label: "Nhận cả ghế lẫn việc"
       outcomes:
         - weight: 4
-          text: "Hội đồng để bạn đặt chương trình và tổ chức cuộc họp đầu tiên."
+          text: "Hội đồng giao cho bạn đặt chương trình và tổ chức cuộc họp đầu tiên."
           effects: { relations: 6, power: 6, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:
@@ -752,7 +752,7 @@
 - id: path_revolutionary_5_old_promise
   status: reviewed
   sensitive: true
-  title: "Điều từng hứa ở đầu ngõ"
+  title: "Lời hứa năm xưa"
   text: "Những người dự nhóm từ buổi đầu đem ra bản hứa cũ. Nay bạn đủ sức làm, nếu chịu mất lòng một người đỡ đầu lớn."
   pursuits: [revolutionary]
   when: "age >= 35 && skills.persuasion >= 58"
@@ -764,7 +764,7 @@
       label: "Giữ lời với những người ký trước"
       outcomes:
         - weight: 5
-          text: "Những người góp công từ đầu để bạn dẫn dắt đợt thực hiện."
+          text: "Những người góp công từ buổi đầu đều để bạn dẫn dắt đợt thực hiện này."
           effects: { relations: 7, power: 4, heat: 3, happiness: 2 }
           skills: { persuasion: 3 }
           odds:
@@ -784,7 +784,7 @@
 - id: path_revolutionary_5_successor
   status: reviewed
   sensitive: true
-  title: "Một người khác cầm giấy"
+  title: "Người kế nhiệm"
   text: "Bạn có thể chọn người thay mình, hoặc ở lại thêm dù sức đã kém hơn trước."
   pursuits: [revolutionary]
   when: "age >= 35 && skills.persuasion >= 58"
@@ -796,7 +796,7 @@
       label: "Tổ chức buổi giao việc công khai"
       outcomes:
         - weight: 4
-          text: "Mọi người thuận theo người mới bạn tiến cử, vẫn mời bạn tiếp tục cố vấn."
+          text: "Mọi người thuận theo người mới do bạn tiến cử, nhưng vẫn mời bạn tiếp tục cố vấn."
           effects: { relations: 6, power: 5, heat: 3, happiness: 2 }
           skills: { persuasion: 2 }
           odds:

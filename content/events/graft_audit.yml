@@ -8,7 +8,7 @@
   status: reviewed
   sensitive: true
   title: "Đoàn kiểm toán"
-  text: "Đoàn kiểm toán về làm việc, đòi xem sổ sách mấy năm gần đây. Trưởng đoàn lật từng trang chậm rãi, thỉnh thoảng dừng bút ghi chép."
+  text: "Đoàn kiểm toán kéo về làm việc, đòi xem hết sổ sách mấy năm gần đây. Trưởng đoàn lật từng trang chậm rãi, thỉnh thoảng lại dừng bút ghi chép."
   when: "false"
   still: '!in_prison'
   scene: [ledger, desk]
@@ -18,7 +18,7 @@
       label: "Lo lót đoàn kiểm toán"
       outcomes:
         - weight: 3
-          text: "Một phong bì dày đổi lấy vài dòng nhận xét nhẹ tay. Đoàn rút đi, sổ sách chỉ bị ghi sai sót nhỏ."
+          text: "Một phong bì dày cộm đổi lấy vài dòng nhận xét nhẹ tay. Đoàn rút đi, sổ sách chỉ bị ghi là sai sót nhỏ."
           effects: { money: -0.3, heat: -3 }
           deeds: [bribery]
           odds:
@@ -42,13 +42,13 @@
       label: "Chối, đổ cho người cấp dưới"
       outcomes:
         - weight: 2
-          text: "Bạn đổ cho người kế toán tự ý làm sai. Đoàn ghi nhận. Người ấy mất việc, còn bạn vẫn ngồi yên vị."
+          text: "Bạn đổ hết cho người kế toán tự ý làm sai. Đoàn ghi nhận; người ấy mất việc, còn bạn thì vẫn ngồi yên vị."
           effects: { heat: 2, relations: -4 }
           karma: { add: scapegoat }
           odds:
             - { when: "power >= 50", mult: 1.4, why: "ở chỗ này lời của bạn nặng ký hơn" }
         - weight: 1.5
           bad: true
-          text: "Người cấp dưới đem nộp cuốn sổ ghi tay từng khoản, từng ngày. Lời chối cãi của bạn đổ bể."
+          text: "Người cấp dưới đem nộp cuốn sổ ghi tay từng khoản, từng ngày rõ mồn một. Mọi lời chối cãi của bạn đều đổ bể."
           effects: { power: -25, happiness: -12, heat: 18, renown: -5 }
           then: arrest

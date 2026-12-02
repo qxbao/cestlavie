@@ -12,25 +12,25 @@
   once: true
   scene: [village, famine]
   title: "Nồi cháo loãng"
-  text: "Bếp ăn tập thể đã thôi đỏ lửa. Bữa nào cũng chỉ có cháo loãng lõng bõng, người lớn nhịn để phần cho trẻ con mà bụng ai cũng sôi."
+  text: "Bếp ăn tập thể đã tắt lửa từ lâu. Bữa nào cũng chỉ có cháo loãng lõng bõng, người lớn nhịn miệng để phần cho trẻ con mà bụng ai nấy cũng sôi lên."
   when: 'year >= 1959 && year <= 1961 && age >= 3 && age <= 9 && polity == "prc"'
   weight: 1
   choices:
     - id: share
-      label: "Nhường bớt phần cho người nhà"
+      label: "Nhường bớt phần"
       outcomes:
         - weight: 3
           text: "Bạn đẩy bát cháo sang cho người nằm ốm. Cả nhà nhìn bạn, chẳng ai nói gì, nhưng tối ấy mẹ ôm bạn ngủ thật lâu."
           effects: { relations: 3, health: -3 }
         - weight: 1
           bad: true
-          text: "Bạn gầy rộc đi, mới chạy vài bước đã hoa mắt. Người lớn phải bắt bạn ăn hết phần của mình."
+          text: "Bạn gầy rộc đi, mới chạy vài bước đã thấy hoa mắt. Người lớn phải ép bạn ăn cho hết phần của mình."
           effects: { health: -6, relations: 1 }
     - id: forage
       label: "Theo người lớn đi đào rễ, hái rau dại"
       outcomes:
         - weight: 3
-          text: "Bạn thuộc từng bờ ruộng có rau má, từng gốc cây đào được củ. Giỏ rau nhỏ của bạn cũng góp được vào nồi."
+          text: "Bạn thuộc từng bờ ruộng có rau má, từng gốc cây đào được củ. Giỏ rau nhỏ của bạn cũng góp thêm vào nồi cơm chung."
           effects: { health: -2 }
           skills: { craft: 1 }
         - weight: 1
@@ -86,8 +86,8 @@
   salience: major
   once: true
   scene: [city, winter]
-  title: "Cái Tết năm 2020"
-  text: "Đúng dịp Tết năm 2020, tin về một bệnh dịch lạ từ Vũ Hán lan đi khắp nơi. Đường làng chặn barie, tổ dân phố đo nhiệt độ từng nhà, ai ra khỏi khu ở cũng phải trình mã sức khỏe."
+  title: "Cái Tết đóng cửa"
+  text: "Đúng dịp Tết năm 2020, tin về một thứ bệnh dịch lạ từ Vũ Hán lan đi khắp nơi. Đường làng chặn rào chắn, tổ dân phố đo nhiệt độ từng nhà, ai ra khỏi khu ở cũng phải trình mã sức khỏe."
   when: "year == 2020 && age >= 8 && !in_prison && !in_service"
   weight: 1
   choices:
@@ -124,7 +124,7 @@
           skills: { commerce: 1 }
         - weight: 1
           bad: true
-          text: "Kho hàng bị kẹt ở khu phong tỏa suốt hai tháng. Bạn mất trắng cả lô."
+          text: "Kho hàng bị kẹt lại trong khu phong tỏa suốt hai tháng trời. Bạn mất trắng cả lô hàng."
           effects: { money: -0.4, happiness: -3 }
 
 # russia: brief russia/2000-2025 (non-working days with pay from 30 March 2020; Moscow stay-at-home order).
@@ -144,7 +144,7 @@
       label: "Ở nhà, đợi qua đợt dịch"
       outcomes:
         - weight: 3
-          text: "Bạn đọc lại mấy cuốn sách cũ, nấu những món lâu rồi chưa nấu. Mấy tuần trôi qua chậm chạp mà yên ổn."
+          text: "Bạn lật giở lại mấy cuốn sách cũ, nấu những món đã lâu rồi chưa nấu. Mấy tuần trôi qua chậm chạp nhưng yên ổn."
           effects: { happiness: -2, knowledge: 1 }
         - weight: 1
           bad: true
@@ -155,7 +155,7 @@
       when: "age >= 16 && !retired"
       outcomes:
         - weight: 2
-          text: "Bạn đi làm trên những chuyến tàu điện vắng tanh. Lương đều, nhưng ngày nào về nhà cũng rửa tay đến rát."
+          text: "Bạn đi làm trên những chuyến tàu điện vắng tanh. Lương vẫn đều, nhưng ngày nào về nhà bạn cũng rửa tay đến rát bỏng."
           effects: { money: 0.1, health: -1 }
         - weight: 1
           bad: true
@@ -198,7 +198,7 @@
       when: "age >= 16 && !retired"
       outcomes:
         - weight: 2
-          text: "Bạn đeo khẩu trang suốt ca làm, về nhà là thay đồ ngay ở cửa. Lương có thêm phụ cấp, người thì mệt rã."
+          text: "Bạn đeo khẩu trang suốt ca làm, về nhà là thay đồ ngay trước cửa. Lương có thêm chút phụ cấp, nhưng người thì mệt mỏi rã rời."
           effects: { money: 0.2, health: -1 }
         - weight: 1
           bad: true
@@ -220,7 +220,7 @@
   salience: major
   once: true
   scene: [city, spring]
-  title: "Cách ly toàn xã hội"
+  title: "Phố xá lặng im"
   text: "Đầu tháng Tư năm 2020, cả nước thực hiện cách ly toàn xã hội. Phố xá vắng tanh, loa phường nhắc mọi người ở nhà, ai ra đường cũng phải có lý do chính đáng."
   when: 'year == 2020 && age >= 8 && !in_prison && !in_service && territory in ["vietnam_north", "vietnam_north_central"]'
   weight: 1
@@ -240,7 +240,7 @@
       when: "age >= 16 && !retired && home_has.mobile && office.rank == 0"
       outcomes:
         - weight: 3
-          text: "Bạn nhận đơn qua tin nhắn rồi treo hàng ở cổng từng nhà. Lãi chẳng là bao, nhưng không phải đóng cửa hẳn."
+          text: "Bạn nhận đơn qua tin nhắn rồi treo hàng ở cổng từng nhà. Lãi thì chẳng là bao, nhưng cũng không phải đóng cửa hẳn."
           effects: { money: 0.1 }
           skills: { commerce: 1 }
         - weight: 1
@@ -272,7 +272,7 @@
       label: "Ra trình diện"
       outcomes:
         - weight: 3
-          text: "Bạn học tập mấy tuần rồi được về. Lý lịch có thêm hai chữ \"ngụy binh\", theo bạn đi xin việc nhiều năm sau."
+          text: "Bạn đi học tập mấy tuần rồi được cho về. Lý lịch có thêm hai chữ \"ngụy binh\", bám theo bạn đi xin việc suốt nhiều năm sau."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [served], clear: [in_service] }
@@ -280,7 +280,7 @@
             - { when: 'occupation == "military_officer"', mult: 0.3, why: "sĩ quan phải đi học tập lâu hơn binh lính" }
         - weight: 2
           bad: true
-          text: "Bạn bị đưa đi học tập cải tạo. Mười ngày như lời hẹn kéo dài thành nhiều năm ở trại."
+          text: "Bạn bị đưa đi học tập cải tạo. Mười ngày như lời hẹn ban đầu kéo dài thành nhiều năm đằng đẵng ở trại."
           effects: { health: -6, happiness: -6 }
           employment: dismiss
           facts: { set: [reeducation, served], clear: [in_service] }

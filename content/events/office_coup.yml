@@ -6,8 +6,8 @@
 
 - id: coup_whisper
   status: reviewed
-  title: "Lời rủ rê nửa đêm"
-  text: "Vài người thân tín gõ cửa tìm bạn lúc nửa đêm. Họ tin chính quyền này sắp sụp, chỉ thiếu một người đủ uy đứng ra cầm đầu."
+  title: "Tiếng gõ cửa nửa đêm"
+  text: "Vài người thân tín gõ cửa tìm bạn lúc nửa đêm. Họ tin chính quyền này sắp sụp, chỉ còn thiếu một người đủ uy đứng ra cầm đầu."
   when: "office.coup && !facts.coup_plot && !facts.coup_failed && !in_prison"
   scene: [night]
   weight: 2
@@ -41,8 +41,8 @@
 
 - id: coup_allies
   status: reviewed
-  title: "Kéo phe cánh"
-  text: "Muốn lật cờ thì phải có các đơn vị chịu nghe lệnh đúng đêm hành động. Kẻ đứng ngoài ngó nghiêng thì nhiều, người dám theo đến cùng chẳng mấy ai."
+  title: "Tìm người đồng mưu"
+  text: "Muốn lật cờ thì phải có các đơn vị chịu nghe lệnh đúng đêm hành động. Kẻ đứng ngoài ngó nghiêng thì nhiều, người dám theo đến cùng lại chẳng có mấy ai."
   when: "facts.coup_plot && !in_prison"
   scene: [night]
   weight: 1
@@ -94,7 +94,7 @@
 
 - id: coup_strike
   status: reviewed
-  title: "Đêm hành động"
+  title: "Đêm lật cờ"
   text: "Mọi mũi quân đã vào vị trí. Chỉ chờ một lệnh của bạn, các đơn vị sẽ đồng loạt đánh thẳng vào cơ quan đầu não."
   when: "facts.coup_plot && !in_prison"
   scene: [night]
@@ -139,7 +139,7 @@
 
 - id: coup_exposed
   status: reviewed
-  title: "Âm mưu bại lộ"
+  title: "Vỡ lở"
   text: "Lệnh bắt đã ký sẵn. Đồng mưu của bạn lần lượt sa lưới, tên bạn nằm ngay đầu danh sách."
   when: "!in_prison"
   scene: [night]
@@ -209,7 +209,7 @@
 
 - id: coup_first_days
   status: reviewed
-  title: "Những ngày đầu nắm quyền"
+  title: "Những ngày đầu trên ghế mới"
   text: "Quyền bính đã về tay, nhưng chưa ai chắc bạn ngồi được bao lâu. Nhiều kẻ vẫn đứng ngoài nghe ngóng xem gió xoay chiều nào."
   when: 'office.way == "coup"'
   scene: [day]
@@ -236,7 +236,7 @@
 
 - id: coup_counter
   status: reviewed
-  title: "Tin phản đảo chính"
+  title: "Gió đổi chiều"
   text: "Tin mật báo về: một nhóm sĩ quan đang ngấm ngầm bàn chuyện lật đổ bạn, y hệt cách bạn từng làm với người tiền nhiệm."
   when: 'office.way == "coup" && fact_age.coup_leader >= 2 && fact_age.coup_leader <= 8 && !in_prison'
   scene: [night]

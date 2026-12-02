@@ -15,8 +15,8 @@
 - id: politburo_cc_list
   status: reviewed
   sensitive: true
-  title: "Danh sách đề cử Ban Chấp hành Trung ương"
-  text: "Đại hội sắp họp. Ban nhân sự trình danh sách giới thiệu vào Ban Chấp hành Trung ương, tên bạn nằm ở những dòng cuối trang thứ hai. Trên danh sách chỉ có người được đề cử, còn phiếu bầu thì không ai hứa trước được."
+  title: "Danh sách Trung ương"
+  text: "Đại hội sắp họp. Ban nhân sự trình danh sách giới thiệu vào Ban Chấp hành Trung ương, tên bạn nằm ở những dòng cuối trang thứ hai. Trên danh sách mới chỉ có người được đề cử, còn lá phiếu thì không ai dám hứa trước."
   when: 'polity in ["drv", "srv"] && year in [1960, 1976, 1982, 1986, 1991, 1996, 2001, 2006, 2011, 2016, 2021, 2026] && facts.party_member && office.track == "politics" && office.id in ["province_secretary", "deputy_minister", "minister"] && !in_prison'
   scene: [desk, day]
   weight: 40
@@ -50,8 +50,8 @@
 - id: politburo_vn_election
   status: reviewed
   sensitive: true
-  title: "Bầu Bộ Chính trị"
-  text: "Ban Chấp hành mới họp phiên đầu tiên để bầu Bộ Chính trị. Đã có mấy cái tên chắc chắn, còn mấy chiếc ghế cuối, ai ngồi vào thì cả hành lang đều đang bàn."
+  title: "Chiếc ghế Bộ Chính trị"
+  text: "Ban Chấp hành mới họp phiên đầu tiên để bầu Bộ Chính trị. Đã có mấy cái tên chắc chắn, còn mấy chiếc ghế cuối, ai ngồi vào thì cả hành lang đều đang bàn tán."
   when: 'polity in ["drv", "srv"] && year in [1960, 1976, 1982, 1986, 1991, 1996, 2001, 2006, 2011, 2016, 2021, 2026] && facts.party_member && office.track == "politics" && office.id in ["province_secretary", "minister"] && office.years >= 2 && age >= 45 && !in_prison'
   scene: [desk, night]
   weight: 14
@@ -81,7 +81,7 @@
 - id: politburo_prc_election
   status: reviewed
   sensitive: true
-  title: "Bầu Bộ Chính trị"
+  title: "Phiên họp kín"
   text: "Đại hội kết thúc, Ủy ban Trung ương mới họp phiên đầu để bầu Bộ Chính trị. Danh sách đã được bàn nhiều tháng trước ở những cuộc họp kín, và hầu như chỉ còn chờ một cuộc bỏ phiếu theo thông lệ."
   when: 'polity == "prc" && year in [1977, 1982, 1987, 1992, 1997, 2002, 2007, 2012, 2017, 2022] && facts.party_member && office.track == "politics" && office.id in ["province_secretary", "minister"] && office.years >= 2 && age >= 45 && !in_prison'
   scene: [desk, night]
@@ -112,7 +112,7 @@
 - id: politburo_top_posts_bargain
   status: reviewed
   sensitive: true
-  title: "Bàn nhân sự cho những chức vụ cao nhất"
+  title: "Tứ trụ triều đình"
   text: "Trước thềm đại hội, những cuộc gặp kín bàn về người đứng đầu Đảng, chính phủ, quốc hội và nhà nước. Ai cũng biết bốn chức vụ này thường được cân đối cùng nhau, và bạn có một lá phiếu trong cuộc bàn đó."
   when: 'polity == "srv" && year >= 1991 && facts.party_member && office.id == "politburo" && !in_prison'
   scene: [desk, night]
@@ -148,8 +148,8 @@
 - id: politburo_patron_retires
   status: reviewed
   sensitive: true
-  title: "Người đỡ đầu về hưu"
-  text: "Người đã dẫn dắt bạn suốt những năm qua đến tuổi nghỉ. Người ấy vẫn còn vài người quen cũ, nhưng chiếc ghế cũ đã có người khác ngồi, người mới chẳng nợ bạn gì."
+  title: "Bóng cây ngả"
+  text: "Người đã dẫn dắt bạn suốt những năm qua đến tuổi nghỉ hưu. Người ấy vẫn còn vài người quen cũ, nhưng chiếc ghế xưa đã có người khác ngồi, và người mới thì chẳng nợ bạn điều gì."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.track == "politics" && office.rank >= 3 && alive["patron"] > 0 && age >= 50 && !in_prison'
   scene: [desk, day]
   weight: 6
@@ -177,7 +177,7 @@
 - id: politburo_rival_file
   status: reviewed
   sensitive: true
-  title: "Tập hồ sơ về một đối thủ"
+  title: "Phong bì không tên"
   text: "Một phong bì không đề tên người gửi được đặt lên bàn bạn. Trong đó là những giấy tờ về tài sản của một người ngang hàng với bạn, đúng lúc cả hai cùng được nhắc tên cho một chức vụ cao hơn."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.track == "politics" && office.rank >= 3 && !in_prison'
   scene: [desk, night]
@@ -217,8 +217,8 @@
 - id: politburo_family_business
   status: reviewed
   sensitive: true
-  title: "Cơ sở làm ăn của người nhà"
-  text: "Một người trong gia đình bạn mở công ty và trúng nhiều hợp đồng với cơ quan nơi bạn có tiếng nói. Báo chí và thư nặc danh bắt đầu để ý đến cái tên chung của hai bên."
+  title: "Công ty của người nhà"
+  text: "Một người trong gia đình bạn mở công ty và trúng nhiều hợp đồng với cơ quan nơi bạn có tiếng nói. Báo chí và những lá thư nặc danh bắt đầu để ý đến cái tên chung của hai bên."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && year >= 1985 && facts.party_member && office.track == "politics" && office.rank >= 4 && !in_prison'
   scene: [desk, ledger]
   weight: 5
@@ -261,7 +261,7 @@
 - id: politburo_discipline_vn
   status: reviewed
   sensitive: true
-  title: "Ủy ban Kiểm tra Trung ương gọi làm việc"
+  title: "Giấy mời buổi sáng"
   text: "Giấy mời của Ủy ban Kiểm tra Trung ương đến vào một buổi sáng. Trong mấy năm gần đây, Ban Chỉ đạo Trung ương về phòng, chống tham nhũng đã kiểm điểm nhiều cán bộ cấp cao, và những người từng đứng ngang hàng bạn nay có người đã không còn chức. Họ muốn bạn giải trình về một số việc cũ."
   when: 'polity == "srv" && year >= 2016 && facts.party_member && office.track == "politics" && office.rank >= 4 && heat >= 25 && !in_prison'
   scene: [desk, night]
@@ -309,8 +309,8 @@
 - id: politburo_discipline_prc
   status: reviewed
   sensitive: true
-  title: "Ủy ban Kiểm tra kỷ luật Trung ương vào cuộc"
-  text: "Từ sau Đại hội lần thứ 18, chiến dịch chống tham nhũng được nói là không có vùng cấm, và nhiều cán bộ cấp cao đã bị điều tra. Một buổi sáng, người của Ủy ban Kiểm tra kỷ luật Trung ương đến cơ quan, mời bạn đi làm việc và không nói bao giờ trở về."
+  title: "Không có vùng cấm"
+  text: "Từ sau Đại hội lần thứ 18, chiến dịch chống tham nhũng được nói là không có vùng cấm, và nhiều cán bộ cấp cao đã bị điều tra. Một buổi sáng, người của Ủy ban Kiểm tra kỷ luật Trung ương đến cơ quan, mời bạn đi làm việc mà không nói bao giờ trở về."
   when: 'polity == "prc" && year >= 2013 && facts.party_member && office.track == "politics" && office.rank >= 3 && heat >= 25 && !in_prison'
   scene: [desk, night]
   weight: 12
@@ -344,7 +344,7 @@
 - id: politburo_campaign_duty
   status: reviewed
   sensitive: true
-  title: "Ký tên cho một cuộc điều tra"
+  title: "Chữ ký trên tờ trình"
   text: "Cuộc vận động chống tham nhũng đang được đẩy mạnh. Ủy ban kiểm tra gửi bạn đề nghị cho phép kiểm tra một cán bộ từng làm việc dưới quyền bạn nhiều năm. Người ấy từng giúp bạn lúc khó khăn, và cũng là người có hồ sơ không sạch."
   when: '((polity == "srv" && year >= 2016) || (polity == "prc" && year >= 2013)) && facts.party_member && office.track == "politics" && office.rank >= 4 && heat < 25 && !in_prison'
   scene: [desk, night]
@@ -383,7 +383,7 @@
 
 - id: politburo_state_visit
   status: reviewed
-  title: "Chuyến thăm cấp nhà nước"
+  title: "Chuyến công du"
   text: "Bạn nằm trong đoàn cấp cao sang thăm một nước bạn. Chương trình kéo dài một tuần, từ lễ đón tận chân cầu thang máy bay đến những bữa tiệc và bản tuyên bố chung đã được soạn xong trước từ lâu."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.track == "politics" && ((office.id == "politburo") || (polity == "ussr" && office.rank >= 4)) && !in_prison'
   scene: [city, day]
@@ -417,7 +417,7 @@
 
 - id: politburo_disaster_response
   status: reviewed
-  title: "Thiên tai và nhiệm vụ chỉ đạo"
+  title: "Giữa vùng bão lũ"
   text: "Một cơn bão lớn đổ vào miền duyên hải, đê vỡ ở nhiều nơi. Thiệt hại lan nhanh trong những báo cáo gửi về trung ương, và bạn được giao đứng đầu việc chỉ đạo khắc phục."
   when: 'polity in ["srv", "prc", "drv"] && facts.party_member && office.track == "politics" && office.id in ["politburo", "minister", "province_secretary"] && !in_prison'
   scene: [rain, day]
@@ -460,7 +460,7 @@
 - id: politburo_price_wage_money
   status: reviewed
   sensitive: true
-  title: "Giá, lương, tiền"
+  title: "Canh bạc đổi tiền"
   text: "Bộ Chính trị bàn việc điều chỉnh giá, lương và đổi tiền để chấm dứt cảnh bao cấp bằng tem phiếu. Kho nhà nước thiếu hàng, chợ giá cao hơn mấy lần, và người nào trong phòng họp cũng biết mình đang đánh một canh bạc lớn."
   when: 'polity == "srv" && year >= 1985 && year <= 1986 && facts.party_member && office.track == "politics" && office.id in ["minister", "politburo"] && !in_prison'
   scene: [desk, ledger]
@@ -498,8 +498,8 @@
 - id: politburo_doi_moi
   status: reviewed
   sensitive: true
-  title: "Đại hội Đổi mới"
-  text: "Đại hội lần thứ VI họp vào cuối năm, sau nhiều năm kinh tế khó khăn. Cả hành lang bàn về một điều: Đảng có dám thừa nhận những sai lầm trong quản lý kinh tế và mở đường cho kinh tế nhiều thành phần hay không."
+  title: "Ngã rẽ Đổi mới"
+  text: "Đại hội lần thứ VI họp vào cuối năm, sau nhiều năm kinh tế khó khăn. Cả hành lang đều bàn về một điều: Đảng có dám thừa nhận những sai lầm trong quản lý kinh tế và mở đường cho kinh tế nhiều thành phần hay không."
   when: 'polity == "srv" && year == 1986 && facts.party_member && office.track == "politics" && office.rank >= 3 && !in_prison'
   scene: [city, day]
   weight: 60
@@ -529,8 +529,8 @@
 - id: politburo_funeral
   status: reviewed
   sensitive: true
-  title: "Lễ tang cấp nhà nước"
-  text: "Một nhà lãnh đạo lâu năm của Đảng qua đời. Ban Chấp hành thành lập Ban lễ tang, và bạn được cử vào một vị trí trong đó. Hàng chục nghìn người xếp hàng để viếng."
+  title: "Hàng người tiễn biệt"
+  text: "Một nhà lãnh đạo lâu năm của Đảng qua đời. Ban Chấp hành thành lập Ban lễ tang, và bạn được cử vào một vị trí trong đó. Hàng chục nghìn người xếp hàng để vào viếng."
   when: 'polity in ["srv", "prc", "ussr"] && year >= 1976 && facts.party_member && office.track == "politics" && ((office.id == "politburo") || (polity == "ussr" && office.rank >= 4)) && !in_prison'
   scene: [city, rain]
   weight: 6
@@ -583,7 +583,7 @@
 
 - id: politburo_special_hospital
   status: reviewed
-  title: "Khám sức khỏe định kỳ"
+  title: "Bệnh viện riêng"
   text: "Mỗi năm, cán bộ cấp cao được mời đi kiểm tra sức khỏe ở bệnh viện dành riêng cho họ. Các bác sĩ rất chu đáo, và bản kết quả của bạn có thêm vài dòng đáng để ý."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.track == "politics" && office.rank >= 4 && age >= 55 && !in_prison'
   scene: [desk, day]
@@ -612,8 +612,8 @@
 
 - id: politburo_security_isolation
   status: reviewed
-  title: "Xe riêng và người bảo vệ"
-  text: "Từ ngày giữ chức, bạn có xe riêng, người bảo vệ và một khu nhà ở riêng. Bạn bè cũ gọi điện ít dần, người đến thăm đều mang theo một đề nghị."
+  title: "Sau lớp cửa kính"
+  text: "Từ ngày giữ chức, bạn có xe riêng, người bảo vệ và một khu nhà ở riêng. Bạn bè cũ gọi điện ít dần, còn người đến thăm thì đều mang theo một đề nghị."
   when: 'polity in ["drv", "srv", "prc", "ussr"] && facts.party_member && office.track == "politics" && office.rank >= 4 && office.years >= 3 && !in_prison'
   scene: [desk, night]
   weight: 6
@@ -639,8 +639,8 @@
 - id: politburo_retired_invited
   status: reviewed
   sensitive: true
-  title: "Nghỉ hưu, vẫn được mời dự Đại hội"
-  text: "Bạn đã nghỉ hưu mấy năm. Văn phòng Trung ương gửi giấy mời dự phiên khai mạc Đại hội với tư cách khách mời, và ghế của bạn ở hàng thứ ba."
+  title: "Ghế hàng thứ ba"
+  text: "Bạn đã nghỉ hưu mấy năm. Văn phòng Trung ương gửi giấy mời dự phiên khai mạc Đại hội với tư cách khách mời, và ghế của bạn nằm ở hàng thứ ba."
   when: 'polity in ["drv", "srv", "prc"] && year in [1960, 1976, 1977, 1982, 1986, 1987, 1991, 1992, 1996, 1997, 2001, 2002, 2006, 2007, 2011, 2012, 2016, 2017, 2021, 2022, 2026] && facts.party_member && office.rank == 0 && age >= 62 && power >= 55 && !in_prison'
   scene: [city, day]
   weight: 20

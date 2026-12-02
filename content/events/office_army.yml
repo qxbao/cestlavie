@@ -6,8 +6,8 @@
 
 - id: office_army_inspection
   status: reviewed
-  title: "Kiểm tra đơn vị"
-  text: "Bạn về kiểm tra một đơn vị đóng ở vùng xa. Sổ sách ghi đủ từng đồng, nhưng mái doanh trại dột nát, lính tráng gầy rộc."
+  title: "Chuyến thị sát đơn vị"
+  text: "Bạn về kiểm tra một đơn vị đóng ở vùng xa. Sổ sách ghi đủ từng đồng, nhưng mái doanh trại dột nát, lính tráng ai nấy gầy rộc."
   when: "office.track == \"army\" && office.rank >= 1 && office.rank <= 2 && !in_prison"
   scene: [day]
   weight: 2
@@ -43,8 +43,8 @@
 
 - id: office_army_leave
   status: reviewed
-  title: "Đơn xin phép về quê"
-  text: "Mẹ của một người lính trong đơn vị ốm nặng. Anh ta đứng khép nép ngoài cửa, tay mân mê vành mũ, chờ bạn gật đầu cho về."
+  title: "Tờ đơn xin phép"
+  text: "Mẹ của một người lính trong đơn vị ốm nặng. Anh ta đứng khép nép ngoài cửa, tay mân mê vành mũ, chỉ chờ bạn gật đầu cho về."
   when: "office.track == \"army\" && office.rank >= 1 && office.rank <= 2 && !in_prison"
   scene: [day]
   weight: 2
@@ -80,8 +80,8 @@
 
 - id: office_army_missing_supplies
   status: reviewed
-  title: "Kho quân nhu hao hụt"
-  text: "Gạo, vải và đạn trong kho hao hụt thấy rõ. Tên giữ kho cúi gằm mặt, không dám nhìn thẳng vào bạn."
+  title: "Kho quân nhu vơi cạn"
+  text: "Gạo, vải và đạn trong kho hao hụt thấy rõ. Tên giữ kho cúi gằm mặt, không dám nhìn thẳng vào mắt bạn."
   when: "office.track == \"army\" && office.rank >= 1 && office.rank <= 2 && !in_prison"
   scene: [day, ledger]
   weight: 2
@@ -159,8 +159,8 @@
 
 - id: office_army_procurement
   status: reviewed
-  title: "Hợp đồng mua sắm"
-  text: "Một nhà thầu tìm gặp riêng, đặt lên bàn bản chào giá cho lô quân trang lớn, kẹp bên dưới là chiếc phong bì dày cộp."
+  title: "Chiếc phong bì bên bản chào giá"
+  text: "Một nhà thầu tìm gặp riêng, đặt lên bàn bản chào giá cho lô quân trang lớn, kẹp bên dưới là một chiếc phong bì dày cộp."
   when: "office.track == \"army\" && office.rank >= 3 && !in_prison"
   scene: [day, envelope]
   weight: 2
@@ -252,8 +252,8 @@
 
 - id: office_army_border
   status: reviewed
-  title: "Đụng độ ở biên giới"
-  text: "Toán lính của bạn và quân bên kia biên giới chạm mặt nhau sát đường ranh. Súng chưa nổ nhưng ngón tay đã đặt sẵn trên cò, tiền tuyến đang chờ lệnh bạn."
+  title: "Lằn ranh biên giới"
+  text: "Toán lính của bạn và quân bên kia biên giới chạm mặt nhau sát đường ranh. Súng chưa nổ nhưng ngón tay đã đặt sẵn trên cò, cả tiền tuyến đang chờ lệnh bạn."
   when: "office.track == \"army\" && office.rank >= 3 && office.rank <= 4 && !in_prison"
   scene: [day]
   weight: 1
@@ -330,7 +330,7 @@
 
 - id: office_army_loyalty_ask
   status: reviewed
-  title: "Lời mời từ bên dân sự"
+  title: "Bữa tối với người dân sự"
   text: "Một nhân vật quyền thế bên dân sự mời bạn dùng bữa tối. Ông ta nói chuyện rất ân cần, chốt lại chỉ một ý: muốn quân đội đứng về phía mình."
   when: "office.track == \"army\" && office.rank >= 3 && office.rank <= 4 && !in_prison"
   scene: [day]
@@ -366,8 +366,8 @@
 
 - id: office_army_wounded
   status: reviewed
-  title: "Phận người lính thương tật"
-  text: "Nhiều thương binh sống lay lắt vì tiền trợ cấp bị xà xẻo qua nhiều tầng. Một người trong số họ đánh liều viết thư gửi thẳng đến tay bạn."
+  title: "Lá thư của thương binh"
+  text: "Nhiều thương binh sống lay lắt vì tiền trợ cấp bị xà xẻo qua nhiều tầng. Một người trong số họ đánh liều viết thư gửi thẳng đến tận tay bạn."
   when: "office.track == \"army\" && office.rank >= 3 && !in_prison"
   scene: [day]
   weight: 2
@@ -446,8 +446,8 @@
 
 - id: office_army_war_plan
   status: reviewed
-  title: "Kế hoạch tác chiến"
-  text: "Bộ tham mưu đặt lên bàn kế hoạch mở chiến dịch lớn. Thắng thì lập đại công, nhưng sa lầy sẽ kéo cả nước vào cuộc chiến triền miên."
+  title: "Kế hoạch trên bàn"
+  text: "Bộ tham mưu đặt lên bàn kế hoạch mở một chiến dịch lớn. Thắng thì lập đại công, nhưng sa lầy sẽ kéo cả nước vào cuộc chiến triền miên."
   when: "office.track == \"army\" && (office.rank >= 5 || office.top) && !in_prison"
   scene: [day, desk]
   weight: 1
@@ -790,8 +790,8 @@
 - id: office_army_veterans_return
   status: reviewed
   planned: true
-  title: "Quỹ cựu binh nhớ ơn"
-  text: "Những người lính cũ từng được quỹ của bạn cưu mang năm xưa nay tìm đến tụ họp. Họ chẳng cầu cạnh gì, chỉ muốn nói lời tri ân."
+  title: "Chén trà nghĩa tình"
+  text: "Những người lính cũ từng được quỹ của bạn cưu mang năm xưa nay tìm đến tụ họp. Họ chẳng cầu cạnh gì, chỉ muốn nói một lời tri ân."
   when: "office.track == \"army\" && !in_prison"
   scene: [day]
   weight: 1

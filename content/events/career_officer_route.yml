@@ -6,8 +6,8 @@
 
 - id: work_army_service_officer_course
   status: reviewed
-  title: "Lớp bồi dưỡng sĩ quan"
-  text: "Đơn vị có chỉ tiêu cử người đi học lớp đào tạo sĩ quan. Người chỉ huy nhớ ngay tới bạn vì nhiều năm nay luôn làm tròn việc."
+  title: "Ngạch sĩ quan"
+  text: "Đơn vị có chỉ tiêu cử người đi học lớp đào tạo sĩ quan. Nhiều năm nay bạn luôn làm tròn bổn phận, nên người chỉ huy nhớ ngay tới bạn."
   when: '(sex == "male" || year >= 1940) && age >= 21 && age <= 46 && !held.bachelor_military && !in_prison && office.rank == 0' # an Office holder is past the course (playtest 2026-12-01: a colonel drew it)
   scene: [day, desk]
   weight: 15
@@ -19,7 +19,7 @@
       label: "Đi học sĩ quan, làm lại từ thiếu úy"
       outcomes:
         - weight: 2
-          text: "Bạn qua kỳ sát hạch, ngồi lại bàn học sau nhiều năm quen cảnh thao trường. Ngày ra trường, bạn được phong quân hàm thiếu úy và bắt đầu lại từ nấc đầu của hàng sĩ quan."
+          text: "Bạn vượt qua kỳ sát hạch, ngồi lại bàn học sau nhiều năm quen cảnh thao trường. Đến ngày ra trường, bạn được phong quân hàm thiếu úy và bắt đầu lại từ nấc đầu của hàng sĩ quan."
           effects: { knowledge: 2, renown: 1, money: -0.02 }
           skills: { scholarship: 2, combat: 1 }
           odds:
@@ -31,14 +31,14 @@
           join: { occupation: military_officer, rank: entry }
         - weight: 2
           bad: true
-          text: "Bạn trượt phần thi lý thuyết. Suất học về tay người khác, bạn quay lại đơn vị."
+          text: "Bạn trượt phần thi lý thuyết. Suất học rơi vào tay người khác, còn bạn đành quay lại đơn vị."
           plan: { event: work_army_service_officer_course, in_years: 2 }
           effects: { happiness: -2 }
           odds:
             - { when: "knowledge <= 25", mult: 1.8, why: "chữ nghĩa của bạn còn hổng" }
     - id: stay
-      label: "Ở lại đơn vị, giữ việc hiện nay"
+      label: "Ở lại đơn vị"
       outcomes:
         - weight: 1
-          text: "Bạn nhường chỉ tiêu cho người trẻ hơn. Công việc ở đơn vị vẫn đủ để bạn bận rộn."
+          text: "Bạn nhường chỉ tiêu ấy cho người trẻ hơn. Công việc ở đơn vị vẫn đủ để bạn bận rộn mỗi ngày."
           effects: { relations: 1 }

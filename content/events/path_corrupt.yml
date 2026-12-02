@@ -65,7 +65,7 @@
 
 - id: corrupt_petty_mid
   status: reviewed
-  title: Giấy phép và tem phiếu
+  title: Cửa quyền thời tem phiếu
   text: Từ tờ giấy phép, cuốn tem phiếu đến suất nhà ở đều phải qua tay bạn; ai đến cửa cũng thuộc nằm lòng cái "lệ".
   when: 'year >= 1920 && year < 1980 && age >= 18 && power < 25 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
@@ -74,7 +74,7 @@
 
 - id: corrupt_petty_modern
   status: reviewed
-  title: Hồ sơ nằm trên bàn
+  title: Xấp hồ sơ chờ ký
   text: Xấp hồ sơ xin phép nằm ngay trên bàn bạn; người nộp biết thừa cách để nó "chạy nhanh".
   when: 'year >= 1980 && age >= 18 && power < 25 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
@@ -83,7 +83,7 @@
 
 - id: corrupt_embezzle
   status: reviewed
-  title: Sổ sách kho quỹ
+  title: Cuốn sổ kho quỹ
   text: Một món tiền công chảy qua tay bạn; cuốn sổ thu chi chỉ dăm ba người được phép ngó tới.
   when: 'year < 1980 && age >= 22 && power >= 15 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
@@ -167,7 +167,7 @@
             - { when: "skills.deception >= 35", mult: 1.8, why: bạn sửa sang sổ sách kín như bưng }
         - weight: 2.7
           bad: true
-          text: Họ lần ra ngay dấu vết chắp vá trong sổ sách.
+          text: Họ lần ra ngay những dấu vết chắp vá trong sổ sách.
           effects: { power: -19, happiness: -10, heat: 18 }
           then: arrest
     - id: bribe
@@ -199,13 +199,13 @@
             - { role: enemy, attachment: 10, loyalty: 0 }
         - weight: 1.6
           bad: true
-          text: Cấp dưới khai tuột tên bạn ra.
+          text: Cấp dưới khai tuột cả tên bạn ra.
           effects: { power: -12, happiness: -10, relations: -5, heat: 22 }
           then: arrest
 
 - id: corrupt_tender
   status: reviewed
-  title: Hợp đồng lớn
+  title: Miếng bánh đấu thầu
   text: Dự án lớn chuẩn bị chia thầu; các nhà thầu thi nhau tìm đường lót tay cho bạn.
   when: 'age >= 30 && power >= 25 && (office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"])'
   pursuits: [corrupt]
@@ -268,7 +268,7 @@
           effects: { heat: -20, power: -12, happiness: 3 }
         - weight: 1.95
           bad: true
-          text: Lá đơn xin nghỉ bị xem như lời tự thú.
+          text: Lá đơn xin nghỉ ấy bị xem như một lời tự thú.
           effects: { heat: 20 }
           then: arrest
 

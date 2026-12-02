@@ -10,7 +10,7 @@
   brief: vietnam_south/1975-2000
   salience: major
   scene: [city, day]
-  title: "Bộ quần áo thường"
+  title: "Áo thường dân"
   text: "Sáng cuối tháng Tư, loa vang khắp phố. Một người lính của chế độ cũ gõ cửa nhà bạn, xin một bộ quần áo thường để thay ra."
   when: 'year == 1975 && age >= 16 && !in_service && !in_prison'
   weight: 20
@@ -20,7 +20,7 @@
       label: "Đưa bộ đồ cũ và chỉ cho người ấy lối sau nhà"
       outcomes:
         - weight: 6
-          text: "Người ấy thay đồ và đi khuất sau hẻm. Bạn đóng cửa lại, tay vẫn còn run."
+          text: "Người ấy thay đồ rồi đi khuất sau hẻm. Bạn đóng chặt cửa lại, hai tay vẫn còn run."
           effects: { relations: 2, heat: 1, happiness: -2 }
           deeds: [charity]
         - weight: 4
@@ -40,7 +40,7 @@
           text: "Người ấy ngồi im rất lâu rồi chọn đi theo lời khuyên. Bạn không biết sau đó chuyện gì đã xảy ra."
           effects: { relations: -1, happiness: -2 }
         - weight: 4
-          text: "Người ấy giận và bỏ đi. Bạn nghĩ lại thấy mình đã nói quá nhiều."
+          text: "Người ấy nổi giận rồi bỏ đi. Nghĩ lại, bạn thấy mình đã lỡ nói quá nhiều."
           effects: { relations: -2, happiness: -2 }
 
 - id: hist_w2_s_report_summons
@@ -49,7 +49,7 @@
   brief: vietnam_south/1975-2000
   salience: major
   scene: [city, desk]
-  title: "Giấy báo trình diện"
+  title: "Lệnh trình diện"
   text: "Loa phường đọc danh sách những người từng làm trong bộ máy cũ phải trình diện. Giấy báo ghi mang theo quần áo và lương thực cho mười ngày."
   when: 'year >= 1975 && year <= 1976 && age >= 20 && age <= 55 && !facts.reeducation && (pursuit == "military" || pursuit == "civil" || secondary == "military" || secondary == "civil" || power >= 20)'
   weight: 12
@@ -59,7 +59,7 @@
       label: "Trình diện đúng hẹn"
       outcomes:
         - weight: 5
-          text: "Bạn nộp giấy tờ và lên xe với một túi nhỏ. Mười ngày kéo thành nhiều tháng, rồi nhiều năm."
+          text: "Bạn nộp giấy tờ rồi lên xe với một chiếc túi nhỏ. Mười ngày hẹn bỗng kéo dài thành nhiều tháng, rồi nhiều năm."
           effects: { health: -3, happiness: -4, relations: -1 }
           facts: { set: [reeducation] }
           employment: dismiss
@@ -109,8 +109,8 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, envelope]
-  title: "Gói đồ thăm nuôi"
-  text: "Một người thân của bạn đang ở trại học tập cải tạo. Mỗi vài tháng được phép gửi một gói thăm nuôi, nhưng gạo trong nhà cũng đang thiếu."
+  title: "Chuyến thăm nuôi"
+  text: "Một người thân của bạn đang ở trại học tập cải tạo. Cứ vài tháng lại được phép gửi một gói thăm nuôi, nhưng gạo trong nhà cũng đang thiếu."
   when: 'year >= 1976 && year <= 1982 && age >= 18 && age <= 70 && alive.father + alive.sibling + alive.spouse + alive.child >= 1'
   weight: 8
   once: true
@@ -125,7 +125,7 @@
       label: "Chỉ gửi gói nhỏ qua người quen"
       outcomes:
         - weight: 1
-          text: "Gói đến tay sau hai tháng, thiếu mất vài món."
+          text: "Gói đồ đến tay người thân sau hai tháng, nhưng đã thiếu mất vài món."
           effects: { money: -0.1, relations: 1, happiness: -1 }
     - id: keep
       label: "Giữ lại phần thăm nuôi để lo cho người trong nhà"
@@ -166,7 +166,7 @@
       label: "Làm hồ sơ xin đi nước ngoài khi có cơ hội"
       outcomes:
         - weight: 6
-          text: "Bạn gom giấy tờ chứng minh những năm ở trại và chờ tin. Phải mấy năm sau mới có người trả lời."
+          text: "Bạn gom góp giấy tờ chứng minh những năm ở trại rồi chờ tin. Phải mấy năm sau mới có người trả lời."
           effects: { heat: 1, money: -0.1, happiness: 1 }
         - weight: 4
           bad: true
@@ -195,7 +195,7 @@
       label: "Nhờ người đưa thư tay mang đi"
       outcomes:
         - weight: 5
-          text: "Gói đến nơi nhanh hơn và hồ sơ được nhận."
+          text: "Gói giấy tờ đến nơi nhanh hơn, và hồ sơ cũng được nhận."
           effects: { money: -0.15, relations: 4 }
           facts: { set_values: { kin_abroad: usa } }
         - weight: 5
@@ -254,7 +254,7 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, desk]
-  title: "Chỉ tiêu đi vùng kinh tế mới"
+  title: "Vùng kinh tế mới"
   text: "Phường báo nhà bạn thuộc diện đi vùng kinh tế mới. Đi thì được cấp đất. Ở lại thì phải nộp giấy xác nhận việc làm và hộ khẩu."
   when: 'year >= 1976 && year <= 1985 && age >= 20 && age <= 55 && polity == "srv"'
   weight: 8
@@ -294,7 +294,7 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, ledger]
-  title: "Đợt đổi tiền tháng Chín"
+  title: "Cơn bão đổi tiền"
   text: "Chính quyền thông báo đổi tiền, mỗi hộ chỉ được đổi một hạn mức. Phần còn lại phải gửi vào tài khoản chưa được rút ngay."
   when: 'year >= 1975 && year <= 1976 && age >= 18'
   weight: 8
@@ -333,7 +333,7 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, day]
-  title: "Sách cũ trên kệ"
+  title: "Những cuốn sách cũ"
   text: "Tổ dân phố đi từng nhà thu sách báo và băng đĩa của chế độ cũ. Trên kệ nhà bạn có những cuốn sách bạn quý, và có cả cuốn bị liệt vào diện cấm."
   when: 'year >= 1975 && year <= 1977 && age >= 14'
   weight: 8
@@ -371,7 +371,7 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, desk]
-  title: "Mục lý lịch trong đơn"
+  title: "Dòng lý lịch"
   text: "Đơn xin học tiếp có một mục hỏi người thân từng làm gì trước năm 1975. Người nhà bạn từng làm trong bộ máy cũ."
   when: 'year >= 1976 && year <= 1986 && age >= 14 && age <= 20'
   weight: 8
@@ -414,7 +414,7 @@
   status: reviewed
   brief: vietnam_south/1975-2000
   scene: [city, market_stall]
-  title: "Dây hụi mở tiệm"
+  title: "Chơi hụi mở tiệm"
   text: "Bạn muốn mở tiệm nhưng thiếu vốn. Bà chủ một dây hụi trong xóm mời bạn vào chơi và nói đến kỳ thứ ba là bạn hốt được."
   when: 'year >= 1988 && year <= 1999 && age >= 22 && age <= 60 && polity == "srv"'
   weight: 8
@@ -452,7 +452,7 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, envelope]
-  title: "Người ở nước ngoài về thăm"
+  title: "Khách từ phương xa"
   text: "Một người thân ở nước ngoài về thăm lần đầu sau hơn mười năm. Họ mang quà và đô la, muốn bạn đứng tên giúp một mảnh đất để mai sau còn nơi về."
   when: 'year >= 1988 && year <= 2000 && age >= 20 && age <= 70 && polity == "srv" && (facts.kin_abroad != "" || alive.sibling >= 1)'
   weight: 8
@@ -493,7 +493,7 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, market_stall]
-  title: "Hàng của người đi lao động về"
+  title: "Hàng ngoại giá rẻ"
   text: "Chợ trời đầy hàng của những người đi lao động ở Đông Âu và Liên Xô vừa về: xe đạp, máy khâu, tủ lạnh cũ, vải. Giá hạ nhanh khi người về đông."
   when: 'year >= 1990 && year <= 1993 && age >= 20 && age <= 55 && polity == "srv"'
   weight: 8
@@ -503,7 +503,7 @@
       label: "Mua cả lô giá rẻ để bán lại"
       outcomes:
         - weight: 5
-          text: "Bạn bán dần được và có lãi."
+          text: "Bạn bán dần hết lô hàng và thu về được một khoản lãi."
           effects: { money: 0.3 }
           skills: { commerce: 1 }
           deeds: [trade]
@@ -529,7 +529,7 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, envelope]
-  title: "Tên người nhà trong danh sách"
+  title: "Danh sách trên loa"
   text: "Loa phường đọc danh sách người phải trình diện học tập, trong đó có người thân của bạn. Giấy báo chỉ dặn mang lương thực đủ mười ngày."
   when: 'year >= 1975 && year <= 1976 && age >= 18 && age <= 70 && !facts.reeducation && alive.father + alive.sibling + alive.spouse + alive.child >= 1'
   weight: 10
@@ -563,7 +563,7 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, desk]
-  title: "Giấy mời khai về nghề cũ"
+  title: "Giấy mời lên phường"
   text: "Phường gọi những người từng viết báo, làm sách, dạy học hay coi sóc chùa chiền, nhà thờ dưới chế độ cũ lên khai báo. Giấy mời không nói rõ chuyện gì."
   when: 'year >= 1975 && year <= 1977 && age >= 20 && age <= 65 && !facts.reeducation && (occupation in ["reporter", "school_teacher", "graduate_teacher", "lecturer"] || pursuit in ["artist", "monk", "faith"] || secondary in ["artist", "monk", "faith"])'
   weight: 10

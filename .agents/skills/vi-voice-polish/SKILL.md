@@ -18,7 +18,7 @@ Read `AGENTS.md` (section "Player-facing Vietnamese text") and `GLOSSARY.md` onc
 Only the **string value** of player-facing keys in these files:
 
 - `content/events/*.yml`, `content/afterlife/*.yml`, `content/pursuits.yml`, `content/life.yml`
-  - keys: `title`, `name`, `names`, `text`, `label`, `why`, and any key ending in `_text`, `_title`,
+  - keys: `title`, `name`, `names`, `text`, `label`, `why`, `hint`, and any key ending in `_text`, `_title`,
     `_continue`, `_stay`, `_label` (e.g. `cost_text`, `figure_text`, `gate_title`), plus `prefix`, `luck`,
     `death`, `betrayal`, `child`, `meet`, `dissolution`
 - `content/briefs/<territory>/<period>.yml`: only `facts[].note.text`, the Vietnamese History Note a
@@ -39,7 +39,10 @@ the guardrail lists every changed reviewed or sensitive card for a human to glan
 
 ## The voice
 
-The narrator speaks to the player as **bạn**, in present-tense, concrete Vietnamese. Aim for:
+The narrator speaks to the player as **bạn**, in present-tense, concrete Vietnamese. This is the base
+of the author's voice, `docs/vietnamese-voice.md`: a line already in that voice keeps it (its theme
+title, its full rhythm with *bạn, rằng, của*, its length), and where the two pages differ, that one wins.
+Aim for:
 
 - **Native rhythm, not translation.** Vietnamese rarely chains clauses with ", và". Prefer two short
   sentences, a comma pause, or a verb that carries the link.

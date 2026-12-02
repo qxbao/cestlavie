@@ -56,8 +56,8 @@ household:
   leave_home_gift: [0.1, 0.3, 0.6, 1.2, 2.5]
   leave_home_share: 0.3
   inherit_share: 0.35
-  gift_text: "Bạn ra ở riêng, mang theo một khoản gia đình cho."
-  inherit_text: "Bạn được chia một phần tài sản {name} để lại."
+  gift_text: "Ngày ra ở riêng, bạn mang theo chút tiền nhà cho."
+  inherit_text: "Một phần tài sản {name} để lại được chia cho bạn."
 debt:
   term: 4
   principal: 0.5
@@ -65,12 +65,12 @@ debt:
   why: đó là điều đã giao kèo từ trước
   decline: { label: Không vay, text: Bạn xoay xở bằng số tiền đang có. }
   repay: { label: Trả cả gốc lẫn lãi, text: Bạn trả hết nợ. }
-  extend: { label: "Trả được bao nhiêu thì trả, xin khất phần còn lại", text: "Bạn đưa hết số tiền đang có, xin khất thêm hai năm. Chủ nợ ngần ngừ một lúc rồi gật đầu, dặn lần sau đừng để lỡ hẹn." }
+  extend: { label: "Trả một phần, xin khất nợ", text: "Bạn đưa hết số tiền đang có, xin khất thêm hai năm. Chủ nợ ngần ngừ một lúc rồi gật đầu, dặn lần sau đừng để lỡ hẹn." }
   lenders:
     - { id: family, name: người nhà, text: Người nhà đưa tiền cho bạn., years: [1850, 2150], rate: 0.02 }
-    - { id: landlord, name: chủ đất, text: Chủ đất giao tiền và ghi món nợ vào sổ., years: [1850, 1950], rate: 0.12, secured: true }
+    - { id: landlord, name: chủ đất, text: Chủ đất giao tiền rồi ghi món nợ vào sổ., years: [1850, 1950], rate: 0.12, secured: true }
     - { id: moneylender, name: người cho vay, text: Người cho vay đếm tiền trước mặt bạn., years: [1850, 1980], rate: 0.16 }
-    - { id: rotating_credit, name: hội góp vốn, text: Bạn nhận tiền từ hội góp vốn kèm lịch trả., years: [1850, 2150], rate: 0.05 }
+    - { id: rotating_credit, name: hội góp vốn, text: Hội góp vốn giao tiền và hẹn các kỳ trả., years: [1850, 2150], rate: 0.05 }
     # The planned economies lent nothing to households (playtest 2026-12-01: a finance company in 1970 North Vietnam).
     - { id: bank, name: ngân hàng, text: Ngân hàng giải ngân ngay khi bạn ký giấy., years: [1880, 2150], rate: 0.07, secured: true, when: '!(polity in ["drv", "ussr", "dprk"]) && !(polity == "prc" && year < 1992) && !(polity == "srv" && year < 1993)' }
     - { id: modern_credit, name: công ty tài chính, text: Công ty tài chính duyệt khoản vay., years: [1970, 2150], rate: 0.15, when: '!(polity in ["drv", "ussr", "dprk"]) && !(polity == "prc" && year < 2005) && !(polity == "srv" && year < 2008) && !(polity == "russian_federation" && year < 2000)' }
@@ -78,13 +78,13 @@ debt:
   defaults:
     - id: seizure
       label: Chấp nhận bị kê biên
-      text: Chủ nợ kê biên nhà cửa, cơ sở làm ăn và mọi thứ có giá trị để trừ nợ. Phần không đòi được, họ đành xóa.
+      text: Chủ nợ kê biên nhà cửa, cơ sở làm ăn và mọi thứ có giá trị để trừ nợ. Phần nợ không thu được, họ đành xóa.
       pay_share: 1
       seize: true
       effects: { happiness: -8, renown: -3, relations: -2 }
     - id: flight
       label: Bỏ trốn
-      text: Bạn bỏ chỗ ở một thời gian để tránh chủ nợ. Họ chỉ thu được một phần tiền dành dụm của bạn, phần còn lại thành món nợ bạn quỵt.
+      text: Bạn đi lánh mặt chủ nợ một thời gian. Họ chỉ thu được một phần tiền bạn dành dụm. Phần còn lại trở thành món nợ bạn quỵt.
       pay_share: 0.65
       effects: { happiness: -8, relations: -10, heat: 5 }
       karma: { add: unpaid_debt } # 2026-12-02 playtest: running from a loan shark left an empty ledger
@@ -103,7 +103,7 @@ debt:
       effects: { happiness: -10, heat: 12, underworld: 6 }
     - id: prison
       label: Chấp nhận án tù
-      text: Bạn phải ngồi tù, số tiền đang có bị thu để trừ nợ.
+      text: Bạn phải ngồi tù. Số tiền bạn đang có bị thu để trừ nợ.
       pay_share: 0.4
       effects: { happiness: -8, relations: -6 }
       # A short sentence for debt keeps the job (dismissal made the civil cohort's spread too narrow for the spy gate).
@@ -118,16 +118,16 @@ debt:
   credit: { income_years: 1.5, asset_share: 0.5, floor: 0.3, min_offer: 0.1 }
   distress:
     cut_back:
-      text: Nợ đã vượt quá sức bạn, nên bạn phải thắt lưng buộc bụng. Bữa ăn đạm bạc hơn, việc gì hoãn được thì hoãn.
+      text: Nợ chồng lên quá sức, bạn đành thắt lưng buộc bụng. Bữa cơm bớt món, việc gì hoãn được thì hoãn.
       effects: { health: -3, happiness: -3 }
     sale_discount: 0.7
     sale_text: Bạn đành bán {asset} dưới giá để trả bớt nợ.
     garnish_after: 3
     garnish_share: 0.25
-    garnish_text: Chủ nợ buộc trích một phần thu nhập hằng năm của bạn để trừ nợ.
+    garnish_text: Mỗi năm, một phần thu nhập của bạn bị trích ra để trả chủ nợ.
     garnish_effects: { happiness: -3, relations: -2 }
     bankrupt_after: 4
-    source_text: Khoản nợ này bạn vay từ {name}.
+    source_text: Bạn vay khoản này từ {name}.
     payable_text: Khoản nợ này phát sinh khi số tiền phải trả vượt quá số tiền bạn đang có.
   bankruptcy:
     label: Xin tòa tuyên bố phá sản
@@ -390,7 +390,7 @@ illness:
       death_mult: 0.4
       remission_mult: 1.6
       cost: 0.6
-      text: "Bạn chọn hướng điều trị tốt nhất ở những cơ sở chuyên sâu. Tiền bạc tốn rất nhiều, nhưng bạn muốn thử mọi cách."
+      text: "Bạn chọn hướng điều trị tốt nhất ở những cơ sở chuyên sâu. Tốn kém đến mấy, bạn vẫn muốn thử mọi cách."
   # Public health care and insurance: the smallest multiplier that applies is the share of the cost the Life pays.
   cost_discounts:
     - { territories: [uk], from_year: 1948, mult: 0.05 }
@@ -508,10 +508,10 @@ figures:
       stages:
         - id: childhood
           ages: [7, 12]
-          text: "{name} trở thành người bạn thân nhất của bạn thời nhỏ. Hai đứa đi đâu cũng có nhau."
+          text: "{name} là người bạn thân nhất thuở nhỏ. Hai đứa đi đâu cũng có nhau."
         - id: teen
           ages: [13, 19]
-          text: "{name} trở thành người bạn thân nhất của bạn thời mới lớn, người nghe bạn kể đủ mọi chuyện."
+          text: "{name} trở thành bạn thân nhất của bạn thuở mới lớn. Có chuyện gì, bạn cũng kể cho người ấy nghe."
     friend_partner:
       min_age: 16
       age_gap: 8
@@ -556,24 +556,24 @@ figures:
         - roles: [mother, father, sibling, spouse, partner, child]
           years: [1]
           territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
-          text: "Giỗ đầu của {name}. Cả nhà quây quần bên mâm cơm cúng và nhắc lại những chuyện cũ."
+          text: "Giỗ đầu của {name}. Bên mâm cơm cúng, cả nhà quây quần nhắc lại những chuyện xưa."
         - roles: [mother, father, sibling, spouse, partner, child]
           years: [1]
           territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
-          text: "Giỗ đầu của {name}. Bạn thắp nén hương, đứng lặng bên bàn thờ một lúc lâu."
+          text: "Giỗ đầu của {name}. Thắp một nén hương, bạn đứng lặng bên bàn thờ rất lâu."
         - roles: [mother, father, sibling, spouse, partner, child, friend]
           years: [1]
-          text: "Đã tròn một năm ngày {name} ra đi. Bạn lặng đi một lúc khi nhớ về người ấy."
+          text: "Đã tròn một năm ngày {name} ra đi. Chợt nhớ đến người ấy, bạn lặng đi một lúc."
         - roles: [mother, father, spouse, child]
           years: [2]
           territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
           text: "Hai năm sau ngày {name} mất, bạn vẫn giữ nếp thắp hương vào mỗi dịp giỗ, như người vẫn dặn."
         - roles: [mother, father, sibling, spouse, partner, child]
           years: [2]
-          text: "Hai năm rồi mà bạn vẫn thấy thiếu vắng {name}, nhất là vào những ngày quen thuộc của hai người."
+          text: "Hai năm rồi, cứ tới những ngày từng có nhau, bạn lại thấy thiếu vắng {name}."
         - roles: [friend]
           years: [1, 2]
-          text: "Bạn tình cờ đi qua chỗ hai người hay gặp nhau, chợt nhớ đến {name}."
+          text: "Tình cờ ngang qua chỗ hai người hay gặp, bạn chợt nhớ đến {name}."
     twins:
       rate: 0.014
     names:

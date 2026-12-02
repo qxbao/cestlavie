@@ -37,7 +37,7 @@
 
 - id: bank_run_usa_1933
   status: reviewed
-  title: "Hàng người trước cửa ngân hàng"
+  title: "Cơn sốt rút tiền"
   text: "Ngân hàng góc phố rộ tin sắp cạn tiền. Từ sáng sớm, người dân đã rồng rắn xếp hàng trước cửa, chỉ sợ chậm chân là mất trắng."
   when: 'territory == "usa" && year >= 1930 && year <= 1933 && bank && age >= 18'
   scene: [day, desk]
@@ -71,7 +71,7 @@
 
 - id: bank_run_uk_2007
   status: reviewed
-  title: "Ngân hàng xin cứu trợ"
+  title: "Cầu cứu"
   text: "Tin thời sự báo một ngân hàng cho vay mua nhà vừa phải cầu cứu Ngân hàng Trung ương. Dân tình lập tức kéo nhau ra chi nhánh rút tiền."
   when: 'territory == "uk" && year >= 2007 && year <= 2008 && bank && age >= 18'
   scene: [day, desk]
@@ -82,7 +82,7 @@
       label: "Đến chi nhánh rút tiền ngay"
       outcomes:
         - weight: 2
-          text: "Đứng xếp hàng ròng rã mấy tiếng, bạn cũng rút được phần lớn tiền về. Nhẹ người, nhưng mệt rã rời."
+          text: "Đứng xếp hàng ròng rã mấy tiếng đồng hồ, bạn cũng rút được phần lớn tiền về. Nhẹ người, nhưng mệt mỏi rã rời."
           effects: { happiness: -1, money: -0.03 }
         - weight: 1
           bad: true
@@ -103,7 +103,7 @@
 
 - id: bank_run_usa_2008
   status: reviewed
-  title: "Ngân hàng nhỏ ngừng chi trả"
+  title: "Lời đồn bên quầy"
   text: "Hết ngân hàng địa phương này đến ngân hàng khác bị cơ quan bảo hiểm tiếp quản. Ngân hàng của bạn cũng đang nằm trong lời đồn."
   when: 'territory == "usa" && year >= 2008 && year <= 2009 && bank && age >= 18'
   scene: [day, envelope]
@@ -133,8 +133,8 @@
 
 - id: bank_run_russia_1998
   status: reviewed
-  title: "Sổ tài khoản đóng băng"
-  text: "Tháng Tám năm 1998, đồng rúp lao dốc chỉ trong vài ngày. Hàng loạt ngân hàng khóa cửa không cho rút, cả thành phố nháo nhác tìm mua đô la."
+  title: "Tài khoản đóng băng"
+  text: "Tháng Tám năm 1998, đồng rúp lao dốc chỉ trong vài ngày. Hàng loạt ngân hàng khóa chặt cửa không cho rút, cả thành phố nháo nhác tìm mua đô la."
   when: 'territory == "russia" && year == 1998 && bank && age >= 18'
   scene: [day, desk]
   weight: 2
@@ -161,7 +161,7 @@
 
 - id: market_shares_tip
   status: reviewed
-  title: "Lời mách mua cổ phiếu"
+  title: "Lời mách nhỏ"
   text: "Một người quen rỉ tai bạn mã cổ phiếu sắp tăng vọt. Họ nói chắc như đinh đóng cột, dù bạn chẳng biết gì về công ty ấy."
   when: 'stock_market && bank && age >= 20 && age <= 70'
   scene: [desk, ledger]
@@ -192,7 +192,7 @@
 
 - id: market_broker_call
   status: reviewed
-  title: "Cuộc gọi của người môi giới"
+  title: "Cuộc gọi thúc giục"
   text: "Người môi giới gọi điện, giọng đầy phấn khích. Họ giục bạn tranh thủ lúc thị trường đang nóng mà mua cổ phiếu."
   when: 'stock_market && bank && age >= 25 && age <= 70 && year >= 1950'
   scene: [desk, day]
@@ -221,7 +221,7 @@
 
 - id: market_pension_fund
   status: reviewed
-  title: "Quỹ hưu trí của chỗ làm"
+  title: "Quỹ hưu trí"
   text: "Chỗ làm cho bạn chọn giữa quỹ hưu trí lãi cố định và quỹ đầu tư cổ phiếu. Đồng nghiệp mỗi người góp một ý."
   when: 'stock_market && bank && age >= 30 && age <= 60 && year >= 1950'
   scene: [desk, day]
@@ -251,7 +251,7 @@
 
 - id: market_wall_street_1929
   status: reviewed
-  title: "Cổ phiếu mua chịu"
+  title: "Cơn sốt phố Wall"
   text: "Khắp nơi người ta chỉ bàn chuyện cổ phiếu. Môi giới cho mua chịu với tiền cọc nhỏ xíu, mà giá thì gần như ngày nào cũng tăng vọt."
   when: 'territory == "usa" && year >= 1928 && year <= 1929 && stock_market && age >= 20 && age <= 65'
   scene: [desk, day]
@@ -286,7 +286,7 @@
 
 - id: bank_sberkassa_book
   status: reviewed
-  title: "Sổ tiết kiệm của quỹ nhà nước"
+  title: "Quyển sổ tiết kiệm"
   text: "Lĩnh lương xong, bạn mang một phần ra gửi quỹ tiết kiệm nhà nước gần nhà. Nhân viên ghi số rồi đóng dấu lên quyển sổ nhỏ."
   when: 'polity == "ussr" && year >= 1930 && year <= 1991 && age >= 18 && age <= 70'
   scene: [desk, day]
@@ -316,7 +316,7 @@
 
 - id: bank_microloan_group
   status: reviewed
-  title: "Nhóm vay vốn nhỏ"
+  title: "Hội góp vốn"
   text: "Mấy nhà trong xóm rủ nhau lập nhóm tiết kiệm chung, mỗi tuần góp ít tiền rồi cho vay xoay vòng. Họ ngỏ lời mời bạn vào hội."
   when: 'territory == "india" && year >= 1990 && age >= 20 && age <= 65'
   scene: [day, hearth]
@@ -347,7 +347,7 @@
 
 - id: bank_gold_or_savings
   status: reviewed
-  title: "Vàng hay gửi tiết kiệm"
+  title: "Vàng hay tiết kiệm?"
   text: "Giá cả ngoài chợ cứ nhích lên từng năm. Quanh bạn, người khuyên mua vàng cất tủ, kẻ bảo gửi ngân hàng lấy lãi, ai cũng có cái lý riêng."
   when: 'territory startsWith "vietnam" && year >= 1986 && year <= 2010 && age >= 22 && age <= 70'
   scene: [day, ledger]

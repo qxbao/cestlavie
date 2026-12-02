@@ -6,7 +6,7 @@
   status: reviewed
   scene: [night, desk]
   title: "Ngọn đèn không chịu tắt"
-  text: "Đêm đã khuya mà bạn vẫn ngồi bên trang sách, như có một lời hứa cũ thúc giục. Mắt đã mỏi, nhưng trong lòng vẫn còn một câu chưa hiểu."
+  text: "Đêm đã khuya mà bạn vẫn ngồi bên trang sách, như có một lời thề xưa thúc giục. Mắt đã mỏi, nhưng trong lòng vẫn còn một câu chưa thông."
   when: "imprint.oath && age >= 12 && age <= 40"
   weight: 0.6
   once: true
@@ -15,7 +15,7 @@
       label: "Đọc tiếp cho tới khi hiểu"
       outcomes:
         - weight: 1
-          text: "Gần sáng thì nghĩa câu bỗng thông. Bạn gục xuống bàn, mệt rã rời mà nhẹ nhõm."
+          text: "Gần sáng thì nghĩa câu bỗng thông. Bạn gục xuống bàn, mệt mỏi rã rời mà lòng nhẹ nhõm."
           effects: { knowledge: 4, health: -2 }
           skills: { scholarship: 3 }
     - id: rest
@@ -28,8 +28,8 @@
 - id: imprint_blessing_close_call
   status: reviewed
   scene: [day, rain]
-  title: "Thoát nạn trong gang tấc"
-  text: "Bạn vừa bước khỏi chỗ đứng thì một mảng tường đổ sập ngay sau lưng. Người qua đường xúm lại, ai cũng bảo bạn có phúc lớn."
+  title: "Trong gang tấc"
+  text: "Bạn vừa bước khỏi chỗ đứng thì một mảng tường đổ sập ngay sau lưng. Người qua đường xúm lại, ai cũng bảo rằng bạn có phúc lớn."
   when: "imprint.blessing && age >= 8"
   weight: 0.5
   once: true
@@ -41,7 +41,7 @@
 - id: imprint_memory_old_road
   status: reviewed
   scene: [day, village]
-  title: "Con đường như đã từng đi"
+  title: "Lối cũ"
   text: "Bạn rẽ vào một con đường lạ mà chân cứ tự biết lối, biết cả chỗ nào có gốc cây, chỗ nào có khúc quanh."
   when: "imprint.unquenched_memory && age >= 10"
   weight: 0.6
@@ -63,7 +63,7 @@
 - id: imprint_hunger_full_table
   status: reviewed
   scene: [day, hearth]
-  title: "Mâm cơm đầy mà vẫn đói"
+  title: "Mâm cơm đầy"
   text: "Bữa cơm hôm nay thịnh soạn hơn mọi ngày, vậy mà bạn ăn mãi vẫn chẳng thấy no, cứ muốn giấu thêm một phần."
   when: "imprint.hungry_gnaw && age >= 6"
   weight: 0.6
@@ -73,7 +73,7 @@
       label: "Gắp bớt phần mình cho người bên cạnh"
       outcomes:
         - weight: 1
-          text: "Lạ thay, khi bát của bạn vơi đi thì cơn đói cũng lặng hẳn."
+          text: "Lạ thay, khi bát cơm của bạn vơi đi thì cơn đói cũng lặng hẳn."
           effects: { relations: 3, happiness: 2 }
     - id: hoard
       label: "Lặng lẽ cất thêm một phần"
@@ -85,7 +85,7 @@
 - id: imprint_asura_insult
   status: reviewed
   scene: [day, market]
-  title: "Máu nóng dồn lên"
+  title: "Máu nóng"
   text: "Một câu nói cạnh khóe giữa chợ làm máu trong người bạn sôi lên, nắm tay siết lại lúc nào không hay."
   when: "imprint.asura_fury && age >= 14"
   weight: 0.6
@@ -95,7 +95,7 @@
       label: "Đáp trả bằng nắm đấm"
       outcomes:
         - weight: 1
-          text: "Kẻ kia ngã sóng soài. Người ta dạt ra, nhìn bạn vừa sợ vừa nể."
+          text: "Kẻ kia ngã sóng soài xuống đất. Người ta dạt ra, nhìn bạn vừa sợ vừa nể."
           effects: { power: 2, heat: 4, relations: -3 }
           skills: { combat: 2 }
     - id: breathe
@@ -108,14 +108,14 @@
 - id: imprint_animal_storm_sense
   status: reviewed
   scene: [day, village]
-  title: "Linh cảm trước cơn giông"
+  title: "Mùi gió lạ"
   text: "Trời vẫn còn trong mà bạn đã bồn chồn, mũi đánh hơi được mùi gió lạ như loài vật báo giông."
   when: "imprint.animal_instinct && age >= 6"
   weight: 0.6
   once: true
   choices:
     - id: warn
-      label: "Giục mọi người dọn đồ vào nhà"
+      label: "Giục mọi người thu dọn"
       outcomes:
         - weight: 1
           text: "Chỉ ít lâu sau giông kéo tới. Hàng xóm nhìn bạn bằng ánh mắt khác hẳn."
@@ -130,7 +130,7 @@
 - id: imprint_grace_stranger_trust
   status: reviewed
   scene: [day, city]
-  title: "Người lạ tin mình"
+  title: "Lòng tin của người lạ"
   text: "Một người lạ gửi bạn trông giúp món đồ quý rồi đi mất cả buổi, như thể đã quen bạn từ lâu."
   when: "imprint.heavenly_grace && age >= 12"
   weight: 0.5
@@ -143,7 +143,7 @@
 - id: imprint_grievance_injustice
   status: reviewed
   scene: [day, city]
-  title: "Không đành làm ngơ"
+  title: "Nỗi ấm ức"
   text: "Bạn thấy một người bị đổ oan ngay trước mắt. Nỗi ấm ức không rõ từ đâu bỗng dâng lên trong lòng."
   when: "imprint.grievance && age >= 14"
   weight: 0.6
@@ -168,7 +168,7 @@
 - id: imprint_homesick_window
   status: reviewed
   scene: [night, city]
-  title: "Nhớ một nơi chưa từng sống"
+  title: "Chốn cũ trong mơ"
   text: "Đêm nay bạn ngồi bên cửa sổ, nhớ da diết một mái nhà mà kiếp này bạn chưa từng đặt chân tới."
   when: "imprint.homesick && age >= 15"
   weight: 0.6
@@ -190,8 +190,8 @@
 - id: imprint_kalpa_dream
   status: reviewed
   scene: [night, fog]
-  title: "Giấc mơ về ngày tận thế"
-  text: "Bạn mơ thấy trời đất sụp đổ, ba cõi cùng tắt lịm, rồi tỉnh dậy với cảm giác đã từng sống qua tất cả những điều ấy."
+  title: "Giấc mơ tận thế"
+  text: "Bạn mơ thấy trời đất sụp đổ, ba cõi cùng tắt lịm, rồi tỉnh dậy với cảm giác mình đã từng sống qua tất cả những điều ấy."
   when: "imprint.kalpa_crosser && age >= 10"
   weight: 0.5
   once: true
@@ -203,7 +203,7 @@
 - id: imprint_penance_bell
   status: reviewed
   scene: [day, altar]
-  title: "Tiếng chuông gọi về"
+  title: "Tiếng chuông"
   text: "Nghe tiếng chuông từ nơi thờ phụng vọng tới, bạn bỗng thấy cần phải quỳ xuống sám hối, dù chẳng nhớ mình đã làm điều gì."
   when: "imprint.penance_mark && age >= 10"
   weight: 0.6
@@ -226,7 +226,7 @@
 - id: imprint_valor_first_blood
   status: reviewed
   scene: [day, rifle]
-  title: "Đôi tay quen cầm vũ khí"
+  title: "Đôi tay quen"
   text: "Lần đầu cầm tới vũ khí, bạn thấy đôi tay tự biết cách giữ, cách nhắm như đã tập từ bao giờ."
   when: "imprint.valor_mark && age >= 16"
   weight: 0.6
@@ -279,7 +279,7 @@
 - id: imprint_scar_nightmare
   status: reviewed
   scene: [night, fog]
-  title: "Cơn ác mộng cũ"
+  title: "Cơn ác mộng xưa"
   text: "Lại là giấc mơ ấy: lửa, xiềng xích và những tiếng kêu không dứt. Bạn choàng tỉnh, mồ hôi ướt đẫm."
   when: "imprint.scar && age >= 8"
   weight: 0.6
@@ -295,5 +295,5 @@
       label: "Giữ kín trong lòng"
       outcomes:
         - weight: 1
-          text: "Bạn nằm thức tới sáng. Vết hằn cũ trong lòng như sâu thêm một chút."
+          text: "Bạn nằm thức trắng tới sáng. Vết thương cũ trong lòng như hằn sâu thêm một chút."
           effects: { happiness: -3, health: -1 }

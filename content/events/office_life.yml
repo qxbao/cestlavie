@@ -5,8 +5,8 @@
 
 - id: office_life_first_day
   status: reviewed
-  title: "Ngày đầu nhận việc"
-  text: "Bạn bước vào phòng làm việc mới trên cương vị {office}. Chiếc ghế còn hơi ấm người cũ, ánh mắt cả phòng đều dõi theo từng bước chân bạn."
+  title: "Ngày đầu nhậm chức"
+  text: "Bạn bước vào phòng làm việc mới trên cương vị {office}. Chiếc ghế vẫn còn hơi ấm người cũ, ánh mắt cả phòng đều dõi theo từng bước chân bạn."
   when: "office.rank >= 1 && office.years == 1 && !in_prison"
   scene: [desk]
   weight: 2
@@ -36,7 +36,7 @@
 
 - id: office_life_first_gift
   status: reviewed
-  title: "Món quà mừng nhận chức"
+  title: "Phong bì mừng chức"
   text: "Một thương nhân quen mặt ghé nhà đặt lên bàn chiếc phong bì dày, miệng chúc mừng rối rít. Ông ta bảo đây chỉ là chút lòng thành, tuyệt chẳng dám nhờ vả gì."
   when: "office.rank >= 1 && office.years <= 2 && !in_prison"
   scene: [envelope]
@@ -71,8 +71,8 @@
 
 - id: office_life_relative_favour
   status: reviewed
-  title: "Người thân nhờ vả"
-  text: "Một bậc bề trên trong họ tìm đến nhà, cậy chức {office} của bạn để xin cho con cháu một chân làm ăn tử tế. Cả họ đang ngóng tin."
+  title: "Cây nhà lá vườn"
+  text: "Một bậc bề trên trong họ tìm đến nhà, cậy chức {office} của bạn để xin cho con cháu một chân làm ăn tử tế. Cả họ đều đang ngóng tin."
   when: "office.rank >= 1 && !in_prison"
   scene: [hearth]
   weight: 2
@@ -155,8 +155,8 @@
 
 - id: office_life_health_strain
   status: reviewed
-  title: "Sức khỏe sụt giảm"
-  text: "Bao năm họp hành thâu đêm với những bữa tiệc tùng triền miên đã bào mòn cơ thể. Thầy thuốc xem mạch rồi khuyên bạn nên nghỉ ngơi."
+  title: "Áp lực sức khỏe"
+  text: "Bao năm họp hành thâu đêm với những bữa tiệc tùng triền miên đã bào mòn cơ thể bạn. Thầy thuốc xem mạch xong rồi khuyên bạn nên nghỉ ngơi."
   when: "office.rank >= 3 && age >= 45 && !in_prison"
   scene: [desk]
   weight: 2
@@ -186,7 +186,7 @@
 
 - id: office_life_old_friend
   status: reviewed
-  title: "Người bạn cũ nhờ giúp"
+  title: "Cố nhân tìm đến"
   text: "Người bạn thuở thiếu thời lặn lội tìm đến, gương mặt hốc hác. Họ đang vướng rắc rối với nhà chức trách địa phương, chẳng còn biết bấu víu vào đâu ngoài bạn."
   when: "office.rank >= 1 && !in_prison"
   scene: [village]
@@ -216,7 +216,7 @@
 
 - id: office_life_scandal_whisper
   status: reviewed
-  title: "Tin đồn lan nhanh"
+  title: "Bóng tối sau tin đồn"
   text: "Một tờ báo khui loạt bài về những khoản tiền mờ ám xoay quanh ghế {office} của bạn. Ủy ban kiểm tra lập tức đòi bạn giải trình."
   when: "office.rank >= 1 && heat >= 50 && !in_prison"
   scene: [desk]
@@ -260,8 +260,8 @@
 
 - id: office_life_scandal_inquiry
   status: reviewed
-  title: "Hồ sơ cũ bị lật lại"
-  text: "Bản sao hồ sơ bạn từng lo sợ cuối cùng cũng lọt vào tay kẻ có quyền lật lại vụ án. Họ triệu bạn lên đối chất, lần này không còn nể nang."
+  title: "Hồ sơ năm cũ"
+  text: "Bản sao hồ sơ bạn từng lo sợ cuối cùng cũng lọt vào tay kẻ có quyền lật lại vụ án. Họ triệu bạn lên đối chất, lần này chẳng còn nể nang."
   when: "office.rank >= 1 && !in_prison"
   scene: [desk]
   weight: 1
@@ -321,7 +321,7 @@
 
 - id: office_life_loneliness_top
   status: reviewed
-  title: "Ngồi trên đỉnh cao"
+  title: "Nơi đỉnh cao"
   text: "Bạn cười thì cả phòng cười, bạn gật thì tất thảy cùng gật. Bỗng dưng bạn nhận ra đã rất lâu rồi chẳng còn ai dám nói thẳng một câu trái ý."
   when: "office.top && !in_prison"
   scene: [throne, night]
@@ -356,7 +356,7 @@
 
 - id: office_life_ceremony
   status: reviewed
-  title: "Lễ trọng thể"
+  title: "Ngày đại lễ"
   text: "Bạn được xếp đứng hàng đầu trong đại lễ trước hàng nghìn người. Mọi nghi thức đón tiếp đều chuẩn bị chu đáo đến từng chi tiết."
   when: "office.rank >= 2 && !in_prison"
   scene: [city, altar]
@@ -381,7 +381,7 @@
 
 - id: office_life_patron_mentor
   status: reviewed
-  title: "Người trẻ đáng giá"
+  title: "Mầm non dưới trướng"
   text: "Một nhân viên trẻ dưới quyền nổi bật nhờ sự chăm chỉ và sắc sảo. Sau mỗi buổi họp, họ hay nán lại hỏi han kinh nghiệm từ bạn."
   when: "office.rank >= 2 && age >= 35 && !in_prison"
   scene: [desk]
@@ -408,7 +408,7 @@
 
 - id: office_life_protege_returns
   status: reviewed
-  title: "Người học trò quay lại"
+  title: "Học trò trở về"
   text: "Người học trò năm nào nay đã có chỗ đứng vững vàng. Họ ghé thăm bạn, mang theo lễ tạ ơn cùng một lời đề nghị."
   when: "office.rank >= 1 && !in_prison"
   scene: [hearth]
@@ -437,8 +437,8 @@
 
 - id: office_life_honest_service
   status: reviewed
-  title: "Việc không ai biết đến"
-  text: "Một xã nghèo vùng sâu bị gạt ra ngoài bảng phân bổ ngân sách. Chỉ mình bạn đủ quyền chỉnh lại cho công bằng, mà chuyện này cũng chẳng ai để ý."
+  title: "Việc âm thầm"
+  text: "Một xã nghèo vùng sâu bị gạt ra ngoài bảng phân bổ ngân sách. Chỉ mình bạn đủ quyền chỉnh lại cho công bằng, mà chuyện này cũng chẳng có ai để ý."
   when: "office.rank >= 1 && !in_prison"
   scene: [village]
   weight: 2
@@ -464,8 +464,8 @@
 
 - id: office_life_temptation
   status: reviewed
-  title: "Hợp đồng béo bở"
-  text: "Một nhà thầu lớn đang ngóng chữ ký duyệt hợp đồng của bạn. Người đại diện rỉ tai: chỉ cần gật đầu, phần hoa hồng sẽ xứng đáng công sức."
+  title: "Cám dỗ chữ ký"
+  text: "Một nhà thầu lớn đang ngóng chữ ký duyệt hợp đồng của bạn. Người đại diện rỉ tai rằng chỉ cần gật đầu, phần hoa hồng sẽ xứng đáng công sức."
   when: "office.rank >= 2 && !in_prison"
   scene: [envelope, ledger]
   weight: 2
@@ -498,7 +498,7 @@
 
 - id: office_life_memoir
   status: reviewed
-  title: "Cuốn hồi ký"
+  title: "Trang giấy hồi ký"
   text: "Một nhà xuất bản mời bạn viết hồi ký về chặng đường từ những ngày đầu tới chức {office} hôm nay. Bạn cân nhắc xem nên phơi bày sự thật đến mức nào."
   when: "office.rank >= 1 && office.rank >= 3 && office.years >= 5 && age >= 50 && !in_prison"
   scene: [desk]
@@ -530,8 +530,8 @@
 
 - id: office_life_long_tenure
   status: reviewed
-  title: "Quen với chiếc ghế"
-  text: "Tám năm ngồi trên chiếc ghế này, bạn làm mọi thứ theo thói quen mà chẳng buồn tự vấn đúng sai. Cấp dưới cũng chẳng ai dám hó hé."
+  title: "Hơi ấm chiếc ghế"
+  text: "Tám năm ngồi trên chiếc ghế này, bạn làm mọi thứ theo thói quen mà chẳng buồn tự vấn đúng sai. Cấp dưới cũng chẳng còn ai dám hó hé."
   when: "office.rank >= 1 && office.years >= 8 && !in_prison"
   scene: [desk]
   weight: 2
@@ -560,7 +560,7 @@
 
 - id: office_life_rival_plot
   status: reviewed
-  title: "Có người muốn thay bạn"
+  title: "Gió đổi chiều"
   text: "Phong thanh có kẻ đang đi gom chữ ký đòi thay ghế {office} của bạn vì ngồi quá lâu. Trong danh sách ấy có cả người bạn từng dìu dắt."
   when: "office.rank >= 1 && office.years >= 6 && !in_prison"
   scene: [desk, night]
@@ -593,7 +593,7 @@
 
 - id: office_life_retirement
   status: reviewed
-  title: "Nghĩ đến lúc nghỉ"
+  title: "Lúc xế chiều"
   text: "Tuổi già ập đến, mỗi bậc thềm công sở giờ khiến đôi chân bạn rã rời. Đám đàn em bắt đầu bóng gió hỏi thăm ngày bạn về hưu."
   when: "office.rank >= 1 && age >= 60 && !in_prison"
   scene: [hearth]
@@ -626,7 +626,7 @@
 
 - id: office_life_farewell
   status: reviewed
-  title: "Ngày sau khi nghỉ"
+  title: "Buổi sáng đầu tiên"
   text: "Buổi sáng đầu tiên không còn người đưa đón, bạn vẫn bật dậy sớm theo thói quen, rồi ngẩn người nhớ ra mình chẳng còn nơi nào phải đến."
   when: "!in_prison"
   scene: [hearth]

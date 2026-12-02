@@ -11,14 +11,14 @@ realms:
     cosmology: underworld
     name: Thập Điện Diêm Vương
     imprint: courts_record
-    text: Mười tòa điện nối nhau dưới bầu trời xám, mỗi điện do một vị vua cai quản. Hàng dài linh hồn đứng chờ tới phiên xử của mình.
+    text: Mười tòa điện nối nhau dưới bầu trời xám xịt, mỗi điện do một vị vua cai quản. Hàng dài linh hồn lặng lẽ đứng chờ tới phiên xử của mình.
     pursuits:
       - { id: "courts_wait", name: "Chờ tới phiên xử", default: true, growth: { merit: 1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "courts_serve", name: "Làm việc vặt cho các điện", paid: true, growth: { merit: 2, essence: -1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "courts_atone", name: "Làm việc thiện để chuộc lỗi", growth: { merit: 1, karma: -2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "courts_argue", name: "Cãi lý với phán quan", growth: { merit: -1, karma: 1, essence: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
     moves:
-      - { to: homeward_terrace, kind: offer, after: 2, label: "Lên Vọng Hương Đài", text: "Một quỷ sai chỉ tay về phía đài cao: ai muốn nhìn lại quê nhà lần cuối thì được lên Vọng Hương Đài." }
+      - { to: homeward_terrace, kind: offer, after: 2, label: "Lên Vọng Hương Đài", text: "Một quỷ sai chỉ tay về phía đài cao: ai muốn ngoái nhìn lại quê nhà lần cuối thì được phép lên Vọng Hương Đài." }
       - { to: heaven, kind: offer, when: "soul.merit >= 70 && soul.karma <= 35", label: "Lên Thiên Đình", text: "Sứ giả Thiên Đình tới Thập Điện, đọc tên bạn trong danh sách những người được mời lên trời." }
       - { to: ancestors, kind: offer, when: "soul.merit >= 40 && soul.karma <= 45 && remembered", label: "Về với tổ tiên", text: "Hương khói của con cháu dẫn tới một lối nhỏ: ông bà tổ tiên đang chờ bạn ở cõi tổ tiên." }
       - { to: hell_1, kind: sentence, when: "soul.karma >= 60", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
@@ -207,7 +207,7 @@ realms:
   - id: homeward_terrace
     cosmology: underworld
     name: Vọng Hương Đài
-    text: Một đài cao nhìn ra dương gian. Từ đây, những mái nhà quen thuộc nhỏ xíu dưới làn khói hương khiến cổ họng bạn bỗng nghẹn lại.
+    text: Một đài cao nhìn thẳng ra dương gian. Từ đây, những mái nhà quen thuộc nhỏ xíu dưới làn khói hương khiến cổ họng bạn bỗng nghẹn đắng lại.
     imprint: homesick
     pursuits:
       - { id: "terrace_gaze", name: "Nhìn về quê nhà", default: true, growth: { memory: 2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
@@ -257,7 +257,7 @@ realms:
   - id: wrongly_dead
     cosmology: underworld
     name: Uổng Tử Thành
-    text: Một tòa thành nhỏ với những con phố lát đá xám, nơi những người chết oan và chết non được trông nom. Ở đây có tiếng trẻ con khóc và tiếng người lớn dỗ dành.
+    text: Một tòa thành nhỏ với những con phố lát đá xám, nơi những người chết oan và chết non được trông nom. Ở đây văng vẳng tiếng trẻ con khóc cùng tiếng người lớn dỗ dành.
     imprint: grievance
     pursuits:
       - { id: "city_wait", name: "Chờ được xét lại", default: true, growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
@@ -265,7 +265,7 @@ realms:
       - { id: "city_petition", name: "Nộp đơn kêu oan", growth: { karma: -1, merit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
     moves:
       - { to: ten_courts, kind: offer, after: 3, label: "Ra trình diện Thập Điện", text: "Quan coi thành đến báo: Thập Điện đã có chỗ xét lại vụ của bạn, nếu bạn muốn ra trình diện." }
-      - { to: heaven, kind: offer, when: "soul.merit >= 55 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Thiên Đình nghe tiếng kêu oan của bạn và cho người xuống mời bạn lên." }
+      - { to: heaven, kind: offer, when: "soul.merit >= 55 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Thiên Đình nghe thấu tiếng kêu oan của bạn và cho sứ giả xuống mời bạn lên." }
     # A Soul from outside Vietnam is first offered a home like the one it lost (`origin`: the Territory its last
     # Life was born in), so the Gate never shows it only Vietnamese villages.
     gate_options:
@@ -322,7 +322,7 @@ realms:
   - id: hungry_ghosts
     cosmology: underworld
     name: Cõi ngạ quỷ
-    text: Một cánh đồng khô cằn dưới bầu trời màu tro. Những linh hồn đói khát bụng to cổ nhỏ lê bước qua các bàn thờ trống, ngửi mùi khói hương từ rất xa.
+    text: Một cánh đồng khô cằn dưới bầu trời màu tro tàn. Những linh hồn đói khát bụng to cổ nhỏ lê bước qua các bàn thờ trống, ngửi mùi khói hương từ rất xa.
     imprint: hungry_gnaw
     pursuits:
       - { id: "ghost_wander", name: "Lang thang tìm cúng phẩm", default: true, growth: { essence: -2, karma: -1 }, meets: [{ role: enemy, chance: 0.08 }] }
@@ -380,14 +380,14 @@ realms:
   - id: asura
     cosmology: underworld
     name: Cõi A-tu-la
-    text: Một đồng bằng đỏ bụi, trống trận không bao giờ ngớt. Những chiến binh bất tử đánh nhau vì một niềm kiêu hãnh mà chính họ cũng quên đã bắt đầu từ đâu.
+    text: Một đồng bằng đỏ bụi, trống trận không bao giờ ngớt. Những chiến binh bất tử giao đấu vì một niềm kiêu hãnh mà chính họ cũng đã quên bắt đầu từ đâu.
     imprint: asura_fury
     pursuits:
       - { id: "asura_fight", name: "Tham gia chiến trận", default: true, growth: { essence: -1, karma: 1 }, meets: [{ role: enemy, chance: 0.15 }, { role: friend, chance: 0.1 }] }
       - { id: "asura_rest", name: "Dưỡng sức sau trận đánh", growth: { essence: 2, karma: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "asura_conquer", name: "Đánh chiếm thêm đất", growth: { essence: -2, karma: 2 }, meets: [{ role: accomplice, chance: 0.12 }] }
     moves:
-      - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường về Thập Điện", text: "Tiếng trống tạm lắng. Một sứ giả Thập Điện đứng bên rìa chiến trường, chờ ai muốn buông giáo theo về." }
+      - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường về Thập Điện", text: "Tiếng trống tạm lắng xuống. Một sứ giả Thập Điện đứng bên rìa chiến trường, chờ ai muốn buông giáo theo về." }
       - { to: heaven, kind: offer, when: "soul.merit >= 65", label: "Nhận lời chiêu hàng", text: "Thiên Đình gửi lời chiêu hàng tới các chiến binh A-tu-la, hứa cho một chỗ đứng nơi điện ngọc." }
     gate_options:
       - *indonesia_underworld_home
@@ -438,7 +438,7 @@ realms:
   - id: animal
     cosmology: underworld
     name: Cõi súc sinh
-    text: Bạn tỉnh dậy trong một thân xác khác, bốn chân, đầy mùi bùn đất và cỏ. Mọi thứ trở nên đơn giản và rất gần với mặt đất.
+    text: Bạn tỉnh dậy trong một thân xác khác, bốn chân, nồng nặc mùi bùn đất và cỏ dại. Mọi thứ trở nên đơn giản và rất gần với mặt đất.
     imprint: animal_instinct
     pursuits:
       - { id: "animal_live", name: "Sống đời loài vật", default: true, growth: { essence: -2, karma: -2, memory: -1 } }
@@ -464,7 +464,7 @@ realms:
   - id: heaven
     cosmology: underworld
     name: Thiên Đình
-    text: Mây ngũ sắc trải dưới chân, cung điện vàng ngọc chạy dài tới tận chân trời. Từ sâu trong điện, Ngọc Hoàng Thượng Đế ngự trên ngai, quần thần xếp hàng hai bên.
+    text: Mây ngũ sắc trải dưới chân, cung điện vàng ngọc chạy dài tới tận chân trời. Từ sâu trong chính điện, Ngọc Hoàng Thượng Đế ngự trên ngai, quần thần xếp hàng hai bên.
     imprint: heavenly_grace
     pursuits:
       - { id: "heaven_serve", name: "Giúp việc cho Thiên Đình", default: true, growth: { merit: 1, essence: 1 }, meets: [{ role: patron, chance: 0.1 }] }
@@ -520,7 +520,7 @@ realms:
   - id: ancestors
     cosmology: underworld
     name: Cõi tổ tiên
-    text: Khoảng sân rộng như sân đình làng, mái ngói rêu phong. Những người đi trước ngồi quanh bàn thờ vô hình; mỗi khi khói hương bốc lên nơi dương gian, cả sân lại sáng ấm hơn.
+    text: Khoảng sân rộng như sân đình làng, mái ngói rêu phong. Những người đi trước ngồi quanh bàn thờ vô hình; mỗi khi khói hương bốc lên nơi dương gian, cả khoảng sân lại sáng ấm hơn.
     imprint: blessing
     pursuits:
       - { id: "ancestors_rest", name: "Nghỉ ngơi bên người thân", default: true, growth: { essence: 2 }, meets: [{ role: friend, chance: 0.15 }] }
@@ -570,8 +570,8 @@ realms:
     name: Tịnh Độ
     imprint: lotus_seed
     sustained: true
-    text: Một hồ sen mênh mông dưới ánh sáng vàng dịu. Không có tiếng trống, không có khói hương, chỉ có tiếng kinh rất khẽ và hương sen lan trong gió.
-    abide_text: Bạn ngồi xuống bên hồ sen, không đứng lên nữa. Hơi thở lặng dần cho tới khi chẳng còn gì để níu giữ. Bạn đã rời khỏi vòng luân hồi.
+    text: Một hồ sen mênh mông dưới ánh sáng vàng dịu. Không có tiếng trống, không có khói hương, chỉ có tiếng kinh rất khẽ và hương sen ngào ngạt lan trong gió.
+    abide_text: Bạn ngồi xuống bên hồ sen, không đứng lên nữa. Hơi thở lặng dần cho tới khi chẳng còn gì để níu giữ. Bạn đã thoát khỏi vòng luân hồi.
     pursuits:
       - { id: "pure_listen", name: "Nghe pháp bên hồ sen", default: true, growth: { merit: 2, karma: -1, essence: 1 } }
       - { id: "pure_serve", name: "Giúp những linh hồn mới tới", growth: { merit: 1, karma: -1 }, meets: [{ role: friend, chance: 0.15 }] }

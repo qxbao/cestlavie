@@ -8,8 +8,8 @@
   sensitive: true
   brief: vietnam_north_central/1945-1975
   scene: [village, altar]
-  title: "Ruộng hương hỏa của họ"
-  text: "Cả họ có một mảnh ruộng hương hỏa, hoa lợi dùng cho giỗ chạp. Đội cải cách đưa mảnh ruộng ấy vào diện chia lại; trưởng họ nhờ bạn lên tiếng."
+  title: "Mảnh đất hương hỏa"
+  text: "Cả họ có một mảnh ruộng hương hỏa, hoa lợi dùng để lo giỗ chạp quanh năm. Đội cải cách đưa mảnh ruộng ấy vào diện chia lại; trưởng họ nhờ bạn đứng ra lên tiếng."
   when: 'year >= 1953 && year <= 1956 && age >= 20 && polity == "drv"'
   weight: 8
   once: true
@@ -18,17 +18,17 @@
       label: "Thay mặt họ xin giữ lại một phần cho việc giỗ"
       outcomes:
         - weight: 4
-          text: "Đội đồng ý để lại một sào nhỏ. Cả họ nhẹ lòng, nhưng có người trong làng cho rằng họ bạn được ưu ái."
+          text: "Đội đồng ý để lại một sào nhỏ. Cả họ nhẹ lòng hẳn, nhưng cũng có người trong làng xì xào rằng họ bạn được ưu ái."
           effects: { relations: 2, heat: 1, devotion: 1 }
         - weight: 6
           bad: true
-          text: "Đội gạt đi và ghi tên bạn là người bênh của cải của họ."
+          text: "Đội gạt phăng đi và ghi tên bạn là người bênh vực của cải của họ."
           effects: { heat: 4, relations: -1, happiness: -2 }
     - id: give
       label: "Đồng ý để chia lại, cả họ tự góp quỹ lo giỗ"
       outcomes:
         - weight: 1
-          text: "Mảnh ruộng được chia cho những nhà nghèo trong làng. Ngày giỗ năm ấy mâm cúng đơn giản hơn mọi năm."
+          text: "Mảnh ruộng được chia cho những nhà nghèo trong làng. Ngày giỗ năm ấy, mâm cúng cũng đơn giản hơn mọi năm."
           effects: { money: -0.1, relations: 2, happiness: -1, devotion: -1 }
     - id: quiet
       label: "Cùng vài người trong họ lặng lẽ giữ phần hoa lợi"
@@ -39,7 +39,7 @@
           deeds: [fraud]
         - weight: 5
           bad: true
-          text: "Có người trong họ lỡ lời. Đội kiểm tra và quy cho bạn tội che giấu."
+          text: "Có người trong họ lỡ lời. Đội lập tức kiểm tra và quy cho bạn tội che giấu."
           effects: { heat: 5, relations: -3, money: -0.2 }
           facts: { set: [class_label] }
           deeds: [fraud]
@@ -50,7 +50,7 @@
   brief: vietnam_north_central/1945-1975
   scene: [village, night]
   title: "Bồ thóc sau vườn"
-  text: "Đội cải cách hỏi bạn một câu: nhà nào trong làng còn chôn giấu thóc và vàng. Bạn biết một gia đình cất bồ thóc sau vườn, chỉ đủ ăn qua năm."
+  text: "Đội cải cách hỏi bạn một câu: nhà nào trong làng còn chôn giấu thóc gạo và vàng bạc. Bạn biết có một gia đình cất bồ thóc sau vườn, chỉ đủ ăn qua năm."
   when: 'year >= 1953 && year <= 1956 && age >= 18 && polity == "drv"'
   weight: 8
   once: true
@@ -59,7 +59,7 @@
       label: "Nói ra chỗ bồ thóc"
       outcomes:
         - weight: 5
-          text: "Đội đào được bồ thóc và nhà ấy bị xếp nặng hơn. Bạn được khen, rồi xóm giềng im lặng mỗi khi gặp bạn."
+          text: "Đội đào được bồ thóc và nhà ấy bị xếp nặng hơn. Bạn được khen, rồi xóm giềng đều im lặng mỗi khi chạm mặt bạn."
           effects: { relations: -5, power: 1, happiness: -3 }
         - weight: 5
           bad: true
@@ -69,7 +69,7 @@
       label: "Nói bạn không biết"
       outcomes:
         - weight: 6
-          text: "Đội nghe và không hỏi thêm. Nhà ấy giữ được bồ thóc và lặng lẽ nhìn bạn."
+          text: "Đội nghe rồi không hỏi thêm. Nhà ấy giữ được bồ thóc và chỉ lặng lẽ nhìn bạn."
           effects: { relations: 3, heat: 1 }
         - weight: 4
           bad: true
@@ -79,12 +79,12 @@
       label: "Báo trước cho nhà ấy"
       outcomes:
         - weight: 5
-          text: "Bồ thóc được chuyển đi trong đêm. Nhà ấy nhớ ơn bạn rất lâu."
+          text: "Bồ thóc được chuyển đi ngay trong đêm. Nhà ấy nhớ ơn bạn rất lâu."
           effects: { relations: 5, heat: 2 }
           deeds: [charity]
         - weight: 5
           bad: true
-          text: "Người gác đêm trông thấy bạn; bạn bị gọi lên giải thích."
+          text: "Người gác đêm trông thấy bạn; bạn bị gọi lên giải thích suốt buổi."
           effects: { heat: 5, relations: 1 }
 
 - id: hist_w2_nc_new_zone
@@ -92,8 +92,8 @@
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, desk]
-  title: "Giấy gọi đi vùng kinh tế mới"
-  text: "Ủy ban xã mời bạn lên và nói nhà bạn nằm trong chỉ tiêu đi vùng kinh tế mới ở Tây Nguyên. Đi thì được cấp đất và lương thực nửa năm. Ở lại thì có thể bị xét lại tem phiếu và việc làm."
+  title: "Miền kinh tế mới"
+  text: "Ủy ban xã mời bạn lên, nói rằng nhà bạn nằm trong chỉ tiêu đi vùng kinh tế mới ở Tây Nguyên. Đi thì được cấp đất và lương thực nửa năm. Ở lại thì có thể bị xét lại tem phiếu và việc làm."
   when: 'year >= 1976 && year <= 1986 && age >= 20 && age <= 50 && polity == "srv"'
   weight: 8
   once: true
@@ -102,19 +102,19 @@
       label: "Cả nhà lên đường"
       outcomes:
         - weight: 5
-          text: "Xe tải chở cả nhà lên cao nguyên, nơi đất đỏ khác hẳn ruộng quê. Mùa đầu cực nhọc, nhưng bạn có mảnh đất của riêng mình."
+          text: "Xe tải chở cả nhà lên cao nguyên, nơi đất đỏ khác hẳn ruộng quê. Mùa đầu cực nhọc, nhưng bạn đã có mảnh đất của riêng mình."
           effects: { health: -2, money: -0.2, relations: -2, happiness: -1 }
           move_to: vietnam_south_central
         - weight: 5
           bad: true
-          text: "Đất xấu, nước xa; lương thực nửa năm đã hết trước khi vụ đầu chín. Cả nhà trụ lại bằng sắn và rau rừng."
+          text: "Đất xấu, nước lại xa; lương thực nửa năm đã hết trước khi vụ đầu kịp chín. Cả nhà phải trụ lại bằng sắn và rau rừng."
           effects: { health: -4, money: -0.4, happiness: -3 }
           move_to: vietnam_south_central
     - id: postpone
       label: "Xin hoãn một vụ"
       outcomes:
         - weight: 5
-          text: "Ủy ban ghi hoãn một vụ. Bạn thở nhẹ, nhưng biết còn phải trả lời sau."
+          text: "Ủy ban ghi hoãn một vụ. Bạn thở nhẹ, nhưng cũng biết mình còn phải trả lời sau."
           effects: { relations: 1 }
         - weight: 5
           bad: true
@@ -132,8 +132,8 @@
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, market_stall]
-  title: "Hạn mức cá giao cho nhà nước"
-  text: "Nhà bạn làm nước mắm và cá khô. Mỗi vụ phải giao một phần cho bên thu mua của nhà nước theo giá cố định, trong khi giá ngoài chợ cao gấp mấy lần."
+  title: "Phần cá nộp công"
+  text: "Nhà bạn làm nước mắm và cá khô. Mỗi vụ đều phải giao một phần cho bên thu mua của nhà nước theo giá cố định, trong khi giá ngoài chợ lại cao gấp mấy lần."
   when: 'year >= 1976 && year <= 1988 && age >= 20 && age <= 65 && polity == "srv"'
   weight: 8
   once: true
@@ -148,12 +148,12 @@
       label: "Giao đủ hạn mức rồi bán phần dư ngoài chợ"
       outcomes:
         - weight: 5
-          text: "Phần dư bán ở chợ huyện được giá tốt."
+          text: "Phần dư bán ở chợ huyện được giá tốt hẳn."
           effects: { money: 0.3, heat: 1 }
           deeds: [trade]
         - weight: 5
           bad: true
-          text: "Bạn bị chặn giữa đường và mất cả phần dư."
+          text: "Bạn bị chặn ngay giữa đường và mất trắng cả phần dư."
           effects: { money: -0.2, heat: 3 }
     - id: barter
       label: "Đổi cá khô lấy gạo với người miền núi"
@@ -172,8 +172,8 @@
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, ledger]
-  title: "Sổ gạo thiếu một tên"
-  text: "Cuốn sổ gạo của nhà bạn chưa ghi tên đứa trẻ mới sinh. Cửa hàng lương thực chỉ phát theo sổ, mà hồ sơ bổ sung mất nhiều tuần."
+  title: "Sổ gạo thiếu tên"
+  text: "Cuốn sổ gạo của nhà bạn vẫn chưa ghi tên đứa trẻ mới sinh. Cửa hàng lương thực chỉ phát theo sổ, mà làm hồ sơ bổ sung lại mất nhiều tuần."
   when: 'year >= 1976 && year <= 1988 && age >= 20 && age <= 50 && polity == "srv" && alive.child >= 1'
   weight: 8
   once: true
@@ -182,7 +182,7 @@
       label: "Làm hồ sơ bổ sung, chia khẩu phần cho đủ trong lúc chờ"
       outcomes:
         - weight: 1
-          text: "Cả nhà ăn bớt một chút. Hồ sơ xong sau hai tháng và sổ có thêm một tên."
+          text: "Cả nhà ăn bớt lại một chút. Hồ sơ xong sau hai tháng và sổ cũng có thêm một tên."
           effects: { health: -1, happiness: -1 }
     - id: market
       label: "Mua gạo ngoài chợ giá cao"
@@ -216,7 +216,7 @@
       label: "Lên đường nhập ngũ"
       outcomes:
         - weight: 6
-          text: "Bạn theo đơn vị đi xa và quen dần với kỷ luật. Khi trở về, người ta nể bạn."
+          text: "Bạn theo đơn vị đi xa và quen dần với kỷ luật sắt. Khi trở về, người ta đều nể bạn."
           effects: { power: 1, renown: 1, health: -2 }
         - weight: 4
           bad: true
@@ -236,15 +236,15 @@
       label: "Rời quê đi nơi khác, tránh giấy gọi"
       outcomes:
         - weight: 1
-          text: "Bạn trốn nơi xa và sống lặng lẽ. Nhà ở quê bị xã hỏi thăm nhiều lần."
+          text: "Bạn trốn ở nơi xa và sống lặng lẽ. Nhà ở quê bị xã hỏi thăm nhiều lần."
           effects: { heat: 6, relations: -3, happiness: -3 }
 
 - id: hist_w2_nc_contract_land
   status: reviewed
   brief: vietnam_north_central/1975-2000
   scene: [village, day]
-  title: "Thêm một thửa khoán"
-  text: "Từ khi hộ được nhận ruộng khoán dài hạn, hợp tác xã còn một thửa chưa ai nhận. Bạn có thể nhận thêm nếu đủ sức làm."
+  title: "Thửa ruộng khoán"
+  text: "Từ khi hộ được nhận ruộng khoán dài hạn, hợp tác xã vẫn còn một thửa chưa ai nhận. Bạn có thể nhận thêm nếu thấy mình đủ sức làm."
   when: 'year >= 1988 && year <= 1992 && age >= 22 && age <= 65 && polity == "srv"'
   weight: 8
   once: true
@@ -280,8 +280,8 @@
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, envelope]
-  title: "Tiền người đi xa gửi về"
-  text: "Người thân đi lao động ở nước ngoài gửi về khoản tiền lớn nhất từ trước đến nay. Cả nhà chưa quen cầm nhiều tiền như vậy."
+  title: "Món tiền từ phương xa"
+  text: "Người thân đi lao động ở nước ngoài gửi về khoản tiền lớn nhất từ trước đến nay. Cả nhà vẫn chưa quen cầm nhiều tiền như vậy."
   when: 'year >= 1988 && year <= 1996 && age >= 22 && age <= 65 && polity == "srv" && alive.sibling + alive.child >= 1'
   weight: 8
   once: true
@@ -316,8 +316,8 @@
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, day]
-  title: "Xưởng may của người đi lao động về"
-  text: "Một người hàng xóm đi lao động ở Đông Âu trở về cùng mấy chiếc máy may mang theo. Họ rủ bạn góp vốn mở xưởng nhỏ trong gian nhà trống."
+  title: "Xưởng may đầu xóm"
+  text: "Một người hàng xóm đi lao động ở Đông Âu trở về cùng mấy chiếc máy may mang theo. Họ rủ bạn góp vốn mở một xưởng nhỏ ngay trong gian nhà trống."
   when: 'year >= 1990 && year <= 1996 && age >= 22 && age <= 55 && polity == "srv"'
   weight: 8
   once: true
@@ -355,7 +355,7 @@
   brief: vietnam_north_central/1975-2000
   scene: [village, night]
   title: "Chìa khóa nhà bên"
-  text: "Cả xóm biết một chuyến ghe đã rời bến trong đêm; nhà bên đóng cửa. Họ gửi lại bạn chìa khóa, dặn bạn trông nom nhà."
+  text: "Cả xóm đều biết một chuyến ghe đã rời bến trong đêm; nhà bên đóng kín cửa. Họ gửi lại bạn chìa khóa, dặn bạn trông nom nhà cửa."
   when: 'year >= 1978 && year <= 1989 && age >= 20 && polity == "srv"'
   weight: 8
   once: true
@@ -375,7 +375,7 @@
       label: "Giao chìa khóa cho xã và nói rõ mình chỉ giữ hộ"
       outcomes:
         - weight: 1
-          text: "Xã nhận chìa khóa và lập biên bản. Bạn không bị hỏi thêm, còn cánh cửa nhà bên cứ thế đóng lại."
+          text: "Xã nhận chìa khóa và lập biên bản. Bạn không bị hỏi thêm, còn cánh cửa nhà bên cứ thế đóng im lìm."
           effects: { heat: -1, relations: -2, happiness: -1 }
     - id: move_in
       label: "Dọn đồ sang ở luôn"

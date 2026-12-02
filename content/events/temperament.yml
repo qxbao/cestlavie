@@ -8,7 +8,7 @@
 
 - id: temper_calm_street_dispute
   status: reviewed
-  title: "Tiếng cãi vã ngoài ngõ"
+  title: "Cái cọc ngoài ngõ"
   text: "Hai nhà hàng xóm đang to tiếng vì một cái cọc cắm lấn ranh. Người đứng xem mỗi lúc một đông."
   when: "age >= 18 && age <= 65"
   scene: [day]
@@ -40,7 +40,7 @@
 
 - id: temper_calm_long_wait
   status: reviewed
-  title: "Cuộc chờ dài"
+  title: "Người đến muộn"
   text: "Người hẹn gặp bàn việc đến trễ cả buổi. Ngồi chờ suông, từng khắc cứ kéo dài lê thê."
   when: "age >= 16 && age <= 70"
   scene: [day]
@@ -69,7 +69,7 @@
 
 - id: temper_calm_deal_falls_through
   status: reviewed
-  title: "Mối làm ăn đổ vỡ"
+  title: "Chuyến đi lạc nhịp"
   text: "Một mối làm ăn bạn đặt nhiều kỳ vọng bỗng đổ bể vào phút chót. Người trung gian chỉ biết xin lỗi, khoản tiền tính sẵn coi như mất hút."
   when: "age >= 20 && age <= 65 && occupation_years >= 1"
   scene: [desk]
@@ -188,11 +188,11 @@
       when: 'temperament == "curious"'
       outcomes:
         - weight: 3
-          text: "Lối rẽ đưa bạn qua mấy xóm nhỏ rồi gặp một phiên chợ lạ. Tuy tới nơi muộn, lòng bạn phơi phới bao điều mới mẻ."
+          text: "Lối rẽ đưa bạn qua mấy xóm nhỏ rồi gặp một phiên chợ lạ. Tuy tới nơi muộn, nhưng lòng bạn phơi phới bao điều mới mẻ."
           effects: { happiness: 2, knowledge: 1 }
         - weight: 1
           bad: true
-          text: "Đường xa hơn lời đồn, bạn lết tới nơi khi trời đã sập tối, cả người rã rời."
+          text: "Đường xa hơn lời đồn, bạn lết tới nơi khi trời đã sập tối, cả người mệt mỏi rã rời."
           effects: { happiness: -1, health: -1 }
 
 # --- Outgoing (Cởi mở) -------------------------------------------------------------------------
@@ -260,7 +260,7 @@
 
 - id: temper_outgoing_host_gathering
   status: reviewed
-  title: "Buổi họp mặt"
+  title: "Bữa cơm cuối mùa"
   text: "Mấy người cùng làm muốn tụ họp ăn bữa cơm cuối mùa, nhưng chưa ai chịu đứng ra thu xếp."
   when: "age >= 18 && age <= 65 && occupation_years >= 1"
   scene: [hearth]
@@ -307,7 +307,7 @@
       outcomes:
         - weight: 1
           bad: true
-          text: "Xong sớm thật, nhưng người giao việc soát lại thấy đầy chỗ ẩu. Bạn đành ngậm ngùi ngồi sửa."
+          text: "Xong sớm thật, nhưng người giao việc soát lại thấy đầy chỗ cẩu thả. Bạn đành ngậm ngùi ngồi sửa lại từ đầu."
           effects: { happiness: -1 }
     - id: hand_over
       label: "Nhờ người khác làm thay một phần"
@@ -353,7 +353,7 @@
 
 - id: temper_steadfast_second_try
   status: reviewed
-  title: "Lần thất bại thứ hai"
+  title: "Vụ mùa thứ ba"
   text: "Mảnh vườn nhỏ bạn thử trồng giống cây mới lại hỏng tiếp vụ thứ hai. Hàng xóm xung quanh bắt đầu xì xào."
   when: "age >= 16 && age <= 70"
   scene: [day]
@@ -379,7 +379,7 @@
           effects: { happiness: 2, money: 0.08, renown: 1 }
         - weight: 1
           bad: true
-          text: "Vụ ba vẫn chẳng khá hơn. Bạn mệt rã rời nhưng không ân hận vì đã làm hết sức."
+          text: "Vụ ba vẫn chẳng khá hơn. Bạn mệt mỏi rã rời nhưng không ân hận vì đã làm hết sức."
           effects: { happiness: -1, health: -1 }
 
 # --- Cautious (Thận trọng) ---------------------------------------------------------------------
@@ -421,7 +421,7 @@
 
 - id: temper_cautious_swollen_ford
   status: reviewed
-  title: "Lối qua ngập nước"
+  title: "Nước dâng ngang lối"
   text: "Mưa đầu nguồn đổ xuống làm nước dâng ngập lối bạn vẫn đi. Bên kia bờ, công việc đang chờ."
   when: "age >= 14 && age <= 70"
   scene: [rain]
@@ -453,7 +453,7 @@
 
 - id: temper_cautious_unread_paper
   status: reviewed
-  title: "Tờ giấy mập mờ"
+  title: "Nét bút mập mờ"
   text: "Một người quen đưa bạn tờ giấy cam kết, nhờ bạn ký đứng tên chung cho chóng việc, bảo chỉ là thủ tục cho có lệ."
   when: "age >= 20 && age <= 70"
   scene: [desk]
@@ -556,7 +556,7 @@
 
 - id: temper_impetuous_today_only
   status: reviewed
-  title: "Cơ hội chỉ có hôm nay"
+  title: "Mối hàng một ngày"
   text: "Một người quen ghé tai rỉ nhỏ về mối làm ăn béo bở, nhưng giục phải quyết ngay trong ngày."
   when: "age >= 20 && age <= 65"
   scene: [day]
@@ -587,7 +587,7 @@
 
 - id: temper_impetuous_harsh_word
   status: reviewed
-  title: "Lời nặng ở chỗ làm"
+  title: "Cơn giận giữa chốn đông"
   text: "Người đứng đầu chỗ làm quở mắng bạn một trận trước mặt bao người, dù lỗi chẳng hoàn toàn do bạn."
   when: "age >= 18 && age <= 60 && occupation_years >= 1"
   scene: [desk]
@@ -624,7 +624,7 @@
 
 - id: temper_impetuous_sudden_trip
   status: reviewed
-  title: "Chuyến đi bất chợt"
+  title: "Cuộc vui giữa đêm"
   text: "Một người bạn ghé ngang, rủ bạn lên đường ngay trong đêm tới vùng xa dự cuộc vui, chẳng kịp sắm sửa gì."
   when: "age >= 16 && age <= 55"
   scene: [night]

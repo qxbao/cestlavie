@@ -2,8 +2,8 @@
 # Everyday decisions for the Đèn sách Pursuit: books, nights of study, doubt. No schooling-system mechanics.
 - id: path_study_borrowed_book
   status: reviewed
-  title: "Cuốn sách mượn"
-  text: "Một người quen cho bạn mượn cuốn sách dày, dặn chỉ giữ được đến hết mùa này."
+  title: "Hẹn trả sách"
+  text: "Một người quen cho bạn mượn cuốn sách dày, dặn kỹ rằng chỉ giữ được đến hết mùa này."
   pursuits: [study]
   when: "age >= 8 && skills.scholarship < 29"
   scene: [desk, day]
@@ -22,7 +22,7 @@
             - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã quen ngồi với sách vở" }
         - weight: 2
           bad: true
-          text: "Bạn đọc dở dang, đến hẹn phải trả sách mà nhiều chỗ chưa kịp hiểu."
+          text: "Bạn đọc dở dang, đến hẹn phải trả lại mà nhiều chỗ vẫn chưa kịp hiểu."
           effects: { knowledge: 1, happiness: -2 }
     - id: step_back
       label: "Chỉ đọc những chương cần"
@@ -33,8 +33,8 @@
 
 - id: path_study_hard_problem
   status: reviewed
-  title: "Bài toán khó"
-  text: "Một bài khó khiến bạn nghĩ mãi không ra, suốt ba hôm nay ăn ngủ không yên với nó."
+  title: "Nút thắt"
+  text: "Một bài khó khiến bạn nghĩ mãi không ra, suốt ba hôm nay ăn ngủ cũng không yên với nó."
   pursuits: [study]
   when: "age >= 8 && skills.scholarship < 29"
   scene: [desk, night]
@@ -54,7 +54,7 @@
             - { when: 'temperament == "curious"', mult: 1.3, why: "bạn vốn ham tìm hiểu, càng khó càng muốn gỡ cho ra" }
         - weight: 2
           bad: true
-          text: "Nghĩ mãi vẫn bế tắc, sáng dậy đầu nặng trĩu, người rã rời vì thiếu ngủ."
+          text: "Nghĩ mãi vẫn bế tắc, sáng dậy đầu nặng trĩu, cả người mệt mỏi rã rời vì thiếu ngủ."
           effects: { health: -2, happiness: -2 }
     - id: step_back
       label: "Hỏi người giỏi hơn"
@@ -65,8 +65,8 @@
 
 - id: path_study_late_lamp
   status: reviewed
-  title: "Đèn khuya"
-  text: "Bài vở chất đống, khuya rồi mà bạn vẫn chưa nỡ gấp sách dù mắt đã díp lại."
+  title: "Dưới ánh đèn khuya"
+  text: "Bài vở chất đống, khuya lắm rồi mà bạn vẫn chưa nỡ gấp sách dù hai mắt đã díp lại."
   pursuits: [study]
   when: "age >= 10 && skills.scholarship < 29"
   scene: [desk, night]
@@ -85,7 +85,7 @@
             - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã quen học khuya" }
         - weight: 2
           bad: true
-          text: "Mắt cay xè, đầu nặng trĩu, bạn đọc đi đọc lại mà chữ nghĩa cứ trôi tuột."
+          text: "Mắt cay xè, đầu nặng trĩu, bạn đọc đi đọc lại mà chữ nghĩa cứ thế trôi tuột."
           effects: { health: -3, happiness: -2 }
           odds:
             - { when: 'temperament == "curious"', mult: 1.25, why: "bạn vốn ham tìm hiểu, mải đọc thêm điều khác nên hụt giờ" }
@@ -98,8 +98,8 @@
 
 - id: path_study_teacher_remark
   status: reviewed
-  title: "Lời người thầy"
-  text: "Người dạy bạn dừng lại bên bàn, nói rằng bạn học nhanh nhưng còn thiếu tính kiên nhẫn."
+  title: "Lời khuyên bên bàn"
+  text: "Người dạy bạn dừng lại bên bàn, nói rằng bạn học thì nhanh nhưng còn thiếu tính kiên nhẫn."
   pursuits: [study]
   when: "age >= 8 && age <= 40"
   scene: [desk, day]
@@ -129,8 +129,8 @@
 
 - id: path_study_better_peer
   status: reviewed
-  title: "Người học giỏi hơn"
-  text: "Một bạn cùng học luôn hiểu bài trước bạn một bước, nhiều người nhìn bạn rồi đem ra so sánh."
+  title: "Cái bóng bên cạnh"
+  text: "Một bạn cùng học luôn hiểu bài trước bạn một bước, nhiều người nhìn bạn rồi lại đem ra so sánh."
   pursuits: [study]
   when: "age >= 10 && age <= 40 && skills.scholarship < 29"
   scene: [desk, day]
@@ -159,8 +159,8 @@
 
 - id: path_study_copy_notes
   status: reviewed
-  title: "Chép bài của bạn"
-  text: "Bài sắp tới hạn mà bạn chưa kịp làm xong. Một người bạn đẩy vở sang cho bạn chép tạm."
+  title: "Trang vở đẩy sang"
+  text: "Bài sắp tới hạn mà bạn vẫn chưa kịp làm xong. Một người bạn đẩy cuốn vở sang cho bạn chép tạm."
   pursuits: [study]
   when: "age >= 10 && age <= 40"
   scene: [desk, day]
@@ -190,8 +190,8 @@
 
 - id: path_study_public_talk
   status: reviewed
-  title: "Buổi nói chuyện"
-  text: "Có người đến nói chuyện cho cả vùng nghe về những điều bạn đang học. Chỗ ngồi chen chúc."
+  title: "Buổi diễn thuyết"
+  text: "Có người đến nói chuyện cho cả vùng nghe về những điều bạn đang theo học. Chỗ ngồi đông nghẹt, chen chúc."
   pursuits: [study]
   when: "age >= 12 && age <= 45 && skills.scholarship < 29"
   scene: [day, clear]
@@ -221,8 +221,8 @@
 
 - id: path_study_thinking_quit
   status: reviewed
-  title: "Muốn bỏ dở"
-  text: "Học mãi mà chẳng thấy khá lên bao nhiêu, bạn bắt đầu phân vân không biết có nên theo tiếp."
+  title: "Ngã rẽ giữa đường"
+  text: "Học mãi mà chẳng thấy khá lên được bao nhiêu, bạn bắt đầu phân vân không biết mình có nên theo tiếp."
   pursuits: [study]
   when: "age >= 12 && age <= 45"
   scene: [desk, rain]
@@ -241,7 +241,7 @@
             - { when: 'temperament == "steadfast"', mult: 1.3, why: "bạn vốn kiên định, chịu cố thêm một mùa nữa" }
         - weight: 2
           bad: true
-          text: "Càng cố càng thấy bí bách, hết mùa bạn chỉ thấy mệt mỏi rã rời."
+          text: "Càng cố càng thấy bí bách, hết mùa bạn chỉ thấy người mình mệt mỏi rã rời."
           effects: { knowledge: 1, happiness: -3 }
     - id: step_back
       label: "Nghỉ ít ngày cho tỉnh đầu"

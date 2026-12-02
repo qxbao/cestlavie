@@ -8,8 +8,8 @@
 - id: military_enlist_early
   status: reviewed
   scene: [rifle]
-  title: Nhập ngũ
-  text: Lệnh trưng binh gọi tên bạn, bạn bước chân vào hàng ngũ.
+  title: Lệnh trưng binh
+  text: Lệnh trưng binh gọi tên bạn, bạn đành gác lại việc nhà để bước chân vào hàng ngũ.
   when: year < 1920 && age >= 16 && age <= 40
   pursuits: [military]
   weight: 6
@@ -19,7 +19,7 @@
       label: Hết lòng tòng quân
       outcomes:
         - weight: 3
-          text: Nhờ kỷ luật và sức vóc, bạn sớm lọt vào mắt xanh cấp trên.
+          text: Nhờ kỷ luật và sức vóc hơn người, bạn sớm lọt vào mắt xanh cấp trên.
           effects: { power: 3, renown: 2, health: 1 }
           skills: { combat: 3 }
           deeds: [service]
@@ -34,7 +34,7 @@
       label: Tìm cách trốn hoặc thế chân
       outcomes:
         - weight: 2
-          text: Bạn thoát cảnh đi lính, bù lại phải chi một khoản kha khá.
+          text: Bạn thoát cảnh đi lính, nhưng bù lại phải chi ra một khoản kha khá.
           effects: { money: -0.4, renown: -1 }
           deeds: [bribery]
         - weight: 1
@@ -67,8 +67,8 @@
 
 - id: military_war
   status: reviewed
-  title: Ra trận
-  text: Khói lửa lan tới tận quê hương, đơn vị bạn nhận lệnh hành quân ra mặt trận.
+  title: Khói lửa biên thùy
+  text: Khói lửa đã lan tới tận quê hương, đơn vị bạn nhận lệnh hành quân gấp ra mặt trận.
   when: age >= 17 && age <= 55 && ((year >= 1914 && year <= 1918) || (year >= 1939 && year <= 1945) || (territory == "china" && year >= 1927 && year <= 1949) || (territory == "russia" && year >= 1918 && year <= 1921) || (territory startsWith "vietnam" && year >= 1946 && year <= 1975) || (territory == "india" && (year == 1857 || (year >= 1947 && year <= 1948) || year == 1962 || year == 1971)) || (territory == "usa" && (year >= 1861 && year <= 1865 || year >= 1950 && year <= 1953 || year >= 1965 && year <= 1973)) || (territory == "uk" && year >= 1853 && year <= 1856))
   pursuits: [military]
   scene: [fire, rifle]
@@ -78,7 +78,7 @@
       label: Xung phong lên tuyến đầu
       outcomes:
         - weight: 2
-          text: Bạn lập chiến công lớn, được cấp trên tuyên dương trước toàn đơn vị.
+          text: Bạn lập được chiến công lớn, được cấp trên tuyên dương trước toàn đơn vị.
           effects: { power: 7, renown: 8, health: -3 }
           skills: { combat: 3 }
           deeds: [violence, service]
@@ -103,7 +103,7 @@
           deeds: [service]
         - weight: 1
           bad: true
-          text: Đoàn tiếp tế bất ngờ lọt vào ổ phục kích.
+          text: Đoàn tiếp tế bất ngờ lọt vào ổ phục kích giữa đường.
           effects: { health: -7, money: -0.2 }
     - id: desert
       label: Đào ngũ
@@ -130,18 +130,18 @@
       label: Dốc sức luyện tập
       outcomes:
         - weight: 3
-          text: Bạn nổi bật hẳn lên qua từng đợt thao diễn.
+          text: Bạn nổi bật hẳn lên qua từng đợt thao diễn khắc nghiệt.
           effects: { power: 2, renown: 1 }
           skills: { combat: 2 }
         - weight: 1
           bad: true
-          text: Tập luyện quá sức khiến bạn dính chấn thương.
+          text: Tập luyện quá sức khiến bạn dính chấn thương nặng.
           effects: { health: -3 }
     - id: study
       label: Học thêm chữ nghĩa, kỹ thuật
       outcomes:
         - weight: 2
-          text: Cấp trên cử bạn đi học nâng cao thêm.
+          text: Cấp trên cử bạn đi học nâng cao thêm chuyên môn.
           effects: { knowledge: 3, power: 2 }
           skills: { scholarship: 1, craft: 1 }
           deeds: [study]
@@ -162,8 +162,8 @@
 - id: military_order
   status: reviewed
   scene: [rifle]
-  title: Mệnh lệnh khó nuốt
-  text: Cấp trên ra lệnh làm một việc sai trái với dân thường.
+  title: Mệnh lệnh trái lòng
+  text: Cấp trên ra lệnh cho bạn làm một việc sai trái với dân thường.
   when: age >= 20 && age <= 55 && power >= 6
   pursuits: [military]
   weight: 4
@@ -172,7 +172,7 @@
       label: Chấp hành mệnh lệnh
       outcomes:
         - weight: 3
-          text: Bạn làm theo lệnh, đổi lại là những đêm trằn trọc không yên.
+          text: Bạn làm theo lệnh, nhưng đổi lại là những đêm trằn trọc không yên.
           effects: { power: 2, happiness: -4 }
           deeds: [violence]
     - id: refuse
@@ -186,13 +186,13 @@
             - { when: "power >= 30", mult: 1.5, why: vai vế bạn đủ lớn để tránh bị phạt }
         - weight: 2
           bad: true
-          text: Cấp trên phạt kỷ luật nặng.
+          text: Cấp trên giáng xuống một án kỷ luật nặng.
           effects: { power: -5, renown: -2, happiness: -2 }
 
 - id: military_veteran
   status: reviewed
-  title: Ngày giải ngũ
-  text: Sau nhiều năm quân ngũ, bạn trở về khi quê nhà đã đổi khác nhiều.
+  title: Đường về cố hương
+  text: Sau nhiều năm quân ngũ, bạn trở về khi quê nhà đã đổi khác ít nhiều.
   when: 'age >= 38 && !in_service && occupation != "military_officer" && office.track != "army"'
   pursuits: [military]
   weight: 6
@@ -202,12 +202,12 @@
       label: Ổn định cuộc sống bên gia đình
       outcomes:
         - weight: 1
-          text: Bạn sống êm đềm bên gia đình cùng khoản phụ cấp và ký ức năm xưa.
+          text: Bạn sống êm đềm bên gia đình cùng khoản phụ cấp và những ký ức năm xưa.
           effects: { happiness: 4, relations: 3, money: 0.2 }
     - id: mentor
       label: Dìu dắt, truyền nghề cho lớp trẻ
       outcomes:
         - weight: 1
-          text: Nhiều thanh niên nhớ ơn dìu dắt.
+          text: Nhiều thanh niên trong vùng vẫn luôn nhớ ơn dìu dắt của bạn.
           effects: { renown: 4, relations: 3, happiness: 2 }
           deeds: [service]

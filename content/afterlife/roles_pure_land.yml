@@ -60,28 +60,28 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day, altar]
-            title: Linh hồn còn khóc
-            text: Một linh hồn mới tới ngồi bệt bên bờ hồ, khóc mãi không thôi. Người ấy bảo còn đứa con nhỏ ở dương gian chưa ai trông.
+            title: Giọt lệ bên hồ
+            text: Một linh hồn mới tới ngồi bệt bên bờ hồ, khóc mãi không thôi. Người ấy bảo mình còn đứa con nhỏ ở dương gian chưa có ai trông nom.
             choices:
-              - { id: "sit", label: "Ngồi xuống bên cạnh, nghe người ấy kể", text: "Bạn ngồi nghe đến khi người ấy nín khóc. Không lời khuyên nào, chỉ có một người chịu nghe.", effects: { merit: 2 }, next: "look_down" }
-              - { id: "chant", label: "Tụng một thời kinh cho người ấy", text: "Tiếng kinh của bạn hòa vào tiếng gió. Người ấy dần lặng đi, mắt nhìn ra mặt hồ.", effects: { merit: 1, essence: 1 }, next: "look_down" }
+              - { id: "sit", label: "Ngồi xuống bên cạnh, lắng nghe", text: "Bạn ngồi nghe cho đến khi người ấy nín khóc. Không một lời khuyên nhủ nào, chỉ có một người chịu ngồi lại lắng nghe.", effects: { merit: 2 }, next: "look_down" }
+              - { id: "chant", label: "Tụng một thời kinh", text: "Tiếng kinh của bạn hòa vào làn gió nhẹ. Người ấy dần lặng đi, ánh mắt hướng ra mặt hồ.", effects: { merit: 1, essence: 1 }, next: "look_down" }
           - id: look_down
             status: reviewed
             sensitive: true
             scene: [day, village]
-            title: Nhìn xuống dương gian
-            text: Bạn nhờ ánh sáng hồ sen soi xuống dương gian, tìm xem đứa trẻ người ấy nhắc tới.
+            title: Soi xuống trần gian
+            text: Bạn mượn ánh sáng hồ sen soi xuống dương gian, tìm xem đứa trẻ mà người ấy nhắc tới.
             crossing: pure_land_child
             next: tell_back
           - id: tell_back
             status: reviewed
             sensitive: true
             scene: [day, altar]
-            title: Mang tin về
-            text: Bạn trở lại bờ hồ. Người mới tới vẫn ngồi chờ, mắt không rời bạn.
+            title: Lời hồi âm
+            text: Bạn trở lại bờ hồ. Người mới tới vẫn ngồi chờ, ánh mắt không rời khỏi bạn.
             choices:
               - { id: "truth", label: "Kể đúng những gì đã thấy", text: "Người ấy nghe xong, lặng đi một lúc rồi cúi đầu cảm tạ. Lần đầu tiên từ khi tới đây, người ấy chịu đứng dậy.", effects: { merit: 3 } }
-              - { id: "comfort", label: "Chỉ kể những điều làm người ấy yên lòng", text: "Người ấy mỉm cười, nhưng bạn biết mình đã giữ lại một nửa sự thật.", effects: { merit: 1, essence: 1 } }
+              - { id: "comfort", label: "Chỉ kể những điều làm người ấy yên lòng", text: "Người ấy khẽ mỉm cười, nhưng bạn biết mình đã giữ lại một nửa sự thật.", effects: { merit: 1, essence: 1 } }
       - id: lost_souls_path
         name: Đường cho người lạc
         ranks: [guide]
@@ -90,20 +90,20 @@ roles:
             status: reviewed
             sensitive: true
             scene: [night]
-            title: Lối mù sương
-            text: Ở rìa Tịnh Độ, mấy linh hồn lạc đường đứng loay hoay trong sương, không biết phía nào là hồ sen.
+            title: Lối mờ sương
+            text: Ở rìa Tịnh Độ, mấy linh hồn lạc đường đứng loay hoay giữa màn sương, không biết phía nào mới là hồ sen.
             choices:
-              - { id: "lead", label: "Cầm đèn dẫn họ vào", text: "Bạn đi trước, ngọn đèn nhỏ rọi từng bước. Đến bờ hồ, họ quay lại tìm bạn thì bạn đã đi đón người khác.", effects: { merit: 3, essence: -1 }, next: "bridge" }
-              - { id: "show", label: "Chỉ đường rồi để họ tự đi", text: "Bạn chỉ về phía ánh sáng vàng. Họ tự bước, chậm mà chắc.", effects: { merit: 1, essence: 1 }, next: "bridge" }
+              - { id: "lead", label: "Cầm đèn dẫn họ vào", text: "Bạn đi trước, ngọn đèn nhỏ rọi sáng từng bước. Đến bờ hồ, họ quay lại tìm thì bạn đã đi đón người khác.", effects: { merit: 3, essence: -1 }, next: "bridge" }
+              - { id: "show", label: "Chỉ đường rồi để họ tự đi", text: "Bạn chỉ tay về phía ánh sáng vàng. Họ tự bước đi, chậm rãi mà vững chắc.", effects: { merit: 1, essence: 1 }, next: "bridge" }
           - id: bridge
             status: reviewed
             sensitive: true
             scene: [night, altar]
-            title: Người không chịu qua cầu
-            text: Một linh hồn dừng lại ở đầu cầu, bảo thân mang đầy tội lỗi, không xứng bước vào chốn này.
+            title: Đầu cầu
+            text: Một linh hồn dừng chân ở đầu cầu, bảo thân mang đầy tội lỗi, không xứng bước vào chốn thanh tịnh này.
             choices:
-              - { id: "invite", label: "Nắm tay đưa người ấy qua cầu", text: "Bàn tay người ấy run lên rồi siết chặt tay bạn. Hai người cùng bước qua, chậm rãi từng bước.", effects: { merit: 3 } }
-              - { id: "wait", label: "Ngồi đợi người ấy tự bước đi", text: "Bạn ngồi bên người ấy ba ngày. Đến ngày thứ tư, người ấy tự đứng dậy bước qua cầu.", effects: { merit: 2, essence: 1 } }
+              - { id: "invite", label: "Nắm tay đưa người ấy qua cầu", text: "Bàn tay người ấy run lên rồi siết chặt lấy tay bạn. Hai người cùng bước qua, chậm rãi từng bước một.", effects: { merit: 3 } }
+              - { id: "wait", label: "Ngồi đợi người ấy tự bước đi", text: "Bạn ngồi bên người ấy suốt ba ngày. Đến ngày thứ tư, người ấy tự đứng dậy bước qua cầu.", effects: { merit: 2, essence: 1 } }
       - id: hungry_cry
         name: Tiếng than từ cõi đói
         ranks: [first_vow]
@@ -112,20 +112,20 @@ roles:
             status: reviewed
             sensitive: true
             scene: [night]
-            title: Tiếng than vọng lên
-            text: Từ rất xa bên dưới, bạn nghe tiếng than của những cô hồn đói khát. Lời nguyện của bạn không cho phép bạn làm ngơ.
+            title: Tiếng than nơi cõi dưới
+            text: Từ rất xa bên dưới, bạn nghe thấy tiếng than của những cô hồn đói khát. Lời nguyện của bạn không cho phép bạn làm ngơ.
             choices:
-              - { id: "descend", label: "Xuống cõi ngạ quỷ một chuyến", text: "Bạn rời hồ sen, đi xuống nơi tối tăm. Mùi khói và cát nóng xộc lên, nhưng bạn vẫn bước tiếp.", effects: { essence: -2, merit: 1 }, next: "feed" }
-              - { id: "pray", label: "Hồi hướng công đức từ xa", text: "Bạn chắp tay hồi hướng phần công đức. Tiếng than dưới kia dịu đi một chút.", effects: { merit: 2 }, next: "feed" }
+              - { id: "descend", label: "Xuống cõi ngạ quỷ một chuyến", text: "Bạn rời hồ sen, đi xuống nơi tối tăm. Mùi khói và cát nóng xộc lên nồng nặc, nhưng bạn vẫn bước tiếp.", effects: { essence: -2, merit: 1 }, next: "feed" }
+              - { id: "pray", label: "Hồi hướng công đức từ xa", text: "Bạn chắp tay hồi hướng phần công đức. Tiếng than dưới kia cũng dịu đi một chút.", effects: { merit: 2 }, next: "feed" }
           - id: feed
             status: reviewed
             sensitive: true
             scene: [night, altar]
-            title: Bát cháo cho cô hồn
-            text: Một cô hồn gầy rộc ngửa tay xin, cổ họng nhỏ như sợi chỉ, chẳng nuốt nổi thứ gì.
+            title: Bát cháo cô hồn
+            text: Một cô hồn gầy rộc ngửa tay xin ăn, cổ họng nhỏ như sợi chỉ, chẳng thể nuốt nổi thứ gì.
             choices:
-              - { id: "mantra", label: "Đọc chú cho người ấy nuốt được", text: "Lời chú vừa dứt, người ấy nuốt được ngụm cháo đầu tiên sau bao năm. Nước mắt chảy dài trên gương mặt khô quắt.", effects: { merit: 4, essence: -1 } }
-              - { id: "stay", label: "Ngồi lại với người ấy một đêm", text: "Bạn chẳng làm được gì hơn ngoài ngồi lại. Nhưng đêm ấy, người ấy không còn một mình.", effects: { merit: 2, essence: 1 } }
+              - { id: "mantra", label: "Đọc chú cho người ấy nuốt được", text: "Lời chú vừa dứt, người ấy nuốt được ngụm cháo đầu tiên sau bao năm đằng đẵng. Nước mắt chảy dài trên gương mặt khô quắt.", effects: { merit: 4, essence: -1 } }
+              - { id: "stay", label: "Ngồi lại với người ấy một đêm", text: "Bạn chẳng làm được gì hơn ngoài việc ngồi lại. Nhưng đêm ấy, người ấy không còn cô độc một mình.", effects: { merit: 2, essence: 1 } }
       - id: dark_lamp
         name: Ngọn đèn nơi u tối
         ranks: [dharma_guard]
@@ -134,40 +134,40 @@ roles:
             status: reviewed
             sensitive: true
             scene: [fire, night]
-            title: Trước cửa địa ngục
-            text: Bạn đứng trước cửa một tầng địa ngục. Quỷ sai nhìn bạn ngờ vực, không hiểu vì sao một Bồ Tát lại muốn bước vào chốn này.
+            title: Cửa ngục
+            text: Bạn đứng trước cửa một tầng địa ngục. Quỷ sai nhìn bạn đầy ngờ vực, không hiểu vì sao một Bồ Tát lại muốn bước vào chốn này.
             choices:
-              - { id: "enter", label: "Xin vào thắp một ngọn đèn", text: "Quỷ sai ngần ngừ rồi mở cửa. Ngọn đèn của bạn soi lên những gương mặt đã quên mất ánh sáng là gì.", effects: { merit: 3, essence: -2 }, next: "return_world" }
-              - { id: "petition", label: "Tâu lên Diêm Vương xin giảm án cho người hối cải", text: "Diêm Vương nghe bạn nói hết, rồi gật đầu cho xét lại vài bản án.", effects: { merit: 2 }, next: "return_world" }
+              - { id: "enter", label: "Xin vào thắp một ngọn đèn", text: "Quỷ sai ngần ngừ rồi cũng mở cửa. Ngọn đèn của bạn soi lên những gương mặt đã quên mất ánh sáng là gì.", effects: { merit: 3, essence: -2 }, next: "return_world" }
+              - { id: "petition", label: "Tâu lên Diêm Vương xin giảm án", text: "Diêm Vương nghe bạn nói hết, rồi gật đầu cho xét lại vài bản án.", effects: { merit: 2 }, next: "return_world" }
           - id: return_world
             status: reviewed
             sensitive: true
             scene: [night, altar]
-            title: Về lại dương gian
-            text: Trên đường trở về, lời nguyện dẫn bạn đi ngang qua dương gian.
+            title: Đường về trần thế
+            text: Trên đường trở về, lời nguyện dẫn lối bạn đi ngang qua dương gian.
             crossing: pure_land_vigil
     crossings:
       - id: pure_land_child
         status: reviewed
         sensitive: true
         scene: [day, village]
-        title: Đứa trẻ dưới dương gian
-        text: "Bạn nhìn xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Một đứa trẻ ngồi một mình ở bậc cửa, ôm chiếc áo cũ của mẹ, chờ một người không còn về."
+        title: Bậc cửa vắng
+        text: "Bạn nhìn xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Một đứa trẻ ngồi lẻ loi ở bậc cửa, ôm chiếc áo cũ của mẹ, chờ một người không bao giờ trở về."
         figure_roles: [child, sibling, friend]
         figure_text: "Bạn nhìn xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. {name}, {age} tuổi, đang ngồi bên một đứa trẻ mồ côi, dỗ dành nó ăn hết bát cơm."
         refused_text: Ánh sáng hồ sen không còn soi tới dương gian nữa.
         choices:
-          - { id: "warm", label: "Gửi một hơi ấm xuống bên đứa trẻ", text: "Đứa trẻ bỗng thôi run, ngả đầu vào cánh cửa mà ngủ thiếp đi.", effects: { merit: 2 } }
-          - { id: "neighbor", label: "Nhắc một người hàng xóm ghé qua", text: "Ít phút sau, bà hàng xóm gõ cửa, tay bưng nồi cháo nóng.", effects: { merit: 3, essence: -1 } }
+          - { id: "warm", label: "Gửi một hơi ấm xuống bên đứa trẻ", text: "Đứa trẻ bỗng thôi run rẩy, ngả đầu vào cánh cửa mà ngủ thiếp đi.", effects: { merit: 2 } }
+          - { id: "neighbor", label: "Nhắc một người hàng xóm ghé qua", text: "Ít phút sau, bà hàng xóm gõ cửa, tay bưng nồi cháo nóng hổi.", effects: { merit: 3, essence: -1 } }
       - id: pure_land_vigil
         status: reviewed
         sensitive: true
         scene: [night, altar]
-        title: Đêm canh bên giường bệnh
-        text: "Bạn đi ngang qua dương gian năm {year}, tại {territory}, dưới thời {polity}. Trong một bệnh viện nhỏ, một người sắp mất nằm một mình, môi mấp máy lời niệm Phật."
+        title: Đêm canh giường bệnh
+        text: "Bạn đi ngang qua dương gian năm {year}, tại {territory}, dưới thời {polity}. Trong một bệnh viện nhỏ, một người sắp mất nằm trơ trọi một mình, môi mấp máy lời niệm Phật."
         figure_roles: [child, spouse, sibling, friend]
-        figure_text: "Bạn đi ngang qua dương gian năm {year}, tại {territory}, dưới thời {polity}. {name}, {age} tuổi, nằm trên giường bệnh, môi mấp máy lời niệm Phật mà không ai ngồi bên."
+        figure_text: "Bạn đi ngang qua dương gian năm {year}, tại {territory}, dưới thời {polity}. {name}, {age} tuổi, nằm trên giường bệnh, môi mấp máy lời niệm Phật mà chẳng có ai ngồi bên."
         refused_text: Dương gian đã khép lại, lời nguyện của bạn không còn đường xuống.
         choices:
-          - { id: "stay", label: "Ngồi lại đến khi người ấy ra đi", text: "Bạn ngồi bên giường suốt đêm. Gần sáng, người ấy thở hơi cuối, gương mặt bình yên như đang ngủ.", effects: { merit: 3, essence: -1 } }
-          - { id: "lead", label: "Đón người ấy về hồ sen", text: "Khi hơi thở cuối cùng dứt, bạn nắm tay người ấy dẫn đi. Phía trước, ánh sáng vàng đã mở ra.", effects: { merit: 2, memory: 1 } }
+          - { id: "stay", label: "Ngồi lại đến lúc người ấy ra đi", text: "Bạn ngồi bên giường suốt đêm. Gần sáng, người ấy trút hơi thở cuối, gương mặt bình yên như đang ngủ.", effects: { merit: 3, essence: -1 } }
+          - { id: "lead", label: "Đón người ấy về hồ sen", text: "Khi hơi thở cuối cùng vừa dứt, bạn nắm tay người ấy dẫn đi. Phía trước, ánh sáng vàng đã mở ra.", effects: { merit: 2, memory: 1 } }

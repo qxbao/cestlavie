@@ -2,8 +2,8 @@
 # Imprints of the first Cosmologies beyond the Underworld (phase 4b-2). Source note: docs/game-design.md (Afterlife).
 imprints:
   - id: lethe_memory
-    name: Ký ức chưa trôi
-    text: Bạn đã không uống nước sông Lãng Quên. Những gương mặt cũ vẫn theo bạn qua kiếp mới, vừa là chỗ nương tựa vừa là nỗi day dứt.
+    name: Ký ức 2
+    text: Bạn đã chọn không uống nước sông Lãng Quên. Những gương mặt cũ bám theo bạn qua kiếp mới, vừa làm nơi nương tựa vừa là nỗi day dứt chẳng nguôi.
     kind: mixed
     rarity: common
     hint: Không uống nước sông Lãng Quên trước cửa tái sinh.
@@ -11,8 +11,8 @@ imprints:
     lives: 1
     start: { knowledge: 6, happiness: -6 }
   - id: penance_mark
-    name: Dấu sám hối
-    text: Những năm tháng chuộc lỗi vẫn in hằn trong tâm trí. Bạn hay ngẫm lại việc mình làm và biết ơn từng điều tử tế nhỏ.
+    name: Sám hối
+    text: Những năm tháng chuộc lại lỗi lầm vẫn in hằn trong tâm trí. Bạn hay ngẫm lại việc mình làm và biết ơn từng điều tử tế nhỏ.
     kind: mixed
     rarity: rare
     hint: Đầu thai từ Luyện Ngục, Naraka hoặc Gehinnom.
@@ -29,42 +29,42 @@ imprints:
     quests:
       - id: iq_penance_road
         name: Con đường chuộc lỗi
-        hint: Mang Dấu sám hối vào chốn thanh luyện, rồi gặp một linh hồn không đi nổi nữa.
+        hint: Mang Sám hối vào chốn thanh luyện, rồi gặp một linh hồn không còn lê nổi bước chân mình.
         when: "realm in ['purgatory', 'naraka', 'gehinnom']"
         steps:
           - id: burden_asked
             status: reviewed
             scene: [night, fire]
             title: Gánh nặng của người lạ
-            text: Giữa biển lửa thanh tẩy, một linh hồn gầy guộc khuỵu xuống bên cạnh. Họ van bạn gánh đỡ một phần tội lỗi, vì sức đã kiệt chẳng bước nổi nữa.
+            text: Giữa biển lửa thanh tẩy, một linh hồn gầy guộc khuỵu xuống bên cạnh. Họ van nài bạn gánh giúp một phần tội lỗi, vì sức kiệt đã chẳng bước nổi nữa.
             choices:
               - { id: "take", label: "Gánh đỡ một nửa", text: "Bạn ghé vai đỡ lấy. Xương cốt trĩu xuống nặng nề, nhưng người kia đã gượng đứng dậy được.", effects: { grace: 1, punya: 1, mitzvah: 1, memory: 1 }, next: "long_walk" }
-              - { id: "refuse", label: "Từ chối, phần mình đã đủ nặng", text: "Bạn quay đi. Sau lưng, tiếng thở dốc ấy nhỏ dần giữa tiếng lửa reo.", effects: { sin: 1, papa: 1, stain: 1 } }
+              - { id: "refuse", label: "Từ chối, phần mình đã đủ nặng", text: "Bạn quay đi. Sau lưng, tiếng thở dốc ấy nhỏ dần theo từng đốm lửa reo.", effects: { sin: 1, papa: 1, stain: 1 } }
           - id: long_walk
             status: reviewed
             scene: [night, fire]
             title: Chặng đường dài
-            text: Gánh trên vai nặng dần theo từng bước. Tới một khúc ngoặt, bạn chợt thấy lối tắt dẫn ra khỏi chốn thanh tẩy, chẳng có ai canh gác.
+            text: Gánh trên vai nặng dần theo từng bước. Tới một khúc ngoặt, bạn chợt thấy lối tắt dẫn ra khỏi chốn thanh tẩy, không một bóng người canh gác.
             choices:
-              - { id: "onward", label: "Đi tiếp, không rẽ lối tắt", text: "Bạn nghiến răng bước tới, mồ hôi rơi xuống hóa thành tro. Cuối đường, một vệt sáng nhạt đã hé mở.", effects: { grace: 2, punya: 2, mitzvah: 2, memory: 1 }, next: "threshold" }
+              - { id: "onward", label: "Đi tiếp, không rẽ lối tắt", text: "Bạn nghiến răng bước tới, mồ hôi rơi xuống hóa thành sương. Cuối đường, một vệt sáng nhạt đã hé mở.", effects: { grace: 2, punya: 2, mitzvah: 2, memory: 1 }, next: "threshold" }
               - { id: "shortcut", label: "Bỏ gánh, rẽ lối tắt", text: "Bạn trút gánh xuống vệ đường rồi rẽ bước. Lối tắt ấy dẫn về đâu, bạn không ngoái lại nghĩ nữa.", effects: { sin: 2, papa: 2, stain: 2 } }
           - id: threshold
             status: reviewed
             scene: [day, altar]
             title: Ngưỡng cửa sáng
-            text: Người bạn gánh đỡ cùng đã tới đích. Họ quay lại, bàn tay run run đặt lên trán bạn, chẳng thốt một lời.
+            text: Người bạn giúp đỡ đã tới đích. Họ quay lại, bàn tay run run đặt lên trán bạn, không thốt lấy một lời.
             choices:
               - { id: "bless", label: "Nhận lời chúc phúc", text: "Hơi ấm lan tỏa khắp châu thân. Bạn biết lời chúc phúc này sẽ theo mình sang tận kiếp sau.", effects: { grace: 3, punya: 3, mitzvah: 3, memory: 2 }, imprint: blessing }
-              - { id: "quiet", label: "Lặng lẽ rời đi, không nhận", text: "Bạn gật đầu rồi quay về chỗ cũ. Việc đã làm xong, thế là đủ.", effects: { grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
+              - { id: "quiet", label: "Lặng lẽ rời đi, không nhận", text: "Bạn gật đầu rồi quay về chốn cũ. Việc đã làm xong, thế là đủ.", effects: { grace: 1, punya: 1, mitzvah: 1, memory: 1 } }
     lives: 2
     start: { knowledge: 8, happiness: -6 }
     skills: { spirituality: 10 }
   - id: infernal_pride
-    name: Kiêu hãnh nơi ngục sâu
-    text: Bạn từng cai trị giữa lửa và bóng tối. Thói quen ra lệnh cùng sự đa nghi chẳng chịu buông tha bạn.
+    name: Lòng kiêu hãnh của quỷ
+    text: Bạn từng cai trị lửa và bóng tối. Thói quen ra lệnh cùng sự đa nghi chẳng chịu buông tha bạn.
     kind: mixed
     rarity: legendary
-    hint: Bị lật đổ khỏi ngai nơi đáy địa ngục.
+    hint: Bị lật đổ nơi đáy địa ngục.
     card_weights: { "pursuit:corrupt": 60, "pursuit:con": 50 }
     skill_growth: { deception: 100 }
     heat: 30
@@ -73,8 +73,8 @@ imprints:
     skills: { deception: 15 }
     income: 30
   - id: valor_mark
-    name: Dấu dũng khí
-    text: Tiếng cười vang trong đại sảnh và tiếng giáo khua vẫn vọng theo bạn. Bạn điềm tĩnh trước hiểm nguy, nhưng lại bồn chồn khi yên bình.
+    name: Dũng khí
+    text: Tiếng cười vang trong đại sảnh và tiếng giáo khua vẫn vọng bên tai bạn. Bạn điềm tĩnh trước hiểm nguy, nhưng lại bồn chồn trước yên bình.
     kind: mixed
     rarity: rare
     hint: Đầu thai từ Valhalla, hoặc chọn nhà thủy thủ ở Cửa luân hồi.
@@ -82,7 +82,7 @@ imprints:
     gate_options:
       - id: valor_garrison
         label: Một gia đình nhà binh ở một thị trấn đồn trú
-        cost_text: Cái giá là những lần dọn nhà theo cha mẹ và kỷ luật từ tấm bé.
+        cost_text: Cái giá là những lần dọn nhà theo cha mẹ và kỷ luật sắt từ thuở tấm bé.
         years: [1950, 2000]
         territories: [usa, uk, russia, france]
         gifts: [combat]
@@ -92,8 +92,8 @@ imprints:
     start: { health: 10, happiness: -5 }
     skills: { combat: 10 }
   - id: innocent_light
-    name: Ánh sáng thơ ngây
-    text: Thứ ánh sáng dịu từ cõi trẻ thơ vẫn còn vương lại trên bạn. Người lạ dễ đem lòng quý mến, còn bạn cũng dễ tin người.
+    name: Hồn trinh bạch
+    text: Thứ ánh sáng êm dịu từ cõi trẻ thơ vẫn còn vương lại trên bạn. Người lạ dễ đem lòng quý mến, còn bạn lại dễ tin người.
     kind: positive
     rarity: rare
     hint: Đầu thai từ Limbo.

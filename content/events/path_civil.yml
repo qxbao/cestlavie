@@ -9,8 +9,8 @@
 
 - id: civil_exam_imperial
   status: reviewed
-  title: Khoa thi
-  text: Khoa thi mở ra, hàng ngàn sĩ tử đổ về trường thi. Cả họ trông vào bài làm của bạn.
+  title: Bảng vàng
+  text: Khoa thi mở ra, hàng ngàn sĩ tử đổ về trường thi. Cả dòng họ đều trông vào bài làm của bạn.
   when: 'age >= 12 && age <= 50 && ((territory == "china" && year < 1906) || (territory startsWith "vietnam" && year <= 1919 && !(territory == "vietnam_south" && year > 1867)))'
   pursuits: [civil]
   weight: 6
@@ -53,7 +53,7 @@
 
 - id: civil_exam_state
   status: reviewed
-  title: Kỳ thi tuyển công chức
+  title: Cửa vào biên chế
   text: Nhà nước mở kỳ thi tuyển dụng. Nhiều người trông vào đó để đổi đời.
   when: year >= 1920 && year < 1980 && age >= 14 && age <= 50
   pursuits: [civil]
@@ -97,7 +97,7 @@
 
 - id: civil_exam_ranks
   status: reviewed
-  title: Kỳ sát hạch vào ngạch
+  title: Cửa ngạch
   text: Muốn chen chân vào ngạch viên chức, bạn phải vượt qua kỳ sát hạch khắt khe.
   when: 'year < 1920 && age >= 14 && age <= 50 && !(territory startsWith "vietnam") && (territory != "china" || year >= 1906)'
   pursuits: [civil]
@@ -106,7 +106,7 @@
 
 - id: civil_exam_modern
   status: reviewed
-  title: Thi tuyển công chức
+  title: Suất công chức
   text: Cả ngàn bộ hồ sơ chen vào vài chỉ tiêu ít ỏi. Bạn nắm một suất dự thi.
   when: year >= 1980 && age >= 16 && age <= 55
   pursuits: [civil]
@@ -116,7 +116,7 @@
 - id: civil_posting
   status: reviewed
   title: Lệnh bổ nhiệm
-  text: Bạn được điều về một nơi xa trung tâm, điều kiện thiếu thốn.
+  text: Bạn nhận lệnh điều về một nơi xa trung tâm, mọi thứ đều thiếu thốn.
   when: age >= 20 && age <= 60 && power >= 5
   pursuits: [civil]
   weight: 5
@@ -133,13 +133,13 @@
             - { when: "skills.persuasion >= 25", mult: 1.4, why: bạn khéo thu phục lòng dân }
         - weight: 1
           bad: true
-          text: Nơi xa xôi vắt kiệt sức bạn mà chẳng ai hay.
+          text: Chốn xa xôi ấy vắt kiệt sức bạn mà chẳng một ai hay.
           effects: { health: -6, happiness: -3 }
     - id: patron
       label: Nhờ người đỡ đầu giữ lại trung tâm
       outcomes:
         - weight: 2
-          text: Bạn được ở lại, ơn ấy sẽ phải trả.
+          text: Bạn được giữ lại, nhưng món ơn ấy rồi sẽ phải trả.
           effects: { power: 2, relations: 2, money: 0.1 }
           odds:
             - { when: "alive.patron >= 1", mult: 2.0, why: bạn có người đỡ đầu }
@@ -150,7 +150,7 @@
 
 - id: civil_petition
   status: reviewed
-  title: Đơn kêu oan
+  title: Lá đơn kêu oan
   text: Người dân đến kêu oan chuyện làm sai của cấp trên, việc ấy lại nằm trong tầm tay bạn.
   when: age >= 22 && power >= 8
   pursuits: [civil]
@@ -174,12 +174,12 @@
       label: Lặng lẽ chuyển đơn lên người phụ trách
       outcomes:
         - weight: 1
-          text: Bạn giữ được chiếc ghế, nhưng lòng chẳng yên.
+          text: Bạn giữ được chiếc ghế, nhưng trong lòng lại chẳng yên.
           effects: { power: 1, happiness: -1 }
 
 - id: civil_reform
   status: reviewed
-  title: Cuộc cải cách
+  title: Cơn gió cải cách
   text: Một đợt cải cách lớn làm xáo trộn cả bộ máy, vị trí của bạn cũng lung lay.
   when: age >= 30 && age <= 62 && power >= 15
   pursuits: [civil]
@@ -189,7 +189,7 @@
       label: Ủng hộ cải cách
       outcomes:
         - weight: 2
-          text: Bạn chọn đúng phe thắng cuộc.
+          text: Bạn đã chọn đúng phe thắng cuộc.
           effects: { power: 5, renown: 3 }
           odds:
             - { when: "knowledge >= 45", mult: 1.4, why: bạn hiểu rõ những gì cải cách cần }
@@ -205,12 +205,12 @@
           effects: { power: 1, money: 0.1 }
         - weight: 1
           bad: true
-          text: Bạn bị gạt ra bên lề.
+          text: Bạn bị gạt hẳn ra bên lề.
           effects: { power: -4, happiness: -2 }
 
 - id: civil_retire
   status: reviewed
-  title: Về hưu
+  title: Tuổi xế chiều
   text: Sau một đời làm việc công, bạn bắt đầu tính chuyện nghỉ ngơi.
   when: age >= 55 && office.rank == 0 # an Office holder retires by its own rule (offices.yml retire)
   pursuits: [civil]
@@ -221,12 +221,12 @@
       label: Dạy học, truyền lại nghề
       outcomes:
         - weight: 1
-          text: Nhiều lớp học trò nhớ ơn bạn.
+          text: Nhiều lớp học trò vẫn nhớ ơn bạn.
           effects: { renown: 5, relations: 4, happiness: 3 }
           deeds: [service]
     - id: rest
       label: Sống yên với con cháu
       outcomes:
         - weight: 1
-          text: Bạn sống thanh thản những năm cuối đời.
+          text: Bạn sống thanh thản suốt những năm cuối đời.
           effects: { happiness: 5, relations: 3 }
