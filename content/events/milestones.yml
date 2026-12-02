@@ -117,6 +117,7 @@
           text: "Bạn dốc sức ôn luyện, nhắm tới con đường công danh dài và đầy thử thách."
           pursuit: { main: civil }
     - id: military
+      when: '!in_service && occupation != "army_service"'
       label: "Nhập ngũ"
       outcomes:
         - weight: 1
@@ -130,6 +131,7 @@
           text: "Bạn gom vốn liếng ít ỏi, bắt đầu những mối buôn đầu tiên của riêng mình."
           pursuit: { main: trade }
     - id: gang
+      when: 'pursuit != "gang" && occupation != "gang_network"'
       label: "Theo con đường giang hồ"
       outcomes:
         - weight: 1

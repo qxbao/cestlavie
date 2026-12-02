@@ -50,7 +50,7 @@
           effects: { knowledge: 1 }
 
 - id: hist_korea_south_war
-  status: reviewed
+  status: draft
   brief: korea_south/1945-1975
   once: true
   sensitive: true
@@ -63,6 +63,7 @@
   choices:
     - id: take_part
       label: "Hỏi xem đoàn người cần gì"
+      when: "!in_service"
       outcomes:
         - weight: 1
           text: "Bạn ghi lại tên nơi họ muốn đến. Người ngồi nghỉ nhờ bạn nhắc lại địa danh để khỏi nghe nhầm."
@@ -73,6 +74,25 @@
         - weight: 1
           text: "Bạn nghe ba lời chỉ đường khác nhau. Đến tối, bạn mới tìm được một người vừa đi qua đó."
           effects: { knowledge: 1 }
+    - id: hold_line
+      label: "Nhận lệnh, giữ tuyến phòng thủ"
+      when: "in_service"
+      outcomes:
+        - weight: 2
+          text: "Đơn vị bạn dựng tuyến ở một con dốc, tối nào cũng nghe pháo vọng về. Đoàn người chạy loạn đi ngang qua tuyến, ai cũng nhìn bạn rồi lặng lẽ cúi đầu."
+          effects: { power: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Tuyến phòng thủ vỡ trong một đêm. Bạn theo đơn vị rút về phía nam, mang theo những người bị thương."
+          effects: { health: -2, happiness: -3 }
+    - id: guide_refugees
+      label: "Dẫn người chạy loạn ra khỏi vùng giao tranh"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn cho một đoàn dân thường đi nhờ sau xe chở quân. Có người nắm tay bạn không nói nên lời."
+          effects: { relations: 2, happiness: -1 }
+          deeds: [charity]
 
 - id: hist_korea_south_june
   status: reviewed
@@ -129,7 +149,7 @@
 # IMF rescue, mass layoffs and the 1998 gold-collection campaign.
 
 - id: hist_korea_south_may16
-  status: reviewed
+  status: draft
   brief: korea_south/1945-1975
   once: true
   sensitive: true
@@ -142,12 +162,34 @@
   choices:
     - id: listen
       label: "Ngồi nghe hết bản tin cùng hàng xóm"
+      when: "!in_service"
       outcomes:
         - weight: 1
           text: "Người lớn trong xóm bàn tán nhau đến tận tối. Có người bảo thế nào rồi cũng yên ổn hơn, có người chỉ lặng lẽ lắc đầu."
           effects: { knowledge: 1, relations: 1 }
+    - id: soldier_follow
+      label: "Theo đơn vị ra các ngã tư, chấp hành lệnh"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng gác ở ngã tư suốt ngày. Người qua lại tránh nhìn vào mắt bạn, còn trên đài vẫn đọc đi đọc lại bản tuyên bố."
+          effects: { power: 1, relations: -1 }
+    - id: soldier_neutral
+      label: "Ở yên trong doanh trại, chờ xem cấp trên nói gì"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn không nhận lệnh nào cho đến chiều. Trong doanh trại ai cũng chờ xem phía nào thắng thế rồi mới dám nói."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: wait_and_see
+      label: "Lặng lẽ nghe ngóng, không bàn chuyện gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tin từ nhiều phía mà không nói một lời. Ai cũng đoán già đoán non, chẳng ai dám chắc điều gì."
+          effects: { knowledge: 1 }
     - id: keep_quiet
       label: "Đi làm như thường, không bàn chuyện gì"
+      when: "!in_service"
       outcomes:
         - weight: 1
           text: "Bạn đi qua chốt lính, cúi đầu chào rồi đi tiếp. Cả ngày không ai nhắc tới chuyện ấy."
@@ -202,7 +244,7 @@
           effects: { heat: 10, happiness: -3 }
 
 - id: hist_korea_south_oct26
-  status: reviewed
+  status: draft
   brief: korea_south/1975-2000
   once: true
   sensitive: true
@@ -213,8 +255,29 @@
   when: "year == 1979 && age >= 8"
   weight: 1
   choices:
+    - id: soldier_curfew
+      label: "Nhận lệnh giữ giới nghiêm, canh các tòa nhà lớn"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng canh suốt đêm lạnh, không ai trong đơn vị biết chắc ai sẽ ra lệnh vào sáng mai. Phố xá vắng ngắt, chỉ có tiếng giày lính."
+          effects: { power: 1, happiness: -1 }
+    - id: soldier_wait
+      label: "Giữ im lặng trong hàng ngũ, chờ xem tướng nào lên thay"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe các sĩ quan thì thầm sau cánh cửa đóng. Bạn hiểu rằng ai chọn sai phe lúc này sẽ trả giá rất đắt."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: wait_and_see
+      label: "Lặng lẽ chờ xem ai sẽ lên thay"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tin tức hết lượt này đến lượt khác, không nói gì với ai. Mấy ngày liền, cả nước như nín thở."
+          effects: { knowledge: 1 }
     - id: curfew
       label: "Về nhà trước giờ giới nghiêm, đóng cửa sớm"
+      when: "!in_service"
       outcomes:
         - weight: 1
           text: "Phố xá vắng từ chập tối. Cả nhà ngồi nghe radio, chờ xem ai sẽ lên thay."
@@ -239,7 +302,7 @@
           effects: { heat: 6, happiness: -2 }
 
 - id: hist_korea_south_gwangju
-  status: reviewed
+  status: draft
   brief: korea_south/1975-2000
   once: true
   sensitive: true
@@ -250,8 +313,27 @@
   when: "year == 1980 && age >= 8"
   weight: 1
   choices:
+    - id: soldier_obey
+      label: "Theo lệnh, đưa quân vào thành phố"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm đúng điều cấp trên ra lệnh. Về sau, nhiều năm trời, bạn vẫn còn nghe tiếng la hét trong những giấc ngủ chập chờn."
+          effects: { power: 1, happiness: -3 }
+    - id: soldier_refuse
+      label: "Từ chối nổ súng vào người dân"
+      when: "in_service"
+      outcomes:
+        - weight: 2
+          text: "Bạn bị gọi lên khiển trách, rồi bị điều sang một vị trí khác. Không ai nhắc đến chuyện ấy nữa, nhưng bạn nhớ mãi."
+          effects: { happiness: -1, relations: 1, heat: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị tước chức ngay trong tuần ấy, kèm một bản kiểm điểm dài. Đồng đội tránh mặt bạn."
+          effects: { heat: 10, happiness: -3, relations: -2 }
     - id: listen
       label: "Lắng nghe người vừa từ Gwangju ra"
+      when: "!in_service"
       outcomes:
         - weight: 1
           text: "Người ấy kể chậm rãi, nhiều chỗ dừng lại rất lâu. Bạn nhớ mãi những điều đã nghe suốt nhiều năm sau."
@@ -275,7 +357,7 @@
           effects: { heat: 12, happiness: -3, health: -1 }
 
 - id: hist_korea_south_olympics
-  status: reviewed
+  status: draft
   brief: korea_south/1975-2000
   once: true
   salience: major
@@ -299,6 +381,12 @@
           text: "Bạn chỉ đường cho khách nước ngoài bằng vài câu học vội. Cuối mùa, bạn giữ lại chiếc áo đồng phục làm kỷ vật."
           effects: { relations: 2, renown: 1, knowledge: 1 }
           deeds: [service]
+    - id: neighbors
+      label: "Mời hàng xóm sang xem chung với cả nhà"
+      outcomes:
+        - weight: 1
+          text: "Căn phòng chật người, ai cũng ngồi sát vào nhau. Sau mỗi trận, tiếng cười lẫn tiếng vỗ tay vọng ra đến tận ngõ."
+          effects: { relations: 2, happiness: 1 }
     - id: sell
       label: "Bày thêm hàng bán cho khách đến xem"
       when: "age >= 18 && !in_prison && !in_service"

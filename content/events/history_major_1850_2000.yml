@@ -6,7 +6,7 @@
 
 # china/1850-1900: brief fact history-china-1850-1900-02 (Taiping civil war, 1850-1864).
 - id: major_1850_china_taiping_war
-  status: reviewed
+  status: draft
   brief: china/1850-1900
   salience: major
   once: true
@@ -19,6 +19,7 @@
   choices:
     - id: stay_put
       label: "Ở lại làng giữ ruộng vườn"
+      when: "!in_service"
       outcomes:
         - weight: 3
           text: "Bạn bám ruộng bám vườn, san sẻ từng đấu gạo với hàng xóm. Mùa màng thất bát, nhưng cả làng đùm bọc nhau qua cơn."
@@ -29,6 +30,7 @@
           effects: { money: -0.5, health: -2, happiness: -3 }
     - id: flee_east
       label: "Gom đồ chạy về phía Thượng Hải"
+      when: "!in_service"
       outcomes:
         - weight: 3
           text: "Bạn theo dòng người chạy loạn đổ về đất cảng. Chỗ trọ chật chội, nhưng làm phu bốc vác cũng đủ nuôi thân."
@@ -39,7 +41,7 @@
           effects: { money: -0.4, health: -3, happiness: -3 }
     - id: help_neighbours
       label: "Giúp hàng xóm lo hậu sự, người già"
-      when: "age >= 16"
+      when: "age >= 16 && !in_service"
       outcomes:
         - weight: 3
           text: "Bạn đứng ra cáng đáng những việc nặng nề nhất. Nhiều năm sau, người trong vùng vẫn nhắc tên bạn đầy cảm kích."
@@ -50,6 +52,34 @@
           text: "Mải lo cho người khác đến quên cả thân mình. Bạn kiệt sức, nằm bẹp nhiều ngày."
           effects: { health: -3, happiness: -2 }
           deeds: [service]
+    - id: soldier_hold
+      label: "Nhận lệnh, giữ tuyến cùng đơn vị"
+      when: "in_service"
+      outcomes:
+        - weight: 3
+          text: "Đơn vị bạn đóng chốt ở một bến sông, đêm nào cũng nghe tiếng trống từ bờ bên kia vọng sang. Bạn giữ vững vị trí, dù lương thực cứ cạn dần."
+          effects: { power: 1, health: -1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Quân đối phương ập tới trước lúc trời sáng. Đơn vị tan tác, bạn lê về doanh trại với vết thương trên người."
+          effects: { health: -3, happiness: -3 }
+    - id: soldier_desert
+      label: "Bỏ ngũ, lẻn về quê"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn rời đồn trong đêm tối. Về tới làng, ai cũng nhìn bạn dè dặt, chẳng ai dám hỏi nhiều."
+          effects: { heat: 2, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Toán lính truy bắt đuổi kịp giữa đường. Bạn bị đánh đòn trước hàng quân rồi bị đưa trở lại đơn vị."
+          effects: { heat: 2, health: -3, happiness: -3 }
+    - id: wait_and_see
+      label: "Lặng lẽ nghe ngóng tin tức"
+      outcomes:
+        - weight: 1
+          text: "Bạn góp nhặt tin từ người qua đường, người bán muối, kẻ chạy loạn. Tin nào cũng khác tin nào, chẳng biết đâu mà tin."
+          effects: { knowledge: 1, happiness: -1 }
 
 # china/1975-2000: brief fact history-china-1975-2000-01 (household responsibility system after the late 1970s).
 - id: major_1975_china_household_responsibility
@@ -97,7 +127,7 @@
 
 # usa/1850-1900: brief fact history-usa-1850-1900-02 (letters between Civil War soldiers and families, 1861-1865).
 - id: major_1850_usa_civil_war
-  status: reviewed
+  status: draft
   brief: usa/1850-1900
   salience: major
   once: true
@@ -131,6 +161,7 @@
           effects: { health: -4, happiness: -4 }
     - id: keep_working
       label: "Ở lại giữ xưởng, lo cho nhà"
+      when: "!in_service"
       outcomes:
         - weight: 3
           text: "Đơn hàng quân nhu dồn về, tiền công khá hơn hẳn. Bạn chắt bóp dành dụm qua những năm khói lửa."
@@ -139,6 +170,28 @@
           bad: true
           text: "Vật giá leo thang nhanh hơn đồng lương. Bạn thắt lưng buộc bụng, ghi nợ tiệm tạp hóa hết tháng này sang tháng khác."
           effects: { money: -0.4, happiness: -2 }
+    - id: soldier_march
+      label: "Theo đơn vị hành quân ra mặt trận"
+      when: "in_service"
+      outcomes:
+        - weight: 2
+          text: "Đơn vị bạn đi những chặng dài dằng dặc, cơm áo thiếu thốn. Qua mỗi trận, bạn lại quen thêm một gương mặt rồi mất đi một gương mặt."
+          effects: { power: 1, health: -2, happiness: -2, renown: 1 }
+        - weight: 2
+          bad: true
+          text: "Bạn nằm liệt nhiều tuần trong trạm quân y dã chiến. Ra viện rồi, những ám ảnh chiến trường vẫn theo bạn mãi."
+          effects: { health: -4, happiness: -4 }
+    - id: soldier_refuse
+      label: "Từ chối lệnh xung phong vô vọng"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói thẳng với viên chỉ huy rằng lệnh ấy chỉ đưa người đi chết. Ông ta im lặng rất lâu rồi đổi lệnh, nhưng từ đó nhìn bạn bằng con mắt khác."
+          effects: { relations: 1, heat: 1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị nhốt trong nhà giam của đơn vị nhiều ngày vì tội cãi lệnh. Khi được thả, đồng đội cũng chẳng biết nên nhìn bạn thế nào."
+          effects: { heat: 2, relations: -1, happiness: -3 }
 
 # usa/1975-2000: brief fact history-usa-1975-2000-02 (1981-1982 recession).
 - id: major_1975_usa_recession_1981
@@ -362,7 +415,7 @@
 
 # india/1850-1900: brief fact history-india-1850-1900-02 (the 1857 uprising and its suppression).
 - id: major_1850_india_uprising_1857
-  status: reviewed
+  status: draft
   brief: india/1850-1900
   salience: major
   once: true
@@ -375,6 +428,7 @@
   choices:
     - id: shelter_in_place
       label: "Đóng cửa ở yên trong nhà"
+      when: "!in_service"
       outcomes:
         - weight: 3
           text: "Cả nhà ăn dè gạo trữ sau cánh cửa khóa chặt. Mấy tháng sau tình hình lắng xuống, mái nhà vẫn còn nguyên."
@@ -385,6 +439,7 @@
           effects: { money: -0.4, health: -2, happiness: -3 }
     - id: leave_the_city
       label: "Về quê xa nương nhờ họ hàng"
+      when: "!in_service"
       outcomes:
         - weight: 3
           text: "Bạn men theo những con đường đất rời thành phố. Về tới quê, họ hàng san sẻ chỗ nằm với bát cơm đạm bạc."
@@ -395,7 +450,7 @@
           effects: { money: -0.5, health: -3, happiness: -3 }
     - id: shelter_neighbours
       label: "Mở cửa cho hàng xóm trú nhờ"
-      when: "age >= 16"
+      when: "age >= 16 && !in_service"
       outcomes:
         - weight: 3
           text: "Nhiều người chen chúc dưới mái nhà bạn qua những đêm súng nổ. Về sau, họ nhắc tên bạn không ngớt lời cảm tạ."
@@ -406,6 +461,34 @@
           text: "Có kẻ mật báo nhà bạn chứa chấp người lạ. Bạn bị tra hỏi nhiều giờ liền, nỗi bất an ám ảnh mãi về sau."
           effects: { heat: 1, happiness: -3 }
           deeds: [service]
+    - id: soldier_barracks
+      label: "Giữ doanh trại, chờ lệnh cấp trên"
+      when: "in_service"
+      outcomes:
+        - weight: 3
+          text: "Trong doanh trại ai cũng nghe tin đồn mà chẳng ai dám nói ra. Bạn ở yên trong hàng ngũ, chờ lệnh qua từng buổi."
+          effects: { power: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Lệnh tới giữa đêm, bắt cả đơn vị đi lùng soát những xóm nghi có người trốn. Bạn làm theo, và hình ảnh các nhà bị lục tung ám bạn rất lâu."
+          effects: { power: 1, health: -1, happiness: -4 }
+    - id: soldier_refuse
+      label: "Từ chối lệnh nổ súng vào đám đông"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Bạn hạ súng xuống khi lệnh vang lên. Một vài đồng đội làm theo bạn, số còn lại quay mặt đi."
+          effects: { heat: 2, relations: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Viên chỉ huy ghi tên bạn vào sổ phạt. Bạn bị giam nhiều ngày, rồi bị chuyển sang một đồn xa xôi."
+          effects: { heat: 2, health: -2, happiness: -3 }
+    - id: wait_and_see
+      label: "Lặng lẽ nghe ngóng tin tức"
+      outcomes:
+        - weight: 1
+          text: "Tin đồn mỗi phía một khác, bạn nghe hết mà chẳng nói một lời. Càng nghe, bạn càng hiểu chuyện chưa dừng lại ở đây."
+          effects: { knowledge: 1, happiness: -1 }
 
 # india/1900-1945: brief fact history-india-1900-1945-07 (Bengal famine of 1943-1944).
 - id: major_1900_india_bengal_famine

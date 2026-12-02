@@ -147,10 +147,10 @@
           effects: { devotion: 2, happiness: 3, relations: 1 }
 
 - id: path_monk_late_sick_child
-  status: reviewed
+  status: draft
   sensitive: true
   title: "Nửa đêm gõ cửa"
-  text: "Nửa đêm có người bế một đứa trẻ sốt cao gõ cửa chùa. Trạm xá ở xa, đường thì tối, họ chẳng biết trông vào ai."
+  text: "Nửa đêm có người bế một đứa trẻ sốt cao gõ cửa chùa. Thầy thuốc ở xa, đường thì tối, họ chẳng biết trông vào ai."
   pursuits: [monk]
   when: "age >= 25 && territory != \"usa\""
   scene: [night, hearth]
@@ -158,7 +158,7 @@
   once: true
   choices:
     - id: carry
-      label: "Cùng họ bế đứa trẻ đi suốt đêm tới trạm xá"
+      label: "Cùng họ bế đứa trẻ đi suốt đêm tới nhà thầy thuốc"
       outcomes:
         - weight: 3
           text: "Gần sáng thì tới nơi. Người ta bảo chậm chút nữa là không kịp. Mẹ đứa bé quỳ xuống trước bạn, bạn vội đỡ dậy."
@@ -169,14 +169,14 @@
           text: "Đi được nửa đường thì đứa trẻ lịm dần. Bạn tụng kinh cho nó suốt quãng đường còn lại, giọng run run không thành tiếng."
           effects: { happiness: -6, devotion: 1 }
     - id: herbs
-      label: "Sắc thuốc nam cho uống, ngồi canh tới sáng"
+      label: "Sắc thuốc thảo mộc cho uống, ngồi canh tới sáng"
       outcomes:
         - weight: 1
           text: "Cơn sốt lui dần lúc gà gáy. Bạn ngồi dựa cột mà ngủ thiếp đi, tay vẫn cầm chiếc quạt nan."
           effects: { relations: 2, devotion: 1 }
         - weight: 1
           bad: true
-          text: "Đến trưa đứa trẻ vẫn sốt, người nhà phải gánh đi trạm xá. May mà còn kịp, nhưng bạn day dứt mãi."
+          text: "Đến trưa đứa trẻ vẫn sốt, người nhà phải gánh đi tìm thầy thuốc. May mà còn kịp, nhưng bạn day dứt mãi."
           effects: { happiness: -2 }
 
 - id: path_monk_late_elder

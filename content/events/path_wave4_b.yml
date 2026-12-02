@@ -465,7 +465,7 @@
   title: "Lời hỏi mua cơ nghiệp"
   text: "Một thương hiệu lớn trong vùng ngỏ ý mua trọn cơ nghiệp của bạn với giá cao hơn bạn từng hình dung."
   pursuits: [trade]
-  when: "age >= 40 && age <= 72 && wealth >= 30"
+  when: "age >= 40 && age <= 72 && wealth >= 30 && len(businesses) > 0"
   scene: [desk, day]
   weight: 9
   once: true
@@ -475,11 +475,13 @@
       outcomes:
         - weight: 4
           text: "Bạn nhận khoản tiền lớn, thảnh thơi về dưỡng già."
-          effects: { money: 3.5, happiness: 5, power: -4 }
+          effects: { happiness: 5, power: -4 }
+          business: { sell: true }
         - weight: 1
           bad: true
           text: "Bên mua sa thải hết người làm cũ, bạn nghe tin mà nặng lòng."
-          effects: { money: 3.0, happiness: -4, relations: -4 }
+          effects: { happiness: -4, relations: -4 }
+          business: { sell: true }
     - id: refuse
       label: "Giữ lại, tiếp tục làm"
       outcomes:

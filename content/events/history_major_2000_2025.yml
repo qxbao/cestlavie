@@ -5,7 +5,7 @@
 
 # vietnam_north: brief fact history-vietnam_north-2000-2025-07 (Typhoon Yagi, September 2024).
 - id: major_2000_vn_north_yagi
-  status: reviewed
+  status: draft
   brief: vietnam_north/2000-2025
   salience: major
   once: true
@@ -18,6 +18,7 @@
   choices:
     - id: shore_up
       label: "Cùng xóm chằng nhà, kê đồ cao"
+      when: "!in_service"
       outcomes:
         - weight: 3
           text: "Cả xóm chung tay xếp bao cát, kê giường tủ lên gạch. Nước tràn lênh láng ngoài sân nhưng căn nhà vẫn trụ vững."
@@ -38,7 +39,7 @@
           effects: { health: -3, happiness: -2 }
     - id: help_out
       label: "Chèo thuyền tiếp tế nhà bị cô lập"
-      when: "age >= 16 && office.rank == 0"
+      when: "age >= 16 && office.rank == 0 && !in_service"
       outcomes:
         - weight: 3
           text: "Bạn chở mì tôm, nước sạch tới tận mấy nóc nhà bị cô lập. Nước rút rồi, bà con vẫn nhắc mãi ơn ấy."
@@ -48,6 +49,19 @@
           bad: true
           text: "Dòng lũ xiết đánh dạt mũi thuyền. Bạn thoát nạn nhưng mì tôm, nước uống trôi hết xuống dòng, người run cầm cập đến tận khuya."
           effects: { money: -0.2, health: -2, happiness: -2 }
+          deeds: [service]
+    - id: soldier_rescue
+      label: "Nhận lệnh cùng đơn vị ra đê cứu hộ"
+      when: "in_service"
+      outcomes:
+        - weight: 3
+          text: "Đơn vị bạn được điều ra mặt đê giữa đêm mưa. Bạn vác bao cát, đưa người già và trẻ nhỏ lên xuồng cho tới sáng."
+          effects: { relations: 2, renown: 1, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Đoạn đê bạn giữ bị nước xoáy khoét một lỗ hổng. Cả đơn vị lội trong nước đục suốt đêm, đến sáng ai cũng rã rời, mấy người sốt li bì."
+          effects: { health: -3, happiness: -2 }
           deeds: [service]
 
 # vietnam_north_central: brief fact history-vietnam_north_central-2000-2025-02 (Formosa wastewater, April 2016).
@@ -153,7 +167,7 @@
 
 # vietnam_south: brief fact history-vietnam_south-2000-2025-03 (Ho Chi Minh City COVID-19 wave, 2021).
 - id: major_2000_vn_south_hcmc_lockdown
-  status: reviewed
+  status: draft
   brief: vietnam_south/2000-2025
   salience: major
   once: true
@@ -166,7 +180,7 @@
   choices:
     - id: stay_put
       label: "Ở yên trong nhà, ăn dè từng bữa"
-      when: "wealth < 60"
+      when: "wealth < 60 && !in_service"
       outcomes:
         - weight: 3
           text: "Bạn dè sẻn từng bữa, trông vào túi quà tiếp tế của tình nguyện viên. Qua đợt phong tỏa, người gầy rộc nhưng vẫn bình an."
@@ -177,13 +191,14 @@
           effects: { money: -0.6, health: -2, happiness: -4 }
     - id: stay_stocked
       label: "Ở yên trong nhà, gửi tiền nhờ nhóm phát gạo cho hẻm nghèo"
-      when: "wealth >= 60"
+      when: "wealth >= 60 && !in_service"
       outcomes:
         - weight: 1
           text: "Nhà bạn đủ ăn suốt mùa giãn cách. Bạn gửi tiền cho nhóm tình nguyện mua gạo, rau phát cho mấy con hẻm nghèo gần đó."
           effects: { money: -0.2, relations: 2, happiness: -1 }
     - id: go_home
       label: "Theo đoàn người về quê khi mở đường"
+      when: "!in_service"
       outcomes:
         - weight: 3
           text: "Bạn nhập đoàn xe máy về quê, qua mấy chốt kiểm dịch dọc đường. Tới nhà, có chỗ ngả lưng, có bát cơm nóng của họ hàng."
@@ -194,7 +209,7 @@
           effects: { health: -3, money: -0.3, happiness: -3 }
     - id: volunteer
       label: "Đi phát đồ tiếp tế cho hẻm nghèo"
-      when: "age >= 16"
+      when: "age >= 16 && !in_service"
       outcomes:
         - weight: 3
           text: "Sáng nào bạn cũng đạp xe thồ gạo vào từng con hẻm sâu. Bà con quen mặt thuộc tên bạn cả."
@@ -205,10 +220,35 @@
           text: "Chạy rạc cẳng khắp các hẻm suốt nhiều ngày liền, bạn đổ bệnh một trận dài. May nhờ có hàng xóm qua lại hỏi thăm."
           effects: { health: -3, relations: 1 }
           deeds: [service]
+    - id: soldier_checkpoint
+      label: "Nhận lệnh, trực chốt kiểm soát"
+      when: "in_service"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng chốt đầu hẻm trong bộ đồ bảo hộ nóng hầm hập. Có người xin được đi qua để mua thuốc cho nhà, bạn chỉ biết lặp lại điều lệnh cấp trên."
+          effects: { power: 1, relations: -1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Trực chốt suốt nhiều ngày liền, bạn kiệt sức, bị ho sốt rồi phải vào khu cách ly của đơn vị."
+          effects: { health: -3, happiness: -3 }
+    - id: soldier_deliver
+      label: "Cùng đơn vị chở gạo, rau tới từng hẻm"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Xe quân sự chở lương thực vào những con hẻm sâu. Bà con đứng sau cánh cổng vẫy tay, có người rơm rớm nước mắt."
+          effects: { relations: 2, renown: 1, happiness: 1 }
+          deeds: [service]
+    - id: follow_guidance
+      label: "Làm theo hướng dẫn của phường, chờ tin"
+      outcomes:
+        - weight: 1
+          text: "Bạn theo dõi thông báo mỗi buổi tối, làm đúng từng điều dặn của phường. Ngày tháng chậm chạp trôi qua, chẳng ai dám chắc khi nào mở lại."
+          effects: { knowledge: 1, happiness: -2 }
 
 # china: brief fact history-china-2000-2025-01 (WTO accession, December 2001; export manufacturing).
 - id: major_2000_cn_wto_factory
-  status: reviewed
+  status: draft
   brief: china/2000-2025
   salience: major
   once: true
@@ -220,6 +260,7 @@
   choices:
     - id: factory_line
       label: "Xin vào xưởng xuất khẩu làm công nhân"
+      when: "len(businesses) == 0 && wealth < 60"
       outcomes:
         - weight: 3
           text: "Bạn tăng ca liên miên, tối về chen chúc trong ký túc xá. Cuối tháng lĩnh lương đều đặn, bạn gửi phần lớn về quê."
@@ -230,6 +271,7 @@
           effects: { money: -0.2, happiness: -3 }
     - id: small_shop
       label: "Mở sạp bán đồ cho công nhân"
+      when: "len(businesses) == 0 && wealth < 60"
       outcomes:
         - weight: 3
           text: "Sạp hàng đông nghịt mỗi giờ tan ca. Bạn thuộc mặt từng khách, xoay vòng vốn mở thêm được sạp thứ hai."
@@ -238,6 +280,18 @@
         - weight: 1
           bad: true
           text: "Khu công nghiệp dời đi nơi khác, khách quen vắng bóng. Bạn đành sang lại sạp với giá rẻ mạt."
+          effects: { money: -0.4, happiness: -2 }
+    - id: invest_plant
+      label: "Góp vốn dựng một xưởng gia công ven biển"
+      when: "len(businesses) == 0 && wealth >= 60 && age >= 25"
+      outcomes:
+        - weight: 3
+          text: "Bạn góp vốn với một hãng nước ngoài, xưởng mới lên đèn trước cả mùa hàng cuối năm. Tiền về đều, mà mỗi đêm bạn đều nghĩ đến số đơn còn treo."
+          effects: { money: 0.6, health: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Đối tác ép giá rồi chậm trả, vốn của bạn bị kẹt lại trong lô hàng chưa thu về được."
           effects: { money: -0.4, happiness: -2 }
     - id: export_orders
       label: "Nhận gia công đơn hàng xuất khẩu"

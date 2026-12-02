@@ -354,7 +354,7 @@
   scene: [city, desk]
   title: "Cửa mở quán"
   text: "Bạn muốn mở một quán nhỏ trước nhà, nhưng giấy phép kinh doanh phải đi qua nhiều bàn. Một người trong phòng gợi ý bạn bỏ thêm khoản lo thủ tục thì hồ sơ sẽ đi nhanh hơn."
-  when: 'year >= 1987 && year <= 1995 && age >= 20 && age <= 60 && polity == "srv"'
+  when: 'year >= 1987 && year <= 1995 && age >= 20 && age <= 60 && polity == "srv" && office.rank == 0 && len(businesses) == 0 && wealth <= 60 && !in_service'
   weight: 8
   once: true
   choices:
@@ -444,7 +444,7 @@
   scene: [city, market_stall]
   title: "Chuyến tàu buôn"
   text: "Bạn có thể đi tàu vào Nam, mua hàng nơi hàng sẵn rồi mang ra bán ở chợ. Dọc đường, đội kiểm tra có thể giữ hàng của người đi buôn nhỏ."
-  when: 'year >= 1976 && year <= 1988 && age >= 20 && age <= 55 && polity == "srv"'
+  when: 'year >= 1976 && year <= 1988 && age >= 20 && age <= 55 && polity == "srv" && office.rank == 0 && wealth <= 60 && !in_service && !in_prison'
   weight: 8
   once: true
   choices:

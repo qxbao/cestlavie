@@ -278,7 +278,7 @@
 # Sponsoring parents (the "Bảo lãnh cha mẹ sang ở cùng" spend row): the file waits by country and era, then the
 # parents come (parent_care: together, so they share the roof), the file is refused, or they choose to stay home.
 - id: homeward_sponsor_wait
-  status: reviewed
+  status: draft
   title: "Chờ ngày đoàn tụ"
   text: "Hồ sơ bảo lãnh cha mẹ nộp đã lâu. Thư hồi âm từ sở di trú lần nào cũng chỉ một câu quen thuộc: hồ sơ đang được xem xét."
   when: "false"
@@ -294,7 +294,7 @@
       odds:
         - { when: 'territory == "usa" && facts.status_abroad == "citizen"', mult: 1.5, why: "cha mẹ của công dân Mỹ không phải xếp hàng chờ hạn ngạch" }
         - { when: 'territory in ["france", "korea_south"] && facts.status_abroad == "citizen"', mult: 1.3, why: "bạn đã là công dân, hồ sơ được xét ưu tiên" }
-        - { when: 'wealth >= 60', mult: 1.3, why: "thu nhập của bạn đủ chứng minh nuôi được cha mẹ" }
+        - { when: 'wealth >= 60', mult: 1.3, why: "tài sản của bạn đủ chứng minh nuôi được cha mẹ" }
     - weight: 2
       text: "Hồ sơ vẫn kẹt trong hàng chờ. Phía di trú hẹn bạn đợi thêm một thời gian nữa."
       effects: { happiness: -1 }
@@ -307,7 +307,7 @@
       text: "Hồ sơ bị từ chối: cơ quan di trú cho rằng bạn chưa đủ sức lo cho cha mẹ."
       effects: { money: -0.02, happiness: -3 }
       odds:
-        - { when: 'wealth < 30', mult: 3, why: "thu nhập của bạn chưa đủ chứng minh nuôi được cha mẹ" }
+        - { when: 'wealth < 30', mult: 3, why: "tài sản của bạn chưa đủ chứng minh nuôi được cha mẹ" }
         - { when: 'heat >= 35', mult: 2, why: "hồ sơ của bạn có dấu vết bị chú ý" }
     - weight: 0.6
       text: "Giấy tờ đã xong, nhưng thư nhà báo sang: già rồi, không muốn bỏ mồ mả, nhà cửa mà đi. Bạn đọc thư, thương mà không biết nói sao."

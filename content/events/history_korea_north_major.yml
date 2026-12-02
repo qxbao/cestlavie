@@ -50,7 +50,7 @@
           effects: { knowledge: 1 }
 
 - id: hist_korea_north_war
-  status: reviewed
+  status: draft
   brief: korea_north/1945-1975
   once: true
   sensitive: true
@@ -61,8 +61,20 @@
   when: "year == 1950 && age >= 8"
   weight: 1
   choices:
+    - id: hold_line
+      label: "Nhận lệnh, giữ vững vị trí được giao"
+      when: "in_service"
+      outcomes:
+        - weight: 2
+          text: "Đơn vị bạn đào hào suốt đêm, tối nào cũng nghe pháo vọng về. Đoàn người chạy loạn đi ngang qua, ai cũng nhìn bạn rồi lặng lẽ cúi đầu."
+          effects: { power: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Vị trí bị đánh bật trong một đêm. Bạn theo đơn vị rút lui, mang theo những người bị thương."
+          effects: { health: -2, happiness: -3 }
     - id: take_part
       label: "Hỏi xem đoàn người cần gì"
+      when: "!in_service"
       outcomes:
         - weight: 1
           text: "Bạn ghi lại tên nơi họ muốn đến. Người ngồi nghỉ nhờ bạn nhắc lại địa danh để khỏi nghe nhầm."

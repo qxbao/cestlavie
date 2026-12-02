@@ -26,7 +26,7 @@
           skills: { scholarship: 2 }
 
 - id: major_norway_1900_occupation
-  status: reviewed
+  status: draft
   brief: norway/1900-1945
   salience: major
   once: true
@@ -45,10 +45,29 @@
           effects: { relations: 2, happiness: -2 }
     - id: b
       label: "Về thu xếp giấy tờ và đồ ấm"
+      when: "!in_service"
       outcomes:
         - weight: 1
           text: "Bạn buộc chặt lại túi áo len. Việc nhỏ ấy làm tay bớt run, dù chẳng ai nói được ngày mai sẽ ra sao."
           effects: { happiness: -1 }
+    - id: soldier_resist
+      label: "Nhận lệnh, ra tuyến phòng thủ"
+      when: "in_service"
+      outcomes:
+        - weight: 2
+          text: "Đơn vị bạn đào hào ở một sườn núi nhìn xuống thung lũng. Đạn nổ suốt đêm, nhưng bạn và đồng đội vẫn giữ được chỗ đứng."
+          effects: { power: 1, health: -1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Bom đạn từ trên không dội xuống, tuyến phòng thủ vỡ trước khi trời sáng. Bạn rút theo lối rừng, mang theo người bị thương."
+          effects: { health: -3, happiness: -3 }
+    - id: soldier_withdraw
+      label: "Theo lệnh rút lên phía bắc cùng đơn vị"
+      when: "in_service"
+      outcomes:
+        - weight: 1
+          text: "Cả đơn vị rút theo đường núi, bỏ lại doanh trại và những lá thư chưa gửi. Bạn ngoái nhìn thung lũng sau lưng mà lòng nặng trĩu."
+          effects: { happiness: -2, knowledge: 1 }
 
 - id: major_norway_1945_liberation
   status: reviewed
