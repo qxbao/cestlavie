@@ -1,7 +1,7 @@
 - id: job_offer
   status: reviewed
   title: Lời mời làm việc
-  text: Có nơi đang cần người. Bạn muốn nhận việc nào?
+  text: Đang có nơi cần người. Bạn muốn nhận việc nào?
   when: 'false' # The engine supplies offers from the current labour market.
   scene: [day]
   weight: 1
@@ -10,29 +10,29 @@
       label: Chưa nhận việc
       outcomes:
         - weight: 1
-          text: Bạn không nhận lời mời nào.
+          text: Bạn không nhận lời mời nào cả.
 
 - id: work_reduction
   status: reviewed
-  title: Bớt người làm
-  text: Chủ chỗ làm cho hay từ mùa tới sẽ bớt người.
+  title: Mùa thưa việc
+  text: Chủ chỗ làm báo tin từ mùa tới sẽ phải bớt người.
   when: 'occupation_years >= 7 && occupation in ["field_worker", "farmhand", "herder", "orchard_worker", "dairy_worker", "carpenter", "shop_assistant", "mill_worker"]'
   scene: [day]
   weight: 12
   once: true
   outcomes:
     - weight: 1
-      text: Cuối mùa, chủ trả nốt tiền công rồi bảo bạn thu xếp ra về.
+      text: Cuối mùa, ông chủ trả nốt tiền công rồi bảo bạn thu xếp đồ đạc ra về.
       employment: dismiss
 - id: work_demotion
   status: reviewed
-  title: Giao lại việc cũ
-  text: Sau một đợt làm ăn thua lỗ, chủ xưởng đổi người phụ trách.
+  title: Đổi người giữ việc
+  text: Sau một đợt làm ăn thua lỗ, chủ xưởng quyết định đổi người phụ trách.
   when: 'occupation_years >= 4 && occupation in ["loom_worker", "brickmaker", "smith", "mason", "line_worker", "tailor"]'
   scene: [day]
   weight: 3
   once: true
   outcomes:
     - weight: 1
-      text: Bạn xuống một bậc, phần việc đang giữ giao lại cho người khác.
+      text: Bạn bị giáng xuống một bậc, phần việc đang giữ phải giao lại cho người khác.
       employment: demote

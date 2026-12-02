@@ -31,7 +31,7 @@
       label: "Chỉ học chữ, không theo đạo"
       outcomes:
         - weight: 1
-          text: "Bạn đọc được thư nhà và sổ sách. Người thầy vẫn niềm nở chào bạn mỗi lần gặp."
+          text: "Bạn đọc thông thạo thư nhà lẫn sổ sách. Người thầy vẫn niềm nở chào bạn mỗi lần gặp."
           effects: { devotion: 2, money: 0.1 }
 
 - id: conv_w4_muslim_neighbour_funeral
@@ -63,13 +63,13 @@
       label: "Chia buồn rồi thôi, chưa muốn đổi lòng tin"
       outcomes:
         - weight: 1
-          text: "Bạn ở lại giúp dọn dẹp sau buổi tang. Gia đình ông ghi nhớ nghĩa cử ấy."
+          text: "Bạn ở lại giúp gia đình thu dọn sau buổi tang. Con cháu ông ghi nhớ mãi nghĩa cử ấy."
           effects: { devotion: 2, relations: 2 }
 
 - id: conv_w4_muslim_trading_partner
   status: reviewed
   sensitive: true
-  title: "Người bạn hàng trọng chữ tín"
+  title: "Chữ tín người bạn hàng"
   text: "Người bạn hàng của bạn nổi tiếng giữ lời, lại không bao giờ bỏ giờ cầu nguyện dù bận đến đâu. Một hôm, ông ngỏ ý mời bạn tìm hiểu đạo của ông."
   when: 'age >= 18 && faith != "muslim" && territory in ["india", "china", "russia"]'
   scene: [market_stall, day]
@@ -95,13 +95,13 @@
       label: "Cảm ơn ông và chỉ giữ chuyện làm ăn"
       outcomes:
         - weight: 1
-          text: "Hai bên vẫn làm ăn với nhau, thêm phần quý mến."
+          text: "Hai bên vẫn giữ chuyện làm ăn với nhau, lòng lại thêm phần quý mến."
           effects: { devotion: 2, money: 0.2 }
 
 - id: conv_w4_hindu_festival_lamps
   status: reviewed
   sensitive: true
-  title: "Đêm hội đèn"
+  title: "Ánh đèn đêm hội"
   text: "Hàng xóm thắp đèn dầu dọc cửa sổ trong đêm hội mùa thu và mời bạn vào cùng làm lễ. Cả nhà họ chờ bạn bên bàn thờ nhỏ."
   when: 'age >= 14 && faith != "hindu" && territory in ["india", "uk", "usa"]'
   scene: [night, altar, autumn]
@@ -133,7 +133,7 @@
 - id: conv_w4_hindu_quiet_retreat
   status: reviewed
   sensitive: true
-  title: "Tuần tĩnh tâm ngoài ngoại ô"
+  title: "Những ngày tĩnh tâm"
   text: "Một người bạn rủ bạn tới nơi tĩnh tu của một nhóm theo Ấn Độ giáo ngoài ngoại ô. Mỗi ngày ở đó có giờ ngồi lặng, giờ tụng và giờ làm vườn."
   when: 'age >= 18 && faith != "hindu" && territory in ["uk", "usa"] && year >= 1960'
   scene: [altar, day]
@@ -165,7 +165,7 @@
 - id: conv_w4_buddhist_full_moon_pagoda
   status: reviewed
   sensitive: true
-  title: "Rằm ở chùa làng"
+  title: "Tiếng chuông ngày rằm"
   text: "Bà của một người bạn dắt bạn đi lễ chùa vào ngày rằm. Vị sư trụ trì mời bạn ở lại nghe giảng, và hỏi bạn có muốn quy y không."
   when: 'age >= 14 && faith != "buddhist" && territory in ["china", "vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"]'
   scene: [altar, day]
@@ -191,7 +191,7 @@
       label: "Đi lễ cùng bà nhưng không quy y"
       outcomes:
         - weight: 1
-          text: "Bạn thắp nén hương rồi theo bà ra về, lòng thấy yên."
+          text: "Bạn thắp một nén hương rồi theo bà ra về, lòng nhẹ nhõm và yên ả."
           effects: { devotion: 2, relations: 1 }
 
 - id: conv_w4_folk_village_festival
@@ -229,7 +229,7 @@
 - id: conv_w4_folk_grave_sweeping
   status: reviewed
   sensitive: true
-  title: "Ngày quét mộ"
+  title: "Khói hương tiết Thanh minh"
   text: "Vào tiết Thanh minh, họ nhà người bạn đời kéo nhau ra nghĩa địa quét mộ, đốt hương và dâng cơm cúng. Họ mong bạn đi cùng và chung phần lễ."
   when: 'age >= 18 && faith != "folk" && territory in ["china", "vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"]'
   scene: [day]
@@ -247,7 +247,7 @@
             - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
         - weight: 1
           bad: true
-          text: "Bạn quét mộ giúp họ nhưng đứng xa lúc thắp hương, và họ không ép bạn."
+          text: "Bạn giúp họ quét dọn phần mộ nhưng đứng lùi lại lúc thắp hương, họ cũng không ép."
           effects: { happiness: -1 }
           odds:
             - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
@@ -325,7 +325,7 @@
 - id: conv_w4_other_new_southern_faith
   status: reviewed
   sensitive: true
-  title: "Đạo mới ở miền Nam"
+  title: "Lời kinh dưới mái đạo mới"
   text: "Một người quen rủ bạn đến buổi lễ của một đạo mới lập vài chục năm trước. Đạo ấy thờ chung nhiều bậc thánh hiền, và người ta ngồi cầu nguyện rất đông."
   when: 'age >= 16 && faith != "other" && territory in ["vietnam_south", "vietnam_south_central"] && year >= 1930'
   scene: [altar, night]

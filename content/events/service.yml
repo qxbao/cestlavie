@@ -358,7 +358,7 @@
   status: reviewed
   sensitive: true
   salience: major
-  title: "Tên trong danh sách nhập ngũ"
+  title: "Danh sách nhập ngũ"
   text: "Danh sách nhập ngũ của huyện có tên bạn. Ở Bắc Triều Tiên, thanh niên đến tuổi phải phục vụ trong quân đội nhiều năm liền."
   when: 'polity == "dprk" && year >= 1950 && sex == "male" && age >= 17 && age <= 25 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && occupation != "military_officer" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19) && !(facts.enrolled && facts.field == "military")'
   scene: [rifle]
@@ -1044,7 +1044,7 @@
 - id: service_hazing
   status: reviewed
   heavy: [abuse]
-  title: "Thói bắt nạt lính mới"
+  title: "Luật ngầm trong trại"
   text: "Đơn vị vẫn giữ cái nếp cũ: ma cũ bắt nạt ma mới, sai làm việc nặng rồi bày trò hành hạ cho vui. Hôm nay tới lượt bạn."
   when: "facts.in_service"
   scene: [rifle]
@@ -1128,7 +1128,7 @@
 - id: service_after_home
   status: reviewed
   scene: [village, day]
-  title: "Trở về từ quân ngũ"
+  title: "Ngày trở về"
   text: "Chiếc ba lô lính đặt phịch xuống ngưỡng cửa. Cảnh nhà, chuyện xóm đã đổi khác nhiều so với ngày bạn đi, và bản thân bạn cũng chẳng còn như trước."
   when: "facts.served && !facts.in_service && age >= 19 && age <= 40"
   weight: 4
@@ -1151,7 +1151,7 @@
 - id: service_after_gi_bill
   status: reviewed
   scene: [desk, day]
-  title: "Luật hỗ trợ quân nhân giải ngũ"
+  title: "Cánh cửa cho người giải ngũ"
   text: "Sau chiến tranh, đạo luật hỗ trợ cựu binh mở ra cho bạn nhiều ngả rẽ: tiền học phí, vốn vay mua nhà cùng khoản trợ cấp lúc chờ việc."
   when: 'facts.served && !facts.in_service && territory == "usa" && year >= 1944 && year <= 1956 && age >= 19 && age <= 40'
   weight: 5
@@ -1187,7 +1187,7 @@
 - id: service_after_reunion
   status: reviewed
   scene: [hearth, night]
-  title: "Gặp lại đồng đội"
+  title: "Ngày hội ngộ"
   text: "Một người đồng đội cũ nhắn lời rủ gặp mặt. Năm xưa, hai người từng sẻ chung bát cơm, chia đôi từng điếu thuốc."
   when: "facts.served && !facts.in_service && age >= 22 && age <= 75"
   weight: 3

@@ -39,7 +39,10 @@ the guardrail lists every changed reviewed or sensitive card for a human to glan
 
 ## The voice
 
-The narrator speaks to the player as **bạn**, in present-tense, concrete Vietnamese. Aim for:
+The narrator speaks to the player as **bạn**, in present-tense, concrete Vietnamese. This is the base
+of the author's voice, `docs/vietnamese-voice.md`: a line already in that voice keeps it (its theme
+title, its full rhythm with *bạn, rằng, của*, its length), and where the two pages differ, that one wins.
+Aim for:
 
 - **Native rhythm, not translation.** Vietnamese rarely chains clauses with ", và". Prefer two short
   sentences, a comma pause, or a verb that carries the link.

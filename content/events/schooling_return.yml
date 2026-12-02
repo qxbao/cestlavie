@@ -7,8 +7,8 @@
 
 - id: school_exam_giveup
   status: reviewed
-  title: "Cánh cửa đại học"
-  text: "Tuổi đi học đã qua mà cánh cửa đại học vẫn chưa mở ra với bạn. Tới tuổi này, cả nhà phải tính đường khác, chứ thêm một năm trắng tay nữa thì gánh nặng đè lên vai mọi người."
+  title: "Cánh cửa khép lại"
+  text: "Tuổi đi học đã qua mà cánh cửa đại học vẫn chưa chịu mở ra với bạn. Tới tuổi này, cả nhà phải tính đường khác, chứ thêm một năm trắng tay nữa thì gánh nặng lại đè lên vai mọi người."
   when: "age >= 19 && age <= 26 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_school && occupation == \"\" && len(businesses) == 0 && !in_service && !in_prison"
   scene: [desk]
   weight: 150
@@ -32,7 +32,7 @@
           facts: { set_values: { edu: vocational } }
           credential: trade_certificate
     - id: relatives
-      label: "Nhờ họ hàng xin giúp chỗ làm"
+      label: "Nhờ họ hàng xin việc"
       when: "relations >= 35"
       outcomes:
         - weight: 1
@@ -44,14 +44,14 @@
 
 - id: school_back_vn_evening
   status: reviewed
-  title: "Học bổ túc văn hóa"
-  text: "Chuyện học hành của bạn dang dở bao năm nay. Gần chỗ ở mới mở lớp bổ túc văn hóa buổi tối cho người đi làm, khiến bạn cứ phân vân mãi."
+  title: "Ánh đèn lớp bổ túc"
+  text: "Chuyện học hành của bạn đã dang dở bao năm nay. Gần chỗ ở mới mở lớp bổ túc văn hóa buổi tối cho người đi làm, khiến bạn cứ phân vân mãi."
   when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 50 && !in_school && territory startsWith \"vietnam\" && year >= 1950"
   scene: [desk]
   weight: 4
   choices:
     - id: enrol
-      label: "Ghi tên học bổ túc buổi tối"
+      label: "Ghi tên theo học"
       outcomes:
         - weight: 3
           text: "Tan ca, bạn lọc cọc đạp xe tới lớp, ngồi chung với những người trạc tuổi dưới ánh đèn vàng vọt. Hai năm sau, cầm tấm bằng trên tay, bạn thấy mình đã bước sang một trang khác."
@@ -75,7 +75,7 @@
 
 - id: school_back_night
   status: reviewed
-  title: "Trường học buổi tối"
+  title: "Đèn khuya lớp học"
   text: "Nỗi tiếc chuyện học dang dở vẫn đeo bám bạn. Gần nhà có lớp học đêm dành cho người đi làm, học phí cũng vừa túi tiền."
   when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 55 && !in_school && ((territory == \"china\" && year >= 1950) || (territory == \"india\" && year >= 1947) || (territory == \"russia\" && year >= 1925))"
   scene: [desk]
@@ -105,14 +105,14 @@
 
 - id: school_back_equivalency
   status: reviewed
-  title: "Chứng chỉ tương đương"
+  title: "Ô trống trên tờ đơn"
   text: "Bạn chưa có tấm bằng trung học, cứ mỗi lần điền đơn xin việc lại ngắc ngứ ở ô học vấn. Gần nhà có mở lớp tối ôn thi lấy chứng chỉ tương đương."
   when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 60 && !in_school && ((territory == \"uk\" && year >= 1950) || (territory == \"usa\" && year >= 1942) || (territory == \"france\" && year >= 1956) || (territory == \"japan\" && year >= 1951))"
   scene: [desk]
   weight: 4
   choices:
     - id: enrol
-      label: "Theo lớp tối ôn lấy chứng chỉ"
+      label: "Theo lớp ôn thi"
       outcomes:
         - weight: 3
           text: "Tan làm bạn lại chạy sang phòng học mượn của một trường gần đó, nhích từng môn một. Ngày cầm chứng chỉ trên tay, nụ cười cứ thế nở trên môi."
@@ -137,7 +137,7 @@
 
 - id: school_open_university
   status: reviewed
-  title: "Học đại học từ xa"
+  title: "Tấm bằng còn thiếu"
   text: "Đi làm bao năm, bạn vẫn canh cánh tấm bằng đại học còn thiếu. Có hệ đào tạo từ xa cho người đi làm, học phí vừa tầm, giờ giấc lại linh hoạt."
   when: "age >= 25 && age <= 60 && facts.edu == \"upper\" && facts.field == \"\" && !in_school && occupation != \"\" && ((territory == \"uk\" && year >= 1971) || (territory == \"china\" && year >= 1979) || (territory == \"india\" && year >= 1985) || (territory startsWith \"vietnam\" && year >= 1993) || (territory == \"russia\" && year >= 1992) || (territory == \"usa\" && year >= 1990) || (territory == \"france\" && year >= 1970) || (territory == \"japan\" && year >= 1985))"
   scene: [desk]
@@ -162,7 +162,7 @@
 
 - id: school_open_graduation
   status: reviewed
-  title: "Ngày nhận bằng muộn"
+  title: "Lời hứa với chính mình"
   text: "Sau mấy năm chắt chiu từng buổi tối và cuối tuần, kỳ thi tốt nghiệp cũng tới. Bạn ngồi trong phòng thi giữa những người cùng cảnh ngộ, mỗi người mang theo một câu chuyện riêng."
   when: "false"
   still: 'in_school' # a graduation held over prison or service comes only if the Life is still enrolled
@@ -192,7 +192,7 @@
 
 - id: school_mature_medicine
   status: reviewed
-  title: "Thi y khi đã đi làm"
+  title: "Giấc mơ áo trắng"
   text: "Mơ ước làm thầy thuốc vẫn chưa nguôi. Trường y có nhận người đã đi làm, nhưng phải theo học sáu năm, ngày đi làm, tối vùi đầu vào sách."
   when: 'age >= 22 && age <= 38 && year >= 1920 && !in_school && !in_prison && !in_service && !held.bachelor_medicine && facts.edu in ["upper", "vocational", "bachelor"] && skills.scholarship >= 30 && facts.status_abroad != "irregular" && (pursuit == "healer" || secondary == "healer" || occupation in ["nurse", "laboratory_tech", "care_worker"])'
   scene: [desk]
@@ -200,7 +200,7 @@
   once: true
   choices:
     - id: enrol
-      label: "Ôn thi và nộp hồ sơ vào trường y"
+      label: "Ôn thi vào trường y"
       outcomes:
         - weight: 2
           text: "Bạn đỗ. Ngày nhập học, bạn ngồi giữa những gương mặt trẻ hơn mình cả chục tuổi, nhưng chẳng ai chép bài chăm bằng bạn."

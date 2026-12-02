@@ -1,8 +1,8 @@
 # Cards referenced by the Occupation catalogue, in addition to their era conditions.
 - id: civil_promotion
   status: reviewed
-  title: Cơ hội tiến thân
-  text: Cấp trên cần người gánh một việc lớn, nhiều người đã nhòm ngó.
+  title: Nấc thang mới
+  text: Cấp trên đang cần người gánh một việc lớn, nhiều kẻ đã bắt đầu nhòm ngó.
   when: age >= 28 && age <= 62 && power >= 20
   pursuits: [civil]
   weight: 5
@@ -11,7 +11,7 @@
       label: Dựa vào công trạng
       outcomes:
         - weight: 2
-          text: Cấp trên ghi công, giao thêm cho bạn nhiều việc hệ trọng.
+          text: Cấp trên ghi nhận công trạng, giao thêm cho bạn nhiều việc hệ trọng.
           effects: { power: 9, renown: 3, money: 0.3 }
           odds:
             - { when: "knowledge >= 50", mult: 1.4, why: kiến thức của bạn hơn hẳn đối thủ }
@@ -24,21 +24,21 @@
       label: Nhờ đường dây quen biết
       outcomes:
         - weight: 2
-          text: Có người trên đỡ lời, quyền hành về tay bạn.
+          text: Có người trên đỡ lời, quyền hành liền về tay bạn.
           effects: { power: 6, relations: 2, money: 0.1 }
           deeds: [bribery]
           odds:
             - { when: "alive.patron >= 1", mult: 1.8, why: người đỡ đầu của bạn còn nhiều thế lực }
         - weight: 1
           bad: true
-          text: Chuyện chạy chọt lọt ra ngoài, ai nấy đều bàn tán.
+          text: Chuyện chạy chọt lọt ra ngoài, cả sở xì xào bàn tán.
           effects: { renown: -4, heat: 6 }
           deeds: [bribery]
 
 - id: trade_partner
   status: reviewed
-  title: Người cộng sự
-  text: Có người ngỏ ý góp chung vốn, lời ăn lỗ chịu để mở rộng làm ăn.
+  title: Chung vốn làm ăn
+  text: Có người ngỏ ý góp chung vốn, lời ăn lỗ chịu để cùng mở rộng đường làm ăn.
   when: age >= 22 && wealth >= 10
   pursuits: [trade]
   weight: 4
@@ -47,7 +47,7 @@
       label: Nhận lời hợp tác
       outcomes:
         - weight: 3
-          text: Hai bên bù trừ cho nhau, tiền lãi chia đều.
+          text: Hai bên ăn ý bù trừ cho nhau, tiền lãi chia đều sòng phẳng.
           effects: { money: 0.9, relations: 2, renown: 5 }
           figures:
             - { role: friend, attachment: 45, loyalty: 60 }
@@ -55,19 +55,19 @@
             - { when: "relations >= 50", mult: 1.4, why: bạn biết chọn người đáng tin }
         - weight: 1
           bad: true
-          text: Người ta cuỗm một mớ rồi lặn mất tăm.
+          text: Đối tác cuỗm một mớ tiền rồi lặn mất tăm.
           effects: { money: -0.4, relations: -3 }
     - id: alone
       label: Tự làm một mình
       outcomes:
         - weight: 1
-          text: Bạn giữ trọn quyền quyết định, làm ăn vừa tầm.
+          text: Bạn giữ trọn quyền quyết định, làm ăn vừa sức vừa tầm.
           effects: { money: 0.2 }
 
 - id: military_promotion
   status: reviewed
-  title: Xét khen thưởng
-  text: Cấp trên đang mở đợt xét khen thưởng, tên bạn nằm trong danh sách đề cử.
+  title: Xét công ban thưởng
+  text: Cấp trên đang mở đợt xét khen thưởng, tên bạn cũng nằm trong danh sách đề cử.
   when: age >= 24 && age <= 55 && power >= 12
   pursuits: [military]
   weight: 5
@@ -76,31 +76,31 @@
       label: Dựa vào chiến công
       outcomes:
         - weight: 2
-          text: Bạn được ghi công, cấp trên tin cậy giao thêm trọng trách.
+          text: Bạn được ghi công, cấp trên tin cậy giao thêm trọng trách mới.
           effects: { power: 7, renown: 3, money: 0.2 }
           odds:
             - { when: "renown >= 15", mult: 1.5, why: chiến công của bạn ai cũng biết }
         - weight: 2
           bad: true
-          text: Kẻ khéo luồn cúi hơn lại được cất nhắc thay bạn.
+          text: Kẻ khéo luồn cúi hơn lại được cất nhắc ngay trước mũi bạn.
           effects: { happiness: -3 }
     - id: patron
       label: Nhờ người trên đỡ đầu
       outcomes:
         - weight: 2
-          text: Nhờ một sĩ quan cấp cao nói giúp, bạn lọt vào mắt xanh của cấp trên.
+          text: Nhờ một sĩ quan cấp cao nói giúp, bạn lọt ngay vào mắt xanh của cấp trên.
           effects: { power: 5, relations: 2 }
           odds:
             - { when: "alive.patron >= 1", mult: 2.0, why: bạn có người có thế lực chống lưng }
         - weight: 1
           bad: true
-          text: Tiếng chạy chọt lan ra, anh em đồng đội dần xa lánh.
+          text: Tiếng chạy chọt lan ra, anh em đồng đội cũng dần xa lánh.
           effects: { relations: -3, renown: -2 }
 
 - id: gang_boss
   status: reviewed
-  title: Địa bàn bỏ ngỏ
-  text: Một tay đầu sỏ vừa ngã ngựa, địa bàn ấy đang không người cầm trịch.
+  title: Địa bàn không chủ
+  text: Một tay đầu sỏ vừa ngã ngựa, cả địa bàn rộng lớn đang không người cầm trịch.
   when: age >= 25 && underworld >= 45 && !in_prison
   pursuits: [gang]
   weight: 7
@@ -109,7 +109,7 @@
       label: Thâu tóm địa bàn
       outcomes:
         - weight: 1.5
-          text: Bạn thâu tóm phần lớn địa bàn, hàng chục tay chân răm rắp nghe lệnh.
+          text: Bạn thâu tóm phần lớn địa bàn, hàng chục tay chân đều răm rắp nghe lệnh.
           effects: { money: 2.2, power: 14, underworld: 5, heat: 15, renown: -3 }
           deeds: [violence]
           odds:
@@ -117,25 +117,25 @@
             - { when: "skills.combat >= 40", mult: 1.3, why: không ai dám thách thức bạn trực tiếp }
         - weight: 2
           bad: true
-          text: Phe đối thủ đánh úp, bạn mất cả tiền bạc lẫn thế lực.
+          text: Phe đối thủ bất ngờ đánh úp, bạn mất sạch cả tiền bạc lẫn thế lực.
           effects: { money: -1.4, power: -12, health: -8, heat: 20 }
           deeds: [violence]
           then: arrest
     - id: front
-      label: Đứng sau giật dây, đẩy người lên thay
+      label: Đứng sau giật dây
       outcomes:
         - weight: 3
-          text: Bạn nắm thực quyền trong bóng tối, chẳng cần lộ mặt.
+          text: Bạn nắm trọn thực quyền trong bóng tối, chẳng cần lộ mặt.
           effects: { money: 0.7, power: 5, underworld: 3, heat: 5 }
           skills: { persuasion: 1 }
           odds:
             - { when: "skills.persuasion >= 35", mult: 1.4, why: bạn thu phục được người dưới trướng }
         - weight: 1
           bad: true
-          text: Kẻ được bạn dựng lên bỗng trở mặt phản bội.
+          text: Kẻ do chính tay bạn dựng lên bỗng trở mặt phản bội.
           effects: { money: -0.5, power: -4, underworld: -5 }
     - id: retire
-      label: Rút lui lúc đang thắng thế
+      label: Rút lui khi đang thắng
       outcomes:
         - weight: 1
           text: Bạn rửa tay gác kiếm, mang theo số tiền đã gom được.
@@ -143,8 +143,8 @@
 
 - id: corrupt_patron
   status: reviewed
-  title: Chạy chọt
-  text: Một chỗ béo bở vừa mở ra, giới thạo tin đều ngầm hiểu cái giá phải trả.
+  title: Chỗ béo bở
+  text: Một chỗ béo bở vừa mở ra, ai trong giới thạo tin cũng ngầm hiểu cái giá phải trả.
   when: age >= 25 && power >= 10 && wealth >= 10
   pursuits: [corrupt]
   weight: 7
@@ -160,14 +160,14 @@
             - { when: "alive.patron >= 1", mult: 1.6, why: người đỡ đầu đứng ra bảo lãnh cho bạn }
         - weight: 1
           bad: true
-          text: Kẻ nhận tiền của bạn bỗng rớt đài trước khi kịp lo xong việc.
+          text: Kẻ nhận tiền của bạn bỗng rớt đài ngay trước khi kịp lo xong việc.
           effects: { money: -1.4, power: -4, heat: 12 }
           deeds: [bribery]
     - id: undermine
-      label: Tung tin xấu hạ bệ đối thủ
+      label: Tung tin hạ bệ đối thủ
       outcomes:
         - weight: 2
-          text: Đối thủ ngã ngựa, phần béo bở của kẻ đó dồn sang tay bạn.
+          text: Đối thủ ngã ngựa, phần lợi béo bở ấy liền dồn sang tay bạn.
           effects: { power: 7, renown: -3, heat: 5 }
           skills: { persuasion: 1, deception: 1 }
           deeds: [fraud]
@@ -175,7 +175,7 @@
             - { when: "skills.persuasion >= 30", mult: 1.5, why: bạn khéo uốn lưỡi khiến ai nghe cũng tin }
         - weight: 2
           bad: true
-          text: Đối thủ phản đòn, đẩy bạn vào thế đối đầu với cả đám đông.
+          text: Đối thủ phản đòn bất ngờ, đẩy bạn vào thế đối đầu với cả đám đông.
           effects: { power: -4, renown: -5, heat: 12 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
@@ -183,13 +183,13 @@
       label: Chờ thời cơ
       outcomes:
         - weight: 2
-          text: Bạn tiến từng bước chậm mà chắc.
+          text: Bạn chọn cách tiến từng bước chậm mà chắc.
           effects: { power: 2, money: 0.1 }
 
 - id: con_partner
   status: reviewed
-  title: Đồng bọn đòi chia phần
-  text: Kẻ chung hội chung thuyền đòi chia đôi phần lợi, dù chính bạn là người bày ra cả ván cờ.
+  title: Chia phần không đều
+  text: Kẻ chung hội chung thuyền đòi chia đôi phần lợi, dù chính tay bạn là người bày ra cả ván cờ.
   when: age >= 20 && alive.accomplice >= 1
   pursuits: [con]
   weight: 5
@@ -198,27 +198,27 @@
       label: Chấp nhận chia đều
       outcomes:
         - weight: 3
-          text: Hai bên đều hả hê, tình nghĩa càng thêm bền chặt.
+          text: Hai bên đều hả hê, tình nghĩa anh em càng thêm bền chặt.
           effects: { money: -0.5, heat: -4 }
     - id: cheat
-      label: Nuốt phần lớn, lừa luôn đồng bọn
+      label: Lừa luôn đồng bọn
       outcomes:
         - weight: 2
-          text: Người kia ngây thơ chẳng mảy may nghi ngờ.
+          text: Kẻ kia ngây thơ chẳng mảy may nghi ngờ gì.
           effects: { money: 1.0 }
           skills: { deception: 1 }
           deeds: [fraud]
         - weight: 2
           bad: true
-          text: Đồng bọn đánh hơi thấy gian trá, lập tức trở mặt đi tố cáo.
+          text: Đồng bọn đánh hơi thấy mùi gian trá, lập tức trở mặt đi tố cáo.
           effects: { money: -1.2, heat: 22, renown: -5, relations: -3 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
           then: arrest
 - id: work_land_first_shift
   status: reviewed
-  title: Buổi làm đầu tiên
-  text: Bạn đi theo người làm lâu năm để học việc. Vừa tới nơi, người ấy đã bảo bạn xắn tay áo.
+  title: Buổi đầu học việc
+  text: Bạn theo chân người làm lâu năm để học việc. Vừa tới nơi, người ấy đã bảo bạn xắn tay áo lên.
   when: occupation_years <= 2
   scene: [day]
   weight: 1
@@ -238,7 +238,7 @@
 - id: work_land_read_the_weather
   status: reviewed
   title: Nhìn trời tính việc
-  text: Trời đang quang, nhưng gió bỗng đổi chiều. Mọi người nhìn sang bạn, chờ xem có nên làm tiếp.
+  text: Trời đang quang đãng, nhưng gió bỗng đổi chiều. Mọi người nhìn sang bạn, chờ xem có nên làm tiếp hay không.
   scene: [day]
   weight: 1
   once: true
@@ -256,7 +256,7 @@
 
 - id: work_land_new_hands
   status: reviewed
-  title: Người mới vào làm
+  title: Chia việc cho người mới
   text: Mấy người mới đến đứng chờ bạn chia việc. Có người từng làm qua, có người còn lóng ngóng.
   scene: [day]
   weight: 1
@@ -275,7 +275,7 @@
 
 - id: work_shop_first_task
   status: reviewed
-  title: Làm thử một lần
+  title: Tay nghề buổi đầu
   text: Người chỉ việc làm mẫu cho bạn xem, rồi lùi sang một bên để bạn tự làm.
   when: occupation_years <= 2
   scene: [day]
@@ -295,7 +295,7 @@
 
 - id: work_shop_flawed_batch
   status: reviewed
-  title: Lô hàng bị trả lại
+  title: Lô hàng lỗi
   text: Một lô hàng vừa giao bị trả lại. Mọi người nhờ bạn dò xem lỗi từ công đoạn nào.
   scene: [day]
   weight: 1
@@ -314,7 +314,7 @@
 
 - id: work_shop_late_delivery
   status: reviewed
-  title: Vật liệu về trễ
+  title: Chờ vật liệu
   text: Bên giao vật liệu báo sẽ đến muộn. Cả nhóm quay sang hỏi bạn nên làm gì trong lúc chờ.
   scene: [day, rain]
   weight: 1
@@ -353,7 +353,7 @@
 
 - id: work_service_taking_over
   status: reviewed
-  title: Một buổi thay người
+  title: Làm thay một buổi
   text: Một người làm cùng xin nghỉ đột xuất. Họ nhờ bạn trông giúp phần việc đang dở.
   scene: [day]
   weight: 1
@@ -391,7 +391,7 @@
 
 - id: work_discreet_first_task
   status: reviewed
-  title: Một việc nhỏ
+  title: Việc vặt đầu tiên
   text: Người dẫn bạn vào nhóm giao cho bạn một việc vặt rồi bảo cứ làm xong đã, chuyện khác tính sau.
   when: occupation_years <= 2
   scene: [night]
@@ -411,7 +411,7 @@
 
 - id: work_discreet_delayed_pay
   status: reviewed
-  title: Đến hẹn chưa trả
+  title: Nợ công
   text: Đã qua hai lần hẹn mà người thuê bạn vẫn chưa trả đủ tiền công. Mỗi lần gặp, họ lại bảo chờ thêm.
   scene: [night]
   weight: 1
@@ -430,7 +430,7 @@
 
 - id: work_discreet_group_dispute
   status: reviewed
-  title: Chia phần
+  title: Chia phần không đều
   text: Hai người trong nhóm cãi nhau vì ai cũng cho rằng mình bị chia ít. Họ tìm đến bạn để phân xử.
   scene: [night]
   weight: 1
@@ -476,7 +476,7 @@
 
 - id: work_field_worker_pay_in_kind
   status: reviewed
-  title: Trả công bằng nông sản
+  title: Trả công bằng lúa gạo
   text: Chủ ruộng than năm nay tiền mặt khan, muốn trả công vụ này bằng lúa gạo.
   scene: [day]
   weight: 1
@@ -503,7 +503,7 @@
 
 - id: work_rice_farmer_water_turn
   status: reviewed
-  title: Đến lượt tháo nước
+  title: Tranh nước đầu mương
   text: Ruộng nhà khô nứt mà nước mương cứ chảy thẳng sang thửa bên cạnh, dù đã đến lượt bạn.
   scene: [day]
   weight: 1
@@ -616,7 +616,7 @@
 
 - id: work_carpenter_warped_wood
   status: reviewed
-  title: Tấm gỗ cong vênh
+  title: Cánh tủ cong
   text: Khách đến lấy chiếc tủ hẹn từ trước, nhưng tấm cánh làm bằng gỗ chưa kịp phơi đã bắt đầu cong.
   scene: [day]
   weight: 1
@@ -638,7 +638,7 @@
 
 - id: work_carpenter_apprentice_joint
   status: reviewed
-  title: Mối ghép của người học việc
+  title: Mộng ghế lỏng
   text: Người học việc mới ghép mộng cho một chiếc ghế, lỏng đến mức lắc là kêu. Họ đứng nhìn bạn, chờ bạn nói.
   scene: [day]
   weight: 1
@@ -660,7 +660,7 @@
 
 - id: work_smith_cracked_blade
   status: reviewed
-  title: Lưỡi dao nứt khi tôi
+  title: Vết nứt trên lưỡi thép
   text: Lưỡi dao vừa nhúng vào nước đã nứt một đường mảnh. Người đặt hàng sắp đến lấy.
   scene: [day, fire]
   weight: 1
@@ -710,7 +710,7 @@
 
 - id: work_tailor_wrong_measure
   status: reviewed
-  title: Số đo sai
+  title: Lệch số đo
   text: Khách thử chiếc áo vừa may xong thì tay áo ngắn hẳn một đoạn. Bạn lật sổ thì thấy số đo ghi lẫn.
   scene: [day]
   weight: 1
@@ -732,7 +732,7 @@
 
 - id: work_tailor_holiday_rush
   status: reviewed
-  title: Đơn may dồn dịp lễ
+  title: Mùa lễ dồn đơn
   text: Gần ngày lễ lớn, khách ùa đến đặt đồ cùng một lúc. Sổ đơn đầy mà ngày còn lại chỉ đếm trên đầu ngón tay.
   scene: [day]
   weight: 1
@@ -784,7 +784,7 @@
 
 - id: work_miner_ore_count
   status: reviewed
-  title: Tính công theo xe quặng
+  title: Thiếu hai xe quặng
   text: Cuối ca, người ghi sổ đếm thiếu hai xe quặng so với số bạn nhớ đã chuyển ra.
   scene: [day]
   weight: 1
@@ -809,7 +809,7 @@
 
 - id: work_mason_cracked_wall
   status: reviewed
-  title: Vết nứt trên bức tường mới xây
+  title: Vết nứt trên tường mới
   text: Sáng ra bạn thấy một đường nứt mảnh chạy dọc bức tường vừa xây hôm qua. Chủ nhà chưa kịp để ý.
   scene: [day]
   weight: 1
@@ -834,7 +834,7 @@
 
 - id: work_mason_cheap_foundation
   status: reviewed
-  title: Cái móng bị rút bớt
+  title: Móng nông
   text: Chủ công trình muốn tiết kiệm nên bảo bạn đào móng nông hơn bản vẽ, nói rằng nhà nhỏ thế này chẳng sao.
   scene: [day]
   weight: 1
@@ -860,7 +860,7 @@
 
 - id: work_loom_worker_thread_snaps
   status: reviewed
-  title: Sợi đứt liên tục
+  title: Khung dệt đứt sợi
   text: Từ sáng, khung dệt của bạn cứ đứt sợi sau vài tấc. Người đứng máy bên cạnh ngó sang cười, bảo chắc do bạn căng quá tay.
   scene: [day]
   weight: 1
@@ -913,7 +913,7 @@
 
 - id: work_cook_out_of_stock
   status: reviewed
-  title: Hết nguyên liệu giờ cao điểm
+  title: Cạn hàng giờ cao điểm
   text: Đang giờ cao điểm, món bán chạy nhất bỗng cạn sạch nguyên liệu chính trong khi khách vẫn xếp hàng dài.
   scene: [day, hearth]
   weight: 1
@@ -941,7 +941,7 @@
 
 - id: work_cook_house_recipe
   status: reviewed
-  title: Công thức riêng của bếp
+  title: Bí quyết nhà bếp
   text: Một khách quen tấm tắc món tủ của bếp rồi gạ bạn bán lại công thức, hứa trả công hậu hĩnh.
   scene: [day, hearth]
   weight: 1
@@ -968,7 +968,7 @@
 
 - id: work_shop_assistant_extra_change
   status: reviewed
-  title: Tiền thừa trong tay khách
+  title: Tiền khách đưa dư
   text: Khách trả tiền xong bước ra cửa, bạn đếm lại ngăn kéo thì thấy họ đưa dư một tờ.
   scene: [day]
   weight: 1
@@ -1018,7 +1018,7 @@
 
 - id: work_army_service_drill
   status: reviewed
-  title: Buổi tập dưới nắng
+  title: Thao trường nắng gắt
   text: Cả đơn vị đứng tập dưới nắng gắt từ sáng. Người cạnh bạn bắt đầu lảo đảo mà chỉ huy chưa cho nghỉ.
   scene: [day, rifle]
   weight: 1
@@ -1043,7 +1043,7 @@
 
 - id: work_army_service_hard_order
   status: reviewed
-  title: Lệnh đi chỗ hiểm
+  title: Lệnh vào chỗ hiểm
   text: Cấp trên điều đơn vị vào một nhiệm vụ ai cũng thấy rõ là hiểm nguy mà lại thiếu chuẩn bị.
   scene: [night, rifle]
   weight: 1
@@ -1075,7 +1075,7 @@
 
 - id: work_reporter_anonymous_source
   status: reviewed
-  title: Nguồn tin xin giấu tên
+  title: Nguồn tin giấu mặt
   text: Một người tìm gặp bạn, muốn khui chuyện khuất tất ở chỗ làm nhưng ra điều kiện phải giấu kín tên.
   when: year >= 1870
   scene: [night]
@@ -1104,7 +1104,7 @@
 
 - id: work_reporter_deadline
   status: reviewed
-  title: Sát giờ chốt bài
+  title: Giờ khóa trang
   text: Chỉ còn ít phút nữa là khóa trang mà tin bài mới xong một nửa. Người nhận bài đã đứng chờ sẵn bên bàn.
   when: year >= 1870
   scene: [day]
@@ -1132,7 +1132,7 @@
 
 - id: work_school_teacher_slow_pupil
   status: reviewed
-  title: Học trò theo không kịp
+  title: Học trò cuối lớp
   text: Có học trò ngồi cuối lớp mỗi ngày một im lặng, bài vở bỏ dở. Các bạn đã bắt đầu cười chê.
   scene: [day]
   weight: 1
@@ -1156,7 +1156,7 @@
 
 - id: work_school_teacher_parent_gift
   status: reviewed
-  title: Món quà của phụ huynh
+  title: Giỏ quà phụ huynh
   text: Phụ huynh của một học trò mang tới biếu bạn một giỏ quà lớn, vừa nói vừa nhắc tới kỳ xếp loại sắp tới.
   scene: [day]
   weight: 1
@@ -1183,7 +1183,7 @@
 
 - id: work_dock_worker_heavy_load
   status: reviewed
-  title: Kiện hàng quá nặng
+  title: Kiện hàng nặng vai
   text: Một kiện hàng lớn vừa hạ xuống tàu, đốc công gọi hai người vào vác. Nhìn qua, bạn biết sức hai người không kham nổi.
   scene: [day]
   weight: 1
@@ -1213,7 +1213,7 @@
 
 - id: work_dock_worker_missing_crate
   status: reviewed
-  title: Thùng hàng thiếu
+  title: Thùng hàng thất lạc
   text: Khi kiểm lại cuối ca, thùng hàng của một chủ tàu thiếu mất một kiện, đúng chỗ nhóm bạn bốc dỡ.
   scene: [night]
   weight: 1
@@ -1238,7 +1238,7 @@
 
 - id: work_courier_misaddressed
   status: reviewed
-  title: Gói hàng ghi sai địa chỉ
+  title: Gói hàng lạc địa chỉ
   text: Bạn đi mòn chân mà vẫn không tìm ra địa chỉ trên gói hàng. Người dân quanh đó nói chưa nghe tên ấy bao giờ.
   scene: [day]
   weight: 1
@@ -1262,7 +1262,7 @@
 
 - id: work_courier_flooded_road
   status: reviewed
-  title: Đường ngập giữa chuyến giao
+  title: Đường ngập ngày mưa
   text: Trận mưa đêm qua làm đoạn đường quen ngập sâu quá mắt cá. Hôm nay lại có gói hàng cần giao gấp.
   scene: [day, rain]
   weight: 1
@@ -1289,7 +1289,7 @@
 
 - id: work_innkeeper_unpaid_guest
   status: reviewed
-  title: Khách trọ không trả tiền
+  title: Khách trọ khất tiền
   text: Một khách trọ ở lại ba đêm rồi tìm cách tránh mặt bạn mỗi lần bạn nhắc tới tiền phòng.
   scene: [day]
   weight: 1
@@ -1314,7 +1314,7 @@
 
 - id: work_innkeeper_full_house
   status: reviewed
-  title: Khách đến khi hết phòng
+  title: Đêm kín phòng
   text: Trời tối mà quán đã kín khách. Lúc ấy một gia đình mệt lử xin bạn cho tá túc một đêm.
   scene: [night]
   weight: 1
@@ -1366,7 +1366,7 @@
 
 - id: work_nurse_family_questions
   status: reviewed
-  title: Người nhà hỏi về bệnh tình
+  title: Câu hỏi ngoài hành lang
   text: Người nhà của một người bệnh nặng nắm tay bạn hỏi liệu có qua khỏi không. Bác sĩ đang bận ở nơi khác.
   when: year >= 1920
   scene: [day]
@@ -1414,7 +1414,7 @@
 
 - id: work_illicit_gambler_debtor
   status: reviewed
-  title: Con bạc xin ghi nợ
+  title: Tay bạc khát nước
   text: Một tay bạc quen mặt thua cháy túi, nài bạn cho ghi nợ thêm một ván, thề mai trả cả vốn lẫn lãi.
   scene: [night, gambling_table]
   weight: 1

@@ -23,7 +23,7 @@ How work moves from an idea to a commit. Read this with `docs/roadmap.md` (what 
 1. Read the review findings yourself; fix the medium/high ones the fix round left (it often does little) — small fixes are done directly, not as new tickets.
 2. Run both gates yourself: `make check` (fast, budget 60 s, fails above 120 s; currently ~33–36 s on an idle machine) and `make check-slow`. The budget is measured on the 32-core developer machine; CD (`.github/workflows/cd.yml`) runs on a 4-vCPU runner and overrides it (`BUDGET_WARN`/`BUDGET_FAIL`, with `GOGC=100` and `GOMEMLIMIT` to fit its 16 GB), so a suite that grows shows up here first. The run samples the CPU before its steps start (`scripts/cpu-busy.sh`): on a machine already `BUDGET_BUSY` (50) % busy with other work, such as a balance run, going over the hard limit is reported as a warning, not a failure; rerun on an idle machine to measure. Bint only knows what its verify command ran.
 3. Open the game in a real browser for anything visible: a phase once passed every test while the page crashed in Chrome.
-4. Proofread new player text (rules in `AGENTS.md`, "Player-facing Vietnamese text"), at least by a machine scan for the hard rules.
+4. Proofread new player text (rules in `AGENTS.md`, "Player-facing Vietnamese text"), at least by a machine scan for the hard rules, and read it against the author's voice (`docs/vietnamese-voice.md`).
 5. Update the golden replay only for an intended change and say why in the commit: `make golden` re-searches its seeds and rewrites `golden.json` with the `golden.sha256` fingerprint; review the diff. Engine tests run on the fixture catalogue of `server/internal/engine/testdata/fixture` or search seeds with `seedsearch.First`, never a pinned seed on shipped content (ADR 0014).
 6. Commit one phase per commit, English message ending with the Co-Authored-By line; keep human review batches and tool fixes in their own commits. Never commit `.bint/config.yml` edits you did not make.
 
@@ -45,13 +45,13 @@ Each kind of unit has a skill with its full checklist (every file, lint fixture,
 | an engine feature or system | `add-engine-feature` |
 
 More cards for an existing unit need no skill of their own: measure with `content-coverage`, write by the content
-pipeline below, polish with `vi-voice-polish`.
+pipeline below in the author's voice (`docs/vietnamese-voice.md`), polish with `vi-voice-polish`, refine older text with `vi-voice-refine`.
 
 ## Content pipeline
 
 Adding content (ADR 0014): `make check` runs engine tests on the fixture catalogue, so new cards do not break it. The golden replay runs on shipped content: after a content change run `make golden` (it searches the seeds again) and commit the diff. The balance gates (`make balance-gates`) measure the shipped catalogue on purpose: pacing, dark vs bright, every Realm reachable, Afterlife vs Life density. Run them after a content wave; a red gate means retune the content (weights, `when`, odds), not the gate.
 
-Order for every content wave: **Bint writes (draft) → Gemini polishes the voice → AI pass checks wording and accuracy (checked) → human reviews (reviewed) → commit**.
+Order for every content wave: **Bint writes (draft, in the author's voice: `docs/vietnamese-voice.md`) → Gemini polishes the voice → AI pass checks wording and accuracy (checked) → human reviews (reviewed) → commit**.
 
 - Polish: the user runs Gemini/Antigravity with `.agents/skills/vi-voice-polish`. `make polish-todo` lists what is due (the ledger `content/reviews/polish.yml` skips what was polished, unless its wording changed); `make polish-check` (tools/polishcheck) rejects any change that is not player wording. Status changes are accepted only when a review verdict backs them.
 - AI pass: `cd tools && go run ./contentreview print ../content <bucket>` to read a bucket with its brief, `… record … <card> ok|flag "note"` to record; ok moves draft → checked.

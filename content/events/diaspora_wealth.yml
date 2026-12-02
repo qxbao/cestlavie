@@ -13,8 +13,8 @@
 # --- Vietnam: family -----------------------------------------------------------------------------------------------
 - id: dw_vn_remit_parents
   status: reviewed
-  title: "Gửi tiền về cho người lớn trong nhà"
-  text: "Thư nhà kể người lớn tuổi trong nhà đã yếu, mái nhà dột mỗi mùa mưa, thuốc men tốn hơn trước. Hồi bạn đi, người nhà không đòi gì cả. Giờ trong họ, bạn là người có của nhất."
+  title: "Khoản tiền gửi về"
+  text: "Thư nhà kể người lớn trong nhà đã yếu, mái nhà dột mỗi mùa mưa, thuốc men cũng tốn kém hơn trước. Hồi bạn ra đi, chẳng ai đòi hỏi gì. Giờ trong họ, bạn là người có của nhất."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1980 && age >= 25 && wealth >= 65 && (alive.mother > 0 || alive.father > 0)'
   scene: [envelope, ledger]
   weight: 15
@@ -24,7 +24,7 @@
       label: "Gửi tiền đều đặn mỗi tháng"
       outcomes:
         - weight: 4
-          text: "Từ đó tháng nào cũng có một khoản gửi về. Thuốc men không còn là nỗi lo; cả xóm nhắc nhau nhà ấy có người đi nước ngoài."
+          text: "Từ đó tháng nào cũng có một khoản tiền gửi về. Thuốc men không còn là nỗi lo; cả xóm nhắc nhau nhà ấy có người đi nước ngoài."
           effects: { money: -0.2, relations: 3, happiness: 2 }
         - weight: 1
           bad: true
@@ -33,7 +33,7 @@
           odds:
             - { when: 'year <= 1994', mult: 4, why: "thời đó chưa có đường chuyển tiền chính thức thuận tiện cho người ở nước ngoài" }
     - id: lump
-      label: "Gửi một khoản lớn để sửa nhà và lo cho tuổi già của người trong nhà"
+      label: "Gửi một khoản lớn sửa nhà, lo tuổi già"
       outcomes:
         - weight: 3
           text: "Căn nhà được lợp lại, gian thờ được sơn mới. Trong lá thư hồi âm, những dòng chữ run run cảm ơn bạn nhiều hơn tiền bạc cần nghe."
@@ -53,7 +53,7 @@
           effects: { money: -0.3, relations: 2, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Mấy tháng sau người lớn tuổi muốn về lại quê, nói ở đây không ai để chuyện trò. Bạn đưa về, lòng vừa thương vừa day dứt."
+          text: "Mấy tháng sau người lớn tuổi đòi về lại quê, bảo ở đây không có ai để chuyện trò. Bạn đành đưa về, lòng vừa thương vừa day dứt."
           effects: { money: -0.4, happiness: -3 }
     - id: gifts
       label: "Chỉ gửi quà mỗi dịp Tết"
@@ -64,8 +64,8 @@
 
 - id: dw_vn_remit_siblings
   status: reviewed
-  title: "Tiền cho anh chị em ở quê"
-  text: "Anh chị em ở quê nhắn các cháu sắp lên lớp lớn, lại có người trong họ muốn mở quán. Chẳng ai nói thẳng chuyện tiền nong, nhưng ai cũng biết bạn ở xa và khá giả."
+  title: "Nghĩa tình anh em"
+  text: "Anh chị em ở quê nhắn các cháu sắp lên lớp lớn, lại có người trong họ muốn mở quán. Chẳng ai mở miệng nói thẳng chuyện tiền nong, nhưng ai cũng biết bạn ở xa và khá giả."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1985 && age >= 25 && wealth >= 70 && alive.sibling > 0'
   scene: [hearth, envelope]
   weight: 10
@@ -102,8 +102,8 @@
 
 - id: dw_vn_village_house
   status: reviewed
-  title: "Căn nhà ở làng"
-  text: "Những lần về quê, bạn nhận ra đời mình giờ có hai chỗ: nơi đang sống và nơi mình lớn lên. Ngôi nhà cũ ở quê đã xuống cấp, và cả xóm hay hỏi khi nào bạn xây lại."
+  title: "Nếp nhà nơi cố hương"
+  text: "Những lần về quê, bạn chợt nhận ra đời mình giờ có hai chốn: nơi đang sống và nơi mình lớn lên. Ngôi nhà cũ ở quê đã xuống cấp, và cả xóm cứ hay hỏi khi nào bạn xây lại."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1990 && age >= 35 && wealth >= 75'
   scene: [village, day]
   weight: 10
@@ -136,8 +136,8 @@
 
 - id: dw_vn_village_school
   status: reviewed
-  title: "Một việc cho quê hương"
-  text: "Về quê, bạn thấy ngôi trường dột và con đường lầy lội mỗi mùa mưa, trẻ con đi học phải xách dép. Người trong xã gợi ý nhẹ nhàng rằng quê mình cần một người có lòng và có của."
+  title: "Tấm lòng với quê hương"
+  text: "Về quê, bạn thấy ngôi trường dột nát và con đường lầy lội mỗi mùa mưa, trẻ con đi học phải xách dép. Người trong xã gợi ý nhẹ nhàng rằng quê mình đang cần một người có lòng và có của."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1995 && age >= 40 && wealth >= 80'
   scene: [village, day]
   weight: 10
@@ -169,7 +169,7 @@
 # --- Vietnam: investment at home -----------------------------------------------------------------------------------
 - id: dw_vn_foreign_investment_law
   status: reviewed
-  title: "Chính sách mới đón Việt kiều về đầu tư"
+  title: "Cửa mở cho người về"
   text: "Từ Luật Đầu tư nước ngoài cuối năm 1987, nhà nước mở lời mời người Việt ở nước ngoài về làm ăn. Trong cộng đồng người háo hức, kẻ nghi ngờ; còn bạn vừa nghe một người bạn cũ nhắc tới cơ hội ở quê."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1988 && year <= 2003 && age >= 30 && age <= 70 && wealth >= 70'
   scene: [city, desk]
@@ -217,7 +217,7 @@
 
 - id: dw_vn_partner_trouble
   status: reviewed
-  title: "Đối tác trong nước"
+  title: "Bạn làm ăn chốn cũ"
   text: "Cuộc làm ăn ở quê không còn là chuyện hợp đồng nữa. Đối tác tránh mặt, sổ sách không khớp, còn nhà máy hay cửa hàng vẫn mở cửa mỗi sáng như chưa có gì xảy ra."
   when: "false"
   still: 'abroad && origin startsWith "vietnam"'
@@ -251,7 +251,7 @@
 
 - id: dw_vn_resolution_36
   status: reviewed
-  title: "Quê nhà mở rộng cửa đón Việt kiều"
+  title: "Lời mời từ quê nhà"
   text: "Từ khi Nghị quyết số 36 của Bộ Chính trị về công tác đối với người Việt Nam ở nước ngoài ra đời năm 2004, các đoàn Việt kiều về nước ngày càng đông, thủ tục cũng gọn dần. Lần này, không ai mời bạn đến xem cho biết nữa. Họ mời bạn bỏ vốn."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 2004 && age >= 30 && age <= 70 && wealth >= 75'
   scene: [city, desk]
@@ -292,7 +292,7 @@
 
 - id: dw_vn_buy_property
   status: reviewed
-  title: "Mua nhà ở quê"
+  title: "Mảnh đất quê nhà"
   text: "Nhiều năm bạn tưởng người Việt ở nước ngoài chỉ có thể thuê chứ không được đứng tên nhà ở trong nước. Nhưng luật nhà ở đã nới ra cho Việt kiều, giá nhà ở các thành phố lớn thì cứ lên mãi."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 2008 && age >= 30 && wealth >= 70'
   scene: [city, day]
@@ -332,7 +332,7 @@
 
 - id: dw_vn_land_dispute
   status: reviewed
-  title: "Tranh chấp nhà đất với họ hàng"
+  title: "Tranh chấp trong họ"
   text: "Mảnh đất và ngôi nhà ở quê, ngày xưa chẳng ai muốn tranh, giờ giá lên gấp nhiều lần. Người này đòi chia theo giấy tờ, người kia nhắc công trông nom nhiều năm, còn bạn là người ở xa và có của."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1993 && age >= 30 && wealth >= 65 && (alive.sibling + alive.mother + alive.father) > 0'
   scene: [village, day]
@@ -371,7 +371,7 @@
 # --- Vietnam: standing in the diaspora and at home ----------------------------------------------------------------
 - id: dw_vn_charity_gala
   status: reviewed
-  title: "Đêm từ thiện của cộng đồng"
+  title: "Đêm hội đồng hương"
   text: "Hội đồng hương nhờ bạn đứng ra bảo trợ một đêm gây quỹ giúp đồng bào vùng bão lụt ở quê nhà. Tên bạn sẽ in lên thiệp mời, và không ai quên rằng bạn là một trong những người khá giả nhất cộng đồng."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1995 && age >= 35 && wealth >= 80'
   scene: [western_street, night]
@@ -405,7 +405,7 @@
 
 - id: dw_vn_home_honour
   status: reviewed
-  title: "Bằng khen từ quê nhà"
+  title: "Tấm bằng khen"
   text: "Một cán bộ từ cơ quan phụ trách người Việt ở nước ngoài mời bạn về dự buổi gặp mặt các Việt kiều tiêu biểu, nơi bạn sẽ nhận bằng khen vì những đóng góp cho quê hương. Lời mời lịch sự và rất trang trọng."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 2004 && age >= 40 && wealth >= 85 && relations >= 40'
   scene: [desk, day]
@@ -433,7 +433,7 @@
 
 - id: dw_vn_children_language
   status: reviewed
-  title: "Con không nói được tiếng Việt"
+  title: "Tiếng nói của con"
   text: "Bạn nghe các con cười nói với bạn bè, thứ tiếng của nơi này, nhanh và trôi chảy. Khi bạn gọi về quê, các con đứng cạnh, hiểu lõm bõm, và không biết nói câu nào với ông bà."
   when: 'abroad && origin startsWith "vietnam" && !in_prison && year >= 1985 && age >= 35 && years_here >= 10 && wealth >= 60 && alive.child > 0'
   scene: [hearth, day]
@@ -497,7 +497,7 @@
 # --- China: Hoa kiều -----------------------------------------------------------------------------------------------
 - id: dw_cn_qiaoxiang
   status: reviewed
-  title: "Quê hương mời người xa xứ về đầu tư"
+  title: "Tiếng gọi cố hương"
   text: "Từ khi Trung Quốc ban hành luật liên doanh với nước ngoài năm 1979 và mở các đặc khu ven biển, những huyện quê của người đi xa gửi thư mời Hoa kiều về làm ăn. Nhiều người trong hội đồng hương đã về, và bạn nghe họ kể chuyện nhà máy mới."
   when: 'abroad && origin == "china" && !in_prison && year >= 1979 && age >= 30 && age <= 70 && wealth >= 70'
   scene: [city, desk]
@@ -531,7 +531,7 @@
 
 - id: dw_cn_remit_family
   status: reviewed
-  title: "Tiền gửi về cho người thân ở quê"
+  title: "Gánh nặng quê nhà"
   text: "Từ nước ngoài, bạn vẫn giữ thói quen gửi tiền về cho người thân qua tiệm chuyển tiền của người đồng hương, như bao Hoa kiều trước bạn. Lần này người nhà viết thư kể họ cần sửa nhà, và người em muốn đi học nghề."
   when: 'abroad && origin == "china" && !in_prison && year >= 1979 && age >= 25 && wealth >= 65 && (alive.mother + alive.father + alive.sibling) > 0'
   scene: [envelope, ledger]
@@ -567,7 +567,7 @@
 # --- India: kiều dân Ấn ------------------------------------------------------------------------------------------
 - id: dw_in_nri_invest
   status: reviewed
-  title: "Ấn Độ mở cửa cho người xa xứ"
+  title: "Cánh cửa mở về Ấn"
   text: "Từ khi Ấn Độ nới nền kinh tế vào năm 1991, những người Ấn ở nước ngoài thấy quê nhà đổi từng năm: tài khoản ngoại tệ lãi cao, ngành phần mềm nở rộ, những khu nhà mới ở các thành phố lớn. Bạn nghe bạn bè nói về cơ hội, và cũng nghe nói về những cú ngã."
   when: 'abroad && origin == "india" && !in_prison && year >= 1991 && age >= 30 && age <= 70 && wealth >= 70'
   scene: [city, desk]
@@ -605,7 +605,7 @@
 
 - id: dw_in_parents_care
   status: reviewed
-  title: "Chăm sóc cha mẹ từ xa"
+  title: "Chữ hiếu phương xa"
   text: "Ở quê, người lớn tuổi trong nhà ngày càng yếu và nhắn rằng không muốn làm phiền bạn. Trong khi đó, giữa hai nơi, bạn tự hỏi liệu chuyện thuê người chăm sóc có thay được bàn tay con cái hay không."
   when: 'abroad && origin == "india" && !in_prison && year >= 1975 && age >= 35 && wealth >= 65 && (alive.mother > 0 || alive.father > 0)'
   scene: [hearth, night]

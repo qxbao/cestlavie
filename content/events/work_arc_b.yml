@@ -9,7 +9,7 @@
 # --- Offers through people --------------------------------------------------------------------------------------------
 - id: work_via_friend
   status: reviewed
-  title: "Bạn thân giới thiệu việc"
+  title: "Chỗ dựa của bạn thân"
   text: "Người bạn thân đang làm ở chỗ thiếu người, bảo đã ghi sẵn tên bạn vào danh sách, chỉ chờ bạn gật đầu."
   when: 'age >= 20 && age <= 60 && !retired && kin.close.friend > 0'
   scene: [day, desk]
@@ -41,7 +41,7 @@
 
 - id: work_via_colleague
   status: reviewed
-  title: "Lời nhắn từ đồng nghiệp cũ"
+  title: "Lời nhắn từ người cũ"
   text: "Một người từng làm chung nhắn sang, bảo chỗ mới đang cần người thạo việc. Họ đã tiến cử tên bạn với cấp trên."
   when: 'age >= 22 && age <= 58 && !retired && occupation != "" && occupation_years >= 3'
   scene: [day, desk]
@@ -69,7 +69,7 @@
 
 - id: work_via_relative
   status: reviewed
-  title: "Người nhà tiến cử"
+  title: "Cửa người nhà"
   text: "Anh chị em trong nhà báo chỗ quen đang thiếu người, đã mở lời giới thiệu bạn với người phụ trách."
   when: 'age >= 18 && age <= 55 && !retired && alive.sibling > 0 && !abroad'
   scene: [day, hearth]
@@ -101,7 +101,7 @@
 # --- The free dream-job row -------------------------------------------------------------------------------------------
 - id: dream_job_try
   status: reviewed
-  title: "Tin từ chỗ hằng mong"
+  title: "Hồi âm từ chỗ hằng mong"
   text: "Chỗ làm bạn vẫn mơ ước bấy lâu nay vừa có hồi âm."
   when: "false"
   still: 'age >= 18 && !retired'
@@ -126,7 +126,7 @@
 
 - id: work_cutback_after_promotion
   status: reviewed
-  title: "Cắt giảm sau khi lên chức"
+  title: "Danh sách cắt giảm"
   text: "Bạn vừa nhận thêm trọng trách chưa được bao lâu thì chỗ làm báo túng thiếu. Danh sách cắt giảm nhân sự vừa dán ra, có tên bạn trong đó."
   when: 'occupation != "" && occupation_years >= 3 && occupation_years <= 14 && age <= 58'
   scene: [desk, day]
@@ -187,7 +187,7 @@
 
 - id: civil_exam_last_chance
   status: reviewed
-  title: "Lần thi cuối trước ngưỡng tuổi"
+  title: "Ngưỡng tuổi công chức"
   text: "Sang năm là bạn quá tuổi dự thi công chức. Đứng nhìn tờ thông báo dán ngoài cổng cơ quan, bạn biết đây là cơ hội chót."
   when: 'age >= 32 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1946) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992))'
   scene: [desk]
@@ -211,7 +211,7 @@
 # --- State job assignment ---------------------------------------------------------------------------------------------
 - id: state_assignment_vietnam
   status: reviewed
-  title: "Quyết định phân công công tác"
+  title: "Tờ giấy phân công"
   text: "Ra trường, bạn cầm tờ giấy phân công trên tay: nhà nước điều về một cơ quan tận miền xa. Thời buổi này, chẳng có chỗ cho ai tự ý chọn lựa."
   when: 'occupation == "" && age >= 20 && age <= 27 && !facts.assigned && facts.edu in ["vocational", "bachelor", "master"] && ((territory in ["vietnam_north", "vietnam_north_central"] && year >= 1955 && year <= 1990) || (territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1990))'
   scene: [desk, day]
@@ -262,7 +262,7 @@
 
 - id: state_assignment_china
   status: reviewed
-  title: "Giấy phân công đơn vị"
+  title: "Lệnh điều về đơn vị"
   text: "Vừa tốt nghiệp, bạn đã nhận giấy báo đơn vị công tác. Cán bộ bảo đây là phân công của tổ chức, hiếm khi có chuyện xin đổi."
   when: 'occupation == "" && age >= 20 && age <= 27 && !facts.assigned && facts.edu in ["vocational", "bachelor", "master"] && territory == "china" && year >= 1949 && year <= 1995'
   scene: [desk, city]
@@ -296,7 +296,7 @@
 
 - id: state_assignment_ussr
   status: reviewed
-  title: "Phân công sau khi tốt nghiệp"
+  title: "Chuyến tàu phân công"
   text: "Nhà trường niêm yết danh sách phân công sau tốt nghiệp, mỗi người một ngả. Bạn buộc phải làm đủ số năm quy định tại nơi nhận mới được phép xin chuyển."
   when: 'occupation == "" && age >= 20 && age <= 27 && !facts.assigned && facts.edu in ["vocational", "bachelor", "master"] && territory == "russia" && year >= 1930 && year <= 1991'
   scene: [desk, city]

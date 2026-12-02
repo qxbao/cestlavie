@@ -9,8 +9,8 @@
 - id: faith_w4_christian_sick_neighbour
   status: reviewed
   sensitive: true
-  title: "Người hàng xóm nằm liệt giường"
-  text: "Người hàng xóm đã nhiều năm không đi lễ, nay nằm liệt giường và không ai trong nhà đủ rảnh để trông. Bạn là người duy nhất ở khu này còn đến nhà thờ."
+  title: "Bên giường người bệnh"
+  text: "Người hàng xóm đã nhiều năm không đi lễ, nay nằm liệt giường mà không ai trong nhà đủ rảnh để trông nom. Bạn là người duy nhất ở khu này còn đến nhà thờ."
   when: 'faith == "christian" && age >= 18 && age <= 75'
   scene: [day, hearth]
   weight: 5
@@ -29,8 +29,8 @@
 - id: faith_w4_christian_tithe_lean_year
   status: reviewed
   sensitive: true
-  title: "Phần dâng góp trong năm thiếu thốn"
-  text: "Năm nay mất mùa, tiền trong nhà chỉ vừa đủ ăn. Cuối năm giáo xứ vẫn kêu gọi mỗi nhà góp phần dâng cho việc chung."
+  title: "Năm đói kém"
+  text: "Năm nay mất mùa, tiền trong nhà chỉ vừa đủ đắp đổi qua ngày. Cuối năm, giáo xứ vẫn kêu gọi mỗi nhà góp phần dâng cho việc chung."
   when: 'faith == "christian" && age >= 22 && age <= 70'
   scene: [day, altar]
   weight: 5
@@ -49,7 +49,7 @@
 - id: faith_w4_christian_iftar_invite
   status: reviewed
   sensitive: true
-  title: "Lời mời bữa mở chay"
+  title: "Bữa cơm mở chay"
   text: "Người đồng nghiệp theo đạo Hồi mời bạn sang nhà dùng bữa mở chay tháng Ramadan, bảo cả nhà đều mong bạn đến chung bàn."
   when: 'faith == "christian" && age >= 16 && age <= 70 && year >= 1900 && territory in ["uk", "usa", "russia", "india", "china"] && occupation != ""'
   scene: [night, hearth]
@@ -71,7 +71,7 @@
 - id: faith_w4_muslim_first_fast
   status: reviewed
   sensitive: true
-  title: "Lần đầu nhịn ăn của đứa trẻ"
+  title: "Ngày chay đầu tiên"
   text: "Đứa em họ mười hai tuổi xin được nhịn ăn trọn một ngày trong tháng Ramadan như người lớn. Cả nhà nhìn bạn, vì bạn là người đã nhịn từ nhỏ."
   when: 'faith == "muslim" && age >= 16 && age <= 60'
   scene: [day, hearth]
@@ -91,7 +91,7 @@
 - id: faith_w4_muslim_zakat_neighbour
   status: reviewed
   sensitive: true
-  title: "Phần zakat cuối năm"
+  title: "Khoản bố thí cuối năm"
   text: "Đến kỳ tính phần zakat, bạn ngồi cộng sổ và thấy số tiền phải chia cho người nghèo không nhỏ. Ngay bên nhà có một góa phụ nuôi ba con."
   when: 'faith == "muslim" && age >= 22 && age <= 80'
   scene: [day, ledger]
@@ -111,7 +111,7 @@
 - id: faith_w4_muslim_eid_journey
   status: reviewed
   sensitive: true
-  title: "Đường về quê ăn lễ Eid"
+  title: "Chuyến xe ngày lễ"
   text: "Lễ Eid sắp đến, cha mẹ già ở quê gọi bạn về. Chuyến đi mất hai ngày, và chủ nơi bạn làm chỉ cho nghỉ một ngày."
   when: 'faith == "muslim" && age >= 18 && age <= 65 && (alive.mother > 0 || alive.father > 0)'
   scene: [day]
@@ -131,8 +131,8 @@
 - id: faith_w4_muslim_doubt_return
   status: reviewed
   sensitive: true
-  title: "Những năm xa thánh đường"
-  text: "Mấy năm vì công việc, bạn bỏ dần những giờ cầu nguyện. Một buổi chiều, tiếng kêu gọi từ thánh đường xa vọng đến và bạn đứng lặng giữa đường."
+  title: "Tiếng gọi vọng về"
+  text: "Mấy năm vì công việc bận rộn, bạn bỏ dần những giờ cầu nguyện. Một buổi chiều, tiếng kêu gọi từ thánh đường xa vọng đến khiến bạn đứng lặng giữa đường."
   when: 'faith == "muslim" && age >= 25 && age <= 75'
   scene: [day]
   weight: 5
@@ -153,7 +153,7 @@
 - id: faith_w4_hindu_diwali_lamps
   status: reviewed
   sensitive: true
-  title: "Đèn dầu ngày lễ Diwali"
+  title: "Ánh đèn ngày lễ"
   text: "Diwali đến, nhà nào trong phố cũng thắp đèn dầu và treo hoa. Tiền dầu và bánh ngọt năm nay vượt xa số bạn dành dụm."
   when: 'faith == "hindu" && age >= 14 && age <= 80'
   scene: [night, hearth]
@@ -173,7 +173,7 @@
 - id: faith_w4_hindu_ashes_river
   status: reviewed
   sensitive: true
-  title: "Tro của người đã khuất"
+  title: "Trả tro về sông"
   text: "Sau đám tang, gia đình quyết định đưa tro cốt của người thân ra sông thiêng để thả. Chuyến đi xa và tốn kém, ai cũng nhìn bạn."
   when: 'faith == "hindu" && territory == "india" && age >= 22 && age <= 80'
   scene: [day]
@@ -193,7 +193,7 @@
 - id: faith_w4_hindu_temple_gift
   status: reviewed
   sensitive: true
-  title: "Quyên góp tu bổ đền"
+  title: "Mái đền dột nát"
   text: "Ngôi đền nhỏ ở góc phố có mái dột và nền nứt. Người trông đền đi từng nhà xin góp tiền, và bạn vừa nhận được khoản thưởng đầu tiên trong năm."
   when: 'faith == "hindu" && age >= 20 && age <= 75'
   scene: [day, altar]
@@ -213,7 +213,7 @@
 - id: faith_w4_hindu_rakhi_bond
   status: reviewed
   sensitive: true
-  title: "Sợi chỉ buộc cổ tay ngày Rakhi"
+  title: "Sợi chỉ ngày Rakhi"
   text: "Đến ngày lễ Rakhi, người em buộc sợi chỉ lên cổ tay bạn và đợi một lời hứa. Hai bên đã mấy năm không nói chuyện vì chuyện chia đất."
   when: 'faith == "hindu" && age >= 18 && age <= 75 && territory in ["india", "uk", "usa"]'
   scene: [day, hearth]
@@ -235,7 +235,7 @@
 - id: faith_w4_buddhist_dawn_alms
   status: reviewed
   sensitive: true
-  title: "Bát cơm đầu ngày dâng sư"
+  title: "Bát cơm đầu ngày"
   text: "Mỗi sáng sớm, các nhà sư đi khất thực qua phố bạn ở. Muốn dâng cơm thì phải thức dậy lúc trời còn tối, nấu nướng từ lúc gà gáy."
   when: 'faith == "buddhist" && age >= 18 && age <= 75 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"]'
   scene: [day, fog]
@@ -255,7 +255,7 @@
 - id: faith_w4_buddhist_vegetarian_days
   status: reviewed
   sensitive: true
-  title: "Ngày ăn chay đầu tháng"
+  title: "Mâm cỗ ngày rằm"
   text: "Từ lâu bạn giữ ăn chay vào ngày mùng một và ngày rằm. Tháng này nhà ngoại giỗ đúng ngày rằm, mâm cỗ toàn món mặn."
   when: 'faith == "buddhist" && age >= 14 && age <= 80 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"]'
   scene: [day, hearth]
@@ -275,7 +275,7 @@
 - id: faith_w4_buddhist_short_retreat
   status: reviewed
   sensitive: true
-  title: "Mấy ngày tĩnh tu ở chùa núi"
+  title: "Bảy ngày trên núi"
   text: "Chùa trên núi mở khóa tu bảy ngày, không điện thoại, không chuyện trò. Bạn đang bận việc mà trong lòng luôn thấy ngổn ngang."
   when: 'faith == "buddhist" && age >= 18 && age <= 70'
   scene: [day, fog]
@@ -295,7 +295,7 @@
 - id: faith_w4_buddhist_lantern_festival
   status: reviewed
   sensitive: true
-  title: "Đêm thả đèn ngày Phật Đản"
+  title: "Đêm hoa đăng"
   text: "Đêm Phật Đản, cả phố lên chùa thắp đèn hoa đăng. Người ta đang cần thêm tay giúp xếp đèn và dẫn người già qua đám đông."
   when: 'faith == "buddhist" && age >= 12 && age <= 75 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"]'
   scene: [night, altar]
@@ -317,7 +317,7 @@
 - id: faith_w4_folk_village_palanquin
   status: reviewed
   sensitive: true
-  title: "Khiêng kiệu ngày hội làng"
+  title: "Rước kiệu hội làng"
   text: "Ngày hội làng, các cụ chọn người khiêng kiệu rước thần từ đình ra bãi. Năm nay thiếu người trẻ khỏe, các cụ ngỏ lời với bạn."
   when: 'faith == "folk" && age >= 18 && age <= 45 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"]'
   scene: [day, village]
@@ -337,7 +337,7 @@
 - id: faith_w4_folk_divination_sticks
   status: reviewed
   sensitive: true
-  title: "Quẻ xăm trước chuyến đi xa"
+  title: "Quẻ xăm trước ngã rẽ"
   text: "Bạn sắp lên đường đi làm ăn xa. Người trong nhà rủ bạn ra đền xin quẻ xăm trước khi đi."
   when: 'faith == "folk" && age >= 18 && age <= 60 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"] && !abroad && office.rank == 0 && !in_service && !in_prison && occupation_years <= 1'
   scene: [day, altar]
@@ -357,7 +357,7 @@
 - id: faith_w4_folk_newborn_blessing
   status: reviewed
   sensitive: true
-  title: "Cúng đầy tháng đứa trẻ trong nhà"
+  title: "Mâm cúng đầy tháng"
   text: "Đứa trẻ mới sinh trong nhà tròn một tháng. Bà nội muốn cúng mụ bà và mời cả họ, còn nhà bạn đang eo hẹp."
   when: 'faith == "folk" && age >= 18 && age <= 55 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"]'
   scene: [day, hearth]
@@ -377,7 +377,7 @@
 - id: faith_w4_folk_roadside_shrine
   status: reviewed
   sensitive: true
-  title: "Miếu nhỏ bên đường"
+  title: "Ngôi miếu bên đường"
   text: "Cạnh con đường ra chợ có ngôi miếu nhỏ, mái đã sập và hương khói lạnh từ lâu. Người qua đường vẫn khấn một câu rồi đi, chẳng ai đứng ra lo."
   when: 'faith == "folk" && age >= 20 && age <= 75 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"]'
   scene: [day, village]
@@ -399,7 +399,7 @@
 - id: faith_w4_none_friend_funeral
   status: reviewed
   sensitive: true
-  title: "Đám tang của người bạn có đạo"
+  title: "Nghi lễ tiễn bạn"
   text: "Người bạn thân qua đời, đám tang cử hành theo nghi lễ tôn giáo mà bạn không theo. Gia đình họ nhờ bạn đến dự, đứng vào hàng người thân."
   when: 'faith == "none" && age >= 16 && age <= 85'
   scene: [day, rain]
@@ -419,7 +419,7 @@
 - id: faith_w4_none_prayer_invite
   status: reviewed
   sensitive: true
-  title: "Người bạn cùng phòng rủ đi lễ"
+  title: "Cuối tuần đi lễ"
   text: "Người bạn cùng phòng đều đặn đi lễ vào cuối tuần. Tuần này họ hỏi bạn có muốn đi cùng không, chỉ để xem cho biết."
   when: 'faith == "none" && age >= 16 && age <= 50'
   scene: [day]
@@ -439,7 +439,7 @@
 - id: faith_w4_none_meaning_after_loss
   status: reviewed
   sensitive: true
-  title: "Điều còn lại sau mất mát"
+  title: "Khoảng trống sau tang"
   text: "Sau cái tang trong nhà, bạn không có lời kinh nào để bám vào. Người ta bảo bạn đi lễ, bạn thì chỉ muốn biết mình nên làm gì với những ngày sắp tới."
   when: 'faith == "none" && age >= 20 && age <= 80'
   scene: [rain, night]
@@ -459,7 +459,7 @@
 - id: faith_w4_none_wedding_rite
   status: reviewed
   sensitive: true
-  title: "Lễ cưới theo ý hai bên gia đình"
+  title: "Lễ cưới hai nhà"
   text: "Bạn sắp cưới. Nhà bên kia muốn làm lễ theo nghi thức tôn giáo của họ, còn bạn thì không theo đạo nào."
   when: 'faith == "none" && age >= 18 && age <= 45 && home.partner == "dating"'
   scene: [day, altar]
@@ -479,7 +479,7 @@
 - id: faith_w4_none_quiet_sanctuary
   status: reviewed
   sensitive: true
-  title: "Một buổi chiều trong nơi thờ tự"
+  title: "Chiều trong thánh đường"
   text: "Đi công tác qua một thị trấn lạ, bạn thấy một nơi thờ tự mở cửa, vắng người. Bạn không theo đạo nào nhưng chân cứ bước vào."
   when: 'faith == "none" && age >= 18 && age <= 80'
   scene: [day, altar]
@@ -499,7 +499,7 @@
 - id: faith_w4_none_neighbour_festival
   status: reviewed
   sensitive: true
-  title: "Ngày lễ của nhà hàng xóm"
+  title: "Ngày lễ nhà bên"
   text: "Nhà hàng xóm cúng lễ lớn trong năm và mời cả phố đến dự. Bạn chẳng theo đạo nào, nhưng nhà ấy từng giúp bạn lúc bạn khó khăn."
   when: 'faith == "none" && age >= 16 && age <= 80'
   scene: [day, hearth]
@@ -521,7 +521,7 @@
 - id: faith_w4_catholic_first_communion
   status: reviewed
   sensitive: true
-  title: "Lần rước lễ đầu tiên"
+  title: "Ngày rước lễ đầu"
   text: "Bạn đã học xong lớp giáo lý và sắp được rước lễ lần đầu. Cả nhà may áo mới cho bạn, còn bạn thì hồi hộp, cứ sợ mình đọc sai lời."
   when: 'faith == "christian" && branch == "catholic" && age >= 7 && age <= 12'
   scene: [day, altar]
@@ -541,7 +541,7 @@
 - id: faith_w4_catholic_lent_alms
   status: reviewed
   sensitive: true
-  title: "Của bố thí mùa Chay"
+  title: "Chiếc hộp mùa Chay"
   text: "Mùa Chay năm nay, giáo xứ phát cho mỗi nhà một hộp nhỏ để bỏ phần tiền nhịn ăn quà vặt. Hộp của bạn còn rỗng đến tuần cuối."
   when: 'faith == "christian" && branch == "catholic" && age >= 14 && age <= 80'
   scene: [day, hearth]
@@ -563,7 +563,7 @@
 - id: faith_w4_orthodox_easter_vigil
   status: reviewed
   sensitive: true
-  title: "Đêm canh thức Phục sinh"
+  title: "Đêm canh thức"
   text: "Đêm Phục sinh, cả giáo xứ đứng suốt buổi lễ canh thức, tay cầm nến, cùng đi vòng quanh nhà thờ. Bạn vừa làm ca dài, hai chân đã mỏi rã."
   when: 'faith == "christian" && branch == "orthodox" && territory in ["russia", "uk", "usa"] && year >= 1850 && age >= 12 && age <= 80'
   scene: [night, fire]
@@ -583,7 +583,7 @@
 - id: faith_w4_orthodox_name_day
   status: reviewed
   sensitive: true
-  title: "Ngày lễ thánh của tên mình"
+  title: "Ngày lễ bổn mạng"
   text: "Đến ngày lễ vị thánh mà bạn mang tên, người nhà và hàng xóm kéo đến chúc mừng, mang theo bánh nướng. Tiền trong nhà bạn đang eo hẹp."
   when: 'faith == "christian" && branch == "orthodox" && territory in ["russia", "uk", "usa"] && year >= 1850 && age >= 14 && age <= 80'
   scene: [day, hearth]
@@ -605,7 +605,7 @@
 - id: faith_w4_asatru_midwinter_feast
   status: reviewed
   sensitive: true
-  title: "Bữa tiệc giữa đông thờ thần cổ"
+  title: "Chén rượu giữa đông"
   text: "Nhóm của bạn họp mặt giữa đông để nâng cốc tưởng nhớ tổ tiên và các vị thần cổ. Một người trong nhóm vừa mất việc và ngồi lặng ở cuối bàn."
   when: 'faith == "other" && branch == "asatru" && territory in ["uk", "usa", "russia"] && age >= 18 && age <= 75'
   scene: [night, fire, winter]

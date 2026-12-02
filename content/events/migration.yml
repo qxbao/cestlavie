@@ -5,7 +5,7 @@
   brief: vietnam_north/1945-1975
   scene: [city, day]
   title: "Chuyến tàu vào Nam"
-  text: "Sau Hiệp định Genève, người trong xóm rủ nhau xuống Hải Phòng lên tàu vào Nam. Nhà bạn phân vân có nên đi cùng."
+  text: "Sau Hiệp định Genève, người trong xóm rủ nhau xuống Hải Phòng lên tàu vào Nam. Nhà bạn đắn đo mãi chẳng biết có nên đi cùng."
   when: 'year >= 1954 && year <= 1955 && age >= 12 && territory == "vietnam_north"'
   weight: 8
   once: true
@@ -14,13 +14,13 @@
       label: "Đi tàu vào Nam"
       outcomes:
         - weight: 1
-          text: "Tàu cập bến Sài Gòn. Gia đình bạn tạm ở cùng những người vừa xuống tàu."
+          text: "Tàu cập bến Sài Gòn. Gia đình bạn tạm tá túc cùng những người vừa xuống tàu."
           move_to: vietnam_south
     - id: migration_1954_stay
       label: "Ở lại"
       outcomes:
         - weight: 1
-          text: "Bạn tiễn hàng xóm ra đi rồi quay về nhà."
+          text: "Bạn tiễn hàng xóm ra đi rồi lặng lẽ quay về nhà."
 
 # A Catholic family in the North met the 1954 departure whether or not it went: 800,000 to 1,000,000 people left,
 # many of them Catholics (brief vietnam_north/1945-1975). Defining for them, so major.
@@ -29,7 +29,7 @@
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, altar]
-  title: "Cả xứ đạo bàn chuyện vào Nam"
+  title: "Xứ đạo trước giờ ly hương"
   text: "Sau Hiệp định Genève, cha xứ báo tin nhiều nhà trong xứ sẽ xuống Hải Phòng lên tàu vào Nam. Cả nhà bạn thức bàn mấy đêm liền: đi thì bỏ lại nhà cửa, mồ mả; ở lại chẳng biết rồi sẽ ra sao."
   when: 'year >= 1954 && year <= 1955 && age >= 12 && territory == "vietnam_north" && faith == "christian" && !in_service && !in_prison'
   salience: major
@@ -46,15 +46,15 @@
       label: "Ở lại giữ nhà"
       outcomes:
         - weight: 1
-          text: "Nhà bạn quyết định ở lại. Ngôi nhà thờ vắng hẳn đi, nhiều hàng ghế dài trống trơn không người ngồi."
+          text: "Nhà bạn quyết định ở lại. Ngôi nhà thờ vắng hẳn đi, nhiều hàng ghế dài trống trơn chẳng một bóng người."
 
 - id: migration_1954_north_central
   status: reviewed
   sensitive: true
   brief: vietnam_north_central/1945-1975
   scene: [village, envelope]
-  title: "Rời xứ đạo vào Nam"
-  text: "Sau Hiệp định Genève, mấy nhà trong xứ đạo chuẩn bị xuống thuyền vào Nam. Người nhà hỏi bạn có đi cùng không."
+  title: "Tiếng gọi phương Nam"
+  text: "Sau Hiệp định Genève, mấy nhà trong xứ đạo rục rịch xuống thuyền vào Nam. Người nhà hỏi bạn có đi cùng không."
   when: 'year >= 1954 && year <= 1955 && age >= 12 && polity == "drv" && territory == "vietnam_north_central" && faith == "christian" && !in_service && !in_prison'
   salience: major
   weight: 2
@@ -70,14 +70,14 @@
       label: "Ở lại quê"
       outcomes:
         - weight: 1
-          text: "Bạn tiễn người nhà ra bến, dặn đến nơi nhớ viết thư về."
+          text: "Bạn tiễn người nhà ra bến, dặn đến nơi nhớ viết thư gửi về."
 
 - id: migration_cochinchina_contract
   status: reviewed
   brief: vietnam_north_central/1900-1945
   scene: [market, ledger]
-  title: "Mộ phu đồn điền"
-  text: "Tay mộ phu ra chợ tìm người vào đồn điền cao su Nam Kỳ. Tiền ứng trước đủ để nhà bạn trang trải món nợ."
+  title: "Khế ước đồn điền"
+  text: "Tay mộ phu ra chợ tìm người vào đồn điền cao su Nam Kỳ. Khoản tiền ứng trước đủ để nhà bạn trang trải món nợ cũ."
   when: 'year >= 1910 && year <= 1939 && age >= 18 && age <= 45'
   weight: 0.7
   once: true
@@ -86,7 +86,7 @@
       label: "Nhận việc ở Nam Kỳ"
       outcomes:
         - weight: 1
-          text: "Bạn vào Nam Kỳ làm phu. Hết ngày đầu tiên, hai vai đau nhức vì chưa quen việc."
+          text: "Bạn vào Nam Kỳ làm phu. Hết ngày đầu tiên, hai vai đau nhức rã rời vì chưa quen việc."
           move_to: vietnam_south
           effects: { health: -2 }
     - id: migration_cochinchina_decline
@@ -100,8 +100,8 @@
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [stilt_house, night]
-  title: "Rời quê bằng đường biển"
-  text: "Người quen rủ bạn đi thuyền rời Việt Nam không giấy phép. Ngoài khơi, không ít chuyến đã bặt vô âm tín."
+  title: "Đêm vượt biển"
+  text: "Người quen rủ bạn đi thuyền rời Việt Nam không giấy phép. Ngoài khơi xa, không ít chuyến đã bặt vô âm tín."
   when: 'year >= 1978 && year <= 1989 && age >= 18'
   weight: 0.7
   once: true
@@ -114,7 +114,7 @@
           move_to: usa
         - weight: 4
           bad: true
-          text: "Nước tràn vào khoang, thuyền buộc phải quay đầu. Bạn lê bước lên bờ, kiệt sức và mất trắng tiền góp chuyến đi."
+          text: "Nước tràn vào khoang, thuyền buộc phải quay đầu. Bạn lê bước lên bờ, kiệt sức và mất trắng số tiền góp chuyến đi."
           effects: { health: -7, money: -0.04 }
     - id: migration_boat_stay
       label: "Ở lại"
@@ -126,7 +126,7 @@
   status: reviewed
   brief: uk/1850-1900
   scene: [western_street, day]
-  title: "Rời Ireland sang Mỹ"
+  title: "Chuyến tàu vượt đại dương"
   text: "Người thân bên Mỹ gửi thư về, ghi sẵn địa chỉ tìm đến. Từ bến gần nhà ở Ireland có tàu sang Liverpool để nối chuyến đi New York."
   when: 'year >= 1868 && year <= 1888 && age >= 18 && polity == "uk_gb_ireland" && branch == "catholic"'
   weight: 0.7
@@ -149,7 +149,7 @@
   status: reviewed
   brief: vietnam_south_central/1975-2000
   scene: [village, envelope]
-  title: "Đi tàu tìm việc"
+  title: "Hòm đồ nghề lên tàu"
   text: "Người thân trong Nam viết thư báo chỗ họ đang cần người. Đi tàu hỏa, bạn mang theo được cả hòm đồ nghề."
   when: 'year >= 1986 && year <= 2000 && age >= 17 && age <= 55'
   weight: 5
@@ -171,7 +171,7 @@
   status: reviewed
   brief: vietnam_south_central/2025-2075
   scene: [market, day]
-  title: "Việc ở hai xưởng"
+  title: "Hai ngả đường"
   text: "Xưởng quen mở thêm việc ở cả miền Bắc lẫn miền Nam. Chủ xưởng ngỏ ý điều bạn sang một trong hai nơi."
   when: 'year >= 2025 && age >= 18 && age <= 60'
   weight: 9

@@ -6,8 +6,8 @@
 - id: rite_offering
   status: reviewed
   sensitive: true
-  title: Ngày lễ
-  text: Cộng đồng tụ họp làm lễ, mọi người đều để ý xem bạn có góp mặt hay không.
+  title: Ngày hội làng đạo
+  text: Cộng đồng tụ họp làm lễ, ánh mắt mọi người đều hướng về xem bạn có góp mặt hay không.
   when: age >= 12
   pursuits: [faith]
   weight: 3
@@ -16,7 +16,7 @@
       label: Dự lễ cho trọn
       outcomes:
         - weight: 1
-          text: Bạn thành tâm cầu nguyện cùng mọi người, lòng thấy thanh thản.
+          text: Bạn thành tâm cầu nguyện cùng mọi người, lòng thấy thanh thản lạ thường.
           effects: { devotion: 6, happiness: 1 }
           deeds: [devotion]
     - id: skip
@@ -29,8 +29,8 @@
 - id: conversion_buddhist
   status: reviewed
   sensitive: true
-  title: Lời mời theo Phật
-  text: Một vị sư ghé qua vùng bạn ở, ngỏ lời mời tìm hiểu giáo lý nhà Phật.
+  title: Duyên cửa Phật
+  text: Một vị sư ghé qua vùng bạn ở, ngỏ lời mời bạn tìm hiểu giáo lý nhà Phật.
   when: "age >= 16 && faith != 'buddhist'"
   still: "faith != 'buddhist' && !in_prison" # also planned by the spend row "Xin quy y Tam bảo"
   weight: 0.5
@@ -46,7 +46,7 @@
             - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
         - weight: 1
           bad: true
-          text: Bạn trăn trở mãi vẫn chưa dứt lòng bước sang đạo mới.
+          text: Bạn trăn trở mãi mà vẫn chưa dứt lòng bước sang đạo mới.
           effects: { happiness: -1 }
           odds:
             - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
@@ -60,7 +60,7 @@
 - id: conversion_christian
   status: reviewed
   sensitive: true
-  title: Lời mời theo đạo mới
+  title: Duyên đạo mới
   text: Một người truyền giáo tìm đến tận nhà, ngỏ ý mời bạn theo đạo Thiên Chúa.
   when: "age >= 16 && faith != 'christian'"
   once: true
@@ -93,8 +93,8 @@
 - id: atheism_doubt
   status: reviewed
   sensitive: true
-  title: Nỗi hoài nghi
-  text: Bạn bỗng thấy lòng nguội lạnh trước những điều người đời vẫn tin. Có lẽ sau cái chết chẳng còn gì cả.
+  title: Cơn hoài nghi
+  text: Bạn bỗng thấy lòng nguội lạnh trước những điều người đời vẫn tin. Có lẽ sau cái chết chẳng còn lại gì cả.
   when: age >= 18
   once: true
   weight: 0.4
@@ -116,8 +116,8 @@
 - id: atheism_confirm
   status: reviewed
   sensitive: true
-  title: Từ bỏ mọi đức tin
-  text: Bạn sắp đoạn tuyệt hẳn với mọi đức tin, kể cả chuyện kiếp sau. Nếu giữ lựa chọn này tới lúc nhắm mắt, linh hồn bạn sẽ tan biến vĩnh viễn, không còn luân hồi. Bạn chắc chứ?
+  title: Đoạn tuyệt đức tin
+  text: Bạn sắp đoạn tuyệt hẳn với mọi đức tin, kể cả chuyện kiếp sau. Nếu giữ lựa chọn này tới lúc nhắm mắt, linh hồn bạn sẽ tan biến vĩnh viễn, không còn luân hồi. Bạn chắc chắn chứ?
   when: "false"
   weight: 1
   choices:

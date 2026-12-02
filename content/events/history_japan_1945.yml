@@ -15,7 +15,7 @@
   once: true
   scene: [city, spring, clear]
   title: "Ngày hiến pháp mới"
-  text: "Ngày 3 tháng Năm năm 1947, bản hiến pháp mới có hiệu lực. Báo đăng kín trang: chủ quyền thuộc về nhân dân, Thiên hoàng chỉ còn là biểu tượng, nam nữ bình đẳng, và từ nay nước Nhật không dùng chiến tranh nữa. Phố xá treo cờ, có nơi người ta rước đèn lồng, có nơi chỉ nghe đọc lại những điều khoản ấy giữa bếp nhà."
+  text: "Ngày 3 tháng Năm năm 1947, bản hiến pháp mới chính thức có hiệu lực. Báo chí đăng kín trang: chủ quyền thuộc về nhân dân, Thiên hoàng chỉ còn là biểu tượng, nam nữ bình đẳng, và từ nay nước Nhật từ bỏ chiến tranh. Phố xá treo cờ hoa, có nơi người ta rước đèn lồng, có nơi chỉ lặng lẽ nghe đọc lại từng điều khoản bên bếp lửa."
   when: 'year == 1947 && age >= 10 && territory == "japan"'
   weight: 1
   choices:
@@ -23,24 +23,24 @@
       label: "Ra phố dự lễ mừng"
       outcomes:
         - weight: 3
-          text: "Đám đông cầm cờ và đèn lồng đi từ ga đến công viên. Bạn hát theo những bài người ta chưa kịp thuộc, và về nhà khản cả giọng."
+          text: "Đám đông cầm cờ và đèn lồng kéo từ ga ra công viên. Bạn hát theo những bài ca người ta chưa kịp thuộc, về tới nhà khản đặc cả giọng."
           effects: { happiness: 3, relations: 2 }
         - weight: 1
           bad: true
-          text: "Chen chúc quá, bạn bị lạc nhóm và mất cả túi tiền lẻ. Đêm ấy bạn vẫn kể lại chuyện cho cả nhà nghe."
+          text: "Chen chúc quá, bạn bị lạc khỏi nhóm và mất cả túi tiền lẻ. Đêm ấy bạn vẫn kể lại chuyện ngoài phố cho cả nhà nghe."
           effects: { happiness: 1, money: -0.1 }
     - id: read_at_home
       label: "Ở nhà, đọc bản hiến pháp trên báo"
       outcomes:
         - weight: 1
-          text: "Bạn đọc đi đọc lại điều khoản bình đẳng và điều khoản bỏ chiến tranh. Cả nhà cãi nhau về chúng đến khuya, rồi tắt đèn với một câu hỏi chưa ai trả lời hết."
+          text: "Bạn đọc đi đọc lại điều khoản bình đẳng và điều khoản từ bỏ chiến tranh. Cả nhà tranh luận đến tận khuya, rồi tắt đèn với một câu hỏi lớn chưa ai trả lời nổi."
           effects: { knowledge: 2, happiness: 1 }
           deeds: [study]
     - id: keep_working
       label: "Vẫn đi làm như mọi ngày"
       outcomes:
         - weight: 1
-          text: "Việc không chờ ai, bạn làm hết ca. Tối về, hàng xóm kể lại lễ mừng, bạn nghe mà thấy ấm lòng dù không có mặt."
+          text: "Việc không chờ ai, bạn làm cho hết ca. Tối về, nghe hàng xóm kể lại lễ mừng, bạn cũng thấy ấm lòng dù chẳng có mặt."
           effects: { money: 0.1, happiness: 1 }
 
 # brief fact 02 (hunger and black markets, 1945-1948).
@@ -48,8 +48,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, market_stall, famine]
-  title: "Chợ đen quanh nhà ga"
-  text: "Quanh ga mọc đầy những sạp dựng bằng ván cháy: bánh bao nhân khoai, thuốc lá lẻ, giày quân đội, cả gạo trắng. Giá cao gấp nhiều lần giá phát khẩu phần, nhưng nhà bạn đã hết gạo từ đầu tuần."
+  title: "Chợ đen sân ga"
+  text: "Quanh ga mọc đầy những sạp dựng bằng ván cháy: bánh bao nhân khoai, thuốc lá lẻ, giày quân đội, cả gạo trắng. Giá đắt gấp nhiều lần giá phát khẩu phần, nhưng nhà bạn đã cạn gạo từ đầu tuần."
   when: 'year >= 1946 && year <= 1948 && age >= 14 && age <= 60 && residence == "urban" && territory == "japan"'
   weight: 11
   once: true
@@ -59,7 +59,7 @@
       label: "Mua gạo chợ đen cho cả nhà"
       outcomes:
         - weight: 3
-          text: "Bạn trả giá đắt cho một túi gạo nhỏ. Tối đó cả nhà được ăn cơm trắng, bát nào cũng đầy."
+          text: "Bạn trả giá đắt cho một túi gạo nhỏ. Tối đó cả nhà được ăn cơm trắng, bát nào cũng đầy ắp."
           effects: { money: -0.3, health: 1, happiness: 2 }
         - weight: 1
           bad: true
@@ -69,29 +69,29 @@
       label: "Mang đồ trong nhà ra bán lấy tiền"
       outcomes:
         - weight: 2
-          text: "Bạn đứng cả buổi bên tấm vải trải đất bán vài món đồ. Có tiền mua được ít khoai, nhưng căn nhà trống thêm một góc."
+          text: "Bạn đứng cả buổi bên tấm vải trải đất bán mấy món đồ cũ. Có tiền mua được ít khoai, nhưng căn nhà lại trống thêm một góc."
           effects: { money: 0.2, happiness: -1 }
           deeds: [trade]
     - id: ration_only
       label: "Chỉ sống bằng khẩu phần phát"
       outcomes:
         - weight: 1
-          text: "Bạn xếp hàng nhận phần ít ỏi và ăn cháo loãng suốt mùa. Gầy đi thấy rõ, nhưng bạn không phải mang tiếng với ai."
+          text: "Bạn xếp hàng nhận phần ít ỏi rồi ăn cháo loãng suốt mùa. Người gầy rộc đi thấy rõ, nhưng bạn không phải mang tiếng với ai."
           effects: { health: -2, happiness: -1 }
 
 - id: hist_jp_1945_kimono_for_rice
   status: reviewed
   brief: japan/1945-1975
   scene: [village, autumn, famine]
-  title: "Đổi áo kimono lấy gạo"
-  text: "Bạn gói chiếc áo kimono cuối cùng còn tử tế của cả nhà, đeo lên chuyến tàu chật cứng về vùng quê xa. Nhà nông nhìn từng món, nói gạo năm nay cũng chẳng dư bao nhiêu."
+  title: "Chiếc áo đổi gạo"
+  text: "Bạn gói chiếc kimono cuối cùng còn lành lặn của cả nhà rồi mang lên chuyến tàu chật cứng về quê. Người nhà nông xem kỹ chiếc áo, bảo gạo năm nay cũng chẳng dư bao nhiêu."
   when: 'year >= 1946 && year <= 1947 && age >= 18 && age <= 60 && residence == "urban" && territory == "japan"'
   weight: 9
   once: true
   sensitive: true
   outcomes:
     - weight: 2
-      text: "Nhà nông cân cho bạn một bao gạo nhỏ. Bạn ôm nó suốt chặng về như ôm đứa trẻ, sợ cảnh sát kiểm tra trên tàu."
+      text: "Nhà nông cân cho bạn một bao gạo nhỏ. Bạn ôm chặt nó suốt chặng về như ôm đứa trẻ, nơm nớp sợ cảnh sát kiểm tra trên tàu."
       effects: { money: -0.1, health: 1, happiness: 1 }
       deeds: [trade]
     - weight: 1
@@ -103,27 +103,27 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, hearth, winter]
-  title: "Khoai lang và cháo loãng"
-  text: "Suất gạo phát mỗi ngày chừng hai hợp, mà nhiều hôm không được phát. Mâm cơm nhà bạn là khoai lang luộc, rau dại và nồi cháo loãng đến mức soi thấy đáy bát."
+  title: "Nồi cháo loãng"
+  text: "Suất gạo phát mỗi ngày chừng hai hợp, mà nhiều hôm chẳng có. Mâm cơm nhà bạn chỉ có khoai lang luộc, rau dại và nồi cháo loãng đến mức soi thấy cả đáy bát."
   when: 'year >= 1946 && year <= 1948 && age >= 5 && territory == "japan"'
   weight: 10
   once: true
   sensitive: true
   outcomes:
     - weight: 3
-      text: "Bạn nhai chậm từng miếng khoai cho đỡ đói lâu hơn. Mùa đông ấy ai cũng gầy, và ai cũng nói chuyện năm sau sẽ khá hơn."
+      text: "Bạn nhai thật chậm từng miếng khoai cho đỡ đói lâu hơn. Mùa đông ấy ai cũng gầy rộc, nhưng ai cũng khấp khởi nói chuyện năm sau sẽ khá hơn."
       effects: { health: -1, happiness: -1 }
     - weight: 1
       bad: true
-      text: "Bạn đổ bệnh vì thiếu ăn, nằm liệt mấy tuần. Hàng xóm sang cho bát cháo, cũng là phần của chính họ."
+      text: "Bạn đổ bệnh vì thiếu ăn, nằm liệt mấy tuần liền. Hàng xóm sang cho bát cháo nóng, cũng là phần ăn của chính họ."
       effects: { health: -3, relations: 1 }
 
 - id: hist_jp_1945_clean_official_hunger
   status: reviewed
   brief: japan/1945-1975
   scene: [city, desk, famine]
-  title: "Người công chức không mua chợ đen"
-  text: "Đồng nghiệp lớn tuổi ở cơ quan bạn nhất quyết chỉ ăn đúng phần khẩu phần, nói rằng làm việc nhà nước không thể mua hàng chợ đen. Ông gầy rộc, hôm nay đứng dậy phải vịn bàn."
+  title: "Người công chức liêm khiết"
+  text: "Đồng nghiệp lớn tuổi ở cơ quan bạn nhất quyết chỉ ăn đúng khẩu phần được cấp, bảo rằng làm việc nhà nước không thể mua hàng chợ đen. Ông gầy rộc đi, hôm nay đứng dậy phải vịn bàn."
   when: 'year >= 1946 && year <= 1948 && age >= 20 && age <= 60 && occupation == "civil_office" && territory == "japan"'
   weight: 9
   once: true
@@ -133,7 +133,7 @@
       label: "Chia phần cơm hộp của bạn"
       outcomes:
         - weight: 1
-          text: "Ông từ chối hai lần rồi mới nhận. Về sau ông luôn dặn bạn đừng nhịn ăn vì ông, và nhờ bạn kèm người mới vào."
+          text: "Ông từ chối hai lần rồi mới nhận. Về sau ông luôn dặn bạn đừng nhịn ăn vì mình, và nhờ bạn kèm cặp người mới vào."
           effects: { relations: 3, health: -1 }
           deeds: [charity]
           figures: [{ role: friend, attachment: 30, loyalty: 35 }]
@@ -141,7 +141,7 @@
       label: "Chỉ cúi đầu làm việc, mặc ông"
       outcomes:
         - weight: 1
-          text: "Bạn biết mình cũng đang phải đếm từng hạt gạo. Bàn của ông ngày sau đó trống, và không ai nói về chuyện ấy."
+          text: "Bạn biết mình cũng đang phải đếm từng hạt gạo. Hôm sau, bàn ông trống không. Chẳng ai nhắc tới chuyện ấy nữa."
           effects: { happiness: -2 }
 
 # brief fact 03 (war orphans, the station children).
@@ -149,8 +149,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, night, famine]
-  title: "Lũ trẻ ở ga Ueno"
-  text: "Ban đêm, những đứa trẻ mồ côi sau các trận ném bom ngủ co ro dưới mái ga, quần áo rách bẩn. Ban ngày chúng len giữa đám đông xin ăn, nhặt mẩu thuốc lá."
+  title: "Những đứa trẻ ga Ueno"
+  text: "Ban đêm, những đứa trẻ mồ côi sau các trận ném bom ngủ co ro dưới mái ga, quần áo rách bươm. Ban ngày chúng len lỏi giữa đám đông xin ăn, nhặt từng mẩu thuốc lá."
   when: 'year >= 1946 && year <= 1948 && age >= 10 && age <= 70 && residence == "urban" && territory == "japan"'
   weight: 10
   once: true
@@ -160,25 +160,25 @@
       label: "Chia cho một đứa nắm cơm của bạn"
       outcomes:
         - weight: 1
-          text: "Đứa trẻ ăn ngấu nghiến, không nói một lời, rồi chạy mất. Bạn đứng nhìn theo, bụng rỗng nhưng lòng nặng hơn."
+          text: "Đứa trẻ ăn ngấu nghiến, không nói một lời, rồi chạy biến mất. Bạn đứng nhìn theo, bụng rỗng nhưng lòng nặng trĩu."
           effects: { happiness: 1, health: -1 }
           deeds: [charity]
     - id: take_home
       label: "Dẫn một đứa về nhà"
       outcomes:
         - weight: 2
-          text: "Cả nhà thêm một miệng ăn, thêm một đôi dép nhỏ ở cửa. Đứa trẻ ít nói, nhưng đêm nào cũng bám áo bạn mà ngủ."
+          text: "Cả nhà thêm một miệng ăn, thêm một đôi dép nhỏ trước cửa. Đứa trẻ ít nói, nhưng đêm nào cũng bám lấy áo bạn mà ngủ."
           effects: { money: -0.3, happiness: 2, relations: 2 }
           deeds: [charity]
         - weight: 1
           bad: true
-          text: "Đứa trẻ trốn đi sau vài ngày, mang theo cả nồi cơm. Bạn giận rồi lại lo."
+          text: "Đứa trẻ trốn đi sau vài ngày, mang theo cả nồi cơm. Bạn giận rồi lại thấy lo."
           effects: { money: -0.2, happiness: -2 }
     - id: walk_on
       label: "Đi tiếp, không dám nhìn"
       outcomes:
         - weight: 1
-          text: "Bạn chen qua đám đông, mắt nhìn thẳng. Hình ảnh ấy theo bạn suốt đường về."
+          text: "Bạn chen qua đám đông, mắt nhìn thẳng. Hình ảnh ấy cứ bám theo bạn suốt đường về."
           effects: { happiness: -2 }
 
 # brief fact 04 (repatriation).
@@ -186,8 +186,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, rain]
-  title: "Tàu về cảng"
-  text: "Một con tàu chở người từ Mãn Châu và Triều Tiên cập cảng. Họ xuống tàu gầy yếu, ôm bọc đồ ít ỏi, có người bế con ốm. Nhà ga thành chỗ đón người, ai cũng tìm một khuôn mặt quen."
+  title: "Chuyến tàu hồi hương"
+  text: "Một con tàu chở người từ Mãn Châu và Triều Tiên cập cảng. Họ xuống tàu gầy yếu, ôm bọc đồ ít ỏi, có người bế đứa con ốm. Nhà ga thành chốn đón người, ai cũng dáo dác tìm một khuôn mặt quen."
   when: 'year >= 1946 && year <= 1948 && age >= 12 && territory == "japan"'
   weight: 10
   once: true
@@ -197,7 +197,7 @@
       label: "Cho một gia đình mới về ở nhờ"
       outcomes:
         - weight: 2
-          text: "Hai gia đình ở chung một căn phòng, chia nhau từng bát cháo. Họ kể về những ngày chạy loạn trên đường về, và cả hai nhà bớt cô đơn."
+          text: "Hai gia đình ở chung một căn phòng, chia nhau từng bát cháo loãng. Họ kể về những ngày chạy loạn trên đường về, và cả hai nhà đều bớt cô đơn."
           effects: { money: -0.2, relations: 3, happiness: 1 }
           deeds: [charity]
         - weight: 1
@@ -208,7 +208,7 @@
       label: "Đưa ít chăn và gạo rồi thôi"
       outcomes:
         - weight: 1
-          text: "Bạn đặt đồ xuống rồi nhường đường. Họ cúi đầu cảm ơn, rồi hòa vào dòng người đi tìm chỗ ở."
+          text: "Bạn đặt đồ xuống rồi nhường đường. Họ cúi đầu cảm ơn, rồi lại hòa vào dòng người đi tìm chỗ ở."
           effects: { money: -0.1, relations: 1 }
           deeds: [charity]
     - id: stay_away
@@ -222,14 +222,14 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [village, spring]
-  title: "Khai khẩn sườn núi"
-  text: "Những người từ Mãn Châu về, không có ruộng, được chia mảnh đất cằn trên sườn núi. Cả làng xúm vào chặt cây, khuân đá, và đứa trẻ nào cũng phải xách nước."
+  title: "Đất cằn sườn núi"
+  text: "Những người từ Mãn Châu về, không có ruộng, được chia mảnh đất cằn trên sườn núi. Cả làng xúm vào chặt cây, khuân đá, đến đứa trẻ cũng phải xách nước."
   when: 'year >= 1946 && year <= 1950 && age >= 14 && age <= 60 && residence == "rural" && territory == "japan"'
   weight: 8
   once: true
   outcomes:
     - weight: 3
-      text: "Vụ đầu tiên chỉ thu được ít khoai và đậu, nhưng có cái ăn. Bạn thấy bàn tay mình chai đi, và bớt sợ năm đói sau."
+      text: "Vụ đầu tiên chỉ thu được ít khoai và đậu, nhưng có cái ăn. Bạn thấy bàn tay mình chai sần đi, và cũng bớt sợ năm đói sau."
       effects: { health: -1, happiness: 1, relations: 2 }
     - weight: 1
       bad: true
@@ -240,15 +240,15 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, winter]
-  title: "Người từ Siberia về"
-  text: "Một người bà con lên tàu về cảng Maizuru sau nhiều năm bị giữ ở trại Siberia. Ông nhận ra tên bạn mà chưa nhận ra khuôn mặt, và vẫn không chịu kể nhiều về những mùa đông ở đấy."
+  title: "Trở về từ Siberia"
+  text: "Một người bà con lên tàu về cảng Maizuru sau nhiều năm bị giữ ở trại Siberia. Ông nhận ra tên bạn mà chưa nhận ra khuôn mặt, và vẫn kín tiếng về những mùa đông ở đấy."
   when: 'year >= 1948 && year <= 1956 && age >= 15 && territory == "japan"'
   weight: 8
   once: true
   sensitive: true
   outcomes:
     - weight: 2
-      text: "Phải sau mấy tháng ông mới nói vài câu. Bạn ngồi nghe hết, không cắt lời, và ông ngủ yên hơn từ đấy."
+      text: "Phải sau mấy tháng ông mới mở lời vài câu. Bạn ngồi nghe hết, không cắt lời, và ông ngủ yên hơn từ đấy."
       effects: { relations: 3, happiness: 1 }
       deeds: [service]
     - weight: 1
@@ -261,8 +261,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, night]
-  title: "Tin phiên tòa Tokyo"
-  text: "Phiên tòa xử các lãnh đạo thời chiến kết thúc, bảy người bị treo cổ vào cuối năm. Ở quán nhỏ đầu phố, người ta im lặng nghe tin, rồi mỗi người nói một kiểu, có người giận, có người nhẹ nhõm, có người chỉ cúi nhìn bát."
+  title: "Phiên tòa Tokyo"
+  text: "Phiên tòa xử các lãnh đạo thời chiến đã ngã ngũ, bảy người bị treo cổ vào cuối năm. Ở quán nhỏ đầu phố, người ta im lặng nghe tin, rồi mỗi người một vẻ: có người giận dữ, có người nhẹ nhõm, có người chỉ cúi gằm nhìn bát."
   when: 'year >= 1948 && year <= 1949 && age >= 18 && territory == "japan"'
   weight: 7
   once: true
@@ -272,7 +272,7 @@
       text: "Bạn nghe hết mà không nói gì, cũng không ai hỏi. Chuyện ấy còn lâu mới ngã ngũ trong nhà này."
       effects: { happiness: -1 }
     - weight: 1
-      text: "Quán lặng đi rồi có người gật đầu, có người quay đi. Bạn ra về với cảm giác vừa nhẹ vừa mệt."
+      text: "Quán lặng đi rồi có người gật đầu, có người quay mặt đi. Bạn ra về với cảm giác vừa nhẹ bẫng vừa mệt mỏi."
       effects: { knowledge: 1 }
 
 # brief fact 06 (the Shinto directive, the Emperor's New Year rescript).
@@ -280,8 +280,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [village, winter, clear]
-  title: "Lời của Thiên hoàng đầu năm"
-  text: "Báo đầu năm đăng lời chiếu của Thiên hoàng: ngài không phải thần sống. Ông già trong xóm đọc đi đọc lại, lúng túng nhìn bàn thờ nhỏ treo ảnh ngài, không biết nên cất đi hay để yên."
+  title: "Lời chiếu đầu năm"
+  text: "Báo đầu năm đăng lời chiếu của Thiên hoàng: ngài không phải thần sống. Ông già trong xóm đọc đi đọc lại, lúng túng nhìn bàn thờ nhỏ treo ảnh ngài, chẳng biết nên cất đi hay để yên."
   when: 'year == 1946 && age >= 8 && territory == "japan"'
   weight: 8
   once: true
@@ -290,15 +290,15 @@
       text: "Ông già để ảnh nguyên chỗ cũ, bảo lòng kính trọng không cần phải là thờ thần. Bà hàng xóm chép miệng nói thời thế đổi hết rồi."
       effects: { happiness: 1 }
     - weight: 1
-      text: "Cuối cùng ông cuộn ảnh cất vào ngăn tủ. Bức tường trống ra một khoảng, và cả xóm mất mấy ngày mới quen."
+      text: "Cuối cùng ông cuộn bức ảnh cất vào ngăn tủ. Bức tường trống ra một khoảng, và cả xóm mất mấy ngày mới quen mắt."
       effects: { knowledge: 1, happiness: -1 }
 
 - id: hist_jp_1945_school_shrine_ends
   status: reviewed
   brief: japan/1945-1975
   scene: [village, day]
-  title: "Trường thôi bắt đi lễ đền"
-  text: "Sáng nay trường không xếp hàng ra lễ ở đền làng như mọi năm. Thầy giáo dặn từ nay đền là chuyện riêng của mỗi nhà, và những bài học về Thiên hoàng cũng được bỏ."
+  title: "Hồi chuông thôi lễ"
+  text: "Sáng nay trường không còn xếp hàng ra lễ ở đền làng như mọi năm nữa. Thầy giáo dặn từ nay việc lễ đền là chuyện riêng của mỗi nhà, và những bài học về Thiên hoàng cũng được bỏ hẳn."
   when: 'year >= 1946 && year <= 1948 && age >= 7 && age <= 14 && in_school && territory == "japan"'
   weight: 8
   once: true
@@ -311,14 +311,14 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [village, winter, altar]
-  title: "Đi lễ đầu năm"
+  title: "Lễ đầu năm"
   text: "Mùng một, nhà nhà đi lễ đầu năm. Đền thần đạo không còn là việc của nhà nước nhưng sân đền vẫn đông kín, người xếp hàng ném tiền lẻ, vỗ tay cầu may."
   when: 'year >= 1948 && year <= 1965 && age >= 8 && territory == "japan"'
   weight: 10
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn lên đền vỗ tay cầu may rồi rút một lá xăm nhỏ, buộc lên cành thông cùng bao người khác. Về nhà ăn bánh nếp, lòng nhẹ hẳn."
+      text: "Bạn lên đền vỗ tay cầu may rồi rút một lá xăm nhỏ, buộc lên cành thông cùng bao người khác. Về nhà ăn bánh nếp, lòng nhẹ bẫng."
       effects: { happiness: 2, relations: 1 }
       deeds: [devotion]
     - weight: 1
@@ -334,8 +334,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, spring, desk]
-  title: "Lần đầu đi bỏ phiếu"
-  text: "Ngày 10 tháng Tư năm 1946, lần đầu phụ nữ được đi bầu. Bạn nhận lá phiếu ở bàn bầu dựng giữa sân đình, còn người nhà thì lo bạn viết nhầm tên. Hàng người trước bàn dài, nhiều bà tay còn dính bột."
+  title: "Lá phiếu đầu tiên"
+  text: "Ngày 10 tháng Tư năm 1946, lần đầu tiên phụ nữ được đi bầu. Bạn nhận lá phiếu ở bàn bầu dựng giữa sân đình, còn người nhà thì lo bạn viết nhầm tên. Hàng người trước bàn dài dằng dặc, nhiều bà tay vẫn còn dính bột."
   when: 'year == 1946 && sex == "female" && age >= 20 && territory == "japan"'
   weight: 12
   once: true
@@ -352,8 +352,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, day]
-  title: "Cưới ai theo ý mình"
-  text: "Bộ dân luật mới bãi bỏ chế độ gia đình trưởng, và Điều 24 nói hôn nhân do hai người thuận tình. Người trong họ vẫn mang ảnh đến mai mối, còn bạn thì đã có người trong lòng."
+  title: "Quyền tự chọn"
+  text: "Bộ dân luật mới bãi bỏ chế độ gia đình trưởng, và Điều 24 quy định hôn nhân do hai người thuận tình. Người trong họ vẫn mang ảnh đến mai mối, còn bạn thì đã có người trong lòng."
   when: 'year >= 1948 && year <= 1956 && age >= 20 && age <= 30 && home.partner == "none" && territory == "japan"'
   weight: 10
   once: true
@@ -380,14 +380,14 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [village, spring, day]
-  title: "Mảnh ruộng thành của mình"
-  text: "Ủy ban đất đai làng gọi tên bạn: thửa ruộng nhà bạn thuê bao đời nay, giờ nhà nước bán lại cho người cày với giá cố định rất thấp. Lạm phát đã làm giá ấy nhẹ như mấy bao gạo."
+  title: "Ruộng về tay người cày"
+  text: "Ủy ban đất đai làng gọi tên bạn: thửa ruộng nhà bạn thuê bao đời nay, giờ nhà nước bán lại cho người cày với giá cố định rất thấp. Lạm phát đã làm cái giá ấy nhẹ như mấy bao gạo."
   when: 'year >= 1947 && year <= 1950 && age >= 20 && age <= 65 && residence == "rural" && occupation in ["rice_farmer", "field_worker", "farmhand", "tea_worker", "orchard_worker"] && territory == "japan"'
   weight: 12
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn bán gạo, trả đủ một lần, cầm tờ giấy sở hữu mà tay run. Lần đầu bạn thật sự cày trên đất của mình."
+      text: "Bạn bán gạo, trả đủ một lần, cầm tờ giấy sở hữu mà tay run run. Lần đầu tiên bạn thật sự được cày trên mảnh đất của mình."
       effects: { money: -0.2, happiness: 4, renown: 1 }
     - weight: 1
       bad: true
@@ -401,8 +401,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [village, day]
-  title: "Nhà địa chủ phải bán ruộng"
-  text: "Gia đình bạn có nhiều ruộng cho thuê. Luật mới buộc nhà nước mua phần ruộng quá hạn mức, và tiền bồi thường thì lạm phát nuốt gần hết. Người thuê hôm qua cúi chào, hôm nay hỏi thẳng giá."
+  title: "Ruộng quá hạn mức"
+  text: "Gia đình bạn có nhiều ruộng cho thuê. Luật mới buộc nhà nước mua lại phần ruộng quá hạn mức, và tiền bồi thường thì lạm phát nuốt gần hết. Người thuê hôm qua còn cúi chào, hôm nay đã hỏi thẳng giá."
   when: 'year >= 1947 && year <= 1950 && age >= 30 && age <= 70 && residence == "rural" && wealth > 0 && territory == "japan"'
   weight: 7
   once: true
@@ -430,8 +430,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [village, day, desk]
-  title: "Bầu ủy ban ruộng đất"
-  text: "Làng bầu ủy ban ruộng đất, phần đông ghế dành cho tá điền. Chuyện ruộng nhà ai nên bán, nhà ai được mua, giờ do những người cùng xóm quyết định, và ai cũng căng thẳng."
+  title: "Ủy ban ruộng đất"
+  text: "Làng bầu ủy ban ruộng đất, phần đông ghế dành cho tá điền. Chuyện ruộng nhà ai nên bán, nhà ai được mua, giờ do chính những người cùng xóm quyết định, nên ai cũng căng thẳng."
   when: 'year >= 1947 && year <= 1949 && age >= 20 && age <= 65 && residence == "rural" && territory == "japan"'
   weight: 8
   once: true
@@ -458,14 +458,14 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [village, summer, clear]
-  title: "Chiếc xe đạp đầu tiên"
-  text: "Sau cải cách, người làm ruộng giữ lại nhiều hơn phần thu hoạch của mình. Mùa này bạn dư ít tiền, và trước cửa hàng sắt ở thị trấn có chiếc xe đạp nằm đó như một lời mời."
+  title: "Chiếc xe đạp mới"
+  text: "Sau cải cách, người làm ruộng giữ lại được nhiều hơn phần thu hoạch của mình. Mùa này bạn dư ra chút tiền, và trước cửa hàng sắt ở thị trấn có chiếc xe đạp nằm đó như một lời mời gọi."
   when: 'year >= 1950 && year <= 1956 && age >= 20 && age <= 60 && residence == "rural" && territory == "japan"'
   weight: 8
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn dắt xe đạp về làng, trẻ con chạy theo cả quãng đường. Từ nay chuyến ra chợ thị trấn chỉ còn là buổi sáng."
+      text: "Bạn dắt xe đạp về làng, lũ trẻ chạy theo cả quãng đường. Từ nay chuyến ra chợ thị trấn chỉ còn gói gọn trong một buổi sáng."
       effects: { money: -0.2, happiness: 3 }
     - weight: 1
       text: "Bạn dùng tiền lợp lại mái nhà. Mưa năm nay không còn dột, và bạn nằm nghe tiếng mưa trên mái mới mà ngủ ngon."
@@ -479,8 +479,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, spring]
-  title: "Trai gái học chung"
-  text: "Theo chế độ trường học mới, trai gái ngồi chung một lớp lần đầu tiên. Cả bọn rón rén nhìn nhau, đứa nào cũng đỏ mặt, còn trên bảng là bài về hiến pháp."
+  title: "Lớp học chung"
+  text: "Theo chế độ trường học mới, trai gái ngồi chung một lớp lần đầu tiên. Cả bọn rón rén nhìn nhau, đứa nào cũng đỏ mặt, còn trên bảng là bài học về hiến pháp."
   when: 'year >= 1947 && year <= 1950 && age >= 11 && age <= 15 && in_school && territory == "japan"'
   weight: 9
   once: true
@@ -496,8 +496,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, day]
-  title: "Bữa ăn trưa ở trường"
-  text: "Giờ nghỉ trưa, người phát suất ăn đẩy xe vào: bánh mì, sữa bột pha loãng, đôi khi có chút cá. Với nhiều đứa trẻ trong trường, đây là bữa đủ đầy nhất trong ngày."
+  title: "Bữa trưa sân trường"
+  text: "Giờ nghỉ trưa, người phát suất ăn đẩy xe vào: bánh mì, sữa bột pha loãng, đôi khi có chút cá. Với nhiều đứa trẻ trong trường, đây là bữa ăn đủ đầy nhất trong ngày."
   when: 'year >= 1947 && year <= 1956 && age >= 6 && age <= 14 && in_school && residence == "urban" && territory == "japan"'
   weight: 10
   once: true
@@ -511,8 +511,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, desk]
-  title: "Lập công đoàn ở xưởng"
-  text: "Công đoàn được phép lập, và ở nơi bạn làm có người đứng lên kêu gọi cả xưởng cùng ký. Lương không đủ mua gạo chợ đen, và tám giờ làm một ngày vừa được ghi thành luật."
+  title: "Tiếng nói công đoàn"
+  text: "Công đoàn được phép lập, và ở nơi bạn làm có người đứng lên kêu gọi cả xưởng cùng ký tên. Lương không đủ mua gạo chợ đen, và tám giờ làm một ngày vừa được ghi thành luật."
   when: 'year >= 1946 && year <= 1948 && age >= 18 && age <= 60 && occupation in ["mill_worker", "loom_worker", "line_worker", "miner", "rail_worker", "mechanic", "welder", "postal_clerk"] && territory == "japan"'
   weight: 11
   once: true
@@ -539,7 +539,7 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, winter, desk]
-  title: "Tổng đình công bị cấm"
+  title: "Lệnh cấm đình công"
   text: "Đêm trước ngày 1 tháng Hai năm 1947, tin lan khắp nơi: tướng MacArthur cấm cuộc tổng đình công của người làm công ăn lương nhà nước. Trong phòng họp công đoàn, ai cũng nghẹn lời."
   when: 'year == 1947 && age >= 18 && age <= 60 && occupation in ["rail_worker", "postal_clerk", "school_teacher", "civil_office"] && territory == "japan"'
   weight: 9
@@ -556,8 +556,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, desk]
-  title: "Danh sách thanh trừng đỏ"
-  text: "Sáng nay một đồng nghiệp bị gọi vào phòng giám đốc và ra với chiếc cặp trên tay, mặt trắng bệch. Người ta thì thầm rằng ông ấy bị nghi theo cộng sản và sẽ không bao giờ quay lại."
+  title: "Cuộc thanh trừng đỏ"
+  text: "Sáng nay một đồng nghiệp bị gọi vào phòng giám đốc rồi bước ra với chiếc cặp trên tay, mặt trắng bệch. Người ta thì thầm rằng ông ấy bị nghi theo cộng sản và sẽ không bao giờ quay lại."
   when: 'year >= 1949 && year <= 1951 && age >= 22 && age <= 60 && occupation in ["reporter", "school_teacher", "rail_worker", "civil_office", "mill_worker", "postal_clerk"] && territory == "japan"'
   weight: 9
   once: true
@@ -587,8 +587,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, desk]
-  title: "Người đứng đầu bị gạt khỏi chức"
-  text: "Lệnh thanh lọc những người từng giữ chức trong thời chiến buộc nhiều quan chức, hiệu trưởng và sĩ quan phải rời vị trí. Chỗ của bạn có người đứng đầu bị loại sáng nay, và cả cơ quan xôn xao ai sẽ lên thay."
+  title: "Ghế trống đầu phòng"
+  text: "Lệnh thanh lọc những người từng giữ chức trong thời chiến buộc nhiều quan chức, hiệu trưởng và sĩ quan phải rời vị trí. Chỗ của bạn có người đứng đầu bị loại sáng nay, và cả cơ quan xôn xao bàn tán ai sẽ lên thay."
   when: 'year >= 1946 && year <= 1950 && age >= 28 && age <= 65 && occupation in ["civil_office", "school_teacher", "administrator", "reporter"] && territory == "japan"'
   weight: 7
   once: true
@@ -605,8 +605,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, desk]
-  title: "Công ty đổi bảng hiệu"
-  text: "Công ty mẹ của tập đoàn lớn bị giải thể theo lệnh chiếm đóng. Cổ phiếu được bán ra cho công chúng, ban giám đốc cũ rút lui, và tấm bảng hiệu ở cửa đổi tên trong một buổi sáng."
+  title: "Bảng hiệu mới"
+  text: "Công ty mẹ của tập đoàn lớn bị giải thể theo lệnh chiếm đóng. Cổ phiếu được bán ra cho công chúng, ban giám đốc cũ rút lui, và tấm bảng hiệu ngoài cửa đổi tên chỉ trong một buổi sáng."
   when: 'year >= 1946 && year <= 1948 && age >= 22 && age <= 60 && occupation in ["bookkeeper", "civil_office", "wholesale_trade", "postal_clerk"] && territory == "japan"'
   weight: 7
   once: true
@@ -623,8 +623,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, desk]
-  title: "Đường lối Dodge và đợt cắt người"
-  text: "Chính sách thắt chặt ngân sách chấm dứt lạm phát, nhưng đẩy nhiều xí nghiệp vào chỗ hẹp. Ở chỗ bạn, quản lý thông báo phải giảm người và mời một số người tự nguyện thôi việc với một khoản tiền."
+  title: "Đợt cắt người"
+  text: "Chính sách thắt chặt ngân sách chấm dứt lạm phát, nhưng lại đẩy nhiều xí nghiệp vào chỗ hẹp. Ở chỗ bạn, quản lý thông báo phải giảm người và mời một số người tự nguyện thôi việc với một khoản tiền."
   when: 'year >= 1949 && year <= 1950 && age >= 25 && age <= 58 && occupation != "" && occupation != "army_service" && territory == "japan"'
   weight: 9
   once: true
@@ -653,8 +653,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, night]
-  title: "Đơn đặt hàng từ chiến tranh Triều Tiên"
-  text: "Chiến tranh nổ ra bên kia biển, và quân Mỹ đặt hàng khắp nơi: sửa xe tải, may đồ lính, đổ khuôn kim loại. Xưởng nhỏ nơi bạn làm bỗng có việc làm dư và ca đêm."
+  title: "Đơn hàng thời chiến"
+  text: "Chiến tranh nổ ra bên kia biển, và quân Mỹ đặt hàng khắp nơi: sửa xe tải, may đồ lính, đổ khuôn kim loại. Xưởng nhỏ nơi bạn làm bỗng dưng ngập việc và có thêm ca đêm."
   when: 'year >= 1950 && year <= 1953 && age >= 18 && age <= 60 && occupation in ["mechanic", "welder", "line_worker", "tailor", "seamstress_workshop", "smith", "loom_worker"] && territory == "japan"'
   weight: 10
   once: true
@@ -674,8 +674,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, rifle, day]
-  title: "Lực lượng Dự bị Cảnh sát"
-  text: "Cửa tuyển lính của Lực lượng Dự bị Cảnh sát dán ngay trước nhà ga. Tuyển bảy mươi lăm nghìn người, tiền lương ổn định, được ăn ở, và nhiều thanh niên đang không có việc đã ghé xem."
+  title: "Tờ thông báo tuyển lính"
+  text: "Cửa tuyển lính của Lực lượng Dự bị Cảnh sát dán ngay trước nhà ga. Tuyển bảy mươi lăm nghìn người, tiền lương ổn định, được bao ăn ở, và nhiều thanh niên đang thất nghiệp đã ghé xem."
   when: 'year >= 1950 && year <= 1951 && sex == "male" && age >= 18 && age <= 30 && territory == "japan"'
   weight: 8
   once: true
@@ -698,7 +698,7 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, day]
-  title: "Kẹo cao su của lính Mỹ"
+  title: "Mùi kẹo ngọt"
   text: "Đoàn xe quân đội Mỹ chạy chậm qua phố, và bọn trẻ chạy theo xin kẹo cao su, sô cô la. Mấy đứa lớn hơn dặn nhau đứng xa, nhưng mùi ngọt ấy khó cưỡng đến mức nào ai cũng biết."
   when: 'year >= 1946 && year <= 1951 && age >= 5 && age <= 14 && residence == "urban" && territory == "japan"'
   weight: 9
@@ -720,7 +720,7 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, day]
-  title: "Lệnh đóng trường dân tộc"
+  title: "Cổng trường đóng lại"
   text: "Chính quyền ra lệnh đóng các trường của người Triều Tiên ở Nhật, và các khu người Triều Tiên ở Kobe, Osaka nổi lên biểu tình. Nhà bạn bàn xem nên ra phố hay giữ cho trường được mở một cách lặng lẽ."
   when: 'year >= 1948 && year <= 1949 && age >= 10 && standing == "persecuted" && territory == "japan"'
   weight: 12
@@ -750,8 +750,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, spring, clear]
-  title: "Ngày chiếm đóng kết thúc"
-  text: "Ngày 28 tháng Tư năm 1952, hiệp ước hòa bình có hiệu lực: Nhật lại là một nước độc lập. Quân Mỹ vẫn ở lại theo hiệp ước an ninh, và Okinawa vẫn do Mỹ quản. Ngoài phố, người nhẹ nhõm, người ngờ vực."
+  title: "Hiệp ước hòa bình"
+  text: "Ngày 28 tháng Tư năm 1952, hiệp ước hòa bình có hiệu lực: Nhật lại là một nước độc lập. Quân Mỹ vẫn ở lại theo hiệp ước an ninh, và Okinawa vẫn do Mỹ quản. Ngoài phố, người nhẹ nhõm, người vẫn ngờ vực."
   when: 'year >= 1952 && year <= 1953 && age >= 15 && territory == "japan"'
   weight: 9
   once: true
@@ -767,8 +767,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, day, desk]
-  title: "Mất quốc tịch Nhật"
-  text: "Tháng Tư năm 1952, hiệp ước hòa bình có hiệu lực và Bộ Tư pháp tuyên bố người Triều Tiên ở Nhật không còn quốc tịch Nhật nữa. Bạn sinh ra và lớn lên ở đây, giờ giấy tờ ghi bạn là người nước ngoài."
+  title: "Người lạ trên quê hương"
+  text: "Tháng Tư năm 1952, hiệp ước hòa bình có hiệu lực và Bộ Tư pháp tuyên bố người Triều Tiên ở Nhật không còn quốc tịch Nhật nữa. Bạn sinh ra và lớn lên ở đây, giờ giấy tờ lại ghi bạn là người nước ngoài."
   when: 'year >= 1952 && year <= 1953 && age >= 12 && standing == "persecuted" && territory == "japan"'
   weight: 12
   once: true
@@ -786,8 +786,8 @@
   status: reviewed
   brief: japan/1945-1975
   scene: [city, desk]
-  title: "Chữ ký trong đơn xin việc"
-  text: "Bạn nộp đơn vào công ty lớn, đủ bằng cấp, rồi nhận thư hẹn phỏng vấn. Đến lượt, người phỏng vấn nhìn cột quốc tịch và tên họ của bạn rồi nói công ty này không nhận người nước ngoài."
+  title: "Cái tên trong hồ sơ"
+  text: "Bạn nộp đơn vào công ty lớn, đủ bằng cấp, rồi nhận thư hẹn phỏng vấn. Đến lượt, người phỏng vấn nhìn cột quốc tịch và tên họ của bạn rồi bảo công ty này không nhận người nước ngoài."
   when: 'year >= 1950 && year <= 1970 && age >= 18 && age <= 40 && standing == "persecuted" && territory == "japan"'
   weight: 11
   once: true

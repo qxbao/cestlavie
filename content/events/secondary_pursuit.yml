@@ -2,7 +2,7 @@
 # main Pursuit. One card per Pursuit id; each reads `secondary`. Small effects, once.
 - id: secondary_daily
   status: reviewed
-  title: "Nếp sống giản dị"
+  title: "Chút bình yên cuối ngày"
   text: "Ngoài công việc chính, bạn vẫn giữ nếp sống bình dị: sáng dậy sớm quét sân, chiều về dọn dẹp, rảnh rỗi lại sang chơi với hàng xóm."
   when: 'secondary == "daily" && pursuit != "daily" && age >= 18 && age <= 75'
   scene: [hearth, day]
@@ -16,7 +16,7 @@
           text: "Những buổi chiều êm ả ấy giữ cho bạn một khoảng lặng bình yên giữa bộn bề công việc."
           effects: { happiness: 1 }
     - id: extra
-      label: "Nhận thêm việc kiếm đồng ra đồng vào"
+      label: "Nhận thêm việc ngoài giờ"
       outcomes:
         - weight: 2
           text: "Túi tiền rủng rỉnh hơn chút đỉnh, đổi lại những buổi ghé thăm hàng xóm cứ thưa dần."
@@ -28,7 +28,7 @@
 
 - id: secondary_study
   status: reviewed
-  title: "Sách mượn buổi tối"
+  title: "Đèn khuya bên trang sách"
   text: "Ngoài công việc chính, bạn vẫn miệt mài đèn sách. Sách mượn chất cao đầu giường, hễ vừa rảnh tay lại có việc khác chen ngang."
   when: 'secondary == "study" && pursuit != "study" && age >= 18 && age <= 60'
   scene: [desk, night]
@@ -46,7 +46,7 @@
           text: "Thức khuya đọc sách triền miên, ban ngày bạn gà gật ở chỗ làm đến mức bị nhắc nhở."
           effects: { renown: -1 }
     - id: course
-      label: "Đóng tiền theo một lớp học thêm"
+      label: "Ghi danh lớp học thêm"
       outcomes:
         - weight: 1
           text: "Lớp học tốn kém nhưng bạn quen được vài người cùng chí hướng."
@@ -54,7 +54,7 @@
 
 - id: secondary_trade
   status: reviewed
-  title: "Buôn thêm ngày nghỉ"
+  title: "Phiên chợ ngày nghỉ"
   text: "Ngoài việc chính, bạn vẫn buôn bán lặt vặt kiếm thêm. Có mối đặt hàng cần giao sớm ngoài chợ, đúng lúc việc chính cũng réo gọi."
   when: 'secondary == "trade" && pursuit != "trade" && age >= 18 && age <= 65'
   scene: [market_stall, day]
@@ -80,7 +80,7 @@
 
 - id: secondary_gang
   status: reviewed
-  title: "Lời nhắn từ băng cũ"
+  title: "Lời nhắn từ chốn cũ"
   text: "Dù đã có công việc đàng hoàng, bạn vẫn giữ sợi dây liên hệ với đám anh em giang hồ. Tối nay có người nhắn gọi bạn ra mặt giúp một tay."
   when: 'secondary == "gang" && pursuit != "gang" && age >= 18 && age <= 55'
   scene: [night, gambling_table]
@@ -106,7 +106,7 @@
 
 - id: secondary_faith
   status: reviewed
-  title: "Ngày lễ trùng ngày làm"
+  title: "Ngày lễ giữa mùa bận"
   text: "Đức tin vẫn theo bạn suốt những năm tháng bận rộn. Năm nay ngày lễ trọng của đạo lại rơi đúng vào hôm công việc ngập đầu."
   when: 'secondary == "faith" && pursuit != "faith" && age >= 16 && age <= 80'
   scene: [altar, day]
@@ -132,7 +132,7 @@
 
 - id: secondary_family
   status: reviewed
-  title: "Bữa giỗ phải về"
+  title: "Mâm cơm ngày giỗ"
   text: "Việc họ hàng vẫn luôn nặng gánh bên cạnh công việc chính. Nhà báo tin có đám giỗ phải về, đúng lúc công việc đang bủa vây không dứt."
   when: 'secondary == "family" && pursuit != "family" && age >= 18 && age <= 80'
   scene: [hearth, day]
@@ -158,7 +158,7 @@
 
 - id: secondary_civil
   status: reviewed
-  title: "Việc sổ sách của xóm"
+  title: "Sổ sách của xóm"
   text: "Ngoài việc chính, bạn vẫn gánh vác chút việc công, giữ sổ sách hay đứng ra đại diện cho xóm giềng. Đợt này giấy tờ dồn ứ đúng lúc bạn đang chạy việc riêng."
   when: 'secondary == "civil" && pursuit != "civil" && age >= 22 && age <= 65'
   scene: [desk, day]
@@ -184,7 +184,7 @@
 
 - id: secondary_military
   status: reviewed
-  title: "Buổi tập của hội cựu binh"
+  title: "Ngày tập trung cựu binh"
   text: "Bạn vẫn giữ nếp quân ngũ, thỉnh thoảng đi tập cùng đơn vị dự bị hoặc hội cựu binh. Đợt tập trung lần này lại đụng ngay vào việc riêng đang dở."
   when: 'secondary == "military" && pursuit != "military" && age >= 20 && age <= 60'
   scene: [rifle, day]
@@ -210,7 +210,7 @@
 
 - id: secondary_corrupt
   status: reviewed
-  title: "Khoản thêm sau giờ làm"
+  title: "Chiếc phong bì ngoài giờ"
   text: "Bạn vẫn quen nhận những khoản lót tay ngoài việc chính. Một người quen gửi lời nhờ vả kèm theo một phong bì mỏng."
   when: 'secondary == "corrupt" && pursuit != "corrupt" && age >= 22 && age <= 65'
   scene: [envelope, desk]
@@ -238,7 +238,7 @@
 
 - id: secondary_con
   status: reviewed
-  title: "Vụ làm ăn chớp nhoáng"
+  title: "Mối hời chớp nhoáng"
   text: "Ngoài việc chính, bạn vẫn giữ nghề mánh khóe làm ăn tay trái. Một mối nhỏ vừa mở ra, tiền vào nhanh gọn, chỉ cần uốn ba tấc lưỡi đôi chút."
   when: 'secondary == "con" && pursuit != "con" && age >= 20 && age <= 60'
   scene: [gambling_table, night]
@@ -265,7 +265,7 @@
 
 - id: secondary_monk
   status: reviewed
-  title: "Mấy buổi thiền sau giờ làm"
+  title: "Giờ tĩnh lặng cuối ngày"
   text: "Bạn vẫn giữ nếp tu tập bên cạnh việc chính: giờ ngồi tĩnh, vài trang kinh trước khi ngủ. Công việc dồn lại làm bạn muốn bỏ buổi tối nay."
   when: 'secondary == "monk" && pursuit != "monk" && age >= 20 && age <= 80'
   scene: [altar, night]
@@ -291,7 +291,7 @@
 
 - id: secondary_spy
   status: reviewed
-  title: "Lá thư không đề tên"
+  title: "Phong thư không đề tên"
   text: "Ngoài công việc thường ngày, bạn vẫn giữ đường dây liên lạc bí mật. Một phong thư không đề tên nằm sẵn ở chỗ hẹn cũ, dặn bạn để mắt tới một đầu mối."
   when: 'secondary == "spy" && pursuit != "spy" && age >= 22 && age <= 65'
   scene: [envelope, night]
@@ -317,7 +317,7 @@
 
 - id: secondary_trafficker
   status: reviewed
-  title: "Chuyến hàng nhỏ"
+  title: "Chuyến hàng không giấy"
   text: "Bạn vẫn giữ mối buôn lậu nhỏ bên cạnh việc chính. Người quen nhờ bạn mang giúp một kiện hàng không giấy tờ qua vài chặng đường."
   when: 'secondary == "trafficker" && pursuit != "trafficker" && age >= 20 && age <= 60'
   scene: [ledger, night]
@@ -343,7 +343,7 @@
 
 - id: secondary_artist
   status: reviewed
-  title: "Mấy nét vẽ lúc rảnh"
+  title: "Những nét vẽ lúc rảnh"
   text: "Ngoài công việc mưu sinh, bạn vẫn nâng niu niềm đam mê nghệ thuật với những bức tranh dở, vài khúc nhạc chưa thành. Có người quen ngỏ ý mời bạn góp mặt trong một buổi trưng bày nhỏ."
   when: 'secondary == "artist" && pursuit != "artist" && age >= 16 && age <= 80'
   scene: [desk, day]
@@ -369,7 +369,7 @@
 
 - id: secondary_revolutionary
   status: reviewed
-  title: "Cuộc họp kín cuối ngày"
+  title: "Cuộc họp kín trong đêm"
   text: "Ngoài công việc thường ngày, bạn vẫn giữ liên lạc với một nhóm hoạt động kín. Họ đang cần thêm tay cho đợt rải truyền đơn sắp tới."
   when: 'secondary == "revolutionary" && pursuit != "revolutionary" && age >= 16 && age <= 60'
   scene: [desk, night]
@@ -395,7 +395,7 @@
 
 - id: secondary_healer
   status: reviewed
-  title: "Người đến xin thuốc"
+  title: "Tiếng gõ cửa lúc tối"
   text: "Bạn vẫn giữ nghề chữa bệnh tay trái bên cạnh việc chính. Tối nay có người từ xóm bên đến gõ cửa, nhờ bạn xem giúp một người ốm."
   when: 'secondary == "healer" && pursuit != "healer" && age >= 20 && age <= 80'
   scene: [night, hearth]

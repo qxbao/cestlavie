@@ -1,7 +1,7 @@
 # Cards referenced by the Occupation catalogue, in addition to their era conditions.
 - id: work_civil_office_tenure_exam
   status: reviewed
-  title: Kỳ thi vào biên chế
+  title: Cửa biên chế
   text: Cơ quan báo sắp mở kỳ thi tuyển công chức. Ai chưa có tên trong biên chế, kể cả người đã làm lâu năm như bạn, đều phải vượt qua kỳ này.
   when: '!facts.civil_pass && office.rank == 0 && (territory == "france" || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || (territory == "china" && year >= 1994) || (territory startsWith "vietnam" && year >= 1991))'
   scene: [day, desk]
@@ -58,7 +58,7 @@
           effects: { renown: -1 }
 - id: work_civil_office_stamp_queue
   status: reviewed
-  title: Hàng người chờ đóng dấu
+  title: Hàng dài trước cửa
   text: Sắp hết giờ làm mà hàng người chờ đóng dấu vẫn dài tới tận cửa. Cấp trên đã nhắc bạn phải giữ đúng giờ.
   scene: [day, desk]
   weight: 1
@@ -83,7 +83,7 @@
 
 - id: work_wholesale_trade_late_payment
   status: reviewed
-  title: Mối quen chậm trả
+  title: Mối hàng gối nợ
   text: Một mối hàng lâu năm xin gối nợ thêm một vụ nữa, hứa sẽ trả cả vốn lẫn lãi khi hàng bán hết.
   scene: [day]
   weight: 1
@@ -113,7 +113,7 @@
           effects: { money: 0.1, relations: -1 }
 - id: work_wholesale_trade_long_haul
   status: reviewed
-  title: Chuyến hàng đi xa
+  title: Chuyến hàng đường dài
   text: Một chuyến hàng đường dài chờ bạn quyết định. Đường xa, tiền vốn lớn, mà tin tức về giá cả phía đầu kia chưa chắc đúng.
   scene: [day, clear]
   weight: 1
@@ -166,7 +166,7 @@
 - id: work_gang_network_rival_scout
   status: reviewed
   heavy: [violence]
-  title: Kẻ lạ trên địa bàn
+  title: Tai mắt lạ mặt
   text: Có người lạ mặt đi dò xét khu của nhóm mấy hôm nay. Có lẽ là tai mắt của một nhóm khác.
   scene: [night]
   weight: 1
@@ -220,7 +220,7 @@
           effects: { renown: 1, heat: -2 }
 - id: work_corrupt_office_audit
   status: reviewed
-  title: Đoàn kiểm tra đến sớm
+  title: Kiểm tra bất ngờ
   text: Tin báo cho hay một đoàn kiểm tra sắp đến công sở, sớm hơn lịch hẹn vài ngày. Sổ sách của bạn chưa gọn.
   scene: [day, desk, ledger]
   weight: 1
@@ -275,7 +275,7 @@
           effects: { heat: -1 }
 - id: work_confidence_trickster_old_victim
   status: reviewed
-  title: Gặp lại người từng bị lừa
+  title: Người quen giữa phố
   text: Giữa phố, một người nhìn bạn chằm chằm. Bạn nhận ra họ là người bạn từng lấy tiền cách đây ít lâu.
   scene: [day]
   weight: 1
@@ -351,7 +351,7 @@
 
 - id: work_bookkeeper_wrong_total
   status: reviewed
-  title: Con số lệch một khoản
+  title: Sổ sách lệch dòng
   text: Cuối tháng, tổng cộng không khớp với sổ cái. Lệch một khoản nhỏ, nhưng chủ sổ sắp đến xem.
   scene: [day, desk, ledger]
   weight: 1
@@ -381,7 +381,7 @@
           effects: { renown: -3, heat: 5 }
 - id: work_bookkeeper_double_books
   status: reviewed
-  title: Lời nhờ ghi hai sổ
+  title: Hai cuốn sổ
   text: Chủ nhờ bạn lập thêm một quyển sổ riêng, bảo là để "cho gọn", còn sổ chính thì cứ để nguyên.
   scene: [day, desk, ledger]
   weight: 1
@@ -459,7 +459,7 @@
 
 - id: work_postal_clerk_damaged_letter
   status: reviewed
-  title: Thư rách nát
+  title: Bức thư rách bao
   text: Một bức thư bị rách bao, nhìn thấy cả chữ viết bên trong. Người nhận ở ngay sát nhà bưu cục.
   when: year >= 1890
   scene: [day, desk]
@@ -537,7 +537,7 @@
           effects: { happiness: -1 }
 - id: work_actor_rival_review
   status: reviewed
-  title: Lời chê sau đêm diễn
+  title: Bài báo chê vai diễn
   text: Có người viết bài chê đêm diễn của bạn, nói cách diễn của bạn lỗi thời và kệch cỡm.
   scene: [day]
   weight: 1
@@ -562,7 +562,7 @@
 
 - id: work_administrator_double_booking
   status: reviewed
-  title: Hai cuộc họp một giờ
+  title: Trùng giờ phòng họp
   text: Hai trưởng phòng cùng đặt phòng họp một giờ, ai cũng bảo việc mình gấp. Cả hai đang nhìn bạn chờ phân xử.
   when: year >= 1940
   scene: [day, desk]
@@ -618,7 +618,7 @@
 
 - id: work_bus_driver_full_bus
   status: reviewed
-  title: Xe đã chật cứng
+  title: Chuyến xe cuối ngày
   text: Chuyến cuối ngày, xe đã chật mà bến vẫn còn người đứng chờ. Có cả người già và trẻ nhỏ trong đó.
   when: year >= 1920
   scene: [day]
@@ -644,7 +644,7 @@
           effects: { renown: -1 }
 - id: work_bus_driver_breakdown
   status: reviewed
-  title: Xe chết máy giữa đường
+  title: Xe chết máy
   text: Xe đang chạy bỗng khựng lại và tắt máy giữa đường. Khách nhìn bạn chờ lời giải thích.
   when: year >= 1920
   scene: [day]
@@ -752,7 +752,7 @@
           effects: { relations: -1 }
 - id: work_software_worker_overtime_release
   status: reviewed
-  title: Phát hành vào cuối tuần
+  title: Cuối tuần tăng ca
   text: Hạn phát hành bị dời sớm lên. Cả nhóm phải làm thêm cuối tuần, mà bạn đã hẹn với gia đình.
   when: year >= 1980
   scene: [night, desk]
@@ -804,7 +804,7 @@
           effects: { renown: -1 }
 - id: work_call_centre_script_dilemma
   status: reviewed
-  title: Kịch bản không hợp
+  title: Kịch bản cứng nhắc
   text: Kịch bản bắt bạn mời chào một gói dịch vụ cho người gọi, nhưng nghe giọng họ bạn biết họ không cần và khó lòng chi trả.
   when: year >= 1970
   scene: [day, desk]
@@ -857,7 +857,7 @@
           effects: { money: -0.1 }
 - id: work_delivery_dispatch_bad_weather
   status: reviewed
-  title: Mưa lớn giữa giờ cao điểm
+  title: Mưa lớn giờ cơm
   text: Mưa lớn đổ xuống đúng giờ cơm. Người giao hàng ngại ra đường mà đơn thì dồn dập.
   when: year >= 1970
   scene: [day, rain]
@@ -909,7 +909,7 @@
           effects: { renown: -4, relations: -2 }
 - id: work_pawn_agent_stolen_goods
   status: reviewed
-  title: Món hàng nghi là đồ gian
+  title: Món đồ không rõ nguồn
   text: Một khách lạ mang đến một món đồ quý còn rất mới, đòi cầm ngay và không muốn ghi tên.
   scene: [day]
   weight: 1
@@ -1019,7 +1019,7 @@
           deeds: [bribery]
 - id: work_smuggling_broker_informer
   status: reviewed
-  title: Kẻ nhiều chuyện trong đường dây
+  title: Kẻ hở miệng
   text: Có dấu hiệu một người trong đường dây đang kể chuyện với kẻ ngoài. Bạn chưa chắc đó là ai.
   scene: [night]
   weight: 1
@@ -1070,7 +1070,7 @@
           effects: { money: -0.2 }
 - id: work_black_market_dealer_inspection
   status: reviewed
-  title: Người kiểm tra đi dọc chợ
+  title: Đoàn kiểm tra qua chợ
   text: Một nhóm người kiểm tra đang đi từng dãy hàng. Hàng cấm của bạn nằm ngay dưới quầy.
   scene: [day]
   weight: 1
@@ -1206,7 +1206,7 @@
 
 - id: work_ticket_scalper_big_event
   status: reviewed
-  title: Đêm diễn sắp bán hết vé
+  title: Cơn sốt vé đêm diễn
   text: Một buổi diễn lớn mở bán và chỉ trong chốc lát vé đã gần hết. Bạn đang cầm trong tay mấy chục tấm.
   when: year >= 1900
   scene: [day, clear]
@@ -1232,7 +1232,7 @@
           effects: { money: 0.3, relations: 1 }
 - id: work_ticket_scalper_fake_ticket
   status: reviewed
-  title: Vé nghi là vé giả
+  title: Lô vé in mờ
   text: Một người bán cho bạn lô vé giá rẻ bất thường. Nhìn kỹ, nét in có phần mờ.
   when: year >= 1900
   scene: [day]
@@ -1259,7 +1259,7 @@
 
 - id: work_underground_bookmaker_big_winner
   status: reviewed
-  title: Người thắng lớn
+  title: Tay chơi trúng đậm
   text: Một người cược trúng một lần lớn, số tiền thắng vượt xa quỹ bạn đang có trong tay.
   scene: [night, gambling_table]
   weight: 1
@@ -1284,7 +1284,7 @@
           effects: { underworld: -3, health: -3, heat: 8 }
 - id: work_underground_bookmaker_police_tip
   status: reviewed
-  title: Có tin sắp bị sờ gáy
+  title: Tin báo sờ gáy
   text: Một người quen nói nhỏ rằng nơi nhận cược của bạn sắp bị kiểm tra, có thể ngay đêm nay.
   scene: [night, gambling_table]
   weight: 1
@@ -1311,7 +1311,7 @@
 
 - id: work_disinformation_broker_viral_story
   status: reviewed
-  title: Tin đang lan nhanh
+  title: Cơn sốt tin đồn
   text: Một tin bạn tung ra bỗng lan nhanh hơn dự tính, kéo theo cả những người không phải mục tiêu của khách thuê.
   when: year >= 2000
   scene: [night]
@@ -1365,7 +1365,7 @@
 
 - id: work_physician_hard_diagnosis
   status: reviewed
-  title: Ca bệnh khó chẩn đoán
+  title: Ca bệnh lạ
   text: Một bệnh nhân có triệu chứng không khớp với bệnh nào bạn từng gặp. Gia đình chờ bạn nói chắc chắn.
   when: year >= 1880
   scene: [day]
@@ -1418,7 +1418,7 @@
 
 - id: work_graduate_teacher_struggling_pupil
   status: reviewed
-  title: Học trò tụt lại sau
+  title: Học trò lặng lẽ
   text: Một học trò ngày càng tụt lại sau lớp. Em ít nói, bài làm thì trống, mà bạn chưa biết nguyên do.
   when: year >= 1880
   scene: [day]
@@ -1607,7 +1607,7 @@
           effects: { money: -0.2, happiness: 1 }
 - id: work_lawyer_pro_bono
   status: reviewed
-  title: Vụ án không có phí
+  title: Vụ án không công
   text: Một người nghèo tìm đến bạn nhờ bào chữa trong vụ tranh chấp đất đai. Họ chẳng có tiền, nhưng có lẽ họ đúng.
   when: year >= 1880
   scene: [day, desk]
@@ -1691,7 +1691,7 @@
 
 - id: work_software_engineer_legacy_code
   status: reviewed
-  title: Mã cũ không ai dám đụng
+  title: Khối mã cũ kỹ
   text: Một phần mã lõi của hệ thống đã mấy năm không ai sửa, giờ lại cần thêm một tính năng ngay trong đó.
   when: year >= 1975
   scene: [day, desk]
@@ -1717,7 +1717,7 @@
           effects: { happiness: -1 }
 - id: work_software_engineer_outage
   status: reviewed
-  title: Hệ thống ngừng giữa đêm
+  title: Sự cố nửa đêm
   text: Đang nửa đêm, hệ thống bạn phụ trách ngừng chạy và điện thoại reo liên hồi.
   when: year >= 1975
   scene: [night, desk]
@@ -1744,7 +1744,7 @@
 
 - id: work_designer_client_revision
   status: reviewed
-  title: Khách đòi sửa lại từ đầu
+  title: Yêu cầu trái ngược
   text: Sau khi bạn làm xong bản thiết kế, khách bảo không giống ý họ rồi đưa ra một yêu cầu mâu thuẫn hoàn toàn với lời dặn lúc trước.
   when: year >= 1880
   scene: [day, desk]
@@ -1824,7 +1824,7 @@
           effects: { relations: 2, renown: 1 }
 - id: work_military_officer_inspection
   status: reviewed
-  title: Đoàn thanh tra đơn vị
+  title: Kho thiếu vật tư
   text: Đoàn thanh tra cấp trên đến đơn vị bạn mà kho vật tư đang thiếu một phần so với sổ sách.
   when: sex == "male" || year >= 1940
   scene: [day, ledger]

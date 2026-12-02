@@ -18,37 +18,37 @@ judgment:
     rules:
       - when: "age < 7 && deeds.baptism == 0"
         realm: limbo
-        text: Bạn lìa đời khi còn tấm bé, chưa kịp chịu phép rửa. Sổ tội không ghi lỗi nào, nhưng cửa Thiên Đàng cũng chưa mở; bạn được đưa về Lâm Bô, nơi các linh hồn trẻ chờ nhau.
+        text: Bạn lìa đời khi còn tấm bé, chưa kịp chịu phép rửa tội. Sổ tội không ghi lỗi nào, nhưng cửa Thiên Đàng cũng chưa mở; bạn được đưa về Lâm Bô, nơi các linh hồn trẻ thơ chờ đợi nhau.
       - when: "age < 14"
         realm: paradise
-        text: Bạn ra đi quá sớm, chưa đủ lớn để mang tội nặng. Thiên thần đón bạn lên Thiên Đàng.
+        text: Bạn ra đi quá sớm, chưa đủ lớn để mang tội nặng. Thiên thần giang tay đón bạn lên Thiên Đàng.
       # The heaviest sinners first: the ninth circle is the deepest (Inferno XXXII–XXXIV).
       - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 9 && devotion < 30"
         realm: circle_9
-        text: Bạn phản bội quá nhiều người mà chưa một lần quay đầu. Bạn bị đày xuống đáy vực, nơi băng phủ trắng mặt hồ lặng lẽ.
+        text: Bạn phản bội quá nhiều người mà chưa một lần quay đầu. Bạn bị đày xuống tận đáy vực, nơi băng giá phủ trắng mặt hồ lặng lẽ.
       - when: "deeds.violence >= 4 && deeds.violence >= deeds.fraud && devotion < 30"
         realm: circle_7
-        text: Bạn chưa từng thật lòng ăn năn vì máu đã đổ. Tội của bạn đã bị gọi tên; bạn bị đưa xuống bờ sông đỏ.
+        text: Bạn chưa từng thật lòng ăn năn vì dòng máu đã đổ. Tội của bạn đã bị gọi tên; bạn bị đưa xuống bờ sông đỏ thẫm.
       - when: "deeds.fraud >= 4 && devotion < 30"
         realm: circle_8
-        text: Những lời dối trá chất thành cuốn sổ dài. Bạn bị dẫn xuống các hố tối, nơi mỗi thói lừa lọc có chỗ riêng.
+        text: Những lời dối trá chất chồng thành cuốn sổ dài. Bạn bị dẫn xuống những hố tối, nơi mỗi thói lừa lọc đều có chỗ riêng.
       - when: "deeds.theft + deeds.bribery >= 5 && devotion < 30"
         realm: circle_4
-        text: Bạn vơ vét của người không chừa thứ gì. Bạn rơi vào vòng của những kẻ đẩy đá, chung kiếp với đám người tham lam năm xưa.
+        text: Bạn vơ vét của người không chừa một thứ gì. Bạn rơi vào vòng của những kẻ đẩy đá, chung kiếp với đám người tham lam năm xưa.
       # The fourth circle holds the hoarders and the squanderers (Dante, Inferno VII): money thrown away at the table.
       - when: "deeds.gambling >= 3 && devotion < 30"
         realm: circle_4
-        text: Bạn ném hết của cải lên chiếu bạc, ván này nối ván kia mà chưa một lần ăn năn. Bạn rơi vào vòng của những kẻ đẩy đá, nơi kẻ hoang phí và kẻ keo kiệt va vào nhau mãi.
+        text: Bạn ném sạch của cải lên chiếu bạc, ván này nối ván kia mà chưa một lần ăn năn. Bạn rơi vào vòng của những kẻ đẩy đá, nơi kẻ hoang phí và kẻ keo kiệt va vào nhau mãi mãi.
       # The second circle holds those carried off by desire (Inferno V): a hidden affair kept going and never confessed.
       - when: "deeds.infidelity >= 1 && devotion < 30"
         realm: circle_2
-        text: Bạn đã giữ một mối tình vụng trộm và chưa từng xưng ra. Một cơn lốc cuốn bạn đi giữa những linh hồn từng để đam mê dẫn lối.
+        text: Bạn đã giữ một mối tình vụng trộm mà chưa từng xưng ra. Một cơn lốc cuốn bạn đi giữa những linh hồn từng để đam mê dẫn lối.
       - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 3 && devotion < 30"
         realm: circle_5
-        text: Bạn mang theo những điều chưa xưng ra. Cơn giận cùng nỗi hối tiếc đẩy bạn về đầm nước đen Styx.
+        text: Bạn mang theo những điều chưa từng xưng ra. Cơn giận cùng nỗi hối tiếc đẩy bạn về đầm nước đen Styx.
       - when: "devotion < 15 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 1"
         realm: circle_6
-        text: Bạn từng quay lưng với đức tin và chẳng mấy khi ngoái lại. Bạn tỉnh dậy giữa những nấm mộ bật nắp.
+        text: Bạn từng quay lưng với đức tin và chẳng mấy khi ngoái lại. Bạn tỉnh dậy giữa những nấm mộ đang bật nắp.
       # Assisted dying (ADR 0013 decision 10): the Catholic Church teaches that ending a life is gravely wrong
       # (Catechism 2277), and also that fear, suffering and distress can lessen the guilt (2282). So a mild weight: the
       # Soul does not go straight to Paradise, but to Purgatory, and never to Hell for this alone.
@@ -57,9 +57,9 @@ judgment:
         text: Bạn đã chọn giờ ra đi giữa cơn đau. Giáo hội coi đó là một vết nặng, nhưng cũng biết nỗi sợ và đớn đau làm nhẹ đi lỗi ấy. Bạn bước vào Luyện Ngục để được thanh tẩy, không phải để chịu phạt.
       - when: "devotion >= 75 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 4 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe <= 1"
         realm: paradise
-        text: Đời bạn làm nhiều việc lành, trước lúc nhắm mắt cũng kịp xưng tội. Cửa Thiên Đàng rộng mở đón bạn.
+        text: Đời bạn làm nhiều việc lành, trước lúc nhắm mắt cũng đã kịp xưng tội. Cửa Thiên Đàng rộng mở đón bạn vào.
       - realm: purgatory
-        text: Bạn giữ đức tin nhưng vẫn còn những lỗi chưa chuộc. Bạn bước vào Luyện Ngục, nơi ngọn lửa không hành hạ mà thanh tẩy.
+        text: Bạn vẫn giữ đức tin nhưng còn những lỗi chưa chuộc. Bạn bước vào Luyện Ngục, nơi ngọn lửa không hành hạ mà để thanh tẩy.
   # The Orthodox: the soul passes the aerial toll-houses, one sin to each; only the unbaptized child is held back.
   - cosmology: christianity
     faiths: [christian]
@@ -67,10 +67,10 @@ judgment:
     rules:
       - when: "age < 7 && deeds.baptism == 0"
         realm: limbo
-        text: Bạn lìa đời khi còn tấm bé, chưa kịp chịu phép rửa. Thiên thần chẳng thấy lỗi nào trong sổ, bèn đưa bạn về Lâm Bô, nơi các linh hồn trẻ chờ nhau.
+        text: Bạn lìa đời khi còn tấm bé, chưa kịp chịu phép rửa tội. Thiên thần chẳng thấy lỗi nào trong sổ, bèn đưa bạn về Lâm Bô, nơi các linh hồn trẻ thơ chờ đợi nhau.
       - when: "age < 14"
         realm: paradise
-        text: Bạn ra đi quá sớm, chưa đủ lớn để mang tội nặng. Thiên thần đón bạn thẳng lên Thiên Đàng, không phải qua trạm nào.
+        text: Bạn ra đi quá sớm, chưa đủ lớn để mang tội nặng. Thiên thần đón bạn lên thẳng Thiên Đàng, không phải qua trạm nào.
       - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 8 && devotion < 40"
         realm: circle_9
         text: Bạn bay lên giữa không trung; ở mỗi trạm, ma quỷ đã chực sẵn với cuộn giấy dài. Chúng kể tội từng điều một không để thiên thần kịp chen lời, rồi ở trạm cuối kéo bạn xuống đáy vực băng giá.
@@ -101,16 +101,16 @@ judgment:
         text: Bạn ra đi quá sớm, chưa đủ lớn để mang tội nặng. Bạn được đón lên Thiên Đàng.
       - when: "devotion >= 50"
         realm: paradise
-        text: Đức tin đã cứu chuộc bạn, dù đời vẫn còn vết nhơ. Bạn bước thẳng vào Thiên Đàng, chẳng phải qua chốn nào khác.
+        text: Đức tin đã cứu chuộc bạn, dù cuộc đời vẫn còn vết nhơ. Bạn bước thẳng vào Thiên Đàng, chẳng phải qua chốn nào khác.
       - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud + deeds.provoke_catastrophe >= 9"
         realm: circle_9
-        text: Bạn không có đức tin để nương tựa, lại gây quá nhiều tội ác với người đời. Bạn bị đày xuống đáy vực băng giá.
+        text: Bạn không có đức tin để nương tựa, lại gây quá nhiều tội ác với người đời. Bạn bị đày xuống tận đáy vực băng giá.
       - when: "deeds.violence >= 4 && deeds.violence >= deeds.fraud"
         realm: circle_7
-        text: Bạn không có đức tin để nương tựa; máu đã đổ nặng hơn mọi lời biện hộ. Bạn bị đưa xuống bờ sông đỏ.
+        text: Bạn không có đức tin để nương tựa; dòng máu đã đổ nặng hơn mọi lời biện hộ. Bạn bị đưa xuống bờ sông đỏ thẫm.
       - when: "deeds.fraud >= 4"
         realm: circle_8
-        text: Bạn không có đức tin để nương tựa; những lời dối trá chất quá dày. Bạn bị dẫn xuống các hố tối.
+        text: Bạn không có đức tin để nương tựa; những lời dối trá chất lên quá dày. Bạn bị dẫn xuống những hố tối.
       - when: "deeds.theft + deeds.bribery >= 5"
         realm: circle_4
         text: Bạn không có đức tin để nương tựa; của cải vơ vét được nay chẳng giúp ích gì. Bạn rơi vào vòng của những kẻ đẩy đá.
@@ -146,7 +146,7 @@ judgment:
         text: Bạn đã chọn giờ ra đi dù mạng sống là điều được gửi gắm. Hai thiên thần hỏi bạn về những điều bạn từng tin; bạn lặng lẽ nằm chờ ở vùng mờ giữa hai thế giới, mong được thương xót.
       - when: "devotion >= 80 && deeds.charity + deeds.devotion + deeds.service + deeds.avert_catastrophe >= 3"
         realm: jannah
-        text: Bạn sống ngay thẳng, luôn nhớ tới người nghèo. Cổng khu vườn mở ra; hai thiên thần cất lời chào ôn hòa.
+        text: Bạn sống ngay thẳng, luôn nhớ tới người nghèo khó. Cổng khu vườn mở ra; hai thiên thần cất lời chào ôn hòa.
       - when: "devotion < 20"
         realm: jahannam
         text: Suốt đời bạn quay lưng với lời nhắc nhở. Bạn bị dẫn tới ngọn lửa, nơi sức nóng thanh tẩy những kẻ còn chút đức tin.
@@ -161,7 +161,7 @@ judgment:
     rules:
       - when: 'death_cause == "battle"'
         realm: valhalla
-        text: Bạn ngã xuống nơi chiến trận. Một Valkyrie đến đón bạn về đại sảnh của Odin.
+        text: Bạn ngã xuống nơi chiến trận. Một Valkyrie cưỡi ngựa đến đón bạn về đại sảnh của Odin.
       - when: "deeds.violence >= 1 || facts.war_veteran"
         realm: valhalla
         text: Bạn sống bằng gươm giáo, chưa từng lùi bước. Một Valkyrie cưỡi ngựa tới bên gọi tên, rồi đưa bạn lên đại sảnh của Odin.
@@ -170,6 +170,6 @@ judgment:
       # a death of sickness or age goes to Hel, as the Norse held (TestDeathCauseJudgment).
       - when: 'devotion >= 20 && death_cause in ["war", "homicide", "road_accident", "other_accident", "execution", "end_of_worlds"]'
         realm: valhalla
-        text: Bạn giữ trọn lời thề với các vị thần xưa. Các Valkyrie nhìn xuống, thấy bạn xứng đáng ngồi trong đại sảnh.
+        text: Bạn giữ trọn lời thề với các vị thần xưa. Các Valkyrie nhìn xuống, thấy bạn xứng đáng được ngồi trong đại sảnh.
       - realm: hel
-        text: Bạn bước xuống con đường dài lạnh lẽo dẫn tới vương quốc Hel. Nơi đây chẳng có hình phạt nào chờ bạn.
+        text: Bạn bước xuống con đường dài lạnh lẽo dẫn tới vương quốc Hel. Nơi đây chẳng có hình phạt nào chờ đợi bạn.

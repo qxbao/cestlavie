@@ -1,8 +1,10 @@
-# The author's hand edits — every pair
+# The author's voice — every hand edit
 
-Every line the author re-edited by hand after vi-voice-polish (Imprints, their quests and the summit
-Life lines, 2026-12-02), as `before → after`, grouped by key. They are the ground truth of the voice:
-read them all before refining. A line marked ⚠ is a slip in the author's edit; learn the move, not the slip.
+The examples behind [`vietnamese-voice.md`](vietnamese-voice.md). Every line the author re-edited by hand
+after vi-voice-polish (Imprints, their quests and the summit Life lines, 2026-12-02), as
+`before → after`, grouped by key, then the author's corrections to an agent refine (Round 2). They are
+the ground truth of the voice: read them all before writing player text. A line marked ⚠ is a slip in
+the author's edit; learn the move, not the slip.
 
 
 ## name

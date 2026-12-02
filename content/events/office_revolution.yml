@@ -7,8 +7,8 @@
 
 - id: office_revolution_vietnam_1945
   status: reviewed
-  title: "Chính quyền về tay những người cùng chí hướng"
-  text: "Tháng Tám năm 1945, chính quyền về tay cách mạng. Bộ máy mới ngổn ngang trăm việc, và tên bạn nằm trong danh sách được gọi ra gánh vác."
+  title: "Ngày chính quyền về tay"
+  text: "Tháng Tám năm 1945, chính quyền về tay cách mạng. Bộ máy mới ngổn ngang trăm mối, và tên bạn nằm trong danh sách được gọi ra gánh vác."
   when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory in ["vietnam_north", "vietnam_north_central"] && year >= 1945 && year <= 1948 && office.rank == 0 && !in_prison && age >= 18'
   scene: [day, city]
   salience: major
@@ -19,7 +19,7 @@
       label: "Nhận việc ở chính quyền mới"
       outcomes:
         - weight: 3
-          text: "Bạn nhận trách nhiệm hành chính một huyện, giữa lúc dân đang đói và thù trong giặc ngoài còn rình rập."
+          text: "Bạn nhận trách nhiệm hành chính của một huyện, giữa lúc dân chúng đang đói khổ và thù trong giặc ngoài vẫn còn rình rập."
           effects: { power: 4, renown: 3 }
           office: { do: enter, track: politics, rank: 1 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -64,8 +64,8 @@
 
 - id: office_revolution_vietnam_1975
   status: reviewed
-  title: "Chính quyền mới tiếp quản miền Nam"
-  text: "Sau tháng Tư năm 1975, chính quyền mới tiếp quản miền Nam. Những người từng hoạt động bí mật hay ở chiến khu được gọi ra nhận việc; tên bạn có trong danh sách."
+  title: "Ngày tiếp quản"
+  text: "Sau tháng Tư năm 1975, chính quyền mới tiếp quản miền Nam. Những người từng hoạt động bí mật hay ở chiến khu đều được gọi ra nhận việc; tên bạn cũng có trong danh sách."
   when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1978 && office.rank == 0 && !in_prison && age >= 18'
   scene: [day, city]
   salience: major
@@ -93,7 +93,7 @@
       when: "skills.combat >= 20"
       outcomes:
         - weight: 3
-          text: "Bạn ở lại quân ngũ, nhận chỉ huy một đơn vị đóng ở vùng vừa tiếp quản."
+          text: "Bạn ở lại quân ngũ, nhận quyền chỉ huy một đơn vị đóng ở vùng đất vừa tiếp quản."
           effects: { power: 4, renown: 2 }
           office: { do: enter, track: army, rank: 1 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -113,8 +113,8 @@
 
 - id: office_revolution_china_1949
   status: reviewed
-  title: "Một nước Trung Hoa mới"
-  text: "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa thành lập. Những người từng đi qua khói lửa cách mạng như bạn được triệu ra gánh vác chính quyền mới."
+  title: "Bình minh Trung Hoa"
+  text: "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa thành lập. Những người từng đi qua khói lửa cách mạng như bạn đều được triệu ra gánh vác chính quyền mới."
   when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory == "china" && year >= 1949 && year <= 1950 && office.rank == 0 && !in_prison && age >= 18'
   scene: [day, city]
   salience: major
@@ -169,7 +169,7 @@
 
 - id: office_revolution_russia_1917
   status: reviewed
-  title: "Những người Xô viết nắm quyền"
+  title: "Chính quyền Xô viết"
   text: "Năm 1917, ngai vàng Sa hoàng sụp đổ, chính quyền Xô viết lên nắm quyền. Bộ máy mới ráo riết gọi những người từng hoạt động như bạn ra nhận việc."
   when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory == "russia" && year >= 1917 && year <= 1918 && office.rank == 0 && !in_prison && age >= 18'
   scene: [day, city]
@@ -264,8 +264,8 @@
 
 - id: office_revolution_settle
   status: reviewed
-  title: "Một mái nhà sau những năm bôn ba"
-  text: "Những năm bôn ba hoạt động, bạn chẳng dám màng đến chuyện riêng tư. Nay thời cuộc đã lắng, một người đồng chí từng kề vai sát cánh ngỏ ý muốn cùng bạn dựng mái ấm."
+  title: "Mái ấm sau cơn bão"
+  text: "Những năm bôn ba hoạt động, bạn chẳng dám màng đến chuyện riêng tư. Nay thời cuộc đã lắng xuống, một người đồng chí từng kề vai sát cánh ngỏ ý muốn cùng bạn dựng xây mái ấm."
   when: '!facts.married && home.partner == "none" && age >= 20 && age <= 50 && !in_prison'
   scene: [day]
   planned: true

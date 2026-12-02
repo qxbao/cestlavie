@@ -4,8 +4,8 @@
 - id: fact_payoff_deported_visa_bar
   status: reviewed
   sensitive: true
-  title: "Dòng ghi cũ trong hồ sơ"
-  text: "Bạn nộp đơn xin thị thực cho một chuyến đi bình thường. Nhân viên lật vài trang, dừng lại ở một dòng và bảo hồ sơ từng ghi một lần bị trục xuất, nên đơn bị từ chối theo quy định cấm nhập cảnh."
+  title: "Vết mực cũ trong hồ sơ"
+  text: "Bạn nộp đơn xin thị thực cho một chuyến đi bình thường. Nhân viên lật vài trang, dừng lại ở một dòng rồi bảo hồ sơ từng ghi một lần bị trục xuất, nên đơn bị từ chối theo quy định cấm nhập cảnh."
   when: 'facts.deported && age >= 22 && age <= 70 && !facts.migrated'
   scene: [desk, envelope]
   weight: 2
@@ -15,7 +15,7 @@
       label: "Làm đơn xin xét lại, kèm giấy tờ giải trình"
       outcomes:
         - weight: 2
-          text: "Bạn gom giấy tờ, viết thư giải trình và chờ nhiều tháng. Đơn được chấp nhận có điều kiện, và dòng ghi cũ vẫn nằm đó."
+          text: "Bạn gom giấy tờ, viết thư giải trình rồi chờ đợi suốt nhiều tháng. Đơn được chấp nhận có điều kiện, nhưng dòng ghi cũ vẫn nằm yên đó."
           effects: { happiness: 1, knowledge: 1 }
           odds:
             - { when: 'relations >= 45', mult: 1.5, why: "có người quen viết thư bảo lãnh cho bạn" }
@@ -27,7 +27,7 @@
       label: "Thôi, không đi nữa"
       outcomes:
         - weight: 1
-          text: "Bạn gấp tờ đơn lại. Có những cánh cửa đã đóng từ ngày bạn bị đưa ra sân bay, và bạn chấp nhận điều đó."
+          text: "Bạn gấp tờ đơn lại. Có những cánh cửa đã khép chặt từ ngày bạn bị đưa ra sân bay, và bạn đành chấp nhận điều đó."
           effects: { happiness: -2 }
     - id: other_way
       label: "Tìm đường khác, không qua cửa chính thức"
@@ -40,8 +40,8 @@
 - id: fact_payoff_deported_neighbours
   status: reviewed
   sensitive: true
-  title: "Lời xì xào trong xóm"
-  text: "Chuyện bạn từng bị đưa về nước đã đến tai cả xóm. Có người thương hại, có người nhìn bạn như một kẻ thất bại, và có người hỏi thẳng bạn đã làm gì ở xứ người."
+  title: "Tiếng xì xào trong xóm"
+  text: "Chuyện bạn từng bị đưa về nước đã đến tai cả xóm. Có người thương hại, có người nhìn bạn như một kẻ thất bại, lại có người hỏi thẳng bạn đã làm gì ở xứ người."
   when: 'facts.deported && age >= 20 && age <= 65 && !facts.migrated'
   scene: [market_stall, day]
   weight: 2
@@ -51,11 +51,11 @@
       label: "Kể thật chuyện đã qua"
       outcomes:
         - weight: 2
-          text: "Bạn kể hết, không tô vẽ. Vài người nghe xong lặng đi, và một người bảo rằng nhà họ cũng có người từng như vậy."
+          text: "Bạn kể hết, không hề tô vẽ. Vài người nghe xong lặng đi, rồi một người bảo rằng nhà họ cũng từng có người như vậy."
           effects: { happiness: 2, relations: 2 }
         - weight: 1
           bad: true
-          text: "Bạn kể thật, nhưng câu chuyện biến dạng sau vài lần truyền miệng. Tiếng xấu bám theo bạn lâu hơn bạn nghĩ."
+          text: "Bạn kể thật, nhưng câu chuyện biến dạng qua vài lần truyền miệng. Tiếng xấu bám theo bạn lâu hơn bạn nghĩ nhiều."
           effects: { relations: -3, happiness: -2 }
     - id: stay_silent
       label: "Im lặng, mặc cho người ta nói"
@@ -67,7 +67,7 @@
 - id: fact_payoff_overstayed_new_visa
   status: reviewed
   sensitive: true
-  title: "Lần ở quá hạn bị tính lại"
+  title: "Món nợ quá hạn"
   text: "Bạn xin giấy tờ cho một chuyến đi mới. Cán bộ xét hồ sơ đối chiếu ngày nhập cảnh và ngày xuất cảnh cũ của bạn, rồi nhắc rằng bạn từng ở quá hạn giấy tờ. Họ hỏi bạn muốn giải thích thế nào."
   when: 'facts.overstayed && !facts.deported && age >= 20 && age <= 70 && !facts.migrated'
   scene: [desk, ledger]
@@ -102,8 +102,8 @@
 
 - id: fact_payoff_overstayed_memory
   status: reviewed
-  title: "Những năm sống nép"
-  text: "Một người bạn cũ hỏi bạn hồi sống ở xứ người ra sao. Bạn chợt nhớ những năm tránh mặt cảnh sát, nghe tiếng gõ cửa là tim đập nhanh, và những bữa cơm ăn vội trong căn phòng thuê chung."
+  title: "Những năm sống nép mình"
+  text: "Một người bạn cũ hỏi bạn hồi sống ở xứ người ra sao. Bạn chợt nhớ lại những năm tháng tránh mặt cảnh sát, nghe tiếng gõ cửa là tim đập thình thịch, cùng những bữa cơm ăn vội trong căn phòng thuê chung."
   when: 'facts.overstayed && age >= 30 && age <= 80 && !facts.migrated'
   scene: [night, hearth]
   weight: 2
@@ -119,14 +119,14 @@
       label: "Đánh trống lảng sang chuyện khác"
       outcomes:
         - weight: 1
-          text: "Bạn cười và nói sang chuyện khác. Ký ức ấy vẫn nằm yên ở đáy lòng, và bạn thấy hơi mệt vì phải giữ kín."
+          text: "Bạn cười rồi lảng sang chuyện khác. Ký ức ấy vẫn nằm yên ở đáy lòng, khiến bạn thấy hơi mệt mỏi vì phải giữ kín."
           effects: { happiness: -1 }
 
 - id: fact_payoff_smuggler_debt_collector
   status: reviewed
   sensitive: true
-  title: "Người đến đòi sổ"
-  text: "Một người lạ mặt chờ bạn trước cửa. Ông ta không đe dọa, chỉ nhắc nhẹ rằng sổ của đường dây ngày trước vẫn còn tên bạn, và lãi thì không bao giờ ngủ."
+  title: "Người đến đòi nợ"
+  text: "Một người lạ mặt đứng chờ bạn trước cửa. Ông ta không đe dọa, chỉ nhắc nhẹ rằng sổ của đường dây ngày trước vẫn còn tên bạn, mà tiền lãi thì không bao giờ ngủ."
   when: 'facts.smuggler_debt && age >= 20 && age <= 70'
   scene: [night, ledger]
   weight: 3
@@ -136,7 +136,7 @@
       label: "Trả hết khoản còn lại"
       outcomes:
         - weight: 1
-          text: "Bạn đếm tiền đưa cho người ấy. Ông ta gạch một nét trong sổ và nói bạn sạch nợ. Túi bạn vơi đi, nhưng đêm ngủ yên hơn."
+          text: "Bạn đếm tiền đưa cho người ấy. Ông ta gạch một nét trong sổ rồi bảo bạn đã sạch nợ. Túi bạn vơi đi hẳn, nhưng đêm ngủ yên giấc hơn."
           effects: { money: -0.12, happiness: 3 }
           facts: { clear: [smuggler_debt] }
     - id: stall
@@ -153,7 +153,7 @@
       label: "Báo cho cơ quan chức năng"
       outcomes:
         - weight: 1
-          text: "Bạn trình báo và người ta lập biên bản. Đường dây không đến tìm bạn nữa, nhưng bạn thấy mình phải nhìn quanh mỗi khi ra đường."
+          text: "Bạn trình báo và người ta lập biên bản. Đường dây không đến tìm bạn nữa, nhưng bạn thấy mình phải dáo dác nhìn quanh mỗi khi ra đường."
           effects: { happiness: 1, heat: 3 }
           facts: { clear: [smuggler_debt] }
           odds:
@@ -162,8 +162,8 @@
 - id: fact_payoff_smuggler_debt_kin
   status: reviewed
   sensitive: true
-  title: "Nợ truyền sang người nhà"
-  text: "Một cú điện thoại báo rằng có người đến nhà bạn hỏi về khoản nợ đường dây. Họ không làm gì cả, chỉ ngồi uống nước và nhìn quanh. Người nhà hốt hoảng gọi cho bạn."
+  title: "Nợ gõ cửa người nhà"
+  text: "Một cú điện thoại báo rằng có người đến nhà bạn hỏi về khoản nợ đường dây. Họ không làm gì cả, chỉ ngồi uống nước rồi nhìn quanh. Người nhà hốt hoảng gọi ngay cho bạn."
   when: 'facts.smuggler_debt && age >= 24 && age <= 65 && home_has.phone'
   scene: [hearth, night]
   weight: 2
@@ -276,8 +276,8 @@
 
 - id: fact_payoff_route_pending_wait
   status: reviewed
-  title: "Hồ sơ nằm trong ngăn kéo"
-  text: "Hồ sơ đi nước ngoài của bạn đã nằm ở đó nhiều tháng. Mỗi lần có thư, bạn hy vọng là tin tốt. Người nhà bắt đầu hỏi bạn còn đợi bao lâu nữa."
+  title: "Giấc mơ xứ người"
+  text: "Hồ sơ đi nước ngoài của bạn đã nằm ở đó nhiều tháng trời. Mỗi lần có thư tới, bạn lại hy vọng là tin tốt. Người nhà bắt đầu hỏi bạn còn định đợi bao lâu nữa."
   when: 'facts.abroad_route != "" && age >= 18 && age <= 60'
   scene: [desk, envelope]
   weight: 2
@@ -311,7 +311,7 @@
 
 - id: fact_payoff_lives_with_mother
   status: reviewed
-  title: "Căn nhà của mẹ"
+  title: "Mái nhà của mẹ"
   text: "Từ ngày cha mẹ không sống chung, bạn lớn lên trong căn nhà của mẹ. Giờ bạn đã trưởng thành, mẹ ngồi nhìn bạn rất lâu rồi hỏi bạn có định dọn ra riêng không."
   when: 'facts.lives_with == "mother" && alive.mother > 0 && age >= 20 && age <= 35'
   scene: [hearth]
@@ -339,7 +339,7 @@
 
 - id: fact_payoff_lives_with_father
   status: reviewed
-  title: "Căn nhà của cha"
+  title: "Mái nhà của cha"
   text: "Từ ngày cha mẹ không sống chung, bạn ở lại với cha. Hôm nay cha lặng lẽ kể cho bạn nghe những năm tháng một mình nuôi bạn, điều mà trước giờ ông chưa từng nhắc."
   when: 'facts.lives_with == "father" && alive.father > 0 && age >= 20 && age <= 40'
   scene: [hearth, night]

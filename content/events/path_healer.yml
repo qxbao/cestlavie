@@ -1,8 +1,8 @@
 # Entry
 - id: path_healer_1_first_shift
   status: reviewed
-  title: "Chiếc ghế ngoài cửa"
-  text: "Người trông phòng khám nhờ bạn ngồi trực cửa, ghi xem ai tới vì việc gì."
+  title: "Buổi trực đầu tiên"
+  text: "Người trông phòng khám nhờ bạn ngồi trực ngoài cửa, ghi xem ai tới vì việc gì."
   pursuits: [healer]
   when: "skills.craft < 29"
   scene: [desk, day]
@@ -13,7 +13,7 @@
       label: "Nhận một buổi trực"
       outcomes:
         - weight: 4
-          text: "Bạn ghi chép rành mạch, người tới sau nhìn vào biết ngay bao giờ đến lượt."
+          text: "Bạn ghi chép rành mạch, người tới sau nhìn vào là biết ngay bao giờ đến lượt mình."
           effects: { relations: 2, happiness: 2 }
           skills: { craft: 2 }
           odds:
@@ -32,8 +32,8 @@
 
 - id: path_healer_1_house_call
   status: reviewed
-  title: "Đường tới nhà người ốm"
-  text: "Một người ở xa nhờ bạn dẫn thầy thuốc tới tận nhà vì người thân đang nằm liệt."
+  title: "Chuyến đi xóm xa"
+  text: "Một người ở xa nhờ bạn dẫn thầy thuốc tới tận nhà vì người thân đang nằm liệt giường."
   pursuits: [healer]
   when: "skills.craft < 29"
   scene: [desk, rain]
@@ -51,7 +51,7 @@
             - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Bạn hỏi thiếu mất tên xóm, loay hoay mất cả buổi mới tìm ra nhà."
+          text: "Bạn hỏi thiếu mất tên xóm, thành ra loay hoay mất cả buổi mới tìm ra nhà."
           effects: { relations: -3 }
     - id: step_back
       label: "Nhờ người ở gần dẫn đường"
@@ -63,7 +63,7 @@
 
 - id: path_healer_1_no_fee
   status: reviewed
-  title: "Người tới tay không"
+  title: "Đôi tay trắng"
   text: "Người bệnh nói thật là chẳng có đồng nào trong túi. Người giữ cửa nhìn sang chờ bạn lên tiếng."
   pursuits: [healer]
   when: "skills.craft < 29"
@@ -95,8 +95,8 @@
 
 - id: path_healer_1_friend_in_pain
   status: reviewed
-  title: "Người quen ngồi sau cùng"
-  text: "Một người quen ghé tới nhưng cứ ngồi nép ngoài hiên, ngại không muốn ai biết mình mang bệnh."
+  title: "Bóng người ngoài hiên"
+  text: "Một người quen ghé tới nhưng cứ ngồi nép ngoài hiên, ngại không muốn ai biết mình đang mang bệnh."
   pursuits: [healer]
   when: "skills.craft < 29"
   scene: [desk, day]
@@ -107,14 +107,14 @@
       label: "Hỏi riêng người ấy"
       outcomes:
         - weight: 5
-          text: "Nghe bạn hỏi khẽ, người quen mới dám nói ra điều giấu kín bấy lâu."
+          text: "Nghe bạn hỏi khẽ, người quen mới dám nói ra điều giấu kín bấy lâu nay."
           effects: { relations: 3, happiness: 2 }
           skills: { craft: 3 }
           odds:
             - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Người ấy tưởng bạn tò mò dò xét, bèn đứng phắt dậy bỏ về."
+          text: "Người ấy tưởng bạn tò mò dò xét, bèn đứng phắt dậy bỏ về ngay."
           effects: { relations: -3 }
     - id: step_back
       label: "Dành chỗ kín đáo để họ đợi"
@@ -161,7 +161,7 @@
 # Practice
 - id: path_healer_2_listening
   status: reviewed
-  title: "Triệu chứng khó kể"
+  title: "Chuyện khó mở lời"
   text: "Một người tới khám nhiều bận, nhưng lần nào cũng kể một đầu một nẻo."
   pursuits: [healer]
   when: "skills.craft >= 14 && skills.craft < 49"
@@ -192,7 +192,7 @@
 
 - id: path_healer_2_paid_first
   status: reviewed
-  title: "Người xin lên đầu hàng"
+  title: "Đổi lượt lấy mái nhà"
   text: "Một nhà giàu muốn được khám trước, hứa xong việc sẽ giúp tiền sửa lại mái phòng khám."
   pursuits: [healer]
   when: "skills.craft >= 14 && skills.craft < 49"
@@ -287,8 +287,8 @@
   status: reviewed
   sensitive: true
   brief: uk/1945-1975
-  title: "Trời tối từ giữa ngày"
-  text: "Khói mù đặc quánh phủ kín đường phố. Trong phòng chờ, mấy cụ già ngồi thở dốc khó nhọc."
+  title: "Giữa sương mù đặc"
+  text: "Khói mù đặc quánh phủ kín đường phố. Trong phòng chờ, mấy cụ già ngồi thở dốc từng hơi khó nhọc."
   pursuits: [healer]
   when: "skills.craft >= 14 && skills.craft < 49 && (year == 1952)"
   scene: [desk, fog]
@@ -319,7 +319,7 @@
 # Responsibility
 - id: path_healer_3_teacher
   status: reviewed
-  title: "Người muốn học việc"
+  title: "Người học việc"
   text: "Người mới đến phụ hỏi bạn cách trò chuyện với những bệnh nhân hay sợ hãi."
   pursuits: [healer]
   when: "skills.craft >= 30 && skills.craft < 75"
@@ -416,7 +416,7 @@
 
 - id: path_healer_3_private_story
   status: reviewed
-  title: "Chuyện riêng trong sổ khám"
+  title: "Lòng tin gửi gắm"
   text: "Một người quen gặng hỏi, nhờ bạn chép lại chuyện riêng mà một bệnh nhân từng tâm sự."
   pursuits: [healer]
   when: "skills.craft >= 30 && skills.craft < 75"
@@ -479,7 +479,7 @@
 # Setbacks
 - id: path_healer_4_too_many
   status: reviewed
-  title: "Hàng đợi dài thêm"
+  title: "Hàng đợi kéo dài"
   text: "Phòng khám neo người mà hàng đợi cứ dài ra. Đồng nghiệp bàn hay là khám mỗi người thật nhanh cho xong."
   pursuits: [healer]
   when: "age >= 27 && skills.craft >= 41"
@@ -510,7 +510,7 @@
 
 - id: path_healer_4_counterfeit
   status: reviewed
-  title: "Giấy khen của người bán"
+  title: "Chữ ký trên tờ quảng cáo"
   text: "Một người bán đồ chữa bệnh đưa tờ giấy in sẵn, chỉ chờ bạn ký tên để mang đi quảng cáo."
   pursuits: [healer]
   when: "age >= 27 && skills.craft >= 41"
@@ -544,7 +544,7 @@
 
 - id: path_healer_4_night_light
   status: reviewed
-  title: "Đèn sáng sau giờ"
+  title: "Ngọn đèn trực đêm"
   text: "Một trạm gần đó cần người trực đêm, trong khi đồng nghiệp của bạn đã thức liền mấy tối."
   pursuits: [healer]
   when: "age >= 27 && skills.craft >= 41"
@@ -638,8 +638,8 @@
 # Peak
 - id: path_healer_5_head
   status: reviewed
-  title: "Bàn của người đứng đầu"
-  text: "Người đứng đầu phòng khám sắp nghỉ. Anh em làm lâu năm đồng lòng đề nghị bạn gánh vác."
+  title: "Giờ bàn giao"
+  text: "Người đứng đầu phòng khám sắp nghỉ. Anh em làm lâu năm đồng lòng đề nghị bạn đứng ra gánh vác."
   pursuits: [healer]
   when: "age >= 35 && skills.craft >= 58"
   scene: [desk, clear]
@@ -763,7 +763,7 @@
 
 - id: path_healer_5_legacy
   status: reviewed
-  title: "Người nhận chùm chìa khóa"
+  title: "Chùm chìa khóa"
   text: "Người theo bạn từ buổi đầu nay đã đủ sức gánh vác, nhưng một nhà tài trợ muốn phòng khám chỉ nghe lời bạn."
   pursuits: [healer]
   when: "age >= 35 && skills.craft >= 58"

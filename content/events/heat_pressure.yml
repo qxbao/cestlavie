@@ -8,8 +8,8 @@
 
 - id: heat_investigation
   status: reviewed
-  title: "Có người đang lập hồ sơ"
-  text: "Một người quen trong giới có chức trách nhắn riêng: tên bạn đã nằm trên bàn của người ta. Mấy tuần nay có kẻ lạ hỏi han hàng xóm về giờ giấc đi về của bạn."
+  title: "Hồ sơ trên bàn"
+  text: "Một người quen trong giới chức trách nhắn riêng rằng tên bạn đã nằm trên bàn rồi. Mấy tuần nay lại có kẻ lạ lảng vảng hỏi han hàng xóm về giờ giấc đi về của bạn."
   # Officials too: their inspection cards (path_corrupt.yml) read Hiềm nghi from 20 at an ordinary weight, and a
   # director at 89-98 for six years met nothing (third playtest of 2026-12-01).
   when: 'heat >= 70 && age >= 16 && !in_prison && !in_service'
@@ -24,14 +24,14 @@
   recurring: true
   choices:
     - id: lie_low
-      label: "Cắt đứt mọi mối làm ăn mờ ám một thời gian"
+      label: "Tạm ngưng mọi mối làm ăn mờ ám"
       outcomes:
         - weight: 3
-          text: "Bạn đóng cửa im lặng, không gặp ai, không nhận việc gì. Hồ sơ thiếu chứng cứ nên dần bị xếp lại."
+          text: "Bạn đóng cửa im ắng, chẳng gặp ai, cũng chẳng nhận việc gì. Tập hồ sơ thiếu chứng cứ nên dần được xếp lại."
           effects: { heat: -25, money: -0.3, happiness: -3, underworld: -3 }
         - weight: 1
           bad: true
-          text: "Bạn đã dừng tay, nhưng chứng cứ cũ vẫn còn đó. Một buổi sáng, người ta đến gõ cửa."
+          text: "Bạn đã kịp dừng tay, nhưng những chứng cứ cũ vẫn còn nguyên đó. Một buổi sáng nọ, người ta tìm đến gõ cửa."
           effects: { heat: 5 }
           odds:
             - { when: "heat >= 85", mult: 2, why: "hồ sơ của bạn đã quá dày" }
@@ -41,7 +41,7 @@
       label: "Nhờ người có chức trách dàn xếp"
       outcomes:
         - weight: 3
-          text: "Một phong bì dày đổi lấy một tập hồ sơ mỏng đi. Người ta dặn bạn mấy năm tới nên biết điều."
+          text: "Một phong bì dày cộm đổi lấy tập hồ sơ mỏng đi hẳn. Người ta dặn dò bạn mấy năm tới phải biết điều."
           effects: { heat: -30, money: -1.2 }
           deeds: [bribery]
           odds:
@@ -57,13 +57,13 @@
       label: "Mặc kệ, cứ làm như cũ"
       outcomes:
         - weight: 2
-          text: "Lần này họ chưa đủ chứng cứ. Bạn vẫn làm như cũ, nhưng biết rằng họ sẽ quay lại."
+          text: "Lần này họ vẫn chưa đủ chứng cứ. Bạn cứ làm như cũ, nhưng hiểu rõ rằng họ sẽ còn quay lại."
           effects: { heat: 3, underworld: 2 }
           odds:
             - { when: "skills.deception >= 35", mult: 1.5, why: "bạn khéo che mắt người khác" }
         - weight: 2
           bad: true
-          text: "Cuộc điều tra khép lại bằng một lệnh bắt."
+          text: "Cuộc điều tra khép lại bằng một tờ lệnh bắt lạnh lùng."
           effects: { heat: 5 }
           odds:
             - { when: "heat >= 85", mult: 1.5, why: "hồ sơ của bạn đã quá dày" }

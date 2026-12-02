@@ -56,6 +56,8 @@ A bloated test suite is a defect, not diligence. Fewer tests than you expect is 
 
 Every string a player can read (content YAML `title`/`text`/`label`/`why`, names, `web/src/i18n.ts`) ships to players as-is. Treat a typo as a bug.
 
+**Voice**: every player line you write or reword is in the author's voice, `docs/vietnamese-voice.md`. Read it and its examples whole before the first player line of a task, and check each line against it before finishing.
+
 1. **Proofread every line you add or change** before finishing: spelling and tone marks (e.g. *hối lộ*, not *hồi lộ*; *che giấu*, not *che dấu*). When unsure of a word, use a plainer one.
 2. **One tone-mark style**: the modern one — *hòa, khỏe, khóe, thủy*, not *hoà, khoẻ, khoé, thuỷ*.
 3. **No English inside Vietnamese text**: never write stat or system names in English (*Heat*, *Legacy*…); use the in-game names from `web/src/i18n.ts` (*Hiềm nghi*, *Di sản*…) or plain words.
@@ -64,4 +66,4 @@ Every string a player can read (content YAML `title`/`text`/`label`/`why`, names
 6. **Display names are fixed** in `web/src/i18n.ts` and must match the names settled in `docs/game-design.md` (e.g. Wealth = *Tài sản*, Craft = *Tay nghề*, Deception = *Lừa lọc*, Stealth = *Ẩn mình*). Do not invent synonyms.
 7. **Proper names capitalise every syllable** (*Uổng Tử Thành, Vọng Hương Đài, Thập Điện, Thiên Đình, Ngọc Hoàng, Mạnh Bà*, hell names such as *Đao Sơn*); a deity class used as a common noun stays lowercase (*một sơn thần, miếu thổ địa*). `make polish-check` rejects a miscased name from its list (`tools/polishcheck`, `properNames`); add new names there.
 8. Content tickets list in their evidence that the text was proofread, and reviewers read the Vietnamese text, not only the logic.
-9. Voice polishing (rewording only) follows `.agents/skills/vi-voice-polish/SKILL.md` and must pass `make polish-check` (tools/polishcheck), which fails on any change that is not player wording.
+9. Rewording existing text follows `.agents/skills/vi-voice-polish/SKILL.md` (native Vietnamese) or `.agents/skills/vi-voice-refine/SKILL.md` (up to the author's voice) and must pass `make polish-check` (tools/polishcheck), which fails on any change that is not player wording.

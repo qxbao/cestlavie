@@ -6,8 +6,8 @@
   status: reviewed
   sensitive: true
   scene: [night, fire, winter]
-  title: Đêm thờ thần cổ
-  text: Giữa đêm đông, một nhóm người quây quanh đống lửa tưởng nhớ các vị thần Bắc Âu cổ. Họ vẫy bạn ngồi xuống, lắng nghe và nâng cốc.
+  title: Đêm lửa thần cổ
+  text: Giữa đêm đông giá rét, một nhóm người quây quanh đống lửa tưởng nhớ các vị thần Bắc Âu cổ. Họ vẫy tay mời bạn ngồi xuống, lắng nghe và nâng cốc.
   when: "age >= 18 && year >= 1900 && territory in ['uk', 'usa', 'russia'] && faith != 'other'"
   once: true
   weight: 1.5
@@ -16,7 +16,7 @@
       label: Ngồi xuống nâng cốc
       outcomes:
         - weight: 2
-          text: Bạn nâng cốc cùng họ, cất lời thề và bước theo các vị thần cổ.
+          text: Bạn nâng cốc cùng họ, cất lời thề nguyện và bước theo các vị thần cổ.
           effects: { devotion: -10, relations: 1 }
           faith: other
           branch: asatru
@@ -24,7 +24,7 @@
             - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
         - weight: 1
           bad: true
-          text: Bạn ngồi nghe thâu đêm mà lòng vẫn dửng dưng, chẳng thấy mình thuộc về chốn này.
+          text: Bạn ngồi nghe thâu đêm mà lòng vẫn dửng dưng, chẳng hề thấy mình thuộc về chốn này.
           effects: { happiness: -1 }
     - id: decline
       label: Cảm ơn rồi ra về
@@ -43,7 +43,7 @@
   status: reviewed
   sensitive: true
   scene: [day, fire]
-  title: Hội tái hiện thời Viking
+  title: Ngày hội phương Bắc
   text: Một người quen rủ bạn đi hội tái hiện thời Viking. Người ta dựng lều vải, rèn rìu, kể chuyện thần Odin bên đống lửa; có người còn rót rượu khấn thần thật.
   when: "age >= 16 && age <= 55 && year >= 1975 && territory in ['uk', 'usa'] && faith != 'other'"
   once: true
@@ -53,14 +53,14 @@
       label: Ở lại dự buổi tế đêm
       outcomes:
         - weight: 1
-          text: Đêm ấy bạn đứng trong vòng người, nâng sừng rượu đọc lời thề với các vị thần cổ. Về nhà rồi, bạn vẫn giữ lời thề ấy.
+          text: Đêm ấy bạn đứng trong vòng người, nâng sừng rượu đọc lời thề với các vị thần cổ. Về đến nhà rồi, bạn vẫn giữ trọn lời thề ấy.
           effects: { devotion: -5, relations: 1, happiness: 1 }
           faith: other
           branch: asatru
           odds:
             - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
         - weight: 2
-          text: Bạn đứng xem hết buổi tế, thấy lạ mà lòng vẫn dửng dưng. Cuối buổi, bạn chỉ mang về chiếc vòng da làm kỷ niệm.
+          text: Bạn đứng xem hết buổi tế, thấy lạ lẫm nhưng lòng vẫn dửng dưng. Cuối buổi, bạn chỉ mang về chiếc vòng da làm kỷ niệm.
           effects: { happiness: 1 }
     - id: just_watch
       label: Chỉ xem cho vui rồi về
@@ -73,8 +73,8 @@
   status: reviewed
   sensitive: true
   scene: [desk, night]
-  title: Những cuốn sử thi Bắc Âu
-  text: Bạn tìm được một cuốn sử thi Bắc Âu cũ trong thư viện, kể chuyện các vị thần, những người khổng lồ và ngày tận thế của muôn loài. Bạn đọc một mạch đến khuya.
+  title: Trang sử thi Bắc Âu
+  text: Bạn tìm thấy một cuốn sử thi Bắc Âu cũ trong thư viện, kể chuyện các vị thần, những người khổng lồ và ngày tận thế của muôn loài. Bạn đọc một mạch cho đến tận khuya.
   when: "age >= 14 && age <= 45 && year >= 1900 && territory in ['uk', 'usa', 'russia'] && faith != 'other'"
   once: true
   weight: 1
@@ -97,15 +97,15 @@
       label: Đọc như đọc truyện
       outcomes:
         - weight: 1
-          text: Bạn đọc hết cuốn sách rồi mượn thêm cuốn khác. Những câu chuyện về cây thế giới theo bạn rất lâu.
+          text: Bạn đọc hết cuốn sách rồi lại mượn thêm cuốn khác. Những câu chuyện về cây thế giới cứ theo bạn rất lâu.
           effects: { knowledge: 1, happiness: 1 }
 
 - id: conversion_asatru_midwinter
   status: reviewed
   sensitive: true
   scene: [night, winter, snow, fire]
-  title: Lễ tế giữa mùa đông
-  text: Một người bạn mời bạn dự lễ tế giữa mùa đông của nhóm. Họ thắp lửa đón ngày dài trở lại, khấn tổ tiên và các vị thần cổ rồi chuyền tay nhau chiếc sừng rượu.
+  title: Đêm đông chí
+  text: Một người bạn mời bạn dự lễ tế giữa mùa đông của nhóm. Họ thắp lửa đón ngày dài trở lại, khấn tổ tiên cùng các vị thần cổ rồi chuyền tay nhau chiếc sừng rượu.
   when: "age >= 18 && age <= 70 && year >= 1990 && territory in ['uk', 'usa'] && faith != 'other'"
   once: true
   weight: 1
@@ -127,7 +127,7 @@
       label: Lễ phép chuyền sừng rượu đi
       outcomes:
         - weight: 1
-          text: Bạn chuyền sừng rượu cho người bên cạnh và ngồi sưởi đến hết buổi. Đêm ấy ấm hơn bạn nghĩ.
+          text: Bạn chuyền sừng rượu cho người bên cạnh và ngồi sưởi ấm đến hết buổi. Đêm ấy ấm áp hơn bạn nghĩ.
           effects: { happiness: 1 }
 
 # Åsatrufellesskapet Bifrost was registered on 28 February 1996 (https://bifrost.no/bifrost/historie).
@@ -135,8 +135,8 @@
   status: reviewed
   sensitive: true
   scene: [winter, hearth]
-  title: Lời mời của hội Bifrost
-  text: Người quen trong hội Bifrost rủ bạn đến dự lễ. Sau khi mọi người lần lượt tưởng nhớ người đã khuất, họ dọn bánh mì mời bạn ở lại ăn cùng.
+  title: Bếp lửa hội Bifrost
+  text: Người quen trong hội Bifrost rủ bạn đến dự lễ. Sau khi mọi người lần lượt tưởng nhớ những người đã khuất, họ dọn bánh mì mời bạn ở lại ăn cùng.
   when: 'territory == "norway" && year >= 1996 && age >= 18 && faith != "other"'
   once: true
   weight: 1
@@ -145,7 +145,7 @@
       label: Hẹn trở lại vào buổi lễ sau
       outcomes:
         - weight: 1
-          text: Bạn trở lại qua mấy mùa, quen dần với lời khấn và những gương mặt bên bếp lửa. Đến lần này, bạn tự cất lời với các vị thần cổ.
+          text: Bạn trở lại qua mấy mùa, quen dần với lời khấn và những gương mặt bên bếp lửa. Đến lần này, bạn tự mình cất lời với các vị thần cổ.
           effects: { devotion: -5, relations: 2 }
           faith: other
           branch: asatru

@@ -70,28 +70,28 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day, village]
-            title: Ngôi miếu bằng gỗ mục
-            text: Ở ngã ba đường có một ngôi miếu nhỏ bằng gỗ, mái đã sụp một góc và rêu phủ kín bậc đá. Chẳng ai nhớ nó thờ vị nào, nhưng bao năm nay vẫn có người đặt hoa dại trước cửa.
+            title: Ngôi miếu rêu phong
+            text: Ở ngã ba đường có một ngôi miếu nhỏ bằng gỗ, mái đã sụp một góc và rêu xanh phủ kín bậc đá. Chẳng ai còn nhớ nó thờ vị nào, nhưng bao năm nay vẫn có người đặt hoa dại trước cửa.
             choices:
-              - { id: "sweep", label: "Quét sạch lá và rêu quanh miếu", text: "Bạn quét suốt một buổi chiều. Khi xong, bậc đá sáng lên và gió từ đồng lúa thổi qua cửa miếu như lời cảm ơn.", effects: { makoto: 1, kegare: -1 }, next: "hokora_traveler" }
-              - { id: "sit_by", label: "Ngồi xuống bên miếu, chưa động tay", text: "Bạn ngồi nghe tiếng gió trong lá tre. Miếu cũ không đòi hỏi gì, bạn thấy mình bình tĩnh hơn.", effects: { tama: 1 }, next: "hokora_traveler" }
+              - { id: "sweep", label: "Quét sạch lá và rêu quanh miếu", text: "Bạn quét suốt một buổi chiều. Khi xong, bậc đá sáng hẳn lên, và gió từ đồng lúa thổi qua cửa miếu như một lời cảm ơn.", effects: { makoto: 1, kegare: -1 }, next: "hokora_traveler" }
+              - { id: "sit_by", label: "Ngồi xuống bên miếu, chưa động tay", text: "Bạn ngồi nghe tiếng gió xào xạc trong lá tre. Ngôi miếu cũ không đòi hỏi gì, lòng bạn cũng dần bình tĩnh lại.", effects: { tama: 1 }, next: "hokora_traveler" }
           - id: hokora_traveler
             status: reviewed
             sensitive: true
             scene: [day, village]
-            title: Người qua đường
-            text: Một người đang đi tới ngã ba, chân dừng lại trước ngôi miếu cũ.
+            title: Khách qua đường
+            text: Một người đang đi tới ngã ba, bước chân dừng lại trước ngôi miếu cũ.
             crossing: shinto_service_wayside
             next: hokora_dusk
           - id: hokora_dusk
             status: reviewed
             sensitive: true
             scene: [night, fog]
-            title: Ngọn đèn đầu tiên
-            text: Chiều xuống, sương phủ ngã ba đường. Trong miếu có một cây đèn dầu nhỏ chưa ai thắp.
+            title: Ngọn đèn giữa sương
+            text: Chiều xuống, sương dày phủ kín ngã ba đường. Trong miếu có một cây đèn dầu nhỏ chưa ai thắp.
             choices:
-              - { id: "light_lamp", label: "Thắp đèn bằng chút hơi ấm của mình", text: "Ngọn lửa lên rất nhỏ nhưng đủ để người đi muộn nhìn thấy ngã ba. Bạn thấy mình hao đi một chút.", effects: { makoto: 2, tama: -1 } }
-              - { id: "guard_dark", label: "Đứng giữ miếu trong bóng tối", text: "Bạn không thắp đèn, chỉ đứng trước cửa miếu đến khi sương tan. Đêm qua trôi đi mà không ai lạc đường.", effects: { tama: 1 } }
+              - { id: "light_lamp", label: "Thắp đèn bằng chút hơi ấm của mình", text: "Ngọn lửa lên rất nhỏ nhưng đủ để người đi muộn nhận ra ngã ba. Bạn thấy mình hao hụt đi một chút.", effects: { makoto: 2, tama: -1 } }
+              - { id: "guard_dark", label: "Đứng giữ miếu trong bóng tối", text: "Bạn không thắp đèn, chỉ lặng lẽ đứng trước cửa miếu cho đến khi sương tan. Đêm qua trôi đi mà không có ai lạc đường.", effects: { tama: 1 } }
       - id: shinto_fox_messenger
         name: Con cáo mang tin
         ranks: [shrine_messenger]
@@ -100,28 +100,28 @@ roles:
             status: reviewed
             sensitive: true
             scene: [night, altar]
-            title: Tiếng chuông gió trên hiên đền
-            text: Một con cáo trắng chờ bên bậc đá của đền. Chuông gió trên hiên khẽ ngân hai tiếng, con cáo quay đầu nhìn bạn như thể đã đợi từ lâu.
+            title: Tiếng chuông hiên đền
+            text: Một con cáo trắng đứng chờ bên bậc đá của đền. Chuông gió trên hiên khẽ ngân hai tiếng, con cáo quay đầu nhìn bạn như thể đã đợi từ lâu.
             choices:
-              - { id: "ride_fox", label: "Bước lên lưng con cáo", text: "Con cáo chạy qua ruộng không để lại dấu chân nào. Gió thổi ngược qua tai bạn, nhẹ như tay áo của ai.", next: "fox_errand" }
-              - { id: "walk_beside", label: "Đi bên cạnh nó bằng chân của mình", text: "Con cáo chậm lại cho vừa bước chân bạn. Đến đầu làng, nó mới ngoảnh lại gật đầu.", effects: { makoto: 1 }, next: "fox_errand" }
+              - { id: "ride_fox", label: "Bước lên lưng con cáo", text: "Con cáo chạy băng qua ruộng không để lại dấu chân nào. Gió thổi ngược qua tai bạn, nhẹ như vạt tay áo của ai.", next: "fox_errand" }
+              - { id: "walk_beside", label: "Đi bên cạnh nó bằng chân của mình", text: "Con cáo bước chậm lại cho vừa nhịp chân bạn. Đến đầu làng, nó mới ngoảnh lại gật đầu.", effects: { makoto: 1 }, next: "fox_errand" }
           - id: fox_errand
             status: reviewed
             sensitive: true
             scene: [day, village]
-            title: Tin phải mang đến
-            text: Một đứa trẻ đi lạc vào rừng cây tuyết tùng đang gần tối. Chuông gió không nói gì thêm, chỉ để bạn thấy đường đi.
+            title: Lời nhắn từ rừng sâu
+            text: Một đứa trẻ đi lạc vào rừng tuyết tùng khi trời đã gần tối. Chuông gió không nói gì thêm, chỉ để bạn tự thấy đường đi.
             crossing: shinto_service_lost_child
             next: fox_home
           - id: fox_home
             status: reviewed
             sensitive: true
             scene: [night, altar]
-            title: Về đến bậc đá
-            text: Bạn trở lại với con cáo khi trăng đã lên cao. Trên hiên đền, chiếc chuông gió vẫn im.
+            title: Trở lại bậc đá
+            text: Bạn trở lại cùng con cáo khi trăng đã lên cao. Trên hiên đền, chiếc chuông gió vẫn đứng im.
             choices:
-              - { id: "give_thanks", label: "Cúi chào con cáo trước khi chia tay", text: "Con cáo hất đầu một cái rồi biến vào cây tuyết tùng. Bạn thấy lòng nhẹ đi như vừa trả xong một món nợ.", effects: { makoto: 2 } }
-              - { id: "rest_steps", label: "Ngồi nghỉ trên bậc đá", text: "Bạn ngồi cho đến khi mồ hôi của đêm lạnh đi. Tiếng côn trùng trong cỏ ru bạn thật chậm.", effects: { tama: 1, kegare: -1 } }
+              - { id: "give_thanks", label: "Cúi chào con cáo trước khi chia tay", text: "Con cáo hất đầu một cái rồi biến mất vào rặng tuyết tùng. Lòng bạn nhẹ bẫng như vừa trả xong một món nợ.", effects: { makoto: 2 } }
+              - { id: "rest_steps", label: "Ngồi nghỉ trên bậc đá", text: "Bạn ngồi cho đến khi hơi lạnh của đêm thấm vào da. Tiếng côn trùng trong cỏ ru bạn thật chậm.", effects: { tama: 1, kegare: -1 } }
       - id: shinto_obon_night
         name: Đêm Obon của làng
         ranks: [village_guardian]
@@ -130,28 +130,28 @@ roles:
             status: reviewed
             sensitive: true
             scene: [night, summer]
-            title: Đèn lồng dọc lối vào làng
-            text: Đến mùa Obon, dân làng treo đèn lồng dọc con đường từ đền xuống từng nhà. Bạn đứng ở cổng torii đếm những người đã khuất sắp về.
+            title: Đèn lồng mùa Obon
+            text: Đến mùa Obon, dân làng treo đèn lồng dọc con đường từ đền xuống từng mái nhà. Bạn đứng ở cổng torii đếm những người đã khuất sắp trở về.
             choices:
               - { id: "count_names", label: "Nhắc từng cái tên cho cổng mở rộng", text: "Bạn đọc lần lượt tên từng gia đình, từ đầu làng đến cuối làng. Chẳng ai phải đứng chờ ngoài cổng.", effects: { makoto: 1 }, next: "obon_visit" }
-              - { id: "light_path", label: "Thắp thêm những ngọn đèn phía cuối làng", text: "Bạn đi dọc những căn nhà xa nhất để khêu lại ngọn đèn. Cả con đường sáng lên màu cam ấm.", effects: { tama: -1, makoto: 1 }, next: "obon_visit" }
+              - { id: "light_path", label: "Thắp thêm đèn phía cuối làng", text: "Bạn đi dọc những căn nhà xa nhất để khêu lại ngọn đèn. Cả con đường sáng lên một màu cam ấm.", effects: { tama: -1, makoto: 1 }, next: "obon_visit" }
           - id: obon_visit
             status: reviewed
             sensitive: true
             scene: [night, village]
-            title: Lửa đón ở cửa nhà
-            text: Trước cửa một căn nhà, người ta đốt đống rơm nhỏ để đón người về.
+            title: Ngọn lửa đón hồn
+            text: Trước cửa một căn nhà, người ta đốt đống rơm nhỏ để đón người thân về.
             crossing: shinto_service_obon
             next: obon_close
           - id: obon_close
             status: reviewed
             sensitive: true
             scene: [night, summer]
-            title: Đêm tiễn
-            text: Sang đêm cuối, đèn lồng giấy thả xuống sông trôi thành hàng dài. Những hồn về thăm nhà lần lượt quay đi.
+            title: Đêm tiễn biệt
+            text: Sang đêm cuối, đèn lồng giấy thả xuống sông trôi thành một hàng dài. Những linh hồn về thăm nhà lần lượt quay đi.
             choices:
-              - { id: "see_off", label: "Đứng ở cổng cho đến người cuối cùng", text: "Bạn nhìn từng hồn rời cổng, rồi mới khép lại sau lưng họ.", effects: { makoto: 2, tama: -1 } }
-              - { id: "follow_river", label: "Theo những ngọn đèn xuôi dòng một đoạn", text: "Bạn đi theo đèn đến khúc quanh của sông. Ở đó, bạn thấy một hồn nhỏ đứng một mình và đưa tay cho nó nắm.", effects: { makoto: 1, kegare: -1 } }
+              - { id: "see_off", label: "Đứng ở cổng cho đến người cuối cùng", text: "Bạn nhìn từng linh hồn rời cổng, rồi mới khép cổng lại sau lưng họ.", effects: { makoto: 2, tama: -1 } }
+              - { id: "follow_river", label: "Theo những ngọn đèn xuôi dòng một đoạn", text: "Bạn đi theo ánh đèn đến khúc quanh của dòng sông. Ở đó, bạn thấy một linh hồn nhỏ đứng một mình liền đưa tay cho nó nắm.", effects: { makoto: 1, kegare: -1 } }
       - id: shinto_flood_warning
         name: Mưa lớn trên thượng nguồn
         ranks: [village_guardian]
@@ -160,28 +160,28 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day, rain]
-            title: Nước đục trên thượng nguồn
-            text: Suối đầu nguồn đổi màu sau ba ngày mưa dầm. Chim ngừng hót, những cây tre ven sông nghiêng hết về một phía.
+            title: Nước đục thượng nguồn
+            text: Suối đầu nguồn đổi màu sau ba ngày mưa dầm. Chim ngừng hót, những bụi tre ven sông nghiêng rạp hết về một phía.
             choices:
-              - { id: "go_upstream", label: "Đi dọc suối lên xem dòng nước", text: "Bạn thấy bờ đất phía trên đã nứt. Chỉ cần thêm một đêm mưa nữa là nước tràn xuống làng.", effects: { makoto: 1 }, next: "flood_warn" }
-              - { id: "ring_bell", label: "Rung chuông ở hiên đền", text: "Tiếng chuông gió ngân dài nhưng người trong làng không nghe ra điều gì. Bạn hiểu mình phải tự đi báo.", effects: { tama: -1 }, next: "flood_warn" }
+              - { id: "go_upstream", label: "Đi dọc suối lên xem dòng nước", text: "Bạn thấy bờ đất phía trên đã nứt toác. Chỉ cần thêm một đêm mưa nữa là nước tràn xuống làng.", effects: { makoto: 1 }, next: "flood_warn" }
+              - { id: "ring_bell", label: "Rung chuông ở hiên đền", text: "Tiếng chuông gió ngân dài nhưng người trong làng chẳng nghe ra điều gì. Bạn hiểu mình phải tự đi báo.", effects: { tama: -1 }, next: "flood_warn" }
           - id: flood_warn
             status: reviewed
             sensitive: true
             scene: [night, rain]
-            title: Căn nhà của trưởng làng
-            text: Trưởng làng đang ngủ trong căn nhà gần bờ sông nhất.
+            title: Ngôi nhà ven sông
+            text: Trưởng làng đang ngủ say trong căn nhà gần bờ sông nhất.
             crossing: shinto_service_flood
             next: flood_after
           - id: flood_after
             status: reviewed
             sensitive: true
             scene: [day, village]
-            title: Sáng hôm sau
-            text: Nước lên đến bậc cửa đền rồi rút. Cả làng đã lên nơi cao, không mất ai, chỉ mất mấy chiếc thuyền và vụ rau.
+            title: Sau cơn lũ
+            text: Nước lên đến bậc cửa đền rồi rút. Cả làng đã kịp lên nơi cao, không mất một ai, chỉ mất mấy chiếc thuyền và vụ rau.
             choices:
-              - { id: "stay_watch", label: "Ở lại trông làng cho đến khi nước rút hẳn", text: "Bạn đi dọc từng con đường đọng nước, kiểm lại từng mái nhà cho đến khi nắng lên.", effects: { makoto: 2, tama: -1 } }
-              - { id: "clean_shrine", label: "Dọn bùn khỏi đền", text: "Bạn dọn từng bậc đá trong lúc dân làng quay về. Khi họ tới, đền đã sạch và đèn đã cháy.", effects: { makoto: 1, kegare: -1 } }
+              - { id: "stay_watch", label: "Ở lại trông làng cho đến khi nước rút", text: "Bạn đi dọc từng con đường đọng nước, kiểm lại từng mái nhà cho đến khi nắng lên.", effects: { makoto: 2, tama: -1 } }
+              - { id: "clean_shrine", label: "Dọn bùn khỏi đền", text: "Bạn dọn sạch từng bậc đá trong lúc dân làng quay về. Khi họ tới, ngôi đền đã sạch và đèn đã cháy.", effects: { makoto: 1, kegare: -1 } }
       - id: shinto_pass_stranger
         name: Người lạ ở đèo
         ranks: [pass_guardian]
@@ -190,29 +190,29 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day, fog]
-            title: Một người lạ bên sợi dây thừng rơm
-            text: Một người đàn ông xa lạ dừng bước trước sợi dây thừng rơm ở đỉnh đèo, bảo mình chỉ cần đi nhanh sang bên kia trước khi trời tối. Phía sau ông, mây đen đang kéo về.
+            title: Người lạ bên dây thừng rơm
+            text: Một người đàn ông xa lạ dừng bước trước sợi dây thừng rơm ở đỉnh đèo, bảo mình chỉ cần đi nhanh sang bên kia trước khi trời tối. Phía sau ông, mây đen đang kéo về cuồn cuộn.
             choices:
-              - { id: "let_pass", label: "Để ông ấy đi qua", text: "Bạn đứng tránh sang một bên. Ông cúi đầu một cái rồi bước vội, bóng đã khuất sau sương khi bạn chưa kịp nhìn kỹ.", effects: { makoto: 1 }, next: "pass_storm" }
-              - { id: "warn_back", label: "Báo ông quay lại chờ đến sáng", text: "Bạn làm lá trúc rung mạnh trước mặt ông. Ông ngần ngừ, rồi ngồi xuống bên đường.", effects: { makoto: 2, tama: -1 }, next: "pass_storm" }
+              - { id: "let_pass", label: "Để ông ấy đi qua", text: "Bạn đứng tránh sang một bên. Ông cúi đầu một cái rồi bước vội, bóng đã khuất sau màn sương khi bạn chưa kịp nhìn kỹ.", effects: { makoto: 1 }, next: "pass_storm" }
+              - { id: "warn_back", label: "Báo ông quay lại chờ đến sáng", text: "Bạn làm lá trúc rung mạnh trước mặt ông. Ông ngần ngừ một lúc, rồi ngồi xuống bên đường.", effects: { makoto: 2, tama: -1 }, next: "pass_storm" }
           - id: pass_storm
             status: reviewed
             sensitive: true
             scene: [night, rain]
-            title: Cơn dông trên đèo
-            text: Mưa và gió quét qua đỉnh đèo suốt một đêm. Dòng sông phía dưới gầm lên như có ai đang giận.
+            title: Đêm dông trên đèo
+            text: Mưa và gió quét qua đỉnh đèo suốt một đêm. Dòng sông phía dưới gầm lên như có ai đang nổi giận.
             choices:
-              - { id: "hold_rope", label: "Giữ chặt sợi dây thừng rơm", text: "Bạn đứng giữa đèo, tay nắm sợi dây cho đến khi cơn dông qua. Sáng ra dây vẫn còn căng.", effects: { makoto: 2, tama: -1 }, next: "pass_dawn" }
-              - { id: "shelter_travelers", label: "Dẫn người đi đường vào hốc đá", text: "Bạn mở cho họ một hốc đá khô và thắp đèn ở cửa. Trong đó cả nhóm ngồi im, nghe nước chảy ngoài kia.", effects: { makoto: 1, tama: -1, kegare: -1 }, next: "pass_dawn" }
+              - { id: "hold_rope", label: "Giữ chặt sợi dây thừng rơm", text: "Bạn đứng giữa đèo, tay nắm chặt sợi dây cho đến khi cơn dông qua. Sáng ra dây vẫn còn căng.", effects: { makoto: 2, tama: -1 }, next: "pass_dawn" }
+              - { id: "shelter_travelers", label: "Dẫn người đi đường vào hốc đá", text: "Bạn mở cho họ một hốc đá khô ráo và thắp đèn ở cửa. Trong đó cả nhóm ngồi im, nghe tiếng nước chảy ngoài kia.", effects: { makoto: 1, tama: -1, kegare: -1 }, next: "pass_dawn" }
           - id: pass_dawn
             status: reviewed
             sensitive: true
             scene: [day, fog]
-            title: Bình minh trên đèo
-            text: Sương tan chậm. Người đi đường tiếp tục bước, đa số không ngoái lại.
+            title: Sương tan trên đèo
+            text: Sương tan chậm rãi. Người đi đường tiếp tục bước, đa số chẳng ngoái lại.
             choices:
-              - { id: "unseen", label: "Để họ đi mà không ai nhận ra bạn", text: "Bạn lui vào bóng cây tuyết tùng. Có một người khẽ vỗ tay hai lần trước khi xuống dốc.", effects: { makoto: 2 } }
-              - { id: "one_sign", label: "Để lại một dấu hiệu nhỏ cho họ", text: "Bạn làm một chiếc lá đỏ rơi xuống trước chân đứa bé đi cuối đoàn. Nó nhặt lên, cười rồi cất vào áo.", effects: { tama: 1, makoto: 1 } }
+              - { id: "unseen", label: "Để họ đi mà không ai nhận ra bạn", text: "Bạn lui vào bóng cây tuyết tùng. Có một người khẽ vỗ tay hai lần trước khi bước xuống dốc.", effects: { makoto: 2 } }
+              - { id: "one_sign", label: "Để lại một dấu hiệu nhỏ cho họ", text: "Bạn làm một chiếc lá đỏ rơi xuống trước chân đứa bé đi cuối đoàn. Nó nhặt lên, cười rồi cất vào vạt áo.", effects: { tama: 1, makoto: 1 } }
       - id: shinto_valley_dispute
         name: Hai làng tranh nước
         ranks: [valley_guardian]
@@ -221,69 +221,69 @@ roles:
             status: reviewed
             sensitive: true
             scene: [day, village]
-            title: Hai làng một con suối
-            text: Sau một mùa hạn, hai làng trong thung lũng cãi nhau về con suối đầu nguồn. Người làng trên chặn nước, người làng dưới kéo nhau lên tìm đến đền.
+            title: Hai làng chung suối
+            text: Sau một mùa hạn, hai làng trong thung lũng cãi nhau kịch liệt về con suối đầu nguồn. Người làng trên chặn nước, người làng dưới kéo nhau lên tìm đến đền.
             choices:
-              - { id: "dream_elders", label: "Vào giấc mơ của hai vị già làng", text: "Bạn để cả hai thấy cùng một cánh đồng khô nứt, rồi cùng một cánh đồng xanh. Sáng hôm sau họ gặp nhau ở đền, không ai nhắc đến lời qua tiếng lại hôm trước.", effects: { makoto: 2, tama: -1 }, next: "valley_rope" }
+              - { id: "dream_elders", label: "Vào giấc mơ của hai vị già làng", text: "Bạn để cả hai thấy cùng một cánh đồng khô nứt, rồi cùng một cánh đồng xanh mướt. Sáng hôm sau họ gặp nhau ở đền, không ai nhắc đến lời qua tiếng lại hôm trước.", effects: { makoto: 2, tama: -1 }, next: "valley_rope" }
               - { id: "stay_silent", label: "Để họ tự tìm cách", text: "Bạn đứng trên núi nhìn xuống. Không có tiếng chuông, không có điềm lạ. Tới ngày thứ ba, người làng dưới mang gạo đến biếu làng trên.", effects: { tama: 1 }, next: "valley_rope" }
           - id: valley_rope
             status: reviewed
             sensitive: true
             scene: [night, altar]
-            title: Sợi dây thừng của cả thung lũng
-            text: Trước mùa gặt, đến lúc thay sợi dây thừng rơm lớn trước đền chính. Sợi cũ đã sờn, mà người làng nay ít đứa còn biết cách bện.
+            title: Sợi dây trước đền chính
+            text: Trước mùa gặt, đã đến lúc thay sợi dây thừng rơm lớn trước đền chính. Sợi cũ đã sờn, mà người làng nay ít đứa còn biết cách bện.
             choices:
-              - { id: "teach_hands", label: "Cho một người trẻ thấy cách bện trong giấc mơ", text: "Anh ta tỉnh dậy với đôi tay còn nhớ nhịp bện và bắt đầu làm ngay trong sân nhà. Nửa làng kéo đến xem.", effects: { makoto: 2 }, next: "valley_harvest" }
-              - { id: "mend_alone", label: "Tự tay vá những chỗ sờn", text: "Bạn kéo từng sợi rơm bằng hơi thở của mình đến khi dây đủ chắc cho một mùa nữa.", effects: { makoto: 1, tama: -2 }, next: "valley_harvest" }
+              - { id: "teach_hands", label: "Cho một người trẻ thấy cách bện trong mơ", text: "Anh ta tỉnh dậy với đôi tay còn nhớ nhịp bện và bắt đầu làm ngay trong sân nhà. Nửa làng kéo đến xem.", effects: { makoto: 2 }, next: "valley_harvest" }
+              - { id: "mend_alone", label: "Tự tay vá những chỗ sờn", text: "Bạn kéo từng sợi rơm bằng hơi thở của mình cho đến khi dây đủ chắc cho một mùa nữa.", effects: { makoto: 1, tama: -2 }, next: "valley_harvest" }
           - id: valley_harvest
             status: reviewed
             sensitive: true
             scene: [day, autumn]
-            title: Mùa gặt đầu tiên sau mùa hạn
+            title: Mùa gặt sau cơn hạn
             text: Lúa chín vàng khắp thung lũng. Người của hai làng cùng gặt chung một thửa ruộng cạnh suối.
             choices:
               - { id: "bless_field", label: "Thổi một cơn gió nhẹ qua cánh đồng", text: "Bông lúa nghiêng nghiêng, hạt vàng rơi xuống như mưa nhỏ. Có người ngẩng đầu nhìn trời, cười một mình.", effects: { makoto: 2, kegare: -1 } }
-              - { id: "wait_hill", label: "Đứng lặng trên gò cao nhìn họ làm", text: "Bạn đứng yên đến lúc ánh chiều tắt. Tiếng cười của hai làng trộn lẫn vào nhau, nghe không còn tách ra được.", effects: { tama: 1, makoto: 1 } }
+              - { id: "wait_hill", label: "Đứng lặng trên gò cao nhìn họ làm", text: "Bạn đứng yên đến lúc ánh chiều tắt hẳn. Tiếng cười của hai làng trộn lẫn vào nhau, nghe không còn tách ra được.", effects: { tama: 1, makoto: 1 } }
     crossings:
       - id: shinto_service_wayside
         status: reviewed
         sensitive: true
         scene: [day, village]
-        title: Nắm cơm trước miếu nhỏ
-        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một bà lão đi chậm trên con đường làng, dừng lại ở ngã ba. Bà đặt một nắm cơm lên bậc đá trước ngôi miếu nhỏ, vỗ tay hai lần và cúi đầu, không nói một lời."
+        title: Nắm cơm trước miếu
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một bà lão đi chậm trên con đường làng, dừng lại ở ngã ba. Bà đặt một nắm cơm lên bậc đá trước ngôi miếu nhỏ, vỗ tay hai lần rồi cúi đầu, không nói một lời."
         refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
         choices:
-          - { id: "take_scent", label: "Đến gần hít mùi cơm mới", text: "Hơi ấm của nắm cơm thấm vào bạn từng chút. Bà lão đi tiếp, không biết có ai đã nhận lễ.", effects: { tama: 2 } }
-          - { id: "wish_well", label: "Đứng sau lưng bà, lặng lẽ chúc bà đi yên", text: "Bạn nhìn theo bóng bà đến khi bà khuất sau dãy tre. Một cơn gió nhẹ thổi theo bà về nhà.", effects: { makoto: 2 } }
+          - { id: "take_scent", label: "Đến gần hít mùi cơm mới", text: "Hơi ấm của nắm cơm thấm vào bạn từng chút một. Bà lão đi tiếp, không hề biết có ai đã nhận lễ.", effects: { tama: 2 } }
+          - { id: "wish_well", label: "Đứng sau lưng, lặng lẽ chúc bà đi yên", text: "Bạn nhìn theo bóng bà đến khi bà khuất sau rặng tre. Một cơn gió nhẹ thổi theo bước chân bà về nhà.", effects: { makoto: 2 } }
       - id: shinto_service_lost_child
         status: reviewed
         sensitive: true
         scene: [night, fog]
-        title: Đứa trẻ lạc trong rừng
-        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Chạng vạng, một đứa bé khoảng sáu tuổi đứng giữa những cây tuyết tùng, gọi mẹ bằng giọng khàn đi vì khóc. Đường mòn đã tối đến mức đứa trẻ không còn nhận ra lối nào."
+        title: Tiếng khóc giữa rừng tuyết tùng
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Chạng vạng, một đứa bé khoảng sáu tuổi đứng giữa những gốc tuyết tùng, gọi mẹ bằng giọng khàn đặc vì khóc. Đường mòn đã tối đến mức đứa trẻ không còn nhận ra lối nào."
         refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
         choices:
-          - { id: "lantern_path", label: "Hiện thành một đốm sáng nhỏ dẫn đường", text: "Đứa bé nhìn theo đốm sáng bằng đôi mắt ngạc nhiên rồi đi theo, từng bước ngắn. Ra đến bìa rừng, tiếng mẹ nó đã gọi từ xa.", effects: { makoto: 2, tama: -1 } }
-          - { id: "ring_bell_far", label: "Rung một tiếng chuông xa để người làng ra tìm", text: "Tiếng chuông gió vang từ phía đền. Người làng cầm đèn đi ra theo hướng ấy và tìm thấy đứa bé ngồi dưới gốc cây.", effects: { makoto: 1, tama: 1 } }
+          - { id: "lantern_path", label: "Hiện thành đốm sáng nhỏ dẫn đường", text: "Đứa bé nhìn theo đốm sáng bằng đôi mắt ngạc nhiên rồi đi theo, từng bước ngắn. Ra đến bìa rừng, tiếng mẹ nó đã gọi từ xa.", effects: { makoto: 2, tama: -1 } }
+          - { id: "ring_bell_far", label: "Rung một tiếng chuông xa gọi người làng", text: "Tiếng chuông gió vang lên từ phía đền. Người làng cầm đèn đi ra theo hướng ấy và tìm thấy đứa bé ngồi dưới gốc cây.", effects: { makoto: 1, tama: 1 } }
       - id: shinto_service_obon
         status: reviewed
         sensitive: true
         scene: [night, summer]
-        title: Lửa đón ở cổng nhà
-        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Đêm Obon, một gia đình đốt lửa rơm trước cổng để đón người đã khuất về nhà. Trong nhà, bàn thờ đã bày dưa và cà tím cắm que, nến soi những tấm ảnh cũ."
+        title: Lửa đón đêm Obon
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Đêm Obon, một gia đình đốt lửa rơm trước cổng để đón người đã khuất về nhà. Trong nhà, bàn thờ đã bày dưa và cà tím cắm que, ánh nến soi những tấm ảnh cũ."
         figure_roles: [child, spouse, sibling, mother, father]
         figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Đêm Obon, {name}, {age} tuổi, ngồi một mình trước cổng, nhìn đống rơm cháy lách tách và gọi nhỏ một cái tên. Ngọn lửa nghiêng về phía bạn."
         refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
         choices:
           - { id: "enter_dream", label: "Vào giấc mơ của họ khi họ ngủ", text: "Bạn ngồi xuống bên mép giường trong giấc mơ, không nói gì. Sáng ra, người ấy tỉnh dậy với đôi mắt ướt và nụ cười lặng lẽ.", effects: { makoto: 2, kegare: -1 } }
-          - { id: "share_meal", label: "Ngồi cạnh mâm cơm cúng đến khi nến tàn", text: "Bạn ở bên mâm cơm suốt đêm. Khi nến sắp tắt, hơi ấm của nó chạm vào bàn tay bạn.", effects: { tama: 2 } }
+          - { id: "share_meal", label: "Ngồi cạnh mâm cơm cúng đến khi nến tàn", text: "Bạn ở bên mâm cơm suốt đêm. Khi ngọn nến sắp tắt, hơi ấm của nó chạm vào bàn tay bạn.", effects: { tama: 2 } }
       - id: shinto_service_flood
         status: reviewed
         sensitive: true
         scene: [night, rain]
-        title: Trưởng làng ngủ gần bờ sông
-        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Mưa đập trên mái. Trong căn nhà gần bờ sông nhất, trưởng làng nằm ngủ say, không nghe dòng nước đã lên đến chân đê."
+        title: Giấc ngủ bên bờ đê
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Mưa đập rào rào trên mái. Trong căn nhà gần bờ sông nhất, trưởng làng nằm ngủ say, không hay dòng nước đã lên đến chân đê."
         refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
         choices:
-          - { id: "shake_house", label: "Làm cánh cửa rung mạnh để ông tỉnh dậy", text: "Ông ngồi bật dậy, nghe thấy tiếng nước, vội vớ lấy đèn chạy ra gõ mõ báo cả làng. Bạn đi theo sau ông đến tận cổng đền.", effects: { makoto: 2, tama: -1 } }
-          - { id: "call_dream", label: "Vào giấc mơ của ông, cho ông thấy nước dâng", text: "Ông choàng tỉnh giữa giấc mơ ấy, mồ hôi lạnh đầm đìa. Ông đi thẳng ra bờ sông, nhìn thấy bờ đê đã xói mòn và gọi mọi người dậy.", effects: { makoto: 1, tama: 1 } }
+          - { id: "shake_house", label: "Làm cánh cửa rung mạnh đánh thức ông", text: "Ông ngồi bật dậy, nghe thấy tiếng nước réo, vội vớ lấy đèn chạy ra gõ mõ báo cả làng. Bạn đi theo sau ông đến tận cổng đền.", effects: { makoto: 2, tama: -1 } }
+          - { id: "call_dream", label: "Vào giấc mơ cho ông thấy nước dâng", text: "Ông choàng tỉnh giữa giấc mơ ấy, mồ hôi lạnh đầm đìa. Ông đi thẳng ra bờ sông, nhìn thấy bờ đê đã xói mòn liền gọi mọi người dậy.", effects: { makoto: 1, tama: 1 } }
