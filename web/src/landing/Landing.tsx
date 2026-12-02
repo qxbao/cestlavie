@@ -55,6 +55,7 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
   const souls = useQuery({ queryKey: ["souls"], queryFn: () => api.listSouls({}), retry: false });
   const [name, setName] = useState("");
   const [era, setEra] = useState<Era>("random");
+  const [country, setCountry] = useState("");
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [imprint, setImprint] = useState("");
   const book = useImprintBook(api);
@@ -92,7 +93,7 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
       <div className="floating-menu"><ShellMenu api={features} /></div>
       <form onSubmit={(event) => {
         event.preventDefault();
-        if (!busy && !full) onStart(name.trim(), resolveStartOptions(era, "", Math.random, imprint));
+        if (!busy && !full) onStart(name.trim(), resolveStartOptions(era, country, Math.random, imprint));
       }}>
         <Hero>
           <h1 tabIndex={-1} aria-label={landingText.title} className="hero-title">{heroTitle}</h1>
@@ -133,6 +134,7 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
         </Hero>
         {error && <Notice floating>{playerError(error, vi.lifeActionFailed)}</Notice>}
         <Options open={optionsOpen} onToggle={setOptionsOpen} name={name} onName={setName} era={era} onEra={setEra}
+          country={country} onCountry={setCountry}
           minutes={lifeMinutes} onMinutes={chooseLength} imprints={pickable} imprint={imprint} onImprint={setImprint}
           start={{ label: busy ? landingText.starting : landingText.start, disabled: busy || full }} />
       </form>

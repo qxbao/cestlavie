@@ -3,7 +3,7 @@ import { vi } from "../i18n";
 import type { ImprintBookEntry } from "../gen/cestlavie/v1/life_pb";
 import { Icon } from "../ui/icons";
 import { ImprintPicker } from "./ImprintPicker";
-import { eras, lifeMinutes, type Era, type LifeMinutes } from "./startOptions";
+import { countryIds, eras, lifeMinutes, type Era, type LifeMinutes } from "./startOptions";
 import { landingText } from "./strings";
 
 const text = landingText.options;
@@ -27,12 +27,13 @@ function Group({ legend, children }: { legend: string; children: ReactNode }) {
 
 /** Tùy chọn: a sheet over the title screen (inside the landing form, so its button starts the Life with these
  *  choices); the defaults let the player start without opening it. */
-export function Options({ open, onToggle, name, onName, era, onEra, minutes, onMinutes, start, imprints = [], imprint = "", onImprint }: {
+export function Options({ open, onToggle, name, onName, era, onEra, country, onCountry, minutes, onMinutes, start, imprints = [], imprint = "", onImprint }: {
   open: boolean; onToggle: (open: boolean) => void;
   /** The start button at the foot of the sheet (it submits the landing form): its label and whether it is locked. */
   start: { label: string; disabled: boolean };
   name: string; onName: (name: string) => void;
   era: Era; onEra: (era: Era) => void;
+  country: string; onCountry: (country: string) => void;
   minutes: LifeMinutes; onMinutes: (minutes: LifeMinutes) => void;
   /** The Imprints the account has met that a new Soul may start with (the Imprint Book, ADR 0022). */
   imprints?: readonly ImprintBookEntry[]; imprint?: string; onImprint?: (id: string) => void;
@@ -68,10 +69,13 @@ export function Options({ open, onToggle, name, onName, era, onEra, minutes, onM
         <Group legend={text.era}>
           {eras.map((value) => <Choice key={value} label={text.eras[value]} selected={era === value} onSelect={() => onEra(value)} />)}
         </Group>
-        <Group legend={text.territory}>
-          {/* Nobody chooses where they are born: the birthplace is always drawn (settled 2026-11-29). */}
-          <Choice label={text.territoryDrawn} selected onSelect={() => {}} />
-        </Group>
+        <label className="choice-group">
+          <span className="choice-legend">{text.country}</span>
+          <select className="field options-name" value={country} onChange={(event) => onCountry(event.target.value)}>
+            <option value="">{text.territoryDrawn}</option>
+            {countryIds.map((id) => <option key={id} value={id}>{text.countries[id]}</option>)}
+          </select>
+        </label>
         <Group legend={text.length}>
           {lifeMinutes.map((value) => (
             <Choice key={value} label={text.lengths[value] ?? String(value)} selected={minutes === value} onSelect={() => onMinutes(value)} />
