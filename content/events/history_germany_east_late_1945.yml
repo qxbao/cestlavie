@@ -1,0 +1,847 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_germany_east_wall_closed
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  salience: major
+  sensitive: true
+  scene: [western_street, envelope]
+  title: "Đường qua Berlin bị chặn"
+  text: "Đài phát thanh báo đường qua Tây Berlin đã bị chặn. Một người hàng xóm cầm bức thư đề địa chỉ bên kia, hỏi xem bưu điện còn nhận gửi hay không."
+  when: "year == 1961 && age >= 8"
+  weight: 1
+  choices:
+    - id: ask_post
+      label: "Cùng đi hỏi ở bưu điện"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên nhận thư nhưng bảo chưa biết khi nào thư đến. Bạn đứng đợi người hàng xóm chép lại địa chỉ."
+          effects: { relations: 2 }
+    - id: save_address
+      label: "Giúp chép địa chỉ vào sổ"
+      outcomes:
+        - weight: 1
+          text: "Người hàng xóm kẹp tờ giấy vào bìa sổ. Họ bảo cứ giữ đó, rồi sẽ có lúc cần đến."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_east_brick_heap
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Gạch còn dùng được"
+  text: "Sau chiến tranh, người ta lật từng viên gạch trong đống đổ nát."
+  when: "year >= 1945 && year <= 1948 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Viên còn nguyên được xếp riêng, chừa một lối đi cho xe tay."
+
+- id: hist_germany_east_allotment_seed
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [village, spring]
+  title: "Hạt giống đổi lấy công"
+  text: "Người giữ một khoảnh vườn cho bạn một nắm đậu giống sau buổi nhổ cỏ."
+  when: "year >= 1945 && year <= 1949 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ bọc hạt bằng giấy báo để bạn mang về."
+
+- id: hist_germany_east_soviet_stamp
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Tờ giấy qua hai bàn"
+  text: "Ở bàn đăng ký vùng chiếm đóng, một tờ giấy đi qua hai người."
+  when: "year >= 1945 && year <= 1948 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe người phiên dịch đọc lại tên phố để chắc rằng họ ghi đúng."
+
+- id: hist_germany_east_separate_money
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [market]
+  title: "Tiền đổi trong vùng"
+  text: "Người bán dán hai tờ thông báo cạnh nhau rồi gạch bỏ tờ cũ."
+  when: "year >= 1948 && year <= 1949 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ phải hỏi lại khách những đồng tiền nào còn được nhận."
+
+- id: hist_germany_east_new_republic
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Tên mới trên bản tin"
+  text: "Bản tin tháng Mười đọc chậm từng chữ trong tên Cộng hòa Dân chủ Đức."
+  when: "year == 1949 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Mấy người đứng nghe tới lúc đài chuyển sang nhạc mới tản đi."
+
+- id: hist_germany_east_county_map
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Bản đồ các khu hành chính"
+  text: "Trên bản đồ mới treo ở phòng học, người ta thay tên các bang bằng tên các khu."
+  when: "year >= 1952 && year <= 1954 && age >= 8 && age <= 17 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn vẫn nhận ra con sông uốn quanh đúng chỗ cũ."
+
+- id: hist_germany_east_quota_chalk
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  sensitive: true
+  scene: [western_street]
+  title: "Con số bằng phấn"
+  text: "Có người đứng trước bảng thông báo, chỉ vào định mức làm việc vừa tăng."
+  when: "year == 1953 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Đến trưa, quanh tấm bảng đông tới mức người đi sau phải nhón chân."
+
+- id: hist_germany_east_collective_shed
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [village, ledger]
+  title: "Nhà kho chung"
+  text: "Cửa nhà kho mới mở ra sân của hợp tác xã."
+  when: "year >= 1958 && year <= 1962 && age >= 14 && residence == \"rural\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người coi kho xin cả làng khắc dấu lên cán dụng cụ để biết món nào đã được góp vào."
+
+- id: hist_germany_east_school_polytechnic
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Buổi thực hành đầu tiên"
+  text: "Buổi thực hành ở trường bắt đầu bằng việc đo một miếng gỗ."
+  when: "year >= 1959 && year <= 1975 && age >= 10 && age <= 16 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn ghi sai đơn vị rồi phải đo lại trước khi được cưa."
+
+- id: hist_germany_east_rations_end
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [market]
+  title: "Giỏ không kẹp tem"
+  text: "Mua bánh xong, bạn mới để ý người bán không đòi tem."
+  when: "year == 1958 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Tờ tem còn sót lại vẫn nằm dưới đáy giỏ."
+
+- id: hist_germany_east_parcels_contents
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Những món trong bưu kiện"
+  text: "Một người đứng gói bưu kiện nhờ bạn đọc lại danh sách đồ bên trong."
+  when: "year >= 1961 && year <= 1975 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ viết tên từng món trước khi buộc dây."
+
+- id: hist_germany_east_guarded_visit
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Tờ giấy xin sang thăm"
+  text: "Ở quầy hướng dẫn có một xấp mẫu xin sang thăm thân qua biên giới."
+  when: "year >= 1963 && year <= 1975 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đi trước bạn dừng lại hỏi phải viết tên phố cũ hay mới."
+
+- id: hist_germany_east_planners_spares
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Phụ tùng chưa tới"
+  text: "Tờ báo nói đến đổi mới cách điều hành kinh tế."
+  when: "year >= 1963 && year <= 1972 && age >= 18"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người thợ sửa xe bên đường chỉ vào chiếc xe vẫn nằm chờ một thứ phụ tùng thiếu từ tháng trước."
+
+- id: hist_germany_east_television_antenna
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Xoay thêm một chút"
+  text: "Trên mái, một người xoay ăng-ten từng chút."
+  when: "year >= 1964 && year <= 1975 && age >= 11"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Dưới sân, có tiếng gọi to mỗi khi hình trên màn ảnh lại mất."
+
+- id: hist_germany_east_youth_ceremony
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Áo mới cho lễ trưởng thành"
+  text: "Đám bạn bàn xem mặc gì đến lễ trưởng thành."
+  when: "year >= 1955 && year <= 1975 && age >= 13 && age <= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người ướm chiếc áo mượn vào vai rồi hỏi có nên xắn tay áo không."
+
+- id: hist_germany_east_sports_trial
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Vạch phấn ở sân chạy"
+  text: "Người hướng dẫn đặt đồng hồ cạnh vạch phấn, còn bạn giữ hộ danh sách những người chờ đến lượt."
+  when: "year >= 1966 && year <= 1975 && age >= 10 && age <= 17"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một cái tên bị gọi hai lần vì dòng trên viết nhòe."
+
+- id: hist_germany_east_czechoslovak_radio
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  sensitive: true
+  scene: [night]
+  title: "Hạ nhỏ tiếng đài"
+  text: "Đài đưa tin quân đội tiến vào Tiệp Khắc."
+  when: "year == 1968 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người ngồi bên máy hạ nhỏ tiếng, rồi cả phòng lắng nghe cho hết bản tin."
+
+- id: hist_germany_east_district_construction
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Khối nhà lắp ghép"
+  text: "Người ta treo số lên từng tấm bê tông để cần cẩu đặt đúng chỗ."
+  when: "year >= 1971 && year <= 1975 && age >= 13 && residence == \"urban\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Trẻ trong phố đếm xem đến trưa đã dựng được bao nhiêu bức tường."
+
+- id: hist_germany_east_council_letters
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Hai tên gọi trên phong bì"
+  text: "Sau hiệp ước giữa hai nhà nước Đức, quầy bưu điện treo mẫu ghi địa chỉ sang bên kia."
+  when: "year >= 1972 && year <= 1975 && age >= 17"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người xếp hàng nhìn thêm một lúc trước khi viết."
+
+- id: hist_germany_east_ration_coal
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [winter, ledger]
+  title: "Than phần nhà mình"
+  text: "Ở điểm phát than, một người cân lại vì chiếc xô quá nặng."
+  when: "year >= 1945 && year <= 1951 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Đến lượt mình, bạn mới thấy dưới chân cân có một viên than vỡ."
+
+- id: hist_germany_east_rail_reparations
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Chỗ còn dấu thanh ray"
+  text: "Ở đầu tuyến hai đường ray, một đường đã bị tháo."
+  when: "year >= 1946 && year <= 1948 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đi qua thấy những lỗ đinh trên tà vẹt xếp thành hàng dài."
+
+- id: hist_germany_east_board_farm_plots
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [village, ledger]
+  title: "Cọc đánh dấu thửa mới"
+  text: "Sau đợt chia đất, người đo ruộng cắm cọc cạnh hàng cây."
+  when: "year >= 1945 && year <= 1949 && age >= 15 && residence == \"rural\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người cầm bản vẽ phải đi vòng qua mương mới nhìn thấy hết ranh."
+
+- id: hist_germany_east_clinic_polyclinic
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Hai hàng ghế trong phòng khám"
+  text: "Người trực chỉ sang hàng ghế bên kia vì nơi khám mắt dùng một cửa khác."
+  when: "year >= 1950 && year <= 1975 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn nhìn kỹ hai tấm biển, lúc ấy mới thấy chúng chỉ khác nhau ở dòng dưới."
+
+- id: hist_germany_east_young_readers
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Tập truyện mượn từ phòng đọc"
+  text: "Người coi thư viện đặt tập truyện xuống, lấy bút chì ghi hạn trả vào tờ nhỏ."
+  when: "year >= 1950 && year <= 1975 && age >= 8 && age <= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn phải đọc sát mới thấy con số."
+
+- id: hist_germany_east_work_anthem
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Giọng hát từ loa sân"
+  text: "Tiếng hát từ loa chạy sang sân bên khi người ta đang nghỉ."
+  when: "year >= 1950 && year <= 1959 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người chờ bài hát hết mới nói tiếp câu lúc nãy."
+
+- id: hist_germany_east_women_training
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Danh sách lớp kỹ thuật"
+  text: "Trên tờ giới thiệu lớp nghề có ảnh cả nam lẫn nữ đang đứng máy."
+  when: "year >= 1950 && year <= 1975 && age >= 15"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người giữ bàn đưa cho khách một tờ ghi những lớp còn chỗ."
+
+- id: hist_germany_east_apartment_oven
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Mẻ bánh đầu trong bếp điện"
+  text: "Chiếc lò nướng mới có núm chỉ độ nóng."
+  when: "year >= 1955 && year <= 1975 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người nhìn mẻ bánh vừa ra lò rồi ghi bằng bút chì nấc phải vặn vào lần sau."
+
+- id: hist_germany_east_munich_medals
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Hai đoàn qua sân vận động"
+  text: "Trên màn hình Thế vận hội, hai đoàn Đức đi riêng."
+  when: "year == 1972 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người ngồi cạnh nhận ra lá cờ Đông Đức khi máy quay lấy gần hơn."
+
+- id: hist_germany_east_market_complaint
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [market, ledger]
+  title: "Quyển sổ xin ý kiến"
+  text: "Ở quầy hàng, người bán chỉ một cuốn sổ để khách ghi thứ chưa mua được."
+  when: "year >= 1965 && year <= 1975 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Trang mở sẵn có ba người cùng hỏi một món."
+
+- id: hist_germany_east_nonaligned_visit
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Hai lá cờ ở trụ sở Liên Hợp Quốc"
+  text: "Bản tin giải thích vì sao hai nhà nước Đức cùng có ghế ở Liên Hợp Quốc."
+  when: "year >= 1973 && year <= 1975 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người ngồi nghe hỏi từ nay tên trên bì thư gửi đi xa có thay đổi không."
+
+- id: hist_germany_east_wood_for_coal
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [winter, market]
+  title: "Gỗ vụn đổi lấy than"
+  text: "Một người đề nghị đổi một ít than lấy ván để sửa cửa trước khi tuyết xuống."
+  when: "year >= 1945 && year <= 1950 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Chia cho họ mấy thanh ván"
+      outcomes:
+        - weight: 1
+          text: "Hai người cân lại than rồi tự mang đồ về trước khi đường đóng băng."
+          effects: { relations: 2, money: 0.01 }
+    - id: second
+      label: "Giữ gỗ để dùng qua mùa đông"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp những thanh khô vào chỗ kín mưa."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_east_night_application
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk, night]
+  title: "Lớp học sau giờ làm"
+  text: "Trung tâm nhận đơn vào lớp kỹ thuật buổi tối. Tờ lịch cho biết mỗi tuần mất hai buổi."
+  when: "year >= 1961 && year <= 1975 && age >= 18 && age <= 50"
+  weight: 2
+  choices:
+    - id: first
+      label: "Ghi tên học thử"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin trước bản bài tập để xem có theo kịp lớp không."
+          effects: { knowledge: 3, happiness: -1 }
+    - id: second
+      label: "Xin mượn sách về tự đọc"
+      outcomes:
+        - weight: 1
+          text: "Người trực ghi tên một quyển có các bài ngắn dễ học riêng."
+          effects: { knowledge: 1, happiness: 1 }
+
+- id: hist_germany_east_garden_seed_joint
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [village, spring]
+  title: "Gói giống chỉ còn một"
+  text: "Hội làm vườn còn gói giống cải cuối cùng. Người đứng cạnh bạn cũng đã đợi từ lúc mở cửa."
+  when: "year >= 1949 && year <= 1975 && age >= 15"
+  weight: 2
+  choices:
+    - id: first
+      label: "Chia hạt làm đôi"
+      outcomes:
+        - weight: 1
+          text: "Hai người lấy giấy bọc mỗi người một nửa, hẹn mùa sau đổi thêm giống."
+          effects: { relations: 2 }
+    - id: second
+      label: "Nhường gói cải và hỏi giống khác"
+      outcomes:
+        - weight: 1
+          text: "Người bán tìm dưới bàn được một gói củ cải đã rách mép nhưng còn đủ hạt."
+          effects: { knowledge: 1, happiness: 1 }
+
+- id: hist_germany_east_training_machine
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Xem máy trước khi chọn nghề"
+  text: "Hội giới thiệu nghề mở một cỗ máy đã tháo vỏ. Người hướng dẫn hỏi ai muốn xem bộ phận quay ở phía trong."
+  when: "year >= 1950 && year <= 1975 && age >= 15 && age <= 23"
+  weight: 2
+  choices:
+    - id: first
+      label: "Xin thử lắp bánh răng"
+      outcomes:
+        - weight: 1
+          text: "Bạn phải tháo ra lắp lại mới hiểu vì sao vòng ngoài không được siết quá chặt."
+          effects: { knowledge: 2 }
+    - id: second
+      label: "Hỏi về giờ học và giờ đi lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn ra sẽ phải đổi xe nếu chọn lớp này."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_east_paper_builder
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Buổi dọn sân chung"
+  text: "Những nhà quanh sân rủ nhau dọn nền để trẻ có chỗ chơi. Ở đầu sân còn một đống gạch phải chuyển."
+  when: "year >= 1955 && year <= 1975 && age >= 18"
+  weight: 2
+  choices:
+    - id: first
+      label: "Đến dọn gạch với mọi người"
+      outcomes:
+        - weight: 1
+          text: "Bạn gặp được mấy người trước giờ chỉ gật đầu chào ở cầu thang."
+          effects: { relations: 3, health: -1 }
+    - id: second
+      label: "Gửi dụng cụ cho nhóm đang làm"
+      outcomes:
+        - weight: 1
+          text: "Họ trả lại chiếc xẻng đã lau sạch trước khi trời tối."
+          effects: { relations: 1 }
+
+- id: hist_germany_east_safe_ledger
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Giấy nhận đồ cứu trợ"
+  text: "Ở bàn phát đồ, một người không tìm thấy tên nhà mình trên danh sách."
+  when: "year >= 1946 && year <= 1949 && age >= 16"
+  weight: 2
+  choices:
+    - id: first
+      label: "Cùng họ tìm đúng mục"
+      outcomes:
+        - weight: 1
+          text: "Bạn phát hiện tên phố đã bị viết sai một chữ."
+          effects: { knowledge: 1, relations: 2 }
+    - id: second
+      label: "Gọi người trực bàn phía trong"
+      outcomes:
+        - weight: 1
+          text: "Người phụ trách mang sổ ghi tay ra đối chiếu."
+          effects: { relations: 1 }
+
+- id: hist_germany_east_letter_cost
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Tiền gửi một cuốn sách"
+  text: "Người đứng trước bạn sắp phải bớt một món trong gói gửi qua biên giới để đủ tiền cước."
+  when: "year >= 1965 && year <= 1975 && age >= 16"
+  weight: 2
+  choices:
+    - id: first
+      label: "Góp tiền để họ gửi cả cuốn sách"
+      outcomes:
+        - weight: 1
+          text: "Họ viết lại lời nhắn rồi chạy tới bàn cân."
+          effects: { money: -0.01, relations: 2 }
+    - id: second
+      label: "Hỏi có thể gửi riêng bằng bưu phẩm nhỏ không"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên chỉ cách bọc cuốn sách để lần khác gửi riêng."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_east_spars
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Chiếc máy đã hết linh kiện"
+  text: "Tiệm sửa máy chưa có món phụ tùng cần dùng. Có một chiếc máy hỏng khác nằm trên kệ, nhưng phải thử mới biết còn dùng được phần nào."
+  when: "year >= 1962 && year <= 1975 && age >= 16"
+  weight: 2
+  choices:
+    - id: first
+      label: "Giúp người thợ kiểm tra"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được một bộ phận còn tốt, nhưng phải chờ thử hết một buổi."
+          effects: { knowledge: 2, happiness: -1 }
+    - id: second
+      label: "Ghi lại tên món còn thiếu"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang tờ ghi tên sang quầy đồ cũ để hỏi."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_east_youth_offer
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Buổi nói chuyện về lễ trưởng thành"
+  text: "Một người hướng dẫn mời học sinh ghi tên dự lễ trưởng thành thế tục. Ngoài cửa, người khác đang chờ phát tờ giới thiệu của nhà thờ."
+  when: "year >= 1957 && year <= 1975 && age >= 13 && age <= 16"
+  weight: 2
+  choices:
+    - id: first
+      label: "Hỏi chương trình trước khi ghi tên"
+      outcomes:
+        - weight: 1
+          text: "Bạn biết trước phải có mặt ở đâu và lúc nào."
+          effects: { knowledge: 2 }
+    - id: second
+      label: "Mang hai tờ giấy về để đọc kỹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt chúng cạnh nhau rồi mới đọc từ đầu."
+          effects: { knowledge: 1 }
+
+- id: hist_germany_east_seized_factory
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Biển xưởng được sơn lại"
+  text: "Tên người chủ cũ biến mất khỏi cổng xưởng, để lại một chữ sơn sót dưới chân biển."
+  when: "year >= 1946 && year <= 1949 && age >= 18 && occupation == \"courier\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người giao hàng ngày đầu hỏi lại xem nên đóng dấu vào tên nào."
+
+- id: hist_germany_east_neubauer_seed
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [village, spring]
+  title: "Vụ gieo trên thửa vừa chia"
+  text: "Người mới nhận đất hỏi xem giống lúa mạch nào chịu được chỗ sình."
+  when: "year >= 1945 && year <= 1950 && age >= 18 && residence == \"rural\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bên bờ, có người bốc một nắm đất thử rồi chỉ sang thửa sát mương."
+
+- id: hist_germany_east_dresden_rebuild
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  sensitive: true
+  scene: [western_street]
+  title: "Bức ảnh mặt tiền ở Dresden"
+  text: "Bức ảnh cho thấy mặt tiền một công trình trước khi thành phố Dresden bị ném bom."
+  when: "year >= 1945 && year <= 1965 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người coi buổi trưng bày chỉ chỗ thợ phải ghép lại từng mảnh trang trí."
+
+- id: hist_germany_east_harbour_crate
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Hòm gỗ đề tên cảng Rostock"
+  text: "Một hòm máy từ xưởng đóng nhãn gửi tới Rostock."
+  when: "year >= 1955 && year <= 1975 && age >= 18 && occupation == \"dock_worker\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Hòm chưa chịu nằm yên trên xe đẩy, bạn phải kê thêm nêm vào một góc."
+
+- id: hist_germany_east_first_lignite
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [village, fog]
+  title: "Vết than trên cổ áo"
+  text: "Ra khỏi ca ở mỏ than nâu, bạn phủi tay rồi mới cầm phiếu mua đồ ăn."
+  when: "year >= 1950 && year <= 1975 && age >= 18 && occupation == \"miner\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Vệt than trên cổ áo vẫn còn đen, dù bạn đã lau một lượt."
+
+- id: hist_germany_east_mill_stones
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [village, ledger]
+  title: "Mẻ bột ghi riêng"
+  text: "Chỗ gửi xay phải chia phần giữa mấy hộ dùng chung chuyến xe."
+  when: "year >= 1945 && year <= 1956 && age >= 18 && occupation == \"mill_worker\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn ghi rõ ai gửi loại hạt nào trước khi đổ mẻ đầu vào máy."
+
+- id: hist_germany_east_school_coats
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk, winter]
+  title: "Hai cái áo giống nhau"
+  text: "Ở trường, hai áo khoác vá bằng vải cùng màu treo cạnh nhau."
+  when: "year >= 1948 && year <= 1960 && age >= 7 && age <= 13 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận ra chiếc của mình nhờ đường chỉ may quanh túi."
+
+- id: hist_germany_east_early_clinic_queue
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Ghế gần lò sưởi phòng khám"
+  text: "Trong phòng chờ có một chỗ ít gió ngay cạnh lò."
+  when: "year >= 1945 && year <= 1954 && age >= 55"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người mang thêm ghế ra trước lúc đến lượt mình."
+
+- id: hist_germany_east_care_midday
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Buổi trưa ở nhà trẻ khu phố"
+  text: "Người trông trẻ dán hình chiếc thìa vào ô dành cho giờ ăn."
+  when: "year >= 1955 && year <= 1975 && age >= 23 && kin.eldest >= 1 && kin.eldest <= 5"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có đứa chưa đọc được chữ, cứ nhìn hình rồi tự cầm bát ra."
+
+- id: hist_germany_east_new_lease
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Tờ kê tiền thuê"
+  text: "Ở quầy quản lý nhà, nhân viên chứng minh tiền thuê mới đã tính cả phần sưởi."
+  when: "year >= 1971 && year <= 1975 && age >= 19"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người xem lấy thước đặt dưới từng dòng để khỏi đọc nhầm."
+
+- id: hist_germany_east_box_of_fruit
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [market, autumn]
+  title: "Quầy mua táo của hợp tác xã"
+  text: "Người thu mua cân riêng táo nhỏ và táo bị bầm."
+  when: "year >= 1970 && year <= 1975 && age >= 16 && residence == \"rural\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người giải thích số bị bầm sẽ đem ép lấy nước."
+
+- id: hist_germany_east_weimar_class_trip
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Bài tập ở Weimar"
+  text: "Lớp có bài ghi lại ba món nhìn thấy trong bảo tàng ở Weimar."
+  when: "year >= 1955 && year <= 1975 && age >= 10 && age <= 17 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Trong nhóm của bạn, cả ba người cùng viết về một chiếc bàn."
+
+- id: hist_germany_east_national_team
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [western_street]
+  title: "Cờ chung trên màn hình"
+  text: "Trên màn hình thi đấu, đội tuyển chung của hai miền Đức đi ngang qua."
+  when: "year >= 1956 && year <= 1964 && age >= 9"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đứng cạnh bạn hỏi sao lá cờ lại có thêm những vòng tròn."
+
+- id: hist_germany_east_szk_manual
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Quyển hướng dẫn có hình cắt"
+  text: "Trong phòng giới thiệu nghề, một quyển hướng dẫn mở sẵn ở hình cắt qua động cơ."
+  when: "year >= 1950 && year <= 1970 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn thử đặt ngón tay lần từ chỗ nhiên liệu đi vào."
+
+- id: hist_germany_east_copper_wire
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [desk]
+  title: "Dây điện giữ lại cho lần sau"
+  text: "Trong cuộn dây mới có một mẩu ngắn quá để dùng vào việc hôm nay."
+  when: "year >= 1960 && year <= 1975 && age >= 20 && occupation == \"electrician\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn buộc nó riêng, rồi ghi số đo để lần tới khỏi lục cả thùng."
+
+- id: hist_germany_east_stamp_album
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Chừa trang cho con tem mới"
+  text: "Trong tập tem, có chỗ để một bộ in về công trình mới."
+  when: "year >= 1964 && year <= 1975 && age >= 8 && age <= 15"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn xin người bán bìa cứng để đem tem về mà không quăn mép."
+
+- id: hist_germany_east_small_town_bakery
+  status: draft
+  brief: germany_east/1945-1975
+  once: true
+  scene: [market]
+  title: "Khung giờ người bán đổi ca"
+  text: "Quầy bánh dán hai giờ khác nhau cho ngày thường và ngày nghỉ."
+  when: "year >= 1958 && year <= 1975 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người vẫn đến theo lịch cũ, đứng đọc lại lời nhắn rồi hỏi nhà gần nhất."

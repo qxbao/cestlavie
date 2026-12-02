@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_germany_west_river_freight
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  salience: major
+  scenario: great_power_standoff
+  scene: [western_street, ledger]
+  title: "Những chuyến hàng đổi đường"
+  text: "Sau đợt dựng hàng rào thuế quan, kho hàng ven sông giảm chuyến. Một hợp tác xã mời người dân góp ý về cách duy trì nguồn hàng thiết yếu cho các khu phố."
+  when: "year >= 2030 && year <= 2050 && age >= 16"
+  weight: 1
+  choices:
+    - id: find_suppliers
+      label: "Giúp tra những nguồn hàng trong vùng"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được hai nơi có thể giao đều mỗi tuần. Hợp tác xã gọi thử cho cả hai."
+          effects: { knowledge: 2 }
+    - id: share_orders
+      label: "Hỏi xem các khu phố có thể đặt chung không"
+      outcomes:
+        - weight: 1
+          text: "Mấy đầu mối đồng ý thử gộp chuyến để tránh trả phí vận chuyển nhiều lần."
+          effects: { relations: 2 }
+
+- id: hist_germany_west_cooperative_spares
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scenario: great_power_standoff
+  scene: [ledger]
+  title: "Cuốn sổ phụ tùng chung"
+  text: "Xưởng hợp tác lập sổ ghi những thứ khó mua từ ngoài nước."
+  when: "year >= 2030 && year <= 2050 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người mang theo hai món hỏng giống nhau để hỏi có thể ghép thành một món dùng được không."
+
+- id: hist_germany_west_extra_depot
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scenario: great_power_standoff
+  scene: [western_street]
+  title: "Kho nhỏ sau sân ga"
+  text: "Xe chở hàng đổi tuyến sang ga gần hơn, khiến một kho cũ được mở lại."
+  when: "year >= 2030 && year <= 2050 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Tấm biển ngoài cửa ghi giờ cho các quầy nhỏ đến lấy hàng."
+
+- id: hist_germany_west_fabric_source
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scenario: great_power_standoff
+  scene: [market]
+  title: "Cuộn vải cuối cùng"
+  text: "Người bán lật lại đầu cuộn vải để xem nhãn nơi dệt."
+  when: "year >= 2030 && year <= 2050 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Họ xin khách giữ một mẩu nhỏ để còn biết phải đặt loại nào ở xưởng gần nhà."
+
+- id: hist_germany_west_ground_floor_class
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scenario: heat_waves
+  scene: [desk, summer]
+  title: "Lớp học chuyển xuống tầng trệt"
+  text: "Vì phòng trên gác quá nóng, cả lớp xuống chỗ có cửa mở ra vườn."
+  when: "year >= 2030 && year <= 2055 && age >= 8 && age <= 17 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Mấy người giữ cửa cho bạn bê nốt tập sách xuống."
+
+- id: hist_germany_west_night_tram
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scenario: heat_waves
+  scene: [night, summer]
+  title: "Tàu điện sau khi trời dịu"
+  text: "Hãng tàu điện tăng chuyến tối trong đợt nóng."
+  when: "year >= 2030 && year <= 2055 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người chờ ở bến quay mặt về phía luồng gió vừa lùa dọc phố."
+
+- id: hist_germany_west_covered_market
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scenario: heat_waves
+  scene: [market, summer]
+  title: "Quầy rau dời vào dưới mái"
+  text: "Buổi trưa, người bán kéo quầy vào sát cột trong cùng để rau khỏi héo."
+  when: "year >= 2030 && year <= 2055 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Trên bàn, bạn thấy một bình nước ai đi ngang cũng được rót."
+
+- id: hist_germany_west_repair_bench
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scenario: machine_abundance
+  scene: [desk]
+  title: "Chiều thứ Sáu ở bàn sửa đồ"
+  text: "Giờ làm tuần này ngắn hơn, xưởng sửa chữa mở bàn hướng dẫn thêm buổi."
+  when: "year >= 2045 && year <= 2070 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đến đầu tiên đem chiếc đèn đã cất trong tủ nhiều năm."
+
+- id: hist_germany_west_choir_daylight
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scenario: machine_abundance
+  scene: [western_street]
+  title: "Buổi tập khi trời còn sáng"
+  text: "Nhà văn hóa dời buổi tập hát lên sớm vì nhiều người không còn làm tới tối."
+  when: "year >= 2045 && year <= 2070 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Qua cửa sổ, bạn thấy dãy ghế trong phòng đã đầy."
+
+- id: hist_germany_west_longer_visit
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scenario: machine_abundance
+  scene: [hearth]
+  title: "Chuyện kể chưa hết giờ"
+  text: "Trung tâm sinh hoạt mở thêm một buổi để người dân tới thăm người già."
+  when: "year >= 2045 && year <= 2070 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người vừa dừng kể chuyện, nhìn đồng hồ rồi kể tiếp."
+
+- id: hist_germany_west_neighbour_workshop
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scene: [desk]
+  title: "Gian học nghề mở cửa"
+  text: "Xưởng học nghề cho khách đứng sát cửa để xem người học thay một tay nắm."
+  when: "year >= 2025 && year <= 2075 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Đến lượt thực hành, họ sang cho bạn mượn chiếc tua vít vừa dùng."
+
+- id: hist_germany_west_hillside_notice
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scene: [rain]
+  title: "Bảng chỉ nơi tránh lũ"
+  text: "Nhóm cứu hộ thay biển chỉ đường lên sườn đồi."
+  when: "year >= 2025 && year <= 2075 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đi thử nhận ra có một đoạn vắng ánh đèn, quay về báo để họ xem lại."
+
+- id: hist_germany_west_allotment_rack
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scene: [village, spring]
+  title: "Giá hạt giống ở đầu ngõ"
+  text: "Vườn cộng đồng dựng một giá nhỏ để đổi hạt giống."
+  when: "year >= 2025 && year <= 2075 && age >= 10"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một túi không ghi tên, phải mở ra mới biết là hạt đậu."
+
+- id: hist_germany_west_floodplain_lawn
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scene: [village, rain]
+  title: "Bãi cỏ giữ nước"
+  text: "Những ngày mưa, bãi cỏ mới giữ nước lại trước khi chảy vào phố."
+  when: "year >= 2030 && year <= 2075 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn tìm thấy một lối khô viền quanh chỗ trũng."
+
+- id: hist_germany_west_district_heat
+  status: draft
+  brief: germany_west/2025-2075
+  once: true
+  scene: [western_street]
+  title: "Tấm bản đồ ống sưởi"
+  text: "Buổi họp về đường ống sưởi có một bản đồ trải hết mặt bàn."
+  when: "year >= 2030 && year <= 2075 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đến sau cúi xuống tìm xem ống mới đi qua bên nào của khu nhà."

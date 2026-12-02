@@ -1,0 +1,1400 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_germany_west_first_war_queue
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, winter]
+  title: "Phiếu bánh mì đến lượt"
+  text: "Đến lượt bạn, người phát bánh chỉ vào mép phiếu đã cắt. Họ đếm lại phần còn được mua rồi đặt một ổ nhỏ lên cân."
+  when: "year >= 1915 && year <= 1918 && age >= 8 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: -1}
+
+- id: hist_germany_west_turnip_receipt
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, winter]
+  title: "Một nồi củ cải giữa mùa rét"
+  text: "Khoai tây khan hiếm. Người hàng xóm mang sang mẩu báo chỉ cách nấu củ cải Thụy Điển. Một nhà khác có bếp đang đỏ lửa, còn nhà bạn chỉ đủ củi cho một bữa."
+  when: "year >= 1916 && year <= 1917 && age >= 11"
+  weight: 3
+  choices:
+    - id: first
+      label: "Rủ mấy nhà nấu cùng một nồi"
+      outcomes:
+        - weight: 1
+          text: "Mỗi nhà mang một ít. Cả nồi không đủ ăn no, nhưng chẳng ai phải đốt cả bó củi chỉ để đun một phần."
+          effects: {relations: 2}
+          skills: {craft: 1}
+    - id: second
+      label: "Thử nấu phần nhỏ rồi chỉ lại cách"
+      outcomes:
+        - weight: 1
+          text: "Bạn nấu một bát trước, ghi lượng nước ra mép báo. Người hàng xóm mang mẩu giấy ấy sang nhà kế bên."
+          effects: {relations: 1}
+          skills: {craft: 2}
+
+- id: hist_germany_west_soup_line
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, day]
+  title: "Hàng người bên cửa bếp"
+  text: "Người đến bếp ăn mang theo bát riêng. Một người giữ chỗ cho bạn khi bạn cúi nhặt chiếc thìa rơi xuống dưới chân mọi người."
+  when: "year >= 1915 && year <= 1918 && age >= 8 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_potato_boxes
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [village, autumn]
+  title: "Gỡ khoai hỏng khỏi sọt"
+  text: "Vụ này khoai có nhiều củ dập. Bạn giúp mà chỉ cần sót một củ dưới cùng là mấy củ lành đặt cạnh cũng dễ thối."
+  when: "year >= 1916 && year <= 1918 && age >= 11 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_returning_coat
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, winter]
+  title: "Áo treo ở sau cửa"
+  text: "Một người từ mặt trận trở về, treo áo ướt sau cửa. Họ mở lời hỏi chỗ sửa đế giày vẫn còn ở góc phố cũ không."
+  when: "year >= 1918 && year <= 1920 && age >= 10"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_rentenmark_change
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, ledger]
+  title: "Tờ tiền mới đặt cạnh bảng giá"
+  text: "Người bán viết giá bằng đồng Rentenmark. Một khách mang theo tờ tiền mới, nhờ đếm chậm để còn nghe rõ mình được thối bao nhiêu."
+  when: "year >= 1923 && year <= 1924 && age >= 12"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_inflation_pay
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Lĩnh tiền rồi chạy ra chợ"
+  text: "Có người vừa nhận công xong đã chạy đi mua thức ăn. Chờ tới hết ca của bạn cùng nhà, có khi số tiền đó chẳng còn mua nổi con cá nhỏ."
+  when: "year == 1923 && age >= 16"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: -1}
+
+- id: hist_germany_west_inflation_price_board
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, day]
+  title: "Giá mới viết bằng phấn"
+  text: "Người bán xóa bảng giá ngay lúc hàng còn dài. Khách đứng đầu quay lại hỏi xem tiền đã đếm trong lòng bàn tay còn dùng vừa đủ không."
+  when: "year == 1923 && age >= 9 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_inflation_coal
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, winter]
+  title: "Đơn than không giữ giá qua đêm"
+  text: "Chủ vựa than bảo giá hôm nay chỉ giữ đến lúc đóng cửa. Một nhà ở cùng ngõ đang chờ lĩnh công sáng mai và hỏi có thể mua chung không."
+  when: "year >= 1922 && year <= 1923 && age >= 17"
+  weight: 3
+  choices:
+    - id: first
+      label: "Gộp tiền mua rồi chia than"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà giữ được giá hôm ấy. Bạn giúp đánh dấu thùng mỗi nhà để người chở khỏi đổ nhầm."
+          effects: {relations: 2, knowledge: 1}
+    - id: second
+      label: "Hỏi chủ vựa cho gửi trước một phần"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận tiền cho đúng phần đã cân. Mấy người qua sau biết còn bao nhiêu thì thôi chờ."
+          effects: {knowledge: 2}
+
+- id: hist_germany_west_inflation_savings
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Món dành dụm trong sổ"
+  text: "Một người rút sổ tiết kiệm khỏi ngăn kéo. Họ lấy số tiền ở dòng cuối so với giá một bao bột ngoài chợ, rồi gập sổ lại."
+  when: "year == 1923 && age >= 18"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: -1}
+
+- id: hist_germany_west_wireless_knob
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, night]
+  title: "Dò tiếng nói sau tiếng rè"
+  text: "Nhà có máy thu đài mời mấy người sang nghe. Người vặn núm dừng ngay khi tiếng nhạc vừa lấn được tiếng rè."
+  when: "year >= 1923 && year <= 1932 && age >= 9 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_radio_listings
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, night]
+  title: "Khoanh giờ phát bản nhạc"
+  text: "Tờ báo in giờ phát thanh bên cạnh giờ tàu. Một người lấy bút khoanh buổi hòa nhạc rồi hỏi nhà nào tối nay chịu mở cửa cho nghe nhờ."
+  when: "year >= 1924 && year <= 1932 && age >= 11"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: 1}
+
+- id: hist_germany_west_radio_headphones
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, night]
+  title: "Chuyền nhau tai nghe"
+  text: "Người chủ máy thu chưa có loa. Mấy người ngồi quanh chuyền nhau tai nghe, người vừa nghe xong ngân một câu nhạc cho những người còn đợi."
+  when: "year >= 1923 && year <= 1932 && age >= 10"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: 1}
+
+- id: hist_germany_west_silent_piano
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, night]
+  title: "Bàn đàn sát màn chiếu"
+  text: "Ở rạp, bạn nhìn thấy người chơi đàn bên màn chiếu vừa đánh vừa liếc lên. Khi hình trên màn chợt đứng lại, họ cũng ngừng giữa câu nhạc."
+  when: "year >= 1919 && year <= 1929 && age >= 9 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: 1}
+
+- id: hist_germany_west_cinema_subtitle
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, night]
+  title: "Hàng chữ biến mất quá nhanh"
+  text: "Tấm chữ chen giữa hai cảnh hiện lên rồi tắt. Người ngồi cạnh chưa kịp đọc hết, bạn thì thầm nốt câu khi trên màn đã sang cảnh khác."
+  when: "year >= 1919 && year <= 1929 && age >= 9 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_city_store_window
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, night]
+  title: "Ánh đèn trên gian trưng bày"
+  text: "Hiệu đã đóng cửa mà cửa kính vẫn sáng. Một người dắt bạn theo, đứng bên ngoài đếm xem gian ấy có bao nhiêu thứ nhà mình phải mua từng món."
+  when: "year >= 1919 && year <= 1932 && age >= 10 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: 1}
+
+- id: hist_germany_west_measured_task
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, ledger]
+  title: "Người cầm đồng hồ ở cuối bàn"
+  text: "Xưởng cử một người bấm giờ từng công đoạn. Thợ ở bàn cuối nhắc họ tính cả lúc phải chờ linh kiện từ bàn trước."
+  when: "year >= 1924 && year <= 1932 && age >= 16 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_typing_homework
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tập gõ hàng phím dưới"
+  text: "Lớp đánh máy có một máy vừa thay ruy băng. Người dạy bảo học viên thay phiên nhau dùng máy, ai chờ thì đặt tay lên tờ sơ đồ phím."
+  when: "year >= 1919 && year <= 1932 && age >= 14 && age <= 35 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_receipts_two_tills
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, ledger]
+  title: "Hai cuộn giấy biên lai"
+  text: "Cửa hàng đổi cách ghi từng món ở quầy. Bạn thấy người coi quầy thử in biên lai hai lần rồi dán tờ rõ hơn lên cạnh máy để ai mới vào còn đối."
+  when: "year >= 1924 && year <= 1932 && age >= 17 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_straight_bike_chain
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Sợi xích kêu ở đoạn dốc"
+  text: "Một người dắt xe đạp vào tiệm, bảo chỉ lúc lên dốc mới nghe tiếng kêu. Thợ dựng xe, quay bánh chậm để tìm mắt xích bị cứng."
+  when: "year >= 1920 && year <= 1932 && age >= 11"
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_make_room_layout
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, day]
+  title: "Bàn gấp sát vách"
+  text: "Một người trong nhà đo khoảng trống cạnh bếp. Nếu gắn bàn vào tường, lúc gấp lên vẫn còn đủ chỗ kéo ghế từ phòng bên sang."
+  when: "year >= 1924 && year <= 1932 && age >= 16 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_letter_service
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk]
+  title: "Thư hỏi việc viết hộ"
+  text: "Có người tìm việc ở xa phải gửi thư hỏi xưởng. Họ nhờ bạn đọc lại địa chỉ, sợ ghi sai tên đường rồi chờ mấy tuần mà chẳng nhận được tin."
+  when: "year >= 1919 && year <= 1932 && age >= 16"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_crisis_address_list
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Chỗ hỏi việc gạch đỏ"
+  text: "Tờ danh sách chuyền tay đã gạch đỏ mấy xưởng. Có người viết thêm giờ xưởng còn lại nhận đơn để ai đến sau khỏi mất một buổi chờ."
+  when: "year >= 1929 && year <= 1933 && age >= 17 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_crisis_used_goods
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, day]
+  title: "Một chiếc áo vừa sửa tay"
+  text: "Trên bàn bán đồ cũ, tay một chiếc áo còn dấu đường chỉ mới. Người bán nói có thể nới lại một chút nếu người mua cần mặc qua mùa đông."
+  when: "year >= 1929 && year <= 1933 && age >= 13 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_crisis_learn
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Hết chỗ nhận học việc"
+  text: "Nhiều xưởng ngừng nhận người mới. Một người quen có thể dạy bạn sửa đồ ở nhà, còn lớp tính sổ ở xóm khác vẫn có chỗ nếu bạn đi được xa."
+  when: "year >= 1929 && year <= 1933 && age >= 15 && age <= 24 && residence == \"urban\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Qua nhà học sửa đồ"
+      outcomes:
+        - weight: 1
+          text: "Bạn học cách tháo chiếc khóa bị kẹt mà giữ nguyên lò xo. Hôm sau có người mang một chiếc khóa hỏng đến nhờ xem."
+          effects: {relations: 1}
+          skills: {craft: 2}
+    - id: second
+      label: "Đến hỏi lớp tính sổ"
+      outcomes:
+        - weight: 1
+          text: "Đến nơi bạn kịp ghi tên vào sổ. Buổi tới, bạn phải tự tính giờ đi bộ để đến trước khi cửa đóng."
+          effects: {knowledge: 2}
+
+- id: hist_germany_west_crisis_factory_notice
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Cổng xưởng có thông báo mới"
+  text: "Xưởng thông báo tuần này chỉ mở ba ngày. Người đứng cạnh bạn lấy tay lần trên lịch, cố tính khoản tiền sẽ hụt kỳ tới."
+  when: "year >= 1929 && year <= 1933 && age >= 16 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: -1}
+
+- id: hist_germany_west_crisis_repair_exchange
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, day]
+  title: "Sửa đế giày lấy ít khoai"
+  text: "Một người vá giày cho nhà quen, đến hẹn nhận công lại mang về một túi khoai. Họ bảo nhà bên còn một đôi muốn vá, lần này có thể trả bằng củi."
+  when: "year >= 1929 && year <= 1933 && age >= 16"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_crisis_sublet
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, night]
+  title: "Tấm rèm ngăn chỗ ngủ"
+  text: "Một nhà cho thuê thêm nửa phòng để đủ tiền trả chủ. Tối đến, ánh đèn vẫn rọi qua tấm rèm và người nằm phía trong phải trở mình quay mặt vào vách."
+  when: "year >= 1929 && year <= 1933 && age >= 17 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: -1}
+
+- id: hist_germany_west_clothes_points
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, ledger]
+  title: "Mấy ô phiếu còn nguyên"
+  text: "Người bán xem phiếu quần áo, chỉ hai ô còn nguyên. Khoản ấy chưa đủ cho chiếc áo bạn vừa hỏi, họ đem ra mấy cúc để sửa chiếc áo đang mặc."
+  when: "year >= 1939 && year <= 1945 && age >= 9"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_worn_clothes
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, day]
+  title: "Lật mặt vải ở cổ tay"
+  text: "Phiếu quần áo phải dành cho mùa lạnh. Người sửa lộn phần cổ tay áo đã sờn, để mặt vải ít mòn quay ra ngoài."
+  when: "year >= 1939 && year <= 1945 && age >= 11"
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_boot_card
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, winter]
+  title: "Gom da vá ủng"
+  text: "Vật liệu trở nên khan hiếm. Người sửa ủng cắt một miếng da lành từ chiếc không còn dùng được, đặt riêng để vá đúng chỗ thủng."
+  when: "year >= 1939 && year <= 1945 && age >= 9"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_war_carrot_cake
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, day]
+  title: "Chiếc bánh có vị cà rốt"
+  text: "Nhà hàng xóm mang sang một miếng bánh làm từ cà rốt trong buổi thiếu bột. Họ chờ bạn nếm xong mới hỏi liệu để nguội có dễ cắt hơn không."
+  when: "year >= 1939 && year <= 1945 && age >= 9"
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_war_swap_supper
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [village, autumn]
+  title: "Chia phần từ vườn nhỏ"
+  text: "Có người ghé hỏi mua củ cải làm món thay mứt. Người trông vườn chỉ còn một sọt, đành múc từng rổ nhỏ chia cho mấy nhà."
+  when: "year >= 1940 && year <= 1945 && age >= 12 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_blackout_window
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, night]
+  title: "Vệt sáng dưới rèm"
+  text: "Đêm phải che đèn. Bạn đứng ngoài ngõ nhìn lên, thấy một vệt sáng còn lọt qua góc rèm và gọi người trong nhà kéo xuống."
+  when: "year >= 1939 && year <= 1945 && age >= 9 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_basement_space
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, night]
+  title: "Nhích ghế cho người tới sau"
+  text: "Có người đặt ghế dựa ngay gần cửa hầm trú. Khi một nhà có trẻ nhỏ tới, mấy người ngồi trong kéo ghế vào sâu một chút để họ còn chỗ xuống."
+  when: "year >= 1940 && year <= 1945 && age >= 8 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_war_letter_route
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, hearth]
+  title: "Ghi thêm địa chỉ dự phòng"
+  text: "Thư đi xa có khi mất nhiều tuần mới tới. Một người ghi thêm địa chỉ ở làng khác ở cuối thư, để người nhận biết gửi tin về đâu nếu họ phải chuyển chỗ."
+  when: "year >= 1944 && year <= 1945 && age >= 12"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_surrender_morning
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Tin chiến tranh đã chấm dứt"
+  text: "Tin Đức đầu hàng lan qua những nơi còn nhận được tin. Người đứng cạnh bạn hỏi chuyến thư đầu tiên sau chiến tranh sẽ chuyển theo đường nào."
+  when: "year == 1945 && age >= 8"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_factory_timetable
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Giờ bàn giao giữa hai ca"
+  text: "Xưởng vừa kéo lịch hai ca lệch nhau một lúc. Nếu mỗi ca để lại một tờ ghi việc chưa xong, người vào sau sẽ đỡ mất công tìm người hỏi."
+  when: "year >= 1900 && year <= 1913 && age >= 18 && age <= 59 && residence == \"urban\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Bày tờ ghi bên cạnh sổ công"
+      outcomes:
+        - weight: 1
+          text: "Cuối ngày, người vào ca muộn tìm được việc đang làm dở. Họ thêm một dòng ghi chỗ để dụng cụ."
+          effects: {knowledge: 2, relations: 1}
+    - id: second
+      label: "Xin giữ vài phút để hai ca gặp nhau"
+      outcomes:
+        - weight: 1
+          text: "Hai nhóm chỉ cho nhau chỗ máy hay kẹt. Hôm sau họ thống nhất ai phải báo nếu xưởng còn hàng lỗi."
+          effects: {relations: 2}
+          skills: {craft: 1}
+
+- id: hist_germany_west_late_trade_books
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Sổ hàng của người mới vào nghề"
+  text: "Lô hàng trả về bị ghi vào cùng cột với hàng hỏng. Người dạy việc hỏi bạn muốn tách sổ hay thêm một dấu cho các món trả lại."
+  when: "year >= 1900 && year <= 1913 && age >= 15 && age <= 28 && residence == \"urban\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Tách riêng một trang"
+      outcomes:
+        - weight: 1
+          text: "Từ hôm đó, việc đối hàng nhanh hơn. Người giữ sổ xin bạn ghi ở đầu trang người nào nhận mỗi lô."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Dùng dấu nhỏ cạnh tên hàng"
+      outcomes:
+        - weight: 1
+          text: "Mấy người nắm được ngay cách đọc. Một người giúp bạn sửa các dòng cũ trước khi đổi ca."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_germany_west_cold_school_shears
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, winter]
+  title: "Tập cắt giấy bằng chiếc kéo bẹt"
+  text: "Ở lớp, một chiếc kéo cũ chỉ cắt được nếu giữ giấy sát phần lưỡi còn sắc. Người ngồi cạnh kéo tờ giấy giúp bạn khỏi bị xô."
+  when: "year >= 1900 && year <= 1913 && age >= 8 && age <= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_street_crossing_basket
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Người qua phố xách hai giỏ"
+  text: "Một người đứng đợi xe chạy qua, mỗi tay một giỏ. Bạn chỉ sang phía mặt đường vừa được lát, nơi giỏ sẽ đỡ xóc khi phải đặt xuống."
+  when: "year >= 1900 && year <= 1913 && age >= 7 && age <= 14 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_farm_harvest_sacks
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [village, autumn]
+  title: "Bao ngũ cốc đi chuyến chiều"
+  text: "Mưa có thể tới trước lúc xe ra ga. Người nhà đang bàn nên chở trước vài bao hay cùng lót bạt rồi gửi tất cả chuyến sau."
+  when: "year >= 1900 && year <= 1913 && age >= 18 && age <= 65 && residence == \"rural\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Chở trước phần đã cân xong"
+      outcomes:
+        - weight: 1
+          text: "Đường về bắt đầu nhão, nhưng mấy bao đầu đã gửi được. Bạn hẹn đổi xe cho số hàng còn lại."
+          effects: {knowledge: 2, health: -1}
+    - id: second
+      label: "Lót bạt cho cả chuyến"
+      outcomes:
+        - weight: 1
+          text: "Xe đi chậm, đến ga khi sân đã vắng. Người nhận đỡ mất công đối lại từng lô vì hàng tới cùng lúc."
+          effects: {relations: 1}
+          skills: {craft: 1}
+
+- id: hist_germany_west_bread_shift_note
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, desk]
+  title: "Giờ nhận bánh trùng giờ làm"
+  text: "Điểm nhận bánh mở đúng lúc nhiều người phải làm việc. Một nhà muốn ghi lại ai rảnh giờ nào, để có người đứng chờ hộ khi được phép."
+  when: "year >= 1915 && year <= 1918 && age >= 20 && age <= 65 && residence == \"urban\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Gom giờ rảnh thành một bảng"
+      outcomes:
+        - weight: 1
+          text: "Những người đổi ca tìm được người trông chỗ giúp. Mỗi nhà vẫn tự mang phiếu đến lúc được gọi."
+          effects: {relations: 2, knowledge: 1}
+    - id: second
+      label: "Xin đối lại giờ bán với người phát bánh"
+      outcomes:
+        - weight: 1
+          text: "Họ chỉ ra buổi ít đông hơn, còn phải tới trước khi phát hết. Bạn nhắn giờ ấy cho những nhà ở gần."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_germany_west_turnip_warm_bowl
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, winter]
+  title: "Bát súp giữ trong miếng vải"
+  text: "Từ bếp ăn về nhà, bạn ôm chiếc bát bọc trong khăn. Người ở cửa nâng đáy bát giúp, để nước súp còn ấm khỏi sóng ra ngoài."
+  when: "year >= 1916 && year <= 1917 && age >= 6 && age <= 13"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_old_hand_garden
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [village, summer]
+  title: "Dồn giống cho một khoảnh nhỏ"
+  text: "Người trồng rau lớn tuổi bỏ bớt mấy luống xa nguồn nước. Họ chỉ cho người phụ tới sau chỗ còn đủ sức tưới suốt tuần."
+  when: "year >= 1915 && year <= 1918 && age >= 55 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_returning_work_offer
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Việc nào làm được sau khi trở về"
+  text: "Một người từ mặt trận trở lại hỏi việc ở xưởng cũ. Bàn quen đã có người khác, còn chỗ ghi số hàng đang cần người học."
+  when: "year >= 1918 && year <= 1921 && age >= 18 && age <= 65 && residence == \"urban\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Xin cho họ thử việc ghi số"
+      outcomes:
+        - weight: 1
+          text: "Họ thử chép một lô trước rồi xin xem người trông sổ làm nốt lô sau. Hôm tới họ tự mang thêm bút."
+          effects: {relations: 2, knowledge: 1}
+    - id: second
+      label: "Giới thiệu một xưởng khác đang cần người"
+      outcomes:
+        - weight: 1
+          text: "Họ đi hỏi ngay buổi đó. Chủ xưởng sắp cho họ xem một ca trước khi nhận lời."
+          effects: {relations: 2}
+
+- id: hist_germany_west_polling_map
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Vẽ đường tới nơi bỏ phiếu"
+  text: "Có người hỏi phòng bỏ phiếu nằm ở lối nào. Bạn chỉ chỗ rẽ, rồi nhận ra ai đến từ phía chợ cũng có thể nhầm cổng."
+  when: "year == 1919 && age >= 11 && age <= 17"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_assembly_open_question
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Đọc danh sách ứng viên cùng nhau"
+  text: "Hai người quen có quyền bầu lần đầu, nhưng không biết tìm đề cử của từng bên ở đâu. Trên bàn còn hai tờ báo đăng danh sách theo thứ tự khác nhau."
+  when: "year == 1919 && age >= 20"
+  weight: 3
+  choices:
+    - id: first
+      label: "Chép danh sách theo từng nơi ứng cử"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm đối được hai tờ báo và đánh dấu mục còn thiếu. Một người đem danh sách về đọc lại trước giờ bỏ phiếu."
+          effects: {knowledge: 2, relations: 1}
+    - id: second
+      label: "Ghé nơi họp hỏi một bản đầy đủ"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang về bản in có đủ tên. Mấy người đến sau tự chia nhau đọc từng mục, khỏi phải đợi chuyển cả tờ."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_germany_west_electric_pump
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [village, day]
+  title: "Nghe máy bơm chạy ở trại bên"
+  text: "Một nhà có điện cho người xung quanh xem máy bơm. Người coi máy đánh dấu mực nước trước khi bật để mọi người thấy được sự khác nhau."
+  when: "year >= 1926 && year <= 1932 && age >= 13 && age <= 26 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_phone_call_note
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Hẹn lại một cuộc gọi"
+  text: "Người nhà cần gọi lên thị trấn, nhưng máy đặt ở quầy và có người đã đặt lượt trước. Bạn còn hai cách báo đến nơi trước giờ đóng cửa."
+  when: "year >= 1924 && year <= 1932 && age >= 17 && age <= 62 && residence == \"rural\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Đợi máy rồi đọc thật ngắn"
+      outcomes:
+        - weight: 1
+          text: "Người ở đầu kia nghe đủ giờ hẹn ngay trong cuộc gọi đầu tiên. Bạn mua thêm giấy bút ở quầy ra về."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Nhờ người đi xe qua đó mang lời"
+      outcomes:
+        - weight: 1
+          text: "Họ nhớ đúng người nhận nhờ địa chỉ bạn ghi kèm. Khi trở lại, họ đem theo cả lời nhắn gửi về."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_germany_west_village_radio_crossword
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, night]
+  title: "Nghe xong mới đi bộ về"
+  text: "Có nhà mở máy thu đài cho người quanh xóm nghe chung. Đến đoạn nhạc cuối, người ngồi xa cửa dời ghế để ai ra trước khỏi vướng."
+  when: "year >= 1924 && year <= 1932 && age >= 57 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: 1}
+
+- id: hist_germany_west_lesson_by_radio
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, night]
+  title: "Chép hai tiếng nghe qua đài"
+  text: "Bạn nghe một người đọc tên hai thành phố trên đài. Lúc mở bản đồ, cái tên ngắn hơn hóa ra khó tìm hơn cái tên còn lại."
+  when: "year >= 1924 && year <= 1932 && age >= 9 && age <= 14 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_sports_field_roll
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Chia sân giữa hai nhóm tập"
+  text: "Một nhóm tập bóng đá, nhóm kia cần đoạn đường chạy vừa đi qua vạch biên. Cả hai cùng mượn sân đúng buổi chiều nắng hiếm hoi."
+  when: "year >= 1920 && year <= 1932 && age >= 13 && age <= 23 && residence == \"urban\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Chia buổi theo giờ chứ không chia sân"
+      outcomes:
+        - weight: 1
+          text: "Hai nhóm tập được đủ chỗ. Mấy người tới sớm giúp kẻ lại vạch cho lượt sau."
+          effects: {health: 1, relations: 2}
+    - id: second
+      label: "Kẻ đường chạy vòng ngoài"
+      outcomes:
+        - weight: 1
+          text: "Đoạn quay lại ngắn hơn buổi trước. Cả hai nhóm đồng ý thử thêm một hôm xem có quen không."
+          effects: {health: 1, knowledge: 1}
+
+- id: hist_germany_west_patched_ball
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Quả bóng lệch đường khâu"
+  text: "Quả bóng cũ cứ nảy xiên về một phía. Sau buổi đá, bạn giúp chỉ đường khâu đã bung để người giữ bóng vá lại."
+  when: "year >= 1920 && year <= 1932 && age >= 8 && age <= 16"
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_walking_club_map
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [village, day]
+  title: "Chuyến đi bộ không qua đường lớn"
+  text: "Nhóm bạn đánh dấu một lối vòng qua sườn đồi. Có người mang đàn theo, đến chỗ nghỉ mới nhận ra hộp đàn nặng hơn cả túi đựng bữa trưa."
+  when: "year >= 1920 && year <= 1932 && age >= 14 && age <= 23"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {health: 1}
+
+- id: hist_germany_west_costume_lent_stage
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, night]
+  title: "Chiếc áo mượn cho buổi diễn"
+  text: "Nhóm diễn kịch nghiệp dư vừa nhận một chiếc áo cũ. Bạn giúp đánh dấu bên trong để sau buổi diễn còn trả đúng người cho mượn."
+  when: "year >= 1919 && year <= 1932 && age >= 13 && age <= 60 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_older_worker_letters
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Thêm địa chỉ cho người đã lớn tuổi"
+  text: "Một người làm xưởng lâu năm muốn tìm việc sau khi nhà máy giảm ca. Họ có thể nhận việc sửa tại nhà nhưng chưa biết nhờ ai báo tin."
+  when: "year >= 1929 && year <= 1933 && age >= 55 && residence == \"urban\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Viết giấy nhận sửa đồ ở tiệm quen"
+      outcomes:
+        - weight: 1
+          text: "Chủ tiệm giữ giấy cạnh quầy. Người đầu tiên tới hỏi mang theo một món đồ mà họ biết sửa ngay."
+          effects: {relations: 2}
+          skills: {craft: 1}
+    - id: second
+      label: "Gửi thư hỏi những chỗ họ từng làm"
+      outcomes:
+        - weight: 1
+          text: "Hai nơi hồi âm. Một nơi chưa cần người, nơi kia hẹn mang đồ tới sửa thử vào tuần sau."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_germany_west_crisis_market_ledger
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, ledger]
+  title: "Người mua muốn ghi nợ thêm một tuần"
+  text: "Ở quầy bột, một nhà xin dời ngày trả vì chưa lĩnh công. Người bán có thể chia bớt đơn hàng, hoặc cần hẹn rõ ngày để còn chốt sổ."
+  when: "year >= 1929 && year <= 1933 && age >= 19 && age <= 68"
+  weight: 3
+  choices:
+    - id: first
+      label: "Chia một phần nhỏ đủ bữa tối"
+      outcomes:
+        - weight: 1
+          text: "Nhà ấy nhận phần vừa đủ và dặn còn món gì chưa lấy. Tuần sau họ quay lại hỏi tiếp theo đúng hẹn."
+          effects: {relations: 2}
+    - id: second
+      label: "Ghi ngày hẹn ngay vào sổ"
+      outcomes:
+        - weight: 1
+          text: "Người mua nhắc lại ngày rồi xin một mẩu giấy giữ riêng. Cả hai biết lúc nào cần báo nếu tiền vẫn chưa tới."
+          effects: {knowledge: 2}
+
+- id: hist_germany_west_crisis_exam_travel
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Mượn tài liệu trước khi xin việc"
+  text: "Người tìm việc trên phố chỉ về làng một ngày. Họ ghé mượn cuốn bài tập, nhờ bạn đánh dấu phần cần đọc trước lúc đi."
+  when: "year >= 1929 && year <= 1933 && age >= 14 && age <= 23 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_war_clothes_advice
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, winter]
+  title: "Mép chăn giữ dưới cổ tay"
+  text: "Một người lớn tuổi lấy phần chăn đã rách may lót cổ tay áo. Họ cho bạn thử xỏ để biết đường chỉ mới có cấn khi cầm đồ không."
+  when: "year >= 1939 && year <= 1945 && age >= 56"
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_war_road_lodging
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, night]
+  title: "Chỗ nghỉ tạm sau một quãng đường xa"
+  text: "Một người đi tìm chỗ ngủ khi tuyến xe bị gián đoạn. Quán còn một buồng lạnh, nhà cạnh đó có ít củi nhưng không còn chỗ nằm."
+  when: "year >= 1944 && year <= 1945 && age >= 19 && age <= 63 && residence == \"rural\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Xin củi sưởi buồng ở quán"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà giúp nhóm bếp. Người mới đến có chỗ nghỉ và sáng hôm sau biết hỏi ai về chuyến xe."
+          effects: {relations: 3, health: 1}
+    - id: second
+      label: "Dẫn họ sang chỗ nghỉ ở làng kế bên"
+      outcomes:
+        - weight: 1
+          text: "Đường vẫn đi được và người coi nhà còn thức. Bạn về muộn, nhưng nhắn được tin cho người ở quán khỏi chờ cửa."
+          effects: {relations: 2, health: -1}
+
+- id: hist_germany_west_war_school_lost_books
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Chia sách còn lành cho cả bàn"
+  text: "Sau khi lớp chuyển sang phòng khác, chỉ vài bạn đem đủ sách. Một người trải cuốn còn lành giữa bàn để ai cũng theo được."
+  when: "year >= 1943 && year <= 1945 && age >= 8 && age <= 15 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_war_fix_shop_shelves
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Chỗ để hàng trước khi tiệm mở lại"
+  text: "Cửa tiệm phải dọn lại kệ sau trận không kích. Chủ tiệm muốn mở một góc nhỏ trước, người hay mua ở đó hỏi có thể giúp mang các kệ còn tốt xuống không."
+  when: "year >= 1944 && year <= 1945 && age >= 17 && age <= 65 && residence == \"urban\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Lắp lại kệ ngay cạnh cửa ra vào"
+      outcomes:
+        - weight: 1
+          text: "Tiệm mở được một phần. Bạn cùng người bán kê lại kệ cuối để chừa đủ lối người xách hàng qua."
+          effects: {relations: 1}
+          skills: {craft: 2}
+    - id: second
+      label: "Cùng hàng xóm dọn lối giao hàng trước"
+      outcomes:
+        - weight: 1
+          text: "Xe vào được đến tận cửa. Người bán mở quầy bên trong và nhờ bạn báo cho mấy nhà ở đầu phố."
+          effects: {relations: 3}
+
+- id: hist_germany_west_assembly_vote
+  status: draft
+  salience: major
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, desk]
+  title: "Lần đầu có tên trong danh sách cử tri"
+  text: "Ngày bầu Quốc hội lập hiến, phụ nữ đi bỏ phiếu trên cả nước. Một người sửa lại chiếc ghim giữ giấy mời rồi cùng mấy người quen bước vào điểm bầu cử."
+  when: "year == 1919 && age >= 7"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 2}
+
+- id: hist_germany_west_ruhr_passive
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Khi các mỏ ở Ruhr đình việc"
+  text: "Quân Pháp và Bỉ chiếm vùng Ruhr. Một người về sớm, mang theo tin xưởng ngừng việc và giấy hẹn đến nhận tiền sau."
+  when: "year == 1923 && age >= 13"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: -1}
+
+- id: hist_germany_west_ruhr_delivery_interrupt
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [ledger, day]
+  title: "Kiện hàng chờ toa ở Ruhr"
+  text: "Việc vận chuyển qua vùng Ruhr bị gián đoạn. Chủ hàng nhờ bạn báo cho người nhận, nhưng con đường đến bưu cục lại phải đi vòng."
+  when: "year == 1923 && age >= 16"
+  weight: 3
+  choices:
+    - id: first
+      label: "Gửi bưu thiếp từ ga kế bên"
+      outcomes:
+        - weight: 1
+          text: "Người nhận được tin vừa lúc định thuê xe ra đón. Họ gửi lại một ngày hẹn mới."
+          effects: {relations: 2}
+    - id: second
+      label: "Hỏi người lái xe hàng tuyến còn chạy"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm ra một tuyến vòng có thể đi được hôm sau. Người nhận đồng ý trả thêm một phần cước để hàng tới sớm."
+          effects: {knowledge: 2}
+
+- id: hist_germany_west_ruhr_supply_room
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, day]
+  title: "Chia dầu trước giờ đóng kho"
+  text: "Trong đợt đình việc ở Ruhr, người giữ kho đong phần dầu cuối cho ba nhà. Một nhà đến sau đem chai nhỏ, xin nhận vừa đủ để nấu bữa tối."
+  when: "year == 1923 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_ruhr_end_stoppage
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Tờ tin về việc đi làm trở lại"
+  text: "Báo đăng chính phủ ngừng chính sách bất hợp tác ở Ruhr. Có người xem lịch treo ở xưởng rồi tìm người coi cổng hỏi ngày trở lại."
+  when: "year == 1923 && age >= 15"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_mannheim_art
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Những bức tranh ở Mannheim"
+  text: "Một người kể vừa xem triển lãm ở Mannheim. Họ nhớ nhất bức tranh vẽ một con phố bình thường đến mức đứng ngoài cửa vẫn tưởng nhìn qua cửa sổ."
+  when: "year == 1925 && age >= 10"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_mannheim_art_debate
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Tấm thiệp mua ở triển lãm"
+  text: "Một người đem về hai tấm thiệp từ triển lãm ở Mannheim. Họ nhờ bạn chọn một tấm gửi cho người bạn ở xa vốn thích vẽ cảnh phố."
+  when: "year == 1925 && age >= 13"
+  weight: 3
+  choices:
+    - id: first
+      label: "Gửi tấm có một góc xưởng"
+      outcomes:
+        - weight: 1
+          text: "Người nhận viết lại, kể rằng góc xưởng làm họ nhớ tới những ô kính ở chỗ từng học nghề."
+          effects: {relations: 2}
+    - id: second
+      label: "Gửi tấm có một cảnh đồng quê"
+      outcomes:
+        - weight: 1
+          text: "Người nhận giữ tấm thiệp và nhờ bạn chép lại tên họa sĩ để tìm thêm tranh."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_germany_west_coal_barge_wait
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, fog]
+  title: "Dây neo chưa được tháo"
+  text: "Sà lan chở than còn neo ở bến Rhein vì sương dày. Người lái chỉ chỗ buộc dây thứ hai, bảo phải đợi thấy cột mốc bên kia mới rời bến."
+  when: "year >= 1900 && year <= 1913 && age >= 10"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_deutz_warehouse_tally
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [ledger, day]
+  title: "Sổ giao máy bên bờ Rhein"
+  text: "Người chở máy từ xưởng Deutz mở sổ kiểm hàng trước khi xuống bến. Họ gạch thêm một dòng dành cho thùng phụ tùng chưa gửi."
+  when: "year >= 1900 && year <= 1913 && age >= 16 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_coal_factory_split
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Hai máng đổ than"
+  text: "Bên bãi than có hai máng riêng. Người coi bãi chỉ cho bạn chỗ than cục ra tàu, còn loại nhỏ sẽ được đưa sang dãy xưởng bên kia."
+  when: "year >= 1900 && year <= 1913 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_pit_strap
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, day]
+  title: "Dây da đã trùng"
+  text: "Một người sửa dây đeo đèn mỏ ở nhà. Họ đục một lỗ mới ở đầu dây rồi xỏ lại móc thay vì vứt cả sợi."
+  when: "year >= 1900 && year <= 1913 && age >= 13 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      skills: {craft: 1}
+
+- id: hist_germany_west_pit_return_time
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, night]
+  title: "Ấm nước sôi lúc đổi ca"
+  text: "Người có việc ở mỏ dặn không cần để cơm, chỉ đun giúp ấm nước. Bạn nghe tiếng guốc ngoài ngõ vừa lúc nước bắt đầu reo."
+  when: "year >= 1900 && year <= 1913 && age >= 9 && age <= 16 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_ruhr_crisis_communal_kitchen
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, day]
+  title: "Nồi ăn thay ca"
+  text: "Ca ở mỏ bị cắt, người thất nghiệp đến dùng bữa ở bếp chung. Một người biết sửa đồ điện để lại mảnh giấy nhận sửa ấm hỏng ở cửa."
+  when: "year >= 1929 && year <= 1933 && age >= 15 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_rhine_crisis_barge
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Sà lan neo thêm một tuần"
+  text: "Không có đơn đủ đầy khoang. Người lái sà lan ghé lại bến cũ xin nước, bảo tới mai họ sẽ xem còn ai thuê đi một chuyến ngắn."
+  when: "year >= 1929 && year <= 1933 && age >= 15"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: -1}
+
+- id: hist_germany_west_rhine_bridge_release
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Xe đợi qua cầu phao"
+  text: "Thuyền vừa đi qua đoạn cầu mở ở Mülheim. Người coi cầu đặt lại ván, thử bước lên trước rồi mới vẫy người chở hàng qua."
+  when: "year >= 1900 && year <= 1926 && age >= 9"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_rhine_crossing_reroute
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Đổi đường đưa thư qua sông"
+  text: "Tin một tuyến qua Rhein bị cắt vừa tới. Người đưa thư lấy bút đánh dấu trên phong bì để chuyển các thư ấy qua bến khác."
+  when: "year >= 1944 && year <= 1945 && age >= 12"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_home_no_glass
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Ô cửa chắn bằng bìa"
+  text: "Sau một đợt không kích, tiệm còn mở nhưng ô kính đã vỡ. Một người đem tấm bìa tới, lấy hai thanh gỗ hẹp giữ khỏi gió thổi bung."
+  when: "year >= 1944 && year <= 1945 && age >= 10 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_first_delivery
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [market, day]
+  title: "Chuyến xe đầu sau giao tranh"
+  text: "Xe hàng trở lại sau một thời gian đường bị cắt. Mấy người giúp dỡ từng bao xuống mái hiên, chừa lối cho nhà bên đẩy xe ra."
+  when: "year == 1945 && age >= 9"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_hohenzollern_opening
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Thêm đường ray qua Rhein"
+  text: "Cầu Hohenzollern ở Köln mở thêm chỗ cho tàu qua. Một người đi cùng bạn đứng nhìn từ bờ, thử đếm xem có lúc nào hai đoàn tàu đi ngược chiều gặp nhau trên cầu."
+  when: "year >= 1911 && year <= 1913 && age >= 9"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_mulheim_ice
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, winter]
+  title: "Băng cuốn cầu phao đi"
+  text: "Tin cầu phao Mülheim bị băng trôi cuốn lan dọc bến. Người vẫn qua cầu đi chợ lấy bút vẽ lại đoạn đường đến chỗ qua sông gần nhất."
+  when: "year == 1926 && age >= 10"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_mulheim_suspension
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Cây cầu mới ở Mülheim"
+  text: "Cầu treo Mülheim mở cửa. Người từng qua bằng cầu phao đi qua một lần, rồi quay lại nhìn xem những sợi cáp được giữ ở đâu."
+  when: "year >= 1929 && year <= 1932 && age >= 12"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_rhein_bridge_piers
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, day]
+  title: "Cầu cũ vẫn có tàu qua"
+  text: "Ở Köln, đoạn cầu mới được lắp ngay cạnh đường tàu còn chạy. Người lớn chỉ hai dãy ray cho bạn khỏi nhầm chỗ thợ đang làm với chỗ tàu sắp tới."
+  when: "year >= 1907 && year <= 1911 && age >= 12 && age <= 21"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_ruhr_apprentice_delay
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Người học việc chờ tin nhà máy"
+  text: "Xưởng ở Ruhr đình việc. Một người học nghề được hẹn gọi lại nhưng cần tìm việc gì đó trong lúc chờ, kẻo quên hết phần vừa học."
+  when: "year == 1923 && age >= 15 && age <= 21 && residence == \"urban\""
+  weight: 3
+  choices:
+    - id: first
+      label: "Rủ họ sửa dụng cụ ở nhà"
+      outcomes:
+        - weight: 1
+          text: "Hai người sửa được tay cầm và đổi chỗ cất đồ cho dễ lấy. Khi có tin gọi lại, họ mang món sửa xong cho người dạy nghề xem."
+          effects: {relations: 1}
+          skills: {craft: 2}
+    - id: second
+      label: "Giúp ghi lại những việc đã biết làm"
+      outcomes:
+        - weight: 1
+          text: "Bản ghi đưa được tới một xưởng đang tìm người phụ. Người chủ hẹn thử tay nghề nhưng chịu đợi nếu xưởng cũ gọi."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_germany_west_coal_family_rest
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [hearth, day]
+  title: "Ghế nghỉ quay ra lối đi"
+  text: "Một người thôi đi mỏ chuyển ghế ra sát cửa. Họ vẫn quen nhận ra người tan ca qua lối đi, có người ghé hỏi chuyện đến lúc trời tối."
+  when: "year >= 1900 && year <= 1913 && age >= 57 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {relations: 1}
+
+- id: hist_germany_west_rhine_high_water_record
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, rain]
+  title: "Vệt nước cao bằng một đốt tay"
+  text: "Bạn coi người ở bến đánh phấn ngang vệt nước đêm qua. Một người bảo đợi tới trưa hãy xóa, để người ở ngoài bến còn biết nước từng lên tới đâu."
+  when: "year >= 1900 && year <= 1932 && age >= 10 && age <= 18"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {knowledge: 1}
+
+- id: hist_germany_west_mannheim_two_paintings
+  status: draft
+  brief: germany_west/1900-1945
+  once: true
+  scene: [desk, day]
+  title: "Nhìn kỹ một bàn ăn vẽ trên toan"
+  text: "Ở triển lãm Mannheim, bạn đứng trước một bức vẽ bàn ăn và nhận ra họa sĩ để lệch một chiếc thìa khỏi mép đĩa. Người đi cạnh bạn mất một lúc mới thấy."
+  when: "year == 1925 && age >= 12 && age <= 24"
+  weight: 1
+  outcomes:
+    - weight: 1
+      effects: {happiness: 1}
+
+- id: hist_germany_west_bridge_detour_trade
+  status: draft
+  sensitive: true
+  brief: germany_west/1900-1945
+  once: true
+  scene: [western_street, ledger]
+  title: "Quầy hàng đổi bến nhận"
+  text: "Một đoạn cầu qua Rhein bị cắt. Người buôn nhờ bạn chọn cách đi vòng, nhưng chuyến hàng có cả đồ cần đem tới sớm và đồ để được vài ngày."
+  when: "year >= 1944 && year <= 1945 && age >= 19 && age <= 64"
+  weight: 3
+  choices:
+    - id: first
+      label: "Tách đồ cần đi ngay khỏi chuyến lớn"
+      outcomes:
+        - weight: 1
+          text: "Những món cần sớm đến kịp. Bạn phải đợi thêm một buổi ở kho để đối lại phần còn gửi."
+          effects: {knowledge: 2, health: -1}
+    - id: second
+      label: "Hỏi các quầy xem ai đi chung được"
+      outcomes:
+        - weight: 1
+          text: "Hai quầy góp một chuyến vòng. Chuyến đi muộn hơn một lúc, bù lại người nhận đã hẹn người dỡ hàng ở đầu kia."
+          effects: {relations: 2, knowledge: 1}

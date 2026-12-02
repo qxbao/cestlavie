@@ -307,6 +307,8 @@ var (
 		"Indonesia", "Đông Ấn", "Aceh", "Krakatau", "Surabaya", "Bandung", "Jakarta", "Nusantara", "Kalimantan", "Nyepi",
 		"Kartini", "Ki Hadjar Dewantara", "Taman Siswa", "Yogyakarta", "Đông Timor", "Timor-Leste", "Lombok", "Palu",
 		"Paris", "Đông Đức", "Thái Bình", "Hà Tây", "Bắc Ninh", "Thái Nguyên",
+		"Tây Đức", "Đức Quốc xã", "Cộng hòa Weimar", "Cộng hòa Dân chủ Đức", "Cộng hòa Liên bang Đức",
+		"Berlin", "Leipzig", "Dresden", "Dessau", "Weimar", "Bauhaus", "sông Elbe", "sông Rhein",
 		"Tổ chức Thương mại Thế giới", "Thăng Long", "Cát Linh", "Hà Đông", "Bát Tràng", "Đông Hồ",
 		"Yagi", "Nghệ An", "Hà Tĩnh", "Văn Thân", "Công giáo", "Trung Kỳ",
 		"Hàm Nghi", "Quảng Bình", "Hương Khê", "Vinh", "Đông Du", "Bến Thủy",

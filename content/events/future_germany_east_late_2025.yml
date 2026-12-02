@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_germany_east_cooling_rooms
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  salience: major
+  scenario: heat_waves
+  scene: [western_street, summer]
+  title: "Cửa thư viện mở đến tối"
+  text: "Giữa đợt nóng kéo dài, thư viện mở một phòng mát đến tối. Ngoài cửa có sơ đồ đường đi cho những ai phải tránh đoạn phố không bóng cây."
+  when: "year >= 2030 && year <= 2055 && age >= 10"
+  weight: 1
+  choices:
+    - id: mark_shade
+      label: "Đánh dấu lối đi có bóng râm"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ thêm được lối qua sân trong, nơi có ghế nghỉ dọc đường."
+          effects: { relations: 2 }
+    - id: top_water
+      label: "Châm thêm nước uống"
+      outcomes:
+        - weight: 1
+          text: "Khi bạn mang bình ra, có người đã đứng chờ sẵn với chiếc cốc rỗng."
+          effects: { relations: 1, happiness: 1 }
+
+- id: hist_germany_east_shade_bus
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scenario: heat_waves
+  scene: [summer]
+  title: "Chỗ đợi mát hơn"
+  text: "Bến mới dời ghế ra dưới bóng cây."
+  when: "year >= 2030 && year <= 2055 && age >= 8"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn thấy người xếp hàng tự chừa một chỗ ngồi gần cửa xe nhất cho ai có chân yếu."
+
+- id: hist_germany_east_water_cart
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scenario: heat_waves
+  scene: [summer, village]
+  title: "Xe bồn đến lượt xóm mình"
+  text: "Bảng giờ cấp nước có ghi riêng giờ lấy nước cho các nhà xa trạm."
+  when: "year >= 2030 && year <= 2055 && age >= 12 && residence == \"rural\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người đạp xe mang tờ thông báo đến tận cuối đường."
+
+- id: hist_germany_east_open_stairwell
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scenario: heat_waves
+  scene: [summer, western_street]
+  title: "Cầu thang có gió"
+  text: "Khu nhà mở cửa hai đầu hành lang khi trời dịu xuống."
+  when: "year >= 2030 && year <= 2055 && age >= 9"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Một người ở tầng trên hỏi xem nhà nào còn đóng kín để mang tin lên."
+
+- id: hist_germany_east_school_workshop
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scenario: machine_upheaval
+  scene: [desk]
+  title: "Buổi sửa món đồ thật"
+  text: "Phòng học nghề dành một buổi để sửa đèn bàn cho khu phố."
+  when: "year >= 2028 && year <= 2060 && age >= 13 && age <= 17 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Tờ hướng dẫn có tranh, nhưng miếng kẹp lỏng phải tự tay tìm mới thấy."
+
+- id: hist_germany_east_shared_forms
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scenario: machine_upheaval
+  scene: [desk]
+  title: "Ô trống để hỏi lại"
+  text: "Máy điền sẵn nhiều mục trên đơn xin việc mới."
+  when: "year >= 2028 && year <= 2060 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người hướng dẫn khoanh ô để trống, bảo ở đó người nộp đơn có thể hỏi nếu máy ghi sai."
+
+- id: hist_germany_east_local_correction
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scenario: machine_upheaval
+  scene: [desk]
+  title: "Tên làng bị máy viết sai"
+  text: "Cuốn sách tra cứu tự động viết nhầm tên một làng."
+  when: "year >= 2028 && year <= 2060 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người giữ thư viện mở bản đồ cũ, chỉ chỗ cần sửa cho người đang nhập lại."
+
+- id: hist_germany_east_old_mine_link
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scenario: clean_energy_boom
+  scene: [village, summer]
+  title: "Đường điện qua mỏ cũ"
+  text: "Hội đồng xã treo bản vẽ tuyến điện chạy qua bãi mỏ cũ."
+  when: "year >= 2035 && year <= 2060 && age >= 13 && residence == \"rural\""
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người hỏi người thi công xem lối mòn ven hồ có còn đi được không."
+
+- id: hist_germany_east_shared_power
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scenario: clean_energy_boom
+  scene: [ledger]
+  title: "Phần điện của từng mái nhà"
+  text: "Trong cuộc họp, một người mở sổ ghi lượng điện các mái nhà góp vào."
+  when: "year >= 2035 && year <= 2060 && age >= 16"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Cả nhóm dừng lại ở dòng nói về căn hộ luôn nằm trong bóng râm."
+
+- id: hist_germany_east_night_charge
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scenario: clean_energy_boom
+  scene: [night, western_street]
+  title: "Giờ nạp điện đổi sang tối"
+  text: "Trạm nạp xe buýt ghi giờ sạc mới ngay cạnh cổng."
+  when: "year >= 2035 && year <= 2060 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người chờ chuyến cuối nghe tiếng quạt dừng khi chiếc xe đầu tiên rời trạm."
+
+- id: hist_germany_east_school_bike_lane
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scene: [western_street]
+  title: "Lối đi xe đạp đến trường"
+  text: "Dọc đoạn đường mới kẻ vạch, bạn nghe chuông xe từ phía sau."
+  when: "year >= 2025 && year <= 2075 && age >= 8 && age <= 17 && in_school"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người đạp qua chậm lại ở chỗ các học sinh đứng chờ sang đường."
+
+- id: hist_germany_east_courtyard_drain
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scene: [rain]
+  title: "Rãnh mới giữa sân"
+  text: "Sau buổi thử thoát nước, người trông nhà đổ thêm một xô để xem nước có chảy qua đoạn vừa sửa không."
+  when: "year >= 2025 && year <= 2075 && age >= 12"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn thấy mấy chiếc lá vụn trôi theo."
+
+- id: hist_germany_east_old_post_hall
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scene: [desk]
+  title: "Tiệm sửa đồ trong bưu điện cũ"
+  text: "Phòng chờ của bưu điện cũ dùng làm chỗ sửa đồ."
+  when: "year >= 2025 && year <= 2075 && age >= 14"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Người cầm chiếc áo mới khâu lại trỏ lên tường, nhận ra bảng giá tem vẫn còn đó."
+
+- id: hist_germany_east_empty_roof
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scene: [western_street]
+  title: "Sân mái mỗi nhà góp một chậu"
+  text: "Hội cư dân mở sân mái vào buổi chiều."
+  when: "year >= 2030 && year <= 2075 && age >= 15"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Có người mang lên một chậu rau thơm, hỏi thùng nước mưa đã đầy đến đâu."
+
+- id: hist_germany_east_rewild_river
+  status: draft
+  brief: germany_east/2025-2075
+  once: true
+  scene: [village, spring]
+  title: "Khúc sông lấy lại bãi bồi"
+  text: "Bảng bên bờ chỉ phần đất mới chừa cho nước tràn."
+  when: "year >= 2030 && year <= 2075 && age >= 13"
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Qua hàng rào, người đi bộ dừng nhìn một con chim đậu nơi trước kia là bãi đỗ xe."
