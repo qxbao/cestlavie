@@ -80,7 +80,7 @@ func (l *Life) drawDeathCause(mix []float64, scenarios []*content.Scenario) stri
 	age := l.Age()
 	if age == 0 {
 		switch cause {
-		case "lung_cancer", "cancer", "cardiovascular", "liver_disease", "overdose":
+		case "lung_cancer", "cancer", "liver_disease", "overdose":
 			return "perinatal"
 		}
 	}

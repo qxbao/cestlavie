@@ -106,7 +106,7 @@ func TestSoulsMoveToNewContent(t *testing.T) {
 	stop()
 
 	// Wording only: the Soul is listed as playable and opens where it was, with no notice.
-	reworded := load(retitled(`title: "Tuổi trưởng thành"`, `title: "Bước vào đời"`))
+	reworded := load(retitled(`title: "Ngưỡng cửa trưởng thành"`, `title: "Bước vào đời"`))
 	if reworded.Version == original.Version {
 		t.Fatal("the reworded content must have a new version")
 	}
@@ -131,7 +131,7 @@ func TestSoulsMoveToNewContent(t *testing.T) {
 
 	// A later answered card loses the option the log took: the Soul keeps the answers before it and says when its
 	// world changed.
-	changed := load(retitled(`title: "Tuổi trưởng thành"`, `title: "Ngưỡng cửa"`))
+	changed := load(retitled(`title: "Ngưỡng cửa trưởng thành"`, `title: "Ngưỡng cửa"`))
 	card := changed.Event(cards[broken])
 	for i := range card.Choices {
 		card.Choices[i].ID += "_reworked"
