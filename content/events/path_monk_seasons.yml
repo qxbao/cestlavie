@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# The seasons of a temple, for a Life on the monk Pursuit: small decisions that come back year after year (a monk is
+# offered no hired work on the job board, so these keep the cloister's years from going without cards). Draft.
+
+- id: path_monk_seasons_alms_round
+  status: draft
+  sensitive: true
+  title: "Bát cơm khất thực"
+  text: "Sáng sớm, sương còn đọng trên mái ngói, bạn ôm bát đi qua những con ngõ quen. Có nhà mở cửa từ sớm, có nhà cứ im lìm đóng chặt."
+  pursuits: [monk]
+  when: "age >= 16 && territory != \"usa\""
+  scene: [clear, altar]
+  weight: 80
+  recurring: true
+  choices:
+    - id: walk_far
+      label: "Đi xa hơn, tới những xóm nghèo"
+      outcomes:
+        - weight: 2
+          then: path_monk_seasons_ask
+          text: "Ở xóm nghèo người ta chỉ có nắm gạo, nhưng họ đặt vào bát bằng cả hai tay. Bạn trở về với bát đầy một nửa và lòng đầy cả."
+          effects: { relations: 2, devotion: 1 }
+        - weight: 1
+          bad: true
+          text: "Đường dài, nắng lên sớm, bạn về tới chùa thì bát gần như trống và đôi chân rã rời."
+          effects: { health: -1, happiness: -1 }
+    - id: stay_near
+      label: "Chỉ đi quanh những nhà quen"
+      outcomes:
+        - weight: 1
+          text: "Bạn về sớm, kịp ngồi thêm một thời kinh trước giờ trai phạn."
+          effects: { devotion: 1 }
+
+- id: path_monk_seasons_rainy_retreat
+  status: draft
+  sensitive: true
+  title: "Mùa an cư"
+  text: "Mùa mưa về, đường lầy trơn, cả chùa khép cửa an cư. Những ngày dài chỉ có tiếng mưa trên mái và tiếng mõ đều đều."
+  pursuits: [monk]
+  when: "age >= 18"
+  scene: [rain, altar]
+  weight: 80
+  recurring: true
+  choices:
+    - id: study
+      label: "Dành cả mùa chép và đọc kinh"
+      outcomes:
+        - weight: 2
+          then: path_monk_seasons_dusk
+          text: "Hết mùa mưa, bạn thuộc thêm mấy quyển kinh. Những dòng chữ cũ bỗng sáng ra theo cách bạn chưa từng thấy."
+          effects: { knowledge: 1, devotion: 1 }
+          skills: { spirituality: 1 }
+        - weight: 1
+          bad: true
+          text: "Ngồi mãi một chỗ, lưng bạn đau nhức và đầu óc nặng trịch, chữ nghĩa trôi đi đâu hết."
+          effects: { health: -1, happiness: -2 }
+    - id: tend
+      label: "Lo vườn rau và sửa lại mái chùa dột"
+      outcomes:
+        - weight: 1
+          text: "Tay lấm bùn mà lòng nhẹ. Cả chùa có thêm rau xanh trong bữa, và mái ngói không còn nhỏ nước xuống bàn thờ."
+          effects: { health: 1, relations: 1 }
+
+- id: path_monk_seasons_new_year
+  status: draft
+  sensitive: true
+  title: "Tết trên chùa"
+  text: "Giao thừa, người ta đổ lên chùa hái lộc, xin quẻ đầu năm. Sân chùa chật cứng, khói hương nghi ngút từ chiều."
+  pursuits: [monk]
+  when: "age >= 16 && territory startsWith \"vietnam\""
+  scene: [altar, night]
+  weight: 80
+  recurring: true
+  choices:
+    - id: give_blessing
+      label: "Ngồi lại tiếp người cầu an tới khuya"
+      outcomes:
+        - weight: 2
+          then: path_monk_seasons_ask
+          text: "Ai cũng ra về với một lời chúc trong lòng. Bạn rũ áo lúc canh khuya, mệt mà thấy ấm."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Có kẻ nhờ bạn xem số cho chuyện làm ăn, bạn từ chối khéo mà họ vẫn giận ra về."
+          effects: { relations: -1, devotion: 1 }
+    - id: keep_quiet
+      label: "Giữ thời kinh như mọi đêm, để người ta tự đến"
+      outcomes:
+        - weight: 1
+          text: "Giữa tiếng pháo xa, bạn tụng kinh như mọi đêm. Có vài người lặng lẽ quỳ xuống bên cạnh."
+          effects: { devotion: 2 }
+
+- id: path_monk_seasons_visitor
+  status: draft
+  sensitive: true
+  title: "Người xin tá túc"
+  text: "Chiều muộn, một người khách lạ đứng ngoài cổng chùa, áo quần sờn rách. Người ấy xin ngủ nhờ một đêm."
+  pursuits: [monk]
+  when: "age >= 20"
+  scene: [night, hearth]
+  weight: 80
+  recurring: true
+  choices:
+    - id: take_in
+      label: "Mời vào, dọn cho một chỗ nằm"
+      outcomes:
+        - weight: 2
+          then: path_monk_seasons_dusk
+          text: "Sáng ra người khách cúi đầu cảm ơn rồi lên đường. Trên chiếc chiếu bạn dọn còn đặt lại một nắm gạo."
+          effects: { relations: 1, devotion: 1 }
+        - weight: 1
+          bad: true
+          text: "Sáng ra khách biến mất, cùng với mấy cái chăn mỏng của chùa."
+          effects: { happiness: -1, money: -0.02 }
+    - id: send_on
+      label: "Chỉ đường tới nhà trọ trong xóm"
+      outcomes:
+        - weight: 1
+          text: "Người khách gật đầu rồi đi tiếp. Bạn đứng nhìn theo cho tới khi bóng người mất hút cuối đường."
+          effects: { happiness: -1 }
+
+- id: path_monk_seasons_ask
+  status: draft
+  sensitive: true
+  title: "Lời nhờ cậy"
+  text: "Chuyện trong chùa lan ra xóm. Hôm sau có người tìm lên, ngập ngừng đứng ở bậc thềm, nói rằng nhà họ có việc muốn nhờ bạn."
+  pursuits: [monk]
+  when: "false"
+  still: "age >= 16 && !in_prison"
+  scene: [day, altar]
+  weight: 4
+  recurring: true
+  choices:
+    - id: listen
+      label: "Mời ngồi, nghe cho hết chuyện"
+      outcomes:
+        - weight: 2
+          text: "Nói ra được rồi, người ấy nhẹ đi trông thấy. Bạn chẳng khuyên gì nhiều, chỉ gật đầu và rót thêm chén trà."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Câu chuyện dài và rối, bạn ngồi nghe tới tối mà không biết nói gì cho phải."
+          effects: { happiness: -2 }
+    - id: refer
+      label: "Chỉ họ sang gặp vị sư lớn tuổi hơn"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cúi chào rồi đi. Vài hôm sau có lời nhắn gửi về cảm ơn bạn."
+          effects: { relations: 1, devotion: 1 }
+
+- id: path_monk_seasons_dusk
+  status: draft
+  sensitive: true
+  title: "Chiều muộn sân chùa"
+  text: "Việc trong ngày đã xong. Bạn ngồi lại bậc thềm khi nắng tắt dần, nghe tiếng chim về tổ trên ngọn cây cổ thụ."
+  pursuits: [monk]
+  when: "false"
+  still: "age >= 16 && !in_prison"
+  scene: [altar, night]
+  weight: 4
+  recurring: true
+  choices:
+    - id: sit
+      label: "Ngồi thiền cho tới khi trời tối hẳn"
+      outcomes:
+        - weight: 2
+          text: "Tâm bạn lắng xuống như mặt nước sau cơn gió. Khi mở mắt, sân chùa đã sáng ánh trăng."
+          effects: { happiness: 2, devotion: 1 }
+          skills: { spirituality: 1 }
+        - weight: 1
+          bad: true
+          text: "Đầu óc bạn cứ chạy đi đâu, hết lo việc chùa lại nghĩ chuyện cũ. Ngồi mãi vẫn không yên."
+          effects: { happiness: -1 }
+    - id: sweep
+      label: "Quét nốt sân, lặng lẽ như mọi chiều"
+      outcomes:
+        - weight: 1
+          text: "Lá rụng đầy sân, quét hết lượt này lại có lượt khác. Bạn quét xong thì đèn bàn thờ đã được thắp lên."
+          effects: { health: 1, devotion: 1 }
