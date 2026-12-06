@@ -140,6 +140,9 @@ type Decision struct {
 	Picture *Picture    `json:"scene_picture,omitempty"` // the scene drawn on the card
 	// Figures are amounts to compare before choosing (the pay of the current job, an estimate), in real money.
 	Figures []DecisionFigure `json:"figures,omitempty"`
+	// Order is the display order of Choices (indexes into it; nil = declared order), read through Shown
+	// (ADR 0035). Choices keep the declared order for the engine, the replay and the sims.
+	Order []int `json:"-"`
 }
 
 // Year is the result of simulating one year.
@@ -1241,6 +1244,9 @@ func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 				d.Previous = c.ID
 			}
 		}
+	}
+	if e.ID != content.RouteBoardID { // the route board lists ways abroad in its own order
+		d.Order = displayOrder(l.seed, l.year, e.ID, len(d.Choices))
 	}
 	return d
 }

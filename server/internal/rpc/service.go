@@ -1190,7 +1190,7 @@ func decisionPB(d *engine.Decision, afterlife *content.Afterlife, factor float64
 			pd.Mortal.Figure = figuresPB([]engine.Figure{*m.Figure})[0]
 		}
 	}
-	for _, c := range d.Choices {
+	for _, c := range d.Shown() {
 		option := &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk, Effects: effectsPB(c.Effects), Detail: c.Detail, EndsSoul: c.EndsSoul}
 		if c.Price > 0 {
 			option.Price = amountPB(c.Price, factor)

@@ -328,6 +328,7 @@ func (a *Afterlife) questCard(y *Year) bool {
 		}
 		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Effects: effectsHints(content.Effects{Stats: own})})
 	}
+	d.Order = displayOrder(a.seed, a.year, d.EventID, len(d.Choices))
 	qp.decision = d
 	a.qp, a.status = qp, Deciding
 	y.Decision = d

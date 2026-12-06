@@ -749,5 +749,6 @@ func (a *Afterlife) decisionOf(e *content.Event) *Decision {
 		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes),
 			Effects: outcomeHints(env, c.Outcomes)})
 	}
+	d.Order = displayOrder(a.seed, a.year, e.ID, len(d.Choices))
 	return d
 }
