@@ -36,6 +36,76 @@
     "explain"
   ],
   "properties": {
+    "endowment": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "birth spread of Health and Knowledge (ADR 0036)",
+      "properties": {
+        "stats": {
+          "type": "object",
+          "propertyNames": { "enum": ["health", "knowledge"] },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "spread": { "type": "number", "minimum": 0, "maximum": 40 },
+              "fifth": { "type": "number" },
+              "facts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["fact", "value"],
+                  "properties": {
+                    "fact": { "type": "string" },
+                    "value": { "type": "string" },
+                    "above": { "type": "integer", "minimum": 1 },
+                    "below": { "type": "integer", "maximum": -1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ageing": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "the falling ceiling of Health and Knowledge with age (ADR 0036)",
+      "properties": {
+        "stats": {
+          "type": "object",
+          "propertyNames": { "enum": ["health", "knowledge"] },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["onset", "base", "accel", "floor", "min_mult", "text"],
+            "properties": {
+              "onset": { "type": "integer", "minimum": 18 },
+              "base": { "type": "number", "minimum": 0 },
+              "accel": { "type": "number", "minimum": 0 },
+              "floor": { "type": "integer", "minimum": 1, "maximum": 100 },
+              "constitution": { "type": "number", "minimum": 0, "maximum": 0.05 },
+              "min_mult": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+              "text": { "type": "string", "minLength": 1 },
+              "mods": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["when", "mult"],
+                  "properties": {
+                    "when": { "type": "string" },
+                    "mult": { "type": "number", "exclusiveMinimum": 0 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "start_stats": {
       "type": "object",
       "additionalProperties": false,
@@ -1673,6 +1743,11 @@
                     "type": "number",
                     "minimum": 0
                   }
+                },
+                "facts": {
+                  "type": "object",
+                  "description": "role -> flag fact set (renewed) when such a Figure's death is felt (ADR 0036)",
+                  "additionalProperties": { "type": "string" }
                 },
                 "best_friend_mult": {
                   "type": "number",

@@ -60,6 +60,9 @@ type GriefConfig struct {
 	LongLifeMult   float64            `yaml:"long_life_mult"`
 	Max            int                `yaml:"max"`
 	RelationsShare float64            `yaml:"relations_share"` // Relations lost, as a share of the Happiness lost
+	// Facts sets a flag fact by the dead Figure's role when the death is felt (ADR 0036), set again (its year
+	// renewed) at each such death, so the adaptation baseline can carry the mourning for years through fact_age.
+	Facts map[string]string `yaml:"facts"`
 }
 
 // RemembranceLine is a line of the remembrance of a dead Figure; {name} is replaced.
@@ -243,6 +246,11 @@ func (b *Bundle) checkKin(k *KinConfig, bad func(string, ...any)) {
 	if g.AttachmentDiv < 1 || g.YearsDiv < 1 || g.Max < 1 || g.MinAttachment < 0 || g.BestFriendMult < 0 || g.LongLifeMult < 0 ||
 		g.RelationsShare < 0 || g.RelationsShare > 1 || len(g.Weights) == 0 {
 		bad("figures.kin.grief is invalid")
+	}
+	for role, id := range g.Facts {
+		if f := b.Fact(id); f == nil || len(f.Values) != 0 || role == "" {
+			bad("figures.kin.grief.facts[%s]: %q must be a declared flag fact", role, id)
+		}
 	}
 	for role, w := range g.Weights {
 		if role != "default" && !slices.Contains(Roles, role) || w < 0 {

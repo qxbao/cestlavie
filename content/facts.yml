@@ -270,6 +270,14 @@ facts:
     label: "Đã ly hôn"
   - id: widowed
     label: "Góa bạn đời"
+  # Mourning (ADR 0036): set by the engine when a child or parent the Life was close to dies (life.yml
+  # figures.kin.grief.facts), renewed at each such death; the happiness baseline reads them with fact_age.
+  - id: bereaved_child
+    label: "Đã mất một đứa con"
+  - id: mourned_mother
+    label: "Đã chịu tang mẹ"
+  - id: mourned_father
+    label: "Đã chịu tang cha"
   - id: neglects_rites
     label: "Đã bỏ việc cúng giỗ"
   - id: children_live_with
@@ -405,6 +413,15 @@ facts:
       - { id: big_store, label: "Một cửa hàng lớn mở gần cơ nghiệp" }
       - { id: lost_client, label: "Cơ nghiệp mất một mối khách lớn" }
       - { id: rent_rise, label: "Tiền thuê chỗ buôn bán tăng mạnh" }
+  # Endowment (ADR 0036): set at birth when the drawn offset of Health or Knowledge is marked (life.yml endowment).
+  - id: constitution
+    values:
+      - { id: sturdy, label: "Cứng cáp từ thuở lọt lòng" }
+      - { id: frail, label: "Yếu ớt từ thuở lọt lòng" }
+  - id: wits
+    values:
+      - { id: quick, label: "Sáng dạ từ bé" }
+      - { id: slow, label: "Tiếp thu chậm từ bé" }
   - id: civil_pass
     label: "Đã đỗ kỳ thi công chức"
   - id: assigned

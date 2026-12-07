@@ -201,6 +201,18 @@ _Avoid_: personality stat, mood
 An inborn aptitude drawn at birth that starts one Skill higher; Imprints may add more.
 _Avoid_: talent (reserved for Imprints), perk
 
+**Endowment** (Tố chất):
+The share of Health and Knowledge a Life is born with above or below the start value, drawn at birth (ADR 0036); a marked one shows as the fact `constitution` or `wits` and slows or speeds ageing.
+_Avoid_: talent (reserved for Imprints), gift (a Skill), stat roll
+
+**Ageing** (Tuổi già):
+The falling ceiling of Health (from 45) and Knowledge (from 65) a Life cannot rise above, worn faster or slower by its Endowment and how it lives (ADR 0036).
+_Avoid_: decay, debuff
+
+**Mourning** (Tang):
+The lasting weight on the Happiness baseline after the death of a child or a parent the Life was close to, read through the facts `bereaved_child`, `mourned_mother`, `mourned_father` (ADR 0036).
+_Avoid_: grief debuff, sadness
+
 **Hobby** (Sở thích):
 A pastime a Life takes up and levels (at most three), raising Happiness and sometimes opening cards.
 

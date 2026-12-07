@@ -403,6 +403,9 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 					e.Effects = append(e.Effects, Effect{Stat: content.StatRelations, Delta: r})
 				}
 				l.scheduleRemembrance(*f)
+				if id := l.c.Life.Figures.Kin.Grief.Facts[f.Role]; id != "" { // mourning lasts (ADR 0036)
+					l.renewFact(id)
+				}
 			}
 			if id := cfg.Kin.DeathCards[f.Role]; id != "" { // the card that follows this death (widowhood)
 				l.plans = append(l.plans, plan{event: id, year: l.year + 1, until: l.year + 3})

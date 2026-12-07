@@ -76,6 +76,13 @@ func (l *Life) apartRoles() map[string]bool {
 	return l.c.ApartRoles(l.facts)
 }
 
+// renewFact sets the flag fact id and dates it this year even when it was already set, so `fact_age` counts from
+// the latest time (a second bereavement starts the mourning again).
+func (l *Life) renewFact(id string) {
+	l.setFacts(&content.FactHook{Set: []string{id}})
+	l.factYear[id] = l.year
+}
+
 // setFacts applies a `facts` hook: set flags, then values, then clears. The roster and the facts are re-sent
 // to the client when something changed.
 func (l *Life) setFacts(h *content.FactHook) {

@@ -262,6 +262,10 @@ type Life struct {
 	LateLife LateLife `yaml:"late_life"`
 	// AssistedDying is the law and the offer of assisted dying (safety.go); optional.
 	AssistedDying AssistedDying `yaml:"assisted_dying"`
+	// Endowment spreads the starting Health and Knowledge between Lives; Ageing lowers their ceiling with age
+	// (ageing.go, ADR 0036). Both optional.
+	Endowment *Endowment `yaml:"endowment"`
+	Ageing    *Ageing    `yaml:"ageing"`
 }
 
 // PursuitWeight multiplies the weight, in the year's ordinary random draw, of a card whose `pursuits` names the
@@ -1056,6 +1060,7 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 		bad("heat_cooling must be >= 0")
 	}
 	b.checkAdaptation(l.Adaptation, bad)
+	b.checkAgeing(bad)
 	b.checkKin(&l.Figures.Kin, bad)
 	b.checkFigureWork(l.Figures.Work, bad)
 	for id, units := range l.NominalUnits2010 {

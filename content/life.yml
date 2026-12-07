@@ -28,6 +28,55 @@ start_stats:
   # Devotion: how deeply the Life holds its Faith. Raised by the faith Pursuit, rites and religious Deeds.
   devotion: 20
 start_skill: 5
+# Endowment and ageing (ADR 0036; engine ageing.go). At birth Health and Knowledge each draw an offset,
+# round((u1 + u2 - 1) × spread + (income_fifth - 3) × fifth): a triangular spread, most children near the start
+# value, a few far from it, nudged by the family's means (nutrition, care at birth: an estimate, not a sourced
+# number). An offset past a threshold sets a fact the Sổ Nam Tào shows.
+endowment:
+  stats:
+    health:
+      spread: 15
+      fifth: 2
+      facts:
+        - { fact: constitution, value: sturdy, above: 10 }
+        - { fact: constitution, value: frail, below: -10 }
+    knowledge:
+      spread: 12
+      fifth: 1.5
+      facts:
+        - { fact: wits, value: quick, above: 8 }
+        - { fact: wits, value: slow, below: -8 }
+# From onset the ceiling of the stat (100 before) falls each year by (base + accel × (age - onset)) × mult, mult the
+# product of the mods that hold times (1 - birth offset × constitution), never below min_mult; it stays at or above
+# floor. A typical Life (mult 1) has a Health ceiling of about 85 at 60, 68 at 70, 45 at 80: the mortality tables
+# already carry age, so the engine weighs only Health below that typical ceiling (or below start Health) as risk.
+# Knowledge wears later and slower: about 89 at 75, 69 at 85. Estimates tuned for play, not sourced.
+ageing:
+  stats:
+    health:
+      onset: 45
+      base: 0.5
+      accel: 0.06
+      floor: 10
+      constitution: 0.02
+      min_mult: 0.4
+      text: "Dạo này bạn thấy người mình nặng nề hẳn đi: leo mấy bậc thang đã phải dừng lại thở, vết xước nhỏ cũng lâu lành hơn trước. Tuổi tác đã bắt đầu đòi phần của nó."
+      mods:
+        - { when: 'focus == "health"', mult: 0.75 }
+        - { when: 'income_fifth >= 4', mult: 0.9 }
+        - { when: 'income_fifth <= 1', mult: 1.15 }
+        - { when: 'occupation in ["miner", "illegal_miner", "dock_worker", "field_worker", "farmhand", "rice_farmer", "brickmaker", "mason", "smith", "welder"]', mult: 1.15 }
+    knowledge:
+      onset: 65
+      base: 0.5
+      accel: 0.1
+      floor: 10
+      constitution: 0.02
+      min_mult: 0.4
+      text: "Bạn bắt đầu hay quên: tên một người quen, chỗ để chùm chìa khóa, chuyện vừa nghe hôm qua. Đầu óc không còn nhanh nhạy như hồi còn trẻ."
+      mods:
+        - { when: 'focus == "self-improvement" || focus == "hobby"', mult: 0.8 }
+        - { when: 'facts.edu == "bachelor" || facts.edu == "master" || facts.edu == "doctorate"', mult: 0.85 }
 # Estimated local units per constant international dollar at the 2010 price base.
 nominal_units_2010:
   vietnam_north: 6700
@@ -190,6 +239,12 @@ adaptation:
         - { when: "facts.widowed && fact_age.widowed < 4", delta: -8 }
         - { when: "facts.divorced && fact_age.divorced < 3", delta: -6 }
         - { when: "heat >= 40", delta: -12 }
+        # Mourning (ADR 0036): the loss of a child never quite heals; a parent's death weighs for a year or two.
+        - { when: "facts.bereaved_child && fact_age.bereaved_child < 3", delta: -15 }
+        - { when: "facts.bereaved_child && fact_age.bereaved_child >= 3 && fact_age.bereaved_child < 8", delta: -7 }
+        - { when: "facts.bereaved_child && fact_age.bereaved_child >= 8", delta: -3 }
+        - { when: "facts.mourned_mother && fact_age.mourned_mother < 2", delta: -6 }
+        - { when: "facts.mourned_father && fact_age.mourned_father < 2", delta: -6 }
     relations:
       baseline: 50
       gain_fade: 0.5
@@ -516,16 +571,20 @@ figures:
       min_age: 16
       age_gap: 8
       bonus: 10
+    # The shock of a death (ADR 0036, playtest 2026-12-07: a death in the family must hurt hard): a child the Life
+    # was close to costs about 30-40 Happiness, a spouse of decades about as much, a parent who died young about 25,
+    # an old parent after a long illness about 10. `facts` dates the mourning; adaptation.happiness reads it.
     grief:
       min_attachment: 40
-      attachment_div: 20
+      attachment_div: 10
       years_div: 10
-      weights: { spouse: 1.5, partner: 1.2, child: 1.5, mother: 1.2, father: 1.2, sibling: 1.0, friend: 0.8, ex: 0.3, default: 0.5 }
+      weights: { spouse: 3.0, partner: 2.0, child: 3.5, mother: 2.2, father: 2.2, sibling: 1.6, friend: 1.2, ex: 0.4, default: 0.8 }
       best_friend_mult: 1.4
       long_life_age: 75
       long_life_mult: 0.6
-      max: 12
-      relations_share: 0.5
+      max: 40
+      relations_share: 0.3
+      facts: { child: bereaved_child, mother: mourned_mother, father: mourned_father }
     # A last illness (engine figures.go): when the yearly death draw takes a Figure, this share of those deaths (by
     # the Figure's age) becomes a last illness of `years` instead. The Life is told, cards read `kin.ill.<role>`, and
     # the grief at the death is multiplied by grief_mult, since the loss was seen coming. Shares are estimates: most

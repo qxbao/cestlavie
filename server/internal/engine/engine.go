@@ -182,6 +182,9 @@ type Year struct {
 
 // Life is a running Life.
 type Life struct {
+	endowment       map[string]int     // the birth offsets of Health and Knowledge (ageing.go, ADR 0036)
+	wear            map[string]float64 // how far each ageing stat's ceiling has fallen from 100
+	agedTold        map[string]bool    // the ageing stats whose first cut has been told
 	imprintFx       imprintFx          // what the Imprints the Soul carries do through the Life (imprints.go)
 	earned          []string           // Imprints the Life earned by its cards, for the next Life (ADR 0030)
 	summits         map[string]bool    // the heights reached at least once (summit.go, ADR 0033)
@@ -422,6 +425,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		l.skills[s] = max(0, min(100, l.skills[s]+m.Skills[s]))
 	}
 	l.bornInto(m.family)
+	l.drawEndowment(o.IncomeFifth)
 	l.drawBirthFacts()
 	if name != "" {
 		l.identity.Name, l.identity.override = name, name
@@ -660,7 +664,7 @@ func (l *Life) stepYearRaw() Year {
 	if l.stats.Health <= 0 {
 		q = 1
 	} else {
-		healthMod := 1 + float64(l.c.Life.StartStats[content.StatHealth]-l.stats.Health)/100
+		healthMod := 1 + float64(l.healthReference(age)-l.stats.Health)/100
 		q = 1 - fmath.Pow(1-q, l.hazard*l.riskMult(age)*math.Max(healthMod, 0.2))
 	}
 	q = l.withArc(q)
@@ -690,6 +694,7 @@ func (l *Life) stepYearRaw() Year {
 		y.Entries = append(y.Entries, e)
 	}
 	l.adaptStats()
+	y.Entries = append(y.Entries, l.ageStats(age)...)
 	if age >= adultAge {
 		l.peakWealth = max(l.peakWealth, l.stats.Wealth)
 	}
@@ -1260,7 +1265,11 @@ func (l *Life) apply(stat string, d int) {
 		d = l.boosted(&l.imprintFx.heatCarry, d, l.imprintFx.heat)
 	}
 	if p := l.stats.ptr(stat); p != nil {
-		*p = clampStat(stat, *p+d)
+		v := clampStat(stat, *p+d)
+		if d > 0 { // a gain stops at the ageing ceiling (ADR 0036); a stat already above it is not pushed down here
+			v = min(v, max(*p, l.ceiling(stat)))
+		}
+		*p = v
 	}
 }
 

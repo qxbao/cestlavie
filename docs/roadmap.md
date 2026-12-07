@@ -8,7 +8,7 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-12-06 (shuffled choice order); 2026-12-03 (playtest fixes, balance retune); 2026-11-30: the tech-debt list below gathers every open item; stale "open" lines closed (the Hindu Cosmology is on main, and the full `make balance-gates` passed in 578a3ed7 on top of every wave below).
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-12-07 (endowment, ageing and mourning); 2026-12-06 (shuffled choice order); 2026-12-03 (playtest fixes, balance retune); 2026-11-30: the tech-debt list below gathers every open item; stale "open" lines closed (the Hindu Cosmology is on main, and the full `make balance-gates` passed in 578a3ed7 on top of every wave below).
 
 **In flight**
 - UI/UX overhaul (asked by the user 2026-12-02: production-ready, game-like, nothing wrapping or misaligned on a phone), run directly in-session, screen by screen. 1 Landing ✅ (hero actions, Imprint marks as lacquer seals everywhere, the Imprint Book as an open book with filters, the starting-Imprint inventory, themed scrollbars; `docs/ui-design.md` "Imprint marks" and "Scrollbars", deviations 73, 75, 77, 78). 2 Play screen ✅ (risk marks, phone HUD and tab order, the record, money and spend rows, opaque modals; "Risk marks and labels" and "Play screen on a phone" in `docs/ui-design.md`, deviation 79; second pass: Focus block, tab bar, "Mới nhất" bubble, Sổ Nam Tào scroll, spend dialog, decision options, deviations 80–81). Death record page and the birth page on a phone done too. Next: the rest of death, the Chronicle.
@@ -17,6 +17,10 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-12-0
 - The tech-debt list below, one commit per item, in its order.
 - The proposed features (end of this file), on branch `feat/proposed-features` in a worktree, one commit each, a short grill round before each: the small ones first (reading settings, Cycle map, disasters and seasons), then the top five in order, then the others.
 - Japan, the eighth Country and eleventh Territory, is on main. See the Japan block below.
+
+**Done on 2026-12-07 (endowment, ageing and mourning, ADR 0036; playtest fixes)**
+- Asked and settled with the user the same day: Health and Knowledge drawn at birth (facts `constitution`, `wits`), a ceiling that falls from 45 (Health) and 65 (Knowledge) by body and way of life, mortality weighed against the typical ceiling of the age, a harsher grief shock and lasting Mourning (`bereaved_child`, `mourned_mother`, `mourned_father`). Golden re-pinned whole. Tests +1 / −0 (`TestEndowmentAndAgeing`, seen failing with each half off). Open: `make balance-gates` after this change (nightly CI); human review of the new player lines.
+- Playtest fixes: a passed civil-service exam keeps the civil service on the job board (`job_search.reserved`, +1 subtest); the Imprint effect names the altar, fog and gambling-table scene tags; the Abide Offer has its own decline button (`abide_decline`); the job search locks while this year's unasked job board waits.
 
 **Done on 2026-12-06 (shuffled choice order, ADR 0035)**
 - An outside benchmark found the prudent and virtuous answer written first in 67.1% of 2,766 clear-winner mortal cards. Life and Afterlife event cards and quest steps now show their choices in a seeded order (Life or Afterlife seed, year, card id; `engine/choiceorder.go`), applied only in the RPC through `Decision.Shown()`; `Decision.Choices` keep the declared order, so golden, balance sims and saved Souls do not move. Boards (route, job, business, investment, debt) and stage cards keep their order. 1in8b deviation 82. Tests +1 / −0 (`TestCardChoicesAreShownInAStableShuffledOrder`, seen failing with the shuffle off).
