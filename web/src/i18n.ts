@@ -450,7 +450,7 @@ export const vi = {
       cards: (what: string, pct: number) => pct > 0 ? `${what} đến thường hơn ${pct}%` : `${what} đến thưa hơn ${-pct}%`,
       anomalies: "Những chuyện kỳ lạ",
       pursuitCards: (name: string) => `Chuyện của hướng đi ${name}`,
-      sceneCards: { rifle: "Chuyện binh đao", village: "Chuyện làng quê", desk: "Chuyện sách vở", famine: "Chuyện đói kém" } as Record<string, string>,
+      sceneCards: { rifle: "Chuyện binh đao", village: "Chuyện làng quê", desk: "Chuyện sách vở", famine: "Chuyện đói kém", altar: "Chuyện thờ cúng", fog: "Chuyện sương mù", gambling_table: "Chuyện đỏ đen" } as Record<string, string>,
       gateOption: (label: string) => `Mở lựa chọn ở Cửa luân hồi: ${label}`,
       income: (pct: number) => pct > 0 ? `Thu nhập cao hơn ${pct}%` : `Thu nhập thấp hơn ${-pct}%`,
       yearly: (stat: string, delta: string) => `${stat} ${delta} mỗi năm`,
