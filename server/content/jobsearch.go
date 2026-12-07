@@ -32,6 +32,17 @@ type JobSearch struct {
 	// credential reason (the Credential's own name, lowercased, otherwise).
 	Sectors         map[string]string `yaml:"sectors"`
 	CredentialNames map[string]string `yaml:"credential_names"`
+	// Reserved keeps a seat on the board for an Occupation while the Life holds a fact (the civil-service exam
+	// passed: the civil service, playtest 2026-12-07). The offer comes whenever the Occupation is open, past the
+	// pay-cut filter, with its own reason.
+	Reserved []JobReserve `yaml:"reserved"`
+}
+
+// JobReserve is one seat kept on the job board: Occupation while Fact holds, with Reason under it.
+type JobReserve struct {
+	Fact       string `yaml:"fact"`
+	Occupation string `yaml:"occupation"`
+	Reason     string `yaml:"reason"`
 }
 
 // JobReasons are the templates of the one reason line under each offer of the job board.
@@ -97,6 +108,11 @@ func (b *Bundle) checkJobSearch(j *JobSearch, bad func(error)) {
 	for id, name := range j.CredentialNames {
 		if b.Credential(id) == nil || name == "" {
 			bad(fmt.Errorf("job_search: credential_names has unknown Credential %q or an empty name", id))
+		}
+	}
+	for i, r := range j.Reserved {
+		if b.Fact(r.Fact) == nil || strings.TrimSpace(r.Reason) == "" || r.Occupation == "" {
+			bad(fmt.Errorf("job_search reserved[%d]: needs a declared fact, an Occupation and a reason", i))
 		}
 	}
 	for i := range j.Odds {

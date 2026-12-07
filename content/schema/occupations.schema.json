@@ -238,6 +238,20 @@
         "credential_names": {
           "type": "object",
           "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "reserved": {
+          "type": "array",
+          "description": "a seat kept on the job board for an Occupation while the Life holds a fact",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fact", "occupation", "reason"],
+            "properties": {
+              "fact": { "type": "string", "minLength": 1 },
+              "occupation": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
         }
       }
     },

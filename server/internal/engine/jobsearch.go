@@ -119,6 +119,18 @@ type offerDraft struct {
 	kind   int
 	level  int  // the schooling level of the Credential behind an offerField offer
 	better bool // pays at least min_raise more than the current job, or starts at a higher rank
+	// reserved is the reason of a seat job_search.reserved keeps for this offer ("" when none does).
+	reserved string
+}
+
+// reservedFor is the reason of the job_search.reserved seat a fact of the Life keeps for o ("" when none does).
+func (l *Life) reservedFor(o *content.Occupation) string {
+	for _, r := range l.c.JobSearch.Reserved {
+		if _, held := l.facts[r.Fact]; held && r.Occupation == o.ID {
+			return r.Reason
+		}
+	}
+	return ""
 }
 
 // drawOffers draws the job board: 2–4 offers by the Territory-year's sector shares, with at least one in the same or
@@ -164,8 +176,11 @@ func (l *Life) drawOffers(year int) []JobOffer {
 		}
 		d := offerDraft{offer: JobOffer{ID: o.ID, Name: o.Name, Pursuit: o.Pursuit, Sector: o.Sector,
 			Rank: rank, RankName: o.Ranks[rank].Name, Pay: l.payOf(o, rank)}}
+		if o != l.work.job {
+			d.reserved = l.reservedFor(o)
+		}
 		if current > 0 {
-			if d.offer.Pay < current*(1-rules.MaxCut) && rank <= l.work.rank {
+			if d.reserved == "" && d.offer.Pay < current*(1-rules.MaxCut) && rank <= l.work.rank {
 				continue
 			}
 			d.better = rank > l.work.rank || d.offer.Pay >= current*(1+rules.MinRaise)
@@ -193,6 +208,16 @@ func (l *Life) drawOffers(year int) []JobOffer {
 		if len(better) != 0 {
 			take(better[rng.IntN(len(better))])
 		}
+	}
+	// A seat a fact keeps (the civil-service exam passed: the civil service, playtest 2026-12-07) is always on the
+	// board, whatever the draw: the card that set the fact promised the post.
+	for i := 0; i < len(pool); {
+		if d := pool[i]; d.reserved != "" {
+			pool[i].offer.Reason = d.reserved
+			take(i)
+			continue
+		}
+		i++
 	}
 	for _, kind := range []int{offerTrade, offerField} {
 		var picks []int

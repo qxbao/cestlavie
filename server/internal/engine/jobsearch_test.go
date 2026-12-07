@@ -11,10 +11,18 @@ import (
 )
 
 // jobSearchContent is the shipped content with the job-search odds pinned by the fixture: a search that never
-// succeeds (fail) or one every modifier helps (succeed), so the test checks the flow, not a draw.
-func jobSearchContent(t *testing.T, succeed bool) *content.Bundle {
+// succeeds (fail) or one every modifier helps (succeed), so the test checks the flow, not a draw. factsEdit, when
+// given, is one replacement (old, new) in facts.yml.
+func jobSearchContent(t *testing.T, succeed bool, factsEdit ...string) *content.Bundle {
 	t.Helper()
 	files := shippedContent(t)
+	if len(factsEdit) == 2 {
+		raw := string(files["facts.yml"].Data)
+		if !strings.Contains(raw, factsEdit[0]) {
+			t.Fatalf("facts.yml has no %q", factsEdit[0])
+		}
+		files["facts.yml"] = &fstest.MapFile{Data: []byte(strings.Replace(raw, factsEdit[0], factsEdit[1], 1))}
+	}
 	raw := string(files["occupations.yml"].Data)
 	head, search, ok := strings.Cut(raw, "\njob_search:\n")
 	if !ok {
@@ -135,7 +143,8 @@ func TestJobSearch(t *testing.T) {
 				if o == nil || o.Reason == "" || o.RankName == "" || o.Pay <= 0 || !o.Compared {
 					t.Fatalf("an offer must show its rank, pay, change and reason: %+v", choice)
 				}
-				if o.PayChange < -10 && o.Rank <= rank {
+				reserved := slices.ContainsFunc(c.JobSearch.Reserved, func(r content.JobReserve) bool { return r.Reason == o.Reason })
+				if o.PayChange < -10 && o.Rank <= rank && !reserved {
 					t.Fatalf("an employed Life must not be offered more than 10%% less at the same rank: %+v", o)
 				}
 				if i > 0 && better(o) && !better(y.Decision.Choices[0].Offer) {
@@ -145,5 +154,49 @@ func TestJobSearch(t *testing.T) {
 			return
 		}
 		t.Fatal("no seeded employed Life found a job board")
+	})
+	t.Run("a fact keeps its reserved seat on every board", func(t *testing.T) {
+		t.Parallel()
+		// Every Life is born with the civil-service exam passed, so every board must carry the civil service.
+		c := jobSearchContent(t, true, "  - id: civil_pass", "  - id: civil_pass\n    at_birth: [{ share: 1 }]")
+		boards := 0
+		for seed := uint64(1); seed <= 30 && boards < 3; seed++ {
+			// Played like adultLife, but every job board is declined (its last choice): the reserved seat comes
+			// first, so taking the first offer would put every Life in the civil service before the search.
+			birth := engine.Birth{Year: 1990, Territory: "usa"}
+			l, err := engine.Start(c, seed, birth)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for l.Status() != engine.Dead && (l.Pending() != nil || l.Year()-1-birth.Year < 25) {
+				if d := l.Pending(); d != nil {
+					pick := d.Choices[0].ID
+					if d.EventID == content.JobOfferID {
+						pick = d.Choices[len(d.Choices)-1].ID
+					}
+					if _, err := l.Choose(pick); err != nil {
+						t.Fatal(err)
+					}
+					continue
+				}
+				l.Advance()
+			}
+			if l.Status() != engine.Running || l.Occupation().ID == "civil_office" {
+				continue
+			}
+			y := search(t, c, l)
+			if y.Decision == nil || y.Decision.EventID != content.JobOfferID {
+				continue
+			}
+			boards++
+			if !slices.ContainsFunc(y.Decision.Choices, func(ch engine.ChoiceOption) bool {
+				return ch.Offer != nil && ch.Offer.ID == "civil_office" && ch.Offer.Reason == "Bạn đã đỗ kỳ thi công chức"
+			}) {
+				t.Fatalf("seed %d: a Life that passed the civil-service exam must be offered the civil service: %+v", seed, y.Decision.Choices)
+			}
+		}
+		if boards == 0 {
+			t.Fatal("no seeded Life found a job board")
+		}
 	})
 }

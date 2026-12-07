@@ -225,6 +225,11 @@ func (b *Bundle) loadOccupations(raw []byte, bad func(error)) {
 			}
 		}
 	}
+	for _, r := range b.JobSearch.Reserved {
+		if b.occupations[r.Occupation] == nil {
+			bad(fmt.Errorf("job_search reserved: unknown Occupation %q", r.Occupation))
+		}
+	}
 	for i, rule := range b.Retirement {
 		if rule.Polity == "" || rule.From > rule.To || rule.Age < 18 || rule.Pension < 0 || math.IsNaN(rule.Pension) || math.IsInf(rule.Pension, 0) {
 			bad(fmt.Errorf("invalid retirement rule for %q", rule.Polity))
