@@ -79,7 +79,9 @@ func TestPhase93ClosedSouls(t *testing.T) {
 	bundle.Occupations, bundle.Afterlife.Roles = nil, nil
 	bundle.Life.EventChance = 1
 	// A Life born in 1950 has its children after contraception is common, so the modern chance is the one that counts.
+	// The silent birth, not the unplanned-pregnancy card (ADR 0037), which this trimmed card set does not hold.
 	bundle.Life.Figures.ChildChance, bundle.Life.Figures.ChildChanceModern, bundle.Life.Figures.MaxChildren = 1, 1, 1
+	bundle.Life.Figures.Unplanned = nil
 	bundle.Afterlife.Cycle.Familiar.Chance, bundle.Afterlife.Cycle.Familiar.Age = 1, [2]int{9, 9}
 	bundle.Afterlife.Cycle.Rebirth.Chance = 1
 	bundle.Afterlife.Judgments = []*content.Judgment{{
