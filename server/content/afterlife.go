@@ -492,7 +492,10 @@ type Texts struct {
 	// AbideAsk (optional) is the question of an abiding Offer; the Realm's or throne's abide text, which tells the
 	// ending, comes only once it is accepted (2026-12-01 playtest: the Offer said "you have left the cycle" before
 	// the choice).
-	AbideAsk     string `yaml:"abide_ask"`
+	AbideAsk string `yaml:"abide_ask"`
+	// AbideDecline (optional) replaces OfferDecline on an Offer to Abide, whose own label often says "stay" too
+	// (2026-12-07 playtest: "Ở lại" beside "Ở lại dưới bóng cây", the two meaning opposite things).
+	AbideDecline string `yaml:"abide_decline"`
 	ReturnText   string `yaml:"return_text"`
 	ReturnLabel  string `yaml:"return_label"`
 	ImprintTitle string `yaml:"imprint_title"`

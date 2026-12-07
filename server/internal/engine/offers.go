@@ -79,8 +79,12 @@ func (a *Afterlife) offerCard(y *Year) bool {
 			a.hasten = ""
 		}
 		a.offerLast[key] = a.year
+		no := decline
+		if key == offerAbide && t.AbideDecline != "" {
+			no.Label = t.AbideDecline
+		}
 		d := &Decision{EventID: "offer:" + key, Title: title, Text: text, Picture: a.picture(nil),
-			Choices: []ChoiceOption{{ID: OfferAccept, Label: label}, decline}}
+			Choices: []ChoiceOption{{ID: OfferAccept, Label: label}, no}}
 		a.offer = &offerPending{key: key, to: to, decision: d}
 		a.status = Deciding
 		y.Decision = d
