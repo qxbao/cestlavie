@@ -46,10 +46,13 @@ export function WorkPanel({ work, age, busy, error, onSearch, owns = [] }: {
           (settled with the user 2026-12-02). The search button stays. */}
       {age >= 18 && !work.retired && (
         <div className="mt-2 flex flex-wrap items-center gap-x-2">
-          <button type="button" className="btn btn-ghost" disabled={busy || work.searched} onClick={onSearch}>
+          {/* A job board of this year (offers came unasked) waits for its card at the year's end; the server
+              refuses a search until it is answered (2026-12-07 playtest: the button failed with an error). */}
+          <button type="button" className="btn btn-ghost" disabled={busy || work.searched || work.offers.length > 0} onClick={onSearch}>
             <Icon name="search" />{v.search}
           </button>
-          {work.searched && <span className="text-xs text-fg-2">{v.searched}</span>}
+          {work.searched ? <span className="text-xs text-fg-2">{v.searched}</span>
+            : work.offers.length > 0 && <span className="text-xs text-fg-2">{v.offersWaiting}</span>}
         </div>
       )}
       {error && <div className="mt-2"><Notice>{v.error}</Notice></div>}

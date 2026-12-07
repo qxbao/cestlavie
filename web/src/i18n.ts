@@ -405,6 +405,7 @@ export const vi = {
     offers: "Lời mời làm việc",
     search: "Tìm việc",
     searched: "Năm nay đã tìm việc",
+    offersWaiting: "Có nơi đang gọi bạn đi làm; cuối năm bạn sẽ trả lời họ",
     focus: "Trọng tâm",
     error: "Chưa lưu được thay đổi. Bạn thử lại sau.",
     focuses: {
