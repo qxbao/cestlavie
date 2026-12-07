@@ -1949,3 +1949,62 @@
       outcomes:
         - weight: 1
           text: "Bạn gật đầu chào lịch sự rồi đi tiếp. Mãi đến khi về đến nhà, tim bạn mới chậm lại."
+
+# --- Unplanned pregnancy (ADR 0037) ---------------------------------------------------------------------------------
+# Planned by the engine when the yearly chance of life.yml figures.unplanned hits. Ending the pregnancy is offered
+# only where and when the law allowed it on request or on broad grounds (docs/data-sources.md, "Unplanned
+# pregnancy"): China from 1957, France 1975, India 1971 (MTP Act), Japan 1949, North Korea 1983-1992 (uncertain),
+# South Korea 2021, Norway 1979, the USSR 1920-1935 and from 1955, Great Britain 1968, the US from 1973 (after
+# Dobbs, 2022, many must travel to another state), Vietnam's north 1957 and the south from 1975. Indonesia never.
+- id: unplanned_pregnancy
+  status: draft
+  sensitive: true
+  title: "Ngoài dự tính"
+  text: "Một sinh linh bé nhỏ đã đến đúng lúc cả hai chưa hề tính tới. Đêm ấy hai người ngồi bên nhau thật lâu, chẳng ai nói nổi một câu cho tròn."
+  when: "alive.spouse > 0 || facts.cohabiting"
+  scene: [hearth, night]
+  weight: 1
+  planned: true
+  choices:
+    - id: keep
+      label: "Giữ lại đứa bé"
+      outcomes:
+        - weight: 6
+          text: "Hai người quyết định đón đứa bé. Ít lâu sau, {child} chào đời. Kế hoạch nào cũng phải xếp lại từ đầu, nhưng tiếng khóc đầu tiên đã làm cả nhà mềm lòng."
+          effects: { happiness: 3, relations: 1 }
+          figures: [{ role: child }]
+          plan: { event: love_childcare, in_years: 1 }
+        - weight: 3
+          bad: true
+          text: "{child} chào đời giữa lúc nhà chưa kịp xoay xở. Thêm một miệng ăn, thêm những đêm thức trắng, và những dự định của bạn đành gác lại."
+          effects: { happiness: -4, money: -0.1 }
+          figures: [{ role: child }]
+          plan: { event: love_childcare, in_years: 1 }
+          odds:
+            - { when: "income_fifth <= 2", mult: 2, why: "nhà vốn đã chật vật" }
+            - { when: "alive.child >= 3", mult: 1.8, why: "trong nhà đã đông con" }
+            - { when: "age >= 40", mult: 1.5, why: "tuổi đã cao mà lại có con mọn" }
+    - id: end
+      label: "Quyết định không giữ"
+      when: '(territory == "china" && year >= 1957) || (territory == "france" && year >= 1975) || (territory == "india" && year >= 1971) || (territory == "japan" && year >= 1949) || (territory == "korea_north" && year >= 1983 && year < 1993) || (territory == "korea_south" && year >= 2021) || (territory == "norway" && year >= 1979) || (territory == "russia" && ((year >= 1920 && year < 1936) || year >= 1955)) || (territory == "uk" && year >= 1968) || (territory == "usa" && year >= 1973 && year < 2022) || ((territory == "vietnam_north" || territory == "vietnam_north_central") && year >= 1957) || ((territory == "vietnam_south" || territory == "vietnam_south_central") && year >= 1975)'
+      outcomes:
+        - weight: 1
+          text: "Hai người cùng đi tới quyết định không giữ cái thai. Mọi việc qua đi lặng lẽ, nhưng lâu lâu vẫn có những đêm bạn nằm nghĩ mãi về điều mình đã chọn."
+          effects: { happiness: -4 }
+    # After Dobbs about 35-40% of women of child-bearing age live in a state with a ban (KFF): the weights.
+    - id: end_us
+      label: "Quyết định không giữ"
+      when: 'territory == "usa" && year >= 2022'
+      outcomes:
+        - weight: 6
+          text: "Hai người cùng đi tới quyết định không giữ cái thai. Mọi việc qua đi lặng lẽ, nhưng lâu lâu vẫn có những đêm bạn nằm nghĩ mãi về điều mình đã chọn."
+          effects: { happiness: -4 }
+        - weight: 4
+          text: "Bang nơi hai người sống đã cấm việc ấy, nên phải xin nghỉ làm, đặt xe đi hàng trăm cây số sang bang khác. Mọi việc rồi cũng qua, nhưng chuyến đi ấy cứ đè nặng trong lòng bạn rất lâu."
+          effects: { happiness: -6, money: -0.15 }
+    - id: adopt
+      label: "Sinh ra rồi gửi người khác nuôi"
+      outcomes:
+        - weight: 1
+          text: "Đứa bé chào đời rồi được trao cho một gia đình đã mong con từ lâu. Bạn tự nhủ đó là điều tốt nhất cho nó, dù tiếng khóc ấy còn vọng lại rất lâu chẳng tan."
+          effects: { happiness: -6 }

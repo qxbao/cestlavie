@@ -525,6 +525,54 @@ figures:
   contraception_from: 1965
   childfree_fact: childfree
   max_children: 6
+  # Unplanned pregnancy (ADR 0037): the yearly chance, for a couple of child-bearing age, of a pregnancy nobody
+  # planned, taken as the unintended pregnancy rate per woman aged 15-49 (Bearak et al. 2022, BMJ Global Health,
+  # 2015-2019) from the year modern contraception reached about half of married women (UN), 1.5x that rate while it
+  # spread (an estimate: Europe's rate fell from about 66 to 41 per 1000 between 1990-94 and 2010-14), and the old
+  # child_chance before. A hit plans the card `event`; a couple that chose no children draws childfree_mult of it.
+  # Sources: docs/data-sources.md, "Unplanned pregnancy".
+  unplanned:
+    event: unplanned_pregnancy
+    childfree_mult: 0.25
+    rates:
+      - { territory: china, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: china, from_year: 1974, chance: 0.07, note: "modern contraception past 30% of married women (UN)" }
+      - { territory: china, from_year: 1978, chance: 0.064, note: "Bearak 2022: 63.9 per 1000 (2015-19); past 50% in 1978" }
+      - { territory: france, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: france, from_year: 1970, chance: 0.044, note: "estimate: 1.5x the modern rate while contraception spreads (Neuwirth law 1967)" }
+      - { territory: france, from_year: 1979, chance: 0.029, note: "Bearak 2022: 29.1 per 1000" }
+      - { territory: india, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: india, from_year: 2020, chance: 0.0625, note: "Bearak 2022: 62.5 per 1000; modern contraception past 50% about 2020" }
+      - { territory: indonesia, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: indonesia, from_year: 1983, chance: 0.06, note: "estimate: 1.5x the modern rate, contraception past 30% about 1983" }
+      - { territory: indonesia, from_year: 1993, chance: 0.04, note: "Bearak 2022: 39.7 per 1000; past 50% in 1993" }
+      - { territory: japan, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: japan, from_year: 1950, chance: 0.032, note: "estimate: 1.5x the modern rate (condoms common before 1961)" }
+      - { territory: japan, from_year: 1965, chance: 0.0216, note: "Bearak 2022: 21.6 per 1000; past 50% in 1965" }
+      - { territory: korea_north, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: korea_north, from_year: 1992, chance: 0.05, note: "estimate: no country estimate; between China (64) and South Korea (34.5); 53% use in 1992" }
+      - { territory: korea_south, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: korea_south, from_year: 1975, chance: 0.052, note: "estimate: 1.5x the modern rate, contraception past 30% about 1975" }
+      - { territory: korea_south, from_year: 1984, chance: 0.0345, note: "Bearak 2022: 34.5 per 1000" }
+      - { territory: norway, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: norway, from_year: 1970, chance: 0.052, note: "estimate: 1.5x the modern rate (pill from 1967)" }
+      - { territory: norway, from_year: 1975, chance: 0.0347, note: "Bearak 2022: 34.7 per 1000" }
+      - { territory: russia, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: russia, from_year: 2000, chance: 0.0635, note: "Bearak 2022: 63.5 per 1000; modern contraception past 50% about 2000" }
+      - { territory: uk, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: uk, from_year: 1965, chance: 0.054, note: "estimate: 1.5x the modern rate (pill from 1961)" }
+      - { territory: uk, from_year: 1970, chance: 0.0361, note: "Bearak 2022: 36.1 per 1000" }
+      - { territory: usa, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: usa, from_year: 1950, chance: 0.052, note: "estimate: 1.5x the modern rate (condoms and diaphragms)" }
+      - { territory: usa, from_year: 1965, chance: 0.0348, note: "Bearak 2022: 34.8 per 1000; past 50% in 1965" }
+      - { territory: vietnam_north, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: vietnam_north, from_year: 1996, chance: 0.085, note: "Bearak 2022: 85.4 per 1000; modern contraception past 50% about 1996" }
+      - { territory: vietnam_north_central, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: vietnam_north_central, from_year: 1996, chance: 0.085, note: "Bearak 2022: 85.4 per 1000; modern contraception past 50% about 1996" }
+      - { territory: vietnam_south_central, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: vietnam_south_central, from_year: 1996, chance: 0.085, note: "Bearak 2022: 85.4 per 1000; modern contraception past 50% about 1996" }
+      - { territory: vietnam_south, from_year: 1850, chance: 0.07, note: "estimate: the old child_chance, before modern contraception" }
+      - { territory: vietnam_south, from_year: 1996, chance: 0.085, note: "Bearak 2022: 85.4 per 1000; modern contraception past 50% about 1996" }
   # Younger brothers and sisters: the mother may have another child while the Life is 1 to 12 and she is at most
   # mother_max_age (fewer once contraception is common), so "a new baby at home" lines have a baby to speak of.
   younger_sibling_chance: 0.15

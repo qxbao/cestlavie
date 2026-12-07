@@ -112,8 +112,8 @@ func TestWatchingTheLivingBlesses(t *testing.T) {
 			}
 			d.idle(1)
 		}
-		if d.s.Stage() != engine.StageAfterlife {
-			continue
+		if d.s.Stage() != engine.StageAfterlife || !slices.ContainsFunc(a.Pursuits(), func(p engine.PursuitInfo) bool { return p.ID == content.WatchPursuit && p.Available }) {
+			continue // not open within 200 years of this seed: try the next
 		}
 		d.pursuit(a.Year(), content.WatchPursuit, "")
 		var card *engine.Decision

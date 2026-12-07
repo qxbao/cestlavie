@@ -213,6 +213,10 @@ _Avoid_: decay, debuff
 The lasting weight on the Happiness baseline after the death of a child or a parent the Life was close to, read through the facts `bereaved_child`, `mourned_mother`, `mourned_father` (ADR 0036).
 _Avoid_: grief debuff, sadness
 
+**Unplanned pregnancy** (Vỡ kế hoạch):
+A pregnancy nobody planned, drawn each year for a couple of child-bearing age at the rate of its Territory and era; it comes as a card where the player keeps the child, gives it up, or ends the pregnancy where the law allowed it (ADR 0037).
+_Avoid_: accident, oops baby
+
 **Hobby** (Sở thích):
 A pastime a Life takes up and levels (at most three), raising Happiness and sometimes opening cards.
 

@@ -311,7 +311,9 @@ func (l *Life) addFigure(role string, attachment, loyalty int) *Figure {
 		if !l.canHaveChildByChoice() {
 			return nil
 		}
-		return l.newChildWith(orDefault(attachment, 70), orDefault(loyalty, 80))
+		c := l.newChildWith(orDefault(attachment, 70), orDefault(loyalty, 80))
+		l.cardBirth = l.cardBirth || c != nil
+		return c
 	}
 	return l.meet(role, attachment, loyalty)
 }
@@ -451,6 +453,12 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 		out = append(out, Entry{EventID: "figure_sibling", Text: text(cfg.Texts.Sibling, s.Name), Kind: KindSystem, Tone: content.ToneGood})
 	}
 	if l.canHaveChild() && l.rng.Float64() < l.unplannedChildChance() {
+		if u := cfg.Unplanned; u != nil { // the player decides on the card (ADR 0037)
+			if !slices.ContainsFunc(l.plans, func(p plan) bool { return p.event == u.Event }) {
+				l.plans = append(l.plans, plan{event: u.Event, year: l.year, until: l.year + 1})
+			}
+			return out, false
+		}
 		if c := l.newChild(); c != nil {
 			return append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name), Kind: KindSystem, Tone: content.ToneGood}), true
 		}
@@ -507,11 +515,22 @@ func orDefault(v, d int) int {
 	return v
 }
 
-// unplannedChildChance is the yearly chance of a child nobody chose: small before contraception, smaller after,
-// and none once the Life has chosen to live without children.
+// unplannedChildChance is the yearly chance of a child nobody chose: by the Territory and year where
+// figures.unplanned has rows (ADR 0037, lower once the couple chose no children), otherwise small before
+// contraception, smaller after, and none once the Life has chosen to live without children.
 func (l *Life) unplannedChildChance() float64 {
 	cfg := l.c.Life.Figures
-	if _, free := l.facts[cfg.ChildfreeFact]; free && cfg.ChildfreeFact != "" {
+	_, free := l.facts[cfg.ChildfreeFact]
+	free = free && cfg.ChildfreeFact != ""
+	if u := cfg.Unplanned; u != nil {
+		if chance, ok := u.ChanceIn(l.terr.ID, l.year); ok {
+			if free {
+				chance *= u.ChildfreeMult
+			}
+			return chance
+		}
+	}
+	if free {
 		return 0
 	}
 	if cfg.ContraceptionFrom > 0 && l.year >= cfg.ContraceptionFrom {

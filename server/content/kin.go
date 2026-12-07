@@ -316,3 +316,32 @@ func (r RemembranceConfig) RemembranceFor(role string, years int, territory stri
 	}
 	return out
 }
+
+// Unplanned is the unintended pregnancy (life.yml figures.unplanned, ADR 0037): each year a Life with a co-parent of
+// child-bearing age draws Chance of the latest row of its Territory at or before the year (a Territory without
+// rows keeps child_chance/child_chance_modern), times ChildfreeMult once the couple chose to live without
+// children (contraception fails too). A hit plans Event, the card where the player decides.
+type Unplanned struct {
+	Event         string          `yaml:"event"`
+	ChildfreeMult float64         `yaml:"childfree_mult"`
+	Rates         []UnplannedRate `yaml:"rates"`
+}
+
+// UnplannedRate is the yearly chance of an unintended pregnancy in Territory from the year From.
+type UnplannedRate struct {
+	Territory string  `yaml:"territory"`
+	From      int     `yaml:"from_year"`
+	Chance    float64 `yaml:"chance"`
+	Note      string  `yaml:"note"`
+}
+
+// ChanceIn is the yearly chance in territory and year, and false when the Territory has no row by then.
+func (u *Unplanned) ChanceIn(territory string, year int) (float64, bool) {
+	chance, ok := 0.0, false
+	for _, r := range u.Rates {
+		if r.Territory == territory && r.From <= year {
+			chance, ok = r.Chance, true
+		}
+	}
+	return chance, ok
+}

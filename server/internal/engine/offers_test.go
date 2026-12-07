@@ -276,7 +276,12 @@ func TestPensionFollowsInsuredWork(t *testing.T) {
 	if l, _ := at64(seed, "vietnam_north"); own(l) <= 0 || l.Work().InsuredYears > l.Age()-17 {
 		t.Fatalf("seed %d: 20 insured years give a pension, one a year at most: %d years at %d, own income %v", seed, l.Work().InsuredYears, l.Age(), own(l))
 	}
-	seed, ok = seedsearch.First(1, 400, retired("vietnam_south", func(n int) bool { return n == 0 }))
+	// Advance may run past 64 to the next card: keep a Life still short of the social pension age (75 in Vietnam
+	// from 2021, ADR 0034), which pays the uninsured too.
+	young := func(seed uint64) bool { l, _ := at64(seed, "vietnam_south"); return l.Age() < 75 }
+	seed, ok = seedsearch.First(1, 400, func(seed uint64) bool {
+		return retired("vietnam_south", func(n int) bool { return n == 0 })(seed) && young(seed)
+	})
 	if !ok {
 		t.Fatal("no Life in the seed range retired without social insurance")
 	}

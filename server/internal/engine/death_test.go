@@ -29,7 +29,7 @@ func TestNewbornDeathCause(t *testing.T) {
 func TestMaternalDeathAtChildbirth(t *testing.T) {
 	t.Parallel()
 	c := loadSample(t)
-	c.Life.EventChance, c.Life.Figures.ChildChance = 1, 1
+	c.Life.EventChance, c.Life.Figures.ChildChance, c.Life.Figures.Unplanned = 1, 1, nil
 	c.Life.Debt, c.Occupations = nil, nil
 	c.Events = []*content.Event{{
 		ID: "marriage_fixture", Weight: 1, Once: true,

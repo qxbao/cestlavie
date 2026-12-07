@@ -185,6 +185,7 @@ type Life struct {
 	endowment       map[string]int     // the birth offsets of Health and Knowledge (ageing.go, ADR 0036)
 	wear            map[string]float64 // how far each ageing stat's ceiling has fallen from 100
 	agedTold        map[string]bool    // the ageing stats whose first cut has been told
+	cardBirth       bool               // a child was born on a card since the last year's childbirth draw
 	imprintFx       imprintFx          // what the Imprints the Soul carries do through the Life (imprints.go)
 	earned          []string           // Imprints the Life earned by its cards, for the next Life (ADR 0030)
 	summits         map[string]bool    // the heights reached at least once (summit.go, ADR 0033)
@@ -709,6 +710,9 @@ func (l *Life) stepYearRaw() Year {
 	y.Entries = append(y.Entries, l.advanceDistress()...)
 	entries, childBorn := l.yearly()
 	y.Entries = append(y.Entries, entries...)
+	// A child born on a card (a choice, after the year was played) meets the risk of childbirth here, the next
+	// year (ADR 0037: unplanned children now come by a card too, and only the silent birth was drawn before).
+	childBorn, l.cardBirth = childBorn || l.cardBirth, false
 	if childBorn && l.origin.Sex == "female" && l.workRand(l.year, maternalStream).Float64() < conditions.MaternalMortality {
 		return l.recordDeath(y, "maternal")
 	}

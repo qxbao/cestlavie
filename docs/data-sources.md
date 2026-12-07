@@ -306,6 +306,30 @@ Indonesia's 1997–98 El Niño drought has a national income effect. The flood, 
 
 Norway's hard years cover the [1995 Vesleofsen flood](https://publikasjoner.nve.no/rapport/2012/rapport2012_28.pdf) in Eastern Norway, the [2018 agricultural drought](https://www.ssb.no/en/nasjonalregnskap-og-konjunkturer/artikler-og-publikasjoner/drought-slowed-mainland-growth), and the [2023 Hans floods](https://www.nve.no/om-nve/vassdrags-og-energihistorie/tidslinje-artikler/ekstremvaeret-hans-rammer-hardt/) in Southern Norway. The game applies their effects at Territory scale. Norway's annual flood and drought chances are gameplay estimates.
 
+## Unplanned pregnancy (`content/life.yml` `figures.unplanned`, ADR 0037)
+
+- **Rates, 2015–2019**: Bearak et al. 2022, "Country-specific estimates of unintended pregnancy and abortion
+  incidence", *BMJ Global Health* 7(3):e007151 (https://pmc.ncbi.nlm.nih.gov/articles/PMC8943721), Table 1 as in
+  the IPC 2021 version (https://ipc2021.popconf.org/uploads/210329). Unintended pregnancies per 1,000 women 15–49 a
+  year: China 63.9, France 29.1, India 62.5, Indonesia 39.7, Japan 21.6, South Korea 34.5, Norway 34.7, Russia
+  63.5, United Kingdom 36.1, United States 34.8, Vietnam 85.4. The game takes the rate / 1,000 as a couple's yearly
+  chance (no scaling for the years of union: a conservative estimate). North Korea has no country estimate: 0.05,
+  estimated between China and South Korea.
+- **When the modern rate starts**: the year modern contraception passed about half of married women aged 15–49
+  (UN Population Division via Our World in Data / World Bank SP.DYN.CONM.ZS, https://ourworldindata.org/grapher/share-of-women-using-modern-contraceptive-methods),
+  sourced for China 1978, Indonesia 1993, Japan 1965, the US 1965; estimated for the rest from the series points.
+  While it spread (from about 30%), 1.5× the modern rate (estimate: Europe fell from about 66 to 41 per 1,000
+  between 1990–94 and 2010–14, Lancet Global Health 2020, aggregates only). Before, the old flat 0.07 (estimate).
+- **Abortion law** (the card's "Quyết định không giữ"): Wikipedia, "Timeline of abortion law"
+  (https://en.wikipedia.org/wiki/Timeline_of_abortion_law) and the country articles: PRC 1957, France 1975
+  (Veil law), India 1971 (MTP Act), Japan 1948/1949 (Eugenic Protection Law, economic grounds 1949), South Korea
+  2021 (the ban lapsed after the 2019 ruling), Norway 1978 in force 1979, RSFSR 1920, banned 1936, again 1955,
+  Great Britain 1967 in force 1968, the US 1973 (Roe) to 2022 (Dobbs); after Dobbs about 35–40% of women of
+  child-bearing age live in a state with a ban (KFF, https://www.kff.org/policy-watch/10-things-to-know-about-abortion-access-since-the-dobbs-decision/),
+  so 4 in 10 who end a pregnancy must travel. North Korea 1983–1992 and the DRV 1957 are uncertain (sources
+  conflict); the RVN is taken as a ban, Vietnam on request from 1975. Indonesia allows it only for medical
+  emergencies and rape: no choice.
+
 ## Names
 
 Korean surnames use [Statistics Korea's 2015 Population and Housing Census](https://kosis.kr/eng/) as a guide to the most common names. Given-name pools are project-authored estimates with historical and modern styles, displayed surname first. The northern book uses local spellings for prominent surnames such as Ri and Rim. The project has no comprehensive historical or North Korean given-name rankings.

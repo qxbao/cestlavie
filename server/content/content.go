@@ -295,7 +295,11 @@ type FigureConfig struct {
 	ChildChanceModern float64 `yaml:"child_chance_modern"`
 	ContraceptionFrom int     `yaml:"contraception_from"`
 	ChildfreeFact     string  `yaml:"childfree_fact"`
-	MaxChildren       int     `yaml:"max_children"`
+	// Unplanned, when set, replaces ChildChance/ChildChanceModern for the unplanned child: a yearly chance of an
+	// unintended pregnancy by Territory and year, which plans a card (the choice is the player's) instead of a
+	// birth (ADR 0037). Optional.
+	Unplanned   *Unplanned `yaml:"unplanned"`
+	MaxChildren int        `yaml:"max_children"`
 	// YoungerSibling is the yearly chance that the mother has another child while the Life is a child (before and
 	// from ContraceptionFrom), so the roster gains younger brothers and sisters; none past MotherMaxAge.
 	YoungerSibling       float64 `yaml:"younger_sibling_chance"`
@@ -740,6 +744,11 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.checkSpendHooks(add)
 	b.checkDebtHooks(add)
 	b.checkImprintLines(add)
+	if u := b.Life.Figures.Unplanned; u != nil {
+		if e := b.byID[u.Event]; e == nil || !e.Planned || len(e.Choices) == 0 || len(e.Realms) > 0 {
+			add("life.yml", fmt.Errorf("figures.unplanned.event %q must be a planned Life decision card", u.Event))
+		}
+	}
 	for role, id := range b.Life.Figures.Kin.DeathCards {
 		if e := b.byID[id]; !slices.Contains(Roles, role) || e == nil || len(e.Choices) == 0 && len(e.Outcomes) == 0 || len(e.Realms) > 0 {
 			add("life.yml", fmt.Errorf("figures.kin.death_cards[%s]: %q is not a known role and Life event", role, id))
@@ -1087,6 +1096,17 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 	if f.ChildChance < 0 || f.ChildChance > 1 || f.ChildChanceModern < 0 || f.ChildChanceModern > 1 || f.BetrayChance < 0 || f.BetrayChance > 1 ||
 		f.YoungerSibling < 0 || f.YoungerSibling > 1 || f.YoungerSiblingModern < 0 || f.YoungerSiblingModern > 1 {
 		bad("figures: chances must be within [0,1]")
+	}
+	if u := f.Unplanned; u != nil {
+		if u.Event == "" || !(u.ChildfreeMult >= 0 && u.ChildfreeMult <= 1) || len(u.Rates) == 0 {
+			bad("figures.unplanned needs an event, childfree_mult in [0,1] and rates")
+		}
+		for i, r := range u.Rates {
+			if !(r.Chance >= 0 && r.Chance <= 0.5) || b.World.Territory(r.Territory) == nil ||
+				i > 0 && u.Rates[i-1].Territory == r.Territory && u.Rates[i-1].From >= r.From {
+				bad("figures.unplanned.rates[%d]: needs a known Territory, a chance in [0,0.5], rows of a Territory in rising from_year", i)
+			}
+		}
 	}
 	if f.ChildfreeFact != "" && b.Fact(f.ChildfreeFact) == nil {
 		bad("figures: childfree_fact %q is not a declared fact", f.ChildfreeFact)

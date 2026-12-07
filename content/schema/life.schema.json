@@ -1562,6 +1562,30 @@
           "type": "string",
           "description": "the fact that, once set, stops unplanned children"
         },
+        "unplanned": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["event", "childfree_mult", "rates"],
+          "description": "unplanned pregnancy per Territory and year, planning a card (ADR 0037)",
+          "properties": {
+            "event": { "type": "string" },
+            "childfree_mult": { "type": "number", "minimum": 0, "maximum": 1 },
+            "rates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["territory", "from_year", "chance"],
+                "properties": {
+                  "territory": { "type": "string" },
+                  "from_year": { "type": "integer" },
+                  "chance": { "type": "number", "minimum": 0, "maximum": 0.5 },
+                  "note": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
         "max_children": {
           "type": "integer",
           "minimum": 0
